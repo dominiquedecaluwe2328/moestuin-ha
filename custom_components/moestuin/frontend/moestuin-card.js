@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.12.0";
+const CARD_VERSION = "0.13.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -357,20 +357,21 @@ const LOG_STYLE = {
   problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
 };
 
-const CROP_EMOJI = {
-  tomato: "🍅", cucumber: "🥒", courgette: "🥒", pumpkin: "🎃", bell_pepper: "🫑", chili_pepper: "🌶️",
-  eggplant: "🍆", lettuce: "🥬", endive: "🥬", spinach: "🥬", rocket: "🌿", lambs_lettuce: "🌱",
-  swiss_chard: "🥬", kale: "🥬", brussels_sprouts: "🥦", broccoli: "🥦", cauliflower: "🥦", cabbage: "🥬",
-  kohlrabi: "🥬", radish: "🔴", carrot: "🥕", beetroot: "🟣", parsnip: "🥕", celeriac: "🥔", leek: "🧅",
-  onion: "🧅", shallot: "🧅", garlic: "🧄", potato: "🥔", pea: "🫛", snow_pea: "🫛", broad_bean: "🫘",
-  green_bean: "🫛", runner_bean: "🫛", sweet_corn: "🌽", strawberry: "🍓", rhubarb: "🌿", asparagus: "🌱",
-  basil: "🌿", parsley: "🌿", chives: "🌿", dill: "🌿", coriander: "🌿", thyme: "🌿", gherkin: "🥒",
-  melon: "🍈", ground_cherry: "🟡", summer_purslane: "🌱", winter_purslane: "🌱", turnip: "⚪",
-  salsify: "🥕", celery: "🥬", leaf_celery: "🌿", cress: "🌱", alfalfa: "🌱", fennel: "🌿",
-  chicory: "🥬", red_cabbage: "🟣", savoy_cabbage: "🥬", chinese_cabbage: "🥬", onion_seed: "🧅",
-  spring_onion: "🧅", chervil: "🌿", oregano: "🌿", sage: "🌿", rosemary: "🌿", mint: "🌿",
-  mustard: "🌼", phacelia: "💜",
-};
+// Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
+// Plants without a drawing of their own (for example added by AI) get the sprout icon.
+const ICON_BASE = "/moestuin_static/icons";
+const CROP_ICONS = new Set([
+  "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
+  "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
+  "cauliflower", "cabbage", "kohlrabi", "radish", "carrot", "beetroot", "parsnip", "celeriac", "leek",
+  "onion", "shallot", "garlic", "potato", "pea", "snow_pea", "broad_bean", "green_bean", "runner_bean",
+  "sweet_corn", "strawberry", "rhubarb", "asparagus", "basil", "parsley", "chives", "dill", "coriander",
+  "thyme", "gherkin", "melon", "ground_cherry", "summer_purslane", "winter_purslane", "turnip", "salsify",
+  "celery", "leaf_celery", "cress", "alfalfa", "fennel", "chicory", "red_cabbage", "savoy_cabbage",
+  "chinese_cabbage", "onion_seed", "spring_onion", "chervil", "oregano", "sage", "rosemary", "mint",
+  "mustard", "phacelia", "lovage", "tarragon", "lemon_balm", "savory", "marjoram", "bay_laurel", "sorrel",
+  "borage", "nasturtium", "chamomile", "lemongrass", "lavender", "garlic_chives", "stevia", "calendula",
+]);
 
 const WEATHER_ICONS = {
   "clear-night": "mdi:weather-night",
@@ -567,7 +568,7 @@ class MoestuinCard extends HTMLElement {
     const inGarden = new Set(growing.map((p) => p.crop_id));
     const chip = (id, cls) => {
       const c = this._cropById(id);
-      return c ? `<span class="nb ${cls} ${inGarden.has(id) ? "here" : ""}">${this._emoji(c)} ${esc(c.name)}</span>` : "";
+      return c ? `<span class="nb ${cls} ${inGarden.has(id) ? "here" : ""}">${this._icon(c)} ${esc(c.name)}</span>` : "";
     };
     const clashes = (crop.enemies || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
     const matches = (crop.friends || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
@@ -587,9 +588,18 @@ class MoestuinCard extends HTMLElement {
     return reviews.find((r) => (cropId && r.crop_id === cropId) || (wanted && r.name.toLowerCase() === wanted)) || null;
   }
 
-  _emoji(item) {
+  _iconUrl(item) {
     const id = typeof item === "object" ? item.crop_id || item.id || this._cropsByName()[item.name]?.id : this._cropsByName()[item]?.id;
-    return CROP_EMOJI[id] || "🌱";
+    return `${ICON_BASE}/${CROP_ICONS.has(id) ? id : "sprout"}.svg?v=${CARD_VERSION}`;
+  }
+
+  _icon(item, cls = "ci") {
+    return `<img class="${cls}" src="${this._iconUrl(item)}" alt="" loading="lazy" draggable="false">`;
+  }
+
+  // The same icon inside an SVG drawing (the garden map), centred on (cx, cy).
+  _svgIcon(item, cx, cy, size) {
+    return `<image href="${this._iconUrl(item)}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
   }
 
   // ---------- rendering ----------
@@ -775,7 +785,7 @@ class MoestuinCard extends HTMLElement {
         const url = action.startsWith("sow") ? crops[name]?.shop_url : null;
         const verdict = this._reviewFor(crops[name]?.id, name)?.verdict;
         const mark = verdict === "repeat" || verdict === "avoid" ? ` <span class="vmark" title="${esc(t.verdicts[verdict])}">${t.verdict_icons[verdict]}</span>` : "";
-        const inner = `<span class="e">${this._emoji(name)}</span>${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
+        const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
         const cls = `chip ${mine.has(name) ? "mine" : ""}`;
         return url
           ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${inner}</a>`
@@ -814,7 +824,7 @@ class MoestuinCard extends HTMLElement {
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
         <div class="photo" style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
-          ${photoOf(p) ? "" : `<span class="big-emoji">${this._emoji(p)}</span>`}
+          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
@@ -927,7 +937,7 @@ class MoestuinCard extends HTMLElement {
         ].join("");
         return `<td class="${i + 1 === nowMonth ? "now" : ""}"><div class="dots">${dots}</div></td>`;
       }).join("");
-      return `<tr class="${p.harvested ? "done" : ""}"><th><span class="e">${this._emoji(p)}</span>${esc(p.name)}</th>${cells}</tr>`;
+      return `<tr class="${p.harvested ? "done" : ""}"><th>${this._icon(p)}${esc(p.name)}</th>${cells}</tr>`;
     }).join("");
     const overview = `
       <section class="box">
@@ -953,7 +963,7 @@ class MoestuinCard extends HTMLElement {
     const feedRows = feed.map(({ p, days }) => {
       const status = days === null ? "wait" : days < 0 ? "late" : days <= 2 ? "soon" : "later";
       return `<div class="feed-row">
-        <span class="e">${this._emoji(p)}</span>
+        ${this._icon(p)}
         <div class="feed-name"><b>${esc(p.name)}</b><div class="muted small">${esc(t.feed_every(p.fertilize_every_days))}${p.last_fertilized ? ` · ${esc(t.log.fertilize)} ${esc(this._fmtDate(p.last_fertilized))}` : ""}</div></div>
         <span class="due ${status}">${days === null ? esc(t.feed_wait) : `${esc(this._fmtDate(p.next_fertilize))} · ${esc(t.feed_due(days))}`}</span>
         ${days !== null && days <= 7 ? `<button class="pill feed" data-feed="${esc(p.uid)}"><ha-icon icon="mdi:sack"></ha-icon>${esc(t.feed_now)}</button>` : ""}
@@ -986,7 +996,7 @@ class MoestuinCard extends HTMLElement {
         <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
         ${rowsH.length ? `${sumKg ? `<div class="harvest-total">${esc(t.harvest_total(fmt(sumKg)))}</div>` : ""}
           <div class="h-list">${rowsH.map((r) => `<div class="h-row">
-            <span class="e">${this._emoji(r.plant)}</span><span class="h-name">${esc(r.plant.name)}</span>
+            ${this._icon(r.plant)}<span class="h-name">${esc(r.plant.name)}</span>
             <div class="h-bar"><i style="width:${Math.max(3, (r.kg / maxKg) * 100)}%"></i></div>
             <span class="h-val">${r.kg ? `${fmt(r.kg)} kg` : ""}${Object.entries(r.other).map(([u, n]) => ` ${fmt(n)} ${esc(t.units[u] || u)}`).join("")}</span>
           </div>`).join("")}</div>` : `<div class="muted small">${esc(t.harvest_empty)}</div>`}
@@ -998,7 +1008,7 @@ class MoestuinCard extends HTMLElement {
     const stars = (p) => [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${(p.review?.rating || 0) >= n ? "on" : ""}" data-rate="${esc(p.uid)}|${n}" title="${n}">★</button>`).join("");
     const verdictBtns = (p) => Object.keys(t.verdicts).map((v) => `<button class="pill v-btn ${v} ${p.review?.verdict === v ? "on" : ""}" data-verdict="${esc(p.uid)}|${v}">${t.verdict_icons[v]} ${esc(t.verdicts[v])}</button>`).join("");
     const totalsTxt = (p) => Object.entries(p.harvest_totals || {}).map(([u, n]) => `${fmt(n)} ${t.units[u] || u}`).join(" + ");
-    const listOf = (verdict) => reviews.filter((r) => r.verdict === verdict).map((r) => `<span class="chip">${this._emoji(r)} ${esc(r.name)}${r.rating ? ` <span class="muted small">${"★".repeat(r.rating)}</span>` : ""}</span>`).join("");
+    const listOf = (verdict) => reviews.filter((r) => r.verdict === verdict).map((r) => `<span class="chip">${this._icon(r)} ${esc(r.name)}${r.rating ? ` <span class="muted small">${"★".repeat(r.rating)}</span>` : ""}</span>`).join("");
     const again = listOf("repeat");
     const never = listOf("avoid");
     const season = `
@@ -1006,7 +1016,7 @@ class MoestuinCard extends HTMLElement {
         <div class="box-title">🍂 ${esc(t.review_title(year))}</div>
         ${seasonPlants.length ? `<div class="muted small" style="margin-bottom:8px">${esc(t.review_hint)}</div>
           <div class="rv-list">${seasonPlants.map((p) => `<div class="rv-row">
-            <div class="rv-head"><span class="e">${this._emoji(p)}</span><b>${esc(p.name)}</b>
+            <div class="rv-head">${this._icon(p)}<b>${esc(p.name)}</b>
               ${totalsTxt(p) ? `<span class="muted small">🧺 ${esc(totalsTxt(p))}</span>` : ""}
               <span class="rv-stars">${stars(p)}</span></div>
             <div class="rv-verdicts">${verdictBtns(p)}</div>
@@ -1191,7 +1201,7 @@ class MoestuinCard extends HTMLElement {
       const icons = inBed.slice(0, 40).map((p, i) => {
         const cx = b.x + 10 + (i % cols) * cell + cell / 2 - 5;
         const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
-        return cy < b.y + b.length ? `<text x="${cx}" y="${cy}" font-size="${cell * 0.7}" text-anchor="middle" dominant-baseline="central">${this._emoji(p)}</text>` : "";
+        return cy < b.y + b.length ? this._svgIcon(p, cx, cy, cell * 0.8) : "";
       }).join("");
       return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
         <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${Math.min(14, b.width / 8)}"/>
@@ -1216,7 +1226,7 @@ class MoestuinCard extends HTMLElement {
         }
       }
       const row = (p) => `<div class="bed-row ${p.harvested ? "done" : ""}">
-        <span class="e">${this._emoji(p)}</span>
+        ${this._icon(p)}
         <div class="feed-name"><b>${esc(p.name)}</b>${p.year ? ` <span class="muted small">${p.year}</span>` : ""}
           ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}</div>
         ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="pill ghost" data-unbed="${esc(p.uid)}" title="${esc(t.take_out)}"><ha-icon icon="mdi:close"></ha-icon></button>`}
@@ -1258,9 +1268,9 @@ class MoestuinCard extends HTMLElement {
             <div class="box-title small-title">${icon} ${esc(title)}</div>
             <div class="muted small">${esc(hint)}</div>
             <div class="chips">${sel[key].map((id) => this._cropById(id)).filter(Boolean)
-              .map((c) => `<button class="chip as-btn" data-suggest="${esc(c.name)}"><span class="e">${this._emoji(c)}</span>${esc(c.name)}</button>`).join("")}</div>
+              .map((c) => `<button class="chip as-btn" data-suggest="${esc(c.name)}">${this._icon(c)}${esc(c.name)}</button>`).join("")}</div>
           </div>`).join("")}
-        ${free.length ? `<div class="muted small">${esc(t.no_bed)}:</div><div class="chips">${free.map((p) => `<button class="chip as-btn" data-tobed="${esc(p.uid)}"><span class="e">${this._emoji(p)}</span>${esc(p.name)} ＋</button>`).join("")}</div>` : ""}
+        ${free.length ? `<div class="muted small">${esc(t.no_bed)}:</div><div class="chips">${free.map((p) => `<button class="chip as-btn" data-tobed="${esc(p.uid)}">${this._icon(p)}${esc(p.name)} ＋</button>`).join("")}</div>` : ""}
       </section>`;
     }
 
@@ -1415,7 +1425,7 @@ class MoestuinCard extends HTMLElement {
     const year = new Date().getFullYear();
     const now = seeds.filter((x) => x.sow_now && x.status !== "old");
     const card = (x) => `<div class="seed ${x.status}">
-      <span class="seed-pack">${this._emoji(x.crop_id ? { crop_id: x.crop_id } : x.name)}</span>
+      <span class="seed-pack">${this._icon(x.crop_id ? { crop_id: x.crop_id } : x.name, "ci pack")}</span>
       <div class="feed-name"><b>${esc(x.name)}</b>${x.variety ? ` <span class="muted">· ${esc(x.variety)}</span>` : ""}
         <div class="muted small">${[x.year ? t.seed_bought(x.year) : "", x.amount || ""].filter(Boolean).map(esc).join(" · ")}</div></div>
       ${x.last_good_year ? `<span class="due ${x.status === "ok" ? "" : x.status === "old" ? "late" : "soon"}">${esc(t.seed_status[x.status](x.last_good_year))}</span>` : ""}
@@ -1587,7 +1597,7 @@ class MoestuinCard extends HTMLElement {
           .map((m, i) => `<th class="${i + 1 === now ? "now" : ""}">${i + 1 === now ? `<span class="now-flag">${esc(m)}</span>` : esc(m)}</th>`)
           .join("")}</tr></thead>
         <tbody>${rows
-          .map((r) => `<tr><th><span class="e">${this._emoji(r)}</span>${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
+          .map((r) => `<tr><th>${this._icon(r)}${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
           .join("")}</tbody>
       </table></div>`;
   }
@@ -1734,7 +1744,8 @@ const STYLES = `
     padding: 3px 10px 3px 6px; font-size: 0.86rem; text-decoration: none;
   }
   .dark .chip { background: rgba(255,255,255,0.08); color: var(--mt-text); }
-  .chip .e { font-size: 1rem; }
+  .ci { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
+  .chip .ci { width: 22px; height: 22px; margin: -2px 0; }
   .chip.mine { background: var(--c); color: #fff; font-weight: 700; }
   .chip .star { color: #fff3b0; }
   a.chip:hover { filter: brightness(0.95); }
@@ -1759,7 +1770,12 @@ const STYLES = `
     position: relative; height: 110px; background: linear-gradient(135deg, #e3f2d9 0%, #c8e6b5 100%) center/cover no-repeat;
     display: flex; align-items: center; justify-content: center;
   }
-  .big-emoji { font-size: 3.4rem; }
+  .big-icon { width: 84px; height: 84px; filter: drop-shadow(0 3px 4px rgba(60, 50, 20, 0.18)); }
+  .photo-badge {
+    position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--mt-surface);
+    box-shadow: var(--mt-shadow); display: flex; align-items: center; justify-content: center;
+  }
+  .photo-badge .ci { width: 30px; height: 30px; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
   .info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
   .name { font-weight: 800; font-size: 1.05rem; }
@@ -1796,7 +1812,7 @@ const STYLES = `
   .cal thead th { font-weight: 800; color: var(--mt-muted); padding: 6px 2px 4px; text-transform: uppercase; font-size: 0.7rem; }
   .now-flag { background: var(--mt-green); color: #fff; padding: 2px 6px; border-radius: 8px; }
   .cal tbody th { text-align: left; white-space: nowrap; padding-right: 10px; font-weight: 700; }
-  .cal tbody th .e { margin-right: 6px; }
+  .cal tbody th .ci { width: 22px; height: 22px; margin-right: 6px; }
   .cal td { padding: 0; min-width: 28px; background: rgba(120, 130, 100, 0.08); border-radius: 7px; }
   .cal td.now { background: var(--mt-leaf-soft); box-shadow: inset 0 0 0 2px var(--mt-green); }
   .blocks { display: flex; flex-direction: column; gap: 2px; height: 28px; padding: 3px; box-sizing: border-box; }
@@ -1811,6 +1827,7 @@ const STYLES = `
   .nb-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
   .nb-label { font-weight: 800; font-size: 0.85rem; margin-right: 4px; }
   .nb { font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; }
+  .nb .ci { width: 16px; height: 16px; margin-top: -2px; }
   .nb.friend { background: #dcf1d6; color: #2f6f38; }
   .nb.enemy { background: #f9d9d2; color: #a3381f; }
   .nb.here { font-weight: 800; box-shadow: inset 0 0 0 2px currentColor; }
@@ -1848,7 +1865,7 @@ const STYLES = `
   .small-title { font-size: 0.95rem; margin: 4px 0 0; }
   .bed-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--mt-bg); }
   .bed-row.done { opacity: 0.55; }
-  .bed-row .e { font-size: 1.3rem; }
+  .bed-row .ci { width: 26px; height: 26px; }
   .add.flat { box-shadow: none; background: var(--mt-bg); margin: 0; }
   .chip.as-btn { border: none; font: inherit; font-size: 0.86rem; cursor: pointer; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
 
@@ -1890,7 +1907,7 @@ const STYLES = `
   .dark .harvest-total { color: var(--mt-green); }
   .h-list { display: flex; flex-direction: column; gap: 6px; }
   .h-row { display: grid; grid-template-columns: 26px minmax(70px, 120px) 1fr auto; align-items: center; gap: 8px; }
-  .h-row .e { font-size: 1.2rem; }
+  .h-row .ci { width: 24px; height: 24px; }
   .h-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .h-bar { height: 12px; border-radius: 999px; background: #f8dde7; overflow: hidden; }
   .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
@@ -1928,6 +1945,7 @@ const STYLES = `
   .seed.old { background: #fbe9e4; }
   .dark .seed.old { background: #3c2a25; }
   .seed-pack { width: 38px; height: 44px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #f3e3c3, #e2c99a); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: inset 0 6px 0 rgba(0,0,0,0.06); }
+  .seed-pack .pack { width: 30px; height: 30px; }
   .seed .actions { margin: 0; }
   .pill.buy { background: #fdf0c8; color: #7a5a00; }
   #seed-crop { flex: 2; min-width: 140px; }
@@ -1969,7 +1987,7 @@ const STYLES = `
   .dot.planned { background: var(--mt-surface); box-shadow: inset 0 0 0 2px var(--c); width: 10px; height: 10px; margin-top: -5px; }
   .feed-list { display: flex; flex-direction: column; gap: 8px; }
   .feed-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
-  .feed-row .e { font-size: 1.4rem; }
+  .feed-row .ci { width: 28px; height: 28px; }
   .feed-name { flex: 1; min-width: 120px; }
   .due { font-size: 0.82rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
   .due.late { background: #f9d9d2; color: #a3381f; }

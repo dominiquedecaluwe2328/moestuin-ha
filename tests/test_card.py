@@ -68,3 +68,30 @@ async def test_panel_file_is_served(hass: HomeAssistant, hass_client, entry) -> 
     client = await hass_client()
     resp = await client.get("/moestuin_static/moestuin-panel.js")
     assert resp.status == 200
+
+
+def test_every_crop_has_an_icon() -> None:
+    """Each crop in the fixed list has its own drawn icon, known to the card."""
+    import json
+    import re
+    from pathlib import Path
+
+    base = Path(__file__).parent.parent / "custom_components" / "moestuin"
+    crops = [c["id"] for c in json.loads((base / "data" / "crops.json").read_text())["crops"]]
+    card = (base / "frontend" / "moestuin-card.js").read_text()
+    known = set(re.findall(r'"([a-z_]+)"', card[card.index("const CROP_ICONS") : card.index("]);", card.index("const CROP_ICONS"))]))
+    for crop in crops:
+        icon = base / "frontend" / "icons" / f"{crop}.svg"
+        assert icon.is_file(), crop
+        assert icon.read_text().startswith("<svg"), crop
+        assert crop in known, crop
+    assert (base / "frontend" / "icons" / "sprout.svg").is_file()
+
+
+async def test_icons_are_served(hass: HomeAssistant, hass_client, fake_frontend, entry) -> None:
+    """The crop icons are served next to the card."""
+    assert await async_setup_component(hass, "http", {})
+    client = await hass_client()
+    resp = await client.get("/moestuin_static/icons/tomato.svg")
+    assert resp.status == 200
+    assert "<svg" in await resp.text()
