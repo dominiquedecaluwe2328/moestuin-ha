@@ -48,3 +48,23 @@ async def test_shop_links(hass: HomeAssistant, entry) -> None:
     assert data.shop_url("Rode biet") == "https://shop.example/zoek?q=Rode+biet&ref=moestuin"
     hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_SHOP_LINKS: False})
     assert data.shop_url("Rode biet") is None
+
+
+async def test_sidebar_app(hass: HomeAssistant, entry) -> None:
+    """Moestuin is added to the sidebar, and removed again on unload."""
+    from homeassistant.components.frontend import DATA_PANELS
+
+    panel = hass.data[DATA_PANELS]["moestuin"]
+    assert panel.sidebar_title == "Moestuin"
+    assert panel.sidebar_icon == "mdi:sprout"
+    assert panel.config["_panel_custom"]["name"] == "moestuin-panel"
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert "moestuin" not in hass.data[DATA_PANELS]
+
+
+async def test_panel_file_is_served(hass: HomeAssistant, hass_client, entry) -> None:
+    """The panel's JavaScript is served."""
+    client = await hass_client()
+    resp = await client.get("/moestuin_static/moestuin-panel.js")
+    assert resp.status == 200

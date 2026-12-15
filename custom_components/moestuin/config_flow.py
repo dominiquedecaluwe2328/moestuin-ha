@@ -35,6 +35,7 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_SHOP_LINKS,
+    CONF_SIDEBAR,
     CONF_WEATHER_ENTITY,
     DEFAULT_LANGUAGE,
     DEFAULT_NOTIFY_TIME,
@@ -96,6 +97,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             vol.Required(
                 CONF_NOTIFY_TIME, default=current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)
             ): TimeSelector(),
+            vol.Required(CONF_SIDEBAR, default=current.get(CONF_SIDEBAR, True)): BooleanSelector(),
             vol.Required(CONF_SHOP_LINKS, default=current.get(CONF_SHOP_LINKS, True)): BooleanSelector(),
         }
     )

@@ -10,11 +10,11 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from .const import ATTR_CROP, ATTR_NOTES, ATTR_PLANTED_ON, DOMAIN, SERVICE_ADD_PLANT
+from .const import CONF_SIDEBAR, ATTR_CROP, ATTR_NOTES, ATTR_PLANTED_ON, DOMAIN, SERVICE_ADD_PLANT
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
-from .frontend import async_register_card
+from .frontend import async_register_app_panel, async_register_card, async_remove_app_panel
 from .garden import Garden
 from .shop import Shop
 from .tips import Tips
@@ -83,9 +83,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)
+    if entry.runtime_data.option(CONF_SIDEBAR, True):
+        await async_register_app_panel(hass, "Moestuin")
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Unload a config entry."""
+    async_remove_app_panel(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
