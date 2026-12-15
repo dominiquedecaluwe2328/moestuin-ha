@@ -1,0 +1,65 @@
+add_plant:
+  fields:
+    crop:
+      required: true
+      example: "tomato"
+      selector:
+        select:
+          custom_value: true
+          mode: dropdown
+          sort: true
+          translation_key: crop
+          options:
+            - "tomato"
+            - "cucumber"
+            - "courgette"
+            - "pumpkin"
+            - "bell_pepper"
+            - "chili_pepper"
+            - "eggplant"
+            - "lettuce"
+            - "endive"
+            - "spinach"
+            - "rocket"
+            - "lambs_lettuce"
+            - "swiss_chard"
+            - "kale"
+            - "brussels_sprouts"
+            - "broccoli"
+            - "cauliflower"
+            - "cabbage"
+            - "kohlrabi"
+            - "radish"
+            - "carrot"
+            - "beetroot"
+            - "parsnip"
+            - "celeriac"
+            - "leek"
+            - "onion"
+            - "shallot"
+            - "garlic"
+            - "potato"
+            - "pea"
+            - "snow_pea"
+            - "broad_bean"
+            - "green_bean"
+            - "runner_bean"
+            - "sweet_corn"
+            - "strawberry"
+            - "rhubarb"
+            - "asparagus"
+            - "basil"
+            - "parsley"
+            - "chives"
+            - "dill"
+            - "coriander"
+            - "thyme"
+    planted_on:
+      required: false
+      selector:
+        date:
+    notes:
+      required: false
+      selector:
+        text:
+          multiline: true

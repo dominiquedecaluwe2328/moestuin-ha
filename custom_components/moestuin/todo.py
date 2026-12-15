@@ -1,0 +1,100 @@
+"""'My garden' as a to-do list: add a plant by typing its name."""
+
+from __future__ import annotations
+
+from datetime import date
+
+from homeassistant.components.todo import (
+    TodoItem,
+    TodoItemStatus,
+    TodoListEntity,
+    TodoListEntityFeature,
+)
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.util import dt as dt_util
+
+from .data import MoestuinConfigEntry
+from .entity import MoestuinEntity
+from .garden import GardenPlant
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: MoestuinConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up the garden list."""
+    async_add_entities([GardenTodoList(entry)])
+
+
+class GardenTodoList(MoestuinEntity, TodoListEntity):
+    """The plants in the garden. Ticking one off means it was harvested."""
+
+    _attr_icon = "mdi:sprout"
+    _attr_supported_features = (
+        TodoListEntityFeature.CREATE_TODO_ITEM
+        | TodoListEntityFeature.DELETE_TODO_ITEM
+        | TodoListEntityFeature.UPDATE_TODO_ITEM
+        | TodoListEntityFeature.MOVE_TODO_ITEM
+        | TodoListEntityFeature.SET_DUE_DATE_ON_ITEM
+        | TodoListEntityFeature.SET_DESCRIPTION_ON_ITEM
+    )
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the list."""
+        super().__init__(entry, "my_garden")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+
+    def _item(self, plant: GardenPlant) -> TodoItem:
+        return TodoItem(
+            uid=plant.uid,
+            summary=plant.name,
+            status=TodoItemStatus.COMPLETED if plant.harvested else TodoItemStatus.NEEDS_ACTION,
+            due=date.fromisoformat(plant.planted_on) if plant.planted_on else None,
+            description=plant.describe(self.data.language),
+        )
+
+    @property
+    def todo_items(self) -> list[TodoItem]:
+        """Return the plants as list items."""
+        return [self._item(plant) for plant in self.data.garden.plants]
+
+    async def async_create_todo_item(self, item: TodoItem) -> None:
+        """Add a plant. Details come from the built-in list or from AI."""
+        planted = item.due if isinstance(item.due, date) else dt_util.now().date()
+        await self.data.async_add_plant(
+            self.hass, item.summary or "", planted, item.description
+        )
+
+    async def async_update_todo_item(self, item: TodoItem) -> None:
+        """Rename a plant, change its date or notes, or mark it harvested."""
+        plant = self.data.garden.get(item.uid or "")
+        if plant is None:
+            return
+        if item.summary:
+            plant.name = item.summary
+        if item.status is not None:
+            plant.harvested = item.status == TodoItemStatus.COMPLETED
+        plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
+        # The description is generated; keep only what the user typed below it.
+        if item.description is not None and item.description != plant.describe(self.data.language):
+            generated = plant.describe(self.data.language)
+            notes = item.description
+            if plant.notes and generated.endswith(plant.notes):
+                generated = generated[: -len(plant.notes)].rstrip()
+            if notes.startswith(generated):
+                notes = notes[len(generated):].strip()
+            plant.notes = notes or None
+        await self.data.garden.async_update(plant)
+
+    async def async_delete_todo_items(self, uids: list[str]) -> None:
+        """Remove plants."""
+        await self.data.garden.async_remove(uids)
+
+    async def async_move_todo_item(self, uid: str, previous_uid: str | None = None) -> None:
+        """Reorder plants."""
+        await self.data.garden.async_move(uid, previous_uid)

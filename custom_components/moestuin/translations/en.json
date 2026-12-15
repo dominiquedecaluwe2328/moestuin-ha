@@ -6,14 +6,47 @@
     "step": {
       "user": {
         "title": "Set up your vegetable garden",
-        "description": "Choose the language for crop names and tips, and where your garden is. The location is used for local weather.",
+        "description": "Choose your language, your garden location and the weather source. You can set up notifications and AI later as well.",
         "data": {
           "language": "Language",
-          "location": "Garden location"
+          "location": "Garden location",
+          "weather_entity": "Weather source",
+          "ai_task_entity": "AI for plant details",
+          "notify_service": "Send notifications to",
+          "notify_frost": "Notify about night frost",
+          "notify_water": "Notify about dry weather",
+          "notify_monthly": "Monthly overview on the 1st",
+          "notify_time": "Time for notifications"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
-          "location": "Defaults to your Home Assistant home location."
+          "location": "Defaults to your Home Assistant home location.",
+          "weather_entity": "The weather at your location, for example from Met.no.",
+          "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
+          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Garden settings",
+        "data": {
+          "language": "Language",
+          "weather_entity": "Weather source",
+          "ai_task_entity": "AI for plant details",
+          "notify_service": "Send notifications to",
+          "notify_frost": "Notify about night frost",
+          "notify_water": "Notify about dry weather",
+          "notify_monthly": "Monthly overview on the 1st",
+          "notify_time": "Time for notifications"
+        },
+        "data_description": {
+          "language": "Language for crop names, tips and notifications.",
+          "weather_entity": "The weather at your location, for example from Met.no.",
+          "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
+          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off."
         }
       }
     }
@@ -24,12 +57,121 @@
         "nl": "Nederlands",
         "en": "English"
       }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Tomato",
+        "cucumber": "Cucumber",
+        "courgette": "Courgette",
+        "pumpkin": "Pumpkin",
+        "bell_pepper": "Bell pepper",
+        "chili_pepper": "Chili pepper",
+        "eggplant": "Eggplant",
+        "lettuce": "Lettuce",
+        "endive": "Endive",
+        "spinach": "Spinach",
+        "rocket": "Rocket",
+        "lambs_lettuce": "Lamb's lettuce",
+        "swiss_chard": "Swiss chard",
+        "kale": "Kale",
+        "brussels_sprouts": "Brussels sprouts",
+        "broccoli": "Broccoli",
+        "cauliflower": "Cauliflower",
+        "cabbage": "Cabbage",
+        "kohlrabi": "Kohlrabi",
+        "radish": "Radish",
+        "carrot": "Carrot",
+        "beetroot": "Beetroot",
+        "parsnip": "Parsnip",
+        "celeriac": "Celeriac",
+        "leek": "Leek",
+        "onion": "Onion (sets)",
+        "shallot": "Shallot",
+        "garlic": "Garlic",
+        "potato": "Potato",
+        "pea": "Pea",
+        "snow_pea": "Snow pea",
+        "broad_bean": "Broad bean",
+        "green_bean": "Green bean",
+        "runner_bean": "Runner bean",
+        "sweet_corn": "Sweet corn",
+        "strawberry": "Strawberry",
+        "rhubarb": "Rhubarb",
+        "asparagus": "Asparagus",
+        "basil": "Basil",
+        "parsley": "Parsley",
+        "chives": "Chives",
+        "dill": "Dill",
+        "coriander": "Coriander",
+        "thyme": "Thyme"
+      }
     }
   },
   "entity": {
     "sensor": {
       "crop_database": {
         "name": "Crop database"
+      },
+      "garden": {
+        "name": "My garden"
+      },
+      "weather_today": {
+        "name": "Weather today"
+      },
+      "this_month_sow_indoors": {
+        "name": "Sow indoors this month"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Sow outdoors this month"
+      },
+      "this_month_plant_out": {
+        "name": "Plant out this month"
+      },
+      "this_month_harvest": {
+        "name": "Harvest this month"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Night frost"
+      },
+      "water_warning": {
+        "name": "Watering needed"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Sowing and harvest calendar"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "My garden"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Moestuin is not set up."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Add plant",
+      "description": "Adds a plant to your garden. If it is not in the list, AI fills in the details.",
+      "fields": {
+        "crop": {
+          "name": "Crop",
+          "description": "Pick from the list or type your own name."
+        },
+        "planted_on": {
+          "name": "Planted or sown on",
+          "description": "The date you sowed or planted it."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "For example the variety or the spot in the garden."
+        }
       }
     }
   }

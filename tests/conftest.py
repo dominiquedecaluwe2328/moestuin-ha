@@ -1,9 +1,111 @@
 """Common fixtures for the Moestuin tests."""
 
+from __future__ import annotations
+
+from datetime import timedelta
+from typing import Any
+
 import pytest
+
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.util import dt as dt_util
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.moestuin.const import (
+    CONF_LANGUAGE,
+    CONF_NOTIFY_SERVICE,
+    CONF_WEATHER_ENTITY,
+    DOMAIN,
+)
+
+WEATHER = "weather.home"
 
 
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Enable loading the custom integration in every test."""
     yield
+
+
+@pytest.fixture(autouse=True)
+def no_wikipedia(aioclient_mock):
+    """Answer Wikipedia lookups with a photo."""
+    aioclient_mock.get(
+        "https://nl.wikipedia.org/api/rest_v1/page/summary/Tomaat",
+        json={
+            "thumbnail": {"source": "https://upload.wikimedia.org/tomaat.jpg"},
+            "content_urls": {"desktop": {"page": "https://nl.wikipedia.org/wiki/Tomaat"}},
+        },
+    )
+    aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Sla", status=404)
+    aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Oca", status=404)
+    aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Oca_(plant)", status=404)
+    yield aioclient_mock
+
+
+def make_forecast(lows: list[float], highs: list[float], rain: list[float]) -> list[dict[str, Any]]:
+    """Build a daily forecast starting today."""
+    start = dt_util.start_of_local_day()
+    return [
+        {
+            "datetime": (start + timedelta(days=i, hours=12)).isoformat(),
+            "condition": "sunny",
+            "temperature": high,
+            "templow": low,
+            "precipitation": wet,
+        }
+        for i, (low, high, wet) in enumerate(zip(lows, highs, rain, strict=True))
+    ]
+
+
+@pytest.fixture
+def forecast() -> dict[str, list[dict[str, Any]]]:
+    """A mild, wet forecast that individual tests can replace."""
+    return {"forecast": make_forecast([8] * 7, [15] * 7, [3] * 7)}
+
+
+@pytest.fixture
+def weather(hass: HomeAssistant, forecast):
+    """A weather entity with a get_forecasts action."""
+    hass.states.async_set(WEATHER, "sunny", {"temperature": 12.5})
+
+    async def get_forecasts(call: ServiceCall):
+        return {WEATHER: forecast}
+
+    hass.services.async_register(
+        "weather", "get_forecasts", get_forecasts, supports_response=SupportsResponse.ONLY
+    )
+    return forecast
+
+
+@pytest.fixture
+def notifications(hass: HomeAssistant) -> list[ServiceCall]:
+    """Capture notifications sent to notify.phone."""
+    calls: list[ServiceCall] = []
+
+    async def capture(call: ServiceCall) -> None:
+        calls.append(call)
+
+    hass.services.async_register("notify", "phone", capture)
+    return calls
+
+
+@pytest.fixture
+async def entry(hass: HomeAssistant, weather, notifications) -> MockConfigEntry:
+    """A loaded Moestuin config entry."""
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Moestuin",
+        data={
+            CONF_LANGUAGE: "nl",
+            CONF_LATITUDE: 52.09,
+            CONF_LONGITUDE: 5.12,
+            CONF_WEATHER_ENTITY: WEATHER,
+            CONF_NOTIFY_SERVICE: "notify.phone",
+        },
+    )
+    config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    return config_entry

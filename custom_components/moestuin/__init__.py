@@ -2,21 +2,79 @@
 
 from __future__ import annotations
 
-from homeassistant.config_entries import ConfigEntry
+import voluptuous as vol
+
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
+from .const import ATTR_CROP, ATTR_NOTES, ATTR_PLANTED_ON, DOMAIN, SERVICE_ADD_PLANT
+from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
+from .data import MoestuinConfigEntry, MoestuinData
+from .garden import Garden
+from .notifications import async_setup_notifications
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.CALENDAR,
+    Platform.SENSOR,
+    Platform.TODO,
+]
 
-type MoestuinConfigEntry = ConfigEntry[CropDatabase]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+ADD_PLANT_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_CROP): cv.string,
+        vol.Optional(ATTR_PLANTED_ON): cv.date,
+        vol.Optional(ATTR_NOTES): cv.string,
+    }
+)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the Moestuin actions."""
+
+    async def add_plant(call: ServiceCall) -> ServiceResponse:
+        entries = hass.config_entries.async_loaded_entries(DOMAIN)
+        if not entries:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="not_loaded"
+            )
+        data: MoestuinData = entries[0].runtime_data
+        plant = await data.async_add_plant(
+            hass,
+            call.data[ATTR_CROP],
+            call.data.get(ATTR_PLANTED_ON),
+            call.data.get(ATTR_NOTES),
+        )
+        return plant.as_attributes(data.language)
+
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_ADD_PLANT,
+        add_plant,
+        schema=ADD_PLANT_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Set up Moestuin from a config entry."""
-    entry.runtime_data = await hass.async_add_executor_job(CropDatabase.load)
+    crops = await hass.async_add_executor_job(CropDatabase.load)
+    garden = Garden(hass)
+    await garden.async_load()
+    weather = WeatherCoordinator(hass, entry)
+    entry.runtime_data = MoestuinData(crops=crops, garden=garden, weather=weather, entry=entry)
+    # The integration also works without weather, so don't block setup on it.
+    await weather.async_refresh()
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    async_setup_notifications(hass, entry)
     return True
 
 

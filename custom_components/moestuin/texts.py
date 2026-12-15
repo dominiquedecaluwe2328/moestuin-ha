@@ -1,0 +1,108 @@
+"""Texts shown in entity attributes, descriptions and notifications (NL/EN)."""
+
+from __future__ import annotations
+
+TEXTS: dict[str, dict[str, str]] = {
+    "nl": {
+        "sow_indoors": "Binnen zaaien",
+        "sow_outdoors": "Buiten zaaien",
+        "plant_out": "Uitplanten",
+        "harvest": "Oogsten",
+        "sun.full_sun": "volle zon",
+        "sun.partial_shade": "halfschaduw",
+        "water.low": "weinig",
+        "water.medium": "gemiddeld",
+        "water.high": "veel",
+        "feeding.light": "weinig (lichte eter)",
+        "feeding.medium": "gemiddeld",
+        "feeding.heavy": "veel (zware eter)",
+        "soil.rich": "humusrijk en voedselrijk",
+        "soil.loose": "los en steenvrij",
+        "soil.well_drained": "goed doorlatend",
+        "soil.any": "elke goede tuingrond",
+        "label.sun": "Standplaats",
+        "label.water": "Water",
+        "label.feeding": "Voeding",
+        "label.soil": "Grond",
+        "label.min_temp": "Minimumtemperatuur",
+        "label.spacing": "Plantafstand",
+        "label.months": "Kalender",
+        "label.photo": "Foto",
+        "label.source_ai": "Gegevens aangevuld door AI, controleer ze even.",
+        "notify.title": "Moestuin",
+        "notify.frost": "Kans op nachtvorst ({temp}°C op {day}). Dek gevoelige planten af: {crops}.",
+        "notify.frost_general": "Kans op nachtvorst ({temp}°C op {day}). Dek gevoelige planten af.",
+        "notify.water": "De komende dagen blijft het droog en warm. Vergeet niet water te geven.",
+        "notify.monthly": "Deze maand in de moestuin. {lines}",
+        "notify.none": "niets",
+    },
+    "en": {
+        "sow_indoors": "Sow indoors",
+        "sow_outdoors": "Sow outdoors",
+        "plant_out": "Plant out",
+        "harvest": "Harvest",
+        "sun.full_sun": "full sun",
+        "sun.partial_shade": "partial shade",
+        "water.low": "low",
+        "water.medium": "medium",
+        "water.high": "high",
+        "feeding.light": "low (light feeder)",
+        "feeding.medium": "medium",
+        "feeding.heavy": "high (heavy feeder)",
+        "soil.rich": "rich in humus and nutrients",
+        "soil.loose": "loose and stone-free",
+        "soil.well_drained": "well drained",
+        "soil.any": "any good garden soil",
+        "label.sun": "Position",
+        "label.water": "Water",
+        "label.feeding": "Feeding",
+        "label.soil": "Soil",
+        "label.min_temp": "Minimum temperature",
+        "label.spacing": "Spacing",
+        "label.months": "Calendar",
+        "label.photo": "Photo",
+        "label.source_ai": "Details filled in by AI, please double-check them.",
+        "notify.title": "Vegetable garden",
+        "notify.frost": "Frost is possible ({temp}°C on {day}). Cover sensitive plants: {crops}.",
+        "notify.frost_general": "Frost is possible ({temp}°C on {day}). Cover sensitive plants.",
+        "notify.water": "The next days stay dry and warm. Remember to water your garden.",
+        "notify.monthly": "This month in the garden. {lines}",
+        "notify.none": "nothing",
+    },
+}
+
+MONTHS: dict[str, list[str]] = {
+    "nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli",
+           "augustus", "september", "oktober", "november", "december"],
+    "en": ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"],
+}
+
+
+def text(language: str, key: str, **kwargs: object) -> str:
+    """Return a text in the given language, falling back to Dutch."""
+    table = TEXTS.get(language, TEXTS["nl"])
+    value = table.get(key, TEXTS["nl"].get(key, key))
+    return value.format(**kwargs) if kwargs else value
+
+
+def month_ranges(months: list[int] | tuple[int, ...], language: str) -> str:
+    """Describe a list of months compactly, e.g. 'maart - mei'."""
+    if not months:
+        return "-"
+    names = MONTHS.get(language, MONTHS["nl"])
+    ordered = sorted(set(months))
+    # Group consecutive months, wrapping December -> January.
+    groups: list[list[int]] = []
+    for month in ordered:
+        if groups and month == groups[-1][-1] + 1:
+            groups[-1].append(month)
+        else:
+            groups.append([month])
+    if len(groups) > 1 and groups[0][0] == 1 and groups[-1][-1] == 12:
+        groups[0] = groups.pop() + groups[0]
+    parts = [
+        names[g[0] - 1] if len(g) == 1 else f"{names[g[0] - 1]} - {names[g[-1] - 1]}"
+        for g in groups
+    ]
+    return ", ".join(parts)

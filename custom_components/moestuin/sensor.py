@@ -4,14 +4,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity
-from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.const import EntityCategory, UnitOfTemperature
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
-from . import MoestuinConfigEntry
-from .const import CONF_LANGUAGE, DEFAULT_LANGUAGE, DOMAIN
+from .const import ACTIONS
+from .coordinator import WeatherCoordinator
+from .data import MoestuinConfigEntry
+from .entity import MoestuinEntity
+from .texts import MONTHS
 
 
 async def async_setup_entry(
@@ -20,36 +25,147 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the Moestuin sensors."""
-    async_add_entities([CropDatabaseSensor(entry)])
+    entities: list[SensorEntity] = [
+        CropDatabaseSensor(entry),
+        GardenSensor(entry),
+        WeatherTodaySensor(entry),
+    ]
+    entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
+    async_add_entities(entities)
 
 
-class CropDatabaseSensor(SensorEntity):
+class CropDatabaseSensor(MoestuinEntity, SensorEntity):
     """Number of crops in the built-in database."""
 
-    _attr_has_entity_name = True
-    _attr_translation_key = "crop_database"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_icon = "mdi:sprout"
+    _attr_icon = "mdi:database"
 
     def __init__(self, entry: MoestuinConfigEntry) -> None:
         """Initialize the sensor."""
-        self._entry = entry
-        self._attr_unique_id = f"{entry.entry_id}_crop_database"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry.entry_id)},
-            name="Moestuin",
-            entry_type=DeviceEntryType.SERVICE,
-        )
+        super().__init__(entry, "crop_database")
 
     @property
     def native_value(self) -> int:
         """Return the number of crops."""
-        return len(self._entry.runtime_data)
+        return len(self.data.crops)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """List the crop names in the configured language."""
-        language = self._entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE)
+        """List the crops, for pickers in the dashboard."""
+        language = self.data.language
         return {
-            "crops": sorted(crop.name(language) for crop in self._entry.runtime_data.crops)
+            "crops": sorted(
+                ({"id": crop.id, "name": crop.name(language)} for crop in self.data.crops.crops),
+                key=lambda item: item["name"],
+            )
+        }
+
+
+class ThisMonthSensor(MoestuinEntity, SensorEntity):
+    """What can be sown, planted out or harvested this month."""
+
+    _attr_native_unit_of_measurement = None
+
+    ICONS = {
+        "sow_indoors": "mdi:home-variant",
+        "sow_outdoors": "mdi:seed",
+        "plant_out": "mdi:shovel",
+        "harvest": "mdi:basket",
+    }
+
+    def __init__(self, entry: MoestuinConfigEntry, action: str) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, f"this_month_{action}")
+        self._action = action
+        self._attr_icon = self.ICONS[action]
+
+    async def async_added_to_hass(self) -> None:
+        """Refresh just after midnight, so a new month shows up."""
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
+
+    def _crops(self) -> list[Any]:
+        return self.data.crops.for_month(dt_util.now().month)[self._action]
+
+    @property
+    def native_value(self) -> int:
+        """Return how many crops fit this month."""
+        return len(self._crops())
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """List the crops by name, and mark the ones in the user's garden."""
+        language = self.data.language
+        in_garden = {plant.crop_id for plant in self.data.garden.growing}
+        crops = self._crops()
+        return {
+            "month": MONTHS[language][dt_util.now().month - 1],
+            "crops": sorted(crop.name(language) for crop in crops),
+            "in_my_garden": sorted(crop.name(language) for crop in crops if crop.id in in_garden),
+        }
+
+
+class GardenSensor(MoestuinEntity, SensorEntity):
+    """The plants in the user's garden."""
+
+    _attr_icon = "mdi:flower-tulip-outline"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, "garden")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def native_value(self) -> int:
+        """Return how many plants are growing."""
+        return len(self.data.garden.growing)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return the plants with their details."""
+        language = self.data.language
+        return {"plants": [plant.as_attributes(language) for plant in self.data.garden.plants]}
+
+
+class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], SensorEntity):
+    """Today's temperature with the forecast for the coming 5 days."""
+
+    _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        MoestuinEntity.__init__(self, entry, "weather_today")
+        CoordinatorEntity.__init__(self, entry.runtime_data.weather)
+
+    @property
+    def available(self) -> bool:
+        """Return True when there is weather data."""
+        return super().available and self.coordinator.data is not None
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the current temperature."""
+        return self.coordinator.data.temperature
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return today's weather and the forecast."""
+        weather = self.coordinator.data
+        today = weather.today
+        return {
+            "condition": weather.condition,
+            "high": today.high if today else None,
+            "low": today.low if today else None,
+            "precipitation": today.precipitation if today else None,
+            "forecast": [day.as_dict() for day in weather.days[1:]],
+            "weather_entity": self.coordinator.weather_entity,
         }

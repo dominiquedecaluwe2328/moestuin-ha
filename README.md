@@ -4,17 +4,21 @@
 
 Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, het lokale weer, een overzicht van wat er in je tuin staat, meldingen en tips. In natuurlijke kleuren en eenvoudig in gebruik.
 
-> **Status:** vroege versie (0.1). Nu beschikbaar: installatie met taal- en locatiekeuze en een ingebouwde lijst van ruim 40 groenten, kruiden en knollen met zaai-, plant- en oogstmaanden voor Nederland en België.
+> **Status:** vroege versie (0.2).
+
+## Wat zit erin
+
+- **Zaai- en oogstkalender** als Home Assistant-agenda, met per maand wat je binnen of buiten zaait, uitplant en oogst.
+- **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
+- **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
+- **Mijn moestuin**: een lijst waarin je een plant typt of kiest. Staat hij in de ingebouwde lijst van 44 gewassen, dan worden zon, water, grond, voeding en kalender meteen ingevuld. Zo niet, dan vult de AI die je in Home Assistant hebt ingesteld het aan. Er komt een foto bij van Wikipedia. Afvinken betekent geoogst.
+- **Pushmeldingen** naar bijvoorbeeld je telefoon: nachtvorst (met de planten die gevaar lopen), droogte en een maandoverzicht op de 1e.
+- Actie `moestuin.add_plant` om planten toe te voegen vanuit automatiseringen.
 
 ## Gepland
 
-- Zaai- en oogstkalender als Home Assistant-agenda
-- Overzicht: wat kan er deze maand gezaaid, geplant en geoogst worden
-- Lokaal weer van vandaag en de komende 5 dagen
-- "Mijn moestuin": gewassen toevoegen uit een lijst, aangevuld door AI (temperatuur, water, grond, voeding en een foto)
-- Pushmeldingen (nachtvorst, droogte, zaaimomenten)
+- Eigen dashboardkaart in natuurlijke kleuren
 - Tips & tricks
-- Eigen dashboardkaart
 
 ## Installatie
 
@@ -28,7 +32,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 
 Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest calendar, local weather, an overview of what grows in your garden, notifications and tips. Natural colours, easy to use.
 
-> **Status:** early version (0.1). Available now: setup with language and location, and a built-in list of 40+ vegetables, herbs and bulbs with sowing, planting and harvest months for the Netherlands and Belgium.
+> **Status:** early version (0.2). Includes a sowing and harvest calendar, "this month" sensors, local weather with frost and drought warnings, a "My garden" list filled in from a built-in list of 44 crops or by your Home Assistant AI, Wikipedia photos and push notifications. A dashboard card and tips are coming next.
 
 ### Installation
 
