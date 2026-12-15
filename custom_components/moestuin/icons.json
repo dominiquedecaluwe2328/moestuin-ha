@@ -8,6 +8,18 @@
     },
     "remove_log_entry": {
       "service": "mdi:notebook-remove"
+    },
+    "save_bed": {
+      "service": "mdi:texture-box"
+    },
+    "delete_bed": {
+      "service": "mdi:delete-outline"
+    },
+    "set_plan": {
+      "service": "mdi:ruler-square"
+    },
+    "move_plant": {
+      "service": "mdi:cursor-move"
     }
   }
 }

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import uuid
+
 import voluptuous as vol
 
 from homeassistant.const import Platform
@@ -13,6 +15,13 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ACTION,
+    ATTR_BED,
+    ATTR_BED_ID,
+    ATTR_LENGTH,
+    ATTR_NAME,
+    ATTR_WIDTH,
+    ATTR_X,
+    ATTR_Y,
     ATTR_CROP,
     ATTR_DATE,
     ATTR_ENTRY_ID,
@@ -24,8 +33,13 @@ from .const import (
     LOG_ACTIONS,
     SERVICE_ADD_PLANT,
     SERVICE_LOG_ACTION,
+    SERVICE_DELETE_BED,
+    SERVICE_MOVE_PLANT,
     SERVICE_REMOVE_LOG_ENTRY,
+    SERVICE_SAVE_BED,
+    SERVICE_SET_PLAN,
 )
+from .garden import Bed
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
@@ -50,6 +64,7 @@ ADD_PLANT_SCHEMA = vol.Schema(
         vol.Optional(ATTR_PLANTED_ON): cv.date,
         vol.Optional(ATTR_NOTES): cv.string,
         vol.Optional(ATTR_ACTION): vol.In(LOG_ACTIONS),
+        vol.Optional(ATTR_BED): cv.string,
     }
 )
 
@@ -59,8 +74,24 @@ LOG_ACTION_SCHEMA = vol.Schema(
         vol.Required(ATTR_ACTION): vol.In(LOG_ACTIONS),
         vol.Optional(ATTR_DATE): cv.date,
         vol.Optional(ATTR_NOTES): cv.string,
+        vol.Optional(ATTR_BED): cv.string,
     }
 )
+
+SIZE = vol.All(vol.Coerce(int), vol.Range(min=10, max=100000))
+SAVE_BED_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_BED_ID): cv.string,
+        vol.Optional(ATTR_NAME): cv.string,
+        vol.Optional(ATTR_X): vol.All(vol.Coerce(int), vol.Range(min=0, max=100000)),
+        vol.Optional(ATTR_Y): vol.All(vol.Coerce(int), vol.Range(min=0, max=100000)),
+        vol.Optional(ATTR_WIDTH): SIZE,
+        vol.Optional(ATTR_LENGTH): SIZE,
+    }
+)
+DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
+SET_PLAN_SCHEMA = vol.Schema({vol.Required(ATTR_WIDTH): SIZE, vol.Required(ATTR_LENGTH): SIZE})
+MOVE_PLANT_SCHEMA = vol.Schema({vol.Required(ATTR_PLANT): cv.string, vol.Optional(ATTR_BED): cv.string})
 
 REMOVE_LOG_ENTRY_SCHEMA = vol.Schema(
     {vol.Required(ATTR_PLANT): cv.string, vol.Required(ATTR_ENTRY_ID): cv.string}
@@ -87,6 +118,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_PLANTED_ON),
             call.data.get(ATTR_NOTES),
             call.data.get(ATTR_ACTION),
+            call.data.get(ATTR_BED),
         )
         return plant.as_attributes(data.language)
 
@@ -98,8 +130,38 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data[ATTR_ACTION],
             call.data.get(ATTR_DATE) or dt_util.now().date(),
             call.data.get(ATTR_NOTES),
+            call.data.get(ATTR_BED),
         )
         return {"plant": plant.as_attributes(data.language), "entry": entry}
+
+    async def save_bed(call: ServiceCall) -> ServiceResponse:
+        garden = loaded().garden
+        bed = garden.find_bed(call.data.get(ATTR_BED_ID))
+        if bed is None:
+            if call.data.get(ATTR_BED_ID):
+                raise ServiceValidationError(translation_domain=DOMAIN, translation_key="bed_not_found")
+            # New beds go below the others, so they never land on top of one.
+            y = max((b.y + b.length for b in garden.beds), default=0)
+            bed = Bed(id=uuid.uuid4().hex[:12], name=f"Bed {len(garden.beds) + 1}", y=y + 50 if garden.beds else 0)
+        for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH):
+            if key in call.data:
+                setattr(bed, key, call.data[key])
+        await garden.async_save_bed(bed)
+        return bed.as_attributes()
+
+    async def delete_bed(call: ServiceCall) -> None:
+        garden = loaded().garden
+        if (bed := garden.find_bed(call.data[ATTR_BED_ID])) is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="bed_not_found")
+        await garden.async_delete_bed(bed.id)
+
+    async def set_plan(call: ServiceCall) -> None:
+        await loaded().garden.async_set_plan(call.data[ATTR_WIDTH], call.data[ATTR_LENGTH])
+
+    async def move_plant(call: ServiceCall) -> ServiceResponse:
+        data = loaded()
+        plant = await data.async_move_plant(call.data[ATTR_PLANT], call.data.get(ATTR_BED))
+        return plant.as_attributes(data.language)
 
     async def remove_log_entry(call: ServiceCall) -> None:
         await loaded().async_remove_log_entry(call.data[ATTR_PLANT], call.data[ATTR_ENTRY_ID])
@@ -120,6 +182,16 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     hass.services.async_register(
         DOMAIN, SERVICE_REMOVE_LOG_ENTRY, remove_log_entry, schema=REMOVE_LOG_ENTRY_SCHEMA
+    )
+    hass.services.async_register(
+        DOMAIN, SERVICE_SAVE_BED, save_bed, schema=SAVE_BED_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
+    hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
+    hass.services.async_register(
+        DOMAIN, SERVICE_MOVE_PLANT, move_plant, schema=MOVE_PLANT_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
     )
     return True
 

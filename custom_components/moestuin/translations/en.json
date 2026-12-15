@@ -207,6 +207,12 @@
     },
     "entry_not_found": {
       "message": "This entry is not in the planting diary."
+    },
+    "bed_not_found": {
+      "message": "This bed is not on your garden plan."
+    },
+    "plant_not_found": {
+      "message": "This plant is not in your garden."
     }
   },
   "services": {
@@ -229,6 +235,10 @@
         "action": {
           "name": "What you did",
           "description": "Added to the planting diary on the date above."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
         }
       }
     },
@@ -251,6 +261,10 @@
         "notes": {
           "name": "Notes",
           "description": "For example which fertiliser or how much."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
         }
       }
     },
@@ -265,6 +279,74 @@
         "entry_id": {
           "name": "Entry",
           "description": "The id of the entry in the planting diary."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Save bed",
+      "description": "Adds a bed to your garden plan or changes it. Sizes in centimetres.",
+      "fields": {
+        "bed_id": {
+          "name": "Bed id",
+          "description": "Leave empty to create a new bed."
+        },
+        "name": {
+          "name": "Name",
+          "description": "For example Bed 1 or Greenhouse."
+        },
+        "x": {
+          "name": "From the left",
+          "description": "Distance from the left side of the garden in cm."
+        },
+        "y": {
+          "name": "From the top",
+          "description": "Distance from the top of the garden in cm."
+        },
+        "width": {
+          "name": "Width",
+          "description": "In centimetres."
+        },
+        "length": {
+          "name": "Length",
+          "description": "In centimetres."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Delete bed",
+      "description": "Removes a bed from the plan. Its plants stay in your garden.",
+      "fields": {
+        "bed_id": {
+          "name": "Bed id",
+          "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Set garden size",
+      "description": "How big your garden is, in centimetres.",
+      "fields": {
+        "width": {
+          "name": "Width",
+          "description": "In centimetres."
+        },
+        "length": {
+          "name": "Length",
+          "description": "In centimetres."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Move plant",
+      "description": "Puts a plant in a bed. Leave the bed empty to take it out of its bed.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
         }
       }
     }

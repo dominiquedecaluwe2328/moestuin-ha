@@ -71,3 +71,24 @@ ATTR_PLANT: Final = "plant"
 ATTR_ACTION: Final = "action"
 ATTR_DATE: Final = "date"
 ATTR_ENTRY_ID: Final = "entry_id"
+
+# Garden plan (beds). Sizes are in centimetres.
+DEFAULT_PLAN_WIDTH_CM: Final = 1000
+DEFAULT_PLAN_LENGTH_CM: Final = 600
+# Families that should not come back in the same bed within this many years.
+ROTATION_YEARS: Final = 3
+ROTATION_FAMILIES: Final = frozenset(
+    {"brassicaceae", "solanaceae", "apiaceae", "amaryllidaceae", "fabaceae",
+     "cucurbitaceae", "amaranthaceae", "asteraceae"}
+)
+SERVICE_SAVE_BED: Final = "save_bed"
+SERVICE_DELETE_BED: Final = "delete_bed"
+SERVICE_SET_PLAN: Final = "set_plan"
+SERVICE_MOVE_PLANT: Final = "move_plant"
+ATTR_BED: Final = "bed"
+ATTR_BED_ID: Final = "bed_id"
+ATTR_NAME: Final = "name"
+ATTR_X: Final = "x"
+ATTR_Y: Final = "y"
+ATTR_WIDTH: Final = "width"
+ATTR_LENGTH: Final = "length"
