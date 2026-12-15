@@ -16,6 +16,7 @@ from .const import ACTIONS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
+from .planning import bed_suggestions
 from .texts import MONTHS
 
 
@@ -134,8 +135,15 @@ class GardenSensor(MoestuinEntity, SensorEntity):
         super().__init__(entry, "garden")
 
     async def async_added_to_hass(self) -> None:
-        """Update whenever the garden changes."""
+        """Update whenever the garden changes, and at midnight for the suggestions."""
         self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
 
     @property
     def native_value(self) -> int:
@@ -147,6 +155,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
         """Return the plants with their details."""
         language = self.data.language
         garden = self.data.garden
+        today = dt_util.now().date()
 
         def rotation(plant: Any) -> list[dict[str, Any]]:
             year = plant.season_year
@@ -166,7 +175,10 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                 }
                 for plant in garden.plants
             ],
-            "beds": [bed.as_attributes() for bed in garden.beds],
+            "beds": [
+                {**bed.as_attributes(), **bed_suggestions(garden, self.data.crops, bed, today.year, today.month)}
+                for bed in garden.beds
+            ],
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }

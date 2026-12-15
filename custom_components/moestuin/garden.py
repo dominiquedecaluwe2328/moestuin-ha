@@ -77,9 +77,22 @@ class GardenPlant:
 
     # ---------- planting diary ----------
 
-    def add_log(self, action: str, day: date, note: str | None = None) -> dict[str, Any]:
+    def add_log(
+        self,
+        action: str,
+        day: date,
+        note: str | None = None,
+        amount: float | None = None,
+        unit: str | None = None,
+        photo: str | None = None,
+    ) -> dict[str, Any]:
         """Record something done with this plant."""
-        entry = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
+        entry: dict[str, Any] = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
+        if amount is not None:
+            entry["amount"] = amount
+            entry["unit"] = unit or "kg"
+        if photo:
+            entry["photo"] = photo
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
         if action not in (LOG_FERTILIZE, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
@@ -198,6 +211,9 @@ class GardenPlant:
             "family": self.family,
             "bed_id": self.bed_id,
             "year": self.season_year,
+            "own_photo": next(
+                (item["photo"] for item in reversed(self.log) if item.get("photo")), None
+            ),
         }
 
 

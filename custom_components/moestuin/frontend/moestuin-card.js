@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.9.0";
+const CARD_VERSION = "0.10.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "harvest"];
@@ -54,6 +54,17 @@ const I18N = {
     bed_enemy: (names) => `Slechte buur in dit bed: ${names}.`,
     take_out: "Uit bed halen",
     meters: "m",
+    next_title: "Wat kan hierna?",
+    next_hint: "Past nu in dit bed: geen familie van de vorige teelt en geen slechte buren.",
+    between_title: "Tussendoor",
+    between_hint: "Snelle gewassen die tussen de planten in dit bed passen.",
+    amount: "Hoeveel? (bij oogsten)",
+    units: { kg: "kg", g: "gram", pieces: "stuks", bunches: "bossen" },
+    photo: "Foto",
+    photo_added: "Foto toegevoegd",
+    harvest_title: (y) => `Oogst ${y}`,
+    harvest_total: (kg) => `In totaal ${kg} kg geoogst. Lekker!`,
+    harvest_empty: "Nog geen oogst vastgelegd. Kies Geoogst en vul in hoeveel, dan zie je hier je oogst groeien.",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -135,6 +146,17 @@ const I18N = {
     bed_enemy: (names) => `Bad neighbour in this bed: ${names}.`,
     take_out: "Take out of bed",
     meters: "m",
+    next_title: "What can go next?",
+    next_hint: "Fits this bed now: not the family of the previous crop and no bad neighbours.",
+    between_title: "In between",
+    between_hint: "Quick crops that fit between the plants in this bed.",
+    amount: "How much? (when harvesting)",
+    units: { kg: "kg", g: "grams", pieces: "pieces", bunches: "bunches" },
+    photo: "Photo",
+    photo_added: "Photo added",
+    harvest_title: (y) => `Harvest ${y}`,
+    harvest_total: (kg) => `${kg} kg harvested in total. Enjoy!`,
+    harvest_empty: "No harvest recorded yet. Choose Harvested and fill in how much to see your harvest grow here.",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -295,6 +317,10 @@ class MoestuinCard extends HTMLElement {
     this._logMessage = "";
     this._bedSel = null;
     this._bedAdd = "";
+    this._amount = "";
+    this._unit = "kg";
+    this._photoFile = null;
+    this._media = {};
   }
 
   static getStubConfig() {
@@ -600,13 +626,14 @@ class MoestuinCard extends HTMLElement {
       return { pct, left: p.days_to_harvest - days };
     };
     const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
+    const photoOf = (p) => this._mediaUrl(p.own_photo) || p.photo_url;
     const card = (p) => {
       const prog = p.harvested ? null : progress(p);
       const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
-        <div class="photo" style="${p.photo_url ? `background-image:url('${esc(p.photo_url)}')` : ""}">
-          ${p.photo_url ? "" : `<span class="big-emoji">${this._emoji(p)}</span>`}
+        <div class="photo" style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
+          ${photoOf(p) ? "" : `<span class="big-emoji">${this._emoji(p)}</span>`}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
@@ -669,6 +696,15 @@ class MoestuinCard extends HTMLElement {
           <input id="log-plant" list="log-list" placeholder="${esc(t.log_plant)}" value="${esc(this._logPlant)}">
           <datalist id="log-list">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
           <input id="log-date" type="date" value="${esc(this._logDate || today)}" max="${today}">
+        </div>
+        <div class="log-form extra">
+          <label class="amount">${esc(t.amount)}
+            <span><input id="log-amount" type="number" min="0" step="0.1" value="${esc(this._amount)}">
+            <select id="log-unit">${Object.entries(t.units).map(([k, v]) => `<option value="${k}" ${k === this._unit ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></span>
+          </label>
+          <label class="photo-btn ${this._photoFile ? "has" : ""}">📷 ${esc(this._photoFile ? t.photo_added : t.photo)}
+            <input id="log-photo" type="file" accept="image/*" capture="environment" hidden>
+          </label>
         </div>
         <div id="log-tip" class="tip-slot">${this._companionHtml(this._logPlant)}</div>
         <div class="log-buttons">${LOG_ACTIONS.map((a) => {
@@ -748,7 +784,34 @@ class MoestuinCard extends HTMLElement {
         ${feed.length ? `<div class="feed-list">${feedRows}</div>` : `<div class="muted small">${esc(t.feed_none)}</div>`}
       </section>`;
 
-    // 4. Diary, newest first, grouped by month.
+    // 4. Harvest of the year: totals per plant, with bars in kg.
+    const totals = {};
+    for (const p of plants) {
+      for (const e of p.log || []) {
+        if (e.action !== "harvest" || !e.amount || !inYear(e.date)) continue;
+        const key = p.name;
+        totals[key] = totals[key] || { plant: p, kg: 0, other: {} };
+        if (e.unit === "kg" || !e.unit) totals[key].kg += e.amount;
+        else if (e.unit === "g") totals[key].kg += e.amount / 1000;
+        else totals[key].other[e.unit] = (totals[key].other[e.unit] || 0) + e.amount;
+      }
+    }
+    const rowsH = Object.values(totals).sort((a, b) => b.kg - a.kg);
+    const maxKg = Math.max(0.001, ...rowsH.map((r) => r.kg));
+    const sumKg = rowsH.reduce((s, r) => s + r.kg, 0);
+    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(this._hass.locale?.language || this._lang);
+    const harvest = `
+      <section class="box">
+        <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
+        ${rowsH.length ? `${sumKg ? `<div class="harvest-total">${esc(t.harvest_total(fmt(sumKg)))}</div>` : ""}
+          <div class="h-list">${rowsH.map((r) => `<div class="h-row">
+            <span class="e">${this._emoji(r.plant)}</span><span class="h-name">${esc(r.plant.name)}</span>
+            <div class="h-bar"><i style="width:${Math.max(3, (r.kg / maxKg) * 100)}%"></i></div>
+            <span class="h-val">${r.kg ? `${fmt(r.kg)} kg` : ""}${Object.entries(r.other).map(([u, n]) => ` ${fmt(n)} ${esc(t.units[u] || u)}`).join("")}</span>
+          </div>`).join("")}</div>` : `<div class="muted small">${esc(t.harvest_empty)}</div>`}
+      </section>`;
+
+    // 5. Diary, newest first, grouped by month.
     const entries = plants
       .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
       .filter((e) => inYear(e.date))
@@ -762,7 +825,8 @@ class MoestuinCard extends HTMLElement {
       return `${head}<div class="d-row">
         <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
         <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
-        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "nl" ? "," : "."))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
         <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>`;
     }).join("");
@@ -772,7 +836,7 @@ class MoestuinCard extends HTMLElement {
         ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
       </section>`;
 
-    return `<div class="agenda">${form}${overview}${feeding}${diary}</div>`;
+    return `<div class="agenda">${form}${overview}${feeding}${harvest}${diary}</div>`;
   }
 
   _wireAgenda() {
@@ -784,6 +848,15 @@ class MoestuinCard extends HTMLElement {
       root.querySelector("#log-tip").innerHTML = this._companionHtml(plant.value);
     });
     day?.addEventListener("input", () => (this._logDate = day.value));
+    const amount = root.querySelector("#log-amount");
+    amount?.addEventListener("input", () => (this._amount = amount.value));
+    const unit = root.querySelector("#log-unit");
+    unit?.addEventListener("change", () => (this._unit = unit.value));
+    const photo = root.querySelector("#log-photo");
+    photo?.addEventListener("change", () => {
+      this._photoFile = photo.files?.[0] || null;
+      this._render();
+    });
     root.querySelectorAll("[data-log]").forEach((btn) =>
       btn.addEventListener("click", () => this._log(this._logPlant.trim(), btn.dataset.log, this._logDate || this._isoToday()))
     );
@@ -815,10 +888,22 @@ class MoestuinCard extends HTMLElement {
     this._busy = true;
     this._render();
     try {
-      const res = await this._hass.callService("moestuin", "log_action", { plant, action, date }, undefined, true, true);
+      const data = { plant, action, date };
+      if (!quiet) {
+        if (this._amount !== "" && Number(this._amount) > 0) {
+          data.amount = Number(this._amount);
+          data.unit = this._unit;
+        }
+        if (this._photoFile) data.photo = await this._uploadPhoto(this._photoFile);
+      }
+      const res = await this._hass.callService("moestuin", "log_action", data, undefined, true, true);
       const name = res?.response?.plant?.name || plant;
       this._logMessage = quiet ? "" : t.log_saved(t.log[action], name);
-      if (!quiet) this._logPlant = "";
+      if (!quiet) {
+        this._logPlant = "";
+        this._amount = "";
+        this._photoFile = null;
+      }
     } catch (err) {
       console.error("Moestuin: could not record", err);
       this._logMessage = String(err?.message || err);
@@ -827,6 +912,31 @@ class MoestuinCard extends HTMLElement {
       this._lastKey = null;
       this._render();
     }
+  }
+
+  // Turn a media-source id into a signed URL (cached); re-render once it is known.
+  _mediaUrl(id) {
+    if (!id) return null;
+    if (this._media[id] !== undefined) return this._media[id];
+    this._media[id] = null;
+    this._hass
+      .callWS({ type: "media_source/resolve_media", media_content_id: id })
+      .then((res) => {
+        this._media[id] = res.url;
+        this._lastKey = null;
+        this._render();
+      })
+      .catch(() => (this._media[id] = null));
+    return null;
+  }
+
+  async _uploadPhoto(file) {
+    const form = new FormData();
+    form.append("media_content_id", "media-source://media_source/local/moestuin");
+    form.append("file", file, file.name);
+    const resp = await this._hass.fetchWithAuth("/api/media_source/local_source/upload", { method: "POST", body: form });
+    if (!resp.ok) throw new Error(`Upload failed (${resp.status})`);
+    return (await resp.json()).media_content_id;
   }
 
   _plan() {
@@ -911,6 +1021,14 @@ class MoestuinCard extends HTMLElement {
           <button class="primary" id="bed-put" ${this._busy ? "disabled" : ""}>${esc(t.bed_put)}</button>
         </div>
         <div id="bed-tip" class="tip-slot">${this._bedTip(this._bedAdd)}</div>
+        ${[["next_crops", "🔁", t.next_title, t.next_hint], ["between_crops", "🌱", t.between_title, t.between_hint]]
+          .filter(([key]) => (sel[key] || []).length)
+          .map(([key, icon, title, hint]) => `<div class="suggest">
+            <div class="box-title small-title">${icon} ${esc(title)}</div>
+            <div class="muted small">${esc(hint)}</div>
+            <div class="chips">${sel[key].map((id) => this._cropById(id)).filter(Boolean)
+              .map((c) => `<button class="chip as-btn" data-suggest="${esc(c.name)}"><span class="e">${this._emoji(c)}</span>${esc(c.name)}</button>`).join("")}</div>
+          </div>`).join("")}
         ${free.length ? `<div class="muted small">${esc(t.no_bed)}:</div><div class="chips">${free.map((p) => `<button class="chip as-btn" data-tobed="${esc(p.uid)}"><span class="e">${this._emoji(p)}</span>${esc(p.name)} ＋</button>`).join("")}</div>` : ""}
       </section>`;
     }
@@ -1044,6 +1162,15 @@ class MoestuinCard extends HTMLElement {
     root.querySelector("#bed-put")?.addEventListener("click", put);
     add?.addEventListener("keydown", (ev) => ev.key === "Enter" && put());
     root.querySelectorAll("[data-tobed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.tobed, bed: sel })));
+    root.querySelectorAll("[data-suggest]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        this._bedAdd = btn.dataset.suggest;
+        const field = root.querySelector("#bed-add");
+        field.value = this._bedAdd;
+        root.querySelector("#bed-tip").innerHTML = this._bedTip(this._bedAdd);
+        field.focus();
+      })
+    );
     root.querySelectorAll("[data-unbed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.unbed })));
   }
 
@@ -1333,6 +1460,26 @@ const STYLES = `
   .bed-row .e { font-size: 1.3rem; }
   .add.flat { box-shadow: none; background: var(--mt-bg); margin: 0; }
   .chip.as-btn { border: none; font: inherit; font-size: 0.86rem; cursor: pointer; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
+
+  /* Harvest, photos, suggestions */
+  .log-form.extra { align-items: flex-end; }
+  .log-form .amount { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
+  .log-form .amount span { display: flex; gap: 6px; }
+  #log-amount { width: 80px; }
+  #log-unit { font: inherit; padding: 8px; border-radius: 12px; border: 1px solid rgba(120,130,100,0.3); background: var(--mt-bg); color: var(--mt-text); }
+  .photo-btn { cursor: pointer; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--mt-bg); border: 1px dashed rgba(120,130,100,0.5); }
+  .photo-btn.has { background: var(--mt-leaf-soft); color: var(--mt-green-dark); border-style: solid; }
+  .d-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+  .harvest-total { font-weight: 800; color: var(--mt-green-dark); margin-bottom: 8px; }
+  .dark .harvest-total { color: var(--mt-green); }
+  .h-list { display: flex; flex-direction: column; gap: 6px; }
+  .h-row { display: grid; grid-template-columns: 26px minmax(70px, 120px) 1fr auto; align-items: center; gap: 8px; }
+  .h-row .e { font-size: 1.2rem; }
+  .h-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .h-bar { height: 12px; border-radius: 999px; background: #f8dde7; overflow: hidden; }
+  .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
+  .h-val { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+  .suggest { display: flex; flex-direction: column; gap: 6px; }
 
   /* Planting diary */
   .agenda { display: flex; flex-direction: column; gap: 14px; }

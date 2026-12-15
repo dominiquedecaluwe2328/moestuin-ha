@@ -125,6 +125,9 @@ class MoestuinData:
         day: date,
         note: str | None = None,
         bed: str | None = None,
+        amount: float | None = None,
+        unit: str | None = None,
+        photo: str | None = None,
     ) -> tuple[GardenPlant, dict[str, object]]:
         """Record an action in the planting diary. Unknown plants are added first."""
         plant = self.garden.find(plant_ref)
@@ -132,7 +135,7 @@ class MoestuinData:
             plant = await self.async_add_plant(hass, plant_ref, bed=bed)
         elif bed:
             plant.bed_id = self._bed_id(bed)
-        entry = plant.add_log(action, day, note)
+        entry = plant.add_log(action, day, note, amount, unit, photo)
         await self.garden.async_update(plant)
         return plant, entry
 
