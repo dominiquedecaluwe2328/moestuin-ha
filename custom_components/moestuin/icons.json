@@ -1,0 +1,7 @@
+{
+  "services": {
+    "add_plant": {
+      "service": "mdi:sprout"
+    }
+  }
+}

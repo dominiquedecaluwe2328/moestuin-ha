@@ -1,0 +1,93 @@
+"""Push notifications: frost, dry weather and the monthly overview."""
+
+from __future__ import annotations
+
+from datetime import datetime, time
+import logging
+
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.event import async_track_time_change
+from homeassistant.util import dt as dt_util
+
+from .binary_sensor import frost_risk
+from .const import (
+    CONF_NOTIFY_FROST,
+    CONF_NOTIFY_MONTHLY,
+    CONF_NOTIFY_SERVICE,
+    CONF_NOTIFY_TIME,
+    CONF_NOTIFY_WATER,
+    DEFAULT_NOTIFY_TIME,
+)
+from .data import MoestuinConfigEntry, MoestuinData
+from .texts import MONTHS, text
+
+_LOGGER = logging.getLogger(__name__)
+
+
+def build_messages(data: MoestuinData, now: datetime) -> list[str]:
+    """Return the notifications that are due at this moment."""
+    language = data.language
+    messages: list[str] = []
+    weather = data.weather.data
+
+    if data.option(CONF_NOTIFY_FROST, True) and weather:
+        risky, info = frost_risk(data)
+        if risky:
+            day = datetime.fromisoformat(info["date"]).date()
+            day_text = f"{day.day} {MONTHS[language][day.month - 1]}"
+            temp = f"{info['lowest_temperature']:g}"
+            if info["plants_at_risk"]:
+                messages.append(
+                    text(language, "notify.frost", temp=temp, day=day_text,
+                         crops=", ".join(info["plants_at_risk"]))
+                )
+            else:
+                messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
+
+    if data.option(CONF_NOTIFY_WATER, True) and weather and weather.is_dry and data.garden.growing:
+        messages.append(text(language, "notify.water"))
+
+    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
+        lines = []
+        for action, crops in data.crops.for_month(now.month).items():
+            names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
+            lines.append(f"{text(language, action)}: {names}.")
+        messages.append(text(language, "notify.monthly", lines=" ".join(lines)))
+
+    return messages
+
+
+async def async_send(hass: HomeAssistant, data: MoestuinData, message: str) -> None:
+    """Send one notification with the configured notify action."""
+    service = data.option(CONF_NOTIFY_SERVICE)
+    if not service:
+        return
+    domain, _, name = str(service).partition(".")
+    try:
+        await hass.services.async_call(
+            domain,
+            name,
+            {"title": text(data.language, "notify.title"), "message": message},
+            blocking=True,
+        )
+    except HomeAssistantError as err:
+        _LOGGER.warning("Could not send garden notification with %s: %s", service, err)
+
+
+@callback
+def async_setup_notifications(hass: HomeAssistant, entry: MoestuinConfigEntry) -> None:
+    """Check once a day, at the chosen time, which notifications to send."""
+    data = entry.runtime_data
+    if not data.option(CONF_NOTIFY_SERVICE):
+        return
+    at = time.fromisoformat(str(data.option(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)))
+
+    async def _daily(now: datetime) -> None:
+        await data.weather.async_request_refresh()
+        for message in build_messages(data, dt_util.as_local(now)):
+            await async_send(hass, data, message)
+
+    entry.async_on_unload(
+        async_track_time_change(hass, _daily, hour=at.hour, minute=at.minute, second=0)
+    )

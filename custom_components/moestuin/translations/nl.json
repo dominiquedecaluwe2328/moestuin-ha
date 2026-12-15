@@ -6,14 +6,47 @@
     "step": {
       "user": {
         "title": "Stel je moestuin in",
-        "description": "Kies de taal voor gewasnamen en tips, en waar je moestuin ligt. De locatie wordt gebruikt voor het lokale weer.",
+        "description": "Kies je taal, de locatie van je moestuin en de weerbron. Meldingen en AI kun je later ook nog instellen.",
         "data": {
           "language": "Taal",
-          "location": "Locatie van de moestuin"
+          "location": "Locatie van de moestuin",
+          "weather_entity": "Weerbron",
+          "ai_task_entity": "AI voor plantgegevens",
+          "notify_service": "Meldingen sturen naar",
+          "notify_frost": "Melding bij nachtvorst",
+          "notify_water": "Melding bij droogte",
+          "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_time": "Tijdstip van meldingen"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
-          "location": "Standaard de thuislocatie van Home Assistant."
+          "location": "Standaard de thuislocatie van Home Assistant.",
+          "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
+          "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
+          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Moestuin-instellingen",
+        "data": {
+          "language": "Taal",
+          "weather_entity": "Weerbron",
+          "ai_task_entity": "AI voor plantgegevens",
+          "notify_service": "Meldingen sturen naar",
+          "notify_frost": "Melding bij nachtvorst",
+          "notify_water": "Melding bij droogte",
+          "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_time": "Tijdstip van meldingen"
+        },
+        "data_description": {
+          "language": "Taal voor gewasnamen, tips en meldingen.",
+          "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
+          "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
+          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit."
         }
       }
     }
@@ -24,12 +57,121 @@
         "nl": "Nederlands",
         "en": "English"
       }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Tomaat",
+        "cucumber": "Komkommer",
+        "courgette": "Courgette",
+        "pumpkin": "Pompoen",
+        "bell_pepper": "Paprika",
+        "chili_pepper": "Chilipeper",
+        "eggplant": "Aubergine",
+        "lettuce": "Sla",
+        "endive": "Andijvie",
+        "spinach": "Spinazie",
+        "rocket": "Rucola",
+        "lambs_lettuce": "Veldsla",
+        "swiss_chard": "Snijbiet",
+        "kale": "Boerenkool",
+        "brussels_sprouts": "Spruitkool",
+        "broccoli": "Broccoli",
+        "cauliflower": "Bloemkool",
+        "cabbage": "Sluitkool",
+        "kohlrabi": "Koolrabi",
+        "radish": "Radijs",
+        "carrot": "Wortel",
+        "beetroot": "Rode biet",
+        "parsnip": "Pastinaak",
+        "celeriac": "Knolselderij",
+        "leek": "Prei",
+        "onion": "Ui (plantuitjes)",
+        "shallot": "Sjalot",
+        "garlic": "Knoflook",
+        "potato": "Aardappel",
+        "pea": "Doperwt",
+        "snow_pea": "Peul",
+        "broad_bean": "Tuinboon",
+        "green_bean": "Sperzieboon",
+        "runner_bean": "Snijboon / stokboon",
+        "sweet_corn": "Suikermais",
+        "strawberry": "Aardbei",
+        "rhubarb": "Rabarber",
+        "asparagus": "Asperge",
+        "basil": "Basilicum",
+        "parsley": "Peterselie",
+        "chives": "Bieslook",
+        "dill": "Dille",
+        "coriander": "Koriander",
+        "thyme": "Tijm"
+      }
     }
   },
   "entity": {
     "sensor": {
       "crop_database": {
         "name": "Gewassendatabase"
+      },
+      "garden": {
+        "name": "Mijn moestuin"
+      },
+      "weather_today": {
+        "name": "Weer vandaag"
+      },
+      "this_month_sow_indoors": {
+        "name": "Deze maand binnen zaaien"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Deze maand buiten zaaien"
+      },
+      "this_month_plant_out": {
+        "name": "Deze maand uitplanten"
+      },
+      "this_month_harvest": {
+        "name": "Deze maand oogsten"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Nachtvorst"
+      },
+      "water_warning": {
+        "name": "Water geven"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Zaai- en oogstkalender"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "Mijn moestuin"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Moestuin is niet ingesteld."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Plant toevoegen",
+      "description": "Voegt een plant toe aan je moestuin. Staat hij niet in de lijst, dan vult AI de gegevens aan.",
+      "fields": {
+        "crop": {
+          "name": "Gewas",
+          "description": "Kies uit de lijst of typ een eigen naam."
+        },
+        "planted_on": {
+          "name": "Geplant of gezaaid op",
+          "description": "Datum waarop je hebt gezaaid of geplant."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Bijvoorbeeld het ras of de plek in de tuin."
+        }
       }
     }
   }

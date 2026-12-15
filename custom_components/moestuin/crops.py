@@ -89,6 +89,16 @@ class CropDatabase:
         """Return one crop by id."""
         return self._crops.get(crop_id)
 
+    def find(self, name: str) -> Crop | None:
+        """Find a crop by id or by its name in any language (case-insensitive)."""
+        wanted = name.strip().casefold()
+        if crop := self._crops.get(wanted):
+            return crop
+        for crop in self._crops.values():
+            if any(wanted == value.casefold() for value in crop.names.values()):
+                return crop
+        return None
+
     def for_month(self, month: int) -> dict[str, list[Crop]]:
         """Return, per garden action, the crops that fit the given month."""
         if not 1 <= month <= 12:
