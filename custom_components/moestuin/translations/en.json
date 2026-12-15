@@ -16,14 +16,16 @@
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st",
-          "notify_time": "Time for notifications"
+          "notify_time": "Time for notifications",
+          "shop_links": "Show seed shop links"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
           "location": "Defaults to your Home Assistant home location.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
-          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off."
+          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
+          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you."
         }
       }
     }
@@ -40,13 +42,15 @@
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st",
-          "notify_time": "Time for notifications"
+          "notify_time": "Time for notifications",
+          "shop_links": "Show seed shop links"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
-          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off."
+          "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
+          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you."
         }
       }
     }

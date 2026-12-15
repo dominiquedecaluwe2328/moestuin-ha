@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.3.0";
+const CARD_VERSION = "0.4.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 
@@ -41,6 +41,7 @@ const I18N = {
     days: ["zo", "ma", "di", "wo", "do", "vr", "za"],
     water_label: "Water",
     sun_label: "Zon",
+    buy: "Zaden kopen",
   },
   en: {
     title: "Vegetable garden",
@@ -75,6 +76,7 @@ const I18N = {
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     water_label: "Water",
     sun_label: "Sun",
+    buy: "Buy seeds",
   },
 };
 
@@ -320,6 +322,17 @@ class MoestuinCard extends HTMLElement {
 
   _render_month() {
     const t = this._t;
+    const shop = {};
+    for (const crop of this._state("crop_database")?.attributes.crops || []) {
+      if (crop.shop_url) shop[crop.name] = crop.shop_url;
+    }
+    const tag = (name, mine, action) => {
+      const cls = `tag ${mine ? "mine" : ""}`;
+      const title = mine ? esc(t.yours) : "";
+      return action.startsWith("sow") && shop[name]
+        ? `<a class="${cls}" href="${esc(shop[name])}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${esc(name)}</a>`
+        : `<span class="${cls}" title="${title}">${esc(name)}</span>`;
+    };
     return `<div class="month-grid">${ACTIONS.map((action) => {
       const state = this._state(`this_month_${action}`);
       const crops = state?.attributes.crops || [];
@@ -327,7 +340,7 @@ class MoestuinCard extends HTMLElement {
       return `<section class="group">
         <h3><ha-icon icon="${ACTION_ICONS[action]}"></ha-icon>${esc(t[action])}<span class="count">${crops.length}</span></h3>
         <div class="tags">${crops.length
-          ? crops.map((name) => `<span class="tag ${mine.has(name) ? "mine" : ""}" title="${mine.has(name) ? esc(t.yours) : ""}">${esc(name)}</span>`).join("")
+          ? crops.map((name) => tag(name, mine.has(name), action)).join("")
           : `<span class="muted">${esc(t.nothing)}</span>`}</div>
       </section>`;
     }).join("")}</div>`;
@@ -358,6 +371,7 @@ class MoestuinCard extends HTMLElement {
           </div>
         </div>
         <div class="actions">
+          ${p.shop_url ? `<a class="icon" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}"><ha-icon icon="mdi:cart-outline"></ha-icon></a>` : ""}
           ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="icon" data-harvest="${esc(p.uid)}" title="${esc(t.mark_harvested)}"><ha-icon icon="mdi:basket-check-outline"></ha-icon></button>`}
           <button class="icon" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
         </div>
@@ -548,6 +562,10 @@ const STYLES = `
   .facts span { display: inline-flex; align-items: center; gap: 3px; }
   .facts ha-icon { --mdc-icon-size: 15px; color: var(--mt-leaf); }
   .actions { display: flex; align-items: center; gap: 2px; }
+  a.tag { color: inherit; text-decoration: none; }
+  a.tag:hover { border-color: var(--mt-leaf); }
+  a.icon { color: var(--mt-muted); padding: 6px; border-radius: 8px; display: inline-flex; }
+  a.icon:hover { background: var(--mt-leaf-soft); color: var(--mt-green); }
   button.icon { border: none; background: transparent; color: var(--mt-muted); cursor: pointer; padding: 6px; border-radius: 8px; }
   button.icon:hover { background: var(--mt-leaf-soft); color: var(--mt-green); }
 

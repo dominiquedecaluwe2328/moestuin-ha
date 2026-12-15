@@ -14,6 +14,7 @@ CONF_NOTIFY_FROST: Final = "notify_frost"
 CONF_NOTIFY_WATER: Final = "notify_water"
 CONF_NOTIFY_MONTHLY: Final = "notify_monthly"
 CONF_NOTIFY_TIME: Final = "notify_time"
+CONF_SHOP_LINKS: Final = "shop_links"
 
 LANGUAGES: Final = ["nl", "en"]
 DEFAULT_LANGUAGE: Final = "nl"

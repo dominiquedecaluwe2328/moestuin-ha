@@ -16,14 +16,16 @@
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand",
-          "notify_time": "Tijdstip van meldingen"
+          "notify_time": "Tijdstip van meldingen",
+          "shop_links": "Links naar zadenwinkel tonen"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
           "location": "Standaard de thuislocatie van Home Assistant.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
-          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit."
+          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou."
         }
       }
     }
@@ -40,13 +42,15 @@
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand",
-          "notify_time": "Tijdstip van meldingen"
+          "notify_time": "Tijdstip van meldingen",
+          "shop_links": "Links naar zadenwinkel tonen"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
-          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit."
+          "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou."
         }
       }
     }
