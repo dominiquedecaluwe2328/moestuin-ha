@@ -19,7 +19,7 @@ CONF_SHARE_PLANTS: Final = "share_new_plants"
 
 # Where shared new plants go (see docs/plant-inbox.md). Empty until the inbox is online;
 # the option to share is only shown when this is set.
-SHARE_URL: Final = ""
+SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 
