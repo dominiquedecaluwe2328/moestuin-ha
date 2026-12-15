@@ -94,6 +94,7 @@ class GardenPlant:
             },
             "min_temp_c": self.min_temp_c,
             "spacing_cm": self.details.get("spacing_cm"),
+            "days_to_harvest": self.details.get("days_to_harvest"),
             "months": {action: self.details.get(action, []) for action in ACTIONS},
         }
 
@@ -107,6 +108,7 @@ def crop_details(crop: Crop) -> dict[str, Any]:
         "soil": crop.soil,
         "min_temp_c": crop.min_temp_c,
         "spacing_cm": crop.spacing_cm,
+        "days_to_harvest": crop.days_to_harvest,
         **{action: list(crop.months(action)) for action in ACTIONS},
     }
 
