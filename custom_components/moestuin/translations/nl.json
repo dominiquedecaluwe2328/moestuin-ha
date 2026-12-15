@@ -149,6 +149,7 @@
         "set_out": "Gepoot",
         "fertilize": "Bemest",
         "water": "Water gegeven",
+        "problem": "Probleem gezien",
         "harvest": "Geoogst"
       }
     },
@@ -186,6 +187,9 @@
       },
       "seeds": {
         "name": "Zadenvoorraad"
+      },
+      "pests": {
+        "name": "Plagen en ziektes deze maand"
       },
       "tip": {
         "name": "Tip van de dag"
@@ -225,6 +229,9 @@
     },
     "seed_needs_crop": {
       "message": "Vul in van welk gewas het zaad is."
+    },
+    "ai_failed": {
+      "message": "De AI kon de foto niet beoordelen: {error}"
     },
     "plant_not_found": {
       "message": "Deze plant staat niet in je moestuin."
@@ -380,6 +387,24 @@
         "bed_id": {
           "name": "Bed-id",
           "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Probleem herkennen",
+      "description": "Laat de AI van Home Assistant een foto van een plant bekijken: welke plaag of ziekte, met natuurlijke oplossingen.",
+      "fields": {
+        "photo": {
+          "name": "Foto",
+          "description": "Foto uit Media (media-source://...)."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant in je moestuin, bijvoorbeeld Tomaat."
+        },
+        "log": {
+          "name": "In plantagenda zetten",
+          "description": "Zet het gevonden probleem met de foto in de plantagenda."
         }
       }
     },

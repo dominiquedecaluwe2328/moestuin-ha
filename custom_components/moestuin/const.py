@@ -50,6 +50,7 @@ ATTR_NOTES: Final = "notes"
 LOG_SET_OUT: Final = "set_out"  # potatoes, onion sets, garlic ("poten")
 LOG_FERTILIZE: Final = "fertilize"
 LOG_WATER: Final = "water"
+LOG_PROBLEM: Final = "problem"
 LOG_ACTIONS: Final = [
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
@@ -57,6 +58,7 @@ LOG_ACTIONS: Final = [
     LOG_SET_OUT,
     LOG_FERTILIZE,
     LOG_WATER,
+    LOG_PROBLEM,
     ACTION_HARVEST,
 ]
 # Actions after which a plant is in the ground and can be fed.
@@ -114,3 +116,6 @@ ATTR_MOISTURE_ENTITY: Final = "moisture_entity"
 ATTR_MOISTURE_MIN: Final = "moisture_min"
 ATTR_VALVE_ENTITY: Final = "valve_entity"
 ATTR_WATER_MINUTES: Final = "water_minutes"
+
+SERVICE_IDENTIFY_PROBLEM: Final = "identify_problem"
+ATTR_LOG: Final = "log"

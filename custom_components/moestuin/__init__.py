@@ -10,7 +10,7 @@ import voluptuous as vol
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.event import async_call_later, async_track_time_change
 from homeassistant.helpers.typing import ConfigType
@@ -18,6 +18,10 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ACTION,
+    ATTR_LOG,
+    CONF_AI_TASK_ENTITY,
+    LOG_PROBLEM,
+    SERVICE_IDENTIFY_PROBLEM,
     ATTR_MINUTES,
     ATTR_MOISTURE_ENTITY,
     ATTR_MOISTURE_MIN,
@@ -60,6 +64,7 @@ from .const import (
     SERVICE_SET_PLAN,
 )
 from .garden import Bed
+from .pests import Pests, async_identify
 from .seeds import Seed
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
@@ -122,6 +127,13 @@ WATER_BED_SCHEMA = vol.Schema(
         vol.Required(ATTR_BED): cv.string,
         vol.Optional(ATTR_MINUTES): vol.All(vol.Coerce(int), vol.Range(min=1, max=240)),
         vol.Optional(ATTR_DATE): cv.date,
+    }
+)
+IDENTIFY_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_PHOTO): vol.All(cv.string, vol.Match(r"^media-source://")),
+        vol.Optional(ATTR_PLANT): cv.string,
+        vol.Optional(ATTR_LOG, default=False): cv.boolean,
     }
 )
 DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
@@ -217,6 +229,25 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         await garden.async_save_bed(bed)
         return {"bed": bed.name, "last_watered": bed.last_watered, "valve": ran_valve, "minutes": minutes if ran_valve else None}
 
+    async def identify_problem(call: ServiceCall) -> ServiceResponse:
+        """Let AI look at a photo of a plant and suggest natural remedies."""
+        data = loaded()
+        plant = data.garden.find(call.data[ATTR_PLANT]) if call.data.get(ATTR_PLANT) else None
+        name = plant.name if plant else call.data.get(ATTR_PLANT)
+        try:
+            result = await async_identify(
+                hass, data.pests, call.data[ATTR_PHOTO], name, data.language,
+                data.option(CONF_AI_TASK_ENTITY),  # type: ignore[arg-type]
+            )
+        except HomeAssistantError as err:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="ai_failed", translation_placeholders={"error": str(err)}
+            ) from err
+        if call.data[ATTR_LOG] and plant is not None and result["match"] != "healthy":
+            plant.add_log(LOG_PROBLEM, dt_util.now().date(), result["problem"], photo=call.data[ATTR_PHOTO])
+            await data.garden.async_update(plant)
+        return result
+
     async def delete_bed(call: ServiceCall) -> None:
         garden = loaded().garden
         if (bed := garden.find_bed(call.data[ATTR_BED_ID])) is None:
@@ -281,6 +312,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
     hass.services.async_register(
+        DOMAIN, SERVICE_IDENTIFY_PROBLEM, identify_problem, schema=IDENTIFY_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
         DOMAIN, SERVICE_WATER_BED, water_bed, schema=WATER_BED_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
@@ -302,11 +337,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     crops = await hass.async_add_executor_job(CropDatabase.load)
     tips = await hass.async_add_executor_job(Tips.load)
     shop = await hass.async_add_executor_job(Shop.load)
+    pests = await hass.async_add_executor_job(Pests.load)
     garden = Garden(hass)
     await garden.async_load(crops)
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
-        crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry
+        crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests
     )
     # The integration also works without weather, so don't block setup on it.
     await weather.async_refresh()

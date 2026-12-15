@@ -6,14 +6,14 @@
 const CARD_VERSION = "0.11.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
-const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "harvest"];
+const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", calendar: "Kalender" },
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", harvest: "Geoogst" },
-    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", harvest: "Geoogst" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
+    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
     log_title: "Wat heb je gedaan?",
     log_plant: "Welke plant? Bijv. Tomaat",
     log_saved: (a, p) => `Vastgelegd: ${p} ${a.toLowerCase()}. Goed bezig!`,
@@ -96,6 +96,21 @@ const I18N = {
     moisture: "Bodemvochtsensor",
     valve: "Slimme kraan",
     optional: "optioneel",
+    health_check: "Wat is er met mijn plant?",
+    health_hint: "Maak een foto van het blad of de vrucht. De AI van Home Assistant kijkt mee en geeft natuurlijke oplossingen.",
+    health_go: "Laat AI kijken",
+    health_busy: "AI kijkt…",
+    health_need_photo: "Kies eerst een foto.",
+    health_healthy: "Je plant ziet er gezond uit! 💚",
+    confidence: { low: "niet zeker", medium: "redelijk zeker", high: "zeker" },
+    remedies: "Natuurlijke oplossingen",
+    health_log: "In logboek zetten",
+    health_logged: "Staat in je logboek.",
+    watch_title: "Let op deze maand",
+    watch_none: "Geen bekende plagen of ziektes voor je planten deze maand. Mooi!",
+    watch_on: (p) => `Bij: ${p}`,
+    kinds: { pest: "plaag", disease: "ziekte", disorder: "groeiprobleem" },
+    symptoms: "Wat zie je",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -134,9 +149,9 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", calendar: "Calendar" },
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", harvest: "Harvested" },
-    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", harvest: "Harvested" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
+    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
     log_title: "What did you do?",
     log_plant: "Which plant? E.g. Tomato",
     log_saved: (a, p) => `Saved: ${p} ${a.toLowerCase()}. Well done!`,
@@ -219,6 +234,21 @@ const I18N = {
     moisture: "Soil moisture sensor",
     valve: "Smart valve",
     optional: "optional",
+    health_check: "What's wrong with my plant?",
+    health_hint: "Take a photo of the leaf or fruit. Home Assistant's AI takes a look and suggests natural remedies.",
+    health_go: "Let AI look",
+    health_busy: "AI is looking…",
+    health_need_photo: "Choose a photo first.",
+    health_healthy: "Your plant looks healthy! 💚",
+    confidence: { low: "not sure", medium: "fairly sure", high: "sure" },
+    remedies: "Natural remedies",
+    health_log: "Add to diary",
+    health_logged: "Added to your diary.",
+    watch_title: "Watch out this month",
+    watch_none: "No known pests or diseases for your plants this month. Nice!",
+    watch_on: (p) => `On: ${p}`,
+    kinds: { pest: "pest", disease: "disease", disorder: "growing problem" },
+    symptoms: "What you see",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -264,6 +294,7 @@ const TAB_ICONS = {
   agenda: "mdi:notebook-edit",
   plan: "mdi:floor-plan",
   seeds: "mdi:seed-outline",
+  health: "mdi:bug-check-outline",
   calendar: "mdi:calendar-month",
 };
 
@@ -281,6 +312,7 @@ const LOG_STYLE = {
   set_out: { icon: "mdi:tray-arrow-down", color: "#8a5a3c", soft: "#efe1d5" },
   fertilize: { icon: "mdi:sack", color: "#2f8f8a", soft: "#d4efed" },
   water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
+  problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
 };
 
 const CROP_EMOJI = {
@@ -362,6 +394,7 @@ const KEYS = [
   "this_month_plant_out",
   "this_month_harvest",
   "seeds",
+  "pests",
 ];
 
 const esc = (value) =>
@@ -386,6 +419,10 @@ class MoestuinCard extends HTMLElement {
     this._unit = "kg";
     this._photoFile = null;
     this._media = {};
+    this._hPlant = "";
+    this._hFile = null;
+    this._hResult = null;
+    this._hMsg = "";
   }
 
   static getStubConfig() {
@@ -393,7 +430,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "seeds", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -557,6 +594,7 @@ class MoestuinCard extends HTMLElement {
     this._wireAgenda();
     this._wirePlan();
     this._wireSeeds();
+    this._wireHealth();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -1323,6 +1361,94 @@ class MoestuinCard extends HTMLElement {
     );
   }
 
+  _render_health() {
+    const t = this._t;
+    const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
+    const active = this._state("pests")?.attributes.active || [];
+    const r = this._hResult;
+    const result = !r ? "" : r.match === "healthy"
+      ? `<div class="nb-alert good">${esc(t.health_healthy)}</div>`
+      : `<div class="h-result">
+          <div class="h-head"><span class="h-emoji">${esc(r.known?.emoji || "🔎")}</span><b>${esc(r.problem)}</b>
+            <span class="due ${r.confidence === "high" ? "" : "soon"}">${esc(t.confidence[r.confidence] || r.confidence)}</span></div>
+          ${r.explanation ? `<div>${esc(r.explanation)}</div>` : ""}
+          ${r.remedies?.length ? `<div class="box-title small-title">🌿 ${esc(t.remedies)}</div><ul class="remedies">${r.remedies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${this._hPlant ? `<button class="pill" id="h-log"><ha-icon icon="mdi:notebook-plus"></ha-icon>${esc(t.health_log)}</button>` : ""}
+        </div>`;
+    const watch = active.map((x) => `<details class="pest">
+        <summary><span class="h-emoji">${esc(x.emoji)}</span><b>${esc(x.name)}</b>
+          <span class="kind ${x.kind}">${esc(t.kinds[x.kind] || x.kind)}</span>
+          <span class="muted small">${esc(t.watch_on((x.plants || []).join(", ")))}</span></summary>
+        <div class="muted small"><b>${esc(t.symptoms)}:</b> ${esc(x.symptoms)}</div>
+        <ul class="remedies">${(x.remedies || []).map((y) => `<li>${esc(y)}</li>`).join("")}</ul>
+      </details>`).join("");
+    return `<div class="agenda">
+      <section class="box">
+        <div class="box-title">🔎 ${esc(t.health_check)}</div>
+        <div class="muted small" style="margin-bottom:8px">${esc(t.health_hint)}</div>
+        <div class="log-form">
+          <input id="h-plant" list="h-list" placeholder="${esc(t.log_plant)}" value="${esc(this._hPlant)}">
+          <datalist id="h-list">${plants.map((p) => `<option value="${esc(p.name)}"></option>`).join("")}</datalist>
+          <label class="photo-btn ${this._hFile ? "has" : ""}">📷 ${esc(this._hFile ? t.photo_added : t.photo)}
+            <input id="h-photo" type="file" accept="image/*" capture="environment" hidden></label>
+          <button class="primary" id="h-go" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.health_busy : t.health_go)}</button>
+        </div>
+        ${this._hMsg ? `<div class="log-msg">${esc(this._hMsg)}</div>` : ""}
+        ${result}
+      </section>
+      <section class="box">
+        <div class="box-title">🐛 ${esc(t.watch_title)}</div>
+        ${active.length ? `<div class="pest-list">${watch}</div>` : `<div class="muted small">${esc(t.watch_none)}</div>`}
+      </section>
+    </div>`;
+  }
+
+  _wireHealth() {
+    const root = this.shadowRoot;
+    const go = root.querySelector("#h-go");
+    if (!go) return;
+    const plant = root.querySelector("#h-plant");
+    plant.addEventListener("input", () => (this._hPlant = plant.value));
+    const photo = root.querySelector("#h-photo");
+    photo.addEventListener("change", () => {
+      this._hFile = photo.files?.[0] || null;
+      this._render();
+    });
+    go.addEventListener("click", async () => {
+      const t = this._t;
+      if (!this._hFile) {
+        this._hMsg = t.health_need_photo;
+        this._render();
+        return;
+      }
+      this._busy = true;
+      this._hMsg = "";
+      this._hResult = null;
+      this._render();
+      try {
+        this._hPhotoId = await this._uploadPhoto(this._hFile);
+        const data = { photo: this._hPhotoId };
+        if (this._hPlant.trim()) data.plant = this._hPlant.trim();
+        const res = await this._hass.callService("moestuin", "identify_problem", data, undefined, true, true);
+        this._hResult = res?.response || null;
+      } catch (err) {
+        this._hMsg = String(err?.message || err);
+      } finally {
+        this._busy = false;
+        this._render();
+      }
+    });
+    root.querySelector("#h-log")?.addEventListener("click", async () => {
+      await this._hass.callService("moestuin", "log_action", {
+        plant: this._hPlant.trim(), action: "problem", note: this._hResult.problem, photo: this._hPhotoId,
+      });
+      this._hMsg = this._t.health_logged;
+      this._hResult = null;
+      this._hFile = null;
+      this._render();
+    });
+  }
+
   _render_calendar() {
     const t = this._t;
     const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
@@ -1639,6 +1765,22 @@ const STYLES = `
   .w-drop { font-size: 1.4rem; }
   .pill.water { background: #3d8bd4; color: #fff; }
   .bed-form #bed-moisture, .bed-form #bed-valve { width: 170px; }
+
+  /* Plant health */
+  .h-result { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--mt-bg); }
+  .h-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; }
+  .h-emoji { font-size: 1.4rem; }
+  ul.remedies { margin: 4px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  ul.remedies li::before { content: "✓ "; color: var(--mt-green); font-weight: 800; }
+  .pest-list { display: flex; flex-direction: column; gap: 8px; }
+  details.pest { background: var(--mt-bg); border-radius: 14px; padding: 8px 12px; }
+  details.pest summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; list-style: none; }
+  details.pest summary::-webkit-details-marker { display: none; }
+  details.pest[open] summary { margin-bottom: 6px; }
+  .kind { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f9d9d2; color: #a3381f; }
+  .kind.disease { background: #ede1f5; color: #6a3a8a; }
+  .kind.disorder { background: #fdf0c8; color: #7a5a00; }
+  #h-plant { flex: 1; min-width: 140px; }
 
   /* Seeds */
   .seed { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }

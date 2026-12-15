@@ -29,6 +29,9 @@
     },
     "water_bed": {
       "service": "mdi:watering-can"
+    },
+    "identify_problem": {
+      "service": "mdi:bug-check-outline"
     }
   }
 }

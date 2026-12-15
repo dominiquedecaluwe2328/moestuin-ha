@@ -1,0 +1,725 @@
+{
+ "pests": [
+  {
+   "id": "aphids",
+   "kind": "pest",
+   "emoji": "🐜",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "*"
+   ],
+   "name": {
+    "nl": "Bladluis",
+    "en": "Aphids"
+   },
+   "symptoms": {
+    "nl": "Kleine groene of zwarte luisjes op jonge scheuten en onder bladeren; krullende, plakkerige bladeren.",
+    "en": "Small green or black insects on young shoots and under leaves; curled, sticky leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Spuit ze weg met een harde waterstraal.",
+     "Laat lieveheersbeestjes, gaasvliegen en vogels hun werk doen.",
+     "Spuit bij veel luis met een oplossing van groene zeep (1 eetlepel per liter water)."
+    ],
+    "en": [
+     "Hose them off with a strong jet of water.",
+     "Let ladybirds, lacewings and birds do their work.",
+     "For many aphids, spray with soft soap solution (1 tablespoon per litre of water)."
+    ]
+   }
+  },
+  {
+   "id": "cabbage_white",
+   "kind": "pest",
+   "emoji": "🦋",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "kale",
+    "brussels_sprouts",
+    "broccoli",
+    "cauliflower",
+    "cabbage",
+    "red_cabbage",
+    "savoy_cabbage",
+    "kohlrabi",
+    "chinese_cabbage",
+    "radish",
+    "turnip",
+    "rocket"
+   ],
+   "name": {
+    "nl": "Koolwitje (rupsen)",
+    "en": "Cabbage white caterpillars"
+   },
+   "symptoms": {
+    "nl": "Gele eitjes onder het blad en groene of geelzwarte rupsen; grote gaten in de bladeren.",
+    "en": "Yellow eggs under leaves and green or yellow-black caterpillars; big holes in the leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Leg een insectengaas (fijnmazig net) over de kolen.",
+     "Controleer de bladeren wekelijks en veeg eitjes weg.",
+     "Plant tijm, salie of Oost-Indische kers in de buurt."
+    ],
+    "en": [
+     "Cover the brassicas with insect mesh.",
+     "Check the leaves weekly and wipe off eggs.",
+     "Plant thyme, sage or nasturtium nearby."
+    ]
+   }
+  },
+  {
+   "id": "slugs",
+   "kind": "pest",
+   "emoji": "🐌",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "crops": [
+    "lettuce",
+    "endive",
+    "spinach",
+    "courgette",
+    "cucumber",
+    "pumpkin",
+    "strawberry",
+    "kale",
+    "cabbage",
+    "basil",
+    "lambs_lettuce",
+    "swiss_chard",
+    "chinese_cabbage",
+    "green_bean"
+   ],
+   "name": {
+    "nl": "Slakken",
+    "en": "Slugs and snails"
+   },
+   "symptoms": {
+    "nl": "Weggevreten jonge plantjes en gaten in bladeren, met slijmsporen; vooral na regen en 's nachts.",
+    "en": "Young plants eaten and holes in leaves, with slime trails; mostly after rain and at night."
+   },
+   "remedies": {
+    "nl": [
+     "Raap ze 's avonds met een zaklamp.",
+     "Leg een plank neer en haal er 's ochtends de slakken onder vandaan.",
+     "Geef 's ochtends water in plaats van 's avonds.",
+     "Gebruik een slakkenrand of bierval."
+    ],
+    "en": [
+     "Pick them in the evening with a torch.",
+     "Lay down a board and collect the slugs under it in the morning.",
+     "Water in the morning instead of the evening.",
+     "Use a slug collar or a beer trap."
+    ]
+   }
+  },
+  {
+   "id": "carrot_fly",
+   "kind": "pest",
+   "emoji": "🪰",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "carrot",
+    "parsnip",
+    "celeriac",
+    "celery",
+    "parsley"
+   ],
+   "name": {
+    "nl": "Wortelvlieg",
+    "en": "Carrot fly"
+   },
+   "symptoms": {
+    "nl": "Bruine gangetjes in de wortels; het loof kleurt roodachtig en verwelkt.",
+    "en": "Brown tunnels in the roots; the leaves turn reddish and wilt."
+   },
+   "remedies": {
+    "nl": [
+     "Leg insectengaas over de wortels.",
+     "Zaai dun zodat je weinig hoeft uit te dunnen (de geur trekt de vlieg).",
+     "Zaai uien of prei tussen de wortels."
+    ],
+    "en": [
+     "Cover carrots with insect mesh.",
+     "Sow thinly so you hardly need to thin (the smell attracts the fly).",
+     "Sow onions or leeks between the carrots."
+    ]
+   }
+  },
+  {
+   "id": "onion_fly",
+   "kind": "pest",
+   "emoji": "🪰",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "crops": [
+    "onion",
+    "onion_seed",
+    "shallot",
+    "leek",
+    "garlic",
+    "spring_onion"
+   ],
+   "name": {
+    "nl": "Uienvlieg",
+    "en": "Onion fly"
+   },
+   "symptoms": {
+    "nl": "Jonge uien verwelken en vallen om; witte maden in de bol.",
+    "en": "Young onions wilt and fall over; white maggots in the bulb."
+   },
+   "remedies": {
+    "nl": [
+     "Gebruik insectengaas.",
+     "Wissel elk jaar van plek (wisselteelt).",
+     "Zaai wortels tussen de uien."
+    ],
+    "en": [
+     "Use insect mesh.",
+     "Move them to a new bed each year (crop rotation).",
+     "Sow carrots between the onions."
+    ]
+   }
+  },
+  {
+   "id": "leek_moth",
+   "kind": "pest",
+   "emoji": "🦋",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "crops": [
+    "leek",
+    "onion",
+    "garlic",
+    "shallot"
+   ],
+   "name": {
+    "nl": "Preimot en preimineervlieg",
+    "en": "Leek moth and allium leaf miner"
+   },
+   "symptoms": {
+    "nl": "Gangetjes en witte vlekjes in de bladeren; rupsjes of maden in de schacht.",
+    "en": "Tunnels and white spots in the leaves; caterpillars or maggots in the stem."
+   },
+   "remedies": {
+    "nl": [
+     "Leg vanaf het voorjaar insectengaas over de prei.",
+     "Verwijder aangetaste bladeren en gooi ze niet op de composthoop."
+    ],
+    "en": [
+     "Cover leeks with insect mesh from spring.",
+     "Remove affected leaves and do not compost them."
+    ]
+   }
+  },
+  {
+   "id": "flea_beetle",
+   "kind": "pest",
+   "emoji": "🪲",
+   "months": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "crops": [
+    "radish",
+    "rocket",
+    "turnip",
+    "kale",
+    "cabbage",
+    "chinese_cabbage",
+    "mustard"
+   ],
+   "name": {
+    "nl": "Aardvlo",
+    "en": "Flea beetle"
+   },
+   "symptoms": {
+    "nl": "Heel veel kleine gaatjes in de bladeren; kleine springende kevertjes.",
+    "en": "Lots of tiny holes in the leaves; small jumping beetles."
+   },
+   "remedies": {
+    "nl": [
+     "Houd de grond vochtig, aardvlooien houden van droogte.",
+     "Leg insectengaas over jonge plantjes."
+    ],
+    "en": [
+     "Keep the soil moist, flea beetles love dry weather.",
+     "Cover young plants with insect mesh."
+    ]
+   }
+  },
+  {
+   "id": "cabbage_root_fly",
+   "kind": "pest",
+   "emoji": "🪰",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "crops": [
+    "kale",
+    "brussels_sprouts",
+    "broccoli",
+    "cauliflower",
+    "cabbage",
+    "red_cabbage",
+    "savoy_cabbage",
+    "kohlrabi",
+    "chinese_cabbage",
+    "radish",
+    "turnip",
+    "rocket"
+   ],
+   "name": {
+    "nl": "Koolvlieg",
+    "en": "Cabbage root fly"
+   },
+   "symptoms": {
+    "nl": "Planten verwelken bij warm weer; maden aan de wortels.",
+    "en": "Plants wilt in warm weather; maggots on the roots."
+   },
+   "remedies": {
+    "nl": [
+     "Leg een koolkraag (karton of vilt) rond de stengel bij het uitplanten.",
+     "Gebruik insectengaas."
+    ],
+    "en": [
+     "Put a collar (cardboard or felt) around the stem when planting out.",
+     "Use insect mesh."
+    ]
+   }
+  },
+  {
+   "id": "colorado_beetle",
+   "kind": "pest",
+   "emoji": "🪲",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "crops": [
+    "potato",
+    "eggplant",
+    "tomato"
+   ],
+   "name": {
+    "nl": "Coloradokever",
+    "en": "Colorado potato beetle"
+   },
+   "symptoms": {
+    "nl": "Geel-zwart gestreepte kevers en oranje larven die het blad kaal vreten.",
+    "en": "Yellow and black striped beetles and orange larvae that strip the leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Raap kevers, larven en oranje eitjes met de hand.",
+     "Wissel elk jaar van plek."
+    ],
+    "en": [
+     "Pick beetles, larvae and orange eggs by hand.",
+     "Move them to a new bed each year."
+    ]
+   }
+  },
+  {
+   "id": "whitefly",
+   "kind": "pest",
+   "emoji": "🦟",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "tomato",
+    "cucumber",
+    "bell_pepper",
+    "chili_pepper",
+    "eggplant",
+    "kale",
+    "brussels_sprouts"
+   ],
+   "name": {
+    "nl": "Witte vlieg",
+    "en": "Whitefly"
+   },
+   "symptoms": {
+    "nl": "Wolkjes kleine witte vliegjes als je aan de plant komt; plakkerig blad.",
+    "en": "Clouds of tiny white flies when you touch the plant; sticky leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Hang gele vangplaten op (vooral in de kas).",
+     "Spuit met groene zeep.",
+     "Plant afrikaantjes in de kas."
+    ],
+    "en": [
+     "Hang yellow sticky traps (especially in the greenhouse).",
+     "Spray with soft soap.",
+     "Plant marigolds in the greenhouse."
+    ]
+   }
+  },
+  {
+   "id": "spider_mite",
+   "kind": "pest",
+   "emoji": "🕷️",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "cucumber",
+    "bell_pepper",
+    "eggplant",
+    "green_bean",
+    "strawberry",
+    "melon"
+   ],
+   "name": {
+    "nl": "Spint",
+    "en": "Spider mite"
+   },
+   "symptoms": {
+    "nl": "Fijne gele stipjes op het blad en dunne webjes; vooral in een warme, droge kas.",
+    "en": "Fine yellow speckles on the leaves and fine webs; mostly in a warm, dry greenhouse."
+   },
+   "remedies": {
+    "nl": [
+     "Houd de lucht vochtig, spuit de bladeren af met water.",
+     "Zet roofmijten in (verkrijgbaar bij tuincentra)."
+    ],
+    "en": [
+     "Keep the air humid, mist the leaves with water.",
+     "Release predatory mites (available at garden centres)."
+    ]
+   }
+  },
+  {
+   "id": "blight",
+   "kind": "disease",
+   "emoji": "🍂",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "potato",
+    "tomato"
+   ],
+   "name": {
+    "nl": "Phytophthora (aardappel- en tomatenziekte)",
+    "en": "Late blight"
+   },
+   "symptoms": {
+    "nl": "Bruine vlekken op bladeren en stengels, bij tomaten ook bruine plekken op de vruchten; gaat snel bij nat weer.",
+    "en": "Brown patches on leaves and stems, on tomatoes also brown patches on the fruit; spreads fast in wet weather."
+   },
+   "remedies": {
+    "nl": [
+     "Teel tomaten onder een afdak of in de kas.",
+     "Geef water aan de voet, niet over het blad.",
+     "Haal zieke bladeren direct weg (niet op de composthoop).",
+     "Kies resistente rassen."
+    ],
+    "en": [
+     "Grow tomatoes under cover or in the greenhouse.",
+     "Water at the base, not over the leaves.",
+     "Remove diseased leaves at once (do not compost).",
+     "Choose resistant varieties."
+    ]
+   }
+  },
+  {
+   "id": "powdery_mildew",
+   "kind": "disease",
+   "emoji": "🍄",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "courgette",
+    "cucumber",
+    "pumpkin",
+    "pea",
+    "gherkin",
+    "melon",
+    "strawberry"
+   ],
+   "name": {
+    "nl": "Echte meeldauw",
+    "en": "Powdery mildew"
+   },
+   "symptoms": {
+    "nl": "Witte, poederachtige laag op de bladeren.",
+    "en": "White, powdery coating on the leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Geef regelmatig water, droogte maakt het erger.",
+     "Spuit met verdunde melk (1 deel melk op 9 delen water).",
+     "Haal de ergste bladeren weg."
+    ],
+    "en": [
+     "Water regularly, drought makes it worse.",
+     "Spray with diluted milk (1 part milk to 9 parts water).",
+     "Remove the worst leaves."
+    ]
+   }
+  },
+  {
+   "id": "downy_mildew",
+   "kind": "disease",
+   "emoji": "🍄",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "crops": [
+    "lettuce",
+    "onion",
+    "spinach",
+    "cucumber",
+    "pea"
+   ],
+   "name": {
+    "nl": "Valse meeldauw",
+    "en": "Downy mildew"
+   },
+   "symptoms": {
+    "nl": "Gele vlekken op de bovenkant van het blad en grijs schimmelpluis aan de onderkant.",
+    "en": "Yellow patches on top of the leaves and grey fuzz underneath."
+   },
+   "remedies": {
+    "nl": [
+     "Zorg voor ruimte en luchtige plantafstand.",
+     "Geef 's ochtends water aan de voet.",
+     "Kies resistente rassen."
+    ],
+    "en": [
+     "Give the plants space and air.",
+     "Water at the base in the morning.",
+     "Choose resistant varieties."
+    ]
+   }
+  },
+  {
+   "id": "grey_mould",
+   "kind": "disease",
+   "emoji": "🍄",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "crops": [
+    "strawberry",
+    "lettuce",
+    "tomato",
+    "green_bean"
+   ],
+   "name": {
+    "nl": "Grauwe schimmel (botrytis)",
+    "en": "Grey mould (botrytis)"
+   },
+   "symptoms": {
+    "nl": "Grijs, stoffig schimmelpluis op vruchten, bloemen of bladeren.",
+    "en": "Grey, dusty mould on fruit, flowers or leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Haal aangetaste delen direct weg.",
+     "Leg stro onder aardbeien.",
+     "Zorg voor ventilatie in de kas."
+    ],
+    "en": [
+     "Remove affected parts at once.",
+     "Put straw under strawberries.",
+     "Ventilate the greenhouse."
+    ]
+   }
+  },
+  {
+   "id": "rust",
+   "kind": "disease",
+   "emoji": "🟠",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "crops": [
+    "leek",
+    "garlic",
+    "onion",
+    "mint",
+    "green_bean",
+    "broad_bean"
+   ],
+   "name": {
+    "nl": "Roest",
+    "en": "Rust"
+   },
+   "symptoms": {
+    "nl": "Oranje of bruine puistjes op de bladeren.",
+    "en": "Orange or brown pustules on the leaves."
+   },
+   "remedies": {
+    "nl": [
+     "Haal aangetaste bladeren weg.",
+     "Geef niet te veel stikstof.",
+     "Wissel van plek."
+    ],
+    "en": [
+     "Remove affected leaves.",
+     "Do not give too much nitrogen.",
+     "Move to a new bed."
+    ]
+   }
+  },
+  {
+   "id": "clubroot",
+   "kind": "disease",
+   "emoji": "🦠",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "kale",
+    "brussels_sprouts",
+    "broccoli",
+    "cauliflower",
+    "cabbage",
+    "red_cabbage",
+    "savoy_cabbage",
+    "kohlrabi",
+    "chinese_cabbage",
+    "radish",
+    "turnip",
+    "rocket",
+    "mustard"
+   ],
+   "name": {
+    "nl": "Knolvoet",
+    "en": "Clubroot"
+   },
+   "symptoms": {
+    "nl": "Planten verwelken en blijven klein; dikke vergroeide wortels.",
+    "en": "Plants wilt and stay small; thick, swollen roots."
+   },
+   "remedies": {
+    "nl": [
+     "Wissel streng: minstens 4 jaar geen kolen op die plek.",
+     "Bekalk zure grond.",
+     "Kies resistente rassen."
+    ],
+    "en": [
+     "Rotate strictly: no brassicas in that spot for at least 4 years.",
+     "Lime acid soil.",
+     "Choose resistant varieties."
+    ]
+   }
+  },
+  {
+   "id": "blossom_end_rot",
+   "kind": "disorder",
+   "emoji": "🍅",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "crops": [
+    "tomato",
+    "bell_pepper",
+    "courgette"
+   ],
+   "name": {
+    "nl": "Neusrot",
+    "en": "Blossom end rot"
+   },
+   "symptoms": {
+    "nl": "Zwarte, ingezonken plek aan de onderkant van de vrucht. Geen ziekte maar te ongelijk water geven.",
+    "en": "Black, sunken patch at the bottom of the fruit. Not a disease but uneven watering."
+   },
+   "remedies": {
+    "nl": [
+     "Geef regelmatig en gelijkmatig water.",
+     "Leg mulch rond de plant om vocht vast te houden."
+    ],
+    "en": [
+     "Water regularly and evenly.",
+     "Mulch around the plant to keep moisture in."
+    ]
+   }
+  }
+ ]
+}

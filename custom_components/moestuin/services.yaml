@@ -100,6 +100,7 @@ add_plant:
             - "set_out"
             - "fertilize"
             - "water"
+            - "problem"
             - "harvest"
     bed:
       required: false
@@ -125,6 +126,7 @@ log_action:
             - "set_out"
             - "fertilize"
             - "water"
+            - "problem"
             - "harvest"
     date:
       required: false
@@ -308,6 +310,23 @@ save_seed:
       required: false
       selector:
         text:
+identify_problem:
+  fields:
+    photo:
+      required: true
+      example: "media-source://media_source/local/moestuin/blad.jpg"
+      selector:
+        text:
+    plant:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    log:
+      required: false
+      default: false
+      selector:
+        boolean:
 delete_seed:
   fields:
     seed_id:

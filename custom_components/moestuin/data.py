@@ -23,6 +23,7 @@ from .const import (
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .pests import Pests
 from .shop import Shop
 from .tips import Tips
 
@@ -39,6 +40,7 @@ class MoestuinData:
     tips: Tips
     shop: Shop
     entry: ConfigEntry
+    pests: Pests
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""

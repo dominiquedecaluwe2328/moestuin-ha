@@ -24,6 +24,7 @@ from .const import (
     DEFAULT_PLAN_WIDTH_CM,
     LOG_FERTILIZE,
     LOG_SET_OUT,
+    LOG_PROBLEM,
     LOG_WATER,
     ROTATION_FAMILIES,
     ROTATION_YEARS,
@@ -97,7 +98,7 @@ class GardenPlant:
             entry["photo"] = photo
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
-        if action not in (LOG_FERTILIZE, LOG_WATER, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
+        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
 
