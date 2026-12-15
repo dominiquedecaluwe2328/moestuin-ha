@@ -18,10 +18,12 @@ from .const import (
     CONF_SHOP_LINKS,
     DEFAULT_LANGUAGE,
     DOMAIN,
+    LOG_WATER,
 )
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .pests import Pests
 from .shop import Shop
 from .tips import Tips
 
@@ -38,6 +40,7 @@ class MoestuinData:
     tips: Tips
     shop: Shop
     entry: ConfigEntry
+    pests: Pests
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""
@@ -136,6 +139,9 @@ class MoestuinData:
         elif bed:
             plant.bed_id = self._bed_id(bed)
         entry = plant.add_log(action, day, note, amount, unit, photo)
+        if action == LOG_WATER and (bed := self.garden.find_bed(plant.bed_id)):
+            if not bed.last_watered or bed.last_watered < day.isoformat():
+                bed.last_watered = day.isoformat()
         await self.garden.async_update(plant)
         return plant, entry
 
@@ -152,6 +158,22 @@ class MoestuinData:
         if plant is None:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
         plant.bed_id = self._bed_id(bed)
+        await self.garden.async_update(plant)
+        return plant
+
+    async def async_review_plant(
+        self,
+        plant_ref: str,
+        day: date,
+        rating: int | None = None,
+        verdict: str | None = None,
+        note: str | None = None,
+    ) -> GardenPlant:
+        """Store how a plant did this season."""
+        plant = self.garden.find(plant_ref)
+        if plant is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
+        plant.set_review(day, rating, verdict, note)
         await self.garden.async_update(plant)
         return plant
 

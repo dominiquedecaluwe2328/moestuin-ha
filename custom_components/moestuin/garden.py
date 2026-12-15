@@ -24,6 +24,8 @@ from .const import (
     DEFAULT_PLAN_WIDTH_CM,
     LOG_FERTILIZE,
     LOG_SET_OUT,
+    LOG_PROBLEM,
+    LOG_WATER,
     ROTATION_FAMILIES,
     ROTATION_YEARS,
 )
@@ -56,6 +58,8 @@ class GardenPlant:
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
     family: str | None = None
     bed_id: str | None = None
+    # After the season: {"rating": 1-5, "verdict": repeat/maybe/avoid, "note", "date"}.
+    review: dict[str, Any] | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str) -> GardenPlant:
@@ -96,9 +100,34 @@ class GardenPlant:
             entry["photo"] = photo
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
-        if action not in (LOG_FERTILIZE, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
+        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
+
+    def set_review(
+        self, day: date, rating: int | None = None, verdict: str | None = None, note: str | None = None
+    ) -> dict[str, Any]:
+        """Store (or update) how this plant did this season."""
+        review = dict(self.review or {})
+        if rating is not None:
+            review["rating"] = rating
+        if verdict is not None:
+            review["verdict"] = verdict
+        if note is not None:
+            review["note"] = note or None
+        review["date"] = day.isoformat()
+        self.review = review
+        return review
+
+    @property
+    def harvest_totals(self) -> dict[str, float]:
+        """Return the harvested amount per unit."""
+        totals: dict[str, float] = {}
+        for item in self.log:
+            if item["action"] == ACTION_HARVEST and item.get("amount") is not None:
+                unit = item.get("unit") or "kg"
+                totals[unit] = round(totals.get(unit, 0) + float(item["amount"]), 3)
+        return totals
 
     def remove_log(self, entry_id: str) -> bool:
         """Remove a diary entry. Return whether it existed."""
@@ -212,6 +241,8 @@ class GardenPlant:
             "family": self.family,
             "bed_id": self.bed_id,
             "year": self.season_year,
+            "review": dict(self.review) if self.review else None,
+            "harvest_totals": self.harvest_totals,
             "own_photo": next(
                 (item["photo"] for item in reversed(self.log) if item.get("photo")), None
             ),
@@ -255,6 +286,11 @@ class Bed:
     y: int = 0
     width: int = 120
     length: int = 300
+    moisture_entity: str | None = None
+    moisture_min: float | None = None
+    valve_entity: str | None = None
+    water_minutes: int = 15
+    last_watered: str | None = None
 
     def as_attributes(self) -> dict[str, Any]:
         """Return the bed for the dashboard."""
@@ -270,6 +306,7 @@ class Garden:
         self._plants: dict[str, GardenPlant] = {}
         self._beds: dict[str, Bed] = {}
         self._seeds: dict[str, Seed] = {}
+        self.rain: dict[str, float] = {}
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
@@ -287,6 +324,7 @@ class Garden:
             self._plants[plant.uid] = plant
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
+        self.rain = {str(k): float(v) for k, v in (data.get("rain") or {}).items()}
         plan = data.get("plan") or {}
         self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
@@ -339,6 +377,15 @@ class Garden:
             index = next(i for i, (key, _) in enumerate(items) if key == previous_uid) + 1
         items.insert(index, (uid, plant))
         self._plants = dict(items)
+        await self._async_save()
+
+    # ---------- rain ----------
+
+    async def async_record_rain(self, day: date, mm: float) -> None:
+        """Remember how much rain fell on a day (kept for 60 days)."""
+        self.rain[day.isoformat()] = round(mm, 1)
+        cutoff = (day - timedelta(days=60)).isoformat()
+        self.rain = {d: v for d, v in self.rain.items() if d >= cutoff}
         await self._async_save()
 
     # ---------- seeds ----------
@@ -411,6 +458,23 @@ class Garden:
                 conflicts.append(plant)
         return conflicts
 
+    def reviews(self) -> list[dict[str, Any]]:
+        """Return the latest review per crop, newest season first."""
+        latest: dict[str, dict[str, Any]] = {}
+        for plant in self._plants.values():
+            if not plant.review:
+                continue
+            key = plant.crop_id or plant.name.casefold()
+            item = {
+                "name": plant.name,
+                "crop_id": plant.crop_id,
+                "year": plant.season_year or int(plant.review["date"][:4]),
+                **plant.review,
+            }
+            if key not in latest or (item["year"], item["date"]) > (latest[key]["year"], latest[key]["date"]):
+                latest[key] = item
+        return sorted(latest.values(), key=lambda item: (-item["year"], item["name"]))
+
     @callback
     def async_add_listener(self, listener: Callable[[], None]) -> Callable[[], None]:
         """Call the listener whenever the garden changes."""
@@ -423,6 +487,7 @@ class Garden:
                 "plants": [asdict(p) for p in self._plants.values()],
                 "beds": [asdict(b) for b in self._beds.values()],
                 "seeds": [asdict(s) for s in self._seeds.values()],
+                "rain": self.rain,
                 "plan": {"width": self.plan_width, "length": self.plan_length},
             }
         )

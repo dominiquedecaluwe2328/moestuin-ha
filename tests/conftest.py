@@ -52,6 +52,8 @@ def no_wikipedia(aioclient_mock):
     aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Sla", status=404)
     aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Oca", status=404)
     aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Oca_(plant)", status=404)
+    aioclient_mock.get("https://nl.wikipedia.org/api/rest_v1/page/summary/Courgette", status=404)
+    aioclient_mock.get("https://en.wikipedia.org/api/rest_v1/page/summary/Zucchini", status=404)
     # English fallback for crops whose Dutch article has no photo.
     aioclient_mock.get(
         "https://en.wikipedia.org/api/rest_v1/page/summary/Lettuce",

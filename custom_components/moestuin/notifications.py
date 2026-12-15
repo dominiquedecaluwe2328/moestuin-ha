@@ -19,9 +19,11 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     DEFAULT_NOTIFY_TIME,
+    REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .texts import MONTHS, text
+from .water import bed_water_status
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,8 +48,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if data.option(CONF_NOTIFY_WATER, True) and weather and weather.is_dry and data.garden.growing:
-        messages.append(text(language, "notify.water"))
+    if data.option(CONF_NOTIFY_WATER, True) and data.garden.growing:
+        if data.garden.beds:
+            dry = [
+                bed.name
+                for bed in data.garden.beds
+                if bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
+            ]
+            if dry:
+                messages.append(text(language, "notify.water_beds", beds=", ".join(dry)))
+        elif weather and weather.is_dry:
+            messages.append(text(language, "notify.water"))
 
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []
@@ -64,6 +75,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
         )
         if in_stock:
             messages.append(text(language, "notify.seeds", crops=", ".join(in_stock)))
+
+    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1 and now.month in (REVIEW_MONTH, REVIEW_MONTH + 1):
+        open_reviews = sorted(
+            {
+                plant.name
+                for plant in data.garden.plants
+                if plant.season_year == now.year and not plant.review
+            }
+        )
+        if open_reviews:
+            messages.append(text(language, "notify.review", crops=", ".join(open_reviews)))
 
     if data.option(CONF_NOTIFY_FERTILIZE, True):
         today = now.date()

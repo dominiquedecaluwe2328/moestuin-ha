@@ -148,7 +148,16 @@
         "plant_out": "Planted out",
         "set_out": "Set out",
         "fertilize": "Fed",
+        "water": "Watered",
+        "problem": "Problem spotted",
         "harvest": "Harvested"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "Again",
+        "maybe": "Maybe",
+        "avoid": "Never again"
       }
     },
     "unit": {
@@ -185,6 +194,9 @@
       },
       "seeds": {
         "name": "Seed stock"
+      },
+      "pests": {
+        "name": "Pests and diseases this month"
       },
       "tip": {
         "name": "Tip of the day"
@@ -224,6 +236,9 @@
     },
     "seed_needs_crop": {
       "message": "Fill in which crop the seeds are for."
+    },
+    "ai_failed": {
+      "message": "The AI could not check the photo: {error}"
     },
     "plant_not_found": {
       "message": "This plant is not in your garden."
@@ -335,6 +350,40 @@
         "length": {
           "name": "Length",
           "description": "In centimetres."
+        },
+        "moisture_entity": {
+          "name": "Soil moisture sensor",
+          "description": "Optional: a sensor measuring the moisture in this bed (in %)."
+        },
+        "moisture_min": {
+          "name": "Dry below",
+          "description": "Below this percentage the bed needs water (default 30%)."
+        },
+        "valve_entity": {
+          "name": "Smart valve",
+          "description": "Optional: a valve or switch that waters this bed."
+        },
+        "water_minutes": {
+          "name": "Watering minutes",
+          "description": "How long the valve stays open (default 15 minutes)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Water bed",
+      "description": "Records that a bed got water. If the bed has a smart valve, it opens and closes again after the minutes.",
+      "fields": {
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long the valve stays open. Leave empty to use the bed's setting."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today. With a date the valve does not open."
         }
       }
     },
@@ -345,6 +394,46 @@
         "bed_id": {
           "name": "Bed id",
           "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Review plant",
+      "description": "After the season: how did this plant do, and do you want it again next year?",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "rating": {
+          "name": "Stars",
+          "description": "1 to 5 stars."
+        },
+        "verdict": {
+          "name": "Next year",
+          "description": "Again, maybe or never again."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "What went well or wrong? For example: sown too close together."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Recognise problem",
+      "description": "Lets Home Assistant's AI look at a photo of a plant: which pest or disease, with natural remedies.",
+      "fields": {
+        "photo": {
+          "name": "Photo",
+          "description": "Photo from Media (media-source://...)."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "log": {
+          "name": "Add to planting diary",
+          "description": "Adds the problem with the photo to the planting diary."
         }
       }
     },
