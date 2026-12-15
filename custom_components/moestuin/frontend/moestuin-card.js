@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.10.0";
+const CARD_VERSION = "0.11.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", calendar: "Kalender" },
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
     log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
     log_title: "Wat heb je gedaan?",
@@ -65,6 +65,20 @@ const I18N = {
     harvest_title: (y) => `Oogst ${y}`,
     harvest_total: (kg) => `In totaal ${kg} kg geoogst. Lekker!`,
     harvest_empty: "Nog geen oogst vastgelegd. Kies Geoogst en vul in hoeveel, dan zie je hier je oogst groeien.",
+    seed_add_title: "Zaad toevoegen",
+    seed_crop: "Gewas, bijv. Wortel",
+    seed_variety: "Ras (optioneel)",
+    seed_year: "Jaar",
+    seed_amount: "Hoeveel, bijv. 1 zakje",
+    seed_now: "Nu zaaien uit je voorraad",
+    seed_now_none: "Van je zaden hoeft deze maand niets gezaaid te worden.",
+    seed_all: "Je voorraad",
+    seed_empty: "Nog geen zaden. Voeg je zakjes toe, dan zie je wanneer je ze kunt zaaien en hoe lang ze goed blijven.",
+    seed_status: { ok: (y) => `goed tot ${y}`, use_this_year: () => "dit jaar opmaken", old: (y) => `over datum (${y})` },
+    seed_bought: (y) => `uit ${y}`,
+    seed_sown: "Gezaaid",
+    seed_done: "Op",
+    seed_buy: "Nieuw zaad",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -103,7 +117,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", calendar: "Calendar" },
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
     log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
     log_title: "What did you do?",
@@ -157,6 +171,20 @@ const I18N = {
     harvest_title: (y) => `Harvest ${y}`,
     harvest_total: (kg) => `${kg} kg harvested in total. Enjoy!`,
     harvest_empty: "No harvest recorded yet. Choose Harvested and fill in how much to see your harvest grow here.",
+    seed_add_title: "Add seeds",
+    seed_crop: "Crop, e.g. Carrot",
+    seed_variety: "Variety (optional)",
+    seed_year: "Year",
+    seed_amount: "How much, e.g. 1 packet",
+    seed_now: "Sow now from your stock",
+    seed_now_none: "None of your seeds need sowing this month.",
+    seed_all: "Your stock",
+    seed_empty: "No seeds yet. Add your packets to see when to sow them and how long they keep.",
+    seed_status: { ok: (y) => `good until ${y}`, use_this_year: () => "use this year", old: (y) => `past date (${y})` },
+    seed_bought: (y) => `from ${y}`,
+    seed_sown: "Sown",
+    seed_done: "Used up",
+    seed_buy: "New seeds",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -201,6 +229,7 @@ const TAB_ICONS = {
   garden: "mdi:sprout",
   agenda: "mdi:notebook-edit",
   plan: "mdi:floor-plan",
+  seeds: "mdi:seed-outline",
   calendar: "mdi:calendar-month",
 };
 
@@ -297,6 +326,7 @@ const KEYS = [
   "this_month_sow_outdoors",
   "this_month_plant_out",
   "this_month_harvest",
+  "seeds",
 ];
 
 const esc = (value) =>
@@ -328,7 +358,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "seeds", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -491,6 +521,7 @@ class MoestuinCard extends HTMLElement {
     );
     this._wireAgenda();
     this._wirePlan();
+    this._wireSeeds();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -1174,6 +1205,75 @@ class MoestuinCard extends HTMLElement {
     root.querySelectorAll("[data-unbed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.unbed })));
   }
 
+  _render_seeds() {
+    const t = this._t;
+    const seeds = this._state("seeds")?.attributes.seeds || [];
+    const crops = this._state("crop_database")?.attributes.crops || [];
+    const year = new Date().getFullYear();
+    const now = seeds.filter((x) => x.sow_now && x.status !== "old");
+    const card = (x) => `<div class="seed ${x.status}">
+      <span class="seed-pack">${this._emoji(x.crop_id ? { crop_id: x.crop_id } : x.name)}</span>
+      <div class="feed-name"><b>${esc(x.name)}</b>${x.variety ? ` <span class="muted">· ${esc(x.variety)}</span>` : ""}
+        <div class="muted small">${[x.year ? t.seed_bought(x.year) : "", x.amount || ""].filter(Boolean).map(esc).join(" · ")}</div></div>
+      ${x.last_good_year ? `<span class="due ${x.status === "ok" ? "" : x.status === "old" ? "late" : "soon"}">${esc(t.seed_status[x.status](x.last_good_year))}</span>` : ""}
+      <div class="actions">
+        ${x.sow_now && x.status !== "old" ? `<button class="pill" data-sow="${esc(x.name)}" data-crop="${esc(x.crop_id || "")}"><ha-icon icon="mdi:seed"></ha-icon>${esc(t.seed_sown)}</button>` : ""}
+        ${x.shop_url && x.status !== "ok" ? `<a class="pill buy" href="${esc(x.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.seed_buy)}</a>` : ""}
+        <button class="pill ghost" data-seed-done="${esc(x.id)}" title="${esc(t.seed_done)}"><ha-icon icon="mdi:check"></ha-icon>${esc(t.seed_done)}</button>
+      </div>
+    </div>`;
+    return `<div class="agenda">
+      <section class="box">
+        <div class="box-title">🌰 ${esc(t.seed_add_title)}</div>
+        <div class="log-form">
+          <input id="seed-crop" list="seed-list" placeholder="${esc(t.seed_crop)}">
+          <datalist id="seed-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
+          <input id="seed-variety" placeholder="${esc(t.seed_variety)}">
+          <input id="seed-year" type="number" min="1990" max="${year}" value="${year}" title="${esc(t.seed_year)}">
+          <input id="seed-amount" placeholder="${esc(t.seed_amount)}">
+          <button class="primary" id="seed-add">${esc(t.add)}</button>
+        </div>
+      </section>
+      <section class="box">
+        <div class="box-title">🌱 ${esc(t.seed_now)}</div>
+        ${now.length ? `<div class="feed-list">${now.map(card).join("")}</div>` : `<div class="muted small">${esc(seeds.length ? t.seed_now_none : t.seed_empty)}</div>`}
+      </section>
+      ${seeds.length ? `<section class="box"><div class="box-title">📦 ${esc(t.seed_all)} (${seeds.length})</div><div class="feed-list">${seeds.map(card).join("")}</div></section>` : ""}
+    </div>`;
+  }
+
+  _wireSeeds() {
+    const root = this.shadowRoot;
+    const add = root.querySelector("#seed-add");
+    if (!add) return;
+    const save = () => {
+      const crop = root.querySelector("#seed-crop").value.trim();
+      if (!crop) return;
+      const data = { crop };
+      const variety = root.querySelector("#seed-variety").value.trim();
+      const year = Number(root.querySelector("#seed-year").value);
+      const amount = root.querySelector("#seed-amount").value.trim();
+      if (variety) data.variety = variety;
+      if (year) data.year = year;
+      if (amount) data.amount = amount;
+      this._hass.callService("moestuin", "save_seed", data);
+      ["#seed-crop", "#seed-variety", "#seed-amount"].forEach((sel) => (root.querySelector(sel).value = ""));
+    };
+    add.addEventListener("click", save);
+    root.querySelector("#seed-crop").addEventListener("keydown", (ev) => ev.key === "Enter" && save());
+    root.querySelectorAll("[data-seed-done]").forEach((btn) =>
+      btn.addEventListener("click", () => this._hass.callService("moestuin", "delete_seed", { seed_id: btn.dataset.seedDone }))
+    );
+    root.querySelectorAll("[data-sow]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const month = new Date().getMonth() + 1;
+        const crop = this._cropById(btn.dataset.crop);
+        const action = crop?.months?.sow_outdoors?.includes(month) ? "sow_outdoors" : "sow_indoors";
+        this._log(btn.dataset.sow, action, this._isoToday());
+      })
+    );
+  }
+
   _render_calendar() {
     const t = this._t;
     const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
@@ -1480,6 +1580,17 @@ const STYLES = `
   .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
   .h-val { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
   .suggest { display: flex; flex-direction: column; gap: 6px; }
+
+  /* Seeds */
+  .seed { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
+  .seed.old { background: #fbe9e4; }
+  .dark .seed.old { background: #3c2a25; }
+  .seed-pack { width: 38px; height: 44px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #f3e3c3, #e2c99a); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: inset 0 6px 0 rgba(0,0,0,0.06); }
+  .seed .actions { margin: 0; }
+  .pill.buy { background: #fdf0c8; color: #7a5a00; }
+  #seed-crop { flex: 2; min-width: 140px; }
+  #seed-variety, #seed-amount { flex: 1; min-width: 110px; }
+  #seed-year { width: 80px; }
 
   /* Planting diary */
   .agenda { display: flex; flex-direction: column; gap: 14px; }

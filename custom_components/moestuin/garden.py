@@ -28,6 +28,7 @@ from .const import (
     ROTATION_YEARS,
 )
 from .crops import Crop, CropDatabase
+from .seeds import Seed
 from .texts import month_ranges, text
 
 STORAGE_VERSION = 1
@@ -268,6 +269,7 @@ class Garden:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._plants: dict[str, GardenPlant] = {}
         self._beds: dict[str, Bed] = {}
+        self._seeds: dict[str, Seed] = {}
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
@@ -284,6 +286,7 @@ class Garden:
             plant.ensure_log()
             self._plants[plant.uid] = plant
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
+        self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
         plan = data.get("plan") or {}
         self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
@@ -336,6 +339,27 @@ class Garden:
             index = next(i for i, (key, _) in enumerate(items) if key == previous_uid) + 1
         items.insert(index, (uid, plant))
         self._plants = dict(items)
+        await self._async_save()
+
+    # ---------- seeds ----------
+
+    @property
+    def seeds(self) -> list[Seed]:
+        """Return the seed stock."""
+        return list(self._seeds.values())
+
+    def get_seed(self, seed_id: str) -> Seed | None:
+        """Return one seed packet."""
+        return self._seeds.get(seed_id)
+
+    async def async_save_seed(self, seed: Seed) -> None:
+        """Add or update a seed packet."""
+        self._seeds[seed.id] = seed
+        await self._async_save()
+
+    async def async_delete_seed(self, seed_id: str) -> None:
+        """Remove a seed packet (used up or thrown away)."""
+        self._seeds.pop(seed_id, None)
         await self._async_save()
 
     # ---------- beds ----------
@@ -398,6 +422,7 @@ class Garden:
             {
                 "plants": [asdict(p) for p in self._plants.values()],
                 "beds": [asdict(b) for b in self._beds.values()],
+                "seeds": [asdict(s) for s in self._seeds.values()],
                 "plan": {"width": self.plan_width, "length": self.plan_length},
             }
         )

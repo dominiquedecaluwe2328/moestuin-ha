@@ -31,6 +31,7 @@ async def async_setup_entry(
         GardenSensor(entry),
         WeatherTodaySensor(entry),
         TipSensor(entry),
+        SeedStockSensor(entry),
     ]
     entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
     async_add_entities(entities)
@@ -248,3 +249,40 @@ class TipSensor(MoestuinEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return all tips for this month."""
         return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language)}
+
+
+class SeedStockSensor(MoestuinEntity, SensorEntity):
+    """The seeds you have in stock."""
+
+    _attr_icon = "mdi:seed-outline"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, "seeds")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes, and at midnight."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
+
+    @property
+    def native_value(self) -> int:
+        """Return how many seed packets you have."""
+        return len(self.data.garden.seeds)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """List the seeds with their status and a 'buy again' link."""
+        today = dt_util.now().date()
+        seeds = []
+        for seed in sorted(self.data.garden.seeds, key=lambda s: (s.name.casefold(), s.variety or "")):
+            item = seed.as_attributes(self.data.crops, today.year, today.month)
+            item["shop_url"] = self.data.shop_url(seed.name)
+            seeds.append(item)
+        return {"seeds": seeds}

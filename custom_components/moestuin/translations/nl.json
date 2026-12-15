@@ -183,6 +183,9 @@
       "this_month_harvest": {
         "name": "Deze maand oogsten"
       },
+      "seeds": {
+        "name": "Zadenvoorraad"
+      },
       "tip": {
         "name": "Tip van de dag"
       }
@@ -218,6 +221,9 @@
     },
     "bed_not_found": {
       "message": "Dit bed staat niet op je plattegrond."
+    },
+    "seed_needs_crop": {
+      "message": "Vul in van welk gewas het zaad is."
     },
     "plant_not_found": {
       "message": "Deze plant staat niet in je moestuin."
@@ -339,6 +345,50 @@
         "bed_id": {
           "name": "Bed-id",
           "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Zaad opslaan",
+      "description": "Voegt zaad toe aan je voorraad of past het aan.",
+      "fields": {
+        "seed_id": {
+          "name": "Zaad-id",
+          "description": "Leeg laten voegt nieuw zaad toe."
+        },
+        "crop": {
+          "name": "Gewas",
+          "description": "Gewas, bijvoorbeeld Wortel."
+        },
+        "variety": {
+          "name": "Ras",
+          "description": "Bijvoorbeeld Nantaise."
+        },
+        "year": {
+          "name": "Jaar",
+          "description": "Jaar van aankoop of zelf gewonnen."
+        },
+        "use_by": {
+          "name": "Houdbaar tot",
+          "description": "Laatste goede jaar. Leeg laten berekent het uit de plantenfamilie."
+        },
+        "amount": {
+          "name": "Hoeveel",
+          "description": "Bijvoorbeeld 1 zakje of 50 zaden."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Bijvoorbeeld het ras of de plek in de tuin."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Zaad verwijderen",
+      "description": "Haalt zaad uit je voorraad (op of weggegooid).",
+      "fields": {
+        "seed_id": {
+          "name": "Zaad-id",
+          "description": "Zaad-id"
         }
       }
     },

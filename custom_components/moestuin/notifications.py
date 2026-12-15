@@ -55,6 +55,15 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
         messages.append(text(language, "notify.monthly", lines=" ".join(lines)))
+        in_stock = sorted(
+            {
+                seed.name
+                for seed in data.garden.seeds
+                if seed.as_attributes(data.crops, now.year, now.month)["sow_now"]
+            }
+        )
+        if in_stock:
+            messages.append(text(language, "notify.seeds", crops=", ".join(in_stock)))
 
     if data.option(CONF_NOTIFY_FERTILIZE, True):
         today = now.date()
