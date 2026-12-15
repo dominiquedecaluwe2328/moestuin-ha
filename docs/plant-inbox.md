@@ -4,7 +4,7 @@ Gebruikers kunnen in de Moestuin-instellingen **"Nieuwe planten delen voor de ge
 
 Er wordt niets over de gebruiker verstuurd of bewaard: geen naam, adres, locatie, IP-adres of notities.
 
-De optie verschijnt pas in de app als de ontvanger online staat (`SHARE_URL` in `const.py`).
+De ontvanger staat online op `https://moestuin-inbox.moestuin-ha.workers.dev/` (Cloudflare Worker `moestuin-inbox`), en `SHARE_URL` in `const.py` verwijst ernaar. Het label `nieuw-gewas` bestaat al.
 
 ## Eenmalig instellen (± 15 minuten)
 
