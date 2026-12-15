@@ -13,7 +13,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Zaai- en oogstkalender** als Home Assistant-agenda, met per maand wat je binnen of buiten zaait, uitplant en oogst.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
-- **Mijn moestuin**: een lijst waarin je een plant typt of kiest. Staat hij in de ingebouwde lijst van 69 gewassen (alle soorten uit gangbare zaad- en pootgoedassortimenten, met Vlaamse en Nederlandse namen), dan worden zon, water, grond, voeding en kalender meteen ingevuld. Zo niet, dan vult de AI die je in Home Assistant hebt ingesteld het aan. Er komt een foto bij van Wikipedia. Afvinken betekent geoogst.
+- **Mijn moestuin**: een lijst waarin je een plant typt of kiest. Staat hij in de ingebouwde lijst van 84 gewassen (alle soorten uit gangbare zaad- en pootgoedassortimenten plus gangbare keukenkruiden, met Vlaamse en Nederlandse namen), dan worden zon, water, grond, voeding en kalender meteen ingevuld. Zo niet, dan vult de AI die je in Home Assistant hebt ingesteld het aan. Er komt een foto bij van Wikipedia. Afvinken betekent geoogst.
 - **Pushmeldingen** naar bijvoorbeeld je telefoon: nachtvorst (met de planten die gevaar lopen), droogte en een maandoverzicht op de 1e.
 - Actie `moestuin.add_plant` om planten toe te voegen vanuit automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
@@ -55,7 +55,7 @@ MIT, zie [LICENSE](LICENSE).
 
 Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest calendar, local weather, an overview of what grows in your garden, notifications and tips. Natural colours, easy to use.
 
-> **Status:** early version (0.4). Includes a sowing and harvest calendar, "this month" sensors, local weather with frost and drought warnings, a "My garden" list filled in from a built-in list of 69 crops or by your Home Assistant AI, Wikipedia photos, push notifications, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
+> **Status:** early version (0.4). Includes a sowing and harvest calendar, "this month" sensors, local weather with frost and drought warnings, a "My garden" list filled in from a built-in list of 84 crops or by your Home Assistant AI, Wikipedia photos, push notifications, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
 
 ### Installation
 

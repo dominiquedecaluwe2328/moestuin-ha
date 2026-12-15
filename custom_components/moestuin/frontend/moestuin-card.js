@@ -115,7 +115,8 @@ const CROP_ICONS = new Set([
   "thyme", "gherkin", "melon", "ground_cherry", "summer_purslane", "winter_purslane", "turnip", "salsify",
   "celery", "leaf_celery", "cress", "alfalfa", "fennel", "chicory", "red_cabbage", "savoy_cabbage",
   "chinese_cabbage", "onion_seed", "spring_onion", "chervil", "oregano", "sage", "rosemary", "mint",
-  "mustard", "phacelia",
+  "mustard", "phacelia", "lovage", "tarragon", "lemon_balm", "savory", "marjoram", "bay_laurel", "sorrel",
+  "borage", "nasturtium", "chamomile", "lemongrass", "lavender", "garlic_chives", "stevia", "calendula",
 ]);
 
 const WEATHER_ICONS = {

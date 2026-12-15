@@ -926,6 +926,204 @@ def salsify():
 
 
 ICONS["turnip"] = turnip
+
+# ---------------------------------------------------------------- extra kitchen herbs
+def flower(cx, cy, r, petals, fill, centre, petal_w=0.42, rot=0) -> str:
+    out = ""
+    for i in range(petals):
+        a = rot + 360 * i / petals
+        rad = math.radians(a)
+        out += ell(cx + r * 0.55 * math.cos(rad), cy + r * 0.55 * math.sin(rad), r * 0.55, r * petal_w, fill, rot=a, w=1)
+    return out + circ(cx, cy, r * 0.35, centre, w=1)
+
+
+def lovage():
+    out = stem("M32 60 L32 20 M32 44 L18 30 M32 38 L46 26", "#4f8a3a", 2.4)
+    for x, y, a in ((18, 30, -135), (46, 26, -45), (24, 48, -165), (40, 46, -15)):
+        out += lobed(x, y, 15, 7, a, "#2f7a3a", lobes=3, depth=0.4)
+    for a in range(-160, -10, 25):
+        ex, ey = 32 + 9 * math.cos(math.radians(a)), 20 + 9 * math.sin(math.radians(a))
+        out += line(f"M32 20 L{n(ex)} {n(ey)}", "#7aa63f", 1) + dot(ex, ey, 2, "#e8d040")
+    return out
+
+
+def tarragon():
+    out = ""
+    for x0, x1, y1 in ((26, 14, 10), (32, 32, 6), (38, 50, 10)):
+        out += line(f"M{x0} 60 Q{(x0 + x1) / 2} 34 {x1} {y1}", "#6a8a3a", 1.6)
+        for t in (0.3, 0.5, 0.7, 0.9):
+            x, y = x0 + (x1 - x0) * t, 60 + (y1 - 60) * t
+            out += leaf(x, y, 12, 1.8, -150, "#4f9440", vein=False, w=1.1) + leaf(x, y, 12, 1.8, -30, "#5fa64a", vein=False, w=1.1)
+    return out
+
+
+def lemon_balm():
+    c = "#9acb3c"
+    out = stem("M28 60 L28 14", "#6a9a3a", 2.2)
+    out += lobed(28, 48, 19, 9, -160, c, lobes=6, depth=0.88) + lobed(28, 48, 19, 9, -20, c, lobes=6, depth=0.88)
+    out += lobed(28, 30, 15, 7, -150, "#acd84a", lobes=5, depth=0.88) + lobed(28, 30, 15, 7, -30, "#acd84a", lobes=5, depth=0.88)
+    out += lobed(28, 16, 10, 5, -120, "#bde25a", lobes=4, depth=0.88) + lobed(28, 16, 10, 5, -60, "#bde25a", lobes=4, depth=0.88)
+    # lemon slice
+    out += circ(49, 51, 10, "#f7d63a", "#c9a41a") + circ(49, 51, 7.5, "#fff3a8", "none")
+    for a in range(0, 360, 60):
+        out += line(f"M49 51 L{n(49 + 7 * math.cos(math.radians(a)))} {n(51 + 7 * math.sin(math.radians(a)))}", "#f2d24a", 1.2)
+    return out
+
+
+def savory():
+    out = ""
+    for x0, x1 in ((24, 14), (32, 30), (40, 44)):
+        out += line(f"M{x0} 50 L{x1} 8", "#7a8a4a", 1.5)
+        for t in (0.2, 0.4, 0.6, 0.8):
+            x, y = x0 + (x1 - x0) * t, 50 - 42 * t
+            out += leaf(x, y, 8, 1.6, -160, "#6a9a4a", vein=False, w=1) + leaf(x, y, 8, 1.6, -20, "#6a9a4a", vein=False, w=1)
+        out += circ(x1, 8, 2, "#f0c4dc", "#c08aa8", 0.8)
+    out += group(pod(0, 0, 30, 7, 0, "#7cc04f"), "translate(22 58) rotate(-8)")
+    return out
+
+
+def marjoram():
+    out = stem("M24 60 Q22 40 18 22 M40 60 Q42 40 46 22 M32 60 L32 18", "#7a8a5a", 1.6)
+    for x0, x1 in ((24, 18), (40, 46), (32, 32)):
+        for t in (0.25, 0.5, 0.75):
+            x, y = x0 + (x1 - x0) * t, 60 - 40 * t
+            out += ell(x - 3.6, y, 3.4, 2.2, "#a3b88a", w=1) + ell(x + 3.6, y, 3.4, 2.2, "#a3b88a", w=1)
+    for x, y in ((18, 18), (46, 18), (32, 14)):
+        out += circ(x, y, 4, "#e8e2c8", "#a8a07a", 1)
+        out += line(f"M{x - 2} {y - 1} q2 -2 4 0 M{x - 2} {y + 1.5} q2 -2 4 0", "#b8ae88", 0.8)
+    return out
+
+
+def bay_laurel():
+    out = line("M10 58 Q26 44 52 8", "#8a6a45", 2.6)
+    for t, side in ((0.2, 1), (0.34, -1), (0.5, 1), (0.64, -1), (0.8, 1)):
+        x, y = 10 + 42 * t, 58 - 50 * t + 8 * math.sin(math.pi * t) * 0
+        out += leaf(x, y, 22, 6.5, -52 + side * 48, "#2f6a3a" if side > 0 else "#3a7a44", vein="#6aaa6a")
+    out += leaf(52, 8, 14, 4.5, -60, "#3a7a44", vein="#6aaa6a")
+    for x, y in ((20, 52), (26, 46)):
+        out += circ(x, y, 3, "#3a2a4a", w=1)
+    return out
+
+
+def sorrel():
+    out = ""
+    for a, c in ((-120, "#4f9a3c"), (-60, "#4f9a3c"), (-90, "#5fae45")):
+        rad = math.radians(a)
+        x, y = 32 + 14 * math.cos(rad), 58 + 14 * math.sin(rad)
+        out += line(f"M32 58 L{n(x)} {n(y)}", "#b23a3a", 2.4)
+        body = path("M0 0 L-4 -6 Q8 -10 30 0 Q8 10 -4 6Z", c) + line("M0 0 L24 0", "#b23a3a", 1.3)
+        body += line("M8 0 L14 -4 M8 0 L14 4 M16 0 L21 -3 M16 0 L21 3", "#b23a3a", 0.9)
+        out += group(body, f"translate({n(x)} {n(y)}) rotate({a})")
+    return out
+
+
+def borage():
+    out = stem("M32 60 L32 30 M32 40 L20 26 M32 36 L46 22", "#7a9a5a", 2)
+    out += round_leaf(32, 56, 20, 7, -160, "#8aac6a") + round_leaf(32, 54, 20, 7, -20, "#8aac6a")
+    for x, y in ((20, 22), (46, 18), (32, 26)):
+        for i in range(5):
+            a = math.radians(-90 + 72 * i)
+            out += path(f"M{x} {y} L{n(x + 9 * math.cos(a - 0.3))} {n(y + 9 * math.sin(a - 0.3))} L{n(x + 10 * math.cos(a))} {n(y + 10 * math.sin(a))} L{n(x + 9 * math.cos(a + 0.3))} {n(y + 9 * math.sin(a + 0.3))}Z", "#4f7fd8", w=1)
+        out += circ(x, y, 2.4, "#2a2a4a", w=0.8)
+    for x, y in ((20, 46), (44, 46), (26, 52)):
+        out += dot(x, y, 0.8, "#e8f0e0")
+    return out
+
+
+def nasturtium():
+    out = ""
+    for cx, cy, r in ((22, 40, 13), (44, 46, 11)):
+        out += line(f"M{cx} {cy} L{cx + 2} 62", "#7ab04a", 2)
+        out += circ(cx, cy, r, "#7cbf5a")
+        for a in range(0, 360, 45):
+            out += line(f"M{cx} {cy} L{n(cx + r * 0.85 * math.cos(math.radians(a)))} {n(cy + r * 0.85 * math.sin(math.radians(a)))}", "#cde8b0", 1)
+        out += dot(cx, cy, 1.6, "#cde8b0")
+    out += line("M42 22 L48 30", "#7ab04a", 2)
+    out += flower(42, 20, 15, 5, "#f28a1a", "#f6c83a", petal_w=0.5, rot=-90)
+    out += line("M42 20 L40 14 M42 20 L46 15 M42 20 L37 19", "#c0451a", 1)
+    return out
+
+
+def chamomile():
+    out = ""
+    for x, y, r in ((20, 24, 10), (44, 20, 11), (34, 38, 9)):
+        out += line(f"M{x} {y} Q{x + 2} {y + 20} 32 62", "#6aa63f", 1.6)
+    for x, y in ((18, 50), (44, 52)):
+        for a in (-150, -120, -60, -30):
+            out += line(f"M{x} {y} l{n(6 * math.cos(math.radians(a)))} {n(6 * math.sin(math.radians(a)))}", "#5aa045", 1)
+    for x, y, r in ((20, 24, 10), (44, 20, 11), (34, 38, 9)):
+        out += flower(x, y, r, 12, "#ffffff", "#f2c23a", petal_w=0.28)
+    return out
+
+
+def lemongrass():
+    out = ""
+    for x2, y2, c in ((8, 14, "#7aac4a"), (18, 4, "#8cbc52"), (32, 2, "#6a9a3a"), (46, 4, "#8cbc52"), (56, 14, "#7aac4a")):
+        out += path(f"M30 40 Q{(30 + x2) / 2} 22 {x2} {y2} Q{(34 + x2) / 2 + 2} 24 34 40Z", c, w=1.2)
+    out += path("M26 38 L38 38 L37 58 Q32 61 27 58Z", "#eef0c8", "#b8b88a")
+    out += line("M29 42 L29 56 M32 40 L32 58 M35 42 L35 56", "#d8d8a8", 1)
+    out += roots(32, 59, "#c8b888", 4, 3)
+    return out
+
+
+def lavender():
+    out = ""
+    for x0, x1, y1 in ((26, 16, 8), (32, 32, 4), (38, 48, 8)):
+        out += line(f"M{x0} 60 L{x1} {y1 + 14}", "#8aa07a", 1.6)
+        rad = math.atan2(y1 - (y1 + 14), x1 - x1 + 0.0001)
+        for k in range(6):
+            t = k / 5
+            x, y = x1 + (x0 - x1) * 0.02 * k, y1 + 2 + t * 14
+            out += ell(x - 1.8, y, 2.4, 2, "#8a6ac8", w=0.8) + ell(x + 1.8, y + 1, 2.4, 2, "#7a5ab8", w=0.8)
+    out += leaf(30, 58, 18, 2, -160, "#9ab08a", vein=False, w=1.1) + leaf(34, 58, 18, 2, -20, "#9ab08a", vein=False, w=1.1)
+    return out
+
+
+def garlic_chives():
+    out = ""
+    for x2, y2 in ((12, 16), (20, 10), (44, 10), (52, 16)):
+        d = f"M32 60 Q{(32 + x2) / 2} 36 {x2} {y2}"
+        out += line(d, "#2f7a3a", 3.4) + line(d, "#5aaa45", 2)
+    out += line("M32 60 L32 18", "#6aa63f", 1.6)
+    for a in range(-180, 1, 30):
+        ex, ey = 32 + 9 * math.cos(math.radians(a)), 16 + 8 * math.sin(math.radians(a))
+        out += line(f"M32 18 L{n(ex)} {n(ey)}", "#8ab05a", 0.9)
+        for k in range(6):
+            b = math.radians(k * 60)
+            out += dot(ex + 1.6 * math.cos(b), ey + 1.6 * math.sin(b), 1.1, "#ffffff")
+        out += dot(ex, ey, 0.8, "#e8d888")
+    return out
+
+
+def stevia():
+    c = "#5aaa45"
+    out = stem("M26 60 L26 12", "#6a9a3a", 2.2)
+    out += lobed(26, 48, 18, 6, -160, c, lobes=6, depth=0.85) + lobed(26, 48, 18, 6, -20, c, lobes=6, depth=0.85)
+    out += lobed(26, 32, 15, 5, -150, "#6cbc52", lobes=5, depth=0.85) + lobed(26, 32, 15, 5, -30, "#6cbc52", lobes=5, depth=0.85)
+    for dx, dy in ((-3, 10), (3, 10), (0, 7)):
+        out += circ(26 + dx, dy, 2, "#ffffff", "#c9c9b0", 0.8)
+    # sugar cube
+    out += path("M42 46 L52 42 L60 46 L50 50Z", "#ffffff", "#b8b0a0", 1.2)
+    out += path("M42 46 L50 50 L50 60 L42 56Z", "#f2eee4", "#b8b0a0", 1.2)
+    out += path("M50 50 L60 46 L60 56 L50 60Z", "#e6e0d2", "#b8b0a0", 1.2)
+    return out
+
+
+def calendula():
+    out = stem("M32 60 L32 30", "#5a9a3a", 2.2)
+    out += round_leaf(32, 54, 18, 5, -150, LEAF) + round_leaf(32, 48, 18, 5, -30, LEAF)
+    out += flower(32, 24, 22, 16, "#f6a21e", "#c0601a", petal_w=0.24)
+    out += flower(32, 24, 15, 12, "#f8b83a", "#a8501a", petal_w=0.3, rot=15)
+    return out
+
+
+ICONS.update({
+    "lovage": lovage, "tarragon": tarragon, "lemon_balm": lemon_balm, "savory": savory, "marjoram": marjoram,
+    "bay_laurel": bay_laurel, "sorrel": sorrel, "borage": borage, "nasturtium": nasturtium, "chamomile": chamomile,
+    "lemongrass": lemongrass, "lavender": lavender, "garlic_chives": garlic_chives, "stevia": stevia,
+    "calendula": calendula,
+})
+
 ICONS["salsify"] = salsify
 
 
