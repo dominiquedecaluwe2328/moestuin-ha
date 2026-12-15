@@ -1,0 +1,36 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Moestuin is already set up."
+    },
+    "step": {
+      "user": {
+        "title": "Set up your vegetable garden",
+        "description": "Choose the language for crop names and tips, and where your garden is. The location is used for local weather.",
+        "data": {
+          "language": "Language",
+          "location": "Garden location"
+        },
+        "data_description": {
+          "language": "Language for crop names, tips and notifications.",
+          "location": "Defaults to your Home Assistant home location."
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Crop database"
+      }
+    }
+  }
+}

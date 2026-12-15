@@ -1,0 +1,36 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Moestuin is al ingesteld."
+    },
+    "step": {
+      "user": {
+        "title": "Stel je moestuin in",
+        "description": "Kies de taal voor gewasnamen en tips, en waar je moestuin ligt. De locatie wordt gebruikt voor het lokale weer.",
+        "data": {
+          "language": "Taal",
+          "location": "Locatie van de moestuin"
+        },
+        "data_description": {
+          "language": "Taal voor gewasnamen, tips en meldingen.",
+          "location": "Standaard de thuislocatie van Home Assistant."
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Gewassendatabase"
+      }
+    }
+  }
+}
