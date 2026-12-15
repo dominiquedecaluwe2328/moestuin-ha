@@ -31,9 +31,10 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 @pytest.fixture(autouse=True)
 def fake_frontend(hass: HomeAssistant):
     """Pretend the frontend is loaded; its package is not installed in tests."""
-    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, DATA_PANELS
 
     hass.data[DATA_EXTRA_MODULE_URL] = set()
+    hass.data[DATA_PANELS] = {}
     hass.config.components.add("frontend")
     yield hass.data[DATA_EXTRA_MODULE_URL]
 

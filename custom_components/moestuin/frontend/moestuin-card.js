@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.4.0";
+const CARD_VERSION = "0.5.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 
@@ -78,6 +78,13 @@ const I18N = {
     sun_label: "Sun",
     buy: "Buy seeds",
   },
+};
+
+const TAB_ICONS = {
+  today: "mdi:weather-partly-cloudy",
+  month: "mdi:calendar-today",
+  garden: "mdi:sprout",
+  calendar: "mdi:calendar-month",
 };
 
 const ACTION_ICONS = {
@@ -236,8 +243,8 @@ class MoestuinCard extends HTMLElement {
       <style>${STYLES}</style>
       <ha-card class="${dark ? "dark" : ""}">
         <div class="header">
-          <ha-icon icon="mdi:sprout"></ha-icon>
-          <span>${esc(this._config.title || t.title)}</span>
+          <ha-icon icon="${tabs.length === 1 ? TAB_ICONS[tabs[0]] : "mdi:sprout"}"></ha-icon>
+          <span>${esc(this._config.title || (tabs.length === 1 ? t.tabs[tabs[0]] : t.title))}</span>
         </div>
         ${tabs.length > 1 ? `<nav>${tabs
           .map((tab) => `<button class="tab ${tab === this._tab ? "active" : ""}" data-tab="${tab}">${esc(t.tabs[tab])}</button>`)
