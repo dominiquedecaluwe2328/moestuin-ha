@@ -220,6 +220,51 @@ delete_bed:
       required: true
       selector:
         text:
+save_seed:
+  fields:
+    seed_id:
+      required: false
+      selector:
+        text:
+    crop:
+      required: false
+      example: "Wortel"
+      selector:
+        text:
+    variety:
+      required: false
+      example: "Nantaise"
+      selector:
+        text:
+    year:
+      required: false
+      selector:
+        number:
+          min: 1990
+          max: 2100
+          mode: box
+    use_by:
+      required: false
+      selector:
+        number:
+          min: 1990
+          max: 2100
+          mode: box
+    amount:
+      required: false
+      example: "1 zakje"
+      selector:
+        text:
+    notes:
+      required: false
+      selector:
+        text:
+delete_seed:
+  fields:
+    seed_id:
+      required: true
+      selector:
+        text:
 set_plan:
   fields:
     width:

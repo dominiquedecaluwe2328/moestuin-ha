@@ -23,9 +23,10 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
 - **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas.
 - **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
-- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan` en `moestuin.move_plant` voor automatiseringen.
+- **Zadenvoorraad**: welke zaden je hebt, tot wanneer ze goed kiemen (berekend per plantenfamilie) en welke je nu kunt zaaien, met een kooplink als ze op of over datum zijn. De maandmelding noemt de zaden uit je voorraad die je nu kunt zaaien.
+- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed` en `moestuin.delete_seed` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
-- **Dashboardkaart** in natuurlijke kleuren met zes tabbladen: Vandaag, Deze maand, Mijn moestuin, Plantagenda, Plattegrond en Kalender. Werkt in licht en donker thema.
+- **Dashboardkaart** in natuurlijke kleuren met zeven tabbladen: Vandaag, Deze maand, Mijn moestuin, Plantagenda, Plattegrond, Zaden en Kalender. Werkt in licht en donker thema.
 
 ## Dashboardkaart toevoegen
 
@@ -34,7 +35,7 @@ De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen
 ```yaml
 type: custom:moestuin-card
 # optioneel:
-# tabs: [today, month, garden, agenda, plan, calendar]
+# tabs: [today, month, garden, agenda, plan, seeds, calendar]
 # default_tab: garden
 # title: Onze moestuin
 ```

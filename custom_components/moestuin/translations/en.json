@@ -183,6 +183,9 @@
       "this_month_harvest": {
         "name": "Harvest this month"
       },
+      "seeds": {
+        "name": "Seed stock"
+      },
       "tip": {
         "name": "Tip of the day"
       }
@@ -218,6 +221,9 @@
     },
     "bed_not_found": {
       "message": "This bed is not on your garden plan."
+    },
+    "seed_needs_crop": {
+      "message": "Fill in which crop the seeds are for."
     },
     "plant_not_found": {
       "message": "This plant is not in your garden."
@@ -339,6 +345,50 @@
         "bed_id": {
           "name": "Bed id",
           "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Save seeds",
+      "description": "Adds seeds to your stock or changes them.",
+      "fields": {
+        "seed_id": {
+          "name": "Seed id",
+          "description": "Leave empty to add new seeds."
+        },
+        "crop": {
+          "name": "Crop",
+          "description": "Crop, for example Carrot."
+        },
+        "variety": {
+          "name": "Variety",
+          "description": "For example Nantes."
+        },
+        "year": {
+          "name": "Year",
+          "description": "Year bought or saved yourself."
+        },
+        "use_by": {
+          "name": "Good until",
+          "description": "Last good year. Leave empty to compute it from the plant family."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "For example 1 packet or 50 seeds."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "For example the variety or the spot in the garden."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Delete seeds",
+      "description": "Removes seeds from your stock (used up or thrown away).",
+      "fields": {
+        "seed_id": {
+          "name": "Seed id",
+          "description": "Seed id"
         }
       }
     },

@@ -98,3 +98,10 @@ ATTR_UNIT: Final = "unit"
 ATTR_PHOTO: Final = "photo"
 HARVEST_UNITS: Final = ["kg", "g", "pieces", "bunches"]
 MEDIA_FOLDER: Final = "moestuin"
+
+SERVICE_SAVE_SEED: Final = "save_seed"
+SERVICE_DELETE_SEED: Final = "delete_seed"
+ATTR_SEED_ID: Final = "seed_id"
+ATTR_VARIETY: Final = "variety"
+ATTR_YEAR: Final = "year"
+ATTR_USE_BY: Final = "use_by"

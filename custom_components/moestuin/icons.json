@@ -20,6 +20,12 @@
     },
     "move_plant": {
       "service": "mdi:cursor-move"
+    },
+    "save_seed": {
+      "service": "mdi:seed-plus-outline"
+    },
+    "delete_seed": {
+      "service": "mdi:seed-off-outline"
     }
   }
 }

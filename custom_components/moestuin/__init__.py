@@ -16,6 +16,12 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ACTION,
+    ATTR_SEED_ID,
+    ATTR_USE_BY,
+    ATTR_VARIETY,
+    ATTR_YEAR,
+    SERVICE_DELETE_SEED,
+    SERVICE_SAVE_SEED,
     ATTR_AMOUNT,
     ATTR_PHOTO,
     ATTR_UNIT,
@@ -46,6 +52,7 @@ from .const import (
     SERVICE_SET_PLAN,
 )
 from .garden import Bed
+from .seeds import Seed
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
@@ -100,6 +107,19 @@ SAVE_BED_SCHEMA = vol.Schema(
 )
 DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
 SET_PLAN_SCHEMA = vol.Schema({vol.Required(ATTR_WIDTH): SIZE, vol.Required(ATTR_LENGTH): SIZE})
+YEAR = vol.All(vol.Coerce(int), vol.Range(min=1990, max=2100))
+SAVE_SEED_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_SEED_ID): cv.string,
+        vol.Optional(ATTR_CROP): cv.string,
+        vol.Optional(ATTR_VARIETY): vol.Any(cv.string, None),
+        vol.Optional(ATTR_YEAR): vol.Any(YEAR, None),
+        vol.Optional(ATTR_USE_BY): vol.Any(YEAR, None),
+        vol.Optional(ATTR_AMOUNT): vol.Any(vol.Coerce(str), None),
+        vol.Optional(ATTR_NOTES): vol.Any(cv.string, None),
+    }
+)
+DELETE_SEED_SCHEMA = vol.Schema({vol.Required(ATTR_SEED_ID): cv.string})
 MOVE_PLANT_SCHEMA = vol.Schema({vol.Required(ATTR_PLANT): cv.string, vol.Optional(ATTR_BED): cv.string})
 
 REMOVE_LOG_ENTRY_SCHEMA = vol.Schema(
@@ -167,6 +187,30 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="bed_not_found")
         await garden.async_delete_bed(bed.id)
 
+    async def save_seed(call: ServiceCall) -> ServiceResponse:
+        data = loaded()
+        garden = data.garden
+        seed = garden.get_seed(call.data.get(ATTR_SEED_ID, ""))
+        if seed is None:
+            if ATTR_CROP not in call.data:
+                raise ServiceValidationError(translation_domain=DOMAIN, translation_key="seed_needs_crop")
+            seed = Seed(id=uuid.uuid4().hex[:12], name="")
+        if ATTR_CROP in call.data:
+            name = call.data[ATTR_CROP].strip()
+            crop = data.crops.find(name)
+            seed.crop_id = crop.id if crop else None
+            seed.name = crop.name(data.language) if crop else name
+        for key, attr in ((ATTR_VARIETY, "variety"), (ATTR_YEAR, "year"), (ATTR_USE_BY, "use_by"),
+                          (ATTR_AMOUNT, "amount"), (ATTR_NOTES, "notes")):
+            if key in call.data:
+                setattr(seed, attr, call.data[key] if call.data[key] != "" else None)
+        await garden.async_save_seed(seed)
+        today = dt_util.now().date()
+        return seed.as_attributes(data.crops, today.year, today.month)
+
+    async def delete_seed(call: ServiceCall) -> None:
+        await loaded().garden.async_delete_seed(call.data[ATTR_SEED_ID])
+
     async def set_plan(call: ServiceCall) -> None:
         await loaded().garden.async_set_plan(call.data[ATTR_WIDTH], call.data[ATTR_LENGTH])
 
@@ -201,6 +245,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     )
     hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
+    hass.services.async_register(
+        DOMAIN, SERVICE_SAVE_SEED, save_seed, schema=SAVE_SEED_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(DOMAIN, SERVICE_DELETE_SEED, delete_seed, schema=DELETE_SEED_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_MOVE_PLANT, move_plant, schema=MOVE_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
