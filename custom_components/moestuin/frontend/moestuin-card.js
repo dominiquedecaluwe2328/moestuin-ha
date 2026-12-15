@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.6.0";
+const CARD_VERSION = "0.7.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 
@@ -103,20 +103,20 @@ const ACTION_STYLE = {
   harvest: { icon: "mdi:basket", color: "#b8456f", soft: "#f8dde7" },
 };
 
-const CROP_EMOJI = {
-  tomato: "🍅", cucumber: "🥒", courgette: "🥒", pumpkin: "🎃", bell_pepper: "🫑", chili_pepper: "🌶️",
-  eggplant: "🍆", lettuce: "🥬", endive: "🥬", spinach: "🥬", rocket: "🌿", lambs_lettuce: "🌱",
-  swiss_chard: "🥬", kale: "🥬", brussels_sprouts: "🥦", broccoli: "🥦", cauliflower: "🥦", cabbage: "🥬",
-  kohlrabi: "🥬", radish: "🔴", carrot: "🥕", beetroot: "🟣", parsnip: "🥕", celeriac: "🥔", leek: "🧅",
-  onion: "🧅", shallot: "🧅", garlic: "🧄", potato: "🥔", pea: "🫛", snow_pea: "🫛", broad_bean: "🫘",
-  green_bean: "🫛", runner_bean: "🫛", sweet_corn: "🌽", strawberry: "🍓", rhubarb: "🌿", asparagus: "🌱",
-  basil: "🌿", parsley: "🌿", chives: "🌿", dill: "🌿", coriander: "🌿", thyme: "🌿", gherkin: "🥒",
-  melon: "🍈", ground_cherry: "🟡", summer_purslane: "🌱", winter_purslane: "🌱", turnip: "⚪",
-  salsify: "🥕", celery: "🥬", leaf_celery: "🌿", cress: "🌱", alfalfa: "🌱", fennel: "🌿",
-  chicory: "🥬", red_cabbage: "🟣", savoy_cabbage: "🥬", chinese_cabbage: "🥬", onion_seed: "🧅",
-  spring_onion: "🧅", chervil: "🌿", oregano: "🌿", sage: "🌿", rosemary: "🌿", mint: "🌿",
-  mustard: "🌼", phacelia: "💜",
-};
+// Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
+// Plants without a drawing of their own (for example added by AI) get the sprout icon.
+const ICON_BASE = "/moestuin_static/icons";
+const CROP_ICONS = new Set([
+  "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
+  "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
+  "cauliflower", "cabbage", "kohlrabi", "radish", "carrot", "beetroot", "parsnip", "celeriac", "leek",
+  "onion", "shallot", "garlic", "potato", "pea", "snow_pea", "broad_bean", "green_bean", "runner_bean",
+  "sweet_corn", "strawberry", "rhubarb", "asparagus", "basil", "parsley", "chives", "dill", "coriander",
+  "thyme", "gherkin", "melon", "ground_cherry", "summer_purslane", "winter_purslane", "turnip", "salsify",
+  "celery", "leaf_celery", "cress", "alfalfa", "fennel", "chicory", "red_cabbage", "savoy_cabbage",
+  "chinese_cabbage", "onion_seed", "spring_onion", "chervil", "oregano", "sage", "rosemary", "mint",
+  "mustard", "phacelia",
+]);
 
 const WEATHER_ICONS = {
   "clear-night": "mdi:weather-night",
@@ -268,9 +268,10 @@ class MoestuinCard extends HTMLElement {
     return this._cropIndex;
   }
 
-  _emoji(item) {
+  _icon(item, cls = "ci") {
     const id = typeof item === "object" ? item.crop_id || item.id || this._cropsByName()[item.name]?.id : this._cropsByName()[item]?.id;
-    return CROP_EMOJI[id] || "🌱";
+    const name = CROP_ICONS.has(id) ? id : "sprout";
+    return `<img class="${cls}" src="${ICON_BASE}/${name}.svg?v=${CARD_VERSION}" alt="" loading="lazy" draggable="false">`;
   }
 
   // ---------- rendering ----------
@@ -425,7 +426,7 @@ class MoestuinCard extends HTMLElement {
       const ordered = [...names.filter((n) => mine.has(n)), ...names.filter((n) => !mine.has(n))];
       const chip = (name) => {
         const url = action.startsWith("sow") ? crops[name]?.shop_url : null;
-        const inner = `<span class="e">${this._emoji(name)}</span>${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}`;
+        const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}`;
         const cls = `chip ${mine.has(name) ? "mine" : ""}`;
         return url
           ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${inner}</a>`
@@ -461,7 +462,7 @@ class MoestuinCard extends HTMLElement {
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
         <div class="photo" style="${p.photo_url ? `background-image:url('${esc(p.photo_url)}')` : ""}">
-          ${p.photo_url ? "" : `<span class="big-emoji">${this._emoji(p)}</span>`}
+          ${p.photo_url ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
@@ -518,7 +519,7 @@ class MoestuinCard extends HTMLElement {
           .map((m, i) => `<th class="${i + 1 === now ? "now" : ""}">${i + 1 === now ? `<span class="now-flag">${esc(m)}</span>` : esc(m)}</th>`)
           .join("")}</tr></thead>
         <tbody>${rows
-          .map((r) => `<tr><th><span class="e">${this._emoji(r)}</span>${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
+          .map((r) => `<tr><th>${this._icon(r)}${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
           .join("")}</tbody>
       </table></div>`;
   }
@@ -665,7 +666,8 @@ const STYLES = `
     padding: 3px 10px 3px 6px; font-size: 0.86rem; text-decoration: none;
   }
   .dark .chip { background: rgba(255,255,255,0.08); color: var(--mt-text); }
-  .chip .e { font-size: 1rem; }
+  .ci { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
+  .chip .ci { width: 22px; height: 22px; margin: -2px 0; }
   .chip.mine { background: var(--c); color: #fff; font-weight: 700; }
   .chip .star { color: #fff3b0; }
   a.chip:hover { filter: brightness(0.95); }
@@ -690,7 +692,12 @@ const STYLES = `
     position: relative; height: 110px; background: linear-gradient(135deg, #e3f2d9 0%, #c8e6b5 100%) center/cover no-repeat;
     display: flex; align-items: center; justify-content: center;
   }
-  .big-emoji { font-size: 3.4rem; }
+  .big-icon { width: 84px; height: 84px; filter: drop-shadow(0 3px 4px rgba(60, 50, 20, 0.18)); }
+  .photo-badge {
+    position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--mt-surface);
+    box-shadow: var(--mt-shadow); display: flex; align-items: center; justify-content: center;
+  }
+  .photo-badge .ci { width: 30px; height: 30px; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
   .info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
   .name { font-weight: 800; font-size: 1.05rem; }
@@ -727,7 +734,7 @@ const STYLES = `
   .cal thead th { font-weight: 800; color: var(--mt-muted); padding: 6px 2px 4px; text-transform: uppercase; font-size: 0.7rem; }
   .now-flag { background: var(--mt-green); color: #fff; padding: 2px 6px; border-radius: 8px; }
   .cal tbody th { text-align: left; white-space: nowrap; padding-right: 10px; font-weight: 700; }
-  .cal tbody th .e { margin-right: 6px; }
+  .cal tbody th .ci { width: 22px; height: 22px; margin-right: 6px; }
   .cal td { padding: 0; min-width: 28px; background: rgba(120, 130, 100, 0.08); border-radius: 7px; }
   .cal td.now { background: var(--mt-leaf-soft); box-shadow: inset 0 0 0 2px var(--mt-green); }
   .blocks { display: flex; flex-direction: column; gap: 2px; height: 28px; padding: 3px; box-sizing: border-box; }
