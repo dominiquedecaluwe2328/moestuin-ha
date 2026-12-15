@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 
 from .binary_sensor import frost_risk
 from .const import (
+    CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
@@ -54,6 +55,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
         messages.append(text(language, "notify.monthly", lines=" ".join(lines)))
+
+    if data.option(CONF_NOTIFY_FERTILIZE, True):
+        today = now.date()
+        due = []
+        for plant in data.garden.growing:
+            upcoming = plant.next_fertilize()
+            # On the day itself, and once a week (Monday) while it is overdue.
+            if upcoming and (upcoming == today or (upcoming < today and today.weekday() == 0)):
+                due.append(plant.name)
+        if due:
+            messages.append(text(language, "notify.fertilize", crops=", ".join(due)))
 
     return messages
 

@@ -9,10 +9,16 @@ import uuid
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from .ai import async_ai_details, async_find_photo, wikipedia_title
-from .const import CONF_AI_TASK_ENTITY, CONF_LANGUAGE, CONF_SHOP_LINKS, DEFAULT_LANGUAGE
+from .ai import async_ai_details, async_find_photo, photo_candidates, wikipedia_title
+from .const import (
+    CONF_AI_TASK_ENTITY,
+    CONF_LANGUAGE,
+    CONF_SHOP_LINKS,
+    DEFAULT_LANGUAGE,
+    DOMAIN,
+)
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
@@ -54,6 +60,7 @@ class MoestuinData:
         name: str,
         planted_on: date | None = None,
         notes: str | None = None,
+        action: str | None = None,
     ) -> GardenPlant:
         """Add a plant by name: from the built-in list, or filled in by AI."""
         language = self.language
@@ -79,9 +86,59 @@ class MoestuinData:
                 plant.details = details
         plant.planted_on = planted_on.isoformat() if planted_on else None
         plant.notes = notes or None
-        plant.photo_url, plant.photo_page = await async_find_photo(hass, title, language)
+        if planted_on and action:
+            plant.add_log(action, planted_on)
+        else:
+            plant.ensure_log()
+        plant.photo_url, plant.photo_page = await async_find_photo(
+            hass, self._photo_candidates(plant, title)
+        )
         await self.garden.async_add(plant)
         return plant
+
+    def _photo_candidates(self, plant: GardenPlant, title: str | None = None) -> list[tuple[str, str]]:
+        crop = self.crops.get(plant.crop_id) if plant.crop_id else None
+        return photo_candidates(
+            title or wikipedia_title(plant.name),
+            self.language,
+            plant.crop_id,
+            crop.name("en") if crop else None,
+        )
+
+    async def async_fill_missing_photos(self, hass: HomeAssistant) -> None:
+        """Look again for photos of plants that have none (e.g. added while offline)."""
+        for plant in self.garden.plants:
+            if plant.photo_url:
+                continue
+            photo, page = await async_find_photo(hass, self._photo_candidates(plant))
+            if photo:
+                plant.photo_url, plant.photo_page = photo, page
+                await self.garden.async_update(plant)
+
+    async def async_log_action(
+        self,
+        hass: HomeAssistant,
+        plant_ref: str,
+        action: str,
+        day: date,
+        note: str | None = None,
+    ) -> tuple[GardenPlant, dict[str, object]]:
+        """Record an action in the planting diary. Unknown plants are added first."""
+        plant = self.garden.find(plant_ref)
+        if plant is None:
+            plant = await self.async_add_plant(hass, plant_ref)
+        entry = plant.add_log(action, day, note)
+        await self.garden.async_update(plant)
+        return plant, entry
+
+    async def async_remove_log_entry(self, plant_ref: str, entry_id: str) -> None:
+        """Remove an entry from the planting diary."""
+        plant = self.garden.find(plant_ref)
+        if plant is None or not plant.remove_log(entry_id):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="entry_not_found"
+            )
+        await self.garden.async_update(plant)
 
 
 type MoestuinConfigEntry = ConfigEntry[MoestuinData]

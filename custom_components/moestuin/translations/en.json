@@ -16,6 +16,7 @@
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st",
+          "notify_fertilize": "Notify when it is time to feed",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
           "shop_links": "Show seed shop links"
@@ -44,6 +45,7 @@
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st",
+          "notify_fertilize": "Notify when it is time to feed",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
           "shop_links": "Show seed shop links"
@@ -138,6 +140,16 @@
         "mustard": "White mustard (green manure)",
         "phacelia": "Phacelia (green manure)"
       }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Sown indoors",
+        "sow_outdoors": "Sown outdoors",
+        "plant_out": "Planted out",
+        "set_out": "Set out",
+        "fertilize": "Fed",
+        "harvest": "Harvested"
+      }
     }
   },
   "entity": {
@@ -178,6 +190,9 @@
     "calendar": {
       "calendar": {
         "name": "Sowing and harvest calendar"
+      },
+      "planting_diary": {
+        "name": "Planting diary"
       }
     },
     "todo": {
@@ -189,6 +204,9 @@
   "exceptions": {
     "not_loaded": {
       "message": "Moestuin is not set up."
+    },
+    "entry_not_found": {
+      "message": "This entry is not in the planting diary."
     }
   },
   "services": {
@@ -207,6 +225,46 @@
         "notes": {
           "name": "Notes",
           "description": "For example the variety or the spot in the garden."
+        },
+        "action": {
+          "name": "What you did",
+          "description": "Added to the planting diary on the date above."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Add to planting diary",
+      "description": "Records when you sowed, planted, set out, fed or harvested a plant. Plants that are not in your garden yet are added.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "action": {
+          "name": "What you did",
+          "description": "Added to the planting diary on the date above."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "For example which fertiliser or how much."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Remove from planting diary",
+      "description": "Removes an entry from the planting diary.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "entry_id": {
+          "name": "Entry",
+          "description": "The id of the entry in the planting diary."
         }
       }
     }

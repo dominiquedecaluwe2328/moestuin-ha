@@ -16,6 +16,7 @@
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
@@ -44,6 +45,7 @@
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
@@ -138,6 +140,16 @@
         "mustard": "Gele mosterd (groenbemester)",
         "phacelia": "Phacelia (groenbemester)"
       }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Binnen gezaaid",
+        "sow_outdoors": "Buiten gezaaid",
+        "plant_out": "Uitgeplant",
+        "set_out": "Gepoot",
+        "fertilize": "Bemest",
+        "harvest": "Geoogst"
+      }
     }
   },
   "entity": {
@@ -178,6 +190,9 @@
     "calendar": {
       "calendar": {
         "name": "Zaai- en oogstkalender"
+      },
+      "planting_diary": {
+        "name": "Plantagenda"
       }
     },
     "todo": {
@@ -189,6 +204,9 @@
   "exceptions": {
     "not_loaded": {
       "message": "Moestuin is niet ingesteld."
+    },
+    "entry_not_found": {
+      "message": "Deze regel staat niet in de plantagenda."
     }
   },
   "services": {
@@ -207,6 +225,46 @@
         "notes": {
           "name": "Notities",
           "description": "Bijvoorbeeld het ras of de plek in de tuin."
+        },
+        "action": {
+          "name": "Wat heb je gedaan",
+          "description": "Wordt in de plantagenda gezet op de datum hierboven."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Vastleggen in plantagenda",
+      "description": "Legt vast wanneer je een plant hebt gezaaid, geplant, gepoot, bemest of geoogst. Staat de plant nog niet in je moestuin, dan wordt hij toegevoegd.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant in je moestuin, bijvoorbeeld Tomaat."
+        },
+        "action": {
+          "name": "Wat heb je gedaan",
+          "description": "Wordt in de plantagenda gezet op de datum hierboven."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg laten is vandaag."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Bijvoorbeeld welke mest of hoeveel."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Uit plantagenda verwijderen",
+      "description": "Verwijdert een regel uit de plantagenda.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant in je moestuin, bijvoorbeeld Tomaat."
+        },
+        "entry_id": {
+          "name": "Regel",
+          "description": "Het id van de regel in de plantagenda."
         }
       }
     }

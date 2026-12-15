@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.6.0";
+const PANEL_VERSION = "0.8.0";
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -91,6 +91,7 @@ class MoestuinPanel extends HTMLElement {
           [left, make({ tabs: ["today"], hero: true })],
           [left, make({ tabs: ["month"] })],
           [right, make({ tabs: ["garden"] })],
+          [right, make({ tabs: ["agenda"] })],
           [right, make({ tabs: ["calendar"] })],
         ].map(([col, card]) => (col.appendChild(card), card))
       : [left.appendChild(make({}))];

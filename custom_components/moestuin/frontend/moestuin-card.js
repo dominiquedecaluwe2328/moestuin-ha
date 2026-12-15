@@ -3,14 +3,37 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.6.0";
+const CARD_VERSION = "0.8.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
+const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "harvest"];
 
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", calendar: "Kalender" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
+    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
+    log_title: "Wat heb je gedaan?",
+    log_plant: "Welke plant? Bijv. Tomaat",
+    log_saved: (a, p) => `Vastgelegd: ${p} ${a.toLowerCase()}. Goed bezig!`,
+    log_need_plant: "Kies eerst een plant.",
+    year_title: (y) => `Jaaroverzicht ${y}`,
+    year_empty: "Nog niets vastgelegd dit jaar. Leg hierboven vast wat je zaait of plant, dan zie je het hier in één oogopslag.",
+    planned: "Gepland bemesten",
+    feed_title: "Bemestingsagenda",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "elke week" : `elke ${d / 7} weken`) : `elke ${d} dagen`),
+    feed_due: (n) => (n < 0 ? `${-n} dagen te laat` : n === 0 ? "vandaag" : n === 1 ? "morgen" : `over ${n} dagen`),
+    feed_now: "Bemest",
+    feed_wait: "na uitplanten",
+    feed_none: "Nog geen planten om te bemesten. Bemesten begint zodra een plant buiten in de grond staat.",
+    diary_title: "Logboek",
+    diary_empty: "Je logboek is nog leeg.",
+    friends: "Goede buren",
+    enemies: "Liever niet naast",
+    clash: (names) => `Let op: ${names} staat al in je moestuin. Zet ze niet naast elkaar.`,
+    good_match: (names) => `Mooi: ${names} uit je moestuin groeit hier graag naast.`,
+    bad_neighbour: "Slechte buur",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -49,7 +72,29 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", calendar: "Calendar" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
+    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
+    log_title: "What did you do?",
+    log_plant: "Which plant? E.g. Tomato",
+    log_saved: (a, p) => `Saved: ${p} ${a.toLowerCase()}. Well done!`,
+    log_need_plant: "Choose a plant first.",
+    year_title: (y) => `Year overview ${y}`,
+    year_empty: "Nothing recorded this year yet. Record what you sow or plant above and see it here at a glance.",
+    planned: "Planned feed",
+    feed_title: "Feeding schedule",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "every week" : `every ${d / 7} weeks`) : `every ${d} days`),
+    feed_due: (n) => (n < 0 ? `${-n} days late` : n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`),
+    feed_now: "Fed",
+    feed_wait: "after planting out",
+    feed_none: "No plants to feed yet. Feeding starts once a plant is in the ground outdoors.",
+    diary_title: "Diary",
+    diary_empty: "Your diary is still empty.",
+    friends: "Good neighbours",
+    enemies: "Keep away from",
+    clash: (names) => `Careful: ${names} is already in your garden. Don't plant them side by side.`,
+    good_match: (names) => `Nice: ${names} from your garden likes growing next to it.`,
+    bad_neighbour: "Bad neighbour",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -92,6 +137,7 @@ const TAB_ICONS = {
   today: "mdi:white-balance-sunny",
   month: "mdi:calendar-star",
   garden: "mdi:sprout",
+  agenda: "mdi:notebook-edit",
   calendar: "mdi:calendar-month",
 };
 
@@ -101,6 +147,13 @@ const ACTION_STYLE = {
   sow_outdoors: { icon: "mdi:seed", color: "#e8a317", soft: "#fdf0c8" },
   plant_out: { icon: "mdi:shovel", color: "#3f9a4a", soft: "#dcf1d6" },
   harvest: { icon: "mdi:basket", color: "#b8456f", soft: "#f8dde7" },
+};
+
+// Diary actions: the four above plus setting out (potatoes, onion sets) and feeding.
+const LOG_STYLE = {
+  ...ACTION_STYLE,
+  set_out: { icon: "mdi:tray-arrow-down", color: "#8a5a3c", soft: "#efe1d5" },
+  fertilize: { icon: "mdi:sack", color: "#2f8f8a", soft: "#d4efed" },
 };
 
 const CROP_EMOJI = {
@@ -195,6 +248,10 @@ class MoestuinCard extends HTMLElement {
     this._tab = null;
     this._busy = false;
     this._lastKey = null;
+    this._year = new Date().getFullYear();
+    this._logPlant = "";
+    this._logDate = "";
+    this._logMessage = "";
   }
 
   static getStubConfig() {
@@ -202,7 +259,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -268,6 +325,43 @@ class MoestuinCard extends HTMLElement {
     return this._cropIndex;
   }
 
+  _cropById(id) {
+    const db = this._state("crop_database");
+    if (this._cropByIdFor !== db) {
+      this._cropByIdFor = db;
+      this._cropById_ = {};
+      for (const crop of db?.attributes.crops || []) this._cropById_[crop.id] = crop;
+    }
+    return this._cropById_[id];
+  }
+
+  _findCrop(name) {
+    const wanted = (name || "").trim().toLowerCase();
+    if (!wanted) return null;
+    return (this._state("crop_database")?.attributes.crops || []).find((c) => c.name.toLowerCase() === wanted || c.id === wanted) || null;
+  }
+
+  // Companion planting tip for a crop name: good and bad neighbours, and clashes with the garden.
+  _companionHtml(name) {
+    const t = this._t;
+    const crop = this._findCrop(name);
+    if (!crop || (!crop.friends?.length && !crop.enemies?.length)) return "";
+    const growing = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested && p.crop_id && p.crop_id !== crop.id);
+    const inGarden = new Set(growing.map((p) => p.crop_id));
+    const chip = (id, cls) => {
+      const c = this._cropById(id);
+      return c ? `<span class="nb ${cls} ${inGarden.has(id) ? "here" : ""}">${this._emoji(c)} ${esc(c.name)}</span>` : "";
+    };
+    const clashes = (crop.enemies || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
+    const matches = (crop.friends || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
+    return `<div class="companions">
+      ${clashes.length ? `<div class="nb-alert bad">⚠️ ${esc(t.clash(clashes.join(", ")))}</div>` : ""}
+      ${matches.length ? `<div class="nb-alert good">💚 ${esc(t.good_match(matches.join(", ")))}</div>` : ""}
+      ${crop.friends?.length ? `<div class="nb-line"><span class="nb-label">🤝 ${esc(t.friends)}</span>${crop.friends.map((id) => chip(id, "friend")).join("")}</div>` : ""}
+      ${crop.enemies?.length ? `<div class="nb-line"><span class="nb-label">🚫 ${esc(t.enemies)}</span>${crop.enemies.map((id) => chip(id, "enemy")).join("")}</div>` : ""}
+    </div>`;
+  }
+
   _emoji(item) {
     const id = typeof item === "object" ? item.crop_id || item.id || this._cropsByName()[item.name]?.id : this._cropsByName()[item]?.id;
     return CROP_EMOJI[id] || "🌱";
@@ -314,6 +408,10 @@ class MoestuinCard extends HTMLElement {
       newInput.value = typed;
       if (focused) newInput.focus();
       newInput.addEventListener("keydown", (ev) => ev.key === "Enter" && this._addPlant());
+      const tip = this.shadowRoot.querySelector("#plant-tip");
+      const showTip = () => (tip.innerHTML = this._companionHtml(newInput.value));
+      newInput.addEventListener("input", showTip);
+      showTip();
       this.shadowRoot.querySelector("#plant-add").addEventListener("click", () => this._addPlant());
     }
     this.shadowRoot.querySelectorAll("[data-harvest]").forEach((btn) =>
@@ -322,6 +420,7 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
+    this._wireAgenda();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -456,8 +555,10 @@ class MoestuinCard extends HTMLElement {
       const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
       return { pct, left: p.days_to_harvest - days };
     };
+    const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
     const card = (p) => {
       const prog = p.harvested ? null : progress(p);
+      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
         <div class="photo" style="${p.photo_url ? `background-image:url('${esc(p.photo_url)}')` : ""}">
@@ -471,6 +572,7 @@ class MoestuinCard extends HTMLElement {
             ${p.water ? `<span class="fact water">💧 ${esc(p.water)}</span>` : ""}
             ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
           </div>
+          ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
             ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
@@ -491,9 +593,195 @@ class MoestuinCard extends HTMLElement {
         <datalist id="crop-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
         <button id="plant-add" class="primary" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.adding : t.add)}</button>
       </div>
+      <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}</div>`}`;
+  }
+
+  _isoToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  _fmtDate(iso, opts = { day: "numeric", month: "short" }) {
+    return new Date(iso + "T12:00:00").toLocaleDateString(this._hass.locale?.language || this._lang, opts);
+  }
+
+  _render_agenda() {
+    const t = this._t;
+    const plants = this._state("garden")?.attributes.plants || [];
+    const crops = this._state("crop_database")?.attributes.crops || [];
+    const today = this._isoToday();
+    const year = this._year;
+    const names = [...new Set([...plants.filter((p) => !p.harvested).map((p) => p.name), ...crops.map((c) => c.name)])];
+
+    // 1. Record what you did.
+    const form = `
+      <section class="box">
+        <div class="box-title">✍️ ${esc(t.log_title)}</div>
+        <div class="log-form">
+          <input id="log-plant" list="log-list" placeholder="${esc(t.log_plant)}" value="${esc(this._logPlant)}">
+          <datalist id="log-list">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+          <input id="log-date" type="date" value="${esc(this._logDate || today)}" max="${today}">
+        </div>
+        <div id="log-tip" class="tip-slot">${this._companionHtml(this._logPlant)}</div>
+        <div class="log-buttons">${LOG_ACTIONS.map((a) => {
+          const st = LOG_STYLE[a];
+          return `<button class="log-btn" data-log="${a}" style="--c:${st.color};--soft:${st.soft}" ${this._busy ? "disabled" : ""}><ha-icon icon="${st.icon}"></ha-icon>${esc(t.log_do[a])}</button>`;
+        }).join("")}</div>
+        ${this._logMessage ? `<div class="log-msg">${esc(this._logMessage)}</div>` : ""}
+      </section>`;
+
+    // 2. The year at a glance: one row per plant, a dot per diary entry.
+    const inYear = (iso) => iso && iso.startsWith(String(year));
+    const rows = plants.filter((p) => (p.log || []).some((e) => inYear(e.date)) || (!p.harvested && year === new Date().getFullYear()));
+    const nowMonth = year === new Date().getFullYear() ? new Date().getMonth() + 1 : 0;
+    const planned = (p) => {
+      if (!p.next_fertilize || !p.fertilize_every_days || p.harvested) return [];
+      const out = [];
+      let d = new Date(p.next_fertilize + "T12:00:00");
+      while (d.getFullYear() <= year && out.length < 26) {
+        if (d.getFullYear() === year && d.getMonth() >= 3 && d.getMonth() <= 8) out.push(d.toISOString().slice(0, 10));
+        d = new Date(d.getTime() + p.fertilize_every_days * 86400000);
+      }
+      return out;
+    };
+    const dot = (iso, action, plannedDot) => {
+      const day = Number(iso.slice(8, 10));
+      const st = LOG_STYLE[action];
+      const label = `${this._fmtDate(iso)} · ${plannedDot ? t.planned : t.log[action]}`;
+      return `<i class="dot ${plannedDot ? "planned" : ""}" style="left:${((day - 1) / 31) * 100}%;--c:${st.color}" title="${esc(label)}"></i>`;
+    };
+    const yearRows = rows.map((p) => {
+      const entries = (p.log || []).filter((e) => inYear(e.date));
+      const plan = planned(p);
+      const cells = t.months.map((_, i) => {
+        const m = String(i + 1).padStart(2, "0");
+        const inMonth = (iso) => iso.slice(5, 7) === m;
+        const dots = [
+          ...plan.filter(inMonth).map((iso) => dot(iso, "fertilize", true)),
+          ...entries.filter((e) => inMonth(e.date)).map((e) => dot(e.date, e.action, false)),
+        ].join("");
+        return `<td class="${i + 1 === nowMonth ? "now" : ""}"><div class="dots">${dots}</div></td>`;
+      }).join("");
+      return `<tr class="${p.harvested ? "done" : ""}"><th><span class="e">${this._emoji(p)}</span>${esc(p.name)}</th>${cells}</tr>`;
+    }).join("");
+    const overview = `
+      <section class="box">
+        <div class="box-title year-head">
+          <button class="nav-btn" data-year="-1" aria-label="previous">‹</button>
+          <span>📅 ${esc(t.year_title(year))}</span>
+          <button class="nav-btn" data-year="1" aria-label="next">›</button>
+        </div>
+        <div class="legend">
+          ${LOG_ACTIONS.map((a) => `<span class="lg" style="--c:${LOG_STYLE[a].color};--soft:${LOG_STYLE[a].soft}"><i class="round"></i>${esc(t.log[a])}</span>`).join("")}
+          <span class="lg" style="--c:${LOG_STYLE.fertilize.color};--soft:transparent"><i class="round ring"></i>${esc(t.planned)}</span>
+        </div>
+        ${rows.length ? `<div class="table-wrap flat"><table class="cal year">
+          <thead><tr><th></th>${t.months.map((m, i) => `<th>${i + 1 === nowMonth ? `<span class="now-flag">${esc(m)}</span>` : esc(m)}</th>`).join("")}</tr></thead>
+          <tbody>${yearRows}</tbody></table></div>` : `<div class="muted small">${esc(t.year_empty)}</div>`}
+      </section>`;
+
+    // 3. Feeding schedule.
+    const feed = plants
+      .filter((p) => !p.harvested && p.fertilize_every_days)
+      .map((p) => ({ p, days: p.next_fertilize ? Math.round((new Date(p.next_fertilize + "T12:00:00") - new Date(today + "T12:00:00")) / 86400000) : null }))
+      .sort((a, b) => (a.days ?? 9999) - (b.days ?? 9999));
+    const feedRows = feed.map(({ p, days }) => {
+      const status = days === null ? "wait" : days < 0 ? "late" : days <= 2 ? "soon" : "later";
+      return `<div class="feed-row">
+        <span class="e">${this._emoji(p)}</span>
+        <div class="feed-name"><b>${esc(p.name)}</b><div class="muted small">${esc(t.feed_every(p.fertilize_every_days))}${p.last_fertilized ? ` · ${esc(t.log.fertilize)} ${esc(this._fmtDate(p.last_fertilized))}` : ""}</div></div>
+        <span class="due ${status}">${days === null ? esc(t.feed_wait) : `${esc(this._fmtDate(p.next_fertilize))} · ${esc(t.feed_due(days))}`}</span>
+        ${days !== null && days <= 7 ? `<button class="pill feed" data-feed="${esc(p.uid)}"><ha-icon icon="mdi:sack"></ha-icon>${esc(t.feed_now)}</button>` : ""}
+      </div>`;
+    }).join("");
+    const feeding = `
+      <section class="box">
+        <div class="box-title">🧺 ${esc(t.feed_title)}</div>
+        ${feed.length ? `<div class="feed-list">${feedRows}</div>` : `<div class="muted small">${esc(t.feed_none)}</div>`}
+      </section>`;
+
+    // 4. Diary, newest first, grouped by month.
+    const entries = plants
+      .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
+      .filter((e) => inYear(e.date))
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    let lastMonth = "";
+    const diaryRows = entries.map((e) => {
+      const st = LOG_STYLE[e.action] || LOG_STYLE.plant_out;
+      const month = e.date.slice(0, 7);
+      const head = month !== lastMonth ? `<div class="d-month">${esc(t.months_long[Number(e.date.slice(5, 7)) - 1])}</div>` : "";
+      lastMonth = month;
+      return `${head}<div class="d-row">
+        <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
+        <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
+      </div>`;
+    }).join("");
+    const diary = `
+      <section class="box">
+        <div class="box-title">📖 ${esc(t.diary_title)} ${year}</div>
+        ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
+      </section>`;
+
+    return `<div class="agenda">${form}${overview}${feeding}${diary}</div>`;
+  }
+
+  _wireAgenda() {
+    const root = this.shadowRoot;
+    const plant = root.querySelector("#log-plant");
+    const day = root.querySelector("#log-date");
+    plant?.addEventListener("input", () => {
+      this._logPlant = plant.value;
+      root.querySelector("#log-tip").innerHTML = this._companionHtml(plant.value);
+    });
+    day?.addEventListener("input", () => (this._logDate = day.value));
+    root.querySelectorAll("[data-log]").forEach((btn) =>
+      btn.addEventListener("click", () => this._log(this._logPlant.trim(), btn.dataset.log, this._logDate || this._isoToday()))
+    );
+    root.querySelectorAll("[data-feed]").forEach((btn) =>
+      btn.addEventListener("click", () => this._log(btn.dataset.feed, "fertilize", this._isoToday(), true))
+    );
+    root.querySelectorAll("[data-unlog]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [plantId, entryId] = btn.dataset.unlog.split("|");
+        this._hass.callService("moestuin", "remove_log_entry", { plant: plantId, entry_id: entryId });
+      })
+    );
+    root.querySelectorAll("[data-year]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        this._year += Number(btn.dataset.year);
+        this._render();
+      })
+    );
+  }
+
+  async _log(plant, action, date, quiet = false) {
+    const t = this._t;
+    if (!plant) {
+      this._logMessage = t.log_need_plant;
+      this._render();
+      return;
+    }
+    if (this._busy) return;
+    this._busy = true;
+    this._render();
+    try {
+      const res = await this._hass.callService("moestuin", "log_action", { plant, action, date }, undefined, true, true);
+      const name = res?.response?.plant?.name || plant;
+      this._logMessage = quiet ? "" : t.log_saved(t.log[action], name);
+      if (!quiet) this._logPlant = "";
+    } catch (err) {
+      console.error("Moestuin: could not record", err);
+      this._logMessage = String(err?.message || err);
+    } finally {
+      this._busy = false;
+      this._lastKey = null;
+      this._render();
+    }
   }
 
   _render_calendar() {
@@ -732,6 +1020,75 @@ const STYLES = `
   .cal td.now { background: var(--mt-leaf-soft); box-shadow: inset 0 0 0 2px var(--mt-green); }
   .blocks { display: flex; flex-direction: column; gap: 2px; height: 28px; padding: 3px; box-sizing: border-box; }
   .blocks i { flex: 1; border-radius: 4px; display: block; }
+
+  /* Companion planting */
+  .tip-slot:empty { display: none; }
+  .tip-slot { margin: -4px 0 14px; }
+  .box .tip-slot { margin: 0 0 10px; }
+  .companions { background: var(--mt-surface); border-radius: 16px; padding: 10px 12px; box-shadow: var(--mt-shadow); display: flex; flex-direction: column; gap: 8px; }
+  .box .companions { box-shadow: none; background: var(--mt-bg); }
+  .nb-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .nb-label { font-weight: 800; font-size: 0.85rem; margin-right: 4px; }
+  .nb { font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; }
+  .nb.friend { background: #dcf1d6; color: #2f6f38; }
+  .nb.enemy { background: #f9d9d2; color: #a3381f; }
+  .nb.here { font-weight: 800; box-shadow: inset 0 0 0 2px currentColor; }
+  .dark .nb.friend { background: #2f4a2a; color: #b7e3a8; }
+  .dark .nb.enemy { background: #4a2a24; color: #f3b5a6; }
+  .nb-alert { font-size: 0.88rem; font-weight: 700; padding: 6px 10px; border-radius: 12px; }
+  .nb-alert.bad { background: #f9d9d2; color: #a3381f; }
+  .nb-alert.good { background: #dcf1d6; color: #2f6f38; }
+  .foe { font-size: 0.78rem; font-weight: 700; color: #a3381f; background: #f9d9d2; padding: 3px 8px; border-radius: 10px; align-self: flex-start; }
+
+  /* Planting diary */
+  .agenda { display: flex; flex-direction: column; gap: 14px; }
+  .box { background: var(--mt-surface); border-radius: 18px; padding: 14px; box-shadow: var(--mt-shadow); }
+  .box-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; }
+  .year-head { display: flex; align-items: center; gap: 8px; }
+  .nav-btn { border: none; background: var(--mt-leaf-soft); color: var(--mt-green-dark); font: inherit; font-weight: 800; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .log-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .log-form input {
+    font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(120,130,100,0.3);
+    background: var(--mt-bg); color: var(--mt-text);
+  }
+  #log-plant { flex: 1; min-width: 160px; }
+  .log-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .log-btn {
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    border: 2px solid var(--c); background: var(--soft); color: #2b2a20; border-radius: 999px; padding: 6px 12px;
+  }
+  .log-btn ha-icon { color: var(--c); --mdc-icon-size: 18px; }
+  .log-btn:hover { background: var(--c); color: #fff; }
+  .log-btn:hover ha-icon { color: #fff; }
+  .log-msg { margin-top: 10px; font-weight: 700; color: var(--mt-green-dark); }
+  .dark .log-msg { color: var(--mt-green); }
+  .lg i.round { border-radius: 50%; }
+  .lg i.ring { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+  .table-wrap.flat { box-shadow: none; padding: 0; }
+  table.year td { height: 26px; }
+  table.year tr.done th { opacity: 0.55; }
+  .dots { position: relative; height: 26px; margin: 0 6px; }
+  .dot {
+    position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -2px; border-radius: 50%;
+    background: var(--c); box-shadow: 0 0 0 2px var(--mt-surface);
+  }
+  .dot.planned { background: var(--mt-surface); box-shadow: inset 0 0 0 2px var(--c); width: 10px; height: 10px; margin-top: -5px; }
+  .feed-list { display: flex; flex-direction: column; gap: 8px; }
+  .feed-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
+  .feed-row .e { font-size: 1.4rem; }
+  .feed-name { flex: 1; min-width: 120px; }
+  .due { font-size: 0.82rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
+  .due.late { background: #f9d9d2; color: #a3381f; }
+  .due.soon { background: #fdf0c8; color: #7a5a00; }
+  .due.wait { background: transparent; color: var(--mt-muted); font-weight: 600; }
+  .pill.feed { background: #d4efed; color: #1f6a66; }
+  .diary { display: flex; flex-direction: column; gap: 4px; }
+  .d-month { font-weight: 800; text-transform: capitalize; color: var(--mt-muted); margin: 8px 0 2px; font-size: 0.85rem; }
+  .d-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .d-date { width: 26px; text-align: right; font-weight: 800; }
+  .circle.small { width: 28px; height: 28px; flex: none; }
+  .circle.small ha-icon { --mdc-icon-size: 16px; }
+  .d-text { flex: 1; min-width: 0; }
 `;
 
 if (!customElements.get("moestuin-card")) {

@@ -16,6 +16,7 @@ CONF_NOTIFY_MONTHLY: Final = "notify_monthly"
 CONF_NOTIFY_TIME: Final = "notify_time"
 CONF_SHOP_LINKS: Final = "shop_links"
 CONF_SIDEBAR: Final = "sidebar"
+CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 
 LANGUAGES: Final = ["nl", "en"]
 DEFAULT_LANGUAGE: Final = "nl"
@@ -44,3 +45,29 @@ SERVICE_ADD_PLANT: Final = "add_plant"
 ATTR_CROP: Final = "crop"
 ATTR_PLANTED_ON: Final = "planted_on"
 ATTR_NOTES: Final = "notes"
+
+# What the user can record in the planting diary.
+LOG_SET_OUT: Final = "set_out"  # potatoes, onion sets, garlic ("poten")
+LOG_FERTILIZE: Final = "fertilize"
+LOG_ACTIONS: Final = [
+    ACTION_SOW_INDOORS,
+    ACTION_SOW_OUTDOORS,
+    ACTION_PLANT_OUT,
+    LOG_SET_OUT,
+    LOG_FERTILIZE,
+    ACTION_HARVEST,
+]
+# Actions after which a plant is in the ground and can be fed.
+IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
+
+# Days between feeds, by how hungry a crop is. Feeding season is April - September.
+FERTILIZE_INTERVAL_DAYS: Final = {"heavy": 14, "medium": 28, "light": 56}
+FERTILIZE_FIRST_MONTH: Final = 4
+FERTILIZE_LAST_MONTH: Final = 9
+
+SERVICE_LOG_ACTION: Final = "log_action"
+SERVICE_REMOVE_LOG_ENTRY: Final = "remove_log_entry"
+ATTR_PLANT: Final = "plant"
+ATTR_ACTION: Final = "action"
+ATTR_DATE: Final = "date"
+ATTR_ENTRY_ID: Final = "entry_id"

@@ -1,0 +1,981 @@
+{
+ "asparagus": {
+  "friends": [
+   "basil",
+   "parsley",
+   "tomato"
+  ],
+  "enemies": [
+   "garlic",
+   "onion",
+   "potato",
+   "shallot"
+  ]
+ },
+ "basil": {
+  "friends": [
+   "asparagus",
+   "bell_pepper",
+   "chili_pepper",
+   "cucumber",
+   "eggplant",
+   "ground_cherry",
+   "tomato"
+  ],
+  "enemies": []
+ },
+ "beetroot": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "garlic",
+   "green_bean",
+   "kale",
+   "kohlrabi",
+   "lettuce",
+   "onion",
+   "red_cabbage",
+   "savoy_cabbage"
+  ],
+  "enemies": [
+   "runner_bean",
+   "spinach",
+   "swiss_chard"
+  ]
+ },
+ "bell_pepper": {
+  "friends": [
+   "basil",
+   "carrot",
+   "onion",
+   "oregano"
+  ],
+  "enemies": [
+   "fennel"
+  ]
+ },
+ "broad_bean": {
+  "friends": [
+   "lettuce",
+   "potato",
+   "spinach"
+  ],
+  "enemies": [
+   "chives",
+   "fennel",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "shallot",
+   "spring_onion"
+  ]
+ },
+ "broccoli": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "rosemary",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "brussels_sprouts": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "cabbage": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "green_bean",
+   "leaf_celery",
+   "lettuce",
+   "mint",
+   "potato",
+   "rosemary",
+   "sage",
+   "spinach",
+   "swiss_chard",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "carrot": {
+  "friends": [
+   "bell_pepper",
+   "chili_pepper",
+   "chives",
+   "leek",
+   "lettuce",
+   "onion",
+   "onion_seed",
+   "pea",
+   "radish",
+   "rosemary",
+   "sage",
+   "shallot",
+   "snow_pea",
+   "tomato"
+  ],
+  "enemies": [
+   "dill",
+   "parsnip"
+  ]
+ },
+ "cauliflower": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "celeriac": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "cucumber",
+   "green_bean",
+   "kale",
+   "kohlrabi",
+   "leek",
+   "red_cabbage",
+   "savoy_cabbage",
+   "tomato"
+  ],
+  "enemies": [
+   "lettuce",
+   "potato"
+  ]
+ },
+ "celery": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "cucumber",
+   "green_bean",
+   "kale",
+   "kohlrabi",
+   "leek",
+   "red_cabbage",
+   "savoy_cabbage",
+   "tomato"
+  ],
+  "enemies": [
+   "lettuce",
+   "potato",
+   "sweet_corn"
+  ]
+ },
+ "chervil": {
+  "friends": [
+   "lettuce",
+   "radish"
+  ],
+  "enemies": []
+ },
+ "chili_pepper": {
+  "friends": [
+   "basil",
+   "carrot",
+   "onion",
+   "oregano"
+  ],
+  "enemies": [
+   "fennel"
+  ]
+ },
+ "chinese_cabbage": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "chives": {
+  "friends": [
+   "carrot",
+   "lettuce",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": [
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "coriander": {
+  "friends": [
+   "spinach"
+  ],
+  "enemies": [
+   "fennel"
+  ]
+ },
+ "courgette": {
+  "friends": [
+   "dill",
+   "green_bean",
+   "lettuce",
+   "onion",
+   "runner_bean",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "cress": {
+  "friends": [
+   "lettuce",
+   "radish"
+  ],
+  "enemies": []
+ },
+ "cucumber": {
+  "friends": [
+   "basil",
+   "celeriac",
+   "celery",
+   "dill",
+   "fennel",
+   "green_bean",
+   "lettuce",
+   "onion",
+   "pea",
+   "radish",
+   "snow_pea",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato",
+   "sage",
+   "tomato"
+  ]
+ },
+ "dill": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "courgette",
+   "cucumber",
+   "gherkin",
+   "kale",
+   "kohlrabi",
+   "lettuce",
+   "red_cabbage",
+   "savoy_cabbage"
+  ],
+  "enemies": [
+   "carrot",
+   "fennel"
+  ]
+ },
+ "eggplant": {
+  "friends": [
+   "basil",
+   "green_bean",
+   "spinach"
+  ],
+  "enemies": [
+   "fennel",
+   "potato"
+  ]
+ },
+ "endive": {
+  "friends": [
+   "fennel",
+   "leek"
+  ],
+  "enemies": []
+ },
+ "fennel": {
+  "friends": [
+   "cucumber",
+   "endive",
+   "leek",
+   "lettuce"
+  ],
+  "enemies": [
+   "bell_pepper",
+   "broad_bean",
+   "chili_pepper",
+   "coriander",
+   "dill",
+   "eggplant",
+   "green_bean",
+   "kohlrabi",
+   "runner_bean",
+   "tomato"
+  ]
+ },
+ "garlic": {
+  "friends": [
+   "beetroot",
+   "parsnip",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": [
+   "asparagus",
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "gherkin": {
+  "friends": [
+   "dill",
+   "green_bean",
+   "lettuce",
+   "onion",
+   "pea",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "green_bean": {
+  "friends": [
+   "beetroot",
+   "cabbage",
+   "celeriac",
+   "celery",
+   "courgette",
+   "cucumber",
+   "eggplant",
+   "gherkin",
+   "potato",
+   "pumpkin",
+   "savoy_cabbage",
+   "strawberry",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "chives",
+   "fennel",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "shallot",
+   "spring_onion"
+  ]
+ },
+ "ground_cherry": {
+  "friends": [
+   "basil"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "kale": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "mint",
+   "potato",
+   "sage",
+   "spinach",
+   "swiss_chard",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "kohlrabi": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "fennel",
+   "mustard",
+   "strawberry",
+   "tomato"
+  ]
+ },
+ "lambs_lettuce": {
+  "friends": [
+   "leek",
+   "onion"
+  ],
+  "enemies": []
+ },
+ "leaf_celery": {
+  "friends": [
+   "cabbage",
+   "leek",
+   "tomato"
+  ],
+  "enemies": []
+ },
+ "leek": {
+  "friends": [
+   "carrot",
+   "celeriac",
+   "celery",
+   "endive",
+   "fennel",
+   "lambs_lettuce",
+   "leaf_celery",
+   "lettuce",
+   "salsify",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": [
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "lettuce": {
+  "friends": [
+   "beetroot",
+   "broad_bean",
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "carrot",
+   "cauliflower",
+   "chervil",
+   "chinese_cabbage",
+   "chives",
+   "courgette",
+   "cress",
+   "cucumber",
+   "dill",
+   "fennel",
+   "gherkin",
+   "kale",
+   "kohlrabi",
+   "leek",
+   "melon",
+   "onion",
+   "pea",
+   "radish",
+   "red_cabbage",
+   "salsify",
+   "savoy_cabbage",
+   "snow_pea",
+   "strawberry",
+   "swiss_chard",
+   "tomato"
+  ],
+  "enemies": [
+   "celeriac",
+   "celery",
+   "parsley"
+  ]
+ },
+ "melon": {
+  "friends": [
+   "lettuce",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "mint": {
+  "friends": [
+   "cabbage",
+   "kale"
+  ],
+  "enemies": [
+   "parsley"
+  ]
+ },
+ "mustard": {
+  "friends": [],
+  "enemies": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "kale",
+   "kohlrabi",
+   "radish",
+   "red_cabbage",
+   "savoy_cabbage",
+   "turnip"
+  ]
+ },
+ "onion": {
+  "friends": [
+   "beetroot",
+   "bell_pepper",
+   "carrot",
+   "chili_pepper",
+   "courgette",
+   "cucumber",
+   "gherkin",
+   "lambs_lettuce",
+   "lettuce",
+   "parsnip",
+   "strawberry",
+   "swiss_chard",
+   "tomato"
+  ],
+  "enemies": [
+   "asparagus",
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "sage",
+   "snow_pea"
+  ]
+ },
+ "onion_seed": {
+  "friends": [
+   "carrot"
+  ],
+  "enemies": [
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "oregano": {
+  "friends": [
+   "bell_pepper",
+   "chili_pepper",
+   "tomato"
+  ],
+  "enemies": []
+ },
+ "parsley": {
+  "friends": [
+   "asparagus",
+   "radish",
+   "tomato"
+  ],
+  "enemies": [
+   "lettuce",
+   "mint"
+  ]
+ },
+ "parsnip": {
+  "friends": [
+   "garlic",
+   "onion",
+   "radish"
+  ],
+  "enemies": [
+   "carrot"
+  ]
+ },
+ "pea": {
+  "friends": [
+   "carrot",
+   "cucumber",
+   "gherkin",
+   "lettuce",
+   "radish",
+   "spinach",
+   "sweet_corn",
+   "turnip"
+  ],
+  "enemies": [
+   "chives",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "shallot",
+   "spring_onion",
+   "tomato"
+  ]
+ },
+ "potato": {
+  "friends": [
+   "broad_bean",
+   "cabbage",
+   "green_bean",
+   "kale",
+   "spinach",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "asparagus",
+   "celeriac",
+   "celery",
+   "courgette",
+   "cucumber",
+   "eggplant",
+   "gherkin",
+   "ground_cherry",
+   "melon",
+   "pumpkin",
+   "tomato"
+  ]
+ },
+ "pumpkin": {
+  "friends": [
+   "green_bean",
+   "runner_bean",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "radish": {
+  "friends": [
+   "carrot",
+   "chervil",
+   "cress",
+   "cucumber",
+   "lettuce",
+   "parsley",
+   "parsnip",
+   "pea",
+   "snow_pea",
+   "spinach"
+  ],
+  "enemies": [
+   "mustard"
+  ]
+ },
+ "red_cabbage": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "rosemary": {
+  "friends": [
+   "broccoli",
+   "cabbage",
+   "carrot",
+   "sage"
+  ],
+  "enemies": []
+ },
+ "runner_bean": {
+  "friends": [
+   "courgette",
+   "pumpkin",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "beetroot",
+   "chives",
+   "fennel",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "shallot",
+   "spring_onion"
+  ]
+ },
+ "sage": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "carrot",
+   "cauliflower",
+   "chinese_cabbage",
+   "kale",
+   "kohlrabi",
+   "red_cabbage",
+   "rosemary",
+   "savoy_cabbage"
+  ],
+  "enemies": [
+   "cucumber",
+   "onion"
+  ]
+ },
+ "salsify": {
+  "friends": [
+   "leek",
+   "lettuce"
+  ],
+  "enemies": []
+ },
+ "savoy_cabbage": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "green_bean",
+   "lettuce",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "shallot": {
+  "friends": [
+   "carrot"
+  ],
+  "enemies": [
+   "asparagus",
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "snow_pea": {
+  "friends": [
+   "carrot",
+   "cucumber",
+   "lettuce",
+   "radish",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "chives",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "shallot",
+   "spring_onion"
+  ]
+ },
+ "spinach": {
+  "friends": [
+   "broad_bean",
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "coriander",
+   "eggplant",
+   "kale",
+   "kohlrabi",
+   "pea",
+   "potato",
+   "radish",
+   "red_cabbage",
+   "savoy_cabbage",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": [
+   "beetroot",
+   "swiss_chard"
+  ]
+ },
+ "spring_onion": {
+  "friends": [],
+  "enemies": [
+   "broad_bean",
+   "green_bean",
+   "pea",
+   "runner_bean",
+   "snow_pea"
+  ]
+ },
+ "strawberry": {
+  "friends": [
+   "chives",
+   "garlic",
+   "green_bean",
+   "leek",
+   "lettuce",
+   "onion",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "kale",
+   "kohlrabi",
+   "red_cabbage",
+   "savoy_cabbage"
+  ]
+ },
+ "summer_purslane": {
+  "friends": [
+   "sweet_corn"
+  ],
+  "enemies": []
+ },
+ "sweet_corn": {
+  "friends": [
+   "courgette",
+   "cucumber",
+   "gherkin",
+   "green_bean",
+   "melon",
+   "pea",
+   "potato",
+   "pumpkin",
+   "runner_bean",
+   "snow_pea",
+   "summer_purslane"
+  ],
+  "enemies": [
+   "celery"
+  ]
+ },
+ "swiss_chard": {
+  "friends": [
+   "cabbage",
+   "kale",
+   "lettuce",
+   "onion"
+  ],
+  "enemies": [
+   "beetroot",
+   "spinach"
+  ]
+ },
+ "thyme": {
+  "friends": [
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "cauliflower",
+   "chinese_cabbage",
+   "kale",
+   "kohlrabi",
+   "red_cabbage",
+   "savoy_cabbage",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": []
+ },
+ "tomato": {
+  "friends": [
+   "asparagus",
+   "basil",
+   "carrot",
+   "celeriac",
+   "celery",
+   "chives",
+   "garlic",
+   "leaf_celery",
+   "leek",
+   "lettuce",
+   "onion",
+   "oregano",
+   "parsley",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "cucumber",
+   "fennel",
+   "kohlrabi",
+   "pea",
+   "potato"
+  ]
+ },
+ "turnip": {
+  "friends": [
+   "pea"
+  ],
+  "enemies": [
+   "mustard"
+  ]
+ }
+}
