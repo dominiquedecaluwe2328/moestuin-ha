@@ -17,7 +17,7 @@ from .const import ACTIONS
 
 _LOGGER = logging.getLogger(__name__)
 
-USER_AGENT = "MoestuinHA (Home Assistant integration)"
+USER_AGENT = "MoestuinHA/0.7 (Home Assistant integration; https://github.com/dominiquedecaluwe2328/moestuin-ha)"
 MONTH_OPTIONS = [str(month) for month in range(1, 13)]
 
 CHOICES: dict[str, list[str]] = {
@@ -137,22 +137,69 @@ def wikipedia_title(name: str) -> str:
     return title[:1].upper() + title[1:]
 
 
+# English Wikipedia articles with a good lead photo, used when the article in the
+# user's language has none (or a different title).
+PHOTO_TITLES: dict[str, str] = {
+    "tomato": "Tomato", "cucumber": "Cucumber", "courgette": "Zucchini", "pumpkin": "Pumpkin",
+    "bell_pepper": "Bell pepper", "chili_pepper": "Chili pepper", "eggplant": "Eggplant",
+    "lettuce": "Lettuce", "endive": "Endive", "spinach": "Spinach", "rocket": "Eruca vesicaria",
+    "lambs_lettuce": "Valerianella locusta", "swiss_chard": "Chard", "kale": "Kale",
+    "brussels_sprouts": "Brussels sprout", "broccoli": "Broccoli", "cauliflower": "Cauliflower",
+    "cabbage": "Cabbage", "kohlrabi": "Kohlrabi", "radish": "Radish", "carrot": "Carrot",
+    "beetroot": "Beetroot", "parsnip": "Parsnip", "celeriac": "Celeriac", "leek": "Leek",
+    "onion": "Onion", "shallot": "Shallot", "garlic": "Garlic", "potato": "Potato", "pea": "Pea",
+    "snow_pea": "Snow pea", "broad_bean": "Vicia faba", "green_bean": "Green bean",
+    "runner_bean": "Phaseolus coccineus", "sweet_corn": "Sweet corn", "strawberry": "Strawberry",
+    "rhubarb": "Rhubarb", "asparagus": "Asparagus", "basil": "Basil", "parsley": "Parsley",
+    "chives": "Chives", "dill": "Dill", "coriander": "Coriander", "thyme": "Thymus vulgaris",
+    "gherkin": "Gherkin", "melon": "Melon", "ground_cherry": "Physalis peruviana",
+    "summer_purslane": "Portulaca oleracea", "winter_purslane": "Claytonia perfoliata",
+    "turnip": "Turnip", "salsify": "Scorzonera hispanica", "celery": "Celery",
+    "leaf_celery": "Celery", "cress": "Garden cress", "alfalfa": "Alfalfa", "fennel": "Fennel",
+    "chicory": "Chicory", "red_cabbage": "Red cabbage", "savoy_cabbage": "Savoy cabbage",
+    "chinese_cabbage": "Napa cabbage", "onion_seed": "Onion", "spring_onion": "Scallion",
+    "chervil": "Chervil", "oregano": "Oregano", "sage": "Salvia officinalis",
+    "rosemary": "Rosemary", "mint": "Mentha", "mustard": "Sinapis alba",
+    "phacelia": "Phacelia tanacetifolia",
+}
+
+
+def photo_candidates(
+    title: str, language: str, crop_id: str | None = None, english_name: str | None = None
+) -> list[tuple[str, str]]:
+    """Return the (language, article) pairs to try for a photo, best first."""
+    candidates = [(language, title)]
+    if crop_id in PHOTO_TITLES:
+        candidates.append(("en", PHOTO_TITLES[crop_id]))
+    elif english_name:
+        candidates.append(("en", wikipedia_title(english_name)))
+    unique: list[tuple[str, str]] = []
+    for item in candidates:
+        if item not in unique:
+            unique.append(item)
+    return unique
+
+
 async def async_find_photo(
-    hass: HomeAssistant, title: str, language: str
+    hass: HomeAssistant, candidates: list[tuple[str, str]]
 ) -> tuple[str | None, str | None]:
-    """Return (photo url, article url) from Wikipedia, or (None, None)."""
+    """Return (photo url, article url) from the first Wikipedia article with a photo."""
     session = async_get_clientsession(hass)
-    url = f"https://{language}.wikipedia.org/api/rest_v1/page/summary/{quote(title.replace(' ', '_'))}"
-    try:
-        async with session.get(
-            url, headers={"User-Agent": USER_AGENT}, timeout=aiohttp.ClientTimeout(total=10)
-        ) as resp:
-            if resp.status != 200:
-                return None, None
-            data = await resp.json()
-    except (aiohttp.ClientError, TimeoutError, ValueError) as err:
-        _LOGGER.debug("No Wikipedia photo for %s: %s", title, err)
-        return None, None
-    photo = (data.get("thumbnail") or {}).get("source")
-    page = ((data.get("content_urls") or {}).get("desktop") or {}).get("page")
-    return photo, page
+    first_page: str | None = None
+    for language, title in candidates:
+        url = f"https://{language}.wikipedia.org/api/rest_v1/page/summary/{quote(title.replace(' ', '_'))}"
+        try:
+            async with session.get(
+                url, headers={"User-Agent": USER_AGENT}, timeout=aiohttp.ClientTimeout(total=10)
+            ) as resp:
+                if resp.status != 200:
+                    continue
+                data = await resp.json()
+        except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+            _LOGGER.debug("No Wikipedia photo for %s: %s", title, err)
+            continue
+        page = ((data.get("content_urls") or {}).get("desktop") or {}).get("page")
+        first_page = first_page or page
+        if photo := (data.get("thumbnail") or {}).get("source"):
+            return photo, first_page
+    return None, first_page

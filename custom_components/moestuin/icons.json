@@ -2,6 +2,12 @@
   "services": {
     "add_plant": {
       "service": "mdi:sprout"
+    },
+    "log_action": {
+      "service": "mdi:notebook-edit"
+    },
+    "remove_log_entry": {
+      "service": "mdi:notebook-remove"
     }
   }
 }

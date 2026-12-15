@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .const import ACTIONS
+from .const import ACTIONS, LOG_FERTILIZE
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
 from .texts import text
@@ -21,7 +21,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the calendar."""
-    async_add_entities([GardenCalendar(entry)])
+    async_add_entities([GardenCalendar(entry), PlantingDiaryCalendar(entry)])
 
 
 def _month_start(year: int, month: int) -> date:
@@ -84,3 +84,66 @@ class GardenCalendar(MoestuinEntity, CalendarEntity):
             if month > 12:
                 year, month = year + 1, 1
         return events
+
+
+def diary_events(data: MoestuinData, start: date, end: date) -> list[CalendarEvent]:
+    """Return what was done in the garden, plus the planned feeds, between two dates."""
+    language = data.language
+    events: list[CalendarEvent] = []
+    for plant in data.garden.plants:
+        for item in plant.log:
+            day = date.fromisoformat(item["date"])
+            if start <= day < end:
+                events.append(
+                    CalendarEvent(
+                        start=day,
+                        end=day + timedelta(days=1),
+                        summary=f"{text(language, 'log.' + item['action'])}: {plant.name}",
+                        description=item.get("note") or None,
+                        uid=f"{plant.uid}-{item['id']}",
+                    )
+                )
+        today = dt_util.now().date()
+        for day in plant.fertilize_dates(end - timedelta(days=1)):
+            if day >= start:
+                events.append(
+                    CalendarEvent(
+                        start=day,
+                        end=day + timedelta(days=1),
+                        summary=f"{text(language, 'log.plan_fertilize')}: {plant.name}",
+                        description=text(
+                            language, "log.overdue" if day < today else "log.every",
+                            days=plant.fertilize_interval,
+                        ),
+                        uid=f"{plant.uid}-{LOG_FERTILIZE}-{day.isoformat()}",
+                    )
+                )
+    events.sort(key=lambda event: (event.start, event.summary))
+    return events
+
+
+class PlantingDiaryCalendar(MoestuinEntity, CalendarEntity):
+    """When you sowed, planted, fed and harvested, and when to feed next."""
+
+    _attr_icon = "mdi:notebook-edit"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the calendar."""
+        super().__init__(entry, "planting_diary")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def event(self) -> CalendarEvent | None:
+        """Return today's or the next event."""
+        today = dt_util.now().date()
+        events = diary_events(self.data, today, today + timedelta(days=366))
+        return events[0] if events else None
+
+    async def async_get_events(
+        self, hass: HomeAssistant, start_date: datetime, end_date: datetime
+    ) -> list[CalendarEvent]:
+        """Return the diary events between two dates."""
+        return diary_events(self.data, start_date.date(), end_date.date() + timedelta(days=1))
