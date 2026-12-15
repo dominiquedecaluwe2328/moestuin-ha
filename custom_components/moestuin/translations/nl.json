@@ -153,6 +153,13 @@
         "harvest": "Geoogst"
       }
     },
+    "verdict": {
+      "options": {
+        "repeat": "Weer doen",
+        "maybe": "Misschien",
+        "avoid": "Niet meer"
+      }
+    },
     "unit": {
       "options": {
         "kg": "kg",
@@ -387,6 +394,28 @@
         "bed_id": {
           "name": "Bed-id",
           "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Plant beoordelen",
+      "description": "Na het seizoen: hoe deed deze plant het, en wil je hem volgend jaar weer?",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant in je moestuin, bijvoorbeeld Tomaat."
+        },
+        "rating": {
+          "name": "Sterren",
+          "description": "1 tot 5 sterren."
+        },
+        "verdict": {
+          "name": "Volgend jaar",
+          "description": "Weer doen, misschien of niet meer."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Wat ging goed of mis? Bijvoorbeeld: te dicht op elkaar gezaaid."
         }
       }
     },

@@ -58,6 +58,8 @@ class GardenPlant:
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
     family: str | None = None
     bed_id: str | None = None
+    # After the season: {"rating": 1-5, "verdict": repeat/maybe/avoid, "note", "date"}.
+    review: dict[str, Any] | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str) -> GardenPlant:
@@ -101,6 +103,31 @@ class GardenPlant:
         if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
+
+    def set_review(
+        self, day: date, rating: int | None = None, verdict: str | None = None, note: str | None = None
+    ) -> dict[str, Any]:
+        """Store (or update) how this plant did this season."""
+        review = dict(self.review or {})
+        if rating is not None:
+            review["rating"] = rating
+        if verdict is not None:
+            review["verdict"] = verdict
+        if note is not None:
+            review["note"] = note or None
+        review["date"] = day.isoformat()
+        self.review = review
+        return review
+
+    @property
+    def harvest_totals(self) -> dict[str, float]:
+        """Return the harvested amount per unit."""
+        totals: dict[str, float] = {}
+        for item in self.log:
+            if item["action"] == ACTION_HARVEST and item.get("amount") is not None:
+                unit = item.get("unit") or "kg"
+                totals[unit] = round(totals.get(unit, 0) + float(item["amount"]), 3)
+        return totals
 
     def remove_log(self, entry_id: str) -> bool:
         """Remove a diary entry. Return whether it existed."""
@@ -214,6 +241,8 @@ class GardenPlant:
             "family": self.family,
             "bed_id": self.bed_id,
             "year": self.season_year,
+            "review": dict(self.review) if self.review else None,
+            "harvest_totals": self.harvest_totals,
             "own_photo": next(
                 (item["photo"] for item in reversed(self.log) if item.get("photo")), None
             ),
@@ -428,6 +457,23 @@ class Garden:
             if plant_year is not None and year - ROTATION_YEARS <= plant_year < year:
                 conflicts.append(plant)
         return conflicts
+
+    def reviews(self) -> list[dict[str, Any]]:
+        """Return the latest review per crop, newest season first."""
+        latest: dict[str, dict[str, Any]] = {}
+        for plant in self._plants.values():
+            if not plant.review:
+                continue
+            key = plant.crop_id or plant.name.casefold()
+            item = {
+                "name": plant.name,
+                "crop_id": plant.crop_id,
+                "year": plant.season_year or int(plant.review["date"][:4]),
+                **plant.review,
+            }
+            if key not in latest or (item["year"], item["date"]) > (latest[key]["year"], latest[key]["date"]):
+                latest[key] = item
+        return sorted(latest.values(), key=lambda item: (-item["year"], item["name"]))
 
     @callback
     def async_add_listener(self, listener: Callable[[], None]) -> Callable[[], None]:

@@ -19,6 +19,7 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     DEFAULT_NOTIFY_TIME,
+    REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .texts import MONTHS, text
@@ -74,6 +75,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
         )
         if in_stock:
             messages.append(text(language, "notify.seeds", crops=", ".join(in_stock)))
+
+    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1 and now.month in (REVIEW_MONTH, REVIEW_MONTH + 1):
+        open_reviews = sorted(
+            {
+                plant.name
+                for plant in data.garden.plants
+                if plant.season_year == now.year and not plant.review
+            }
+        )
+        if open_reviews:
+            messages.append(text(language, "notify.review", crops=", ".join(open_reviews)))
 
     if data.option(CONF_NOTIFY_FERTILIZE, True):
         today = now.date()

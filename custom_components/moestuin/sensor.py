@@ -17,6 +17,7 @@ from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .planning import bed_suggestions
+from .task_weather import best_days
 from .water import bed_water_status
 from .texts import MONTHS
 
@@ -187,6 +188,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                 for bed in garden.beds
             ],
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
+            "reviews": garden.reviews(),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }
 
@@ -224,6 +226,7 @@ class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], 
             "precipitation": today.precipitation if today else None,
             "forecast": [day.as_dict() for day in weather.days[1:]],
             "weather_entity": self.coordinator.weather_entity,
+            "best_days": best_days(weather),
         }
 
 

@@ -327,6 +327,33 @@ identify_problem:
       default: false
       selector:
         boolean:
+review_plant:
+  fields:
+    plant:
+      required: true
+      example: "Tomaat"
+      selector:
+        text:
+    rating:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: slider
+    verdict:
+      required: false
+      selector:
+        select:
+          translation_key: verdict
+          options:
+            - "repeat"
+            - "maybe"
+            - "avoid"
+    notes:
+      required: false
+      selector:
+        text:
 delete_seed:
   fields:
     seed_id:

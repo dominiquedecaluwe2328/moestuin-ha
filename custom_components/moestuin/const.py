@@ -119,3 +119,10 @@ ATTR_WATER_MINUTES: Final = "water_minutes"
 
 SERVICE_IDENTIFY_PROBLEM: Final = "identify_problem"
 ATTR_LOG: Final = "log"
+
+# After the season: a review per plant.
+SERVICE_REVIEW_PLANT: Final = "review_plant"
+ATTR_RATING: Final = "rating"
+ATTR_VERDICT: Final = "verdict"
+VERDICTS: Final = ["repeat", "maybe", "avoid"]
+REVIEW_MONTH: Final = 10  # remind on 1 October and 1 November

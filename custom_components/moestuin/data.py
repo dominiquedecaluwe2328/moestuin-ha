@@ -161,6 +161,22 @@ class MoestuinData:
         await self.garden.async_update(plant)
         return plant
 
+    async def async_review_plant(
+        self,
+        plant_ref: str,
+        day: date,
+        rating: int | None = None,
+        verdict: str | None = None,
+        note: str | None = None,
+    ) -> GardenPlant:
+        """Store how a plant did this season."""
+        plant = self.garden.find(plant_ref)
+        if plant is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
+        plant.set_review(day, rating, verdict, note)
+        await self.garden.async_update(plant)
+        return plant
+
     async def async_remove_log_entry(self, plant_ref: str, entry_id: str) -> None:
         """Remove an entry from the planting diary."""
         plant = self.garden.find(plant_ref)

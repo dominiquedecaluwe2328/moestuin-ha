@@ -153,6 +153,13 @@
         "harvest": "Harvested"
       }
     },
+    "verdict": {
+      "options": {
+        "repeat": "Again",
+        "maybe": "Maybe",
+        "avoid": "Never again"
+      }
+    },
     "unit": {
       "options": {
         "kg": "kg",
@@ -387,6 +394,28 @@
         "bed_id": {
           "name": "Bed id",
           "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Review plant",
+      "description": "After the season: how did this plant do, and do you want it again next year?",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name of the plant in your garden, for example Tomato."
+        },
+        "rating": {
+          "name": "Stars",
+          "description": "1 to 5 stars."
+        },
+        "verdict": {
+          "name": "Next year",
+          "description": "Again, maybe or never again."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "What went well or wrong? For example: sown too close together."
         }
       }
     },

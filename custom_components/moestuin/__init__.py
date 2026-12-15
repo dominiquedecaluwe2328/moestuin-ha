@@ -19,6 +19,10 @@ from homeassistant.util import dt as dt_util
 from .const import (
     ATTR_ACTION,
     ATTR_LOG,
+    ATTR_RATING,
+    ATTR_VERDICT,
+    SERVICE_REVIEW_PLANT,
+    VERDICTS,
     CONF_AI_TASK_ENTITY,
     LOG_PROBLEM,
     SERVICE_IDENTIFY_PROBLEM,
@@ -153,6 +157,14 @@ SAVE_SEED_SCHEMA = vol.Schema(
 DELETE_SEED_SCHEMA = vol.Schema({vol.Required(ATTR_SEED_ID): cv.string})
 MOVE_PLANT_SCHEMA = vol.Schema({vol.Required(ATTR_PLANT): cv.string, vol.Optional(ATTR_BED): cv.string})
 
+REVIEW_PLANT_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_PLANT): cv.string,
+        vol.Optional(ATTR_RATING): vol.All(vol.Coerce(int), vol.Range(min=1, max=5)),
+        vol.Optional(ATTR_VERDICT): vol.In(VERDICTS),
+        vol.Optional(ATTR_NOTES): vol.Any(cv.string, None),
+    }
+)
 REMOVE_LOG_ENTRY_SCHEMA = vol.Schema(
     {vol.Required(ATTR_PLANT): cv.string, vol.Required(ATTR_ENTRY_ID): cv.string}
 )
@@ -286,6 +298,17 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         plant = await data.async_move_plant(call.data[ATTR_PLANT], call.data.get(ATTR_BED))
         return plant.as_attributes(data.language)
 
+    async def review_plant(call: ServiceCall) -> ServiceResponse:
+        data = loaded()
+        plant = await data.async_review_plant(
+            call.data[ATTR_PLANT],
+            dt_util.now().date(),
+            call.data.get(ATTR_RATING),
+            call.data.get(ATTR_VERDICT),
+            call.data.get(ATTR_NOTES),
+        )
+        return plant.as_attributes(data.language)
+
     async def remove_log_entry(call: ServiceCall) -> None:
         await loaded().async_remove_log_entry(call.data[ATTR_PLANT], call.data[ATTR_ENTRY_ID])
 
@@ -320,6 +343,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         supports_response=SupportsResponse.OPTIONAL,
     )
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
+    hass.services.async_register(
+        DOMAIN, SERVICE_REVIEW_PLANT, review_plant, schema=REVIEW_PLANT_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     hass.services.async_register(
         DOMAIN, SERVICE_SAVE_SEED, save_seed, schema=SAVE_SEED_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,

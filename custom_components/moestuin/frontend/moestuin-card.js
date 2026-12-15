@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.11.0";
+const CARD_VERSION = "0.12.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -64,6 +64,27 @@ const I18N = {
     photo_added: "Foto toegevoegd",
     harvest_title: (y) => `Oogst ${y}`,
     harvest_total: (kg) => `In totaal ${kg} kg geoogst. Lekker!`,
+    review_title: (y) => `Terugblik op ${y}`,
+    review_hint: "Hoe deden je planten het? Geef sterren en kies of je ze volgend jaar weer wilt.",
+    review_empty: "Nog geen planten in dit jaar. Na het seizoen kun je ze hier beoordelen.",
+    review_note: "Wat ging goed of mis?",
+    verdicts: { repeat: "Weer doen", maybe: "Misschien", avoid: "Niet meer" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Volgend jaar weer",
+    never_again: "Liever niet meer",
+    your_review: (v, y) => `Jouw oordeel (${y}): ${v}`,
+    best_title: "Beste dag om…",
+    best_task: { sow: "Zaaien en planten", fertilize: "Bemesten", water: "Water geven" },
+    best_reason: {
+      rain_after: "droog, daarna een buitje",
+      mild: "mild en droog",
+      dry: "droog weer",
+      none: "geen goede dag de komende dagen",
+      rain_coming: "regen op komst, wacht maar",
+      hot: "warm: geef 's avonds water",
+    },
+    today_word: "vandaag",
+    tomorrow_word: "morgen",
     harvest_empty: "Nog geen oogst vastgelegd. Kies Geoogst en vul in hoeveel, dan zie je hier je oogst groeien.",
     seed_add_title: "Zaad toevoegen",
     seed_crop: "Gewas, bijv. Wortel",
@@ -202,6 +223,27 @@ const I18N = {
     photo_added: "Photo added",
     harvest_title: (y) => `Harvest ${y}`,
     harvest_total: (kg) => `${kg} kg harvested in total. Enjoy!`,
+    review_title: (y) => `Looking back on ${y}`,
+    review_hint: "How did your plants do? Give stars and choose whether you want them again next year.",
+    review_empty: "No plants in this year yet. After the season you can rate them here.",
+    review_note: "What went well or wrong?",
+    verdicts: { repeat: "Again", maybe: "Maybe", avoid: "Never again" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Again next year",
+    never_again: "Rather not again",
+    your_review: (v, y) => `Your verdict (${y}): ${v}`,
+    best_title: "Best day to…",
+    best_task: { sow: "Sow and plant", fertilize: "Feed", water: "Water" },
+    best_reason: {
+      rain_after: "dry, then a shower",
+      mild: "mild and dry",
+      dry: "dry weather",
+      none: "no good day in the coming days",
+      rain_coming: "rain is coming, just wait",
+      hot: "warm: water in the evening",
+    },
+    today_word: "today",
+    tomorrow_word: "tomorrow",
     harvest_empty: "No harvest recorded yet. Choose Harvested and fill in how much to see your harvest grow here.",
     seed_add_title: "Add seeds",
     seed_crop: "Crop, e.g. Carrot",
@@ -516,7 +558,11 @@ class MoestuinCard extends HTMLElement {
   _companionHtml(name) {
     const t = this._t;
     const crop = this._findCrop(name);
-    if (!crop || (!crop.friends?.length && !crop.enemies?.length)) return "";
+    const review = this._reviewFor(crop ? crop.id : null, name);
+    const reviewHtml = review?.verdict
+      ? `<div class="nb-alert ${review.verdict === "avoid" ? "bad" : review.verdict === "repeat" ? "good" : ""}">${t.verdict_icons[review.verdict]} ${esc(t.your_review(t.verdicts[review.verdict], review.year))}${review.rating ? ` ${"★".repeat(review.rating)}` : ""}${review.note ? ` · ${esc(review.note)}` : ""}</div>`
+      : "";
+    if (!crop || (!crop.friends?.length && !crop.enemies?.length)) return reviewHtml ? `<div class="companions">${reviewHtml}</div>` : "";
     const growing = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested && p.crop_id && p.crop_id !== crop.id);
     const inGarden = new Set(growing.map((p) => p.crop_id));
     const chip = (id, cls) => {
@@ -526,11 +572,19 @@ class MoestuinCard extends HTMLElement {
     const clashes = (crop.enemies || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
     const matches = (crop.friends || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
     return `<div class="companions">
+      ${reviewHtml}
       ${clashes.length ? `<div class="nb-alert bad">⚠️ ${esc(t.clash(clashes.join(", ")))}</div>` : ""}
       ${matches.length ? `<div class="nb-alert good">💚 ${esc(t.good_match(matches.join(", ")))}</div>` : ""}
       ${crop.friends?.length ? `<div class="nb-line"><span class="nb-label">🤝 ${esc(t.friends)}</span>${crop.friends.map((id) => chip(id, "friend")).join("")}</div>` : ""}
       ${crop.enemies?.length ? `<div class="nb-line"><span class="nb-label">🚫 ${esc(t.enemies)}</span>${crop.enemies.map((id) => chip(id, "enemy")).join("")}</div>` : ""}
     </div>`;
+  }
+
+  // Your latest season review of a crop (by crop id, or by name for own plants).
+  _reviewFor(cropId, name) {
+    const reviews = this._state("garden")?.attributes.reviews || [];
+    const wanted = (name || "").trim().toLowerCase();
+    return reviews.find((r) => (cropId && r.crop_id === cropId) || (wanted && r.name.toLowerCase() === wanted)) || null;
   }
 
   _emoji(item) {
@@ -662,6 +716,7 @@ class MoestuinCard extends HTMLElement {
             })
             .join("")}</div>
         </div>`;
+      html += this._bestDaysHtml(a.best_days || []);
     } else {
       html += `<p class="muted">${esc(t.no_weather)}</p>`;
     }
@@ -687,6 +742,25 @@ class MoestuinCard extends HTMLElement {
     return html;
   }
 
+  _bestDaysHtml(tasks) {
+    const t = this._t;
+    if (!tasks.length) return "";
+    const icons = { sow: "mdi:seed-outline", fertilize: "mdi:sack", water: "mdi:watering-can-outline" };
+    const today = this._isoToday();
+    const tomorrow = new Date(Date.now() + 86400000);
+    const tomorrowIso = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
+    const dayName = (iso) => iso === today ? t.today_word : iso === tomorrowIso ? t.tomorrow_word : t.days[new Date(iso + "T12:00:00").getDay()];
+    return `<div class="best">
+      <div class="best-title">📅 ${esc(t.best_title)}</div>
+      <div class="best-row">${tasks.map((x) => `<div class="best-item ${x.date ? "" : "none"} ${x.task}">
+        <ha-icon icon="${icons[x.task] || "mdi:calendar"}"></ha-icon>
+        <div><div class="best-task">${esc(t.best_task[x.task] || x.task)}</div>
+        <div class="best-day">${x.date ? esc(dayName(x.date)) : "–"}</div>
+        <div class="muted small">${esc(t.best_reason[x.reason] || "")}</div></div>
+      </div>`).join("")}</div>
+    </div>`;
+  }
+
   _render_month() {
     const t = this._t;
     const crops = this._cropsByName();
@@ -699,7 +773,9 @@ class MoestuinCard extends HTMLElement {
       const ordered = [...names.filter((n) => mine.has(n)), ...names.filter((n) => !mine.has(n))];
       const chip = (name) => {
         const url = action.startsWith("sow") ? crops[name]?.shop_url : null;
-        const inner = `<span class="e">${this._emoji(name)}</span>${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}`;
+        const verdict = this._reviewFor(crops[name]?.id, name)?.verdict;
+        const mark = verdict === "repeat" || verdict === "avoid" ? ` <span class="vmark" title="${esc(t.verdicts[verdict])}">${t.verdict_icons[verdict]}</span>` : "";
+        const inner = `<span class="e">${this._emoji(name)}</span>${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
         const cls = `chip ${mine.has(name) ? "mine" : ""}`;
         return url
           ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${inner}</a>`
@@ -916,7 +992,31 @@ class MoestuinCard extends HTMLElement {
           </div>`).join("")}</div>` : `<div class="muted small">${esc(t.harvest_empty)}</div>`}
       </section>`;
 
-    // 5. Diary, newest first, grouped by month.
+    // 5. After the season: stars and "again next year?" per plant of this year.
+    const seasonPlants = plants.filter((p) => p.year === year);
+    const reviews = this._state("garden")?.attributes.reviews || [];
+    const stars = (p) => [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${(p.review?.rating || 0) >= n ? "on" : ""}" data-rate="${esc(p.uid)}|${n}" title="${n}">★</button>`).join("");
+    const verdictBtns = (p) => Object.keys(t.verdicts).map((v) => `<button class="pill v-btn ${v} ${p.review?.verdict === v ? "on" : ""}" data-verdict="${esc(p.uid)}|${v}">${t.verdict_icons[v]} ${esc(t.verdicts[v])}</button>`).join("");
+    const totalsTxt = (p) => Object.entries(p.harvest_totals || {}).map(([u, n]) => `${fmt(n)} ${t.units[u] || u}`).join(" + ");
+    const listOf = (verdict) => reviews.filter((r) => r.verdict === verdict).map((r) => `<span class="chip">${this._emoji(r)} ${esc(r.name)}${r.rating ? ` <span class="muted small">${"★".repeat(r.rating)}</span>` : ""}</span>`).join("");
+    const again = listOf("repeat");
+    const never = listOf("avoid");
+    const season = `
+      <section class="box">
+        <div class="box-title">🍂 ${esc(t.review_title(year))}</div>
+        ${seasonPlants.length ? `<div class="muted small" style="margin-bottom:8px">${esc(t.review_hint)}</div>
+          <div class="rv-list">${seasonPlants.map((p) => `<div class="rv-row">
+            <div class="rv-head"><span class="e">${this._emoji(p)}</span><b>${esc(p.name)}</b>
+              ${totalsTxt(p) ? `<span class="muted small">🧺 ${esc(totalsTxt(p))}</span>` : ""}
+              <span class="rv-stars">${stars(p)}</span></div>
+            <div class="rv-verdicts">${verdictBtns(p)}</div>
+            <input class="rv-note" data-rnote="${esc(p.uid)}" placeholder="${esc(t.review_note)}" value="${esc(p.review?.note || "")}">
+          </div>`).join("")}</div>` : `<div class="muted small">${esc(t.review_empty)}</div>`}
+        ${again ? `<div class="nb-line rv-sum"><span class="nb-label">👍 ${esc(t.next_year)}</span>${again}</div>` : ""}
+        ${never ? `<div class="nb-line rv-sum"><span class="nb-label">👎 ${esc(t.never_again)}</span>${never}</div>` : ""}
+      </section>`;
+
+    // 6. Diary, newest first, grouped by month.
     const entries = plants
       .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
       .filter((e) => inYear(e.date))
@@ -941,7 +1041,7 @@ class MoestuinCard extends HTMLElement {
         ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
       </section>`;
 
-    return `<div class="agenda">${form}${overview}${feeding}${harvest}${diary}</div>`;
+    return `<div class="agenda">${form}${overview}${feeding}${harvest}${season}${diary}</div>`;
   }
 
   _wireAgenda() {
@@ -973,6 +1073,22 @@ class MoestuinCard extends HTMLElement {
         const [plantId, entryId] = btn.dataset.unlog.split("|");
         this._hass.callService("moestuin", "remove_log_entry", { plant: plantId, entry_id: entryId });
       })
+    );
+    const review = (uid, data) => this._hass.callService("moestuin", "review_plant", { plant: uid, ...data });
+    root.querySelectorAll("[data-rate]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [uid, n] = btn.dataset.rate.split("|");
+        review(uid, { rating: Number(n) });
+      })
+    );
+    root.querySelectorAll("[data-verdict]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [uid, v] = btn.dataset.verdict.split("|");
+        review(uid, { verdict: v });
+      })
+    );
+    root.querySelectorAll("[data-rnote]").forEach((input) =>
+      input.addEventListener("change", () => review(input.dataset.rnote, { notes: input.value.trim() }))
     );
     root.querySelectorAll("[data-year]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -1745,6 +1861,31 @@ const STYLES = `
   .photo-btn { cursor: pointer; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--mt-bg); border: 1px dashed rgba(120,130,100,0.5); }
   .photo-btn.has { background: var(--mt-leaf-soft); color: var(--mt-green-dark); border-style: solid; }
   .d-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+  .best { margin-top: 12px; }
+  .best-title { font-weight: 800; margin-bottom: 6px; }
+  .best-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .best-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: var(--mt-bg); }
+  .best-item ha-icon { --mdc-icon-size: 22px; color: var(--mt-green); margin-top: 2px; }
+  .best-item.fertilize ha-icon { color: #b7791f; }
+  .best-item.water ha-icon { color: #2b7bb9; }
+  .best-item.none { opacity: .65; }
+  .best-task { font-size: .85em; font-weight: 700; }
+  .best-day { font-weight: 800; font-size: 1.1em; text-transform: capitalize; }
+  .rv-list { display: flex; flex-direction: column; gap: 8px; }
+  .rv-row { padding: 10px 12px; border-radius: 16px; background: var(--mt-bg); display: flex; flex-direction: column; gap: 6px; }
+  .rv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rv-stars { margin-left: auto; display: flex; }
+  .star-btn { border: none; background: none; font-size: 1.35em; line-height: 1; padding: 0 1px; color: #d8d2c2; cursor: pointer; }
+  .star-btn.on { color: #f2b01e; }
+  .rv-verdicts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .v-btn { background: var(--card-background-color, #fff); color: var(--secondary-text-color, #6b6b5f); box-shadow: inset 0 0 0 1px var(--mt-line, #e3dccb); }
+  .v-btn.on { box-shadow: none; color: #fff; }
+  .v-btn.on.repeat { background: var(--mt-green); }
+  .v-btn.on.maybe { background: #d69a1e; }
+  .v-btn.on.avoid { background: #c4563f; }
+  .rv-note { border: 1px solid var(--mt-line, #e3dccb); border-radius: 12px; padding: 7px 10px; font: inherit; background: var(--card-background-color, #fff); color: inherit; }
+  .rv-sum { margin-top: 10px; }
+  .vmark { font-size: .85em; }
   .harvest-total { font-weight: 800; color: var(--mt-green-dark); margin-bottom: 8px; }
   .dark .harvest-total { color: var(--mt-green); }
   .h-list { display: flex; flex-direction: column; gap: 6px; }
