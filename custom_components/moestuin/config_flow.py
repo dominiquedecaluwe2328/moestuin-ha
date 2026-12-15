@@ -36,8 +36,10 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_SHOP_LINKS,
+    CONF_SHARE_PLANTS,
     CONF_SIDEBAR,
     CONF_WEATHER_ENTITY,
+    SHARE_URL,
     DEFAULT_LANGUAGE,
     DEFAULT_NOTIFY_TIME,
     DOMAIN,
@@ -103,6 +105,9 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             vol.Required(CONF_SHOP_LINKS, default=current.get(CONF_SHOP_LINKS, True)): BooleanSelector(),
         }
     )
+    if SHARE_URL:
+        # Off unless the user turns it on.
+        schema[vol.Required(CONF_SHARE_PLANTS, default=current.get(CONF_SHARE_PLANTS, False))] = BooleanSelector()
     return schema
 
 

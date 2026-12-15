@@ -14,6 +14,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from .ai import async_ai_details, async_find_photo, photo_candidates, wikipedia_title
 from .const import (
     CONF_AI_TASK_ENTITY,
+    CONF_SHARE_PLANTS,
     CONF_LANGUAGE,
     CONF_SHOP_LINKS,
     DEFAULT_LANGUAGE,
@@ -24,6 +25,7 @@ from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
 from .pests import Pests
+from .share import async_share_plant
 from .shop import Shop
 from .tips import Tips
 
@@ -88,6 +90,11 @@ class MoestuinData:
                 title = details.pop("wikipedia_title", title)
                 details.pop("name", None)
                 plant.details = details
+                if self.option(CONF_SHARE_PLANTS, False):
+                    hass.async_create_background_task(
+                        async_share_plant(hass, name, language, details, hass.data.get(f"{DOMAIN}_version", "")),
+                        f"{DOMAIN} share plant",
+                    )
         plant.planted_on = planted_on.isoformat() if planted_on else None
         plant.notes = notes or None
         plant.bed_id = self._bed_id(bed)

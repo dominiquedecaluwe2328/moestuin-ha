@@ -48,7 +48,8 @@
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
-          "shop_links": "Links naar zadenwinkel tonen"
+          "shop_links": "Links naar zadenwinkel tonen",
+          "share_new_plants": "Nieuwe planten delen voor de gewassenlijst"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
@@ -56,7 +57,8 @@
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
           "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
-          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou."
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
+          "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Moestuin, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd."
         }
       }
     }
@@ -138,7 +140,47 @@
         "rosemary": "Rozemarijn",
         "mint": "Munt",
         "mustard": "Gele mosterd (groenbemester)",
-        "phacelia": "Phacelia (groenbemester)"
+        "phacelia": "Phacelia (groenbemester)",
+        "lovage": "Lavas",
+        "tarragon": "Dragon",
+        "lemon_balm": "Citroenmelisse",
+        "savory": "Bonenkruid",
+        "marjoram": "Marjolein",
+        "bay_laurel": "Laurier",
+        "sorrel": "Zuring",
+        "borage": "Komkommerkruid",
+        "nasturtium": "Oost-Indische kers",
+        "chamomile": "Kamille",
+        "lemongrass": "Citroengras",
+        "lavender": "Lavendel",
+        "garlic_chives": "Knoflookbieslook",
+        "stevia": "Stevia",
+        "calendula": "Goudsbloem",
+        "artichoke": "Artisjok",
+        "jerusalem_artichoke": "Aardpeer",
+        "romanesco": "Romanesco",
+        "pak_choi": "Paksoi",
+        "pointed_cabbage": "Spitskool",
+        "cavolo_nero": "Palmkool",
+        "turnip_greens": "Raapstelen",
+        "romaine": "Bindsla",
+        "daikon": "Rammenas",
+        "hamburg_parsley": "Wortelpeterselie",
+        "marrowfat_pea": "Kapucijner",
+        "watermelon": "Watermeloen",
+        "mizuna": "Mizuna",
+        "horseradish": "Mierikswortel",
+        "oca": "Oca",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Nieuw-Zeelandse spinazie",
+        "red_onion": "Rode ui",
+        "salad_burnet": "Pimpernel",
+        "hyssop": "Hysop",
+        "watercress": "Waterkers",
+        "shiso": "Shiso",
+        "lemon_verbena": "Citroenverbena",
+        "curry_plant": "Kerrieplant",
+        "wild_garlic": "Daslook"
       }
     },
     "log_action": {
@@ -150,6 +192,7 @@
         "fertilize": "Bemest",
         "water": "Water gegeven",
         "problem": "Probleem gezien",
+        "photo": "Foto",
         "harvest": "Geoogst"
       }
     },

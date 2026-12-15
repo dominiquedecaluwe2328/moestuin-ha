@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.13.0";
+const CARD_VERSION = "0.14.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -12,7 +12,11 @@ const I18N = {
   nl: {
     title: "Moestuin",
     tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", harvest: "Geoogst" },
+    add_photo: "Foto",
+    add_photo_title: "Eigen foto toevoegen",
+    photos: (n) => `${n} foto's`,
+    photo_busy: "Foto uploaden…",
     log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
     log_title: "Wat heb je gedaan?",
     log_plant: "Welke plant? Bijv. Tomaat",
@@ -171,7 +175,11 @@ const I18N = {
   en: {
     title: "Vegetable garden",
     tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", harvest: "Harvested" },
+    add_photo: "Photo",
+    add_photo_title: "Add your own photo",
+    photos: (n) => `${n} photos`,
+    photo_busy: "Uploading photo…",
     log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
     log_title: "What did you do?",
     log_plant: "Which plant? E.g. Tomato",
@@ -355,11 +363,18 @@ const LOG_STYLE = {
   fertilize: { icon: "mdi:sack", color: "#2f8f8a", soft: "#d4efed" },
   water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
   problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
+  photo: { icon: "mdi:camera", color: "#6a7f8f", soft: "#e2e9ee" },
 };
 
 // Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
 // Plants without a drawing of their own (for example added by AI) get the sprout icon.
 const ICON_BASE = "/moestuin_static/icons";
+// Watercolour paintings (frontend/paintings, made by tools/make_paintings.py) for the most grown crops.
+const PAINTING_BASE = "/moestuin_static/paintings";
+const CROP_PAINTINGS = new Set([
+  "tomato", "carrot", "strawberry", "courgette", "lettuce", "basil", "cucumber", "potato", "green_bean", "pea",
+  "onion", "leek", "radish", "beetroot", "spinach", "pumpkin", "bell_pepper", "parsley", "kale", "cabbage",
+]);
 const CROP_ICONS = new Set([
   "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
   "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
@@ -371,6 +386,10 @@ const CROP_ICONS = new Set([
   "chinese_cabbage", "onion_seed", "spring_onion", "chervil", "oregano", "sage", "rosemary", "mint",
   "mustard", "phacelia", "lovage", "tarragon", "lemon_balm", "savory", "marjoram", "bay_laurel", "sorrel",
   "borage", "nasturtium", "chamomile", "lemongrass", "lavender", "garlic_chives", "stevia", "calendula",
+  "artichoke", "jerusalem_artichoke", "romanesco", "pak_choi", "pointed_cabbage", "cavolo_nero",
+  "turnip_greens", "romaine", "daikon", "hamburg_parsley", "marrowfat_pea", "watermelon", "mizuna",
+  "horseradish", "oca", "radicchio", "nz_spinach", "red_onion", "salad_burnet", "hyssop", "watercress",
+  "shiso", "lemon_verbena", "curry_plant", "wild_garlic",
 ]);
 
 const WEATHER_ICONS = {
@@ -462,6 +481,7 @@ class MoestuinCard extends HTMLElement {
     this._unit = "kg";
     this._photoFile = null;
     this._media = {};
+    this._photoIdx = {};
     this._hPlant = "";
     this._hFile = null;
     this._hResult = null;
@@ -652,6 +672,16 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-harvest]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("update_item", { item: btn.dataset.harvest, status: "completed" }))
     );
+    this.shadowRoot.querySelectorAll("[data-photo]").forEach((input) =>
+      input.addEventListener("change", () => input.files?.[0] && this._addPhoto(input.dataset.photo, input.files[0]))
+    );
+    this.shadowRoot.querySelectorAll("[data-cycle]").forEach((el) =>
+      el.addEventListener("click", () => {
+        this._photoIdx[el.dataset.cycle] = (this._photoIdx[el.dataset.cycle] || 0) + 1;
+        this._lastKey = null;
+        this._render();
+      })
+    );
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
@@ -817,14 +847,21 @@ class MoestuinCard extends HTMLElement {
       return { pct, left: p.days_to_harvest - days };
     };
     const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
-    const photoOf = (p) => this._mediaUrl(p.own_photo) || p.photo_url;
+    // Only the gardener's own photos; without one the plant's drawing is shown.
+    const photosOf = (p) => (p.log || []).filter((e) => e.photo).map((e) => e.photo).reverse();
+    const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.svg?v=${CARD_VERSION}` : null);
+    const photoOf = (p) => {
+      const list = photosOf(p);
+      return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
+    };
     const card = (p) => {
       const prog = p.harvested ? null : progress(p);
       const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
-        <div class="photo" style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
-          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
+        <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${!photoOf(p) && paintingOf(p) ? "painted" : ""}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) || paintingOf(p) ? `background-image:url('${esc(photoOf(p) || paintingOf(p))}')` : ""}">
+          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : paintingOf(p) ? "" : this._icon(p, "big-icon")}
+          ${photosOf(p).length > 1 ? `<span class="photo-count">📷 ${esc(t.photos(photosOf(p).length))}</span>` : ""}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
@@ -844,6 +881,7 @@ class MoestuinCard extends HTMLElement {
           <div class="actions">
             ${p.shop_url ? `<a class="pill" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.buy)}</a>` : ""}
             ${p.harvested ? "" : `<button class="pill harvest" data-harvest="${esc(p.uid)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
+            <label class="pill photo-pill" title="${esc(t.add_photo_title)}"><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${esc(this._photoBusy === p.uid ? t.photo_busy : t.add_photo)}<input type="file" accept="image/*" data-photo="${esc(p.uid)}" hidden></label>
             <button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
           </div>
         </div>
@@ -1159,6 +1197,24 @@ class MoestuinCard extends HTMLElement {
       })
       .catch(() => (this._media[id] = null));
     return null;
+  }
+
+  // Add the gardener's own photo of a plant (kept in the planting diary, newest shown first).
+  async _addPhoto(uid, file) {
+    if (this._photoBusy) return;
+    this._photoBusy = uid;
+    this._render();
+    try {
+      const photo = await this._uploadPhoto(file);
+      await this._hass.callService("moestuin", "log_action", { plant: uid, action: "photo", photo });
+      this._photoIdx[uid] = 0;
+    } catch (err) {
+      console.error("Moestuin: could not add photo", err);
+    } finally {
+      this._photoBusy = null;
+      this._lastKey = null;
+      this._render();
+    }
   }
 
   async _uploadPhoto(file) {
@@ -1776,6 +1832,10 @@ const STYLES = `
     box-shadow: var(--mt-shadow); display: flex; align-items: center; justify-content: center;
   }
   .photo-badge .ci { width: 30px; height: 30px; }
+  .photo.more { cursor: pointer; }
+  .photo.painted { background-color: #fbf6e9; background-size: contain; height: 150px; }
+  .photo-count { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.85); color: #3b3a2c; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .photo-pill { background: #e2e9ee; color: #3f5566; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
   .info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
   .name { font-weight: 800; font-size: 1.05rem; }
