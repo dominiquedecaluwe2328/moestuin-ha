@@ -69,3 +69,18 @@ REQUIRED = [
 def test_required_crop_types_are_known(db: CropDatabase, name: str) -> None:
     """Every crop type from the seed and seed-potato ranges is in the list."""
     assert db.find(name) is not None, name
+
+
+def test_companions_are_symmetric() -> None:
+    """Friends and enemies go both ways, and a crop is never both."""
+    db = CropDatabase.load()
+    assert "basil" in db.friends("tomato")
+    assert "potato" in db.enemies("tomato")
+    assert "tomato" in db.enemies("potato")
+    for crop in db.crops:
+        friends, enemies = set(db.friends(crop.id)), set(db.enemies(crop.id))
+        assert not friends & enemies, crop.id
+        for other in friends:
+            assert crop.id in db.friends(other)
+        for other in enemies:
+            assert crop.id in db.enemies(other)
