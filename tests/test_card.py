@@ -95,3 +95,17 @@ async def test_icons_are_served(hass: HomeAssistant, hass_client, fake_frontend,
     resp = await client.get("/moestuin_static/icons/tomato.svg")
     assert resp.status == 200
     assert "<svg" in await resp.text()
+
+
+def test_paintings_exist() -> None:
+    """Every crop the card lists as painted has its watercolour picture."""
+    import re
+    from pathlib import Path
+
+    base = Path(__file__).parent.parent / "custom_components" / "moestuin" / "frontend"
+    card = (base / "moestuin-card.js").read_text()
+    start = card.index("const CROP_PAINTINGS")
+    painted = re.findall(r'"([a-z_]+)"', card[start : card.index("]);", start)])
+    assert len(painted) >= 20
+    for crop in painted:
+        assert (base / "paintings" / f"{crop}.svg").is_file(), crop

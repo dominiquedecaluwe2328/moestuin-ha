@@ -127,7 +127,7 @@ def butterfly(x: float, y: float) -> str:
 
 
 # ---------------------------------------------------------------- richer scenes (128 x 72), drawn per plant
-from make_icons import circ, dark, dot, ell, group, leaf, line, lobed, n, path, round_leaf, shine, wavy  # noqa: E402
+from make_icons import circ, dark, dot, ell, group, leaf, line, lobed, n, onion_shape, path, roots, round_leaf, shine, wavy  # noqa: E402
 import math  # noqa: E402
 
 
@@ -264,6 +264,181 @@ SCENES = {
 }
 
 
+def soil(x0=20, x1=108, y=60):
+    return path(f"M{x0} {y} Q64 {y - 6} {x1} {y} L{x1} 72 L{x0} 72Z", "#b98a5a", "#8a6440", 0.7)
+
+
+def scene_cucumber():
+    out = line("M10 20 C30 14 50 30 70 22 C90 14 104 18 118 12", "#6a9a4a", 1.4)
+    out += line("M118 12 q4 -4 0 -7 q-3 -2 -4 1", "#6a9a4a", 0.6) + line("M40 22 q-3 -5 1 -7 q3 -1 3 2", "#6a9a4a", 0.6)
+    for x, y in ((24, 18), (60, 26), (96, 16)):
+        out += group(wavy(0, 0, 11, 1.8, 5, "#4f8f3f") + "".join(line(f"M0 0 L{n(10 * math.cos(math.radians(k)))} {n(10 * math.sin(math.radians(k)))}", "#b8d8a0", 0.5) for k in range(0, 360, 72)), f"translate({x} {y - 8})")
+    for x, rot, L in ((44, 78, 34), (78, 84, 30)):
+        body = path(f"M0 -4.5 Q{L} -6 {L} 0 Q{L} 6 0 4.5 Q-3 0 0 -4.5Z", "#4f9a3c")
+        for k in range(10):
+            body += dot(3 + k * (L - 6) / 10, (-2 if k % 2 else 2), 0.6, "#c8e890")
+        body += shine(L * 0.5, -2.4, L * 0.3, 0.6, 0, 0.35)
+        out += line(f"M{x} 22 L{x} 26", "#6a9a4a", 0.8) + group(body, f"translate({x} 26) rotate({rot})")
+    out += star_flower(62, 34, 4, "#f6d23a", "#e2a62a") + star_flower(100, 28, 3.6, "#f6d23a", "#e2a62a", rot=20)
+    return out
+
+
+def scene_potato():
+    out = soil(14, 114, 50)
+    for x, a in ((44, -120), (56, -95), (68, -75), (80, -55)):
+        x1, y1 = x + 14 * math.cos(math.radians(a)), 46 + 14 * math.sin(math.radians(a))
+        out += line(f"M{x} 46 L{n(x1)} {n(y1)}", "#5f8a3a", 1.2) + compound(x1, y1, a, 26, "#4f8f3f", teeth=0)
+    out += star_flower(50, 14, 3.8, "#f2eef8", "#f2c23a") + star_flower(74, 12, 3.4, "#e8daf2", "#f2c23a", rot=20)
+    for x, y, rx, ry, rot, c in ((40, 62, 9, 6.5, -15, "#d6a86a"), (60, 64, 10, 7, 10, "#c99a5c"), (84, 62, 8, 6, 25, "#e0b67a")):
+        out += line(f"M{x} {y - ry} Q{(x + 62) / 2} 54 62 48", "#e8dcc8", 0.6)
+        out += ell(x, y, rx, ry, c, rot=rot) + dot(x - 3, y - 1, 0.7, dark(c, 0.7)) + dot(x + 3, y + 2, 0.7, dark(c, 0.7)) + shine(x - 2, y - 2.5, 2.4, 1, rot, 0.35)
+    return out
+
+
+def scene_green_bean():
+    out = line("M64 72 L64 4", "#a8885a", 2) + line("M64 72 L64 4", "#c8aa78", 1)
+    out += line("M64 70 C54 60 74 52 64 42 C54 32 74 24 64 14 C58 8 62 4 66 4", "#5f9a3f", 1.1)
+    for x, y, a in ((60, 58, -160), (70, 46, -20), (58, 32, -165), (70, 20, -15), (60, 12, -150)):
+        for b in (-30, 0, 30):
+            out += vein_leaf(x, y, 12, 5, a + b, "#4f9a3c")
+    for x, y, rot, c in ((52, 40, 100, "#5fb043"), (56, 44, 95, "#4a9a3a"), (76, 30, 80, "#5fb043")):
+        out += group(line("M0 0 Q14 3 28 -2", dark(c, 0.65), 3.6) + line("M0 0 Q14 3 28 -2", c, 2.4), f"translate({x} {y}) rotate({rot})")
+    out += star_flower(74, 56, 3, "#f6f2f6", "#e2d0e8", rot=10) + star_flower(54, 22, 3, "#f6f2f6", "#e2d0e8")
+    return out
+
+
+def scene_pea():
+    out = line("M20 70 Q30 40 40 30 Q54 16 70 20 Q90 26 104 14", "#7ab04a", 1.2)
+    for x, y in ((30, 46), (52, 20), (84, 22)):
+        out += round_leaf(x, y, 10, 5, -160, "#7cc04f") + round_leaf(x, y, 10, 5, -20, "#7cc04f")
+    for x, y in ((40, 30), (70, 20), (98, 18)):
+        out += line(f"M{x} {y} q4 -6 0 -9 q-3 -2 -4 1", "#7ab04a", 0.6)
+    out += group(path("M0 0 C8 -8 34 -8 42 -2 C36 8 10 10 0 0Z", "#5aa63f") + "".join(circ(8 + k * 7.5, -1.5 + (k % 2) * 0.4, 3.2, "#9ad860", "#4b8a30", 0.8) for k in range(4)) + path("M0 0 C10 10 36 8 42 -2 C38 14 6 12 0 0Z", "#4a9432"), "translate(46 44) rotate(8)")
+    out += group(path("M0 0 C8 -6 28 -6 34 -1 C28 6 8 7 0 0Z", "#6cb848"), "translate(78 34) rotate(40)")
+    out += star_flower(100, 34, 4, "#ffffff", "#c8e0b0") + star_flower(28, 30, 3.6, "#f6eaf6", "#c8e0b0", rot=30)
+    return out
+
+
+def scene_onion():
+    out = soil(14, 114, 56)
+    for x, r, c in ((44, 10, "#e0a845"), (66, 12, "#d99a3c"), (88, 9, "#c9852f")):
+        out += line(f"M{x - 1} {56 - r} Q{x - 6} {30 - r} {x - 12} 8", "#5aa045", 1.8) + line(f"M{x + 1} {56 - r} Q{x + 4} {30 - r} {x + 8} 6", "#6fae5a", 1.8)
+        out += onion_shape(x, 56, r, r * 0.9, c, neck=1.3)
+        out += shine(x - r * 0.4, 54, r * 0.15, r * 0.4, 20, 0.4)
+    out += group(onion_shape(0, 0, 5, 4, "#f2e6c8", neck=1.1, stripes=False) + roots(0, 4, "#c8b888", 3, 2), "translate(104 64) rotate(70)")
+    return out
+
+
+def scene_leek():
+    out = soil(14, 114, 60)
+    for x, h in ((44, 0), (64, -4), (84, 0)):
+        out += path(f"M{x - 1} {30 + h} Q{x - 10} {14 + h} {x - 22} {4 + h} Q{x - 8} {8 + h} {x + 2} {26 + h}Z", "#4e8a4a")
+        out += path(f"M{x + 1} {30 + h} Q{x + 10} {14 + h} {x + 20} {2 + h} Q{x + 8} {8 + h} {x - 2} {26 + h}Z", "#5f9e52")
+        out += path(f"M{x - 4} {28 + h} L{x + 4} {28 + h} L{x + 4} 62 Q{x} 64 {x - 4} 62Z", "#f4f1df")
+        out += path(f"M{x - 4} {28 + h} L{x + 4} {28 + h} L{x + 4} {38 + h} Q{x} {36 + h} {x - 4} {38 + h}Z", "#c6e39a")
+        out += line(f"M{x - 1.5} {40 + h} L{x - 1.5} 60 M{x + 1.5} {40 + h} L{x + 1.5} 60", "#e0dcc4", 0.5)
+    return out
+
+
+def scene_radish():
+    out = soil(14, 114, 52)
+    for x, y, r, rot in ((48, 56, 7, -10), (70, 60, 8, 15), (92, 54, 6, -25)):
+        out += round_leaf(x, y - r, 14, 5.5, -120, "#4f9b3c", vein="#a8d080") + round_leaf(x, y - r, 14, 5.5, -60, "#5aa845", vein="#a8d080")
+        out += line(f"M{x} {y + r} q1 4 -1 7", "#f3e4e4", 0.8)
+        out += circ(x, y, r, "#d9334d") + path(f"M{x - r * 0.7} {y + r * 0.55} Q{x} {y + r * 1.3} {x + r * 0.7} {y + r * 0.55} Q{x} {y + r} {x - r * 0.7} {y + r * 0.55}Z", "#f7eaea", "none")
+        out += shine(x - r * 0.35, y - r * 0.35, r * 0.25, r * 0.18, -30, 0.5)
+    return out
+
+
+def scene_beetroot():
+    out = soil(14, 114, 54)
+    for x, r in ((50, 10), (80, 12)):
+        for a in (-125, -95, -65):
+            x1, y1 = x + 12 * math.cos(math.radians(a)), 54 - r + 12 * math.sin(math.radians(a))
+            out += line(f"M{x} {54 - r} L{n(x1)} {n(y1)}", "#b0204a", 1.4)
+            out += vein_leaf(x1, y1, 22, 9, a, "#3f8a3a")
+            out += line(f"M{n(x1)} {n(y1)} l{n(18 * math.cos(math.radians(a)))} {n(18 * math.sin(math.radians(a)))}", "#c32a5a", 0.9)
+        out += line(f"M{x} {54 + r} q2 5 -1 9", "#8e2246", 0.9)
+        out += circ(x, 56, r, "#8e2246") + shine(x - r * 0.4, 52, r * 0.25, r * 0.15, -30, 0.35)
+    out += group(circ(0, 0, 6, "#8e2246") + circ(0, 0, 4, "#c84a7a", "none") + circ(0, 0, 2, "#e07aa0", "none"), "translate(104 64)")
+    return out
+
+
+def scene_spinach():
+    out = soil(20, 108, 60)
+    for x0 in (44, 84):
+        for a, s_ in ((-140, 18), (-115, 22), (-90, 24), (-65, 22), (-40, 18)):
+            out += vein_leaf(x0, 60, s_, s_ * 0.34, a, "#3e8a35" if a % 2 else "#4d9b3f")
+    out += vein_leaf(64, 62, 26, 9, -90, "#4d9b3f")
+    return out
+
+
+def scene_pumpkin():
+    out = line("M6 30 C26 18 40 34 56 24 C70 16 92 18 120 30", "#6a9a4a", 1.4)
+    for x, y in ((20, 24), (52, 14), (100, 18)):
+        out += group(wavy(0, 0, 12, 2.2, 5, "#4f8f3f") + "".join(line(f"M0 0 L{n(11 * math.cos(math.radians(k)))} {n(11 * math.sin(math.radians(k)))}", "#b8d8a0", 0.5) for k in range(0, 360, 72)), f"translate({x} {y})")
+    out += line("M112 26 q6 -6 1 -10 q-4 -2 -5 2", "#6a9a4a", 0.7)
+    out += ell(52, 52, 13, 15, "#e47b22") + ell(76, 52, 13, 15, "#e47b22") + ell(64, 52, 13, 17, "#ef8a2b")
+    out += shine(58, 46, 2.5, 7, 0, 0.35) + path("M61 37 L62 29 Q65 27 67 29 L67 37Z", "#8a6a45")
+    out += ell(100, 58, 8, 7, "#f2b632") + path("M99 51 L100 47 L102 47 L102 51Z", "#8a6a45")
+    out += star_flower(34, 40, 6, "#f6c23a", "#e88a1a", rot=-90)
+    return out
+
+
+def scene_bell_pepper():
+    out = line("M64 72 L64 20 M64 46 L44 32 M64 38 L86 26", "#5f8a3a", 1.6)
+    for x, y, a in ((44, 32, -160), (44, 32, -110), (86, 26, -20), (86, 26, -70), (64, 20, -120), (64, 20, -60), (64, 56, -170), (64, 56, -10)):
+        out += vein_leaf(x, y, 14, 5, a, "#3f8a3a")
+
+    def pepper(x, y, s_, c):
+        d = "M-8 -6 Q-10 6 -6 12 Q-3 14 0 12 Q3 14 6 12 Q10 6 8 -6 Q4 -9 0 -7 Q-4 -9 -8 -6Z"
+        return group(path(d, c) + line("M0 -6 Q-1 3 0 12", dark(c, 0.8), 0.6) + shine(-4, 0, 1.2, 4, 10, 0.4)
+                     + ell(0, -7, 4, 1.6, "#4e9a3c") + line("M0 -8 q0 -4 3 -6", "#4e9a3c", 1), f"translate({x} {y}) scale({s_})")
+
+    out += pepper(52, 52, 1.1, "#e5402f") + pepper(76, 46, 1.0, "#f2a22a") + pepper(92, 58, 0.8, "#4f9a3c")
+    out += star_flower(40, 46, 3, "#ffffff", "#f2e2a0")
+    return out
+
+
+def scene_parsley():
+    out = path("M44 56 L84 56 L80 72 L48 72Z", "#c98a52", "#8a5a30", 0.9) + path("M42 52 L86 52 L86 57 L42 57Z", "#b5763f", "#8a5a30", 0.9)
+    for x2, y2 in ((40, 22), (52, 12), (64, 8), (76, 12), (88, 22), (58, 30), (72, 30)):
+        out += line(f"M64 54 Q{(64 + x2) / 2} {(54 + y2) / 2 + 4} {x2} {y2}", "#5a9a3a", 0.9)
+        for dx, dy, r in ((0, 0, 5), (-4, 3, 3.6), (4, 3, 3.6)):
+            out += wavy(x2 + dx, y2 + dy, r, 0.9, 9, "#2f8a3a")
+        out += dot(x2 - 1, y2 - 1, 0.9, "#6abf5a")
+    return out
+
+
+def scene_kale():
+    out = soil(20, 108, 62)
+    out += line("M64 62 L64 40", "#7a9a6a", 3.4)
+    for y0, a, s_, c in ((48, -165, 30, "#4a7d55"), (48, -15, 30, "#4a7d55"), (44, -140, 32, "#5d9268"), (44, -40, 32, "#5d9268"),
+                         (40, -115, 32, "#4a7d55"), (40, -65, 32, "#4a7d55"), (40, -90, 34, "#5d9268")):
+        out += lobed(64, y0, s_, 7, a, c, lobes=9, depth=0.7, vein="#a8c8b0")
+    out += ladybird(96, 34)
+    return out
+
+
+def scene_cabbage():
+    out = soil(14, 114, 62)
+    out += leaf(64, 58, 40, 12, -170, "#6f9e45", vein="#b8d890") + leaf(64, 58, 40, 12, -10, "#6f9e45", vein="#b8d890")
+    out += leaf(64, 56, 30, 11, -140, "#7fae50", vein="#b8d890") + leaf(64, 56, 30, 11, -40, "#7fae50", vein="#b8d890")
+    out += circ(64, 42, 17, "#a8d478") + line("M64 26 Q57 36 59 56 M64 26 Q71 36 69 56 M48 38 Q57 36 61 40 M80 38 Q71 36 67 40", "#7aa650", 0.9)
+    out += shine(57, 34, 4, 2.5, -30, 0.35)
+    for x, y in ((52, 58), (78, 56)):
+        out += dot(x, y, 0.8, "#4a7a30")
+    return out
+
+
+SCENES.update({
+    "cucumber": scene_cucumber, "potato": scene_potato, "green_bean": scene_green_bean, "pea": scene_pea,
+    "onion": scene_onion, "leek": scene_leek, "radish": scene_radish, "beetroot": scene_beetroot,
+    "spinach": scene_spinach, "pumpkin": scene_pumpkin, "bell_pepper": scene_bell_pepper, "parsley": scene_parsley,
+    "kale": scene_kale, "cabbage": scene_cabbage,
+})
+
+
 def painting(name: str) -> str:
     seed = seed_of(name)
     scene = SCENES.get(name)
@@ -295,13 +470,13 @@ def painting(name: str) -> str:
 
 
 def main() -> None:
-    crops = [c["id"] for c in json.loads(m.CROPS.read_text())["crops"]]
+    """Write a painting for every crop that has a detailed scene."""
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in [*crops, "sprout"]:
-        if name in m.ICONS:
-            (OUT / f"{name}.svg").write_text(painting(name))
-    print(f"paintings written to {OUT}")
-
+    for old in OUT.glob("*.svg"):
+        old.unlink()
+    for name in SCENES:
+        (OUT / f"{name}.svg").write_text(painting(name))
+    print(f"{len(SCENES)} paintings written to {OUT}")
 
 if __name__ == "__main__":
     main()

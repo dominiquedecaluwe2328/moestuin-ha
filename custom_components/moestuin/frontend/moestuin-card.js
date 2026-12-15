@@ -369,6 +369,12 @@ const LOG_STYLE = {
 // Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
 // Plants without a drawing of their own (for example added by AI) get the sprout icon.
 const ICON_BASE = "/moestuin_static/icons";
+// Watercolour paintings (frontend/paintings, made by tools/make_paintings.py) for the most grown crops.
+const PAINTING_BASE = "/moestuin_static/paintings";
+const CROP_PAINTINGS = new Set([
+  "tomato", "carrot", "strawberry", "courgette", "lettuce", "basil", "cucumber", "potato", "green_bean", "pea",
+  "onion", "leek", "radish", "beetroot", "spinach", "pumpkin", "bell_pepper", "parsley", "kale", "cabbage",
+]);
 const CROP_ICONS = new Set([
   "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
   "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
@@ -843,6 +849,7 @@ class MoestuinCard extends HTMLElement {
     const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
     // Only the gardener's own photos; without one the plant's drawing is shown.
     const photosOf = (p) => (p.log || []).filter((e) => e.photo).map((e) => e.photo).reverse();
+    const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.svg?v=${CARD_VERSION}` : null);
     const photoOf = (p) => {
       const list = photosOf(p);
       return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
@@ -852,8 +859,8 @@ class MoestuinCard extends HTMLElement {
       const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
-        <div class="photo ${photosOf(p).length > 1 ? "more" : ""}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
-          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
+        <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${!photoOf(p) && paintingOf(p) ? "painted" : ""}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) || paintingOf(p) ? `background-image:url('${esc(photoOf(p) || paintingOf(p))}')` : ""}">
+          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : paintingOf(p) ? "" : this._icon(p, "big-icon")}
           ${photosOf(p).length > 1 ? `<span class="photo-count">📷 ${esc(t.photos(photosOf(p).length))}</span>` : ""}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
@@ -1826,6 +1833,7 @@ const STYLES = `
   }
   .photo-badge .ci { width: 30px; height: 30px; }
   .photo.more { cursor: pointer; }
+  .photo.painted { background-color: #fbf6e9; background-size: contain; height: 150px; }
   .photo-count { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.85); color: #3b3a2c; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
   .photo-pill { background: #e2e9ee; color: #3f5566; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
