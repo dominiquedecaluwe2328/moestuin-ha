@@ -2,6 +2,39 @@
   "services": {
     "add_plant": {
       "service": "mdi:sprout"
+    },
+    "log_action": {
+      "service": "mdi:notebook-edit"
+    },
+    "remove_log_entry": {
+      "service": "mdi:notebook-remove"
+    },
+    "save_bed": {
+      "service": "mdi:texture-box"
+    },
+    "delete_bed": {
+      "service": "mdi:delete-outline"
+    },
+    "set_plan": {
+      "service": "mdi:ruler-square"
+    },
+    "move_plant": {
+      "service": "mdi:cursor-move"
+    },
+    "save_seed": {
+      "service": "mdi:seed-plus-outline"
+    },
+    "delete_seed": {
+      "service": "mdi:seed-off-outline"
+    },
+    "water_bed": {
+      "service": "mdi:watering-can"
+    },
+    "identify_problem": {
+      "service": "mdi:bug-check-outline"
+    },
+    "review_plant": {
+      "service": "mdi:star-check-outline"
     }
   }
 }

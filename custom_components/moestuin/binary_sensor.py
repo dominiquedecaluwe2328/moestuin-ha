@@ -8,10 +8,12 @@ from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
+from .water import bed_water_status
 
 FROST_THRESHOLD_C = 0.0
 
@@ -86,7 +88,28 @@ class WaterWarning(_Warning):
         """Initialize the warning."""
         super().__init__(entry, "water_warning")
 
+    async def async_added_to_hass(self) -> None:
+        """Also update when beds are watered."""
+        await super().async_added_to_hass()
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+
+    def _beds(self) -> list[str]:
+        today = dt_util.now().date()
+        garden = self.data.garden
+        return [
+            bed.name
+            for bed in garden.beds
+            if bed_water_status(self.hass, garden, bed, self.coordinator.data, today)["needs"]
+        ]
+
     @property
     def is_on(self) -> bool:
-        """Return True when the garden needs water."""
+        """Return True when the garden (or one of its beds) needs water."""
+        if self.data.garden.beds:
+            return bool(self._beds())
         return self.coordinator.data.is_dry
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """List the beds that need water."""
+        return {"beds": self._beds()}

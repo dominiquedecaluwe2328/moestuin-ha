@@ -67,16 +67,32 @@ class Crop:
 class CropDatabase:
     """All built-in crops, with lookups by id and by month."""
 
-    def __init__(self, crops: list[Crop]) -> None:
+    def __init__(
+        self, crops: list[Crop], companions: dict[str, dict[str, list[str]]] | None = None
+    ) -> None:
         """Initialize the database."""
         self._crops = {crop.id: crop for crop in crops}
+        self._companions = companions or {}
 
     @classmethod
     def load(cls, path: Path = DATA_FILE) -> CropDatabase:
         """Load the database from disk. Blocking: run it in the executor."""
         with path.open(encoding="utf-8") as file:
             raw = json.load(file)
-        return cls([Crop.from_dict(item) for item in raw["crops"]])
+        companions_file = path.with_name("companions.json")
+        companions = {}
+        if companions_file.exists():
+            with companions_file.open(encoding="utf-8") as file:
+                companions = json.load(file)
+        return cls([Crop.from_dict(item) for item in raw["crops"]], companions)
+
+    def friends(self, crop_id: str) -> list[str]:
+        """Return the ids of crops that grow well next to this one."""
+        return [i for i in self._companions.get(crop_id, {}).get("friends", []) if i in self._crops]
+
+    def enemies(self, crop_id: str) -> list[str]:
+        """Return the ids of crops that should not grow next to this one."""
+        return [i for i in self._companions.get(crop_id, {}).get("enemies", []) if i in self._crops]
 
     def __len__(self) -> int:
         """Return the number of crops."""

@@ -3,14 +3,135 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.7.0";
+const CARD_VERSION = "0.13.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
+const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
+    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", harvest: "Geoogst" },
+    log_title: "Wat heb je gedaan?",
+    log_plant: "Welke plant? Bijv. Tomaat",
+    log_saved: (a, p) => `Vastgelegd: ${p} ${a.toLowerCase()}. Goed bezig!`,
+    log_need_plant: "Kies eerst een plant.",
+    year_title: (y) => `Jaaroverzicht ${y}`,
+    year_empty: "Nog niets vastgelegd dit jaar. Leg hierboven vast wat je zaait of plant, dan zie je het hier in één oogopslag.",
+    planned: "Gepland bemesten",
+    feed_title: "Bemestingsagenda",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "elke week" : `elke ${d / 7} weken`) : `elke ${d} dagen`),
+    feed_due: (n) => (n < 0 ? `${-n} dagen te laat` : n === 0 ? "vandaag" : n === 1 ? "morgen" : `over ${n} dagen`),
+    feed_now: "Bemest",
+    feed_wait: "na uitplanten",
+    feed_none: "Nog geen planten om te bemesten. Bemesten begint zodra een plant buiten in de grond staat.",
+    diary_title: "Logboek",
+    diary_empty: "Je logboek is nog leeg.",
+    friends: "Goede buren",
+    enemies: "Liever niet naast",
+    clash: (names) => `Let op: ${names} staat al in je moestuin. Zet ze niet naast elkaar.`,
+    good_match: (names) => `Mooi: ${names} uit je moestuin groeit hier graag naast.`,
+    bad_neighbour: "Slechte buur",
+    plan_new_bed: "Nieuw bed",
+    plan_size: "Tuin",
+    plan_save: "Opslaan",
+    plan_hint: "Sleep een bed om het te verplaatsen. Tik op een bed om te zien wat erin staat.",
+    plan_empty: "Teken je moestuin: maak je eerste bed aan en sleep het naar de goede plek.",
+    bed_name: "Naam",
+    bed_width: "Breedte (cm)",
+    bed_length: "Lengte (cm)",
+    bed_delete: "Bed verwijderen",
+    bed_plants: "In dit bed",
+    bed_none: "Nog niets in dit bed. Voeg hieronder een plant toe.",
+    bed_add: "Plant in dit bed zetten",
+    bed_add_placeholder: "Bijv. Wortel",
+    bed_put: "Zet erin",
+    no_bed: "Nog zonder bed",
+    rotation: (names) => `Wisselteelt: ${names} stond hier kort geleden ook. Deze familie kan beter 3 jaar op een andere plek staan.`,
+    rotation_short: (y) => `Wisselteelt: zelfde familie hier in ${y}`,
+    bed_enemy: (names) => `Slechte buur in dit bed: ${names}.`,
+    take_out: "Uit bed halen",
+    meters: "m",
+    next_title: "Wat kan hierna?",
+    next_hint: "Past nu in dit bed: geen familie van de vorige teelt en geen slechte buren.",
+    between_title: "Tussendoor",
+    between_hint: "Snelle gewassen die tussen de planten in dit bed passen.",
+    amount: "Hoeveel? (bij oogsten)",
+    units: { kg: "kg", g: "gram", pieces: "stuks", bunches: "bossen" },
+    photo: "Foto",
+    photo_added: "Foto toegevoegd",
+    harvest_title: (y) => `Oogst ${y}`,
+    harvest_total: (kg) => `In totaal ${kg} kg geoogst. Lekker!`,
+    review_title: (y) => `Terugblik op ${y}`,
+    review_hint: "Hoe deden je planten het? Geef sterren en kies of je ze volgend jaar weer wilt.",
+    review_empty: "Nog geen planten in dit jaar. Na het seizoen kun je ze hier beoordelen.",
+    review_note: "Wat ging goed of mis?",
+    verdicts: { repeat: "Weer doen", maybe: "Misschien", avoid: "Niet meer" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Volgend jaar weer",
+    never_again: "Liever niet meer",
+    your_review: (v, y) => `Jouw oordeel (${y}): ${v}`,
+    best_title: "Beste dag om…",
+    best_task: { sow: "Zaaien en planten", fertilize: "Bemesten", water: "Water geven" },
+    best_reason: {
+      rain_after: "droog, daarna een buitje",
+      mild: "mild en droog",
+      dry: "droog weer",
+      none: "geen goede dag de komende dagen",
+      rain_coming: "regen op komst, wacht maar",
+      hot: "warm: geef 's avonds water",
+    },
+    today_word: "vandaag",
+    tomorrow_word: "morgen",
+    harvest_empty: "Nog geen oogst vastgelegd. Kies Geoogst en vul in hoeveel, dan zie je hier je oogst groeien.",
+    seed_add_title: "Zaad toevoegen",
+    seed_crop: "Gewas, bijv. Wortel",
+    seed_variety: "Ras (optioneel)",
+    seed_year: "Jaar",
+    seed_amount: "Hoeveel, bijv. 1 zakje",
+    seed_now: "Nu zaaien uit je voorraad",
+    seed_now_none: "Van je zaden hoeft deze maand niets gezaaid te worden.",
+    seed_all: "Je voorraad",
+    seed_empty: "Nog geen zaden. Voeg je zakjes toe, dan zie je wanneer je ze kunt zaaien en hoe lang ze goed blijven.",
+    seed_status: { ok: (y) => `goed tot ${y}`, use_this_year: () => "dit jaar opmaken", old: (y) => `over datum (${y})` },
+    seed_bought: (y) => `uit ${y}`,
+    seed_sown: "Gezaaid",
+    seed_done: "Op",
+    seed_buy: "Nieuw zaad",
+    water_title: "Water",
+    water_reason: {
+      empty: () => "Er staat nog niets in dit bed.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} dagen sinds regen of water. Nog goed.` : "Nog goed."),
+      dry_days: (w) => `${w.dry_days} dagen droog. Tijd om water te geven!`,
+      dry_weather: () => "Droog en warm weer: geef water.",
+      rain_coming: (w) => `Er komt regen aan (${w.rain_coming_mm} mm). Wacht nog even.`,
+      sensor_dry: (w) => `Bodemvocht ${Math.round(w.moisture)}%: te droog, geef water.`,
+      sensor_ok: (w) => `Bodemvocht ${Math.round(w.moisture)}%: vochtig genoeg.`,
+    },
+    water_done: "Water gegeven",
+    water_valve: (m) => `Kraan aan (${m} min)`,
+    water_last: (d) => `Laatst water: ${d}`,
+    water_beds: (b) => `Water geven: ${b}`,
+    moisture: "Bodemvochtsensor",
+    valve: "Slimme kraan",
+    optional: "optioneel",
+    health_check: "Wat is er met mijn plant?",
+    health_hint: "Maak een foto van het blad of de vrucht. De AI van Home Assistant kijkt mee en geeft natuurlijke oplossingen.",
+    health_go: "Laat AI kijken",
+    health_busy: "AI kijkt…",
+    health_need_photo: "Kies eerst een foto.",
+    health_healthy: "Je plant ziet er gezond uit! 💚",
+    confidence: { low: "niet zeker", medium: "redelijk zeker", high: "zeker" },
+    remedies: "Natuurlijke oplossingen",
+    health_log: "In logboek zetten",
+    health_logged: "Staat in je logboek.",
+    watch_title: "Let op deze maand",
+    watch_none: "Geen bekende plagen of ziektes voor je planten deze maand. Mooi!",
+    watch_on: (p) => `Bij: ${p}`,
+    kinds: { pest: "plaag", disease: "ziekte", disorder: "groeiprobleem" },
+    symptoms: "Wat zie je",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -49,7 +170,127 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
+    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", harvest: "Harvested" },
+    log_title: "What did you do?",
+    log_plant: "Which plant? E.g. Tomato",
+    log_saved: (a, p) => `Saved: ${p} ${a.toLowerCase()}. Well done!`,
+    log_need_plant: "Choose a plant first.",
+    year_title: (y) => `Year overview ${y}`,
+    year_empty: "Nothing recorded this year yet. Record what you sow or plant above and see it here at a glance.",
+    planned: "Planned feed",
+    feed_title: "Feeding schedule",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "every week" : `every ${d / 7} weeks`) : `every ${d} days`),
+    feed_due: (n) => (n < 0 ? `${-n} days late` : n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`),
+    feed_now: "Fed",
+    feed_wait: "after planting out",
+    feed_none: "No plants to feed yet. Feeding starts once a plant is in the ground outdoors.",
+    diary_title: "Diary",
+    diary_empty: "Your diary is still empty.",
+    friends: "Good neighbours",
+    enemies: "Keep away from",
+    clash: (names) => `Careful: ${names} is already in your garden. Don't plant them side by side.`,
+    good_match: (names) => `Nice: ${names} from your garden likes growing next to it.`,
+    bad_neighbour: "Bad neighbour",
+    plan_new_bed: "New bed",
+    plan_size: "Garden",
+    plan_save: "Save",
+    plan_hint: "Drag a bed to move it. Tap a bed to see what grows in it.",
+    plan_empty: "Draw your garden: create your first bed and drag it to the right spot.",
+    bed_name: "Name",
+    bed_width: "Width (cm)",
+    bed_length: "Length (cm)",
+    bed_delete: "Delete bed",
+    bed_plants: "In this bed",
+    bed_none: "Nothing in this bed yet. Add a plant below.",
+    bed_add: "Put a plant in this bed",
+    bed_add_placeholder: "E.g. Carrot",
+    bed_put: "Put in",
+    no_bed: "Not in a bed yet",
+    rotation: (names) => `Crop rotation: ${names} grew here recently. This family is better kept elsewhere for 3 years.`,
+    rotation_short: (y) => `Rotation: same family here in ${y}`,
+    bed_enemy: (names) => `Bad neighbour in this bed: ${names}.`,
+    take_out: "Take out of bed",
+    meters: "m",
+    next_title: "What can go next?",
+    next_hint: "Fits this bed now: not the family of the previous crop and no bad neighbours.",
+    between_title: "In between",
+    between_hint: "Quick crops that fit between the plants in this bed.",
+    amount: "How much? (when harvesting)",
+    units: { kg: "kg", g: "grams", pieces: "pieces", bunches: "bunches" },
+    photo: "Photo",
+    photo_added: "Photo added",
+    harvest_title: (y) => `Harvest ${y}`,
+    harvest_total: (kg) => `${kg} kg harvested in total. Enjoy!`,
+    review_title: (y) => `Looking back on ${y}`,
+    review_hint: "How did your plants do? Give stars and choose whether you want them again next year.",
+    review_empty: "No plants in this year yet. After the season you can rate them here.",
+    review_note: "What went well or wrong?",
+    verdicts: { repeat: "Again", maybe: "Maybe", avoid: "Never again" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Again next year",
+    never_again: "Rather not again",
+    your_review: (v, y) => `Your verdict (${y}): ${v}`,
+    best_title: "Best day to…",
+    best_task: { sow: "Sow and plant", fertilize: "Feed", water: "Water" },
+    best_reason: {
+      rain_after: "dry, then a shower",
+      mild: "mild and dry",
+      dry: "dry weather",
+      none: "no good day in the coming days",
+      rain_coming: "rain is coming, just wait",
+      hot: "warm: water in the evening",
+    },
+    today_word: "today",
+    tomorrow_word: "tomorrow",
+    harvest_empty: "No harvest recorded yet. Choose Harvested and fill in how much to see your harvest grow here.",
+    seed_add_title: "Add seeds",
+    seed_crop: "Crop, e.g. Carrot",
+    seed_variety: "Variety (optional)",
+    seed_year: "Year",
+    seed_amount: "How much, e.g. 1 packet",
+    seed_now: "Sow now from your stock",
+    seed_now_none: "None of your seeds need sowing this month.",
+    seed_all: "Your stock",
+    seed_empty: "No seeds yet. Add your packets to see when to sow them and how long they keep.",
+    seed_status: { ok: (y) => `good until ${y}`, use_this_year: () => "use this year", old: (y) => `past date (${y})` },
+    seed_bought: (y) => `from ${y}`,
+    seed_sown: "Sown",
+    seed_done: "Used up",
+    seed_buy: "New seeds",
+    water_title: "Water",
+    water_reason: {
+      empty: () => "Nothing in this bed yet.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} days since rain or water. Still fine.` : "Still fine."),
+      dry_days: (w) => `${w.dry_days} dry days. Time to water!`,
+      dry_weather: () => "Dry and warm weather: water it.",
+      rain_coming: (w) => `Rain is coming (${w.rain_coming_mm} mm). Wait a little.`,
+      sensor_dry: (w) => `Soil moisture ${Math.round(w.moisture)}%: too dry, water it.`,
+      sensor_ok: (w) => `Soil moisture ${Math.round(w.moisture)}%: moist enough.`,
+    },
+    water_done: "Watered",
+    water_valve: (m) => `Valve on (${m} min)`,
+    water_last: (d) => `Last watered: ${d}`,
+    water_beds: (b) => `Water these beds: ${b}`,
+    moisture: "Soil moisture sensor",
+    valve: "Smart valve",
+    optional: "optional",
+    health_check: "What's wrong with my plant?",
+    health_hint: "Take a photo of the leaf or fruit. Home Assistant's AI takes a look and suggests natural remedies.",
+    health_go: "Let AI look",
+    health_busy: "AI is looking…",
+    health_need_photo: "Choose a photo first.",
+    health_healthy: "Your plant looks healthy! 💚",
+    confidence: { low: "not sure", medium: "fairly sure", high: "sure" },
+    remedies: "Natural remedies",
+    health_log: "Add to diary",
+    health_logged: "Added to your diary.",
+    watch_title: "Watch out this month",
+    watch_none: "No known pests or diseases for your plants this month. Nice!",
+    watch_on: (p) => `On: ${p}`,
+    kinds: { pest: "pest", disease: "disease", disorder: "growing problem" },
+    symptoms: "What you see",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -92,6 +333,10 @@ const TAB_ICONS = {
   today: "mdi:white-balance-sunny",
   month: "mdi:calendar-star",
   garden: "mdi:sprout",
+  agenda: "mdi:notebook-edit",
+  plan: "mdi:floor-plan",
+  seeds: "mdi:seed-outline",
+  health: "mdi:bug-check-outline",
   calendar: "mdi:calendar-month",
 };
 
@@ -101,6 +346,15 @@ const ACTION_STYLE = {
   sow_outdoors: { icon: "mdi:seed", color: "#e8a317", soft: "#fdf0c8" },
   plant_out: { icon: "mdi:shovel", color: "#3f9a4a", soft: "#dcf1d6" },
   harvest: { icon: "mdi:basket", color: "#b8456f", soft: "#f8dde7" },
+};
+
+// Diary actions: the four above plus setting out (potatoes, onion sets) and feeding.
+const LOG_STYLE = {
+  ...ACTION_STYLE,
+  set_out: { icon: "mdi:tray-arrow-down", color: "#8a5a3c", soft: "#efe1d5" },
+  fertilize: { icon: "mdi:sack", color: "#2f8f8a", soft: "#d4efed" },
+  water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
+  problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
 };
 
 // Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
@@ -182,6 +436,8 @@ const KEYS = [
   "this_month_sow_outdoors",
   "this_month_plant_out",
   "this_month_harvest",
+  "seeds",
+  "pests",
 ];
 
 const esc = (value) =>
@@ -196,6 +452,20 @@ class MoestuinCard extends HTMLElement {
     this._tab = null;
     this._busy = false;
     this._lastKey = null;
+    this._year = new Date().getFullYear();
+    this._logPlant = "";
+    this._logDate = "";
+    this._logMessage = "";
+    this._bedSel = null;
+    this._bedAdd = "";
+    this._amount = "";
+    this._unit = "kg";
+    this._photoFile = null;
+    this._media = {};
+    this._hPlant = "";
+    this._hFile = null;
+    this._hResult = null;
+    this._hMsg = "";
   }
 
   static getStubConfig() {
@@ -203,7 +473,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -269,10 +539,67 @@ class MoestuinCard extends HTMLElement {
     return this._cropIndex;
   }
 
-  _icon(item, cls = "ci") {
+  _cropById(id) {
+    const db = this._state("crop_database");
+    if (this._cropByIdFor !== db) {
+      this._cropByIdFor = db;
+      this._cropById_ = {};
+      for (const crop of db?.attributes.crops || []) this._cropById_[crop.id] = crop;
+    }
+    return this._cropById_[id];
+  }
+
+  _findCrop(name) {
+    const wanted = (name || "").trim().toLowerCase();
+    if (!wanted) return null;
+    return (this._state("crop_database")?.attributes.crops || []).find((c) => c.name.toLowerCase() === wanted || c.id === wanted) || null;
+  }
+
+  // Companion planting tip for a crop name: good and bad neighbours, and clashes with the garden.
+  _companionHtml(name) {
+    const t = this._t;
+    const crop = this._findCrop(name);
+    const review = this._reviewFor(crop ? crop.id : null, name);
+    const reviewHtml = review?.verdict
+      ? `<div class="nb-alert ${review.verdict === "avoid" ? "bad" : review.verdict === "repeat" ? "good" : ""}">${t.verdict_icons[review.verdict]} ${esc(t.your_review(t.verdicts[review.verdict], review.year))}${review.rating ? ` ${"★".repeat(review.rating)}` : ""}${review.note ? ` · ${esc(review.note)}` : ""}</div>`
+      : "";
+    if (!crop || (!crop.friends?.length && !crop.enemies?.length)) return reviewHtml ? `<div class="companions">${reviewHtml}</div>` : "";
+    const growing = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested && p.crop_id && p.crop_id !== crop.id);
+    const inGarden = new Set(growing.map((p) => p.crop_id));
+    const chip = (id, cls) => {
+      const c = this._cropById(id);
+      return c ? `<span class="nb ${cls} ${inGarden.has(id) ? "here" : ""}">${this._icon(c)} ${esc(c.name)}</span>` : "";
+    };
+    const clashes = (crop.enemies || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
+    const matches = (crop.friends || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
+    return `<div class="companions">
+      ${reviewHtml}
+      ${clashes.length ? `<div class="nb-alert bad">⚠️ ${esc(t.clash(clashes.join(", ")))}</div>` : ""}
+      ${matches.length ? `<div class="nb-alert good">💚 ${esc(t.good_match(matches.join(", ")))}</div>` : ""}
+      ${crop.friends?.length ? `<div class="nb-line"><span class="nb-label">🤝 ${esc(t.friends)}</span>${crop.friends.map((id) => chip(id, "friend")).join("")}</div>` : ""}
+      ${crop.enemies?.length ? `<div class="nb-line"><span class="nb-label">🚫 ${esc(t.enemies)}</span>${crop.enemies.map((id) => chip(id, "enemy")).join("")}</div>` : ""}
+    </div>`;
+  }
+
+  // Your latest season review of a crop (by crop id, or by name for own plants).
+  _reviewFor(cropId, name) {
+    const reviews = this._state("garden")?.attributes.reviews || [];
+    const wanted = (name || "").trim().toLowerCase();
+    return reviews.find((r) => (cropId && r.crop_id === cropId) || (wanted && r.name.toLowerCase() === wanted)) || null;
+  }
+
+  _iconUrl(item) {
     const id = typeof item === "object" ? item.crop_id || item.id || this._cropsByName()[item.name]?.id : this._cropsByName()[item]?.id;
-    const name = CROP_ICONS.has(id) ? id : "sprout";
-    return `<img class="${cls}" src="${ICON_BASE}/${name}.svg?v=${CARD_VERSION}" alt="" loading="lazy" draggable="false">`;
+    return `${ICON_BASE}/${CROP_ICONS.has(id) ? id : "sprout"}.svg?v=${CARD_VERSION}`;
+  }
+
+  _icon(item, cls = "ci") {
+    return `<img class="${cls}" src="${this._iconUrl(item)}" alt="" loading="lazy" draggable="false">`;
+  }
+
+  // The same icon inside an SVG drawing (the garden map), centred on (cx, cy).
+  _svgIcon(item, cx, cy, size) {
+    return `<image href="${this._iconUrl(item)}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
   }
 
   // ---------- rendering ----------
@@ -316,6 +643,10 @@ class MoestuinCard extends HTMLElement {
       newInput.value = typed;
       if (focused) newInput.focus();
       newInput.addEventListener("keydown", (ev) => ev.key === "Enter" && this._addPlant());
+      const tip = this.shadowRoot.querySelector("#plant-tip");
+      const showTip = () => (tip.innerHTML = this._companionHtml(newInput.value));
+      newInput.addEventListener("input", showTip);
+      showTip();
       this.shadowRoot.querySelector("#plant-add").addEventListener("click", () => this._addPlant());
     }
     this.shadowRoot.querySelectorAll("[data-harvest]").forEach((btn) =>
@@ -324,6 +655,10 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
+    this._wireAgenda();
+    this._wirePlan();
+    this._wireSeeds();
+    this._wireHealth();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -391,6 +726,7 @@ class MoestuinCard extends HTMLElement {
             })
             .join("")}</div>
         </div>`;
+      html += this._bestDaysHtml(a.best_days || []);
     } else {
       html += `<p class="muted">${esc(t.no_weather)}</p>`;
     }
@@ -402,7 +738,8 @@ class MoestuinCard extends HTMLElement {
         <div><b>${esc(t.frost)} (${round(frost.attributes.lowest_temperature)}°)</b>${plants.length ? `<div>${esc(t.frost_plants)}: ${esc(plants.join(", "))}</div>` : ""}</div></div>`);
     }
     if (water?.state === "on") {
-      warnings.push(`<div class="alert dry"><span class="a-icon">💧</span><div><b>${esc(t.water)}</b></div></div>`);
+      const beds = water.attributes.beds || [];
+      warnings.push(`<div class="alert dry"><span class="a-icon">💧</span><div><b>${esc(beds.length ? t.water_beds(beds.join(", ")) : t.water)}</b></div></div>`);
     }
     if (!warnings.length) {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
@@ -413,6 +750,25 @@ class MoestuinCard extends HTMLElement {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
     }
     return html;
+  }
+
+  _bestDaysHtml(tasks) {
+    const t = this._t;
+    if (!tasks.length) return "";
+    const icons = { sow: "mdi:seed-outline", fertilize: "mdi:sack", water: "mdi:watering-can-outline" };
+    const today = this._isoToday();
+    const tomorrow = new Date(Date.now() + 86400000);
+    const tomorrowIso = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
+    const dayName = (iso) => iso === today ? t.today_word : iso === tomorrowIso ? t.tomorrow_word : t.days[new Date(iso + "T12:00:00").getDay()];
+    return `<div class="best">
+      <div class="best-title">📅 ${esc(t.best_title)}</div>
+      <div class="best-row">${tasks.map((x) => `<div class="best-item ${x.date ? "" : "none"} ${x.task}">
+        <ha-icon icon="${icons[x.task] || "mdi:calendar"}"></ha-icon>
+        <div><div class="best-task">${esc(t.best_task[x.task] || x.task)}</div>
+        <div class="best-day">${x.date ? esc(dayName(x.date)) : "–"}</div>
+        <div class="muted small">${esc(t.best_reason[x.reason] || "")}</div></div>
+      </div>`).join("")}</div>
+    </div>`;
   }
 
   _render_month() {
@@ -427,7 +783,9 @@ class MoestuinCard extends HTMLElement {
       const ordered = [...names.filter((n) => mine.has(n)), ...names.filter((n) => !mine.has(n))];
       const chip = (name) => {
         const url = action.startsWith("sow") ? crops[name]?.shop_url : null;
-        const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}`;
+        const verdict = this._reviewFor(crops[name]?.id, name)?.verdict;
+        const mark = verdict === "repeat" || verdict === "avoid" ? ` <span class="vmark" title="${esc(t.verdicts[verdict])}">${t.verdict_icons[verdict]}</span>` : "";
+        const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
         const cls = `chip ${mine.has(name) ? "mine" : ""}`;
         return url
           ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${inner}</a>`
@@ -458,12 +816,15 @@ class MoestuinCard extends HTMLElement {
       const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
       return { pct, left: p.days_to_harvest - days };
     };
+    const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
+    const photoOf = (p) => this._mediaUrl(p.own_photo) || p.photo_url;
     const card = (p) => {
       const prog = p.harvested ? null : progress(p);
+      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
-        <div class="photo" style="${p.photo_url ? `background-image:url('${esc(p.photo_url)}')` : ""}">
-          ${p.photo_url ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
+        <div class="photo" style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
+          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
@@ -473,6 +834,8 @@ class MoestuinCard extends HTMLElement {
             ${p.water ? `<span class="fact water">💧 ${esc(p.water)}</span>` : ""}
             ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
           </div>
+          ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
+          ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
             ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
@@ -493,9 +856,723 @@ class MoestuinCard extends HTMLElement {
         <datalist id="crop-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
         <button id="plant-add" class="primary" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.adding : t.add)}</button>
       </div>
+      <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}</div>`}`;
+  }
+
+  _isoToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  _fmtDate(iso, opts = { day: "numeric", month: "short" }) {
+    return new Date(iso + "T12:00:00").toLocaleDateString(this._hass.locale?.language || this._lang, opts);
+  }
+
+  _render_agenda() {
+    const t = this._t;
+    const plants = this._state("garden")?.attributes.plants || [];
+    const crops = this._state("crop_database")?.attributes.crops || [];
+    const today = this._isoToday();
+    const year = this._year;
+    const names = [...new Set([...plants.filter((p) => !p.harvested).map((p) => p.name), ...crops.map((c) => c.name)])];
+
+    // 1. Record what you did.
+    const form = `
+      <section class="box">
+        <div class="box-title">✍️ ${esc(t.log_title)}</div>
+        <div class="log-form">
+          <input id="log-plant" list="log-list" placeholder="${esc(t.log_plant)}" value="${esc(this._logPlant)}">
+          <datalist id="log-list">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+          <input id="log-date" type="date" value="${esc(this._logDate || today)}" max="${today}">
+        </div>
+        <div class="log-form extra">
+          <label class="amount">${esc(t.amount)}
+            <span><input id="log-amount" type="number" min="0" step="0.1" value="${esc(this._amount)}">
+            <select id="log-unit">${Object.entries(t.units).map(([k, v]) => `<option value="${k}" ${k === this._unit ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></span>
+          </label>
+          <label class="photo-btn ${this._photoFile ? "has" : ""}">📷 ${esc(this._photoFile ? t.photo_added : t.photo)}
+            <input id="log-photo" type="file" accept="image/*" capture="environment" hidden>
+          </label>
+        </div>
+        <div id="log-tip" class="tip-slot">${this._companionHtml(this._logPlant)}</div>
+        <div class="log-buttons">${LOG_ACTIONS.map((a) => {
+          const st = LOG_STYLE[a];
+          return `<button class="log-btn" data-log="${a}" style="--c:${st.color};--soft:${st.soft}" ${this._busy ? "disabled" : ""}><ha-icon icon="${st.icon}"></ha-icon>${esc(t.log_do[a])}</button>`;
+        }).join("")}</div>
+        ${this._logMessage ? `<div class="log-msg">${esc(this._logMessage)}</div>` : ""}
+      </section>`;
+
+    // 2. The year at a glance: one row per plant, a dot per diary entry.
+    const inYear = (iso) => iso && iso.startsWith(String(year));
+    const rows = plants.filter((p) => (p.log || []).some((e) => inYear(e.date)) || (!p.harvested && year === new Date().getFullYear()));
+    const nowMonth = year === new Date().getFullYear() ? new Date().getMonth() + 1 : 0;
+    const planned = (p) => {
+      if (!p.next_fertilize || !p.fertilize_every_days || p.harvested) return [];
+      const out = [];
+      let d = new Date(p.next_fertilize + "T12:00:00");
+      while (d.getFullYear() <= year && out.length < 26) {
+        if (d.getFullYear() === year && d.getMonth() >= 3 && d.getMonth() <= 8) out.push(d.toISOString().slice(0, 10));
+        d = new Date(d.getTime() + p.fertilize_every_days * 86400000);
+      }
+      return out;
+    };
+    const dot = (iso, action, plannedDot) => {
+      const day = Number(iso.slice(8, 10));
+      const st = LOG_STYLE[action];
+      const label = `${this._fmtDate(iso)} · ${plannedDot ? t.planned : t.log[action]}`;
+      return `<i class="dot ${plannedDot ? "planned" : ""}" style="left:${((day - 1) / 31) * 100}%;--c:${st.color}" title="${esc(label)}"></i>`;
+    };
+    const yearRows = rows.map((p) => {
+      const entries = (p.log || []).filter((e) => inYear(e.date));
+      const plan = planned(p);
+      const cells = t.months.map((_, i) => {
+        const m = String(i + 1).padStart(2, "0");
+        const inMonth = (iso) => iso.slice(5, 7) === m;
+        const dots = [
+          ...plan.filter(inMonth).map((iso) => dot(iso, "fertilize", true)),
+          ...entries.filter((e) => inMonth(e.date)).map((e) => dot(e.date, e.action, false)),
+        ].join("");
+        return `<td class="${i + 1 === nowMonth ? "now" : ""}"><div class="dots">${dots}</div></td>`;
+      }).join("");
+      return `<tr class="${p.harvested ? "done" : ""}"><th>${this._icon(p)}${esc(p.name)}</th>${cells}</tr>`;
+    }).join("");
+    const overview = `
+      <section class="box">
+        <div class="box-title year-head">
+          <button class="nav-btn" data-year="-1" aria-label="previous">‹</button>
+          <span>📅 ${esc(t.year_title(year))}</span>
+          <button class="nav-btn" data-year="1" aria-label="next">›</button>
+        </div>
+        <div class="legend">
+          ${LOG_ACTIONS.map((a) => `<span class="lg" style="--c:${LOG_STYLE[a].color};--soft:${LOG_STYLE[a].soft}"><i class="round"></i>${esc(t.log[a])}</span>`).join("")}
+          <span class="lg" style="--c:${LOG_STYLE.fertilize.color};--soft:transparent"><i class="round ring"></i>${esc(t.planned)}</span>
+        </div>
+        ${rows.length ? `<div class="table-wrap flat"><table class="cal year">
+          <thead><tr><th></th>${t.months.map((m, i) => `<th>${i + 1 === nowMonth ? `<span class="now-flag">${esc(m)}</span>` : esc(m)}</th>`).join("")}</tr></thead>
+          <tbody>${yearRows}</tbody></table></div>` : `<div class="muted small">${esc(t.year_empty)}</div>`}
+      </section>`;
+
+    // 3. Feeding schedule.
+    const feed = plants
+      .filter((p) => !p.harvested && p.fertilize_every_days)
+      .map((p) => ({ p, days: p.next_fertilize ? Math.round((new Date(p.next_fertilize + "T12:00:00") - new Date(today + "T12:00:00")) / 86400000) : null }))
+      .sort((a, b) => (a.days ?? 9999) - (b.days ?? 9999));
+    const feedRows = feed.map(({ p, days }) => {
+      const status = days === null ? "wait" : days < 0 ? "late" : days <= 2 ? "soon" : "later";
+      return `<div class="feed-row">
+        ${this._icon(p)}
+        <div class="feed-name"><b>${esc(p.name)}</b><div class="muted small">${esc(t.feed_every(p.fertilize_every_days))}${p.last_fertilized ? ` · ${esc(t.log.fertilize)} ${esc(this._fmtDate(p.last_fertilized))}` : ""}</div></div>
+        <span class="due ${status}">${days === null ? esc(t.feed_wait) : `${esc(this._fmtDate(p.next_fertilize))} · ${esc(t.feed_due(days))}`}</span>
+        ${days !== null && days <= 7 ? `<button class="pill feed" data-feed="${esc(p.uid)}"><ha-icon icon="mdi:sack"></ha-icon>${esc(t.feed_now)}</button>` : ""}
+      </div>`;
+    }).join("");
+    const feeding = `
+      <section class="box">
+        <div class="box-title">🧺 ${esc(t.feed_title)}</div>
+        ${feed.length ? `<div class="feed-list">${feedRows}</div>` : `<div class="muted small">${esc(t.feed_none)}</div>`}
+      </section>`;
+
+    // 4. Harvest of the year: totals per plant, with bars in kg.
+    const totals = {};
+    for (const p of plants) {
+      for (const e of p.log || []) {
+        if (e.action !== "harvest" || !e.amount || !inYear(e.date)) continue;
+        const key = p.name;
+        totals[key] = totals[key] || { plant: p, kg: 0, other: {} };
+        if (e.unit === "kg" || !e.unit) totals[key].kg += e.amount;
+        else if (e.unit === "g") totals[key].kg += e.amount / 1000;
+        else totals[key].other[e.unit] = (totals[key].other[e.unit] || 0) + e.amount;
+      }
+    }
+    const rowsH = Object.values(totals).sort((a, b) => b.kg - a.kg);
+    const maxKg = Math.max(0.001, ...rowsH.map((r) => r.kg));
+    const sumKg = rowsH.reduce((s, r) => s + r.kg, 0);
+    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(this._hass.locale?.language || this._lang);
+    const harvest = `
+      <section class="box">
+        <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
+        ${rowsH.length ? `${sumKg ? `<div class="harvest-total">${esc(t.harvest_total(fmt(sumKg)))}</div>` : ""}
+          <div class="h-list">${rowsH.map((r) => `<div class="h-row">
+            ${this._icon(r.plant)}<span class="h-name">${esc(r.plant.name)}</span>
+            <div class="h-bar"><i style="width:${Math.max(3, (r.kg / maxKg) * 100)}%"></i></div>
+            <span class="h-val">${r.kg ? `${fmt(r.kg)} kg` : ""}${Object.entries(r.other).map(([u, n]) => ` ${fmt(n)} ${esc(t.units[u] || u)}`).join("")}</span>
+          </div>`).join("")}</div>` : `<div class="muted small">${esc(t.harvest_empty)}</div>`}
+      </section>`;
+
+    // 5. After the season: stars and "again next year?" per plant of this year.
+    const seasonPlants = plants.filter((p) => p.year === year);
+    const reviews = this._state("garden")?.attributes.reviews || [];
+    const stars = (p) => [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${(p.review?.rating || 0) >= n ? "on" : ""}" data-rate="${esc(p.uid)}|${n}" title="${n}">★</button>`).join("");
+    const verdictBtns = (p) => Object.keys(t.verdicts).map((v) => `<button class="pill v-btn ${v} ${p.review?.verdict === v ? "on" : ""}" data-verdict="${esc(p.uid)}|${v}">${t.verdict_icons[v]} ${esc(t.verdicts[v])}</button>`).join("");
+    const totalsTxt = (p) => Object.entries(p.harvest_totals || {}).map(([u, n]) => `${fmt(n)} ${t.units[u] || u}`).join(" + ");
+    const listOf = (verdict) => reviews.filter((r) => r.verdict === verdict).map((r) => `<span class="chip">${this._icon(r)} ${esc(r.name)}${r.rating ? ` <span class="muted small">${"★".repeat(r.rating)}</span>` : ""}</span>`).join("");
+    const again = listOf("repeat");
+    const never = listOf("avoid");
+    const season = `
+      <section class="box">
+        <div class="box-title">🍂 ${esc(t.review_title(year))}</div>
+        ${seasonPlants.length ? `<div class="muted small" style="margin-bottom:8px">${esc(t.review_hint)}</div>
+          <div class="rv-list">${seasonPlants.map((p) => `<div class="rv-row">
+            <div class="rv-head">${this._icon(p)}<b>${esc(p.name)}</b>
+              ${totalsTxt(p) ? `<span class="muted small">🧺 ${esc(totalsTxt(p))}</span>` : ""}
+              <span class="rv-stars">${stars(p)}</span></div>
+            <div class="rv-verdicts">${verdictBtns(p)}</div>
+            <input class="rv-note" data-rnote="${esc(p.uid)}" placeholder="${esc(t.review_note)}" value="${esc(p.review?.note || "")}">
+          </div>`).join("")}</div>` : `<div class="muted small">${esc(t.review_empty)}</div>`}
+        ${again ? `<div class="nb-line rv-sum"><span class="nb-label">👍 ${esc(t.next_year)}</span>${again}</div>` : ""}
+        ${never ? `<div class="nb-line rv-sum"><span class="nb-label">👎 ${esc(t.never_again)}</span>${never}</div>` : ""}
+      </section>`;
+
+    // 6. Diary, newest first, grouped by month.
+    const entries = plants
+      .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
+      .filter((e) => inYear(e.date))
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    let lastMonth = "";
+    const diaryRows = entries.map((e) => {
+      const st = LOG_STYLE[e.action] || LOG_STYLE.plant_out;
+      const month = e.date.slice(0, 7);
+      const head = month !== lastMonth ? `<div class="d-month">${esc(t.months_long[Number(e.date.slice(5, 7)) - 1])}</div>` : "";
+      lastMonth = month;
+      return `${head}<div class="d-row">
+        <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
+        <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "nl" ? "," : "."))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
+        <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
+      </div>`;
+    }).join("");
+    const diary = `
+      <section class="box">
+        <div class="box-title">📖 ${esc(t.diary_title)} ${year}</div>
+        ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
+      </section>`;
+
+    return `<div class="agenda">${form}${overview}${feeding}${harvest}${season}${diary}</div>`;
+  }
+
+  _wireAgenda() {
+    const root = this.shadowRoot;
+    const plant = root.querySelector("#log-plant");
+    const day = root.querySelector("#log-date");
+    plant?.addEventListener("input", () => {
+      this._logPlant = plant.value;
+      root.querySelector("#log-tip").innerHTML = this._companionHtml(plant.value);
+    });
+    day?.addEventListener("input", () => (this._logDate = day.value));
+    const amount = root.querySelector("#log-amount");
+    amount?.addEventListener("input", () => (this._amount = amount.value));
+    const unit = root.querySelector("#log-unit");
+    unit?.addEventListener("change", () => (this._unit = unit.value));
+    const photo = root.querySelector("#log-photo");
+    photo?.addEventListener("change", () => {
+      this._photoFile = photo.files?.[0] || null;
+      this._render();
+    });
+    root.querySelectorAll("[data-log]").forEach((btn) =>
+      btn.addEventListener("click", () => this._log(this._logPlant.trim(), btn.dataset.log, this._logDate || this._isoToday()))
+    );
+    root.querySelectorAll("[data-feed]").forEach((btn) =>
+      btn.addEventListener("click", () => this._log(btn.dataset.feed, "fertilize", this._isoToday(), true))
+    );
+    root.querySelectorAll("[data-unlog]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [plantId, entryId] = btn.dataset.unlog.split("|");
+        this._hass.callService("moestuin", "remove_log_entry", { plant: plantId, entry_id: entryId });
+      })
+    );
+    const review = (uid, data) => this._hass.callService("moestuin", "review_plant", { plant: uid, ...data });
+    root.querySelectorAll("[data-rate]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [uid, n] = btn.dataset.rate.split("|");
+        review(uid, { rating: Number(n) });
+      })
+    );
+    root.querySelectorAll("[data-verdict]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const [uid, v] = btn.dataset.verdict.split("|");
+        review(uid, { verdict: v });
+      })
+    );
+    root.querySelectorAll("[data-rnote]").forEach((input) =>
+      input.addEventListener("change", () => review(input.dataset.rnote, { notes: input.value.trim() }))
+    );
+    root.querySelectorAll("[data-year]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        this._year += Number(btn.dataset.year);
+        this._render();
+      })
+    );
+  }
+
+  async _log(plant, action, date, quiet = false) {
+    const t = this._t;
+    if (!plant) {
+      this._logMessage = t.log_need_plant;
+      this._render();
+      return;
+    }
+    if (this._busy) return;
+    this._busy = true;
+    this._render();
+    try {
+      const data = { plant, action, date };
+      if (!quiet) {
+        if (this._amount !== "" && Number(this._amount) > 0) {
+          data.amount = Number(this._amount);
+          data.unit = this._unit;
+        }
+        if (this._photoFile) data.photo = await this._uploadPhoto(this._photoFile);
+      }
+      const res = await this._hass.callService("moestuin", "log_action", data, undefined, true, true);
+      const name = res?.response?.plant?.name || plant;
+      this._logMessage = quiet ? "" : t.log_saved(t.log[action], name);
+      if (!quiet) {
+        this._logPlant = "";
+        this._amount = "";
+        this._photoFile = null;
+      }
+    } catch (err) {
+      console.error("Moestuin: could not record", err);
+      this._logMessage = String(err?.message || err);
+    } finally {
+      this._busy = false;
+      this._lastKey = null;
+      this._render();
+    }
+  }
+
+  // Turn a media-source id into a signed URL (cached); re-render once it is known.
+  _mediaUrl(id) {
+    if (!id) return null;
+    if (this._media[id] !== undefined) return this._media[id];
+    this._media[id] = null;
+    this._hass
+      .callWS({ type: "media_source/resolve_media", media_content_id: id })
+      .then((res) => {
+        this._media[id] = res.url;
+        this._lastKey = null;
+        this._render();
+      })
+      .catch(() => (this._media[id] = null));
+    return null;
+  }
+
+  async _uploadPhoto(file) {
+    const form = new FormData();
+    form.append("media_content_id", "media-source://media_source/local/moestuin");
+    form.append("file", file, file.name);
+    const resp = await this._hass.fetchWithAuth("/api/media_source/local_source/upload", { method: "POST", body: form });
+    if (!resp.ok) throw new Error(`Upload failed (${resp.status})`);
+    return (await resp.json()).media_content_id;
+  }
+
+  _plan() {
+    const g = this._state("garden")?.attributes || {};
+    return { plants: g.plants || [], beds: g.beds || [], size: g.plan || { width: 1000, length: 600 } };
+  }
+
+  // Earlier plants of the same family in this bed within 3 years.
+  _rotation(bedId, family, year, exclude) {
+    const rotating = ["brassicaceae", "solanaceae", "apiaceae", "amaryllidaceae", "fabaceae", "cucurbitaceae", "amaranthaceae", "asteraceae"];
+    if (!bedId || !rotating.includes(family)) return [];
+    return this._plan().plants.filter((p) => p.uid !== exclude && p.bed_id === bedId && p.family === family && p.year && p.year < year && p.year >= year - 3);
+  }
+
+  _render_plan() {
+    const t = this._t;
+    const { plants, beds, size } = this._plan();
+    const sel = beds.find((b) => b.id === this._bedSel);
+    const growing = plants.filter((p) => !p.harvested);
+    const year = new Date().getFullYear();
+    const grid = [];
+    for (let x = 100; x < size.width; x += 100) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${size.length}"/>`);
+    for (let y = 100; y < size.length; y += 100) grid.push(`<line x1="0" y1="${y}" x2="${size.width}" y2="${y}"/>`);
+    const label = Math.max(size.width, size.length) / 40;
+    const bedSvg = beds.map((b) => {
+      const inBed = growing.filter((p) => p.bed_id === b.id);
+      const warn = inBed.some((p) => (p.rotation_warning || []).length);
+      // Lay the plant emojis out in a small grid inside the bed.
+      const cols = Math.max(1, Math.floor(b.width / 45));
+      const cell = Math.min(b.width / cols, 45);
+      const icons = inBed.slice(0, 40).map((p, i) => {
+        const cx = b.x + 10 + (i % cols) * cell + cell / 2 - 5;
+        const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
+        return cy < b.y + b.length ? this._svgIcon(p, cx, cy, cell * 0.8) : "";
+      }).join("");
+      return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
+        <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${Math.min(14, b.width / 8)}"/>
+        <text class="bed-name" x="${b.x + 8}" y="${b.y + label * 1.2}" font-size="${label}">${warn ? "⚠️ " : ""}${b.water?.needs ? "💧 " : ""}${esc(b.name)}</text>
+        ${icons}
+      </g>`;
+    }).join("");
+    const svg = `<svg id="plan-svg" viewBox="-20 -20 ${size.width + 40} ${size.length + 40}" preserveAspectRatio="xMidYMid meet">
+      <rect class="lawn" x="0" y="0" width="${size.width}" height="${size.length}" rx="16"/>
+      <g class="grid">${grid.join("")}</g>
+      ${bedSvg}
+    </svg>`;
+
+    let detail = "";
+    if (sel) {
+      const inBed = plants.filter((p) => p.bed_id === sel.id);
+      const enemies = new Set();
+      for (const p of inBed.filter((x) => !x.harvested)) {
+        for (const id of this._cropById(p.crop_id)?.enemies || []) {
+          const foe = inBed.find((q) => !q.harvested && q.crop_id === id);
+          if (foe) enemies.add([p.name, foe.name].sort().join(" + "));
+        }
+      }
+      const row = (p) => `<div class="bed-row ${p.harvested ? "done" : ""}">
+        ${this._icon(p)}
+        <div class="feed-name"><b>${esc(p.name)}</b>${p.year ? ` <span class="muted small">${p.year}</span>` : ""}
+          ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}</div>
+        ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="pill ghost" data-unbed="${esc(p.uid)}" title="${esc(t.take_out)}"><ha-icon icon="mdi:close"></ha-icon></button>`}
+      </div>`;
+      const free = growing.filter((p) => !p.bed_id);
+      const crops = this._state("crop_database")?.attributes.crops || [];
+      const names = [...new Set([...free.map((p) => p.name), ...crops.map((c) => c.name)])];
+      detail = `<section class="box bed-detail">
+        <div class="bed-form">
+          <label>${esc(t.bed_name)}<input id="bed-name" value="${esc(sel.name)}"></label>
+          <label>${esc(t.bed_width)}<input id="bed-width" type="number" min="10" step="10" value="${sel.width}"></label>
+          <label>${esc(t.bed_length)}<input id="bed-length" type="number" min="10" step="10" value="${sel.length}"></label>
+          <label>${esc(t.moisture)} <span class="muted">(${esc(t.optional)})</span><input id="bed-moisture" list="moisture-list" value="${esc(sel.moisture_entity || "")}" placeholder="sensor.…"></label>
+          <label>${esc(t.valve)} <span class="muted">(${esc(t.optional)})</span><input id="bed-valve" list="valve-list" value="${esc(sel.valve_entity || "")}" placeholder="valve.… / switch.…"></label>
+          <datalist id="moisture-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("sensor.") && (s.attributes.device_class === "moisture" || s.attributes.device_class === "humidity" && /soil|bodem|grond/i.test(s.entity_id))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
+          <datalist id="valve-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("valve.") || (s.entity_id.startsWith("switch.") && /water|kraan|valve|klep|irrig|sproei|tuin/i.test(s.entity_id + (s.attributes.friendly_name || "")))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
+          <button class="primary" id="bed-save">${esc(t.plan_save)}</button>
+          <button class="pill ghost" id="bed-delete" title="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
+        </div>
+        ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
+        ${sel.water ? `<div class="water-row ${sel.water.needs ? "needs" : ""}">
+          <span class="w-drop">💧</span>
+          <div class="feed-name"><b>${esc(t.water_reason[sel.water.reason]?.(sel.water) || "")}</b>
+            ${sel.last_watered ? `<div class="muted small">${esc(t.water_last(this._fmtDate(sel.last_watered)))}</div>` : ""}</div>
+          ${sel.water.reason !== "empty" ? `<button class="pill water" id="bed-water"><ha-icon icon="${sel.valve_entity ? "mdi:water-pump" : "mdi:watering-can"}"></ha-icon>${esc(sel.valve_entity ? t.water_valve(sel.water_minutes || 15) : t.water_done)}</button>` : ""}
+        </div>` : ""}
+        <div class="box-title small-title">🌱 ${esc(t.bed_plants)}</div>
+        ${inBed.length ? `<div class="feed-list">${inBed.filter((p) => !p.harvested).map(row).join("")}${inBed.filter((p) => p.harvested).map(row).join("")}</div>` : `<div class="muted small">${esc(t.bed_none)}</div>`}
+        <div class="box-title small-title">➕ ${esc(t.bed_add)}</div>
+        <div class="add flat">
+          <input id="bed-add" list="bed-add-list" placeholder="${esc(t.bed_add_placeholder)}" value="${esc(this._bedAdd)}">
+          <datalist id="bed-add-list">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+          <button class="primary" id="bed-put" ${this._busy ? "disabled" : ""}>${esc(t.bed_put)}</button>
+        </div>
+        <div id="bed-tip" class="tip-slot">${this._bedTip(this._bedAdd)}</div>
+        ${[["next_crops", "🔁", t.next_title, t.next_hint], ["between_crops", "🌱", t.between_title, t.between_hint]]
+          .filter(([key]) => (sel[key] || []).length)
+          .map(([key, icon, title, hint]) => `<div class="suggest">
+            <div class="box-title small-title">${icon} ${esc(title)}</div>
+            <div class="muted small">${esc(hint)}</div>
+            <div class="chips">${sel[key].map((id) => this._cropById(id)).filter(Boolean)
+              .map((c) => `<button class="chip as-btn" data-suggest="${esc(c.name)}">${this._icon(c)}${esc(c.name)}</button>`).join("")}</div>
+          </div>`).join("")}
+        ${free.length ? `<div class="muted small">${esc(t.no_bed)}:</div><div class="chips">${free.map((p) => `<button class="chip as-btn" data-tobed="${esc(p.uid)}">${this._icon(p)}${esc(p.name)} ＋</button>`).join("")}</div>` : ""}
+      </section>`;
+    }
+
+    return `<div class="agenda">
+      <section class="box">
+        <div class="plan-bar">
+          <button class="primary" id="bed-new"><ha-icon icon="mdi:plus"></ha-icon> ${esc(t.plan_new_bed)}</button>
+          <span class="plan-size">${esc(t.plan_size)}
+            <input id="plan-w" type="number" min="1" step="0.5" value="${size.width / 100}"> × <input id="plan-l" type="number" min="1" step="0.5" value="${size.length / 100}"> ${esc(t.meters)}
+            <button class="pill" id="plan-save">${esc(t.plan_save)}</button></span>
+        </div>
+        <div class="plan-wrap">${svg}</div>
+        <div class="muted small">${esc(beds.length ? t.plan_hint : t.plan_empty)}</div>
+      </section>
+      ${detail}
+    </div>`;
+  }
+
+  // Rotation and neighbour warnings while choosing a plant for the selected bed.
+  _bedTip(name) {
+    const t = this._t;
+    const crop = this._findCrop(name);
+    if (!crop || !this._bedSel) return "";
+    const year = new Date().getFullYear();
+    const earlier = this._rotation(this._bedSel, crop.family, year);
+    const inBed = this._plan().plants.filter((p) => p.bed_id === this._bedSel && !p.harvested);
+    const foes = inBed.filter((p) => (crop.enemies || []).includes(p.crop_id)).map((p) => p.name);
+    const friends = inBed.filter((p) => (crop.friends || []).includes(p.crop_id)).map((p) => p.name);
+    const parts = [];
+    if (earlier.length) parts.push(`<div class="nb-alert bad">🔄 ${esc(t.rotation(earlier.map((p) => `${p.name} (${p.year})`).join(", ")))}</div>`);
+    if (foes.length) parts.push(`<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy(foes.join(", ")))}</div>`);
+    if (friends.length) parts.push(`<div class="nb-alert good">💚 ${esc(t.good_match(friends.join(", ")))}</div>`);
+    return parts.length ? `<div class="companions">${parts.join("")}</div>` : "";
+  }
+
+  _wirePlan() {
+    const root = this.shadowRoot;
+    const svg = root.querySelector("#plan-svg");
+    if (!svg) return;
+    const call = (service, data) => this._hass.callService("moestuin", service, data, undefined, true, true);
+    root.querySelector("#bed-new")?.addEventListener("click", async () => {
+      const res = await call("save_bed", {});
+      this._bedSel = res?.response?.id || this._bedSel;
+      this._lastKey = null;
+      this._render();
+    });
+    root.querySelector("#plan-save")?.addEventListener("click", () => {
+      const w = Math.round(Number(root.querySelector("#plan-w").value) * 100);
+      const l = Math.round(Number(root.querySelector("#plan-l").value) * 100);
+      if (w >= 100 && l >= 100) call("set_plan", { width: w, length: l });
+    });
+    // Drag beds; a click without moving selects the bed.
+    const toCm = (ev) => {
+      const pt = svg.createSVGPoint();
+      pt.x = ev.clientX;
+      pt.y = ev.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    };
+    svg.querySelectorAll("g.bed").forEach((g) => {
+      g.addEventListener("pointerdown", (ev) => {
+        const bed = this._plan().beds.find((b) => b.id === g.dataset.bed);
+        if (!bed) return;
+        const start = toCm(ev);
+        let moved = false;
+        let pos = { x: bed.x, y: bed.y };
+        g.setPointerCapture(ev.pointerId);
+        const move = (e) => {
+          const p = toCm(e);
+          const dx = p.x - start.x;
+          const dy = p.y - start.y;
+          if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+          const size = this._plan().size;
+          pos = {
+            x: Math.max(0, Math.min(size.width - bed.width, Math.round((bed.x + dx) / 10) * 10)),
+            y: Math.max(0, Math.min(size.length - bed.length, Math.round((bed.y + dy) / 10) * 10)),
+          };
+          g.setAttribute("transform", `translate(${pos.x - bed.x} ${pos.y - bed.y})`);
+        };
+        const up = () => {
+          g.removeEventListener("pointermove", move);
+          g.removeEventListener("pointerup", up);
+          if (moved) {
+            call("save_bed", { bed_id: bed.id, x: pos.x, y: pos.y });
+          } else {
+            this._bedSel = this._bedSel === bed.id ? null : bed.id;
+            this._bedAdd = "";
+            this._render();
+          }
+        };
+        g.addEventListener("pointermove", move);
+        g.addEventListener("pointerup", up);
+      });
+    });
+    const sel = this._bedSel;
+    if (!sel) return;
+    root.querySelector("#bed-save")?.addEventListener("click", () =>
+      call("save_bed", {
+        bed_id: sel,
+        name: root.querySelector("#bed-name").value.trim() || undefined,
+        width: Number(root.querySelector("#bed-width").value),
+        length: Number(root.querySelector("#bed-length").value),
+        moisture_entity: root.querySelector("#bed-moisture").value.trim(),
+        valve_entity: root.querySelector("#bed-valve").value.trim(),
+      })
+    );
+    root.querySelector("#bed-water")?.addEventListener("click", () => call("water_bed", { bed: sel }));
+    root.querySelector("#bed-delete")?.addEventListener("click", () => {
+      call("delete_bed", { bed_id: sel });
+      this._bedSel = null;
+    });
+    const add = root.querySelector("#bed-add");
+    add?.addEventListener("input", () => {
+      this._bedAdd = add.value;
+      root.querySelector("#bed-tip").innerHTML = this._bedTip(add.value);
+    });
+    const put = async () => {
+      const name = this._bedAdd.trim();
+      if (!name || this._busy) return;
+      const free = this._plan().plants.find((p) => !p.harvested && !p.bed_id && p.name.toLowerCase() === name.toLowerCase());
+      this._busy = true;
+      try {
+        if (free) await call("move_plant", { plant: free.uid, bed: sel });
+        else await call("add_plant", { crop: name, bed: sel });
+        this._bedAdd = "";
+      } catch (err) {
+        console.error("Moestuin: could not put plant in bed", err);
+      } finally {
+        this._busy = false;
+        this._lastKey = null;
+        this._render();
+      }
+    };
+    root.querySelector("#bed-put")?.addEventListener("click", put);
+    add?.addEventListener("keydown", (ev) => ev.key === "Enter" && put());
+    root.querySelectorAll("[data-tobed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.tobed, bed: sel })));
+    root.querySelectorAll("[data-suggest]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        this._bedAdd = btn.dataset.suggest;
+        const field = root.querySelector("#bed-add");
+        field.value = this._bedAdd;
+        root.querySelector("#bed-tip").innerHTML = this._bedTip(this._bedAdd);
+        field.focus();
+      })
+    );
+    root.querySelectorAll("[data-unbed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.unbed })));
+  }
+
+  _render_seeds() {
+    const t = this._t;
+    const seeds = this._state("seeds")?.attributes.seeds || [];
+    const crops = this._state("crop_database")?.attributes.crops || [];
+    const year = new Date().getFullYear();
+    const now = seeds.filter((x) => x.sow_now && x.status !== "old");
+    const card = (x) => `<div class="seed ${x.status}">
+      <span class="seed-pack">${this._icon(x.crop_id ? { crop_id: x.crop_id } : x.name, "ci pack")}</span>
+      <div class="feed-name"><b>${esc(x.name)}</b>${x.variety ? ` <span class="muted">· ${esc(x.variety)}</span>` : ""}
+        <div class="muted small">${[x.year ? t.seed_bought(x.year) : "", x.amount || ""].filter(Boolean).map(esc).join(" · ")}</div></div>
+      ${x.last_good_year ? `<span class="due ${x.status === "ok" ? "" : x.status === "old" ? "late" : "soon"}">${esc(t.seed_status[x.status](x.last_good_year))}</span>` : ""}
+      <div class="actions">
+        ${x.sow_now && x.status !== "old" ? `<button class="pill" data-sow="${esc(x.name)}" data-crop="${esc(x.crop_id || "")}"><ha-icon icon="mdi:seed"></ha-icon>${esc(t.seed_sown)}</button>` : ""}
+        ${x.shop_url && x.status !== "ok" ? `<a class="pill buy" href="${esc(x.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.seed_buy)}</a>` : ""}
+        <button class="pill ghost" data-seed-done="${esc(x.id)}" title="${esc(t.seed_done)}"><ha-icon icon="mdi:check"></ha-icon>${esc(t.seed_done)}</button>
+      </div>
+    </div>`;
+    return `<div class="agenda">
+      <section class="box">
+        <div class="box-title">🌰 ${esc(t.seed_add_title)}</div>
+        <div class="log-form">
+          <input id="seed-crop" list="seed-list" placeholder="${esc(t.seed_crop)}">
+          <datalist id="seed-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
+          <input id="seed-variety" placeholder="${esc(t.seed_variety)}">
+          <input id="seed-year" type="number" min="1990" max="${year}" value="${year}" title="${esc(t.seed_year)}">
+          <input id="seed-amount" placeholder="${esc(t.seed_amount)}">
+          <button class="primary" id="seed-add">${esc(t.add)}</button>
+        </div>
+      </section>
+      <section class="box">
+        <div class="box-title">🌱 ${esc(t.seed_now)}</div>
+        ${now.length ? `<div class="feed-list">${now.map(card).join("")}</div>` : `<div class="muted small">${esc(seeds.length ? t.seed_now_none : t.seed_empty)}</div>`}
+      </section>
+      ${seeds.length ? `<section class="box"><div class="box-title">📦 ${esc(t.seed_all)} (${seeds.length})</div><div class="feed-list">${seeds.map(card).join("")}</div></section>` : ""}
+    </div>`;
+  }
+
+  _wireSeeds() {
+    const root = this.shadowRoot;
+    const add = root.querySelector("#seed-add");
+    if (!add) return;
+    const save = () => {
+      const crop = root.querySelector("#seed-crop").value.trim();
+      if (!crop) return;
+      const data = { crop };
+      const variety = root.querySelector("#seed-variety").value.trim();
+      const year = Number(root.querySelector("#seed-year").value);
+      const amount = root.querySelector("#seed-amount").value.trim();
+      if (variety) data.variety = variety;
+      if (year) data.year = year;
+      if (amount) data.amount = amount;
+      this._hass.callService("moestuin", "save_seed", data);
+      ["#seed-crop", "#seed-variety", "#seed-amount"].forEach((sel) => (root.querySelector(sel).value = ""));
+    };
+    add.addEventListener("click", save);
+    root.querySelector("#seed-crop").addEventListener("keydown", (ev) => ev.key === "Enter" && save());
+    root.querySelectorAll("[data-seed-done]").forEach((btn) =>
+      btn.addEventListener("click", () => this._hass.callService("moestuin", "delete_seed", { seed_id: btn.dataset.seedDone }))
+    );
+    root.querySelectorAll("[data-sow]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const month = new Date().getMonth() + 1;
+        const crop = this._cropById(btn.dataset.crop);
+        const action = crop?.months?.sow_outdoors?.includes(month) ? "sow_outdoors" : "sow_indoors";
+        this._log(btn.dataset.sow, action, this._isoToday());
+      })
+    );
+  }
+
+  _render_health() {
+    const t = this._t;
+    const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
+    const active = this._state("pests")?.attributes.active || [];
+    const r = this._hResult;
+    const result = !r ? "" : r.match === "healthy"
+      ? `<div class="nb-alert good">${esc(t.health_healthy)}</div>`
+      : `<div class="h-result">
+          <div class="h-head"><span class="h-emoji">${esc(r.known?.emoji || "🔎")}</span><b>${esc(r.problem)}</b>
+            <span class="due ${r.confidence === "high" ? "" : "soon"}">${esc(t.confidence[r.confidence] || r.confidence)}</span></div>
+          ${r.explanation ? `<div>${esc(r.explanation)}</div>` : ""}
+          ${r.remedies?.length ? `<div class="box-title small-title">🌿 ${esc(t.remedies)}</div><ul class="remedies">${r.remedies.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${this._hPlant ? `<button class="pill" id="h-log"><ha-icon icon="mdi:notebook-plus"></ha-icon>${esc(t.health_log)}</button>` : ""}
+        </div>`;
+    const watch = active.map((x) => `<details class="pest">
+        <summary><span class="h-emoji">${esc(x.emoji)}</span><b>${esc(x.name)}</b>
+          <span class="kind ${x.kind}">${esc(t.kinds[x.kind] || x.kind)}</span>
+          <span class="muted small">${esc(t.watch_on((x.plants || []).join(", ")))}</span></summary>
+        <div class="muted small"><b>${esc(t.symptoms)}:</b> ${esc(x.symptoms)}</div>
+        <ul class="remedies">${(x.remedies || []).map((y) => `<li>${esc(y)}</li>`).join("")}</ul>
+      </details>`).join("");
+    return `<div class="agenda">
+      <section class="box">
+        <div class="box-title">🔎 ${esc(t.health_check)}</div>
+        <div class="muted small" style="margin-bottom:8px">${esc(t.health_hint)}</div>
+        <div class="log-form">
+          <input id="h-plant" list="h-list" placeholder="${esc(t.log_plant)}" value="${esc(this._hPlant)}">
+          <datalist id="h-list">${plants.map((p) => `<option value="${esc(p.name)}"></option>`).join("")}</datalist>
+          <label class="photo-btn ${this._hFile ? "has" : ""}">📷 ${esc(this._hFile ? t.photo_added : t.photo)}
+            <input id="h-photo" type="file" accept="image/*" capture="environment" hidden></label>
+          <button class="primary" id="h-go" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.health_busy : t.health_go)}</button>
+        </div>
+        ${this._hMsg ? `<div class="log-msg">${esc(this._hMsg)}</div>` : ""}
+        ${result}
+      </section>
+      <section class="box">
+        <div class="box-title">🐛 ${esc(t.watch_title)}</div>
+        ${active.length ? `<div class="pest-list">${watch}</div>` : `<div class="muted small">${esc(t.watch_none)}</div>`}
+      </section>
+    </div>`;
+  }
+
+  _wireHealth() {
+    const root = this.shadowRoot;
+    const go = root.querySelector("#h-go");
+    if (!go) return;
+    const plant = root.querySelector("#h-plant");
+    plant.addEventListener("input", () => (this._hPlant = plant.value));
+    const photo = root.querySelector("#h-photo");
+    photo.addEventListener("change", () => {
+      this._hFile = photo.files?.[0] || null;
+      this._render();
+    });
+    go.addEventListener("click", async () => {
+      const t = this._t;
+      if (!this._hFile) {
+        this._hMsg = t.health_need_photo;
+        this._render();
+        return;
+      }
+      this._busy = true;
+      this._hMsg = "";
+      this._hResult = null;
+      this._render();
+      try {
+        this._hPhotoId = await this._uploadPhoto(this._hFile);
+        const data = { photo: this._hPhotoId };
+        if (this._hPlant.trim()) data.plant = this._hPlant.trim();
+        const res = await this._hass.callService("moestuin", "identify_problem", data, undefined, true, true);
+        this._hResult = res?.response || null;
+      } catch (err) {
+        this._hMsg = String(err?.message || err);
+      } finally {
+        this._busy = false;
+        this._render();
+      }
+    });
+    root.querySelector("#h-log")?.addEventListener("click", async () => {
+      await this._hass.callService("moestuin", "log_action", {
+        plant: this._hPlant.trim(), action: "problem", note: this._hResult.problem, photo: this._hPhotoId,
+      });
+      this._hMsg = this._t.health_logged;
+      this._hResult = null;
+      this._hFile = null;
+      this._render();
+    });
   }
 
   _render_calendar() {
@@ -740,6 +1817,190 @@ const STYLES = `
   .cal td.now { background: var(--mt-leaf-soft); box-shadow: inset 0 0 0 2px var(--mt-green); }
   .blocks { display: flex; flex-direction: column; gap: 2px; height: 28px; padding: 3px; box-sizing: border-box; }
   .blocks i { flex: 1; border-radius: 4px; display: block; }
+
+  /* Companion planting */
+  .tip-slot:empty { display: none; }
+  .tip-slot { margin: -4px 0 14px; }
+  .box .tip-slot { margin: 0 0 10px; }
+  .companions { background: var(--mt-surface); border-radius: 16px; padding: 10px 12px; box-shadow: var(--mt-shadow); display: flex; flex-direction: column; gap: 8px; }
+  .box .companions { box-shadow: none; background: var(--mt-bg); }
+  .nb-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .nb-label { font-weight: 800; font-size: 0.85rem; margin-right: 4px; }
+  .nb { font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; }
+  .nb .ci { width: 16px; height: 16px; margin-top: -2px; }
+  .nb.friend { background: #dcf1d6; color: #2f6f38; }
+  .nb.enemy { background: #f9d9d2; color: #a3381f; }
+  .nb.here { font-weight: 800; box-shadow: inset 0 0 0 2px currentColor; }
+  .dark .nb.friend { background: #2f4a2a; color: #b7e3a8; }
+  .dark .nb.enemy { background: #4a2a24; color: #f3b5a6; }
+  .nb-alert { font-size: 0.88rem; font-weight: 700; padding: 6px 10px; border-radius: 12px; }
+  .nb-alert.bad { background: #f9d9d2; color: #a3381f; }
+  .nb-alert.good { background: #dcf1d6; color: #2f6f38; }
+  .foe { font-size: 0.78rem; font-weight: 700; color: #a3381f; background: #f9d9d2; padding: 3px 8px; border-radius: 10px; align-self: flex-start; }
+
+  /* Garden plan */
+  .plan-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .plan-bar .primary { display: inline-flex; align-items: center; gap: 4px; }
+  .plan-size { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-weight: 700; color: var(--mt-muted); }
+  .plan-size input, .bed-form input {
+    font: inherit; width: 64px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(120,130,100,0.3);
+    background: var(--mt-bg); color: var(--mt-text);
+  }
+  .plan-wrap { border-radius: 16px; overflow: hidden; background: #e7f0d8; margin-bottom: 8px; }
+  .dark .plan-wrap { background: #26301f; }
+  #plan-svg { display: block; width: 100%; height: auto; max-height: 520px; touch-action: none; user-select: none; }
+  .lawn { fill: #cfe6b4; }
+  .dark .lawn { fill: #34462a; }
+  .grid line { stroke: rgba(60, 90, 40, 0.18); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .bed { cursor: grab; }
+  .bed rect { fill: #a7784f; stroke: #7a5232; stroke-width: 4; }
+  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; }
+  .bed.warn rect { stroke: #d0603a; }
+  .bed-name { fill: #fff8ea; font-weight: 800; paint-order: stroke; stroke: rgba(70, 45, 20, 0.5); stroke-width: 3px; }
+  .bed-detail { display: flex; flex-direction: column; gap: 10px; }
+  .bed-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .bed-form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
+  .bed-form #bed-name { width: 150px; }
+  .bed-form #bed-delete { margin-left: auto; }
+  .small-title { font-size: 0.95rem; margin: 4px 0 0; }
+  .bed-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--mt-bg); }
+  .bed-row.done { opacity: 0.55; }
+  .bed-row .ci { width: 26px; height: 26px; }
+  .add.flat { box-shadow: none; background: var(--mt-bg); margin: 0; }
+  .chip.as-btn { border: none; font: inherit; font-size: 0.86rem; cursor: pointer; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
+
+  /* Harvest, photos, suggestions */
+  .log-form.extra { align-items: flex-end; }
+  .log-form .amount { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
+  .log-form .amount span { display: flex; gap: 6px; }
+  #log-amount { width: 80px; }
+  #log-unit { font: inherit; padding: 8px; border-radius: 12px; border: 1px solid rgba(120,130,100,0.3); background: var(--mt-bg); color: var(--mt-text); }
+  .photo-btn { cursor: pointer; font-weight: 700; padding: 9px 14px; border-radius: 12px; background: var(--mt-bg); border: 1px dashed rgba(120,130,100,0.5); }
+  .photo-btn.has { background: var(--mt-leaf-soft); color: var(--mt-green-dark); border-style: solid; }
+  .d-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+  .best { margin-top: 12px; }
+  .best-title { font-weight: 800; margin-bottom: 6px; }
+  .best-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .best-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: var(--mt-bg); }
+  .best-item ha-icon { --mdc-icon-size: 22px; color: var(--mt-green); margin-top: 2px; }
+  .best-item.fertilize ha-icon { color: #b7791f; }
+  .best-item.water ha-icon { color: #2b7bb9; }
+  .best-item.none { opacity: .65; }
+  .best-task { font-size: .85em; font-weight: 700; }
+  .best-day { font-weight: 800; font-size: 1.1em; text-transform: capitalize; }
+  .rv-list { display: flex; flex-direction: column; gap: 8px; }
+  .rv-row { padding: 10px 12px; border-radius: 16px; background: var(--mt-bg); display: flex; flex-direction: column; gap: 6px; }
+  .rv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rv-stars { margin-left: auto; display: flex; }
+  .star-btn { border: none; background: none; font-size: 1.35em; line-height: 1; padding: 0 1px; color: #d8d2c2; cursor: pointer; }
+  .star-btn.on { color: #f2b01e; }
+  .rv-verdicts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .v-btn { background: var(--card-background-color, #fff); color: var(--secondary-text-color, #6b6b5f); box-shadow: inset 0 0 0 1px var(--mt-line, #e3dccb); }
+  .v-btn.on { box-shadow: none; color: #fff; }
+  .v-btn.on.repeat { background: var(--mt-green); }
+  .v-btn.on.maybe { background: #d69a1e; }
+  .v-btn.on.avoid { background: #c4563f; }
+  .rv-note { border: 1px solid var(--mt-line, #e3dccb); border-radius: 12px; padding: 7px 10px; font: inherit; background: var(--card-background-color, #fff); color: inherit; }
+  .rv-sum { margin-top: 10px; }
+  .vmark { font-size: .85em; }
+  .harvest-total { font-weight: 800; color: var(--mt-green-dark); margin-bottom: 8px; }
+  .dark .harvest-total { color: var(--mt-green); }
+  .h-list { display: flex; flex-direction: column; gap: 6px; }
+  .h-row { display: grid; grid-template-columns: 26px minmax(70px, 120px) 1fr auto; align-items: center; gap: 8px; }
+  .h-row .ci { width: 24px; height: 24px; }
+  .h-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .h-bar { height: 12px; border-radius: 999px; background: #f8dde7; overflow: hidden; }
+  .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
+  .h-val { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
+  .suggest { display: flex; flex-direction: column; gap: 6px; }
+
+  /* Water */
+  .bed.thirsty rect { stroke: #3d8bd4; stroke-dasharray: 14 8; }
+  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; stroke-dasharray: none; }
+  .water-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #e8f2fb; color: #1f4f78; flex-wrap: wrap; }
+  .water-row.needs { background: #d4e8fa; box-shadow: inset 0 0 0 2px #3d8bd4; }
+  .dark .water-row { background: #1f3346; color: #b9dcf7; }
+  .w-drop { font-size: 1.4rem; }
+  .pill.water { background: #3d8bd4; color: #fff; }
+  .bed-form #bed-moisture, .bed-form #bed-valve { width: 170px; }
+
+  /* Plant health */
+  .h-result { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--mt-bg); }
+  .h-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; }
+  .h-emoji { font-size: 1.4rem; }
+  ul.remedies { margin: 4px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  ul.remedies li::before { content: "✓ "; color: var(--mt-green); font-weight: 800; }
+  .pest-list { display: flex; flex-direction: column; gap: 8px; }
+  details.pest { background: var(--mt-bg); border-radius: 14px; padding: 8px 12px; }
+  details.pest summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; list-style: none; }
+  details.pest summary::-webkit-details-marker { display: none; }
+  details.pest[open] summary { margin-bottom: 6px; }
+  .kind { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f9d9d2; color: #a3381f; }
+  .kind.disease { background: #ede1f5; color: #6a3a8a; }
+  .kind.disorder { background: #fdf0c8; color: #7a5a00; }
+  #h-plant { flex: 1; min-width: 140px; }
+
+  /* Seeds */
+  .seed { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
+  .seed.old { background: #fbe9e4; }
+  .dark .seed.old { background: #3c2a25; }
+  .seed-pack { width: 38px; height: 44px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #f3e3c3, #e2c99a); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: inset 0 6px 0 rgba(0,0,0,0.06); }
+  .seed-pack .pack { width: 30px; height: 30px; }
+  .seed .actions { margin: 0; }
+  .pill.buy { background: #fdf0c8; color: #7a5a00; }
+  #seed-crop { flex: 2; min-width: 140px; }
+  #seed-variety, #seed-amount { flex: 1; min-width: 110px; }
+  #seed-year { width: 80px; }
+
+  /* Planting diary */
+  .agenda { display: flex; flex-direction: column; gap: 14px; }
+  .box { background: var(--mt-surface); border-radius: 18px; padding: 14px; box-shadow: var(--mt-shadow); }
+  .box-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; }
+  .year-head { display: flex; align-items: center; gap: 8px; }
+  .nav-btn { border: none; background: var(--mt-leaf-soft); color: var(--mt-green-dark); font: inherit; font-weight: 800; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .log-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .log-form input {
+    font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(120,130,100,0.3);
+    background: var(--mt-bg); color: var(--mt-text);
+  }
+  #log-plant { flex: 1; min-width: 160px; }
+  .log-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .log-btn {
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    border: 2px solid var(--c); background: var(--soft); color: #2b2a20; border-radius: 999px; padding: 6px 12px;
+  }
+  .log-btn ha-icon { color: var(--c); --mdc-icon-size: 18px; }
+  .log-btn:hover { background: var(--c); color: #fff; }
+  .log-btn:hover ha-icon { color: #fff; }
+  .log-msg { margin-top: 10px; font-weight: 700; color: var(--mt-green-dark); }
+  .dark .log-msg { color: var(--mt-green); }
+  .lg i.round { border-radius: 50%; }
+  .lg i.ring { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+  .table-wrap.flat { box-shadow: none; padding: 0; }
+  table.year td { height: 26px; }
+  table.year tr.done th { opacity: 0.55; }
+  .dots { position: relative; height: 26px; margin: 0 6px; }
+  .dot {
+    position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -2px; border-radius: 50%;
+    background: var(--c); box-shadow: 0 0 0 2px var(--mt-surface);
+  }
+  .dot.planned { background: var(--mt-surface); box-shadow: inset 0 0 0 2px var(--c); width: 10px; height: 10px; margin-top: -5px; }
+  .feed-list { display: flex; flex-direction: column; gap: 8px; }
+  .feed-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
+  .feed-row .ci { width: 28px; height: 28px; }
+  .feed-name { flex: 1; min-width: 120px; }
+  .due { font-size: 0.82rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
+  .due.late { background: #f9d9d2; color: #a3381f; }
+  .due.soon { background: #fdf0c8; color: #7a5a00; }
+  .due.wait { background: transparent; color: var(--mt-muted); font-weight: 600; }
+  .pill.feed { background: #d4efed; color: #1f6a66; }
+  .diary { display: flex; flex-direction: column; gap: 4px; }
+  .d-month { font-weight: 800; text-transform: capitalize; color: var(--mt-muted); margin: 8px 0 2px; font-size: 0.85rem; }
+  .d-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .d-date { width: 26px; text-align: right; font-weight: 800; }
+  .circle.small { width: 28px; height: 28px; flex: none; }
+  .circle.small ha-icon { --mdc-icon-size: 16px; }
+  .d-text { flex: 1; min-width: 0; }
 `;
 
 if (!customElements.get("moestuin-card")) {

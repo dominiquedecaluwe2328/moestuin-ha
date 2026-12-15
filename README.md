@@ -15,9 +15,22 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
 - **Mijn moestuin**: een lijst waarin je een plant typt of kiest. Staat hij in de ingebouwde lijst van 84 gewassen (alle soorten uit gangbare zaad- en pootgoedassortimenten plus gangbare keukenkruiden, met Vlaamse en Nederlandse namen), dan worden zon, water, grond, voeding en kalender meteen ingevuld. Zo niet, dan vult de AI die je in Home Assistant hebt ingesteld het aan. Er komt een foto bij van Wikipedia. Afvinken betekent geoogst.
 - **Pushmeldingen** naar bijvoorbeeld je telefoon: nachtvorst (met de planten die gevaar lopen), droogte en een maandoverzicht op de 1e.
-- Actie `moestuin.add_plant` om planten toe te voegen vanuit automatiseringen.
+- **Plantagenda**: leg met één tik vast wanneer je iets binnen of buiten hebt gezaaid, uitgeplant, gepoot, bemest of geoogst. Een jaaroverzicht laat in één oogopslag zien wat je wanneer hebt gedaan. Alles staat ook in een eigen Home Assistant-agenda.
+- **Bemestingsagenda**: per plant wanneer je weer moet bemesten (zware eters elke 2 weken, middelmatige elke 4, lichte elke 8, van april tot en met september), met een pushmelding op de dag zelf.
+- **Goede en slechte buren**: bij het kiezen van een plant zie je welke gewassen er graag naast groeien en welke niet, en een waarschuwing als een slechte buur al in je moestuin staat.
+- **Tuinplattegrond**: teken je bedden op maat, sleep ze op hun plek en zie per bed wat er staat.
+- **Wisselteelt**: een waarschuwing als een gewas uit dezelfde familie de afgelopen 3 jaar al in hetzelfde bed stond.
+- **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
+- **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas.
+- **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
+- **Zadenvoorraad**: welke zaden je hebt, tot wanneer ze goed kiemen (berekend per plantenfamilie) en welke je nu kunt zaaien, met een kooplink als ze op of over datum zijn. De maandmelding noemt de zaden uit je voorraad die je nu kunt zaaien.
+- **Water geven per bed**: houdt de regen bij en ziet wanneer een bed droog staat (na 2 tot 5 droge dagen, afhankelijk van de warmte). Koppel een bodemvochtsensor of een slimme kraan per bed: dan meet hij echt en zet je de kraan met één knop een aantal minuten open.
+- **Plagen en ziektes**: maak een foto van een ziek blad of een aangevreten vrucht en de AI van Home Assistant vertelt wat het is, met natuurlijke oplossingen. Daarnaast zie je per maand op welke plagen en ziektes je bij jouw planten moet letten (18 bekende, zoals bladluis, slakken, meeldauw en wortelvlieg).
+- **Na het seizoen**: geef elke plant sterren en kies *weer doen*, *misschien* of *niet meer*, met een notitie. Volgend jaar zie je je oordeel terug bij het kiezen van een plant en in het maandoverzicht. Op 1 oktober en 1 november herinnert een melding je eraan.
+- **Weer bij taken**: op het tabblad Vandaag staat de beste dag van de komende dagen om te zaaien en planten, te bemesten en water te geven (bijvoorbeeld een droge dag vlak voor een buitje).
+- Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.save_seed`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem` en `moestuin.review_plant` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
-- **Dashboardkaart** in natuurlijke kleuren met vier tabbladen: Vandaag, Deze maand, Mijn moestuin en Kalender. Werkt in licht en donker thema.
+- **Dashboardkaart** in natuurlijke kleuren met acht tabbladen: Vandaag, Deze maand, Mijn moestuin, Plantagenda, Plattegrond, Zaden, Gezondheid en Kalender. Werkt in licht en donker thema.
 
 ## Dashboardkaart toevoegen
 
@@ -26,7 +39,7 @@ De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen
 ```yaml
 type: custom:moestuin-card
 # optioneel:
-# tabs: [today, month, garden, calendar]
+# tabs: [today, month, garden, agenda, plan, seeds, calendar]
 # default_tab: garden
 # title: Onze moestuin
 ```

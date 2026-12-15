@@ -16,6 +16,9 @@ from .const import ACTIONS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
+from .planning import bed_suggestions
+from .task_weather import best_days
+from .water import bed_water_status
 from .texts import MONTHS
 
 
@@ -30,6 +33,8 @@ async def async_setup_entry(
         GardenSensor(entry),
         WeatherTodaySensor(entry),
         TipSensor(entry),
+        SeedStockSensor(entry),
+        PestsSensor(entry),
     ]
     entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
     async_add_entities(entities)
@@ -40,6 +45,8 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:database"
+    # The list is static and large: don't store it in the history database.
+    _unrecorded_attributes = frozenset({"crops"})
 
     def __init__(self, entry: MoestuinConfigEntry) -> None:
         """Initialize the sensor."""
@@ -62,6 +69,9 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "name": crop.name(language),
                         "months": {action: list(crop.months(action)) for action in ACTIONS},
                         "shop_url": self.data.shop_url(crop.name(language)),
+                        "family": crop.family,
+                        "friends": self.data.crops.friends(crop.id),
+                        "enemies": self.data.crops.enemies(crop.id),
                     }
                     for crop in self.data.crops.crops
                 ),
@@ -129,8 +139,15 @@ class GardenSensor(MoestuinEntity, SensorEntity):
         super().__init__(entry, "garden")
 
     async def async_added_to_hass(self) -> None:
-        """Update whenever the garden changes."""
+        """Update whenever the garden changes, and at midnight for the suggestions."""
         self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
 
     @property
     def native_value(self) -> int:
@@ -141,11 +158,37 @@ class GardenSensor(MoestuinEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the plants with their details."""
         language = self.data.language
+        garden = self.data.garden
+        today = dt_util.now().date()
+
+        def rotation(plant: Any) -> list[dict[str, Any]]:
+            year = plant.season_year
+            if plant.harvested or year is None:
+                return []
+            return [
+                {"name": other.name, "year": other.season_year}
+                for other in garden.rotation_conflicts(plant.bed_id, plant.family, year, plant.uid)
+            ]
+
         return {
             "plants": [
-                {**plant.as_attributes(language), "shop_url": self.data.shop_url(plant.name)}
-                for plant in self.data.garden.plants
+                {
+                    **plant.as_attributes(language),
+                    "shop_url": self.data.shop_url(plant.name),
+                    "rotation_warning": rotation(plant),
+                }
+                for plant in garden.plants
             ],
+            "beds": [
+                {
+                    **bed.as_attributes(),
+                    **bed_suggestions(garden, self.data.crops, bed, today.year, today.month),
+                    "water": bed_water_status(self.hass, garden, bed, self.data.weather.data, today),
+                }
+                for bed in garden.beds
+            ],
+            "plan": {"width": garden.plan_width, "length": garden.plan_length},
+            "reviews": garden.reviews(),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }
 
@@ -183,6 +226,7 @@ class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], 
             "precipitation": today.precipitation if today else None,
             "forecast": [day.as_dict() for day in weather.days[1:]],
             "weather_entity": self.coordinator.weather_entity,
+            "best_days": best_days(weather),
         }
 
 
@@ -214,3 +258,76 @@ class TipSensor(MoestuinEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return all tips for this month."""
         return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language)}
+
+
+class SeedStockSensor(MoestuinEntity, SensorEntity):
+    """The seeds you have in stock."""
+
+    _attr_icon = "mdi:seed-outline"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, "seeds")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes, and at midnight."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
+
+    @property
+    def native_value(self) -> int:
+        """Return how many seed packets you have."""
+        return len(self.data.garden.seeds)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """List the seeds with their status and a 'buy again' link."""
+        today = dt_util.now().date()
+        seeds = []
+        for seed in sorted(self.data.garden.seeds, key=lambda s: (s.name.casefold(), s.variety or "")):
+            item = seed.as_attributes(self.data.crops, today.year, today.month)
+            item["shop_url"] = self.data.shop_url(seed.name)
+            seeds.append(item)
+        return {"seeds": seeds}
+
+
+class PestsSensor(MoestuinEntity, SensorEntity):
+    """Pests and diseases to watch for this month, for the plants in your garden."""
+
+    _attr_icon = "mdi:bug-outline"
+    _unrecorded_attributes = frozenset({"active"})
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, "pests")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes, and at midnight."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
+
+    def _active(self) -> list[dict[str, Any]]:
+        crops = {p.crop_id: p.name for p in self.data.garden.growing if p.crop_id}
+        return self.data.pests.active(dt_util.now().month, crops, self.data.language)
+
+    @property
+    def native_value(self) -> int:
+        """Return how many pests to watch for now."""
+        return len(self._active())
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """List them with symptoms and natural remedies."""
+        return {"active": self._active()}

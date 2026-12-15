@@ -16,6 +16,7 @@ CONF_NOTIFY_MONTHLY: Final = "notify_monthly"
 CONF_NOTIFY_TIME: Final = "notify_time"
 CONF_SHOP_LINKS: Final = "shop_links"
 CONF_SIDEBAR: Final = "sidebar"
+CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 
 LANGUAGES: Final = ["nl", "en"]
 DEFAULT_LANGUAGE: Final = "nl"
@@ -44,3 +45,84 @@ SERVICE_ADD_PLANT: Final = "add_plant"
 ATTR_CROP: Final = "crop"
 ATTR_PLANTED_ON: Final = "planted_on"
 ATTR_NOTES: Final = "notes"
+
+# What the user can record in the planting diary.
+LOG_SET_OUT: Final = "set_out"  # potatoes, onion sets, garlic ("poten")
+LOG_FERTILIZE: Final = "fertilize"
+LOG_WATER: Final = "water"
+LOG_PROBLEM: Final = "problem"
+LOG_ACTIONS: Final = [
+    ACTION_SOW_INDOORS,
+    ACTION_SOW_OUTDOORS,
+    ACTION_PLANT_OUT,
+    LOG_SET_OUT,
+    LOG_FERTILIZE,
+    LOG_WATER,
+    LOG_PROBLEM,
+    ACTION_HARVEST,
+]
+# Actions after which a plant is in the ground and can be fed.
+IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
+
+# Days between feeds, by how hungry a crop is. Feeding season is April - September.
+FERTILIZE_INTERVAL_DAYS: Final = {"heavy": 14, "medium": 28, "light": 56}
+FERTILIZE_FIRST_MONTH: Final = 4
+FERTILIZE_LAST_MONTH: Final = 9
+
+SERVICE_LOG_ACTION: Final = "log_action"
+SERVICE_REMOVE_LOG_ENTRY: Final = "remove_log_entry"
+ATTR_PLANT: Final = "plant"
+ATTR_ACTION: Final = "action"
+ATTR_DATE: Final = "date"
+ATTR_ENTRY_ID: Final = "entry_id"
+
+# Garden plan (beds). Sizes are in centimetres.
+DEFAULT_PLAN_WIDTH_CM: Final = 1000
+DEFAULT_PLAN_LENGTH_CM: Final = 600
+# Families that should not come back in the same bed within this many years.
+ROTATION_YEARS: Final = 3
+ROTATION_FAMILIES: Final = frozenset(
+    {"brassicaceae", "solanaceae", "apiaceae", "amaryllidaceae", "fabaceae",
+     "cucurbitaceae", "amaranthaceae", "asteraceae"}
+)
+SERVICE_SAVE_BED: Final = "save_bed"
+SERVICE_DELETE_BED: Final = "delete_bed"
+SERVICE_SET_PLAN: Final = "set_plan"
+SERVICE_MOVE_PLANT: Final = "move_plant"
+ATTR_BED: Final = "bed"
+ATTR_BED_ID: Final = "bed_id"
+ATTR_NAME: Final = "name"
+ATTR_X: Final = "x"
+ATTR_Y: Final = "y"
+ATTR_WIDTH: Final = "width"
+ATTR_LENGTH: Final = "length"
+
+ATTR_AMOUNT: Final = "amount"
+ATTR_UNIT: Final = "unit"
+ATTR_PHOTO: Final = "photo"
+HARVEST_UNITS: Final = ["kg", "g", "pieces", "bunches"]
+MEDIA_FOLDER: Final = "moestuin"
+
+SERVICE_SAVE_SEED: Final = "save_seed"
+SERVICE_DELETE_SEED: Final = "delete_seed"
+ATTR_SEED_ID: Final = "seed_id"
+ATTR_VARIETY: Final = "variety"
+ATTR_YEAR: Final = "year"
+ATTR_USE_BY: Final = "use_by"
+
+SERVICE_WATER_BED: Final = "water_bed"
+ATTR_MINUTES: Final = "minutes"
+ATTR_MOISTURE_ENTITY: Final = "moisture_entity"
+ATTR_MOISTURE_MIN: Final = "moisture_min"
+ATTR_VALVE_ENTITY: Final = "valve_entity"
+ATTR_WATER_MINUTES: Final = "water_minutes"
+
+SERVICE_IDENTIFY_PROBLEM: Final = "identify_problem"
+ATTR_LOG: Final = "log"
+
+# After the season: a review per plant.
+SERVICE_REVIEW_PLANT: Final = "review_plant"
+ATTR_RATING: Final = "rating"
+ATTR_VERDICT: Final = "verdict"
+VERDICTS: Final = ["repeat", "maybe", "avoid"]
+REVIEW_MONTH: Final = 10  # remind on 1 October and 1 November

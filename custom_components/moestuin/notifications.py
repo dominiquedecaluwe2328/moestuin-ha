@@ -12,15 +12,18 @@ from homeassistant.util import dt as dt_util
 
 from .binary_sensor import frost_risk
 from .const import (
+    CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     DEFAULT_NOTIFY_TIME,
+    REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .texts import MONTHS, text
+from .water import bed_water_status
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -45,8 +48,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if data.option(CONF_NOTIFY_WATER, True) and weather and weather.is_dry and data.garden.growing:
-        messages.append(text(language, "notify.water"))
+    if data.option(CONF_NOTIFY_WATER, True) and data.garden.growing:
+        if data.garden.beds:
+            dry = [
+                bed.name
+                for bed in data.garden.beds
+                if bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
+            ]
+            if dry:
+                messages.append(text(language, "notify.water_beds", beds=", ".join(dry)))
+        elif weather and weather.is_dry:
+            messages.append(text(language, "notify.water"))
 
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []
@@ -54,6 +66,37 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
         messages.append(text(language, "notify.monthly", lines=" ".join(lines)))
+        in_stock = sorted(
+            {
+                seed.name
+                for seed in data.garden.seeds
+                if seed.as_attributes(data.crops, now.year, now.month)["sow_now"]
+            }
+        )
+        if in_stock:
+            messages.append(text(language, "notify.seeds", crops=", ".join(in_stock)))
+
+    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1 and now.month in (REVIEW_MONTH, REVIEW_MONTH + 1):
+        open_reviews = sorted(
+            {
+                plant.name
+                for plant in data.garden.plants
+                if plant.season_year == now.year and not plant.review
+            }
+        )
+        if open_reviews:
+            messages.append(text(language, "notify.review", crops=", ".join(open_reviews)))
+
+    if data.option(CONF_NOTIFY_FERTILIZE, True):
+        today = now.date()
+        due = []
+        for plant in data.garden.growing:
+            upcoming = plant.next_fertilize()
+            # On the day itself, and once a week (Monday) while it is overdue.
+            if upcoming and (upcoming == today or (upcoming < today and today.weekday() == 0)):
+                due.append(plant.name)
+        if due:
+            messages.append(text(language, "notify.fertilize", crops=", ".join(due)))
 
     return messages
 

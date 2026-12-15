@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from .const import ACTION_HARVEST
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .garden import GardenPlant
@@ -78,7 +79,10 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
         if item.summary:
             plant.name = item.summary
         if item.status is not None:
-            plant.harvested = item.status == TodoItemStatus.COMPLETED
+            harvested = item.status == TodoItemStatus.COMPLETED
+            if harvested and not plant.harvested:
+                plant.add_log(ACTION_HARVEST, dt_util.now().date())
+            plant.harvested = harvested
         plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
         # The description is generated; keep only what the user typed below it.
         if item.description is not None and item.description != plant.describe(self.data.language):
