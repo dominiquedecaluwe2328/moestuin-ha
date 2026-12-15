@@ -16,6 +16,7 @@ from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
 from .frontend import async_register_card
 from .garden import Garden
+from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
 
@@ -70,11 +71,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     """Set up Moestuin from a config entry."""
     crops = await hass.async_add_executor_job(CropDatabase.load)
     tips = await hass.async_add_executor_job(Tips.load)
+    shop = await hass.async_add_executor_job(Shop.load)
     garden = Garden(hass)
     await garden.async_load()
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
-        crops=crops, garden=garden, weather=weather, tips=tips, entry=entry
+        crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry
     )
     # The integration also works without weather, so don't block setup on it.
     await weather.async_refresh()

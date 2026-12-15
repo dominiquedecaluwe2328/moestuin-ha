@@ -4,7 +4,7 @@
 
 Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, het lokale weer, een overzicht van wat er in je tuin staat, meldingen en tips. In natuurlijke kleuren en eenvoudig in gebruik.
 
-> **Status:** vroege versie (0.3).
+> **Status:** vroege versie (0.4).
 
 ![Moestuin-dashboardkaart](docs/dashboard.png)
 
@@ -37,16 +37,36 @@ type: custom:moestuin-card
 2. Installeer en ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Moestuin**.
 3. Kies je taal en controleer de locatie van je moestuin.
 
+## Links naar zadenwinkels
+
+Moestuin kan bij gewassen een link "Zaden kopen" tonen. Via sommige van die links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou. Moestuin stuurt geen gegevens over jou of je tuin naar een winkel. Je zet de links uit via **Instellingen → Apparaten & diensten → Moestuin → Configureren**.
+
+## Privacy
+
+Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen.
+
+## Licentie
+
+MIT, zie [LICENSE](LICENSE).
+
 ---
 
 ## English
 
 Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest calendar, local weather, an overview of what grows in your garden, notifications and tips. Natural colours, easy to use.
 
-> **Status:** early version (0.3). Includes a sowing and harvest calendar, "this month" sensors, local weather with frost and drought warnings, a "My garden" list filled in from a built-in list of 69 crops or by your Home Assistant AI, Wikipedia photos, push notifications, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
+> **Status:** early version (0.4). Includes a sowing and harvest calendar, "this month" sensors, local weather with frost and drought warnings, a "My garden" list filled in from a built-in list of 69 crops or by your Home Assistant AI, Wikipedia photos, push notifications, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
 
 ### Installation
 
 1. In Home Assistant, open the **Marketplace** and search for **Moestuin**, or use *Add from link* with this repository's URL.
 2. Install it and go to **Settings → Devices & services → Add integration → Moestuin**.
 3. Choose your language and check your garden location.
+
+### Seed shop links and privacy
+
+Moestuin can show a "Buy seeds" link next to crops. The maker of Moestuin may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Moestuin runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details.
+
+### License
+
+MIT, see [LICENSE](LICENSE).

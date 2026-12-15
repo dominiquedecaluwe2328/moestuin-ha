@@ -30,3 +30,21 @@ async def test_garden_attributes_have_months(hass: HomeAssistant, entry) -> None
     )
     plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
     assert plant["months"]["plant_out"] == [5, 6]
+
+
+async def test_shop_links_off_by_default_data(hass: HomeAssistant, entry) -> None:
+    """Without a configured shop no links are shown."""
+    crops = hass.states.get("sensor.moestuin_crop_database").attributes["crops"]
+    assert all(crop["shop_url"] is None for crop in crops)
+
+
+async def test_shop_links(hass: HomeAssistant, entry) -> None:
+    """With a shop, crops get a link; the user can turn links off."""
+    from custom_components.moestuin.const import CONF_SHOP_LINKS
+    from custom_components.moestuin.shop import Shop
+
+    data = entry.runtime_data
+    data.shop = Shop(name="Zaadwinkel", url_template="https://shop.example/zoek?q={query}&ref=moestuin")
+    assert data.shop_url("Rode biet") == "https://shop.example/zoek?q=Rode+biet&ref=moestuin"
+    hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_SHOP_LINKS: False})
+    assert data.shop_url("Rode biet") is None

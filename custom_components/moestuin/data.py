@@ -12,10 +12,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
 from .ai import async_ai_details, async_find_photo, wikipedia_title
-from .const import CONF_AI_TASK_ENTITY, CONF_LANGUAGE, DEFAULT_LANGUAGE
+from .const import CONF_AI_TASK_ENTITY, CONF_LANGUAGE, CONF_SHOP_LINKS, DEFAULT_LANGUAGE
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .shop import Shop
 from .tips import Tips
 
 _LOGGER = logging.getLogger(__name__)
@@ -29,6 +30,7 @@ class MoestuinData:
     garden: Garden
     weather: WeatherCoordinator
     tips: Tips
+    shop: Shop
     entry: ConfigEntry
 
     def option(self, key: str, default: object = None) -> object:
@@ -39,6 +41,12 @@ class MoestuinData:
     def language(self) -> str:
         """Return the configured language."""
         return str(self.option(CONF_LANGUAGE, DEFAULT_LANGUAGE))
+
+    def shop_url(self, crop_name: str) -> str | None:
+        """Return a 'buy seeds' link, unless the user turned shop links off."""
+        if not self.option(CONF_SHOP_LINKS, True):
+            return None
+        return self.shop.url(crop_name)
 
     async def async_add_plant(
         self,

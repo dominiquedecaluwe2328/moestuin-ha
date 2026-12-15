@@ -61,6 +61,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "id": crop.id,
                         "name": crop.name(language),
                         "months": {action: list(crop.months(action)) for action in ACTIONS},
+                        "shop_url": self.data.shop_url(crop.name(language)),
                     }
                     for crop in self.data.crops.crops
                 ),
@@ -140,7 +141,13 @@ class GardenSensor(MoestuinEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the plants with their details."""
         language = self.data.language
-        return {"plants": [plant.as_attributes(language) for plant in self.data.garden.plants]}
+        return {
+            "plants": [
+                {**plant.as_attributes(language), "shop_url": self.data.shop_url(plant.name)}
+                for plant in self.data.garden.plants
+            ],
+            "shop_name": self.data.shop.name if self.data.shop.active else None,
+        }
 
 
 class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], SensorEntity):
