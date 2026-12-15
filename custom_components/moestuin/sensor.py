@@ -64,6 +64,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "name": crop.name(language),
                         "months": {action: list(crop.months(action)) for action in ACTIONS},
                         "shop_url": self.data.shop_url(crop.name(language)),
+                        "family": crop.family,
                         "friends": self.data.crops.friends(crop.id),
                         "enemies": self.data.crops.enemies(crop.id),
                     }
@@ -145,11 +146,28 @@ class GardenSensor(MoestuinEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the plants with their details."""
         language = self.data.language
+        garden = self.data.garden
+
+        def rotation(plant: Any) -> list[dict[str, Any]]:
+            year = plant.season_year
+            if plant.harvested or year is None:
+                return []
+            return [
+                {"name": other.name, "year": other.season_year}
+                for other in garden.rotation_conflicts(plant.bed_id, plant.family, year, plant.uid)
+            ]
+
         return {
             "plants": [
-                {**plant.as_attributes(language), "shop_url": self.data.shop_url(plant.name)}
-                for plant in self.data.garden.plants
+                {
+                    **plant.as_attributes(language),
+                    "shop_url": self.data.shop_url(plant.name),
+                    "rotation_warning": rotation(plant),
+                }
+                for plant in garden.plants
             ],
+            "beds": [bed.as_attributes() for bed in garden.beds],
+            "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }
 

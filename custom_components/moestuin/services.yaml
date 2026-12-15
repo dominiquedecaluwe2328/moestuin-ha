@@ -100,6 +100,11 @@ add_plant:
             - "set_out"
             - "fertilize"
             - "harvest"
+    bed:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
 log_action:
   fields:
     plant:
@@ -128,6 +133,11 @@ log_action:
       selector:
         text:
           multiline: true
+    bed:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
 remove_log_entry:
   fields:
     plant:
@@ -136,5 +146,83 @@ remove_log_entry:
         text:
     entry_id:
       required: true
+      selector:
+        text:
+save_bed:
+  fields:
+    bed_id:
+      required: false
+      selector:
+        text:
+    name:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
+    x:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+    y:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+    width:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+    length:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+delete_bed:
+  fields:
+    bed_id:
+      required: true
+      selector:
+        text:
+set_plan:
+  fields:
+    width:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+    length:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100000
+          unit_of_measurement: cm
+          mode: box
+move_plant:
+  fields:
+    plant:
+      required: true
+      selector:
+        text:
+    bed:
+      required: false
+      example: "Bed 1"
       selector:
         text:

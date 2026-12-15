@@ -61,6 +61,7 @@ class MoestuinData:
         planted_on: date | None = None,
         notes: str | None = None,
         action: str | None = None,
+        bed: str | None = None,
     ) -> GardenPlant:
         """Add a plant by name: from the built-in list, or filled in by AI."""
         language = self.language
@@ -86,6 +87,7 @@ class MoestuinData:
                 plant.details = details
         plant.planted_on = planted_on.isoformat() if planted_on else None
         plant.notes = notes or None
+        plant.bed_id = self._bed_id(bed)
         if planted_on and action:
             plant.add_log(action, planted_on)
         else:
@@ -122,14 +124,33 @@ class MoestuinData:
         action: str,
         day: date,
         note: str | None = None,
+        bed: str | None = None,
     ) -> tuple[GardenPlant, dict[str, object]]:
         """Record an action in the planting diary. Unknown plants are added first."""
         plant = self.garden.find(plant_ref)
         if plant is None:
-            plant = await self.async_add_plant(hass, plant_ref)
+            plant = await self.async_add_plant(hass, plant_ref, bed=bed)
+        elif bed:
+            plant.bed_id = self._bed_id(bed)
         entry = plant.add_log(action, day, note)
         await self.garden.async_update(plant)
         return plant, entry
+
+    def _bed_id(self, ref: str | None) -> str | None:
+        if not ref:
+            return None
+        if (bed := self.garden.find_bed(ref)) is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="bed_not_found")
+        return bed.id
+
+    async def async_move_plant(self, plant_ref: str, bed: str | None) -> GardenPlant:
+        """Put a plant in a bed (or take it out of its bed)."""
+        plant = self.garden.find(plant_ref)
+        if plant is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
+        plant.bed_id = self._bed_id(bed)
+        await self.garden.async_update(plant)
+        return plant
 
     async def async_remove_log_entry(self, plant_ref: str, entry_id: str) -> None:
         """Remove an entry from the planting diary."""

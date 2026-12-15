@@ -20,8 +20,12 @@ from .const import (
     FERTILIZE_INTERVAL_DAYS,
     FERTILIZE_LAST_MONTH,
     IN_GROUND_ACTIONS,
+    DEFAULT_PLAN_LENGTH_CM,
+    DEFAULT_PLAN_WIDTH_CM,
     LOG_FERTILIZE,
     LOG_SET_OUT,
+    ROTATION_FAMILIES,
+    ROTATION_YEARS,
 )
 from .crops import Crop, CropDatabase
 from .texts import month_ranges, text
@@ -49,6 +53,8 @@ class GardenPlant:
     # Planting diary: [{"id", "date", "action", "note"}], see LOG_ACTIONS.
     log: list[dict[str, Any]] = field(default_factory=list)
     kind: str | None = None  # seed, plant, bulb, tuber, green_manure
+    family: str | None = None
+    bed_id: str | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str) -> GardenPlant:
@@ -60,7 +66,14 @@ class GardenPlant:
             source="database",
             details=crop_details(crop),
             kind=crop.kind,
+            family=crop.family,
         )
+
+    @property
+    def season_year(self) -> int | None:
+        """Return the year this plant was in the ground (first diary entry)."""
+        days = [item["date"] for item in self.log] or ([self.planted_on] if self.planted_on else [])
+        return int(min(days)[:4]) if days else None
 
     # ---------- planting diary ----------
 
@@ -182,6 +195,9 @@ class GardenPlant:
             "last_fertilized": _iso(self.last_fertilized),
             "next_fertilize": _iso(self.next_fertilize()),
             "log": [dict(item) for item in self.log],
+            "family": self.family,
+            "bed_id": self.bed_id,
+            "year": self.season_year,
         }
 
 
@@ -212,6 +228,22 @@ def crop_details(crop: Crop) -> dict[str, Any]:
     }
 
 
+@dataclass(slots=True)
+class Bed:
+    """A bed (or other spot) on the garden plan. Position and size in cm."""
+
+    id: str
+    name: str
+    x: int = 0
+    y: int = 0
+    width: int = 120
+    length: int = 300
+
+    def as_attributes(self) -> dict[str, Any]:
+        """Return the bed for the dashboard."""
+        return asdict(self)
+
+
 class Garden:
     """The plants in the user's garden, persisted with a Store."""
 
@@ -219,6 +251,9 @@ class Garden:
         """Initialize the garden."""
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._plants: dict[str, GardenPlant] = {}
+        self._beds: dict[str, Bed] = {}
+        self.plan_width = DEFAULT_PLAN_WIDTH_CM
+        self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
 
     async def async_load(self, crops: CropDatabase | None = None) -> None:
@@ -227,10 +262,15 @@ class Garden:
         self._plants = {}
         for item in data.get("plants", []):
             plant = GardenPlant(**item)
-            if plant.kind is None and crops and plant.crop_id and (crop := crops.get(plant.crop_id)):
-                plant.kind = crop.kind
+            if crops and plant.crop_id and (crop := crops.get(plant.crop_id)):
+                plant.kind = plant.kind or crop.kind
+                plant.family = plant.family or crop.family
             plant.ensure_log()
             self._plants[plant.uid] = plant
+        self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
+        plan = data.get("plan") or {}
+        self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
+        self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
 
     @property
     def plants(self) -> list[GardenPlant]:
@@ -282,6 +322,55 @@ class Garden:
         self._plants = dict(items)
         await self._async_save()
 
+    # ---------- beds ----------
+
+    @property
+    def beds(self) -> list[Bed]:
+        """Return all beds."""
+        return list(self._beds.values())
+
+    def find_bed(self, ref: str | None) -> Bed | None:
+        """Find a bed by id or name."""
+        if not ref:
+            return None
+        if bed := self._beds.get(ref):
+            return bed
+        wanted = ref.strip().casefold()
+        return next((b for b in self._beds.values() if b.name.casefold() == wanted), None)
+
+    async def async_save_bed(self, bed: Bed) -> None:
+        """Add or update a bed."""
+        self._beds[bed.id] = bed
+        await self._async_save()
+
+    async def async_delete_bed(self, bed_id: str) -> None:
+        """Remove a bed. Its plants stay in the garden, without a bed."""
+        self._beds.pop(bed_id, None)
+        for plant in self._plants.values():
+            if plant.bed_id == bed_id:
+                plant.bed_id = None
+        await self._async_save()
+
+    async def async_set_plan(self, width: int, length: int) -> None:
+        """Set the size of the garden plan."""
+        self.plan_width, self.plan_length = width, length
+        await self._async_save()
+
+    def rotation_conflicts(
+        self, bed_id: str | None, family: str | None, year: int, exclude: str | None = None
+    ) -> list[GardenPlant]:
+        """Return earlier plants of the same family in this bed within the rotation period."""
+        if not bed_id or family not in ROTATION_FAMILIES:
+            return []
+        conflicts = []
+        for plant in self._plants.values():
+            if plant.uid == exclude or plant.bed_id != bed_id or plant.family != family:
+                continue
+            plant_year = plant.season_year
+            if plant_year is not None and year - ROTATION_YEARS <= plant_year < year:
+                conflicts.append(plant)
+        return conflicts
+
     @callback
     def async_add_listener(self, listener: Callable[[], None]) -> Callable[[], None]:
         """Call the listener whenever the garden changes."""
@@ -289,6 +378,12 @@ class Garden:
         return lambda: self._listeners.remove(listener)
 
     async def _async_save(self) -> None:
-        await self._store.async_save({"plants": [asdict(p) for p in self._plants.values()]})
+        await self._store.async_save(
+            {
+                "plants": [asdict(p) for p in self._plants.values()],
+                "beds": [asdict(b) for b in self._beds.values()],
+                "plan": {"width": self.plan_width, "length": self.plan_length},
+            }
+        )
         for listener in list(self._listeners):
             listener()

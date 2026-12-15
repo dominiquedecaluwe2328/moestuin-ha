@@ -207,6 +207,12 @@
     },
     "entry_not_found": {
       "message": "Deze regel staat niet in de plantagenda."
+    },
+    "bed_not_found": {
+      "message": "Dit bed staat niet op je plattegrond."
+    },
+    "plant_not_found": {
+      "message": "Deze plant staat niet in je moestuin."
     }
   },
   "services": {
@@ -229,6 +235,10 @@
         "action": {
           "name": "Wat heb je gedaan",
           "description": "Wordt in de plantagenda gezet op de datum hierboven."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
         }
       }
     },
@@ -251,6 +261,10 @@
         "notes": {
           "name": "Notities",
           "description": "Bijvoorbeeld welke mest of hoeveel."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
         }
       }
     },
@@ -265,6 +279,74 @@
         "entry_id": {
           "name": "Regel",
           "description": "Het id van de regel in de plantagenda."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Bed opslaan",
+      "description": "Voegt een bed toe aan je tuinplattegrond of past het aan. Maten in centimeters.",
+      "fields": {
+        "bed_id": {
+          "name": "Bed-id",
+          "description": "Leeg laten maakt een nieuw bed."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Bijvoorbeeld Bed 1 of Kas."
+        },
+        "x": {
+          "name": "Van links",
+          "description": "Afstand vanaf de linkerkant van de tuin in cm."
+        },
+        "y": {
+          "name": "Van boven",
+          "description": "Afstand vanaf de bovenkant van de tuin in cm."
+        },
+        "width": {
+          "name": "Breedte",
+          "description": "In centimeters."
+        },
+        "length": {
+          "name": "Lengte",
+          "description": "In centimeters."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Bed verwijderen",
+      "description": "Haalt een bed van de plattegrond. De planten blijven in je moestuin.",
+      "fields": {
+        "bed_id": {
+          "name": "Bed-id",
+          "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Tuingrootte instellen",
+      "description": "Hoe groot je moestuin is, in centimeters.",
+      "fields": {
+        "width": {
+          "name": "Breedte",
+          "description": "In centimeters."
+        },
+        "length": {
+          "name": "Lengte",
+          "description": "In centimeters."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Plant verplaatsen",
+      "description": "Zet een plant in een bed. Laat het bed leeg om hem uit zijn bed te halen.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam van de plant in je moestuin, bijvoorbeeld Tomaat."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
         }
       }
     }
