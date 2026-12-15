@@ -31,7 +31,10 @@
    "soil": "rich",
    "min_temp_c": 10,
    "spacing_cm": 60,
-   "days_to_harvest": 120
+   "days_to_harvest": 120,
+   "aliases": [
+    "Tomaten"
+   ]
   },
   {
    "id": "cucumber",
@@ -61,7 +64,10 @@
    "soil": "rich",
    "min_temp_c": 12,
    "spacing_cm": 60,
-   "days_to_harvest": 70
+   "days_to_harvest": 70,
+   "aliases": [
+    "Komkommers"
+   ]
   },
   {
    "id": "courgette",
@@ -95,7 +101,8 @@
    "soil": "rich",
    "min_temp_c": 10,
    "spacing_cm": 100,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": []
   },
   {
    "id": "pumpkin",
@@ -127,7 +134,10 @@
    "soil": "rich",
    "min_temp_c": 10,
    "spacing_cm": 150,
-   "days_to_harvest": 110
+   "days_to_harvest": 110,
+   "aliases": [
+    "Pompoenen"
+   ]
   },
   {
    "id": "bell_pepper",
@@ -157,7 +167,10 @@
    "soil": "rich",
    "min_temp_c": 12,
    "spacing_cm": 50,
-   "days_to_harvest": 130
+   "days_to_harvest": 130,
+   "aliases": [
+    "Paprika's"
+   ]
   },
   {
    "id": "chili_pepper",
@@ -187,7 +200,10 @@
    "soil": "well_drained",
    "min_temp_c": 12,
    "spacing_cm": 45,
-   "days_to_harvest": 130
+   "days_to_harvest": 130,
+   "aliases": [
+    "Peper"
+   ]
   },
   {
    "id": "eggplant",
@@ -216,7 +232,10 @@
    "soil": "rich",
    "min_temp_c": 14,
    "spacing_cm": 60,
-   "days_to_harvest": 130
+   "days_to_harvest": 130,
+   "aliases": [
+    "Eierplant"
+   ]
   },
   {
    "id": "lettuce",
@@ -259,7 +278,12 @@
    "soil": "rich",
    "min_temp_c": 5,
    "spacing_cm": 30,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": [
+    "Kropsla",
+    "Pluksla",
+    "Eikenbladsla"
+   ]
   },
   {
    "id": "endive",
@@ -293,7 +317,8 @@
    "soil": "rich",
    "min_temp_c": 5,
    "spacing_cm": 30,
-   "days_to_harvest": 80
+   "days_to_harvest": 80,
+   "aliases": []
   },
   {
    "id": "spinach",
@@ -325,7 +350,8 @@
    "soil": "rich",
    "min_temp_c": 2,
    "spacing_cm": 15,
-   "days_to_harvest": 45
+   "days_to_harvest": 45,
+   "aliases": []
   },
   {
    "id": "rocket",
@@ -361,7 +387,10 @@
    "soil": "any",
    "min_temp_c": 3,
    "spacing_cm": 10,
-   "days_to_harvest": 30
+   "days_to_harvest": 30,
+   "aliases": [
+    "Raketsla"
+   ]
   },
   {
    "id": "lambs_lettuce",
@@ -391,7 +420,8 @@
    "soil": "any",
    "min_temp_c": -10,
    "spacing_cm": 10,
-   "days_to_harvest": 70
+   "days_to_harvest": 70,
+   "aliases": []
   },
   {
    "id": "swiss_chard",
@@ -423,7 +453,10 @@
    "soil": "rich",
    "min_temp_c": 3,
    "spacing_cm": 30,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": [
+    "Snijbiet"
+   ]
   },
   {
    "id": "kale",
@@ -456,7 +489,8 @@
    "soil": "rich",
    "min_temp_c": -15,
    "spacing_cm": 50,
-   "days_to_harvest": 150
+   "days_to_harvest": 150,
+   "aliases": []
   },
   {
    "id": "brussels_sprouts",
@@ -490,7 +524,8 @@
    "soil": "rich",
    "min_temp_c": -10,
    "spacing_cm": 60,
-   "days_to_harvest": 180
+   "days_to_harvest": 180,
+   "aliases": []
   },
   {
    "id": "broccoli",
@@ -523,7 +558,8 @@
    "soil": "rich",
    "min_temp_c": 0,
    "spacing_cm": 50,
-   "days_to_harvest": 90
+   "days_to_harvest": 90,
+   "aliases": []
   },
   {
    "id": "cauliflower",
@@ -554,7 +590,8 @@
    "soil": "rich",
    "min_temp_c": 0,
    "spacing_cm": 60,
-   "days_to_harvest": 100
+   "days_to_harvest": 100,
+   "aliases": []
   },
   {
    "id": "cabbage",
@@ -585,7 +622,11 @@
    "soil": "rich",
    "min_temp_c": -5,
    "spacing_cm": 50,
-   "days_to_harvest": 120
+   "days_to_harvest": 120,
+   "aliases": [
+    "Witte kool",
+    "Kolen"
+   ]
   },
   {
    "id": "kohlrabi",
@@ -623,7 +664,8 @@
    "soil": "rich",
    "min_temp_c": 0,
    "spacing_cm": 25,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": []
   },
   {
    "id": "radish",
@@ -659,7 +701,8 @@
    "soil": "loose",
    "min_temp_c": 2,
    "spacing_cm": 5,
-   "days_to_harvest": 28
+   "days_to_harvest": 28,
+   "aliases": []
   },
   {
    "id": "carrot",
@@ -692,7 +735,11 @@
    "soil": "loose",
    "min_temp_c": 3,
    "spacing_cm": 5,
-   "days_to_harvest": 100
+   "days_to_harvest": 100,
+   "aliases": [
+    "Wortelen",
+    "Peen"
+   ]
   },
   {
    "id": "beetroot",
@@ -722,7 +769,12 @@
    "soil": "loose",
    "min_temp_c": 5,
    "spacing_cm": 10,
-   "days_to_harvest": 80
+   "days_to_harvest": 80,
+   "aliases": [
+    "Biet",
+    "Tuinbiet",
+    "Tuinbieten"
+   ]
   },
   {
    "id": "parsnip",
@@ -752,7 +804,8 @@
    "soil": "loose",
    "min_temp_c": -10,
    "spacing_cm": 15,
-   "days_to_harvest": 150
+   "days_to_harvest": 150,
+   "aliases": []
   },
   {
    "id": "celeriac",
@@ -782,7 +835,10 @@
    "soil": "rich",
    "min_temp_c": 5,
    "spacing_cm": 40,
-   "days_to_harvest": 180
+   "days_to_harvest": 180,
+   "aliases": [
+    "Knolselder"
+   ]
   },
   {
    "id": "leek",
@@ -819,7 +875,8 @@
    "soil": "rich",
    "min_temp_c": -10,
    "spacing_cm": 15,
-   "days_to_harvest": 150
+   "days_to_harvest": 150,
+   "aliases": []
   },
   {
    "id": "onion",
@@ -845,7 +902,12 @@
    "soil": "well_drained",
    "min_temp_c": -5,
    "spacing_cm": 10,
-   "days_to_harvest": 120
+   "days_to_harvest": 120,
+   "aliases": [
+    "Ajuin",
+    "Plantajuin",
+    "Plantuien"
+   ]
   },
   {
    "id": "shallot",
@@ -872,7 +934,11 @@
    "soil": "well_drained",
    "min_temp_c": -5,
    "spacing_cm": 15,
-   "days_to_harvest": 110
+   "days_to_harvest": 110,
+   "aliases": [
+    "Plantsjalot",
+    "Sjalotten"
+   ]
   },
   {
    "id": "garlic",
@@ -900,7 +966,8 @@
    "soil": "well_drained",
    "min_temp_c": -15,
    "spacing_cm": 15,
-   "days_to_harvest": 240
+   "days_to_harvest": 240,
+   "aliases": []
   },
   {
    "id": "potato",
@@ -928,7 +995,13 @@
    "soil": "loose",
    "min_temp_c": 5,
    "spacing_cm": 35,
-   "days_to_harvest": 100
+   "days_to_harvest": 100,
+   "aliases": [
+    "Aardappelen",
+    "Plantaardappelen",
+    "Pootaardappelen",
+    "Perupas"
+   ]
   },
   {
    "id": "pea",
@@ -957,7 +1030,11 @@
    "soil": "any",
    "min_temp_c": 2,
    "spacing_cm": 5,
-   "days_to_harvest": 70
+   "days_to_harvest": 70,
+   "aliases": [
+    "Erwten",
+    "Erwt"
+   ]
   },
   {
    "id": "snow_pea",
@@ -986,7 +1063,11 @@
    "soil": "any",
    "min_temp_c": 2,
    "spacing_cm": 5,
-   "days_to_harvest": 65
+   "days_to_harvest": 65,
+   "aliases": [
+    "Peulen",
+    "Peultjes"
+   ]
   },
   {
    "id": "broad_bean",
@@ -1013,7 +1094,12 @@
    "soil": "any",
    "min_temp_c": -5,
    "spacing_cm": 20,
-   "days_to_harvest": 100
+   "days_to_harvest": 100,
+   "aliases": [
+    "Labboon",
+    "Labbonen",
+    "Tuinbonen"
+   ]
   },
   {
    "id": "green_bean",
@@ -1046,7 +1132,12 @@
    "soil": "well_drained",
    "min_temp_c": 12,
    "spacing_cm": 10,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": [
+    "Bonen",
+    "Struikboon",
+    "Struiksnijboon"
+   ]
   },
   {
    "id": "runner_bean",
@@ -1079,7 +1170,11 @@
    "soil": "rich",
    "min_temp_c": 12,
    "spacing_cm": 20,
-   "days_to_harvest": 80
+   "days_to_harvest": 80,
+   "aliases": [
+    "Stoksnijboon",
+    "Pronkboon"
+   ]
   },
   {
    "id": "sweet_corn",
@@ -1111,7 +1206,11 @@
    "soil": "rich",
    "min_temp_c": 12,
    "spacing_cm": 40,
-   "days_to_harvest": 90
+   "days_to_harvest": 90,
+   "aliases": [
+    "Mais",
+    "Maïs"
+   ]
   },
   {
    "id": "strawberry",
@@ -1139,7 +1238,10 @@
    "soil": "rich",
    "min_temp_c": -10,
    "spacing_cm": 30,
-   "days_to_harvest": null
+   "days_to_harvest": null,
+   "aliases": [
+    "Aardbeien"
+   ]
   },
   {
    "id": "rhubarb",
@@ -1168,7 +1270,8 @@
    "soil": "rich",
    "min_temp_c": -20,
    "spacing_cm": 100,
-   "days_to_harvest": null
+   "days_to_harvest": null,
+   "aliases": []
   },
   {
    "id": "asparagus",
@@ -1194,7 +1297,8 @@
    "soil": "loose",
    "min_temp_c": -15,
    "spacing_cm": 40,
-   "days_to_harvest": null
+   "days_to_harvest": null,
+   "aliases": []
   },
   {
    "id": "basil",
@@ -1226,7 +1330,8 @@
    "soil": "well_drained",
    "min_temp_c": 12,
    "spacing_cm": 25,
-   "days_to_harvest": 60
+   "days_to_harvest": 60,
+   "aliases": []
   },
   {
    "id": "parsley",
@@ -1266,7 +1371,8 @@
    "soil": "rich",
    "min_temp_c": -5,
    "spacing_cm": 20,
-   "days_to_harvest": 75
+   "days_to_harvest": 75,
+   "aliases": []
   },
   {
    "id": "chives",
@@ -1304,7 +1410,8 @@
    "soil": "any",
    "min_temp_c": -20,
    "spacing_cm": 20,
-   "days_to_harvest": 80
+   "days_to_harvest": 80,
+   "aliases": []
   },
   {
    "id": "dill",
@@ -1334,7 +1441,8 @@
    "soil": "well_drained",
    "min_temp_c": 5,
    "spacing_cm": 20,
-   "days_to_harvest": 50
+   "days_to_harvest": 50,
+   "aliases": []
   },
   {
    "id": "coriander",
@@ -1367,7 +1475,8 @@
    "soil": "well_drained",
    "min_temp_c": 2,
    "spacing_cm": 15,
-   "days_to_harvest": 45
+   "days_to_harvest": 45,
+   "aliases": []
   },
   {
    "id": "thyme",
@@ -1401,7 +1510,908 @@
    "soil": "well_drained",
    "min_temp_c": -15,
    "spacing_cm": 25,
-   "days_to_harvest": null
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "gherkin",
+   "name": {
+    "nl": "Augurk",
+    "en": "Gherkin"
+   },
+   "kind": "seed",
+   "family": "cucurbitaceae",
+   "sow_indoors": [
+    4,
+    5
+   ],
+   "sow_outdoors": [
+    5,
+    6
+   ],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": 12,
+   "spacing_cm": 60,
+   "days_to_harvest": 60,
+   "aliases": []
+  },
+  {
+   "id": "melon",
+   "name": {
+    "nl": "Meloen",
+    "en": "Melon"
+   },
+   "kind": "seed",
+   "family": "cucurbitaceae",
+   "sow_indoors": [
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": 15,
+   "spacing_cm": 80,
+   "days_to_harvest": 90,
+   "aliases": []
+  },
+  {
+   "id": "ground_cherry",
+   "name": {
+    "nl": "Ananaskers",
+    "en": "Ground cherry"
+   },
+   "kind": "seed",
+   "family": "solanaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "well_drained",
+   "min_temp_c": 10,
+   "spacing_cm": 60,
+   "days_to_harvest": 100,
+   "aliases": []
+  },
+  {
+   "id": "summer_purslane",
+   "name": {
+    "nl": "Zomerpostelein",
+    "en": "Summer purslane"
+   },
+   "kind": "seed",
+   "family": "portulacaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    5,
+    6,
+    7
+   ],
+   "plant_out": [],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": 10,
+   "spacing_cm": 15,
+   "days_to_harvest": 40,
+   "aliases": [
+    "Postelein"
+   ]
+  },
+  {
+   "id": "winter_purslane",
+   "name": {
+    "nl": "Winterpostelein",
+    "en": "Winter purslane"
+   },
+   "kind": "seed",
+   "family": "montiaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -10,
+   "spacing_cm": 15,
+   "days_to_harvest": 60,
+   "aliases": []
+  },
+  {
+   "id": "turnip",
+   "name": {
+    "nl": "Raap",
+    "en": "Turnip"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    7,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "loose",
+   "min_temp_c": -5,
+   "spacing_cm": 15,
+   "days_to_harvest": 60,
+   "aliases": [
+    "Tuinraap",
+    "Meiraap",
+    "Herfstraap"
+   ]
+  },
+  {
+   "id": "salsify",
+   "name": {
+    "nl": "Schorseneer",
+    "en": "Black salsify"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5
+   ],
+   "plant_out": [],
+   "harvest": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "loose",
+   "min_temp_c": -15,
+   "spacing_cm": 10,
+   "days_to_harvest": 180,
+   "aliases": []
+  },
+  {
+   "id": "celery",
+   "name": {
+    "nl": "Bleekselder",
+    "en": "Celery"
+   },
+   "kind": "seed",
+   "family": "apiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": 5,
+   "spacing_cm": 30,
+   "days_to_harvest": 120,
+   "aliases": [
+    "Selder",
+    "Bleekselderij"
+   ]
+  },
+  {
+   "id": "leaf_celery",
+   "name": {
+    "nl": "Snijselder",
+    "en": "Leaf celery"
+   },
+   "kind": "seed",
+   "family": "apiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -5,
+   "spacing_cm": 20,
+   "days_to_harvest": 60,
+   "aliases": [
+    "Snijselderij"
+   ]
+  },
+  {
+   "id": "cress",
+   "name": {
+    "nl": "Tuinkers",
+    "en": "Garden cress"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": 0,
+   "spacing_cm": 2,
+   "days_to_harvest": 10,
+   "aliases": [
+    "Kers"
+   ]
+  },
+  {
+   "id": "alfalfa",
+   "name": {
+    "nl": "Alfalfa (kiemgroente)",
+    "en": "Alfalfa sprouts"
+   },
+   "kind": "seed",
+   "family": "fabaceae",
+   "sow_indoors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sow_outdoors": [],
+   "plant_out": [],
+   "harvest": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": 15,
+   "spacing_cm": 1,
+   "days_to_harvest": 7,
+   "aliases": [
+    "Kiemen",
+    "Luzerne"
+   ]
+  },
+  {
+   "id": "fennel",
+   "name": {
+    "nl": "Knolvenkel",
+    "en": "Florence fennel"
+   },
+   "kind": "seed",
+   "family": "apiaceae",
+   "sow_indoors": [
+    4
+   ],
+   "sow_outdoors": [
+    6,
+    7
+   ],
+   "plant_out": [
+    5,
+    6,
+    7
+   ],
+   "harvest": [
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": 5,
+   "spacing_cm": 30,
+   "days_to_harvest": 90,
+   "aliases": [
+    "Venkel"
+   ]
+  },
+  {
+   "id": "chicory",
+   "name": {
+    "nl": "Witloof",
+    "en": "Belgian endive"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    5,
+    6
+   ],
+   "plant_out": [],
+   "harvest": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "loose",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 150,
+   "aliases": [
+    "Witlof"
+   ]
+  },
+  {
+   "id": "red_cabbage",
+   "name": {
+    "nl": "Rode kool",
+    "en": "Red cabbage"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [
+    4,
+    5
+   ],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -5,
+   "spacing_cm": 50,
+   "days_to_harvest": 130,
+   "aliases": []
+  },
+  {
+   "id": "savoy_cabbage",
+   "name": {
+    "nl": "Savooiekool",
+    "en": "Savoy cabbage"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    3,
+    4,
+    5
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6,
+    7
+   ],
+   "harvest": [
+    1,
+    2,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -10,
+   "spacing_cm": 50,
+   "days_to_harvest": 140,
+   "aliases": []
+  },
+  {
+   "id": "chinese_cabbage",
+   "name": {
+    "nl": "Chinese kool",
+    "en": "Chinese cabbage"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    6,
+    7
+   ],
+   "sow_outdoors": [
+    7
+   ],
+   "plant_out": [
+    7,
+    8
+   ],
+   "harvest": [
+    9,
+    10,
+    11
+   ],
+   "sun": "partial_shade",
+   "water": "high",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -2,
+   "spacing_cm": 35,
+   "days_to_harvest": 70,
+   "aliases": []
+  },
+  {
+   "id": "onion_seed",
+   "name": {
+    "nl": "Ui (zaaiui)",
+    "en": "Onion (from seed)"
+   },
+   "kind": "seed",
+   "family": "amaryllidaceae",
+   "sow_indoors": [
+    2,
+    3
+   ],
+   "sow_outdoors": [
+    3,
+    4
+   ],
+   "plant_out": [
+    4
+   ],
+   "harvest": [
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 150,
+   "aliases": [
+    "Ajuin (zaad)"
+   ]
+  },
+  {
+   "id": "spring_onion",
+   "name": {
+    "nl": "Lente-ui",
+    "en": "Spring onion"
+   },
+   "kind": "seed",
+   "family": "amaryllidaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 5,
+   "days_to_harvest": 60,
+   "aliases": []
+  },
+  {
+   "id": "chervil",
+   "name": {
+    "nl": "Kervel",
+    "en": "Chervil"
+   },
+   "kind": "seed",
+   "family": "apiaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 40,
+   "aliases": []
+  },
+  {
+   "id": "oregano",
+   "name": {
+    "nl": "Oregano",
+    "en": "Oregano"
+   },
+   "kind": "seed",
+   "family": "lamiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -15,
+   "spacing_cm": 30,
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "sage",
+   "name": {
+    "nl": "Salie",
+    "en": "Sage"
+   },
+   "kind": "seed",
+   "family": "lamiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -15,
+   "spacing_cm": 40,
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "rosemary",
+   "name": {
+    "nl": "Rozemarijn",
+    "en": "Rosemary"
+   },
+   "kind": "plant",
+   "family": "lamiaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    4,
+    5,
+    6
+   ],
+   "harvest": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -10,
+   "spacing_cm": 50,
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "mint",
+   "name": {
+    "nl": "Munt",
+    "en": "Mint"
+   },
+   "kind": "plant",
+   "family": "lamiaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    4,
+    5,
+    6
+   ],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "partial_shade",
+   "water": "high",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -20,
+   "spacing_cm": 40,
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "mustard",
+   "name": {
+    "nl": "Gele mosterd (groenbemester)",
+    "en": "White mustard (green manure)"
+   },
+   "kind": "green_manure",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 5,
+   "days_to_harvest": 50,
+   "aliases": [
+    "Mosterdzaad",
+    "Mosterd"
+   ]
+  },
+  {
+   "id": "phacelia",
+   "name": {
+    "nl": "Phacelia (groenbemester)",
+    "en": "Phacelia (green manure)"
+   },
+   "kind": "green_manure",
+   "family": "boraginaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 5,
+   "days_to_harvest": 60,
+   "aliases": []
   }
  ]
 }

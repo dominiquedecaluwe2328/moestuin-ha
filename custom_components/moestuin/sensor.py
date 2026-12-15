@@ -29,6 +29,7 @@ async def async_setup_entry(
         CropDatabaseSensor(entry),
         GardenSensor(entry),
         WeatherTodaySensor(entry),
+        TipSensor(entry),
     ]
     entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
     async_add_entities(entities)
@@ -55,7 +56,14 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
         language = self.data.language
         return {
             "crops": sorted(
-                ({"id": crop.id, "name": crop.name(language)} for crop in self.data.crops.crops),
+                (
+                    {
+                        "id": crop.id,
+                        "name": crop.name(language),
+                        "months": {action: list(crop.months(action)) for action in ACTIONS},
+                    }
+                    for crop in self.data.crops.crops
+                ),
                 key=lambda item: item["name"],
             )
         }
@@ -169,3 +177,33 @@ class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], 
             "forecast": [day.as_dict() for day in weather.days[1:]],
             "weather_entity": self.coordinator.weather_entity,
         }
+
+
+class TipSensor(MoestuinEntity, SensorEntity):
+    """A garden tip that changes every day."""
+
+    _attr_icon = "mdi:lightbulb-on-outline"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the sensor."""
+        super().__init__(entry, "tip")
+
+    async def async_added_to_hass(self) -> None:
+        """Pick a new tip just after midnight."""
+        self.async_on_remove(
+            async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
+        )
+
+    @callback
+    def _midnight(self, _now: Any) -> None:
+        self.async_write_ha_state()
+
+    @property
+    def native_value(self) -> str:
+        """Return today's tip."""
+        return self.data.tips.of_the_day(dt_util.now().date(), self.data.language)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return all tips for this month."""
+        return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language)}

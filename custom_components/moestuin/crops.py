@@ -31,6 +31,7 @@ class Crop:
     min_temp_c: int
     spacing_cm: int
     days_to_harvest: int | None
+    aliases: tuple[str, ...] = ()
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
@@ -59,6 +60,7 @@ class Crop:
             min_temp_c=data["min_temp_c"],
             spacing_cm=data["spacing_cm"],
             days_to_harvest=data.get("days_to_harvest"),
+            aliases=tuple(data.get("aliases", [])),
         )
 
 
@@ -90,12 +92,15 @@ class CropDatabase:
         return self._crops.get(crop_id)
 
     def find(self, name: str) -> Crop | None:
-        """Find a crop by id or by its name in any language (case-insensitive)."""
+        """Find a crop by id, name in any language or alias (case-insensitive)."""
         wanted = name.strip().casefold()
         if crop := self._crops.get(wanted):
             return crop
         for crop in self._crops.values():
             if any(wanted == value.casefold() for value in crop.names.values()):
+                return crop
+        for crop in self._crops.values():
+            if any(wanted == alias.casefold() for alias in crop.aliases):
                 return crop
         return None
 
