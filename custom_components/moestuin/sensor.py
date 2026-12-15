@@ -17,6 +17,7 @@ from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .planning import bed_suggestions
+from .water import bed_water_status
 from .texts import MONTHS
 
 
@@ -177,7 +178,11 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                 for plant in garden.plants
             ],
             "beds": [
-                {**bed.as_attributes(), **bed_suggestions(garden, self.data.crops, bed, today.year, today.month)}
+                {
+                    **bed.as_attributes(),
+                    **bed_suggestions(garden, self.data.crops, bed, today.year, today.month),
+                    "water": bed_water_status(self.hass, garden, bed, self.data.weather.data, today),
+                }
                 for bed in garden.beds
             ],
             "plan": {"width": garden.plan_width, "length": garden.plan_length},

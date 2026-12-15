@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 import uuid
 
@@ -11,11 +12,18 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.event import async_call_later, async_track_time_change
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ACTION,
+    ATTR_MINUTES,
+    ATTR_MOISTURE_ENTITY,
+    ATTR_MOISTURE_MIN,
+    ATTR_VALVE_ENTITY,
+    ATTR_WATER_MINUTES,
+    SERVICE_WATER_BED,
     ATTR_SEED_ID,
     ATTR_USE_BY,
     ATTR_VARIETY,
@@ -103,6 +111,17 @@ SAVE_BED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_Y): vol.All(vol.Coerce(int), vol.Range(min=0, max=100000)),
         vol.Optional(ATTR_WIDTH): SIZE,
         vol.Optional(ATTR_LENGTH): SIZE,
+        vol.Optional(ATTR_MOISTURE_ENTITY): vol.Any(cv.entity_id, None, ""),
+        vol.Optional(ATTR_MOISTURE_MIN): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=0, max=100)), None),
+        vol.Optional(ATTR_VALVE_ENTITY): vol.Any(cv.entity_domain(["valve", "switch"]), None, ""),
+        vol.Optional(ATTR_WATER_MINUTES): vol.All(vol.Coerce(int), vol.Range(min=1, max=240)),
+    }
+)
+WATER_BED_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_BED): cv.string,
+        vol.Optional(ATTR_MINUTES): vol.All(vol.Coerce(int), vol.Range(min=1, max=240)),
+        vol.Optional(ATTR_DATE): cv.date,
     }
 )
 DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
@@ -175,11 +194,28 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             # New beds go below the others, so they never land on top of one.
             y = max((b.y + b.length for b in garden.beds), default=0)
             bed = Bed(id=uuid.uuid4().hex[:12], name=f"Bed {len(garden.beds) + 1}", y=y + 50 if garden.beds else 0)
-        for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH):
+        for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH, ATTR_MOISTURE_ENTITY,
+                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES):
             if key in call.data:
-                setattr(bed, key, call.data[key])
+                setattr(bed, key, call.data[key] if call.data[key] != "" else None)
         await garden.async_save_bed(bed)
         return bed.as_attributes()
+
+    async def water_bed(call: ServiceCall) -> ServiceResponse:
+        """Record that a bed got water, and run its valve when it has one."""
+        garden = loaded().garden
+        if (bed := garden.find_bed(call.data[ATTR_BED])) is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="bed_not_found")
+        day = call.data.get(ATTR_DATE) or dt_util.now().date()
+        minutes = call.data.get(ATTR_MINUTES) or bed.water_minutes
+        ran_valve = False
+        if bed.valve_entity and ATTR_DATE not in call.data:
+            await _async_run_valve(hass, bed.valve_entity, minutes)
+            ran_valve = True
+        if not bed.last_watered or bed.last_watered < day.isoformat():
+            bed.last_watered = day.isoformat()
+        await garden.async_save_bed(bed)
+        return {"bed": bed.name, "last_watered": bed.last_watered, "valve": ran_valve, "minutes": minutes if ran_valve else None}
 
     async def delete_bed(call: ServiceCall) -> None:
         garden = loaded().garden
@@ -244,6 +280,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         supports_response=SupportsResponse.OPTIONAL,
     )
     hass.services.async_register(DOMAIN, SERVICE_DELETE_BED, delete_bed, schema=DELETE_BED_SCHEMA)
+    hass.services.async_register(
+        DOMAIN, SERVICE_WATER_BED, water_bed, schema=WATER_BED_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_SAVE_SEED, save_seed, schema=SAVE_SEED_SCHEMA,
@@ -274,6 +314,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)
     await hass.async_add_executor_job(_make_media_folder, hass)
+
+    async def _record_rain(now: datetime) -> None:
+        weather = entry.runtime_data.weather.data
+        if weather and weather.today and weather.today.precipitation is not None:
+            await entry.runtime_data.garden.async_record_rain(dt_util.as_local(now).date(), weather.today.precipitation)
+
+    entry.async_on_unload(async_track_time_change(hass, _record_rain, hour=23, minute=50, second=0))
     entry.async_create_background_task(
         hass, entry.runtime_data.async_fill_missing_photos(hass), "moestuin_fill_photos"
     )
@@ -296,3 +343,15 @@ def _make_media_folder(hass: HomeAssistant) -> None:
             (Path(media) / MEDIA_FOLDER).mkdir(parents=True, exist_ok=True)
         except OSError:
             pass
+
+
+async def _async_run_valve(hass: HomeAssistant, entity_id: str, minutes: int) -> None:
+    """Open a valve (or switch) and close it again after some minutes."""
+    domain = entity_id.split(".", 1)[0]
+    on, off = ("open_valve", "close_valve") if domain == "valve" else ("turn_on", "turn_off")
+    await hass.services.async_call(domain, on, {"entity_id": entity_id}, blocking=True)
+
+    async def _close(_now: datetime) -> None:
+        await hass.services.async_call(domain, off, {"entity_id": entity_id}, blocking=True)
+
+    async_call_later(hass, minutes * 60, _close)

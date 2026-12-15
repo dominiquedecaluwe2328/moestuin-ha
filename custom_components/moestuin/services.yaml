@@ -99,6 +99,7 @@ add_plant:
             - "plant_out"
             - "set_out"
             - "fertilize"
+            - "water"
             - "harvest"
     bed:
       required: false
@@ -123,6 +124,7 @@ log_action:
             - "plant_out"
             - "set_out"
             - "fertilize"
+            - "water"
             - "harvest"
     date:
       required: false
@@ -214,6 +216,53 @@ save_bed:
           max: 100000
           unit_of_measurement: cm
           mode: box
+    moisture_entity:
+      required: false
+      selector:
+        entity:
+          domain: sensor
+    moisture_min:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: box
+    valve_entity:
+      required: false
+      selector:
+        entity:
+          domain:
+            - valve
+            - switch
+    water_minutes:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 240
+          unit_of_measurement: min
+          mode: box
+water_bed:
+  fields:
+    bed:
+      required: true
+      example: "Bed 1"
+      selector:
+        text:
+    minutes:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 240
+          unit_of_measurement: min
+          mode: box
+    date:
+      required: false
+      selector:
+        date:
 delete_bed:
   fields:
     bed_id:

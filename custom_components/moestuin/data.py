@@ -18,6 +18,7 @@ from .const import (
     CONF_SHOP_LINKS,
     DEFAULT_LANGUAGE,
     DOMAIN,
+    LOG_WATER,
 )
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
@@ -136,6 +137,9 @@ class MoestuinData:
         elif bed:
             plant.bed_id = self._bed_id(bed)
         entry = plant.add_log(action, day, note, amount, unit, photo)
+        if action == LOG_WATER and (bed := self.garden.find_bed(plant.bed_id)):
+            if not bed.last_watered or bed.last_watered < day.isoformat():
+                bed.last_watered = day.isoformat()
         await self.garden.async_update(plant)
         return plant, entry
 

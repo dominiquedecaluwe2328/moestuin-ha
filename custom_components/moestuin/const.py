@@ -49,12 +49,14 @@ ATTR_NOTES: Final = "notes"
 # What the user can record in the planting diary.
 LOG_SET_OUT: Final = "set_out"  # potatoes, onion sets, garlic ("poten")
 LOG_FERTILIZE: Final = "fertilize"
+LOG_WATER: Final = "water"
 LOG_ACTIONS: Final = [
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTION_PLANT_OUT,
     LOG_SET_OUT,
     LOG_FERTILIZE,
+    LOG_WATER,
     ACTION_HARVEST,
 ]
 # Actions after which a plant is in the ground and can be fed.
@@ -105,3 +107,10 @@ ATTR_SEED_ID: Final = "seed_id"
 ATTR_VARIETY: Final = "variety"
 ATTR_YEAR: Final = "year"
 ATTR_USE_BY: Final = "use_by"
+
+SERVICE_WATER_BED: Final = "water_bed"
+ATTR_MINUTES: Final = "minutes"
+ATTR_MOISTURE_ENTITY: Final = "moisture_entity"
+ATTR_MOISTURE_MIN: Final = "moisture_min"
+ATTR_VALVE_ENTITY: Final = "valve_entity"
+ATTR_WATER_MINUTES: Final = "water_minutes"

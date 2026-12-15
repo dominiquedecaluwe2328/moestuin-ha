@@ -6,14 +6,14 @@
 const CARD_VERSION = "0.11.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
-const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "harvest"];
+const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "harvest"];
 
 const I18N = {
   nl: {
     title: "Moestuin",
     tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", calendar: "Kalender" },
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
-    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", harvest: "Geoogst" },
+    log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", harvest: "Geoogst" },
     log_title: "Wat heb je gedaan?",
     log_plant: "Welke plant? Bijv. Tomaat",
     log_saved: (a, p) => `Vastgelegd: ${p} ${a.toLowerCase()}. Goed bezig!`,
@@ -79,6 +79,23 @@ const I18N = {
     seed_sown: "Gezaaid",
     seed_done: "Op",
     seed_buy: "Nieuw zaad",
+    water_title: "Water",
+    water_reason: {
+      empty: () => "Er staat nog niets in dit bed.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} dagen sinds regen of water. Nog goed.` : "Nog goed."),
+      dry_days: (w) => `${w.dry_days} dagen droog. Tijd om water te geven!`,
+      dry_weather: () => "Droog en warm weer: geef water.",
+      rain_coming: (w) => `Er komt regen aan (${w.rain_coming_mm} mm). Wacht nog even.`,
+      sensor_dry: (w) => `Bodemvocht ${Math.round(w.moisture)}%: te droog, geef water.`,
+      sensor_ok: (w) => `Bodemvocht ${Math.round(w.moisture)}%: vochtig genoeg.`,
+    },
+    water_done: "Water gegeven",
+    water_valve: (m) => `Kraan aan (${m} min)`,
+    water_last: (d) => `Laatst water: ${d}`,
+    water_beds: (b) => `Water geven: ${b}`,
+    moisture: "Bodemvochtsensor",
+    valve: "Slimme kraan",
+    optional: "optioneel",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -118,8 +135,8 @@ const I18N = {
   en: {
     title: "Vegetable garden",
     tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", calendar: "Calendar" },
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
-    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", harvest: "Harvested" },
+    log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", harvest: "Harvested" },
     log_title: "What did you do?",
     log_plant: "Which plant? E.g. Tomato",
     log_saved: (a, p) => `Saved: ${p} ${a.toLowerCase()}. Well done!`,
@@ -185,6 +202,23 @@ const I18N = {
     seed_sown: "Sown",
     seed_done: "Used up",
     seed_buy: "New seeds",
+    water_title: "Water",
+    water_reason: {
+      empty: () => "Nothing in this bed yet.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} days since rain or water. Still fine.` : "Still fine."),
+      dry_days: (w) => `${w.dry_days} dry days. Time to water!`,
+      dry_weather: () => "Dry and warm weather: water it.",
+      rain_coming: (w) => `Rain is coming (${w.rain_coming_mm} mm). Wait a little.`,
+      sensor_dry: (w) => `Soil moisture ${Math.round(w.moisture)}%: too dry, water it.`,
+      sensor_ok: (w) => `Soil moisture ${Math.round(w.moisture)}%: moist enough.`,
+    },
+    water_done: "Watered",
+    water_valve: (m) => `Valve on (${m} min)`,
+    water_last: (d) => `Last watered: ${d}`,
+    water_beds: (b) => `Water these beds: ${b}`,
+    moisture: "Soil moisture sensor",
+    valve: "Smart valve",
+    optional: "optional",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -246,6 +280,7 @@ const LOG_STYLE = {
   ...ACTION_STYLE,
   set_out: { icon: "mdi:tray-arrow-down", color: "#8a5a3c", soft: "#efe1d5" },
   fertilize: { icon: "mdi:sack", color: "#2f8f8a", soft: "#d4efed" },
+  water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
 };
 
 const CROP_EMOJI = {
@@ -600,7 +635,8 @@ class MoestuinCard extends HTMLElement {
         <div><b>${esc(t.frost)} (${round(frost.attributes.lowest_temperature)}°)</b>${plants.length ? `<div>${esc(t.frost_plants)}: ${esc(plants.join(", "))}</div>` : ""}</div></div>`);
     }
     if (water?.state === "on") {
-      warnings.push(`<div class="alert dry"><span class="a-icon">💧</span><div><b>${esc(t.water)}</b></div></div>`);
+      const beds = water.attributes.beds || [];
+      warnings.push(`<div class="alert dry"><span class="a-icon">💧</span><div><b>${esc(beds.length ? t.water_beds(beds.join(", ")) : t.water)}</b></div></div>`);
     }
     if (!warnings.length) {
       warnings.push(`<div class="alert ok"><span class="a-icon">✅</span><div><b>${esc(t.no_warnings)}</b></div></div>`);
@@ -1003,9 +1039,9 @@ class MoestuinCard extends HTMLElement {
         const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
         return cy < b.y + b.length ? `<text x="${cx}" y="${cy}" font-size="${cell * 0.7}" text-anchor="middle" dominant-baseline="central">${this._emoji(p)}</text>` : "";
       }).join("");
-      return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""}" data-bed="${esc(b.id)}">
+      return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
         <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${Math.min(14, b.width / 8)}"/>
-        <text class="bed-name" x="${b.x + 8}" y="${b.y + label * 1.2}" font-size="${label}">${warn ? "⚠️ " : ""}${esc(b.name)}</text>
+        <text class="bed-name" x="${b.x + 8}" y="${b.y + label * 1.2}" font-size="${label}">${warn ? "⚠️ " : ""}${b.water?.needs ? "💧 " : ""}${esc(b.name)}</text>
         ${icons}
       </g>`;
     }).join("");
@@ -1039,10 +1075,20 @@ class MoestuinCard extends HTMLElement {
           <label>${esc(t.bed_name)}<input id="bed-name" value="${esc(sel.name)}"></label>
           <label>${esc(t.bed_width)}<input id="bed-width" type="number" min="10" step="10" value="${sel.width}"></label>
           <label>${esc(t.bed_length)}<input id="bed-length" type="number" min="10" step="10" value="${sel.length}"></label>
+          <label>${esc(t.moisture)} <span class="muted">(${esc(t.optional)})</span><input id="bed-moisture" list="moisture-list" value="${esc(sel.moisture_entity || "")}" placeholder="sensor.…"></label>
+          <label>${esc(t.valve)} <span class="muted">(${esc(t.optional)})</span><input id="bed-valve" list="valve-list" value="${esc(sel.valve_entity || "")}" placeholder="valve.… / switch.…"></label>
+          <datalist id="moisture-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("sensor.") && (s.attributes.device_class === "moisture" || s.attributes.device_class === "humidity" && /soil|bodem|grond/i.test(s.entity_id))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
+          <datalist id="valve-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("valve.") || (s.entity_id.startsWith("switch.") && /water|kraan|valve|klep|irrig|sproei|tuin/i.test(s.entity_id + (s.attributes.friendly_name || "")))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
           <button class="primary" id="bed-save">${esc(t.plan_save)}</button>
           <button class="pill ghost" id="bed-delete" title="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
         </div>
         ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
+        ${sel.water ? `<div class="water-row ${sel.water.needs ? "needs" : ""}">
+          <span class="w-drop">💧</span>
+          <div class="feed-name"><b>${esc(t.water_reason[sel.water.reason]?.(sel.water) || "")}</b>
+            ${sel.last_watered ? `<div class="muted small">${esc(t.water_last(this._fmtDate(sel.last_watered)))}</div>` : ""}</div>
+          ${sel.water.reason !== "empty" ? `<button class="pill water" id="bed-water"><ha-icon icon="${sel.valve_entity ? "mdi:water-pump" : "mdi:watering-can"}"></ha-icon>${esc(sel.valve_entity ? t.water_valve(sel.water_minutes || 15) : t.water_done)}</button>` : ""}
+        </div>` : ""}
         <div class="box-title small-title">🌱 ${esc(t.bed_plants)}</div>
         ${inBed.length ? `<div class="feed-list">${inBed.filter((p) => !p.harvested).map(row).join("")}${inBed.filter((p) => p.harvested).map(row).join("")}</div>` : `<div class="muted small">${esc(t.bed_none)}</div>`}
         <div class="box-title small-title">➕ ${esc(t.bed_add)}</div>
@@ -1162,8 +1208,11 @@ class MoestuinCard extends HTMLElement {
         name: root.querySelector("#bed-name").value.trim() || undefined,
         width: Number(root.querySelector("#bed-width").value),
         length: Number(root.querySelector("#bed-length").value),
+        moisture_entity: root.querySelector("#bed-moisture").value.trim(),
+        valve_entity: root.querySelector("#bed-valve").value.trim(),
       })
     );
+    root.querySelector("#bed-water")?.addEventListener("click", () => call("water_bed", { bed: sel }));
     root.querySelector("#bed-delete")?.addEventListener("click", () => {
       call("delete_bed", { bed_id: sel });
       this._bedSel = null;
@@ -1580,6 +1629,16 @@ const STYLES = `
   .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
   .h-val { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
   .suggest { display: flex; flex-direction: column; gap: 6px; }
+
+  /* Water */
+  .bed.thirsty rect { stroke: #3d8bd4; stroke-dasharray: 14 8; }
+  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; stroke-dasharray: none; }
+  .water-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #e8f2fb; color: #1f4f78; flex-wrap: wrap; }
+  .water-row.needs { background: #d4e8fa; box-shadow: inset 0 0 0 2px #3d8bd4; }
+  .dark .water-row { background: #1f3346; color: #b9dcf7; }
+  .w-drop { font-size: 1.4rem; }
+  .pill.water { background: #3d8bd4; color: #fff; }
+  .bed-form #bed-moisture, .bed-form #bed-valve { width: 170px; }
 
   /* Seeds */
   .seed { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }

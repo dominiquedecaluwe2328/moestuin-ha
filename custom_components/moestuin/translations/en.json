@@ -148,6 +148,7 @@
         "plant_out": "Planted out",
         "set_out": "Set out",
         "fertilize": "Fed",
+        "water": "Watered",
         "harvest": "Harvested"
       }
     },
@@ -335,6 +336,40 @@
         "length": {
           "name": "Length",
           "description": "In centimetres."
+        },
+        "moisture_entity": {
+          "name": "Soil moisture sensor",
+          "description": "Optional: a sensor measuring the moisture in this bed (in %)."
+        },
+        "moisture_min": {
+          "name": "Dry below",
+          "description": "Below this percentage the bed needs water (default 30%)."
+        },
+        "valve_entity": {
+          "name": "Smart valve",
+          "description": "Optional: a valve or switch that waters this bed."
+        },
+        "water_minutes": {
+          "name": "Watering minutes",
+          "description": "How long the valve stays open (default 15 minutes)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Water bed",
+      "description": "Records that a bed got water. If the bed has a smart valve, it opens and closes again after the minutes.",
+      "fields": {
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long the valve stays open. Leave empty to use the bed's setting."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today. With a date the valve does not open."
         }
       }
     },

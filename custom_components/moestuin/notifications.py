@@ -22,6 +22,7 @@ from .const import (
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .texts import MONTHS, text
+from .water import bed_water_status
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,8 +47,17 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if data.option(CONF_NOTIFY_WATER, True) and weather and weather.is_dry and data.garden.growing:
-        messages.append(text(language, "notify.water"))
+    if data.option(CONF_NOTIFY_WATER, True) and data.garden.growing:
+        if data.garden.beds:
+            dry = [
+                bed.name
+                for bed in data.garden.beds
+                if bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
+            ]
+            if dry:
+                messages.append(text(language, "notify.water_beds", beds=", ".join(dry)))
+        elif weather and weather.is_dry:
+            messages.append(text(language, "notify.water"))
 
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []

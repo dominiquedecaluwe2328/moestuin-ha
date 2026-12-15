@@ -26,6 +26,9 @@
     },
     "delete_seed": {
       "service": "mdi:seed-off-outline"
+    },
+    "water_bed": {
+      "service": "mdi:watering-can"
     }
   }
 }

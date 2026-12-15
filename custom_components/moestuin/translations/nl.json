@@ -148,6 +148,7 @@
         "plant_out": "Uitgeplant",
         "set_out": "Gepoot",
         "fertilize": "Bemest",
+        "water": "Water gegeven",
         "harvest": "Geoogst"
       }
     },
@@ -335,6 +336,40 @@
         "length": {
           "name": "Lengte",
           "description": "In centimeters."
+        },
+        "moisture_entity": {
+          "name": "Bodemvochtsensor",
+          "description": "Optioneel: een sensor die het vocht in dit bed meet (in %)."
+        },
+        "moisture_min": {
+          "name": "Droog onder",
+          "description": "Onder dit percentage heeft het bed water nodig (standaard 30%)."
+        },
+        "valve_entity": {
+          "name": "Slimme kraan",
+          "description": "Optioneel: een klep of schakelaar die dit bed water geeft."
+        },
+        "water_minutes": {
+          "name": "Minuten water",
+          "description": "Hoe lang de kraan open gaat (standaard 15 minuten)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Bed water geven",
+      "description": "Legt vast dat een bed water kreeg. Heeft het bed een slimme kraan, dan gaat die open en na de minuten weer dicht.",
+      "fields": {
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
+        },
+        "minutes": {
+          "name": "Minuten",
+          "description": "Hoe lang de kraan open gaat. Leeg laten gebruikt de instelling van het bed."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg laten is vandaag. Met een datum gaat de kraan niet open."
         }
       }
     },

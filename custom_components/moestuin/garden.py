@@ -24,6 +24,7 @@ from .const import (
     DEFAULT_PLAN_WIDTH_CM,
     LOG_FERTILIZE,
     LOG_SET_OUT,
+    LOG_WATER,
     ROTATION_FAMILIES,
     ROTATION_YEARS,
 )
@@ -96,7 +97,7 @@ class GardenPlant:
             entry["photo"] = photo
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
-        if action not in (LOG_FERTILIZE, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
+        if action not in (LOG_FERTILIZE, LOG_WATER, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
 
@@ -255,6 +256,11 @@ class Bed:
     y: int = 0
     width: int = 120
     length: int = 300
+    moisture_entity: str | None = None
+    moisture_min: float | None = None
+    valve_entity: str | None = None
+    water_minutes: int = 15
+    last_watered: str | None = None
 
     def as_attributes(self) -> dict[str, Any]:
         """Return the bed for the dashboard."""
@@ -270,6 +276,7 @@ class Garden:
         self._plants: dict[str, GardenPlant] = {}
         self._beds: dict[str, Bed] = {}
         self._seeds: dict[str, Seed] = {}
+        self.rain: dict[str, float] = {}
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
@@ -287,6 +294,7 @@ class Garden:
             self._plants[plant.uid] = plant
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
+        self.rain = {str(k): float(v) for k, v in (data.get("rain") or {}).items()}
         plan = data.get("plan") or {}
         self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
@@ -339,6 +347,15 @@ class Garden:
             index = next(i for i, (key, _) in enumerate(items) if key == previous_uid) + 1
         items.insert(index, (uid, plant))
         self._plants = dict(items)
+        await self._async_save()
+
+    # ---------- rain ----------
+
+    async def async_record_rain(self, day: date, mm: float) -> None:
+        """Remember how much rain fell on a day (kept for 60 days)."""
+        self.rain[day.isoformat()] = round(mm, 1)
+        cutoff = (day - timedelta(days=60)).isoformat()
+        self.rain = {d: v for d, v in self.rain.items() if d >= cutoff}
         await self._async_save()
 
     # ---------- seeds ----------
@@ -423,6 +440,7 @@ class Garden:
                 "plants": [asdict(p) for p in self._plants.values()],
                 "beds": [asdict(b) for b in self._beds.values()],
                 "seeds": [asdict(s) for s in self._seeds.values()],
+                "rain": self.rain,
                 "plan": {"width": self.plan_width, "length": self.plan_length},
             }
         )
