@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.8.0";
+const CARD_VERSION = "0.9.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", calendar: "Kalender" },
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
     log_do: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", harvest: "Geoogst" },
     log_title: "Wat heb je gedaan?",
@@ -34,6 +34,26 @@ const I18N = {
     clash: (names) => `Let op: ${names} staat al in je moestuin. Zet ze niet naast elkaar.`,
     good_match: (names) => `Mooi: ${names} uit je moestuin groeit hier graag naast.`,
     bad_neighbour: "Slechte buur",
+    plan_new_bed: "Nieuw bed",
+    plan_size: "Tuin",
+    plan_save: "Opslaan",
+    plan_hint: "Sleep een bed om het te verplaatsen. Tik op een bed om te zien wat erin staat.",
+    plan_empty: "Teken je moestuin: maak je eerste bed aan en sleep het naar de goede plek.",
+    bed_name: "Naam",
+    bed_width: "Breedte (cm)",
+    bed_length: "Lengte (cm)",
+    bed_delete: "Bed verwijderen",
+    bed_plants: "In dit bed",
+    bed_none: "Nog niets in dit bed. Voeg hieronder een plant toe.",
+    bed_add: "Plant in dit bed zetten",
+    bed_add_placeholder: "Bijv. Wortel",
+    bed_put: "Zet erin",
+    no_bed: "Nog zonder bed",
+    rotation: (names) => `Wisselteelt: ${names} stond hier kort geleden ook. Deze familie kan beter 3 jaar op een andere plek staan.`,
+    rotation_short: (y) => `Wisselteelt: zelfde familie hier in ${y}`,
+    bed_enemy: (names) => `Slechte buur in dit bed: ${names}.`,
+    take_out: "Uit bed halen",
+    meters: "m",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
     cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
@@ -72,7 +92,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", calendar: "Calendar" },
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
     log_do: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", harvest: "Harvested" },
     log_title: "What did you do?",
@@ -95,6 +115,26 @@ const I18N = {
     clash: (names) => `Careful: ${names} is already in your garden. Don't plant them side by side.`,
     good_match: (names) => `Nice: ${names} from your garden likes growing next to it.`,
     bad_neighbour: "Bad neighbour",
+    plan_new_bed: "New bed",
+    plan_size: "Garden",
+    plan_save: "Save",
+    plan_hint: "Drag a bed to move it. Tap a bed to see what grows in it.",
+    plan_empty: "Draw your garden: create your first bed and drag it to the right spot.",
+    bed_name: "Name",
+    bed_width: "Width (cm)",
+    bed_length: "Length (cm)",
+    bed_delete: "Delete bed",
+    bed_plants: "In this bed",
+    bed_none: "Nothing in this bed yet. Add a plant below.",
+    bed_add: "Put a plant in this bed",
+    bed_add_placeholder: "E.g. Carrot",
+    bed_put: "Put in",
+    no_bed: "Not in a bed yet",
+    rotation: (names) => `Crop rotation: ${names} grew here recently. This family is better kept elsewhere for 3 years.`,
+    rotation_short: (y) => `Rotation: same family here in ${y}`,
+    bed_enemy: (names) => `Bad neighbour in this bed: ${names}.`,
+    take_out: "Take out of bed",
+    meters: "m",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
     cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
@@ -138,6 +178,7 @@ const TAB_ICONS = {
   month: "mdi:calendar-star",
   garden: "mdi:sprout",
   agenda: "mdi:notebook-edit",
+  plan: "mdi:floor-plan",
   calendar: "mdi:calendar-month",
 };
 
@@ -252,6 +293,8 @@ class MoestuinCard extends HTMLElement {
     this._logPlant = "";
     this._logDate = "";
     this._logMessage = "";
+    this._bedSel = null;
+    this._bedAdd = "";
   }
 
   static getStubConfig() {
@@ -259,7 +302,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "agenda", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -421,6 +464,7 @@ class MoestuinCard extends HTMLElement {
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
     this._wireAgenda();
+    this._wirePlan();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -573,6 +617,7 @@ class MoestuinCard extends HTMLElement {
             ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
           </div>
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
+          ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
             ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
@@ -782,6 +827,224 @@ class MoestuinCard extends HTMLElement {
       this._lastKey = null;
       this._render();
     }
+  }
+
+  _plan() {
+    const g = this._state("garden")?.attributes || {};
+    return { plants: g.plants || [], beds: g.beds || [], size: g.plan || { width: 1000, length: 600 } };
+  }
+
+  // Earlier plants of the same family in this bed within 3 years.
+  _rotation(bedId, family, year, exclude) {
+    const rotating = ["brassicaceae", "solanaceae", "apiaceae", "amaryllidaceae", "fabaceae", "cucurbitaceae", "amaranthaceae", "asteraceae"];
+    if (!bedId || !rotating.includes(family)) return [];
+    return this._plan().plants.filter((p) => p.uid !== exclude && p.bed_id === bedId && p.family === family && p.year && p.year < year && p.year >= year - 3);
+  }
+
+  _render_plan() {
+    const t = this._t;
+    const { plants, beds, size } = this._plan();
+    const sel = beds.find((b) => b.id === this._bedSel);
+    const growing = plants.filter((p) => !p.harvested);
+    const year = new Date().getFullYear();
+    const grid = [];
+    for (let x = 100; x < size.width; x += 100) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${size.length}"/>`);
+    for (let y = 100; y < size.length; y += 100) grid.push(`<line x1="0" y1="${y}" x2="${size.width}" y2="${y}"/>`);
+    const label = Math.max(size.width, size.length) / 40;
+    const bedSvg = beds.map((b) => {
+      const inBed = growing.filter((p) => p.bed_id === b.id);
+      const warn = inBed.some((p) => (p.rotation_warning || []).length);
+      // Lay the plant emojis out in a small grid inside the bed.
+      const cols = Math.max(1, Math.floor(b.width / 45));
+      const cell = Math.min(b.width / cols, 45);
+      const icons = inBed.slice(0, 40).map((p, i) => {
+        const cx = b.x + 10 + (i % cols) * cell + cell / 2 - 5;
+        const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
+        return cy < b.y + b.length ? `<text x="${cx}" y="${cy}" font-size="${cell * 0.7}" text-anchor="middle" dominant-baseline="central">${this._emoji(p)}</text>` : "";
+      }).join("");
+      return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""}" data-bed="${esc(b.id)}">
+        <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${Math.min(14, b.width / 8)}"/>
+        <text class="bed-name" x="${b.x + 8}" y="${b.y + label * 1.2}" font-size="${label}">${warn ? "⚠️ " : ""}${esc(b.name)}</text>
+        ${icons}
+      </g>`;
+    }).join("");
+    const svg = `<svg id="plan-svg" viewBox="-20 -20 ${size.width + 40} ${size.length + 40}" preserveAspectRatio="xMidYMid meet">
+      <rect class="lawn" x="0" y="0" width="${size.width}" height="${size.length}" rx="16"/>
+      <g class="grid">${grid.join("")}</g>
+      ${bedSvg}
+    </svg>`;
+
+    let detail = "";
+    if (sel) {
+      const inBed = plants.filter((p) => p.bed_id === sel.id);
+      const enemies = new Set();
+      for (const p of inBed.filter((x) => !x.harvested)) {
+        for (const id of this._cropById(p.crop_id)?.enemies || []) {
+          const foe = inBed.find((q) => !q.harvested && q.crop_id === id);
+          if (foe) enemies.add([p.name, foe.name].sort().join(" + "));
+        }
+      }
+      const row = (p) => `<div class="bed-row ${p.harvested ? "done" : ""}">
+        <span class="e">${this._emoji(p)}</span>
+        <div class="feed-name"><b>${esc(p.name)}</b>${p.year ? ` <span class="muted small">${p.year}</span>` : ""}
+          ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}</div>
+        ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="pill ghost" data-unbed="${esc(p.uid)}" title="${esc(t.take_out)}"><ha-icon icon="mdi:close"></ha-icon></button>`}
+      </div>`;
+      const free = growing.filter((p) => !p.bed_id);
+      const crops = this._state("crop_database")?.attributes.crops || [];
+      const names = [...new Set([...free.map((p) => p.name), ...crops.map((c) => c.name)])];
+      detail = `<section class="box bed-detail">
+        <div class="bed-form">
+          <label>${esc(t.bed_name)}<input id="bed-name" value="${esc(sel.name)}"></label>
+          <label>${esc(t.bed_width)}<input id="bed-width" type="number" min="10" step="10" value="${sel.width}"></label>
+          <label>${esc(t.bed_length)}<input id="bed-length" type="number" min="10" step="10" value="${sel.length}"></label>
+          <button class="primary" id="bed-save">${esc(t.plan_save)}</button>
+          <button class="pill ghost" id="bed-delete" title="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
+        </div>
+        ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
+        <div class="box-title small-title">🌱 ${esc(t.bed_plants)}</div>
+        ${inBed.length ? `<div class="feed-list">${inBed.filter((p) => !p.harvested).map(row).join("")}${inBed.filter((p) => p.harvested).map(row).join("")}</div>` : `<div class="muted small">${esc(t.bed_none)}</div>`}
+        <div class="box-title small-title">➕ ${esc(t.bed_add)}</div>
+        <div class="add flat">
+          <input id="bed-add" list="bed-add-list" placeholder="${esc(t.bed_add_placeholder)}" value="${esc(this._bedAdd)}">
+          <datalist id="bed-add-list">${names.map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+          <button class="primary" id="bed-put" ${this._busy ? "disabled" : ""}>${esc(t.bed_put)}</button>
+        </div>
+        <div id="bed-tip" class="tip-slot">${this._bedTip(this._bedAdd)}</div>
+        ${free.length ? `<div class="muted small">${esc(t.no_bed)}:</div><div class="chips">${free.map((p) => `<button class="chip as-btn" data-tobed="${esc(p.uid)}"><span class="e">${this._emoji(p)}</span>${esc(p.name)} ＋</button>`).join("")}</div>` : ""}
+      </section>`;
+    }
+
+    return `<div class="agenda">
+      <section class="box">
+        <div class="plan-bar">
+          <button class="primary" id="bed-new"><ha-icon icon="mdi:plus"></ha-icon> ${esc(t.plan_new_bed)}</button>
+          <span class="plan-size">${esc(t.plan_size)}
+            <input id="plan-w" type="number" min="1" step="0.5" value="${size.width / 100}"> × <input id="plan-l" type="number" min="1" step="0.5" value="${size.length / 100}"> ${esc(t.meters)}
+            <button class="pill" id="plan-save">${esc(t.plan_save)}</button></span>
+        </div>
+        <div class="plan-wrap">${svg}</div>
+        <div class="muted small">${esc(beds.length ? t.plan_hint : t.plan_empty)}</div>
+      </section>
+      ${detail}
+    </div>`;
+  }
+
+  // Rotation and neighbour warnings while choosing a plant for the selected bed.
+  _bedTip(name) {
+    const t = this._t;
+    const crop = this._findCrop(name);
+    if (!crop || !this._bedSel) return "";
+    const year = new Date().getFullYear();
+    const earlier = this._rotation(this._bedSel, crop.family, year);
+    const inBed = this._plan().plants.filter((p) => p.bed_id === this._bedSel && !p.harvested);
+    const foes = inBed.filter((p) => (crop.enemies || []).includes(p.crop_id)).map((p) => p.name);
+    const friends = inBed.filter((p) => (crop.friends || []).includes(p.crop_id)).map((p) => p.name);
+    const parts = [];
+    if (earlier.length) parts.push(`<div class="nb-alert bad">🔄 ${esc(t.rotation(earlier.map((p) => `${p.name} (${p.year})`).join(", ")))}</div>`);
+    if (foes.length) parts.push(`<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy(foes.join(", ")))}</div>`);
+    if (friends.length) parts.push(`<div class="nb-alert good">💚 ${esc(t.good_match(friends.join(", ")))}</div>`);
+    return parts.length ? `<div class="companions">${parts.join("")}</div>` : "";
+  }
+
+  _wirePlan() {
+    const root = this.shadowRoot;
+    const svg = root.querySelector("#plan-svg");
+    if (!svg) return;
+    const call = (service, data) => this._hass.callService("moestuin", service, data, undefined, true, true);
+    root.querySelector("#bed-new")?.addEventListener("click", async () => {
+      const res = await call("save_bed", {});
+      this._bedSel = res?.response?.id || this._bedSel;
+      this._lastKey = null;
+      this._render();
+    });
+    root.querySelector("#plan-save")?.addEventListener("click", () => {
+      const w = Math.round(Number(root.querySelector("#plan-w").value) * 100);
+      const l = Math.round(Number(root.querySelector("#plan-l").value) * 100);
+      if (w >= 100 && l >= 100) call("set_plan", { width: w, length: l });
+    });
+    // Drag beds; a click without moving selects the bed.
+    const toCm = (ev) => {
+      const pt = svg.createSVGPoint();
+      pt.x = ev.clientX;
+      pt.y = ev.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    };
+    svg.querySelectorAll("g.bed").forEach((g) => {
+      g.addEventListener("pointerdown", (ev) => {
+        const bed = this._plan().beds.find((b) => b.id === g.dataset.bed);
+        if (!bed) return;
+        const start = toCm(ev);
+        let moved = false;
+        let pos = { x: bed.x, y: bed.y };
+        g.setPointerCapture(ev.pointerId);
+        const move = (e) => {
+          const p = toCm(e);
+          const dx = p.x - start.x;
+          const dy = p.y - start.y;
+          if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+          const size = this._plan().size;
+          pos = {
+            x: Math.max(0, Math.min(size.width - bed.width, Math.round((bed.x + dx) / 10) * 10)),
+            y: Math.max(0, Math.min(size.length - bed.length, Math.round((bed.y + dy) / 10) * 10)),
+          };
+          g.setAttribute("transform", `translate(${pos.x - bed.x} ${pos.y - bed.y})`);
+        };
+        const up = () => {
+          g.removeEventListener("pointermove", move);
+          g.removeEventListener("pointerup", up);
+          if (moved) {
+            call("save_bed", { bed_id: bed.id, x: pos.x, y: pos.y });
+          } else {
+            this._bedSel = this._bedSel === bed.id ? null : bed.id;
+            this._bedAdd = "";
+            this._render();
+          }
+        };
+        g.addEventListener("pointermove", move);
+        g.addEventListener("pointerup", up);
+      });
+    });
+    const sel = this._bedSel;
+    if (!sel) return;
+    root.querySelector("#bed-save")?.addEventListener("click", () =>
+      call("save_bed", {
+        bed_id: sel,
+        name: root.querySelector("#bed-name").value.trim() || undefined,
+        width: Number(root.querySelector("#bed-width").value),
+        length: Number(root.querySelector("#bed-length").value),
+      })
+    );
+    root.querySelector("#bed-delete")?.addEventListener("click", () => {
+      call("delete_bed", { bed_id: sel });
+      this._bedSel = null;
+    });
+    const add = root.querySelector("#bed-add");
+    add?.addEventListener("input", () => {
+      this._bedAdd = add.value;
+      root.querySelector("#bed-tip").innerHTML = this._bedTip(add.value);
+    });
+    const put = async () => {
+      const name = this._bedAdd.trim();
+      if (!name || this._busy) return;
+      const free = this._plan().plants.find((p) => !p.harvested && !p.bed_id && p.name.toLowerCase() === name.toLowerCase());
+      this._busy = true;
+      try {
+        if (free) await call("move_plant", { plant: free.uid, bed: sel });
+        else await call("add_plant", { crop: name, bed: sel });
+        this._bedAdd = "";
+      } catch (err) {
+        console.error("Moestuin: could not put plant in bed", err);
+      } finally {
+        this._busy = false;
+        this._lastKey = null;
+        this._render();
+      }
+    };
+    root.querySelector("#bed-put")?.addEventListener("click", put);
+    add?.addEventListener("keydown", (ev) => ev.key === "Enter" && put());
+    root.querySelectorAll("[data-tobed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.tobed, bed: sel })));
+    root.querySelectorAll("[data-unbed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.unbed })));
   }
 
   _render_calendar() {
@@ -1039,6 +1302,37 @@ const STYLES = `
   .nb-alert.bad { background: #f9d9d2; color: #a3381f; }
   .nb-alert.good { background: #dcf1d6; color: #2f6f38; }
   .foe { font-size: 0.78rem; font-weight: 700; color: #a3381f; background: #f9d9d2; padding: 3px 8px; border-radius: 10px; align-self: flex-start; }
+
+  /* Garden plan */
+  .plan-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .plan-bar .primary { display: inline-flex; align-items: center; gap: 4px; }
+  .plan-size { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-weight: 700; color: var(--mt-muted); }
+  .plan-size input, .bed-form input {
+    font: inherit; width: 64px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(120,130,100,0.3);
+    background: var(--mt-bg); color: var(--mt-text);
+  }
+  .plan-wrap { border-radius: 16px; overflow: hidden; background: #e7f0d8; margin-bottom: 8px; }
+  .dark .plan-wrap { background: #26301f; }
+  #plan-svg { display: block; width: 100%; height: auto; max-height: 520px; touch-action: none; user-select: none; }
+  .lawn { fill: #cfe6b4; }
+  .dark .lawn { fill: #34462a; }
+  .grid line { stroke: rgba(60, 90, 40, 0.18); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .bed { cursor: grab; }
+  .bed rect { fill: #a7784f; stroke: #7a5232; stroke-width: 4; }
+  .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; }
+  .bed.warn rect { stroke: #d0603a; }
+  .bed-name { fill: #fff8ea; font-weight: 800; paint-order: stroke; stroke: rgba(70, 45, 20, 0.5); stroke-width: 3px; }
+  .bed-detail { display: flex; flex-direction: column; gap: 10px; }
+  .bed-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .bed-form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
+  .bed-form #bed-name { width: 150px; }
+  .bed-form #bed-delete { margin-left: auto; }
+  .small-title { font-size: 0.95rem; margin: 4px 0 0; }
+  .bed-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--mt-bg); }
+  .bed-row.done { opacity: 0.55; }
+  .bed-row .e { font-size: 1.3rem; }
+  .add.flat { box-shadow: none; background: var(--mt-bg); margin: 0; }
+  .chip.as-btn { border: none; font: inherit; font-size: 0.86rem; cursor: pointer; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
 
   /* Planting diary */
   .agenda { display: flex; flex-direction: column; gap: 14px; }
