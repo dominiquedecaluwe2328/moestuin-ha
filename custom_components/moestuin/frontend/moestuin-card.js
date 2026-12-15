@@ -103,6 +103,28 @@ const WEATHER_ICONS = {
   "windy-variant": "mdi:weather-windy-variant",
 };
 
+// Natural, recognisable colours per weather condition.
+const WEATHER_COLORS = {
+  "clear-night": "#5a6ea8",
+  cloudy: "#8f969c",
+  exceptional: "#c0503a",
+  fog: "#a3a8a6",
+  hail: "#7fa7c4",
+  lightning: "#8a6bb8",
+  "lightning-rainy": "#7a64a8",
+  partlycloudy: "#d9a441",
+  pouring: "#3f74a3",
+  rainy: "#5b8aa6",
+  snowy: "#8ec1df",
+  "snowy-rainy": "#78a9c9",
+  sunny: "#e8a317",
+  windy: "#6f9a8d",
+  "windy-variant": "#6f9a8d",
+};
+
+const weatherIcon = (condition, cls = "") =>
+  `<ha-icon class="${cls}" icon="${WEATHER_ICONS[condition] || "mdi:weather-partly-cloudy"}" style="color:${WEATHER_COLORS[condition] || "#d9a441"}"></ha-icon>`;
+
 const KEYS = [
   "garden",
   "crop_database",
@@ -255,10 +277,9 @@ class MoestuinCard extends HTMLElement {
 
     if (weather && weather.state !== "unavailable") {
       const a = weather.attributes;
-      const icon = WEATHER_ICONS[a.condition] || "mdi:weather-partly-cloudy";
       html += `
         <div class="weather" data-more="${esc(a.weather_entity || this._ids.weather_today)}">
-          <ha-icon class="big" icon="${icon}"></ha-icon>
+          ${weatherIcon(a.condition, "big")}
           <div class="now">
             <div class="temp">${round(weather.state)}°</div>
             <div class="muted">↑ ${round(a.high)}°  ↓ ${round(a.low)}°  ·  ${round(a.precipitation)} mm</div>
@@ -269,7 +290,7 @@ class MoestuinCard extends HTMLElement {
             const date = new Date(day.date + "T12:00:00");
             return `<div class="day">
               <div class="muted">${esc(t.days[date.getDay()])}</div>
-              <ha-icon icon="${WEATHER_ICONS[day.condition] || "mdi:weather-partly-cloudy"}"></ha-icon>
+              ${weatherIcon(day.condition)}
               <div>${round(day.temperature)}°</div>
               <div class="muted small">${round(day.templow)}°</div>
               <div class="rain small">${day.precipitation ? round(day.precipitation) + " mm" : ""}</div>
@@ -467,14 +488,14 @@ const STYLES = `
   ha-icon { --mdc-icon-size: 18px; }
 
   .weather { display: flex; align-items: center; gap: 16px; cursor: pointer; }
-  .weather .big { --mdc-icon-size: 56px; color: var(--mt-sun); }
+  .weather .big { --mdc-icon-size: 56px; }
   .temp { font-size: 2.4rem; font-weight: 300; line-height: 1; }
   .forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
   .day {
     background: var(--mt-surface); border: 1px solid var(--mt-line); border-radius: 12px;
     text-align: center; padding: 8px 4px; display: flex; flex-direction: column; gap: 2px; align-items: center;
   }
-  .day ha-icon { --mdc-icon-size: 24px; color: var(--mt-soil); }
+  .day ha-icon { --mdc-icon-size: 26px; }
   .rain { color: var(--mt-sky); min-height: 1em; }
 
   .warnings { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

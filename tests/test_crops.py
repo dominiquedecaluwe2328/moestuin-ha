@@ -6,7 +6,7 @@ from custom_components.moestuin.const import ACTIONS
 from custom_components.moestuin.crops import CropDatabase
 
 VALID = {
-    "kind": {"seed", "bulb", "tuber", "plant"},
+    "kind": {"seed", "bulb", "tuber", "plant", "green_manure"},
     "sun": {"full_sun", "partial_shade"},
     "water": {"low", "medium", "high"},
     "feeding": {"light", "medium", "heavy"},
@@ -51,3 +51,21 @@ def test_for_month(db: CropDatabase) -> None:
 def test_name_falls_back_to_dutch(db: CropDatabase) -> None:
     """An unknown language falls back to Dutch."""
     assert db.get("tomato").name("de") == "Tomaat"
+
+
+# Crop types from the seed and seed-potato ranges of a Belgian garden centre,
+# used as the checklist of what the built-in list must cover.
+REQUIRED = [
+    "Aardbeien", "Ajuin", "Ananaskers", "Andijvie", "Aubergine", "Augurk", "Biet",
+    "Bonen", "Broccoli", "Courgette", "Erwten", "Kolen", "Komkommer", "Mais", "Meloen",
+    "Mosterdzaad", "Paprika", "Pastinaak", "Peper", "Peterselie", "Peulen", "Pompoen",
+    "Postelein", "Prei", "Raap", "Radijs", "Rode biet", "Schorseneer", "Selder", "Sla",
+    "Spinazie", "Tomaten", "Tuinkers", "Venkel", "Witloof", "Wortelen",
+    "Plantaardappelen", "Plantajuin", "Plantsjalot", "Knoflook", "Perupas",
+]
+
+
+@pytest.mark.parametrize("name", REQUIRED)
+def test_required_crop_types_are_known(db: CropDatabase, name: str) -> None:
+    """Every crop type from the seed and seed-potato ranges is in the list."""
+    assert db.find(name) is not None, name
