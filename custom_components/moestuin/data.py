@@ -16,6 +16,7 @@ from .const import CONF_AI_TASK_ENTITY, CONF_LANGUAGE, DEFAULT_LANGUAGE
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .tips import Tips
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -27,6 +28,7 @@ class MoestuinData:
     crops: CropDatabase
     garden: Garden
     weather: WeatherCoordinator
+    tips: Tips
     entry: ConfigEntry
 
     def option(self, key: str, default: object = None) -> object:

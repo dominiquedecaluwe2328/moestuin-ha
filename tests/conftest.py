@@ -29,6 +29,16 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 
 
 @pytest.fixture(autouse=True)
+def fake_frontend(hass: HomeAssistant):
+    """Pretend the frontend is loaded; its package is not installed in tests."""
+    from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
+
+    hass.data[DATA_EXTRA_MODULE_URL] = set()
+    hass.config.components.add("frontend")
+    yield hass.data[DATA_EXTRA_MODULE_URL]
+
+
+@pytest.fixture(autouse=True)
 def no_wikipedia(aioclient_mock):
     """Answer Wikipedia lookups with a photo."""
     aioclient_mock.get(

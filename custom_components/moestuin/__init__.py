@@ -14,7 +14,9 @@ from .const import ATTR_CROP, ATTR_NOTES, ATTR_PLANTED_ON, DOMAIN, SERVICE_ADD_P
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
+from .frontend import async_register_card
 from .garden import Garden
+from .tips import Tips
 from .notifications import async_setup_notifications
 
 PLATFORMS: list[Platform] = [
@@ -36,7 +38,8 @@ ADD_PLANT_SCHEMA = vol.Schema(
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the Moestuin actions."""
+    """Register the Moestuin actions and the dashboard card."""
+    await async_register_card(hass)
 
     async def add_plant(call: ServiceCall) -> ServiceResponse:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -66,10 +69,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Set up Moestuin from a config entry."""
     crops = await hass.async_add_executor_job(CropDatabase.load)
+    tips = await hass.async_add_executor_job(Tips.load)
     garden = Garden(hass)
     await garden.async_load()
     weather = WeatherCoordinator(hass, entry)
-    entry.runtime_data = MoestuinData(crops=crops, garden=garden, weather=weather, entry=entry)
+    entry.runtime_data = MoestuinData(
+        crops=crops, garden=garden, weather=weather, tips=tips, entry=entry
+    )
     # The integration also works without weather, so don't block setup on it.
     await weather.async_refresh()
 

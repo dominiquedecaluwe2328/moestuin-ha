@@ -1,14 +1,19 @@
 {
   "domain": "moestuin",
   "name": "Moestuin",
-  "codeowners": ["@dominiquedecaluwe2328"],
+  "codeowners": [
+    "@dominiquedecaluwe2328"
+  ],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
   "documentation": "https://github.com/dominiquedecaluwe2328/moestuin-ha",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/dominiquedecaluwe2328/moestuin-ha/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

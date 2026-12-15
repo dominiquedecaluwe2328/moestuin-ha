@@ -93,6 +93,8 @@ class GardenPlant:
                 if self.details.get(key)
             },
             "min_temp_c": self.min_temp_c,
+            "spacing_cm": self.details.get("spacing_cm"),
+            "months": {action: self.details.get(action, []) for action in ACTIONS},
         }
 
 

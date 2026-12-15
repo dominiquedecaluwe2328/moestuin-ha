@@ -129,6 +129,9 @@
       },
       "this_month_harvest": {
         "name": "Harvest this month"
+      },
+      "tip": {
+        "name": "Tip of the day"
       }
     },
     "binary_sensor": {
