@@ -54,6 +54,8 @@ type: custom:moestuin-card
 
 Moestuin kan bij gewassen een link "Zaden kopen" tonen. Via sommige van die links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou. Moestuin stuurt geen gegevens over jou of je tuin naar een winkel. Je zet de links uit via **Instellingen → Apparaten & diensten → Moestuin → Configureren**.
 
+Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) stuurt Moestuin de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou, je huis of je tuin verstuurd. Zie [docs/plant-inbox.md](docs/plant-inbox.md).
+
 ## Privacy
 
 Moestuin werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen.

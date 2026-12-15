@@ -15,6 +15,11 @@ CONF_NOTIFY_WATER: Final = "notify_water"
 CONF_NOTIFY_MONTHLY: Final = "notify_monthly"
 CONF_NOTIFY_TIME: Final = "notify_time"
 CONF_SHOP_LINKS: Final = "shop_links"
+CONF_SHARE_PLANTS: Final = "share_new_plants"
+
+# Where shared new plants go (see docs/plant-inbox.md). Empty until the inbox is online;
+# the option to share is only shown when this is set.
+SHARE_URL: Final = ""
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 

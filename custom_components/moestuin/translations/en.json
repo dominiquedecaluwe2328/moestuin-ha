@@ -48,7 +48,8 @@
           "notify_fertilize": "Notify when it is time to feed",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
-          "shop_links": "Show seed shop links"
+          "shop_links": "Show seed shop links",
+          "share_new_plants": "Share new plants for the crop list"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
@@ -56,7 +57,8 @@
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
           "sidebar": "Adds a Moestuin app to the Home Assistant menu.",
-          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you."
+          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you.",
+          "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Moestuin makers, so they can be added in a later version. Nothing about you or your garden is sent."
         }
       }
     }
