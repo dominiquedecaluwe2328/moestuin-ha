@@ -2915,6 +2915,827 @@
    "aliases": [
     "Calendula"
    ]
+  },
+  {
+   "id": "artichoke",
+   "name": {
+    "nl": "Artisjok",
+    "en": "Globe artichoke"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [
+    2,
+    3
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5
+   ],
+   "harvest": [
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -10,
+   "spacing_cm": 90,
+   "days_to_harvest": null,
+   "aliases": []
+  },
+  {
+   "id": "jerusalem_artichoke",
+   "name": {
+    "nl": "Aardpeer",
+    "en": "Jerusalem artichoke"
+   },
+   "kind": "tuber",
+   "family": "asteraceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    3,
+    4
+   ],
+   "harvest": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -20,
+   "spacing_cm": 50,
+   "days_to_harvest": 180,
+   "aliases": [
+    "Topinamboer"
+   ]
+  },
+  {
+   "id": "romanesco",
+   "name": {
+    "nl": "Romanesco",
+    "en": "Romanesco"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    4,
+    5
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -2,
+   "spacing_cm": 60,
+   "days_to_harvest": 110,
+   "aliases": [
+    "Romanesco bloemkool"
+   ]
+  },
+  {
+   "id": "pak_choi",
+   "name": {
+    "nl": "Paksoi",
+    "en": "Pak choi"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    4,
+    5,
+    7,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "sun": "partial_shade",
+   "water": "high",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": 0,
+   "spacing_cm": 25,
+   "days_to_harvest": 45,
+   "aliases": [
+    "Pak choi",
+    "Bok choy"
+   ]
+  },
+  {
+   "id": "pointed_cabbage",
+   "name": {
+    "nl": "Spitskool",
+    "en": "Pointed cabbage"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    2,
+    3
+   ],
+   "sow_outdoors": [
+    4
+   ],
+   "plant_out": [
+    4,
+    5
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -5,
+   "spacing_cm": 45,
+   "days_to_harvest": 90,
+   "aliases": []
+  },
+  {
+   "id": "cavolo_nero",
+   "name": {
+    "nl": "Palmkool",
+    "en": "Cavolo nero"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    4
+   ],
+   "sow_outdoors": [
+    5
+   ],
+   "plant_out": [
+    6,
+    7
+   ],
+   "harvest": [
+    1,
+    2,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -12,
+   "spacing_cm": 50,
+   "days_to_harvest": 120,
+   "aliases": [
+    "Zwarte kool",
+    "Cavolo nero"
+   ]
+  },
+  {
+   "id": "turnip_greens",
+   "name": {
+    "nl": "Raapstelen",
+    "en": "Turnip greens"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 40,
+   "aliases": [
+    "Raapsteel"
+   ]
+  },
+  {
+   "id": "romaine",
+   "name": {
+    "nl": "Bindsla",
+    "en": "Romaine lettuce"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [
+    2,
+    3
+   ],
+   "sow_outdoors": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "plant_out": [
+    4,
+    5
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": 0,
+   "spacing_cm": 30,
+   "days_to_harvest": 70,
+   "aliases": [
+    "Romeinse sla"
+   ]
+  },
+  {
+   "id": "daikon",
+   "name": {
+    "nl": "Rammenas",
+    "en": "Daikon radish"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    7,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "loose",
+   "min_temp_c": -5,
+   "spacing_cm": 15,
+   "days_to_harvest": 60,
+   "aliases": [
+    "Daikon",
+    "Zwarte rammenas"
+   ]
+  },
+  {
+   "id": "hamburg_parsley",
+   "name": {
+    "nl": "Wortelpeterselie",
+    "en": "Hamburg parsley"
+   },
+   "kind": "seed",
+   "family": "apiaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5
+   ],
+   "plant_out": [],
+   "harvest": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "loose",
+   "min_temp_c": -10,
+   "spacing_cm": 10,
+   "days_to_harvest": 180,
+   "aliases": []
+  },
+  {
+   "id": "marrowfat_pea",
+   "name": {
+    "nl": "Kapucijner",
+    "en": "Marrowfat pea"
+   },
+   "kind": "seed",
+   "family": "fabaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5
+   ],
+   "plant_out": [],
+   "harvest": [
+    6,
+    7,
+    8
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -2,
+   "spacing_cm": 5,
+   "days_to_harvest": 90,
+   "aliases": [
+    "Kapucijners",
+    "Grauwe erwt"
+   ]
+  },
+  {
+   "id": "watermelon",
+   "name": {
+    "nl": "Watermeloen",
+    "en": "Watermelon"
+   },
+   "kind": "seed",
+   "family": "cucurbitaceae",
+   "sow_indoors": [
+    4,
+    5
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    6
+   ],
+   "harvest": [
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "high",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": 15,
+   "spacing_cm": 100,
+   "days_to_harvest": 100,
+   "aliases": []
+  },
+  {
+   "id": "mizuna",
+   "name": {
+    "nl": "Mizuna",
+    "en": "Mizuna"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "plant_out": [],
+   "harvest": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "sun": "partial_shade",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 20,
+   "days_to_harvest": 40,
+   "aliases": []
+  },
+  {
+   "id": "horseradish",
+   "name": {
+    "nl": "Mierikswortel",
+    "en": "Horseradish"
+   },
+   "kind": "plant",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    3,
+    4
+   ],
+   "harvest": [
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "loose",
+   "min_temp_c": -20,
+   "spacing_cm": 50,
+   "days_to_harvest": null,
+   "aliases": [
+    "Peperwortel"
+   ]
+  },
+  {
+   "id": "oca",
+   "name": {
+    "nl": "Oca",
+    "en": "Oca"
+   },
+   "kind": "tuber",
+   "family": "oxalidaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5
+   ],
+   "harvest": [
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "loose",
+   "min_temp_c": 0,
+   "spacing_cm": 40,
+   "days_to_harvest": 200,
+   "aliases": [
+    "Nieuw-Zeelandse yam"
+   ]
+  },
+  {
+   "id": "radicchio",
+   "name": {
+    "nl": "Radicchio",
+    "en": "Radicchio"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    6,
+    7
+   ],
+   "plant_out": [],
+   "harvest": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "any",
+   "min_temp_c": -5,
+   "spacing_cm": 30,
+   "days_to_harvest": 90,
+   "aliases": [
+    "Roodlof"
+   ]
+  },
+  {
+   "id": "nz_spinach",
+   "name": {
+    "nl": "Nieuw-Zeelandse spinazie",
+    "en": "New Zealand spinach"
+   },
+   "kind": "seed",
+   "family": "aizoaceae",
+   "sow_indoors": [
+    4
+   ],
+   "sow_outdoors": [
+    5
+   ],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": 5,
+   "spacing_cm": 60,
+   "days_to_harvest": 70,
+   "aliases": []
+  },
+  {
+   "id": "red_onion",
+   "name": {
+    "nl": "Rode ui",
+    "en": "Red onion"
+   },
+   "kind": "bulb",
+   "family": "amaryllidaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    3,
+    4
+   ],
+   "harvest": [
+    7,
+    8
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 120,
+   "aliases": [
+    "Rode ajuin",
+    "Rode plantuien"
+   ]
+  },
+  {
+   "id": "salad_burnet",
+   "name": {
+    "nl": "Pimpernel",
+    "en": "Salad burnet"
+   },
+   "kind": "seed",
+   "family": "rosaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    3,
+    4,
+    5,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "any",
+   "min_temp_c": -20,
+   "spacing_cm": 30,
+   "days_to_harvest": 60,
+   "aliases": [
+    "Kleine pimpernel"
+   ]
+  },
+  {
+   "id": "hyssop",
+   "name": {
+    "nl": "Hysop",
+    "en": "Hyssop"
+   },
+   "kind": "seed",
+   "family": "lamiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -15,
+   "spacing_cm": 40,
+   "days_to_harvest": null,
+   "aliases": [
+    "Hyssop"
+   ]
+  },
+  {
+   "id": "watercress",
+   "name": {
+    "nl": "Waterkers",
+    "en": "Watercress"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "plant_out": [],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sun": "partial_shade",
+   "water": "high",
+   "feeding": "light",
+   "soil": "rich",
+   "min_temp_c": -5,
+   "spacing_cm": 10,
+   "days_to_harvest": 40,
+   "aliases": []
+  },
+  {
+   "id": "shiso",
+   "name": {
+    "nl": "Shiso",
+    "en": "Shiso"
+   },
+   "kind": "seed",
+   "family": "lamiaceae",
+   "sow_indoors": [
+    3,
+    4
+   ],
+   "sow_outdoors": [],
+   "plant_out": [
+    5,
+    6
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": 10,
+   "spacing_cm": 30,
+   "days_to_harvest": 70,
+   "aliases": [
+    "Perilla"
+   ]
+  },
+  {
+   "id": "lemon_verbena",
+   "name": {
+    "nl": "Citroenverbena",
+    "en": "Lemon verbena"
+   },
+   "kind": "plant",
+   "family": "verbenaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    5
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -5,
+   "spacing_cm": 60,
+   "days_to_harvest": null,
+   "aliases": [
+    "Citroenkruid",
+    "Verveine"
+   ]
+  },
+  {
+   "id": "curry_plant",
+   "name": {
+    "nl": "Kerrieplant",
+    "en": "Curry plant"
+   },
+   "kind": "plant",
+   "family": "asteraceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    4,
+    5
+   ],
+   "harvest": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "low",
+   "feeding": "light",
+   "soil": "well_drained",
+   "min_temp_c": -10,
+   "spacing_cm": 40,
+   "days_to_harvest": null,
+   "aliases": [
+    "Kerriekruid"
+   ]
+  },
+  {
+   "id": "wild_garlic",
+   "name": {
+    "nl": "Daslook",
+    "en": "Wild garlic"
+   },
+   "kind": "bulb",
+   "family": "amaryllidaceae",
+   "sow_indoors": [],
+   "sow_outdoors": [],
+   "plant_out": [
+    9,
+    10
+   ],
+   "harvest": [
+    3,
+    4,
+    5
+   ],
+   "sun": "partial_shade",
+   "water": "high",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -20,
+   "spacing_cm": 20,
+   "days_to_harvest": null,
+   "aliases": [
+    "Berenlook"
+   ]
   }
  ]
 }

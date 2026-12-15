@@ -9,7 +9,9 @@
    "garlic",
    "onion",
    "potato",
-   "shallot"
+   "red_onion",
+   "shallot",
+   "wild_garlic"
   ]
  },
  "basil": {
@@ -30,6 +32,7 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "garlic",
    "green_bean",
@@ -37,8 +40,14 @@
    "kohlrabi",
    "lettuce",
    "onion",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
-   "savoy_cabbage"
+   "red_onion",
+   "romaine",
+   "romanesco",
+   "savoy_cabbage",
+   "wild_garlic"
   ],
   "enemies": [
    "runner_bean",
@@ -51,7 +60,8 @@
    "basil",
    "carrot",
    "onion",
-   "oregano"
+   "oregano",
+   "red_onion"
   ],
   "enemies": [
    "fennel"
@@ -61,6 +71,7 @@
   "friends": [
    "lettuce",
    "potato",
+   "romaine",
    "spinach"
   ],
   "enemies": [
@@ -70,8 +81,10 @@
    "leek",
    "onion",
    "onion_seed",
+   "red_onion",
    "shallot",
-   "spring_onion"
+   "spring_onion",
+   "wild_garlic"
   ]
  },
  "broccoli": {
@@ -80,7 +93,9 @@
    "celeriac",
    "celery",
    "dill",
+   "hyssop",
    "lettuce",
+   "romaine",
    "rosemary",
    "sage",
    "spinach",
@@ -98,6 +113,7 @@
    "celery",
    "dill",
    "lettuce",
+   "romaine",
    "sage",
    "spinach",
    "thyme"
@@ -114,10 +130,12 @@
    "celery",
    "dill",
    "green_bean",
+   "hyssop",
    "leaf_celery",
    "lettuce",
    "mint",
    "potato",
+   "romaine",
    "rosemary",
    "sage",
    "spinach",
@@ -134,12 +152,16 @@
    "bell_pepper",
    "chili_pepper",
    "chives",
+   "daikon",
    "leek",
    "lettuce",
+   "marrowfat_pea",
    "onion",
    "onion_seed",
    "pea",
    "radish",
+   "red_onion",
+   "romaine",
    "rosemary",
    "sage",
    "shallot",
@@ -148,6 +170,7 @@
   ],
   "enemies": [
    "dill",
+   "hamburg_parsley",
    "parsnip"
   ]
  },
@@ -158,8 +181,29 @@
    "celery",
    "dill",
    "lettuce",
+   "romaine",
    "sage",
    "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "cavolo_nero": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "mint",
+   "potato",
+   "romaine",
+   "sage",
+   "spinach",
+   "swiss_chard",
    "thyme"
   ],
   "enemies": [
@@ -173,19 +217,24 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "cucumber",
    "green_bean",
    "kale",
    "kohlrabi",
    "leek",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romanesco",
    "savoy_cabbage",
    "tomato"
   ],
   "enemies": [
    "lettuce",
-   "potato"
+   "potato",
+   "romaine"
   ]
  },
  "celery": {
@@ -194,26 +243,33 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "cucumber",
    "green_bean",
    "kale",
    "kohlrabi",
    "leek",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romanesco",
    "savoy_cabbage",
    "tomato"
   ],
   "enemies": [
    "lettuce",
    "potato",
+   "romaine",
    "sweet_corn"
   ]
  },
  "chervil": {
   "friends": [
+   "daikon",
    "lettuce",
-   "radish"
+   "radish",
+   "romaine"
   ],
   "enemies": []
  },
@@ -222,7 +278,8 @@
    "basil",
    "carrot",
    "onion",
-   "oregano"
+   "oregano",
+   "red_onion"
   ],
   "enemies": [
    "fennel"
@@ -235,6 +292,7 @@
    "celery",
    "dill",
    "lettuce",
+   "romaine",
    "sage",
    "spinach",
    "thyme"
@@ -248,12 +306,14 @@
   "friends": [
    "carrot",
    "lettuce",
+   "romaine",
    "strawberry",
    "tomato"
   ],
   "enemies": [
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
@@ -273,6 +333,8 @@
    "green_bean",
    "lettuce",
    "onion",
+   "red_onion",
+   "romaine",
    "runner_bean",
    "sweet_corn"
   ],
@@ -282,8 +344,10 @@
  },
  "cress": {
   "friends": [
+   "daikon",
    "lettuce",
-   "radish"
+   "radish",
+   "romaine"
   ],
   "enemies": []
  },
@@ -292,13 +356,17 @@
    "basil",
    "celeriac",
    "celery",
+   "daikon",
    "dill",
    "fennel",
    "green_bean",
    "lettuce",
+   "marrowfat_pea",
    "onion",
    "pea",
    "radish",
+   "red_onion",
+   "romaine",
    "snow_pea",
    "sweet_corn"
   ],
@@ -308,12 +376,33 @@
    "tomato"
   ]
  },
+ "daikon": {
+  "friends": [
+   "carrot",
+   "chervil",
+   "cress",
+   "cucumber",
+   "hamburg_parsley",
+   "lettuce",
+   "marrowfat_pea",
+   "parsley",
+   "parsnip",
+   "pea",
+   "romaine",
+   "snow_pea",
+   "spinach"
+  ],
+  "enemies": [
+   "mustard"
+  ]
+ },
  "dill": {
   "friends": [
    "broccoli",
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "courgette",
    "cucumber",
@@ -321,7 +410,11 @@
    "kale",
    "kohlrabi",
    "lettuce",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romaine",
+   "romanesco",
    "savoy_cabbage"
   ],
   "enemies": [
@@ -352,7 +445,9 @@
    "cucumber",
    "endive",
    "leek",
-   "lettuce"
+   "lettuce",
+   "radicchio",
+   "romaine"
   ],
   "enemies": [
    "bell_pepper",
@@ -370,6 +465,7 @@
  "garlic": {
   "friends": [
    "beetroot",
+   "hamburg_parsley",
    "parsnip",
    "strawberry",
    "tomato"
@@ -378,6 +474,7 @@
    "asparagus",
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
@@ -388,8 +485,11 @@
    "dill",
    "green_bean",
    "lettuce",
+   "marrowfat_pea",
    "onion",
    "pea",
+   "red_onion",
+   "romaine",
    "sweet_corn"
   ],
   "enemies": [
@@ -406,6 +506,7 @@
    "cucumber",
    "eggplant",
    "gherkin",
+   "pointed_cabbage",
    "potato",
    "pumpkin",
    "savoy_cabbage",
@@ -419,8 +520,10 @@
    "leek",
    "onion",
    "onion_seed",
+   "red_onion",
    "shallot",
-   "spring_onion"
+   "spring_onion",
+   "wild_garlic"
   ]
  },
  "ground_cherry": {
@@ -431,15 +534,53 @@
    "potato"
   ]
  },
+ "hamburg_parsley": {
+  "friends": [
+   "daikon",
+   "garlic",
+   "onion",
+   "radish",
+   "red_onion",
+   "wild_garlic"
+  ],
+  "enemies": [
+   "carrot"
+  ]
+ },
+ "horseradish": {
+  "friends": [
+   "potato"
+  ],
+  "enemies": []
+ },
+ "hyssop": {
+  "friends": [
+   "broccoli",
+   "cabbage",
+   "kale"
+  ],
+  "enemies": [
+   "radish"
+  ]
+ },
+ "jerusalem_artichoke": {
+  "friends": [],
+  "enemies": [
+   "potato",
+   "tomato"
+  ]
+ },
  "kale": {
   "friends": [
    "beetroot",
    "celeriac",
    "celery",
    "dill",
+   "hyssop",
    "lettuce",
    "mint",
    "potato",
+   "romaine",
    "sage",
    "spinach",
    "swiss_chard",
@@ -457,6 +598,7 @@
    "celery",
    "dill",
    "lettuce",
+   "romaine",
    "sage",
    "spinach",
    "thyme"
@@ -471,7 +613,8 @@
  "lambs_lettuce": {
   "friends": [
    "leek",
-   "onion"
+   "onion",
+   "red_onion"
   ],
   "enemies": []
  },
@@ -479,6 +622,7 @@
   "friends": [
    "cabbage",
    "leek",
+   "pointed_cabbage",
    "tomato"
   ],
   "enemies": []
@@ -493,6 +637,8 @@
    "lambs_lettuce",
    "leaf_celery",
    "lettuce",
+   "radicchio",
+   "romaine",
    "salsify",
    "strawberry",
    "tomato"
@@ -500,6 +646,7 @@
   "enemies": [
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
@@ -514,29 +661,37 @@
    "cabbage",
    "carrot",
    "cauliflower",
+   "cavolo_nero",
    "chervil",
    "chinese_cabbage",
    "chives",
    "courgette",
    "cress",
    "cucumber",
+   "daikon",
    "dill",
    "fennel",
    "gherkin",
    "kale",
    "kohlrabi",
    "leek",
+   "marrowfat_pea",
    "melon",
    "onion",
+   "pak_choi",
    "pea",
+   "pointed_cabbage",
    "radish",
    "red_cabbage",
+   "red_onion",
+   "romanesco",
    "salsify",
    "savoy_cabbage",
    "snow_pea",
    "strawberry",
    "swiss_chard",
-   "tomato"
+   "tomato",
+   "watermelon"
   ],
   "enemies": [
    "celeriac",
@@ -544,9 +699,37 @@
    "parsley"
   ]
  },
+ "marrowfat_pea": {
+  "friends": [
+   "carrot",
+   "cucumber",
+   "daikon",
+   "gherkin",
+   "lettuce",
+   "radish",
+   "romaine",
+   "spinach",
+   "sweet_corn",
+   "turnip",
+   "turnip_greens"
+  ],
+  "enemies": [
+   "chives",
+   "garlic",
+   "leek",
+   "onion",
+   "onion_seed",
+   "red_onion",
+   "shallot",
+   "spring_onion",
+   "tomato",
+   "wild_garlic"
+  ]
+ },
  "melon": {
   "friends": [
    "lettuce",
+   "romaine",
    "sweet_corn"
   ],
   "enemies": [
@@ -556,7 +739,9 @@
  "mint": {
   "friends": [
    "cabbage",
-   "kale"
+   "cavolo_nero",
+   "kale",
+   "pointed_cabbage"
   ],
   "enemies": [
    "parsley"
@@ -569,14 +754,27 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
+   "daikon",
    "kale",
    "kohlrabi",
+   "pak_choi",
+   "pointed_cabbage",
    "radish",
    "red_cabbage",
+   "romanesco",
    "savoy_cabbage",
-   "turnip"
+   "turnip",
+   "turnip_greens"
   ]
+ },
+ "nz_spinach": {
+  "friends": [
+   "sweet_corn",
+   "tomato"
+  ],
+  "enemies": []
  },
  "onion": {
   "friends": [
@@ -587,9 +785,11 @@
    "courgette",
    "cucumber",
    "gherkin",
+   "hamburg_parsley",
    "lambs_lettuce",
    "lettuce",
    "parsnip",
+   "romaine",
    "strawberry",
    "swiss_chard",
    "tomato"
@@ -598,6 +798,7 @@
    "asparagus",
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "sage",
@@ -611,6 +812,7 @@
   "enemies": [
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
@@ -624,22 +826,44 @@
   ],
   "enemies": []
  },
+ "pak_choi": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "romaine",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
  "parsley": {
   "friends": [
    "asparagus",
+   "daikon",
    "radish",
    "tomato"
   ],
   "enemies": [
    "lettuce",
-   "mint"
+   "mint",
+   "romaine"
   ]
  },
  "parsnip": {
   "friends": [
+   "daikon",
    "garlic",
    "onion",
-   "radish"
+   "radish",
+   "red_onion",
+   "wild_garlic"
   ],
   "enemies": [
    "carrot"
@@ -649,12 +873,15 @@
   "friends": [
    "carrot",
    "cucumber",
+   "daikon",
    "gherkin",
    "lettuce",
    "radish",
+   "romaine",
    "spinach",
    "sweet_corn",
-   "turnip"
+   "turnip",
+   "turnip_greens"
   ],
   "enemies": [
    "chives",
@@ -662,17 +889,45 @@
    "leek",
    "onion",
    "onion_seed",
+   "red_onion",
    "shallot",
    "spring_onion",
-   "tomato"
+   "tomato",
+   "wild_garlic"
+  ]
+ },
+ "pointed_cabbage": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "green_bean",
+   "leaf_celery",
+   "lettuce",
+   "mint",
+   "potato",
+   "romaine",
+   "rosemary",
+   "sage",
+   "spinach",
+   "swiss_chard",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
   ]
  },
  "potato": {
   "friends": [
    "broad_bean",
    "cabbage",
+   "cavolo_nero",
    "green_bean",
+   "horseradish",
    "kale",
+   "pointed_cabbage",
    "spinach",
    "sweet_corn"
   ],
@@ -685,9 +940,11 @@
    "eggplant",
    "gherkin",
    "ground_cherry",
+   "jerusalem_artichoke",
    "melon",
    "pumpkin",
-   "tomato"
+   "tomato",
+   "watermelon"
   ]
  },
  "pumpkin": {
@@ -700,20 +957,31 @@
    "potato"
   ]
  },
+ "radicchio": {
+  "friends": [
+   "fennel",
+   "leek"
+  ],
+  "enemies": []
+ },
  "radish": {
   "friends": [
    "carrot",
    "chervil",
    "cress",
    "cucumber",
+   "hamburg_parsley",
    "lettuce",
+   "marrowfat_pea",
    "parsley",
    "parsnip",
    "pea",
+   "romaine",
    "snow_pea",
    "spinach"
   ],
   "enemies": [
+   "hyssop",
    "mustard"
   ]
  },
@@ -724,6 +992,100 @@
    "celery",
    "dill",
    "lettuce",
+   "romaine",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
+  ]
+ },
+ "red_onion": {
+  "friends": [
+   "beetroot",
+   "bell_pepper",
+   "carrot",
+   "chili_pepper",
+   "courgette",
+   "cucumber",
+   "gherkin",
+   "hamburg_parsley",
+   "lambs_lettuce",
+   "lettuce",
+   "parsnip",
+   "romaine",
+   "strawberry",
+   "swiss_chard",
+   "tomato"
+  ],
+  "enemies": [
+   "asparagus",
+   "broad_bean",
+   "green_bean",
+   "marrowfat_pea",
+   "pea",
+   "runner_bean",
+   "sage",
+   "snow_pea"
+  ]
+ },
+ "romaine": {
+  "friends": [
+   "beetroot",
+   "broad_bean",
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "carrot",
+   "cauliflower",
+   "cavolo_nero",
+   "chervil",
+   "chinese_cabbage",
+   "chives",
+   "courgette",
+   "cress",
+   "cucumber",
+   "daikon",
+   "dill",
+   "fennel",
+   "gherkin",
+   "kale",
+   "kohlrabi",
+   "leek",
+   "marrowfat_pea",
+   "melon",
+   "onion",
+   "pak_choi",
+   "pea",
+   "pointed_cabbage",
+   "radish",
+   "red_cabbage",
+   "red_onion",
+   "romanesco",
+   "salsify",
+   "savoy_cabbage",
+   "snow_pea",
+   "strawberry",
+   "swiss_chard",
+   "tomato",
+   "watermelon"
+  ],
+  "enemies": [
+   "celeriac",
+   "celery",
+   "parsley"
+  ]
+ },
+ "romanesco": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "lettuce",
+   "romaine",
    "sage",
    "spinach",
    "thyme"
@@ -738,6 +1100,7 @@
    "broccoli",
    "cabbage",
    "carrot",
+   "pointed_cabbage",
    "sage"
   ],
   "enemies": []
@@ -756,8 +1119,10 @@
    "leek",
    "onion",
    "onion_seed",
+   "red_onion",
    "shallot",
-   "spring_onion"
+   "spring_onion",
+   "wild_garlic"
   ]
  },
  "sage": {
@@ -767,22 +1132,36 @@
    "cabbage",
    "carrot",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "kale",
    "kohlrabi",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romanesco",
    "rosemary",
+   "salad_burnet",
    "savoy_cabbage"
   ],
   "enemies": [
    "cucumber",
-   "onion"
+   "onion",
+   "red_onion"
   ]
+ },
+ "salad_burnet": {
+  "friends": [
+   "sage",
+   "thyme"
+  ],
+  "enemies": []
  },
  "salsify": {
   "friends": [
    "leek",
-   "lettuce"
+   "lettuce",
+   "romaine"
   ],
   "enemies": []
  },
@@ -794,6 +1173,7 @@
    "dill",
    "green_bean",
    "lettuce",
+   "romaine",
    "sage",
    "spinach",
    "thyme"
@@ -811,17 +1191,26 @@
    "asparagus",
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
   ]
  },
+ "shiso": {
+  "friends": [
+   "tomato"
+  ],
+  "enemies": []
+ },
  "snow_pea": {
   "friends": [
    "carrot",
    "cucumber",
+   "daikon",
    "lettuce",
    "radish",
+   "romaine",
    "sweet_corn"
   ],
   "enemies": [
@@ -830,8 +1219,10 @@
    "leek",
    "onion",
    "onion_seed",
+   "red_onion",
    "shallot",
-   "spring_onion"
+   "spring_onion",
+   "wild_garlic"
   ]
  },
  "spinach": {
@@ -841,15 +1232,21 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "coriander",
+   "daikon",
    "eggplant",
    "kale",
    "kohlrabi",
+   "marrowfat_pea",
+   "pak_choi",
    "pea",
+   "pointed_cabbage",
    "potato",
    "radish",
    "red_cabbage",
+   "romanesco",
    "savoy_cabbage",
    "strawberry",
    "tomato"
@@ -864,6 +1261,7 @@
   "enemies": [
    "broad_bean",
    "green_bean",
+   "marrowfat_pea",
    "pea",
    "runner_bean",
    "snow_pea"
@@ -877,18 +1275,25 @@
    "leek",
    "lettuce",
    "onion",
+   "red_onion",
+   "romaine",
    "spinach",
-   "thyme"
+   "thyme",
+   "wild_garlic"
   ],
   "enemies": [
    "broccoli",
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "kale",
    "kohlrabi",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romanesco",
    "savoy_cabbage"
   ]
  },
@@ -904,13 +1309,16 @@
    "cucumber",
    "gherkin",
    "green_bean",
+   "marrowfat_pea",
    "melon",
+   "nz_spinach",
    "pea",
    "potato",
    "pumpkin",
    "runner_bean",
    "snow_pea",
-   "summer_purslane"
+   "summer_purslane",
+   "watermelon"
   ],
   "enemies": [
    "celery"
@@ -919,9 +1327,13 @@
  "swiss_chard": {
   "friends": [
    "cabbage",
+   "cavolo_nero",
    "kale",
    "lettuce",
-   "onion"
+   "onion",
+   "pointed_cabbage",
+   "red_onion",
+   "romaine"
   ],
   "enemies": [
    "beetroot",
@@ -934,10 +1346,15 @@
    "brussels_sprouts",
    "cabbage",
    "cauliflower",
+   "cavolo_nero",
    "chinese_cabbage",
    "kale",
    "kohlrabi",
+   "pak_choi",
+   "pointed_cabbage",
    "red_cabbage",
+   "romanesco",
+   "salad_burnet",
    "savoy_cabbage",
    "strawberry",
    "tomato"
@@ -956,26 +1373,71 @@
    "leaf_celery",
    "leek",
    "lettuce",
+   "nz_spinach",
    "onion",
    "oregano",
    "parsley",
+   "red_onion",
+   "romaine",
+   "shiso",
    "spinach",
-   "thyme"
+   "thyme",
+   "wild_garlic"
   ],
   "enemies": [
    "cucumber",
    "fennel",
+   "jerusalem_artichoke",
    "kohlrabi",
+   "marrowfat_pea",
    "pea",
    "potato"
   ]
  },
  "turnip": {
   "friends": [
+   "marrowfat_pea",
    "pea"
   ],
   "enemies": [
    "mustard"
+  ]
+ },
+ "turnip_greens": {
+  "friends": [
+   "marrowfat_pea",
+   "pea"
+  ],
+  "enemies": [
+   "mustard"
+  ]
+ },
+ "watermelon": {
+  "friends": [
+   "lettuce",
+   "romaine",
+   "sweet_corn"
+  ],
+  "enemies": [
+   "potato"
+  ]
+ },
+ "wild_garlic": {
+  "friends": [
+   "beetroot",
+   "hamburg_parsley",
+   "parsnip",
+   "strawberry",
+   "tomato"
+  ],
+  "enemies": [
+   "asparagus",
+   "broad_bean",
+   "green_bean",
+   "marrowfat_pea",
+   "pea",
+   "runner_bean",
+   "snow_pea"
   ]
  }
 }

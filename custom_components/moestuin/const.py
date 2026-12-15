@@ -51,6 +51,7 @@ LOG_SET_OUT: Final = "set_out"  # potatoes, onion sets, garlic ("poten")
 LOG_FERTILIZE: Final = "fertilize"
 LOG_WATER: Final = "water"
 LOG_PROBLEM: Final = "problem"
+LOG_PHOTO: Final = "photo"  # just a picture of the plant
 LOG_ACTIONS: Final = [
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
@@ -59,6 +60,7 @@ LOG_ACTIONS: Final = [
     LOG_FERTILIZE,
     LOG_WATER,
     LOG_PROBLEM,
+    LOG_PHOTO,
     ACTION_HARVEST,
 ]
 # Actions after which a plant is in the ground and can be fed.

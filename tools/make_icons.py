@@ -1142,5 +1142,295 @@ def main() -> None:
     print(f"{len(ICONS)} icons written to {OUT}")
 
 
+
+# ---------------------------------------------------------------- more vegetables and herbs (v0.14)
+def artichoke():
+    out = stem("M32 62 L32 50", "#7a9a6a", 3.4)
+    out += lobed(32, 58, 20, 5, -165, "#8aa88a", lobes=4, depth=0.4) + lobed(32, 58, 20, 5, -15, "#8aa88a", lobes=4, depth=0.4)
+    out += ell(32, 32, 18, 20, "#7fa07a")
+    rows = ((46, (-12, -4, 4, 12)), (38, (-14, -7, 0, 7, 14)), (30, (-12, -4, 4, 12)), (22, (-8, 0, 8)), (15, (-4, 4)))
+    for y, xs in rows:
+        for dx in xs:
+            x = 32 + dx
+            c = "#93b48a" if (y // 8) % 2 else "#86a87e"
+            out += path(f"M{x - 4.5} {y + 3} Q{x - 4} {y - 5} {x} {y - 7} Q{x + 4} {y - 5} {x + 4.5} {y + 3} Q{x} {y + 1} {x - 4.5} {y + 3}Z", c, w=1.1)
+            out += path(f"M{x - 1.6} {y - 4.5} Q{x} {y - 7.5} {x + 1.6} {y - 4.5} Q{x} {y - 3.5} {x - 1.6} {y - 4.5}Z", "#8a4a8a", "none")
+    return out
+
+
+def jerusalem_artichoke():
+    def tuber(cx, cy, rot, fill):
+        t = ell(cx, cy, 11, 7, fill, rot=rot)
+        for dx, dy, r in ((-9, -3, 4), (8, 4, 4.5), (3, -6, 3.5), (-4, 6, 3)):
+            a = math.radians(rot)
+            x, y = cx + dx * math.cos(a) - dy * math.sin(a), cy + dx * math.sin(a) + dy * math.cos(a)
+            t += circ(x, y, r, fill)
+        t += line(f"M{cx - 6} {cy} q3 -1 6 0 M{cx} {cy + 3} q3 -1 6 0", dark(fill, 0.75), 0.9)
+        return t
+
+    out = stem("M48 30 L48 8", "#6a8a3a", 2) + flower(48, 8, 9, 12, "#f6c83a", "#8a5a2a", petal_w=0.3)
+    out += round_leaf(48, 24, 10, 4, -150, LEAF, vein=False)
+    return out + tuber(22, 46, 20, "#d9a88a") + tuber(40, 50, -15, "#e4b898")
+
+
+def romanesco():
+    out = leaf(30, 54, 24, 8, -165, "#5a9a45") + leaf(34, 54, 24, 8, -15, "#5a9a45")
+
+    def cone(x, y, s):
+        return path(f"M{n(x)} {n(y - s)} L{n(x + s * 0.8)} {n(y + s * 0.4)} L{n(x - s * 0.8)} {n(y + s * 0.4)}Z", "#a8d45a", w=1)
+
+    out += path("M14 52 L32 10 L50 52Z", "#9cca4f")
+    for x, y, s in ((24, 44, 6), (32, 46, 6), (40, 44, 6), (28, 34, 5.5), (36, 34, 5.5), (32, 24, 5), (20, 50, 4), (44, 50, 4), (32, 15, 4)):
+        out += cone(x, y, s)
+    return out
+
+
+def pak_choi():
+    out = ""
+    for a, c in ((-125, "#3f8a3a"), (-55, "#3f8a3a"), (-105, "#4f9a3f"), (-75, "#4f9a3f"), (-90, "#5aa848")):
+        rad = math.radians(a)
+        x, y = 32 + 26 * math.cos(rad), 60 + 26 * math.sin(rad)
+        out += line(f"M32 60 L{n(x)} {n(y)}", "#c8d8a8", 7) + line(f"M32 60 L{n(x)} {n(y)}", "#f2f6e6", 5)
+        out += round_leaf(x, y, 18, 9, a, c, vein="#e6f0d0")
+    return out
+
+
+def pointed_cabbage():
+    return (
+        leaf(30, 56, 22, 8, -160, "#6fa64f") + leaf(34, 56, 22, 8, -20, "#6fa64f")
+        + path("M18 52 Q14 30 32 6 Q50 30 46 52 Q32 60 18 52Z", "#b9db82")
+        + path("M24 54 Q20 32 32 10 Q36 36 34 56Z", "#a6cf70", w=1.2)
+        + line("M32 12 Q30 34 32 56 M38 20 Q42 36 40 52", "#88b35a", 1.1)
+        + shine(26, 30, 2.5, 7, 10, 0.35)
+    )
+
+
+def cavolo_nero():
+    out = ""
+    for a, h in ((-110, 46), (-90, 52), (-70, 46)):
+        rad = math.radians(a)
+        body = path(f"M0 0 Q{h * 0.5} -8 {h} 0 Q{h * 0.5} 8 0 0Z", "#2f4f3f") + line(f"M0 0 L{h * 0.9} 0", "#7a9a7a", 1.2)
+        for k in range(4, int(h) - 4, 5):
+            body += dot(k, -2.5, 1, "#4a6f5a") + dot(k + 2, 2.5, 1, "#4a6f5a")
+        out += group(body, f"translate(32 60) rotate({a})")
+    return out
+
+
+def turnip_greens():
+    out = ""
+    for a in (-125, -105, -90, -75, -55):
+        out += lobed(32, 58, 34, 8, a, "#7cc04f", lobes=4, depth=0.55)
+    out += path("M27 52 L37 52 L36 57 L28 57Z", "#c99a5c")
+    return out
+
+
+def romaine():
+    return (
+        path("M22 60 Q12 30 24 6 Q30 20 30 60Z", "#5aa043")
+        + path("M42 60 Q52 30 40 6 Q34 20 34 60Z", "#5aa043")
+        + path("M24 60 Q18 28 32 4 Q46 28 40 60Z", "#8cc85a")
+        + line("M32 8 L32 60 M32 30 L26 22 M32 40 L38 32 M32 50 L26 42", "#e6f2c8", 1.4)
+        + shine(27, 22, 2, 6, 10, 0.35)
+    )
+
+
+def daikon():
+    out = ""
+    for a in (-115, -90, -65):
+        out += lobed(32, 22, 18, 5, a, "#4f9a3c", lobes=4, depth=0.4, vein=False)
+    out += path("M24 22 Q32 18 40 22 Q41 46 34 60 Q32 63 30 60 Q23 46 24 22Z", "#f6f4ec", "#bdb5a0")
+    out += path("M24 22 Q32 18 40 22 L40 27 Q32 24 24 27Z", "#d9ecb0", "#a8bf7a", 1)
+    out += line("M27 36 L30 36 M34 44 L37 44 M29 50 L31 50", "#d8d0c0", 1)
+    return out
+
+
+def hamburg_parsley():
+    out = ""
+    for x2, a in ((22, -110), (32, -90), (42, -70)):
+        out += line(f"M32 22 L{x2} 10", "#5a9a3a", 1.6)
+        out += lobed(x2, 10, 10, 5, a - 30, "#2f7a3a", lobes=3, depth=0.5, vein=False) + lobed(x2, 10, 10, 5, a + 30, "#2f7a3a", lobes=3, depth=0.5, vein=False)
+    out += path("M23 22 Q32 18 41 22 L34 56 Q32 60 30 56Z", "#f1e6c2", "#b89b5c")
+    out += line("M27 30 L30 30 M34 38 L37 38 M29 46 L31 46", "#c9b17a", 1.1)
+    return out
+
+
+def marrowfat_pea():
+    d = "M8 30 C16 18 48 16 58 24 C50 38 18 42 8 30Z"
+    out = path(d, "#7a4a8a")
+    for i, x in enumerate((17, 25, 33, 41, 49)):
+        out += circ(x, 28 - (i - 2) * 0.6, 4.2, "#b8a46a", "#7a6a3a", 1.2)
+    out += path("M8 30 C18 44 48 44 58 24 C50 50 14 48 8 30Z", "#6a3a7a")
+    out += stem("M8 30 Q4 26 6 20", "#5a8a3a", 2)
+    out += "".join(ell(48 + 4 * math.cos(math.radians(a)), 50 + 4 * math.sin(math.radians(a)), 3.4, 2.6, "#c87ad8", rot=a) for a in (0, 120, 240))
+    return group(out, "translate(0 4)")
+
+
+def watermelon():
+    out = circ(26, 30, 20, "#3f8a3a")
+    for d in ("M14 14 Q10 30 14 46", "M22 10 Q18 30 22 50", "M32 10 Q36 30 32 50", "M40 16 Q44 30 40 44"):
+        out += line(d, "#8cc85a", 2.4)
+    wedge = path("M30 42 L62 42 Q58 62 46 62 Q34 60 30 42Z", "#3f8a3a")
+    wedge += path("M32 42 L60 42 Q57 59 46 59 Q36 58 32 42Z", "#f4f4d8", "none")
+    wedge += path("M34 42 L58 42 Q55 56 46 56 Q37 55 34 42Z", "#ea4a52", "none")
+    for x, y in ((40, 46), (46, 49), (52, 46), (44, 52), (50, 52)):
+        wedge += ell(x, y, 0.9, 1.5, "#2a2420", "none")
+    return out + wedge
+
+
+def mizuna():
+    out = ""
+    for a in (-130, -110, -90, -70, -50):
+        out += line(f"M32 60 L{n(32 + 40 * math.cos(math.radians(a)))} {n(60 + 40 * math.sin(math.radians(a)))}", "#e8f0d8", 1.6)
+        out += lobed(32, 60, 42, 7, a, "#4a9a3a", lobes=9, depth=0.15, vein="#f2f6e6")
+    return out
+
+
+def horseradish():
+    out = leaf(30, 30, 30, 7, -110, "#5a9a45") + leaf(34, 30, 30, 7, -70, "#4a8a3a")
+    out += path("M22 30 Q32 24 42 30 Q44 46 36 60 Q32 63 28 60 Q20 46 22 30Z", "#d6bf8f", "#9a7a4a")
+    out += line("M26 38 L30 38 M33 44 L37 44 M27 50 L30 50 M24 34 L20 40 M40 36 L45 41", "#a8884f", 1.1)
+    out += ell(50, 54, 9, 4, "#f6f0dc", "#c8b88a")
+    for x in (45, 48, 51, 54):
+        out += line(f"M{x} 52 l1 3", "#d8ccaa", 0.8)
+    return out
+
+
+def oca():
+    out = ""
+    for a in (-130, -90, -50):
+        x, y = 32 + 20 * math.cos(math.radians(a)), 34 + 20 * math.sin(math.radians(a))
+        out += line(f"M32 34 L{n(x)} {n(y)}", "#9a5a4a", 1.6)
+        for b in (-90, 30, 150):
+            out += group(path("M0 0 C2 -2 7 -8 4 -10 C2 -11 0 -9 0 -8 C0 -9 -2 -11 -4 -10 C-7 -8 -2 -2 0 0Z", "#7cbf4f", w=1), f"translate({n(x)} {n(y)}) rotate({b + 90})")
+    for cx, cy, rot, c in ((18, 50, 20, "#e86a6a"), (33, 54, -10, "#f2c23a"), (47, 49, 30, "#e88a6a")):
+        t = ""
+        for k in range(4):
+            t += ell(cx - 6 + k * 4, cy, 3.2, 4.2 - abs(k - 1.5) * 0.4, c, w=1)
+        out += group(t, f"rotate({rot} {cx} {cy})")
+    return out
+
+
+def radicchio():
+    out = wavy(32, 38, 21, 1.4, 7, "#5aa043")
+    out += circ(32, 37, 16, "#9a2a4a") + shine(26, 30, 3, 2, -30, 0.3)
+    out += line("M32 22 Q26 32 28 52 M32 22 Q38 32 36 52 M18 36 Q26 34 30 38 M46 36 Q38 34 34 38", "#f4e8ec", 1.5)
+    return out
+
+
+def nz_spinach():
+    out = ""
+    for x2, y2 in ((16, 14), (32, 8), (48, 14)):
+        out += line(f"M32 60 Q{(32 + x2) / 2} 36 {x2} {y2}", "#7a9a3a", 2)
+        for t, side in ((0.35, -1), (0.55, 1), (0.75, -1), (0.95, 1)):
+            x, y = 32 + (x2 - 32) * t, 60 + (y2 - 60) * t
+            a = -90 + side * 55
+            out += group(path("M0 0 L4 -6 L13 0 L4 6Z", "#5aa848", w=1.2) + line("M0 0 L10 0", "#3f7a30", 0.8), f"translate({n(x)} {n(y)}) rotate({a})")
+    out += dot(24, 38, 1.6, "#f2c23a") + dot(41, 30, 1.6, "#f2c23a")
+    return out
+
+
+def red_onion():
+    out = line("M31 22 Q28 12 22 4", "#5aa045", 2.6) + line("M33 22 Q36 12 42 6", "#6fae5a", 2.6)
+    out += roots(32, 55, "#b59466", 5, 4)
+    out += onion_shape(32, 40, 15, 15, "#8e2a5a", neck=1.2) + shine(25, 37, 2.5, 5, 20, 0.35)
+    out += line("M24 34 Q22 42 26 52 M40 34 Q42 42 38 52", "#c87aa0", 1)
+    return out
+
+
+def salad_burnet():
+    out = ""
+    for x2, y2 in ((16, 18), (48, 18)):
+        out += line(f"M32 60 Q{(32 + x2) / 2} 40 {x2} {y2}", "#7a8a4a", 1.6)
+        for t in (0.35, 0.55, 0.75, 0.95):
+            x, y = 32 + (x2 - 32) * t, 60 + (y2 - 60) * t
+            out += wavy(x - 3.6, y, 2.8, 0.5, 6, "#6aa64a") + wavy(x + 3.6, y, 2.8, 0.5, 6, "#6aa64a")
+    out += line("M32 60 L32 14", "#7a8a4a", 1.4)
+    for x, y in ((32, 12), (24, 20), (40, 20)):
+        out += circ(x, y, 3.4, "#b83a4a", "#7a2030", 1)
+        out += dot(x - 1, y - 1, 0.7, "#e87a8a") + dot(x + 1, y + 1, 0.7, "#e87a8a")
+    return out
+
+
+def hyssop():
+    out = ""
+    for x0, x1, y1 in ((26, 18, 8), (32, 32, 4), (38, 46, 8)):
+        out += line(f"M{x0} 60 L{x1} {y1 + 16}", "#5a7a3a", 1.6)
+        for k in range(5):
+            y = y1 + 2 + k * 3.4
+            out += path(f"M{x1} {n(y)} q4 -2 6 -4 q-1 4 -6 4Z", "#3a5ad0", w=0.8) + path(f"M{x1} {n(y + 1.6)} q-4 -2 -6 -4 q1 4 6 4Z", "#4a6ae0", w=0.8)
+        for t in (0.25, 0.55):
+            x, y = x0 + (x1 - x0) * t, 60 - (60 - y1 - 16) * t
+            out += leaf(x, y, 8, 1.6, -160, "#4a8a3a", vein=False, w=1) + leaf(x, y, 8, 1.6, -20, "#4a8a3a", vein=False, w=1)
+    return out
+
+
+def watercress():
+    out = path("M4 50 Q16 46 32 50 Q48 54 60 50 L60 62 L4 62Z", "#a8d0e8", "#6a9ac0")
+    out += line("M10 56 q4 -2 8 0 M36 57 q4 -2 8 0", "#e8f4fa", 1.2)
+    for x0, x2, y2 in ((24, 14, 16), (32, 32, 8), (40, 50, 16)):
+        out += line(f"M{x0} 52 Q{(x0 + x2) / 2} 34 {x2} {y2}", "#6a9a3a", 1.6)
+        for t in (0.35, 0.6, 0.85):
+            x, y = x0 + (x2 - x0) * t, 52 + (y2 - 52) * t
+            out += circ(x - 3.5, y, 2.8, "#3f8a3a", w=1) + circ(x + 3.5, y, 2.8, "#3f8a3a", w=1)
+        out += circ(x2, y2 - 2, 3.6, "#4a9a3f", w=1)
+    return out
+
+
+def shiso():
+    c = "#8a2a4a"
+    out = stem("M32 60 L32 16", "#6a2a3a", 2.2)
+    out += lobed(32, 50, 22, 10, -160, c, lobes=7, depth=0.88, vein="#c8608a") + lobed(32, 50, 22, 10, -20, c, lobes=7, depth=0.88, vein="#c8608a")
+    out += lobed(32, 32, 17, 8, -150, "#9a3a5a", lobes=6, depth=0.88, vein="#c8608a") + lobed(32, 32, 17, 8, -30, "#9a3a5a", lobes=6, depth=0.88, vein="#c8608a")
+    out += lobed(32, 18, 11, 5, -120, "#a84a6a", lobes=4, depth=0.88, vein=False) + lobed(32, 18, 11, 5, -60, "#a84a6a", lobes=4, depth=0.88, vein=False)
+    return out
+
+
+def lemon_verbena():
+    out = stem("M32 60 L32 18", "#8a7a4a", 2)
+    for y, s in ((50, 22), (36, 19), (24, 15)):
+        for a in (-160, -90, -20):
+            out += leaf(32, y, s if a != -90 else s * 0.7, 3.2, a, "#8cc84a")
+    for k in range(6):
+        out += dot(28 + k * 1.6, 12 - (k % 2) * 2, 1.2, "#f6e8f2")
+        out += dot(29 + k * 1.6, 14 - (k % 3), 0.9, "#e8c8e0")
+    return out
+
+
+def curry_plant():
+    out = ""
+    for x0, x1 in ((24, 16), (32, 32), (40, 48)):
+        out += line(f"M{x0} 60 L{x1} 20", "#9aa08a", 1.6)
+        for i in range(1, 9):
+            t = i / 9
+            x, y = x0 + (x1 - x0) * t, 60 - 40 * t
+            out += ell(x - 3, y, 3.4, 0.8, "#b8c0b0", "none", rot=-35) + ell(x + 3, y, 3.4, 0.8, "#aab4a2", "none", rot=35)
+        for dx, dy in ((-3, 0), (0, -2.5), (3, 0), (-1.5, 2), (1.5, 2), (0, 0)):
+            out += circ(x1 + dx, 18 + dy, 1.7, "#f2c23a", "#b88a1a", 0.6)
+    return out
+
+
+def wild_garlic():
+    out = leaf(30, 60, 36, 8, -118, "#4aa043") + leaf(34, 60, 36, 8, -62, "#4aa043") + leaf(32, 60, 30, 7, -100, "#5ab04f")
+    out += line("M32 60 Q34 34 38 16", "#7ab04a", 1.6)
+    for a in range(0, 360, 45):
+        ex, ey = 38 + 8 * math.cos(math.radians(a)), 13 + 8 * math.sin(math.radians(a))
+        out += line(f"M38 14 L{n(ex)} {n(ey)}", "#9ac06a", 0.8)
+        for k in range(6):
+            b = math.radians(k * 60)
+            out += ell(ex + 2 * math.cos(b), ey + 2 * math.sin(b), 1.5, 1.5, "#ffffff", "#c8c8b0", 0.5)
+        out += dot(ex, ey, 0.9, "#e8e0a0")
+    return out
+
+
+ICONS.update({
+    "artichoke": artichoke, "jerusalem_artichoke": jerusalem_artichoke, "romanesco": romanesco, "pak_choi": pak_choi,
+    "pointed_cabbage": pointed_cabbage, "cavolo_nero": cavolo_nero, "turnip_greens": turnip_greens, "romaine": romaine,
+    "daikon": daikon, "hamburg_parsley": hamburg_parsley, "marrowfat_pea": marrowfat_pea, "watermelon": watermelon,
+    "mizuna": mizuna, "horseradish": horseradish, "oca": oca, "radicchio": radicchio, "nz_spinach": nz_spinach,
+    "red_onion": red_onion, "salad_burnet": salad_burnet, "hyssop": hyssop, "watercress": watercress, "shiso": shiso,
+    "lemon_verbena": lemon_verbena, "curry_plant": curry_plant, "wild_garlic": wild_garlic,
+})
+
+
 if __name__ == "__main__":
     main()
