@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.5.0";
+const PANEL_VERSION = "0.6.0";
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -63,11 +63,11 @@ class MoestuinPanel extends HTMLElement {
     const title = this._panel?.title || "Moestuin";
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display: block; height: 100%; background: #efe9da; overflow-y: auto; }
+        :host { display: block; height: 100%; background: #f3eedf; overflow-y: auto; }
         :host([dark]) { background: #1a1813; }
         .toolbar {
           display: flex; align-items: center; gap: 4px; height: var(--header-height, 56px);
-          padding: 0 12px; background: #4a7c3f; color: #fff; font-size: 20px; font-weight: 500;
+          padding: 0 12px; background: linear-gradient(90deg, #2f6f38, #3f8f4a); color: #fff; font-size: 20px; font-weight: 500;
           position: sticky; top: 0; z-index: 2;
         }
         .content { padding: 16px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
@@ -88,7 +88,7 @@ class MoestuinPanel extends HTMLElement {
     const right = this.shadowRoot.getElementById("right");
     this._cards = wide
       ? [
-          [left, make({ tabs: ["today"] })],
+          [left, make({ tabs: ["today"], hero: true })],
           [left, make({ tabs: ["month"] })],
           [right, make({ tabs: ["garden"] })],
           [right, make({ tabs: ["calendar"] })],
