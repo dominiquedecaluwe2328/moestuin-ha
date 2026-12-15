@@ -20,6 +20,9 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Goede en slechte buren**: bij het kiezen van een plant zie je welke gewassen er graag naast groeien en welke niet, en een waarschuwing als een slechte buur al in je moestuin staat.
 - **Tuinplattegrond**: teken je bedden op maat, sleep ze op hun plek en zie per bed wat er staat.
 - **Wisselteelt**: een waarschuwing als een gewas uit dezelfde familie de afgelopen 3 jaar al in hetzelfde bed stond.
+- **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
+- **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas.
+- **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
 - Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan` en `moestuin.move_plant` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
 - **Dashboardkaart** in natuurlijke kleuren met zes tabbladen: Vandaag, Deze maand, Mijn moestuin, Plantagenda, Plattegrond en Kalender. Werkt in licht en donker thema.

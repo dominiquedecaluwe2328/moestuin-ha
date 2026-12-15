@@ -150,6 +150,14 @@
         "fertilize": "Fed",
         "harvest": "Harvested"
       }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "grams",
+        "pieces": "pieces",
+        "bunches": "bunches"
+      }
     }
   },
   "entity": {
@@ -265,6 +273,18 @@
         "bed": {
           "name": "Bed",
           "description": "Name or id of the bed on your garden plan."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "When harvesting: how much you picked."
+        },
+        "unit": {
+          "name": "Unit",
+          "description": "Kilos, grams, pieces or bunches."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "A photo from Media (media-source://...). Becomes the plant's photo."
         }
       }
     },

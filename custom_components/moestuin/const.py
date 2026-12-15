@@ -92,3 +92,9 @@ ATTR_X: Final = "x"
 ATTR_Y: Final = "y"
 ATTR_WIDTH: Final = "width"
 ATTR_LENGTH: Final = "length"
+
+ATTR_AMOUNT: Final = "amount"
+ATTR_UNIT: Final = "unit"
+ATTR_PHOTO: Final = "photo"
+HARVEST_UNITS: Final = ["kg", "g", "pieces", "bunches"]
+MEDIA_FOLDER: Final = "moestuin"

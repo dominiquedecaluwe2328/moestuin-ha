@@ -17,7 +17,7 @@ from .const import ACTIONS
 
 _LOGGER = logging.getLogger(__name__)
 
-USER_AGENT = "MoestuinHA/0.9 (Home Assistant integration; https://github.com/dominiquedecaluwe2328/moestuin-ha)"
+USER_AGENT = "MoestuinHA/0.10 (Home Assistant integration; https://github.com/dominiquedecaluwe2328/moestuin-ha)"
 MONTH_OPTIONS = [str(month) for month in range(1, 13)]
 
 CHOICES: dict[str, list[str]] = {

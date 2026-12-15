@@ -150,6 +150,14 @@
         "fertilize": "Bemest",
         "harvest": "Geoogst"
       }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "gram",
+        "pieces": "stuks",
+        "bunches": "bossen"
+      }
     }
   },
   "entity": {
@@ -265,6 +273,18 @@
         "bed": {
           "name": "Bed",
           "description": "Naam of id van het bed op je plattegrond."
+        },
+        "amount": {
+          "name": "Hoeveel",
+          "description": "Bij oogsten: hoeveel je hebt geoogst."
+        },
+        "unit": {
+          "name": "Eenheid",
+          "description": "Kilo, gram, stuks of bossen."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Een foto uit Media (media-source://...). Wordt de foto van de plant."
         }
       }
     },

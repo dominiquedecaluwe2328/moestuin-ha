@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import uuid
 
 import voluptuous as vol
@@ -15,6 +16,11 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ACTION,
+    ATTR_AMOUNT,
+    ATTR_PHOTO,
+    ATTR_UNIT,
+    HARVEST_UNITS,
+    MEDIA_FOLDER,
     ATTR_BED,
     ATTR_BED_ID,
     ATTR_LENGTH,
@@ -75,6 +81,9 @@ LOG_ACTION_SCHEMA = vol.Schema(
         vol.Optional(ATTR_DATE): cv.date,
         vol.Optional(ATTR_NOTES): cv.string,
         vol.Optional(ATTR_BED): cv.string,
+        vol.Optional(ATTR_AMOUNT): vol.All(vol.Coerce(float), vol.Range(min=0)),
+        vol.Optional(ATTR_UNIT): vol.In(HARVEST_UNITS),
+        vol.Optional(ATTR_PHOTO): vol.All(cv.string, vol.Match(r"^media-source://")),
     }
 )
 
@@ -131,6 +140,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_DATE) or dt_util.now().date(),
             call.data.get(ATTR_NOTES),
             call.data.get(ATTR_BED),
+            call.data.get(ATTR_AMOUNT),
+            call.data.get(ATTR_UNIT),
+            call.data.get(ATTR_PHOTO),
         )
         return {"plant": plant.as_attributes(data.language), "entry": entry}
 
@@ -212,6 +224,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)
+    await hass.async_add_executor_job(_make_media_folder, hass)
     entry.async_create_background_task(
         hass, entry.runtime_data.async_fill_missing_photos(hass), "moestuin_fill_photos"
     )
@@ -224,3 +237,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) ->
     """Unload a config entry."""
     async_remove_app_panel(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+def _make_media_folder(hass: HomeAssistant) -> None:
+    """Create the folder where garden photos are uploaded (Media > My media > moestuin)."""
+    media = hass.config.media_dirs.get("local")
+    if media:
+        try:
+            (Path(media) / MEDIA_FOLDER).mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass

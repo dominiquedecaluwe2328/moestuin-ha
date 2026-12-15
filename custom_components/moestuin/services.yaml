@@ -138,6 +138,29 @@ log_action:
       example: "Bed 1"
       selector:
         text:
+    amount:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: 0.1
+          mode: box
+    unit:
+      required: false
+      selector:
+        select:
+          translation_key: unit
+          options:
+            - "kg"
+            - "g"
+            - "pieces"
+            - "bunches"
+    photo:
+      required: false
+      example: "media-source://media_source/local/moestuin/tomaat.jpg"
+      selector:
+        text:
 remove_log_entry:
   fields:
     plant:
