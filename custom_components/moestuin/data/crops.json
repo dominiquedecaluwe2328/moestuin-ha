@@ -276,7 +276,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": -2,
    "spacing_cm": 30,
    "days_to_harvest": 60,
    "aliases": [
@@ -315,7 +315,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": -5,
    "spacing_cm": 30,
    "days_to_harvest": 80,
    "aliases": []
@@ -348,7 +348,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 2,
+   "min_temp_c": -8,
    "spacing_cm": 15,
    "days_to_harvest": 45,
    "aliases": []
@@ -385,7 +385,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 3,
+   "min_temp_c": -5,
    "spacing_cm": 10,
    "days_to_harvest": 30,
    "aliases": [
@@ -451,7 +451,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 3,
+   "min_temp_c": -5,
    "spacing_cm": 30,
    "days_to_harvest": 60,
    "aliases": [
@@ -556,7 +556,7 @@
    "water": "medium",
    "feeding": "heavy",
    "soil": "rich",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 50,
    "days_to_harvest": 90,
    "aliases": []
@@ -588,7 +588,7 @@
    "water": "high",
    "feeding": "heavy",
    "soil": "rich",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 60,
    "days_to_harvest": 100,
    "aliases": []
@@ -662,7 +662,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 25,
    "days_to_harvest": 60,
    "aliases": []
@@ -699,7 +699,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "loose",
-   "min_temp_c": 2,
+   "min_temp_c": -2,
    "spacing_cm": 5,
    "days_to_harvest": 28,
    "aliases": []
@@ -733,7 +733,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "loose",
-   "min_temp_c": 3,
+   "min_temp_c": -5,
    "spacing_cm": 5,
    "days_to_harvest": 100,
    "aliases": [
@@ -767,7 +767,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "loose",
-   "min_temp_c": 5,
+   "min_temp_c": -2,
    "spacing_cm": 10,
    "days_to_harvest": 80,
    "aliases": [
@@ -833,7 +833,7 @@
    "water": "high",
    "feeding": "heavy",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": -3,
    "spacing_cm": 40,
    "days_to_harvest": 180,
    "aliases": [
@@ -993,7 +993,7 @@
    "water": "medium",
    "feeding": "heavy",
    "soil": "loose",
-   "min_temp_c": 5,
+   "min_temp_c": 0,
    "spacing_cm": 35,
    "days_to_harvest": 100,
    "aliases": [
@@ -1028,7 +1028,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 2,
+   "min_temp_c": -2,
    "spacing_cm": 5,
    "days_to_harvest": 70,
    "aliases": [
@@ -1061,7 +1061,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 2,
+   "min_temp_c": -2,
    "spacing_cm": 5,
    "days_to_harvest": 65,
    "aliases": [
@@ -1439,7 +1439,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "well_drained",
-   "min_temp_c": 5,
+   "min_temp_c": -2,
    "spacing_cm": 20,
    "days_to_harvest": 50,
    "aliases": []
@@ -1473,7 +1473,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "well_drained",
-   "min_temp_c": 2,
+   "min_temp_c": -5,
    "spacing_cm": 15,
    "days_to_harvest": 45,
    "aliases": []
@@ -1764,7 +1764,7 @@
    "water": "high",
    "feeding": "heavy",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": -2,
    "spacing_cm": 30,
    "days_to_harvest": 120,
    "aliases": [
@@ -1846,24 +1846,19 @@
    ],
    "plant_out": [],
    "harvest": [
-    1,
-    2,
-    3,
     4,
     5,
     6,
     7,
     8,
     9,
-    10,
-    11,
-    12
+    10
    ],
    "sun": "partial_shade",
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 2,
    "days_to_harvest": 10,
    "aliases": [
@@ -1949,7 +1944,7 @@
    "water": "high",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": -2,
    "spacing_cm": 30,
    "days_to_harvest": 90,
    "aliases": [
@@ -2544,7 +2539,7 @@
    "water": "low",
    "feeding": "light",
    "soil": "well_drained",
-   "min_temp_c": 5,
+   "min_temp_c": 0,
    "spacing_cm": 25,
    "days_to_harvest": 70,
    "aliases": [
@@ -2578,7 +2573,7 @@
    "water": "low",
    "feeding": "light",
    "soil": "well_drained",
-   "min_temp_c": 5,
+   "min_temp_c": 0,
    "spacing_cm": 25,
    "days_to_harvest": 80,
    "aliases": []
@@ -2682,7 +2677,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 40,
    "days_to_harvest": 60,
    "aliases": [
@@ -2718,7 +2713,7 @@
    "water": "medium",
    "feeding": "light",
    "soil": "any",
-   "min_temp_c": 5,
+   "min_temp_c": 0,
    "spacing_cm": 30,
    "days_to_harvest": 60,
    "aliases": [
@@ -3040,7 +3035,7 @@
    "water": "high",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 0,
+   "min_temp_c": -3,
    "spacing_cm": 25,
    "days_to_harvest": 45,
    "aliases": [
@@ -3186,7 +3181,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 0,
+   "min_temp_c": -2,
    "spacing_cm": 30,
    "days_to_harvest": 70,
    "aliases": [
@@ -3472,7 +3467,7 @@
    "water": "medium",
    "feeding": "medium",
    "soil": "rich",
-   "min_temp_c": 5,
+   "min_temp_c": 0,
    "spacing_cm": 60,
    "days_to_harvest": 70,
    "aliases": []

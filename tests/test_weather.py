@@ -51,12 +51,13 @@ async def test_frost(hass: HomeAssistant, entry) -> None:
     [{"forecast": make_forecast([14] * 6, [26] * 6, [0] * 6)}],
 )
 async def test_dry(hass: HomeAssistant, entry) -> None:
-    """Dry and warm weather turns the watering warning on."""
-    assert hass.states.get(WATER).state == "on"
+    """Dry and warm weather turns the watering warning on, once something grows outside."""
+    assert hass.states.get(WATER).state == "off"
     await hass.services.async_call(
         "todo", "add_item", {"item": "Sla"},
         target={"entity_id": "todo.moestuin_my_garden"}, blocking=True,
     )
+    assert hass.states.get(WATER).state == "on"
     messages = build_messages(entry.runtime_data, dt_util.now().replace(day=2))
     assert any("water" in message for message in messages)
 

@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
+from .const import FROST_SEASON_MONTHS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
@@ -33,12 +34,14 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
     coldest = weather.coldest() if weather else None
     if coldest is None or coldest.low is None:
         return False, {}
+    # Only plants that are outside in this season: nobody needs to cover basil in December.
     at_risk = sorted(
         plant.name
-        for plant in data.garden.growing
+        for plant in data.garden.outside(coldest.day)
         if plant.min_temp_c is not None and coldest.low < plant.min_temp_c
     )
-    return coldest.low <= FROST_THRESHOLD_C or bool(at_risk), {
+    general = coldest.low <= FROST_THRESHOLD_C and coldest.day.month in FROST_SEASON_MONTHS
+    return general or bool(at_risk), {
         "lowest_temperature": coldest.low,
         "date": coldest.day.isoformat(),
         "plants_at_risk": at_risk,
@@ -107,7 +110,8 @@ class WaterWarning(_Warning):
         """Return True when the garden (or one of its beds) needs water."""
         if self.data.garden.beds:
             return bool(self._beds())
-        return self.coordinator.data.is_dry
+        # Without beds: only when something is outside in this season.
+        return bool(self.data.garden.outside(dt_util.now().date())) and self.coordinator.data.is_dry
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

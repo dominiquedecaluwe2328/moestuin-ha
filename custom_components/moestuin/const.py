@@ -71,6 +71,14 @@ LOG_ACTIONS: Final = [
 # Actions after which a plant is in the ground and can be fed.
 IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
 
+# A plant counts as outside for this many days after it was sown outdoors or planted out,
+# even when that is earlier than its calendar says.
+RECENT_START_DAYS: Final = 60
+# Plants without a calendar (added by hand) are taken to be outside in these months.
+DEFAULT_OUTDOOR_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
+# Months in which a frost warning without specific plants is still useful (late and early frost).
+FROST_SEASON_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
+
 # Days between feeds, by how hungry a crop is. Feeding season is April - September.
 FERTILIZE_INTERVAL_DAYS: Final = {"heavy": 14, "medium": 28, "light": 56}
 FERTILIZE_FIRST_MONTH: Final = 4

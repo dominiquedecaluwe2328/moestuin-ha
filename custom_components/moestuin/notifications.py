@@ -48,7 +48,7 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if data.option(CONF_NOTIFY_WATER, True) and data.garden.growing:
+    if data.option(CONF_NOTIFY_WATER, True) and data.garden.outside(now.date()):
         if data.garden.beds:
             dry = [
                 bed.name
@@ -90,7 +90,7 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
     if data.option(CONF_NOTIFY_FERTILIZE, True):
         today = now.date()
         due = []
-        for plant in data.garden.growing:
+        for plant in data.garden.outside(today):
             upcoming = plant.next_fertilize()
             # On the day itself, and once a week (Monday) while it is overdue.
             if upcoming and (upcoming == today or (upcoming < today and today.weekday() == 0)):

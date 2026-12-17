@@ -30,7 +30,7 @@ def bed_water_status(
     hass: HomeAssistant, garden: Garden, bed: Bed, weather: GardenWeather | None, today: date
 ) -> dict[str, Any]:
     """Return whether a bed needs water, and why."""
-    growing = [p for p in garden.plants if p.bed_id == bed.id and not p.harvested]
+    growing = [p for p in garden.outside(today) if p.bed_id == bed.id]
     days = weather.days if weather else []
     rain_coming = sum((d.precipitation or 0) for d in days[:2])
     high = days[0].high if days else None

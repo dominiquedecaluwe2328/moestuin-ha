@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -20,6 +20,15 @@ from custom_components.moestuin.const import (
 )
 
 WEATHER = "weather.home"
+# Tests run on a fixed day in the growing season, so warnings for plants outside apply.
+TODAY = datetime(2027, 5, 15, 12, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def fixed_today(freezer):
+    """Run every test on TODAY; tests can still move the clock themselves."""
+    freezer.move_to(TODAY)
+    return freezer
 
 
 @pytest.fixture(autouse=True)
@@ -62,9 +71,11 @@ def no_wikipedia(aioclient_mock):
     yield aioclient_mock
 
 
-def make_forecast(lows: list[float], highs: list[float], rain: list[float]) -> list[dict[str, Any]]:
-    """Build a daily forecast starting today."""
-    start = dt_util.start_of_local_day()
+def make_forecast(
+    lows: list[float], highs: list[float], rain: list[float], start_day: datetime = TODAY
+) -> list[dict[str, Any]]:
+    """Build a daily forecast starting TODAY (or another day)."""
+    start = start_day.replace(hour=0)
     return [
         {
             "datetime": (start + timedelta(days=i, hours=12)).isoformat(),
