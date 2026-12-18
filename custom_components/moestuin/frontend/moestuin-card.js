@@ -39,6 +39,7 @@ const I18N = {
     good_match: (names) => `Mooi: ${names} uit je moestuin groeit hier graag naast.`,
     bad_neighbour: "Slechte buur",
     germ: "kiemt vanaf",
+    planned_for: "Gepland voor",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
     tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht" },
@@ -206,6 +207,7 @@ const I18N = {
     good_match: (names) => `Nice: ${names} from your garden likes growing next to it.`,
     bad_neighbour: "Bad neighbour",
     germ: "germinates from",
+    planned_for: "Planned for",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
     tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention" },
@@ -851,6 +853,8 @@ class MoestuinCard extends HTMLElement {
     const progress = (p) => {
       if (!p.planted_on || !p.days_to_harvest) return null;
       const days = Math.floor((today - new Date(p.planted_on + "T12:00:00")) / 86400000);
+      // Not sown or planted yet (date in the future): nothing to count down.
+      if (days < 0) return null;
       const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
       return { pct, left: p.days_to_harvest - days };
     };
@@ -887,7 +891,7 @@ class MoestuinCard extends HTMLElement {
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
-            ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
+            ${p.planted_on ? `${esc(p.planted_on > this._isoToday() ? t.planned_for : t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
             ${p.source === "ai" ? ` · ${esc(t.ai_note)}` : ""}
           </div>
           <div class="actions">
