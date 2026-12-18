@@ -30,7 +30,7 @@ from .const import (
     ROTATION_FAMILIES,
     ROTATION_YEARS,
 )
-from .crops import Crop, CropDatabase
+from .crops import Crop, CropDatabase, Variety
 from .seeds import Seed
 from .texts import month_ranges, text
 
@@ -61,19 +61,34 @@ class GardenPlant:
     bed_id: str | None = None
     # After the season: {"rating": 1-5, "verdict": repeat/maybe/avoid, "note", "date"}.
     review: dict[str, Any] | None = None
+    variety: str | None = None  # id of a variety in varieties.json
 
     @classmethod
-    def from_crop(cls, crop: Crop, language: str) -> GardenPlant:
-        """Create a plant from a crop in the built-in database."""
+    def from_crop(cls, crop: Crop, language: str, variety: Variety | None = None) -> GardenPlant:
+        """Create a plant from a crop (and optionally one of its varieties)."""
+        details = crop_details(crop)
+        if variety:
+            details.update(variety.details)
+            details["tips"] = {key: dict(value) for key, value in variety.tips.items()}
+            details["variety_type"] = dict(variety.types)
         return cls(
             uid=uuid.uuid4().hex,
-            name=crop.name(language),
+            name=variety.name(language) if variety else crop.name(language),
             crop_id=crop.id,
             source="database",
-            details=crop_details(crop),
+            details=details,
             kind=crop.kind,
             family=crop.family,
+            variety=variety.id if variety else None,
         )
+
+    def tips(self, language: str) -> dict[str, str]:
+        """Return the growing tips (thinning, water, fertilizer, care) in a language."""
+        return {
+            key: value.get(language) or value.get("nl") or ""
+            for key, value in (self.details.get("tips") or {}).items()
+            if isinstance(value, dict)
+        }
 
     @property
     def season_year(self) -> int | None:
@@ -199,11 +214,17 @@ class GardenPlant:
                 lines.append(f"{label}: {text(language, f'{key}.{value}')}")
         if self.min_temp_c is not None:
             lines.append(f"{text(language, 'label.min_temp')}: {self.min_temp_c:g}°C")
+        if (germ := self.details.get("germination_min_c")) is not None:
+            lines.append(f"{text(language, 'label.germination')}: {germ}°C")
         if spacing := self.details.get("spacing_cm"):
             lines.append(f"{text(language, 'label.spacing')}: {spacing} cm")
+        if rows := self.details.get("row_spacing_cm"):
+            lines.append(f"{text(language, 'label.row_spacing')}: {rows} cm")
         for action in ACTIONS:
             if months := self.details.get(action):
                 lines.append(f"{text(language, action)}: {month_ranges(months, language)}")
+        for key, tip in self.tips(language).items():
+            lines.append(f"{text(language, f'tip.{key}')}: {tip}")
         if self.photo_page:
             lines.append(f"{text(language, 'label.photo')}: {self.photo_page}")
         if self.source == "ai":
@@ -231,6 +252,12 @@ class GardenPlant:
             },
             "min_temp_c": self.min_temp_c,
             "spacing_cm": self.details.get("spacing_cm"),
+            "row_spacing_cm": self.details.get("row_spacing_cm"),
+            "germination_min_c": self.details.get("germination_min_c"),
+            "sun_key": self.details.get("sun"),
+            "variety": self.variety,
+            "variety_type": (self.details.get("variety_type") or {}).get(language),
+            "tips": self.tips(language),
             "days_to_harvest": self.details.get("days_to_harvest"),
             "months": {action: self.details.get(action, []) for action in ACTIONS},
             "kind": self.kind,

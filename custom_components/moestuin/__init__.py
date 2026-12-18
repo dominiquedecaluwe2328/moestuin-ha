@@ -276,9 +276,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             seed = Seed(id=uuid.uuid4().hex[:12], name="")
         if ATTR_CROP in call.data:
             name = call.data[ATTR_CROP].strip()
-            crop = data.crops.find(name)
+            variety = data.crops.find_variety(name)
+            crop = data.crops.get(variety.crop_id) if variety else data.crops.find(name)
             seed.crop_id = crop.id if crop else None
             seed.name = crop.name(data.language) if crop else name
+            if variety and ATTR_VARIETY not in call.data:
+                seed.variety = variety.short_names[0] if variety.short_names else variety.name(data.language)
         for key, attr in ((ATTR_VARIETY, "variety"), (ATTR_YEAR, "year"), (ATTR_USE_BY, "use_by"),
                           (ATTR_AMOUNT, "amount"), (ATTR_NOTES, "notes")):
             if key in call.data:
