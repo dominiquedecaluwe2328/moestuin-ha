@@ -73,7 +73,10 @@ class MoestuinData:
         name = name.strip()
         if not name:
             raise HomeAssistantError("A plant needs a name")
-        if crop := self.crops.find(name):
+        if (variety := self.crops.find_variety(name)) and (crop := self.crops.get(variety.crop_id)):
+            plant = GardenPlant.from_crop(crop, language, variety)
+            title = wikipedia_title(crop.name(language))
+        elif crop := self.crops.find(name):
             plant = GardenPlant.from_crop(crop, language)
             title = wikipedia_title(plant.name)
         else:

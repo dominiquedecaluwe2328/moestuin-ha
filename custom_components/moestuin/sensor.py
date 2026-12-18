@@ -46,7 +46,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:database"
     # The list is static and large: don't store it in the history database.
-    _unrecorded_attributes = frozenset({"crops"})
+    _unrecorded_attributes = frozenset({"crops", "varieties"})
 
     def __init__(self, entry: MoestuinConfigEntry) -> None:
         """Initialize the sensor."""
@@ -76,7 +76,19 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                     for crop in self.data.crops.crops
                 ),
                 key=lambda item: item["name"],
-            )
+            ),
+            "varieties": sorted(
+                (
+                    {
+                        "id": variety.id,
+                        "crop_id": variety.crop_id,
+                        "name": variety.name(language),
+                        "type": variety.type(language),
+                    }
+                    for variety in self.data.crops.varieties
+                ),
+                key=lambda item: item["name"],
+            ),
         }
 
 

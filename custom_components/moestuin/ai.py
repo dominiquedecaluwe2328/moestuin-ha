@@ -21,7 +21,7 @@ USER_AGENT = "MoestuinHA/0.12 (Home Assistant integration; https://github.com/do
 MONTH_OPTIONS = [str(month) for month in range(1, 13)]
 
 CHOICES: dict[str, list[str]] = {
-    "sun": ["full_sun", "partial_shade"],
+    "sun": ["full_sun", "partial_shade", "shade"],
     "water": ["low", "medium", "high"],
     "feeding": ["light", "medium", "heavy"],
     "soil": ["rich", "loose", "well_drained", "any"],
