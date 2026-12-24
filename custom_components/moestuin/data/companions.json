@@ -36,6 +36,7 @@
    "chinese_cabbage",
    "garlic",
    "green_bean",
+   "iceberg_lettuce",
    "kale",
    "kohlrabi",
    "lettuce",
@@ -69,6 +70,7 @@
  },
  "broad_bean": {
   "friends": [
+   "iceberg_lettuce",
    "lettuce",
    "potato",
    "romaine",
@@ -94,6 +96,7 @@
    "celery",
    "dill",
    "hyssop",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "rosemary",
@@ -112,6 +115,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -131,6 +135,7 @@
    "dill",
    "green_bean",
    "hyssop",
+   "iceberg_lettuce",
    "leaf_celery",
    "lettuce",
    "mint",
@@ -153,6 +158,7 @@
    "chili_pepper",
    "chives",
    "daikon",
+   "iceberg_lettuce",
    "leek",
    "lettuce",
    "marrowfat_pea",
@@ -180,6 +186,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -197,6 +204,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "mint",
    "potato",
@@ -232,6 +240,7 @@
    "tomato"
   ],
   "enemies": [
+   "iceberg_lettuce",
    "lettuce",
    "potato",
    "romaine"
@@ -258,6 +267,7 @@
    "tomato"
   ],
   "enemies": [
+   "iceberg_lettuce",
    "lettuce",
    "potato",
    "romaine",
@@ -267,6 +277,7 @@
  "chervil": {
   "friends": [
    "daikon",
+   "iceberg_lettuce",
    "lettuce",
    "radish",
    "romaine"
@@ -291,6 +302,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -305,6 +317,7 @@
  "chives": {
   "friends": [
    "carrot",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "strawberry",
@@ -331,6 +344,7 @@
   "friends": [
    "dill",
    "green_bean",
+   "iceberg_lettuce",
    "lettuce",
    "onion",
    "red_onion",
@@ -345,6 +359,7 @@
  "cress": {
   "friends": [
    "daikon",
+   "iceberg_lettuce",
    "lettuce",
    "radish",
    "romaine"
@@ -360,6 +375,7 @@
    "dill",
    "fennel",
    "green_bean",
+   "iceberg_lettuce",
    "lettuce",
    "marrowfat_pea",
    "onion",
@@ -383,6 +399,7 @@
    "cress",
    "cucumber",
    "hamburg_parsley",
+   "iceberg_lettuce",
    "lettuce",
    "marrowfat_pea",
    "parsley",
@@ -407,6 +424,7 @@
    "courgette",
    "cucumber",
    "gherkin",
+   "iceberg_lettuce",
    "kale",
    "kohlrabi",
    "lettuce",
@@ -444,6 +462,8 @@
   "friends": [
    "cucumber",
    "endive",
+   "frisee",
+   "iceberg_lettuce",
    "leek",
    "lettuce",
    "radicchio",
@@ -461,6 +481,13 @@
    "runner_bean",
    "tomato"
   ]
+ },
+ "frisee": {
+  "friends": [
+   "fennel",
+   "leek"
+  ],
+  "enemies": []
  },
  "garlic": {
   "friends": [
@@ -484,6 +511,7 @@
   "friends": [
    "dill",
    "green_bean",
+   "iceberg_lettuce",
    "lettuce",
    "marrowfat_pea",
    "onion",
@@ -563,6 +591,53 @@
    "radish"
   ]
  },
+ "iceberg_lettuce": {
+  "friends": [
+   "beetroot",
+   "broad_bean",
+   "broccoli",
+   "brussels_sprouts",
+   "cabbage",
+   "carrot",
+   "cauliflower",
+   "cavolo_nero",
+   "chervil",
+   "chinese_cabbage",
+   "chives",
+   "courgette",
+   "cress",
+   "cucumber",
+   "daikon",
+   "dill",
+   "fennel",
+   "gherkin",
+   "kale",
+   "kohlrabi",
+   "leek",
+   "marrowfat_pea",
+   "melon",
+   "onion",
+   "pak_choi",
+   "pea",
+   "pointed_cabbage",
+   "radish",
+   "red_cabbage",
+   "red_onion",
+   "romanesco",
+   "salsify",
+   "savoy_cabbage",
+   "snow_pea",
+   "strawberry",
+   "swiss_chard",
+   "tomato",
+   "watermelon"
+  ],
+  "enemies": [
+   "celeriac",
+   "celery",
+   "parsley"
+  ]
+ },
  "jerusalem_artichoke": {
   "friends": [],
   "enemies": [
@@ -577,6 +652,7 @@
    "celery",
    "dill",
    "hyssop",
+   "iceberg_lettuce",
    "lettuce",
    "mint",
    "potato",
@@ -597,6 +673,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -634,6 +711,8 @@
    "celery",
    "endive",
    "fennel",
+   "frisee",
+   "iceberg_lettuce",
    "lambs_lettuce",
    "leaf_celery",
    "lettuce",
@@ -705,6 +784,7 @@
    "cucumber",
    "daikon",
    "gherkin",
+   "iceberg_lettuce",
    "lettuce",
    "radish",
    "romaine",
@@ -728,6 +808,7 @@
  },
  "melon": {
   "friends": [
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sweet_corn"
@@ -786,6 +867,7 @@
    "cucumber",
    "gherkin",
    "hamburg_parsley",
+   "iceberg_lettuce",
    "lambs_lettuce",
    "lettuce",
    "parsnip",
@@ -832,6 +914,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -851,6 +934,7 @@
    "tomato"
   ],
   "enemies": [
+   "iceberg_lettuce",
    "lettuce",
    "mint",
    "romaine"
@@ -875,6 +959,7 @@
    "cucumber",
    "daikon",
    "gherkin",
+   "iceberg_lettuce",
    "lettuce",
    "radish",
    "romaine",
@@ -903,6 +988,7 @@
    "celery",
    "dill",
    "green_bean",
+   "iceberg_lettuce",
    "leaf_celery",
    "lettuce",
    "mint",
@@ -971,6 +1057,7 @@
    "cress",
    "cucumber",
    "hamburg_parsley",
+   "iceberg_lettuce",
    "lettuce",
    "marrowfat_pea",
    "parsley",
@@ -991,6 +1078,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -1012,6 +1100,7 @@
    "cucumber",
    "gherkin",
    "hamburg_parsley",
+   "iceberg_lettuce",
    "lambs_lettuce",
    "lettuce",
    "parsnip",
@@ -1084,6 +1173,7 @@
    "celeriac",
    "celery",
    "dill",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -1159,6 +1249,7 @@
  },
  "salsify": {
   "friends": [
+   "iceberg_lettuce",
    "leek",
    "lettuce",
    "romaine"
@@ -1172,6 +1263,7 @@
    "celery",
    "dill",
    "green_bean",
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sage",
@@ -1208,6 +1300,7 @@
    "carrot",
    "cucumber",
    "daikon",
+   "iceberg_lettuce",
    "lettuce",
    "radish",
    "romaine",
@@ -1272,6 +1365,7 @@
    "chives",
    "garlic",
    "green_bean",
+   "iceberg_lettuce",
    "leek",
    "lettuce",
    "onion",
@@ -1328,6 +1422,7 @@
   "friends": [
    "cabbage",
    "cavolo_nero",
+   "iceberg_lettuce",
    "kale",
    "lettuce",
    "onion",
@@ -1370,6 +1465,7 @@
    "celery",
    "chives",
    "garlic",
+   "iceberg_lettuce",
    "leaf_celery",
    "leek",
    "lettuce",
@@ -1414,6 +1510,7 @@
  },
  "watermelon": {
   "friends": [
+   "iceberg_lettuce",
    "lettuce",
    "romaine",
    "sweet_corn"
