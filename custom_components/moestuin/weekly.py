@@ -11,6 +11,7 @@ from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
+    ACTIONS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_WATER,
@@ -22,6 +23,7 @@ from .const import (
 from .coordinator import ForecastDay, GardenWeather
 from .data import MoestuinData
 from .garden import GardenPlant
+from .locations import COVERED, NIGHT_WARMTH_C, OPEN, cold_advice, dry_days_for, place_months, place_text, too_cold
 from .texts import MONTHS, text
 from .water import RAIN_COMING_MM, bed_water_status
 
@@ -116,6 +118,17 @@ def is_hot(weather: GardenWeather | None) -> bool:
     return any(day.high is not None and day.high >= HOT_C for day in (weather.days[:2] if weather else []))
 
 
+def cannot_wait(weather: GardenWeather | None, location: str = OPEN) -> bool:
+    """Return True when a dry bed in this place cannot wait for the weekend overview."""
+    high = weather.days[0].high if weather and weather.days else None
+    return is_hot(weather) or (high is not None and dry_days_for(high, location) <= 1)
+
+
+def _placed(name: str, language: str, location: str) -> str:
+    """Add the place to a name when something goes under glass."""
+    return f"{name} ({place_text(language, f'in.{location}')})" if location in COVERED else name
+
+
 def _weekend(weather: GardenWeather | None, saturday: date) -> list[ForecastDay]:
     """Return the forecast for this Saturday and Sunday."""
     if weather is None:
@@ -145,21 +158,24 @@ def _needed_low(min_temp: float) -> float:
     return min(min_temp, TENDER_NIGHT_C)
 
 
-def _hold(weather: GardenWeather | None, weekend: list[ForecastDay], min_temp: float | None) -> str | None:
+def _hold(
+    weather: GardenWeather | None, weekend: list[ForecastDay], min_temp: float | None, location: str = OPEN
+) -> str | None:
     """Return why something should not go outside this weekend, or None when it can."""
     if weather is None or not weekend:
         return None
     if min_temp is not None and min_temp > 0:
-        needed = _needed_low(min_temp)
+        needed = _needed_low(min_temp) - NIGHT_WARMTH_C.get(location, 0.0)
         if any(day.low is not None and day.low < needed for day in weather.days):
             return "cold"
-    if _best_day(weekend):
-        return None
+    if location in COVERED or _best_day(weekend):
+        return None  # under glass, rain and a cold day do not matter
     return _problem(weekend[0])
 
 
-def _next_step(plant: GardenPlant, month: int, hold: str | None) -> str | None:
+def _next_step(plant: GardenPlant, month: int, hold: str | None, location: str) -> str | None:
     """Return the next step for a plant that is not in the ground yet."""
+    months = plant.months(location)
     done = {item["action"] for item in plant.log}
     if done & set(IN_GROUND_ACTIONS):
         return None
@@ -169,12 +185,12 @@ def _next_step(plant: GardenPlant, month: int, hold: str | None) -> str | None:
         options = [ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT]
     else:
         options = [ACTION_SOW_OUTDOORS, ACTION_SOW_INDOORS, ACTION_PLANT_OUT]
-    return next((action for action in options if month in (plant.details.get(action) or [])), None)
+    return next((action for action in options if month in months[action]), None)
 
 
-def _ready_to_harvest(plant: GardenPlant, today: date) -> bool:
+def _ready_to_harvest(plant: GardenPlant, today: date, location: str) -> bool:
     """Return True for a plant that was sown or planted long enough ago, in its harvest months."""
-    if plant.harvested or today.month not in (plant.details.get(ACTION_HARVEST) or []):
+    if plant.harvested or today.month not in plant.months(location)[ACTION_HARVEST]:
         return False
     started = [item for item in plant.log if item["action"] in (ACTION_SOW_INDOORS, *IN_GROUND_ACTIONS)]
     if not any(item["action"] in IN_GROUND_ACTIONS for item in started):
@@ -226,29 +242,39 @@ def _cold_lines(data: MoestuinData, not_outside: set[str]) -> list[str]:
     if weather is None or not data.option(CONF_NOTIFY_FROST, True):
         return []
 
-    def at_risk(night: ForecastDay) -> list[str]:
-        return [
-            plant.name
-            for plant in data.garden.outside(night.day)
-            if plant.uid not in not_outside and plant.min_temp_c is not None and night.low < _needed_low(plant.min_temp_c)
-        ]
+    def at_risk(night: ForecastDay) -> dict[str, list[str]]:
+        found: dict[str, list[str]] = {}
+        for plant in data.garden.outside(night.day):
+            location = data.garden.location_of(plant)
+            if (
+                plant.uid not in not_outside
+                and plant.min_temp_c is not None
+                and too_cold(night.low, _needed_low(plant.min_temp_c), location)
+            ):
+                found.setdefault(location, []).append(plant.name)
+        return {location: [_names(names, language)] for location, names in found.items()}
+
+    def lines(night: ForecastDay, plants: dict[str, list[str]], in_ground: str) -> list[str]:
+        values = {"temp": f"{night.low:g}", "day": _date(night.day, language)}
+        if OPEN in plants:
+            table_text = text if in_ground.startswith("notify.") else _t
+            first = table_text(language, in_ground, crops=plants[OPEN][0], **values)
+        else:
+            first = place_text(language, "frost" if night.low <= FROST_THRESHOLD_C else "cold", **values)
+        return [" ".join([first, *cold_advice(language, plants)])]
 
     # Frost in the next nights comes first, in the same words as the separate message.
     soon = weather.coldest()
     if soon and soon.low <= FROST_THRESHOLD_C:
-        values = {"temp": f"{soon.low:g}", "day": _date(soon.day, language)}
         if plants := at_risk(soon):
-            return [text(language, "notify.frost", crops=_names(plants, language), **values)]
+            return lines(soon, plants, "notify.frost")
         if soon.day.month in FROST_SEASON_MONTHS:
-            return [text(language, "notify.frost_general", **values)]
+            return [text(language, "notify.frost_general", temp=f"{soon.low:g}", day=_date(soon.day, language))]
 
     coldest = weather.coldest(FORECAST_DAYS)
     if coldest is None or not (plants := at_risk(coldest)):
         return []
-    key = "frost_later" if coldest.low <= FROST_THRESHOLD_C else "cold_later"
-    return [
-        _t(language, key, temp=f"{coldest.low:g}", day=_date(coldest.day, language), crops=_names(plants, language))
-    ]
+    return lines(coldest, plants, "frost_later" if coldest.low <= FROST_THRESHOLD_C else "cold_later")
 
 
 def _water_lines(data: MoestuinData, today: date) -> list[str]:
@@ -268,7 +294,7 @@ def _water_lines(data: MoestuinData, today: date) -> list[str]:
             return [_t(language, "water_beds", beds=_names(dry, language))]
     elif weather and weather.is_dry:
         return [_t(language, "water")]
-    if weather:
+    if weather and any(garden.location_of(plant) not in COVERED for plant in garden.outside(today)):
         soon = weather.days[:2]
         warm = any(day.high is not None and day.high >= WARM_C for day in soon)
         if warm and sum(day.precipitation or 0 for day in soon) >= RAIN_COMING_MM:
@@ -296,11 +322,13 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
             start[action].append(name)
 
     for plant in garden.growing:
-        hold = _hold(weather, weekend, plant.min_temp_c)
-        if action := _next_step(plant, month, hold):
+        location = garden.location_of(plant)
+        hold = _hold(weather, weekend, plant.min_temp_c, location)
+        if action := _next_step(plant, month, hold, location):
             not_outside.add(plant.uid)
-            plan(plant.name, action, hold)
+            plan(plant.name if action == ACTION_SOW_INDOORS else _placed(plant.name, language, location), action, hold)
 
+    places = [OPEN, *(place for place in COVERED if any(bed.location == place for bed in garden.beds))]
     growing_crops = {plant.crop_id for plant in garden.growing}
     for seed in garden.seeds:
         crop = data.crops.get(seed.crop_id) if seed.crop_id else None
@@ -308,10 +336,15 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
             continue
         if seed.as_attributes(data.crops, today.year, month)["status"] == "old":
             continue
-        hold = _hold(weather, weekend, crop.min_temp_c)
-        options = [a for a in (ACTION_SOW_OUTDOORS, ACTION_SOW_INDOORS) if month in crop.months(a)]
-        if options:
-            plan(seed.name, options[-1] if hold else options[0], hold)
+        # In open ground when that is possible, otherwise under glass if there is any.
+        for location in places:
+            hold = _hold(weather, weekend, crop.min_temp_c, location)
+            months = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location)
+            options = [a for a in (ACTION_SOW_OUTDOORS, ACTION_SOW_INDOORS) if month in months[a]]
+            if options:
+                action = options[-1] if hold else options[0]
+                plan(seed.name if action == ACTION_SOW_INDOORS else _placed(seed.name, language, location), action, hold)
+                break
 
     feed: list[str] = []
     if data.option(CONF_NOTIFY_FERTILIZE, True):
@@ -325,7 +358,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         waiting[hold].append(f"{_t(language, 'feeding_task')} ({_names(feed, language)})")
         feed = []
 
-    harvest = [plant.name for plant in garden.plants if _ready_to_harvest(plant, today)]
+    harvest = [plant.name for plant in garden.plants if _ready_to_harvest(plant, today, garden.location_of(plant))]
 
     tasks: list[str] = []
     best = _best_day(weekend)

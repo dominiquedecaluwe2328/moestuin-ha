@@ -12,6 +12,8 @@ from homeassistant.util import dt as dt_util
 
 from .binary_sensor import frost_risk
 from .const import (
+    ACTION_PLANT_OUT,
+    ACTION_SOW_OUTDOORS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MONTHLY,
@@ -23,9 +25,10 @@ from .const import (
     REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
+from .locations import early_crops, place_text
 from .texts import MONTHS, text
 from .water import bed_water_status
-from .weekly import SATURDAY, is_hot, weekly_message
+from .weekly import SATURDAY, cannot_wait, weekly_message
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -50,28 +53,27 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             day_text = f"{day.day} {MONTHS[language][day.month - 1]}"
             temp = f"{info['lowest_temperature']:g}"
             if info["plants_at_risk"]:
-                key = "notify.frost" if info["frost"] else "notify.cold"
-                messages.append(
-                    text(language, key, temp=temp, day=day_text,
-                         crops=", ".join(info["plants_at_risk"]))
-                )
+                kind = "frost" if info["frost"] else "cold"
+                if info["open_ground_at_risk"]:
+                    first = text(language, f"notify.{kind}", temp=temp, day=day_text,
+                                 crops=", ".join(info["open_ground_at_risk"]))
+                else:
+                    first = place_text(language, kind, temp=temp, day=day_text)
+                messages.append(" ".join([first, *info["advice"]]))
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if (
-        data.option(CONF_NOTIFY_WATER, True)
-        and data.garden.outside(now.date())
-        and (not weekly or is_hot(weather))
-    ):
+    if data.option(CONF_NOTIFY_WATER, True) and data.garden.outside(now.date()):
         if data.garden.beds:
             dry = [
                 bed.name
                 for bed in data.garden.beds
-                if bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
+                if (not weekly or cannot_wait(weather, bed.location))
+                and bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
             ]
             if dry:
                 messages.append(text(language, "notify.water_beds", beds=", ".join(dry)))
-        elif weather and weather.is_dry:
+        elif weather and weather.is_dry and (not weekly or cannot_wait(weather)):
             messages.append(text(language, "notify.water"))
 
     if weekly:
@@ -82,6 +84,11 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
         for action, crops in data.crops.for_month(now.month).items():
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
+        early = early_crops(data, now.month, (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT))
+        lines.extend(
+            place_text(language, f"month.{location}", crops=", ".join(names))
+            for location, names in early.items()
+        )
         messages.append(text(language, "notify.monthly", lines=" ".join(lines)))
         in_stock = sorted(
             {

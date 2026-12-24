@@ -197,3 +197,40 @@ async def test_sent_once_on_saturday(hass: HomeAssistant, entry, notifications, 
         await hass.async_block_till_done(wait_background_tasks=True)
         assert len(notifications) == (0 if day == 21 else 1)
     assert notifications[0].data["title"] == "Moestuin"
+
+
+async def _bed(hass: HomeAssistant, name: str, location: str, *plants: str) -> None:
+    await hass.services.async_call(DOMAIN, "save_bed", {"name": name, "location": location}, blocking=True)
+    for plant in plants:
+        await hass.services.async_call(DOMAIN, "move_plant", {"plant": plant, "bed": name}, blocking=True)
+
+
+@pytest.mark.parametrize("forecast", [{"forecast": make_forecast([6] * 6, [16] * 6, [9] * 6)}])
+async def test_greenhouse_goes_ahead(hass: HomeAssistant, entry) -> None:
+    """Rain and cool nights hold back tomatoes in open ground, not those in the greenhouse."""
+    await _log(hass, "Tomaat", "sow_indoors", date(2027, 3, 20))
+    await _log(hass, "Aubergine", "sow_indoors", date(2027, 3, 20))
+    await _bed(hass, "Kas", "greenhouse", "Tomaat")
+    message = _overview(entry)
+    assert _line(message, "Planten:") == "Planten: Tomaat (in de kas)."
+    assert _line(message, "Wacht nog, het is te koud:") == "Wacht nog, het is te koud: Aubergine."
+
+
+@pytest.mark.parametrize("forecast", [{"forecast": make_forecast([4, -4, 5, 5, 5, 5], [12] * 6, [0] * 6)}])
+async def test_frost_advice_per_place(hass: HomeAssistant, entry) -> None:
+    """Frost advice in the overview fits the place, like in the separate message."""
+    await _log(hass, "Tomaat", "plant_out", date(2027, 5, 12))
+    await _bed(hass, "Kas", "greenhouse", "Tomaat")
+    first = _overview(entry).split("\n")[0]
+    assert first.startswith("Kans op nachtvorst (-4°C op 16 mei). In de kas:") and "Tomaat" in first
+
+
+@pytest.mark.parametrize("forecast", [{"forecast": make_forecast([12] * 6, [23] * 6, [0] * 6, MONDAY)}])
+async def test_only_pots_cannot_wait_at_23_degrees(hass: HomeAssistant, monday, entry) -> None:
+    """At 23 °C a pot dries out within a day; open ground waits for Saturday."""
+    await _log(hass, "Sla", "plant_out", date(2027, 5, 1))
+    await _log(hass, "Peterselie", "plant_out", date(2027, 5, 1))
+    await _bed(hass, "Bed", "open", "Sla")
+    await _bed(hass, "Balkon", "pot", "Peterselie")
+    messages = build_messages(entry.runtime_data, dt_util.now())
+    assert messages == ["Deze bedden hebben water nodig: Balkon."]

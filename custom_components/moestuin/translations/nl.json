@@ -216,6 +216,14 @@
         "pieces": "stuks",
         "bunches": "bossen"
       }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Open grond",
+        "greenhouse": "Kas",
+        "cold_frame": "Koude bak",
+        "pot": "Pot"
+      }
     }
   },
   "entity": {
@@ -383,6 +391,10 @@
         "name": {
           "name": "Naam",
           "description": "Bijvoorbeeld Bed 1 of Kas."
+        },
+        "location": {
+          "name": "Plek",
+          "description": "Open grond, kas, koude bak of pot. Past de kalender, het water geven en de vorstmeldingen aan."
         },
         "x": {
           "name": "Van links",
