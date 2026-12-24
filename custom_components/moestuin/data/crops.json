@@ -282,7 +282,9 @@
    "aliases": [
     "Kropsla",
     "Pluksla",
-    "Eikenbladsla"
+    "Eikenbladsla",
+    "Gewone sla",
+    "Botersla"
    ]
   },
   {
@@ -389,7 +391,9 @@
    "spacing_cm": 10,
    "days_to_harvest": 30,
    "aliases": [
-    "Raketsla"
+    "Raketsla",
+    "Rucolasla",
+    "Arugula"
    ]
   },
   {
@@ -3730,6 +3734,93 @@
    "days_to_harvest": null,
    "aliases": [
     "Berenlook"
+   ]
+  },
+  {
+   "id": "iceberg_lettuce",
+   "name": {
+    "nl": "IJsbergsla",
+    "en": "Iceberg lettuce"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [
+    2,
+    3,
+    4
+   ],
+   "sow_outdoors": [
+    4,
+    5,
+    6
+   ],
+   "plant_out": [
+    4,
+    5,
+    6
+   ],
+   "harvest": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -2,
+   "spacing_cm": 30,
+   "days_to_harvest": 80,
+   "aliases": [
+    "Ijssla",
+    "IJssla",
+    "Crisphead lettuce",
+    "Krop ijsbergsla"
+   ]
+  },
+  {
+   "id": "frisee",
+   "name": {
+    "nl": "Frisée",
+    "en": "Frisée"
+   },
+   "kind": "seed",
+   "family": "asteraceae",
+   "sow_indoors": [
+    5,
+    6
+   ],
+   "sow_outdoors": [
+    6,
+    7,
+    8
+   ],
+   "plant_out": [
+    6,
+    7,
+    8
+   ],
+   "harvest": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "medium",
+   "soil": "rich",
+   "min_temp_c": -3,
+   "spacing_cm": 30,
+   "days_to_harvest": 85,
+   "aliases": [
+    "Frisee",
+    "Krulandijvie",
+    "Friséesla",
+    "Friseesla",
+    "Frisée sla",
+    "Curly endive"
    ]
   }
  ]

@@ -409,7 +409,7 @@ const CROP_ICONS = new Set([
   "artichoke", "jerusalem_artichoke", "romanesco", "pak_choi", "pointed_cabbage", "cavolo_nero",
   "turnip_greens", "romaine", "daikon", "hamburg_parsley", "marrowfat_pea", "watermelon", "mizuna",
   "horseradish", "oca", "radicchio", "nz_spinach", "red_onion", "salad_burnet", "hyssop", "watercress",
-  "shiso", "lemon_verbena", "curry_plant", "wild_garlic",
+  "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
 
 const WEATHER_ICONS = {

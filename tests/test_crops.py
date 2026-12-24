@@ -132,6 +132,22 @@ def test_find_variety(db: CropDatabase, name: str, expected: str | None) -> None
     assert (variety.id if variety else None) == expected
 
 
+@pytest.mark.parametrize(
+    ("name", "crop_id"),
+    [
+        ("Sla", "lettuce"), ("Gewone sla", "lettuce"), ("IJsbergsla", "iceberg_lettuce"),
+        ("Rucola", "rocket"), ("Frisée", "frisee"), ("frisee", "frisee"), ("Krulandijvie", "frisee"),
+    ],
+)
+def test_salads_have_full_details(db: CropDatabase, name: str, crop_id: str) -> None:
+    """Lettuce, iceberg, rocket and frisée are separate crops with all minimum details."""
+    crop = db.find(name)
+    assert crop is not None and crop.id == crop_id
+    assert set(crop.tips) == MIN_TIPS
+    assert isinstance(crop.germination_min_c, int)
+    assert crop.row_spacing_cm >= crop.spacing_cm
+
+
 def test_every_crop_has_kitchen_info_and_water_amount(db: CropDatabase) -> None:
     """Each crop has the minimum details: all tips (NL + EN), germination, rows and water."""
     for crop in db.crops:

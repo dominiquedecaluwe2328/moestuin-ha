@@ -3813,5 +3813,75 @@
   },
   "germination_min_c": 3,
   "row_spacing_cm": 20
+ },
+ "iceberg_lettuce": {
+  "water_l_m2_week": 20,
+  "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes, 1 cm diep of minder. Verspeen bij het eerste echte blad en plant uit op 30 cm in de rij, 35 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm, want een krop heeft ruimte nodig.",
+    "en": "Sow indoors in a tray or pots, no deeper than 1 cm. Prick out at the first true leaf and plant out 30 cm apart, 35 cm between rows. You can also sow outdoors: then thin to 30 cm, because a head needs room."
+   },
+   "water": {
+    "nl": "Houd de grond gelijkmatig vochtig: ±20 l/m² per week in droge periodes, vooral als de krop zich vormt. Giet 's ochtends aan de voet, niet in de krop.",
+    "en": "Keep the soil evenly moist: about 20 l/m² per week in dry spells, especially while the head forms. Water in the morning at the base, not into the head."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Heeft langer nodig dan kropsla en houdt niet van hitte: zaai op tijd en vermijd kropvorming in de heetste weken. Bruine bladranden komen vaak door ongelijk water geven. Oogst zodra de krop stevig aanvoelt en bescherm jonge planten tegen slakken.",
+    "en": "Takes longer than butterhead lettuce and dislikes heat: sow in time so heads do not form in the hottest weeks. Brown leaf edges often come from uneven watering. Harvest once the head feels firm and protect young plants from slugs."
+   },
+   "taste": {
+    "nl": "Heel knapperig, fris en mild.",
+    "en": "Very crisp, fresh and mild."
+   },
+   "cooking": {
+    "nl": "Rauw en koud: gesneden, in parten of als slablad om te vullen.",
+    "en": "Raw and cold: shredded, in wedges or as leaves to fill."
+   },
+   "dishes": {
+    "nl": "Garnalencocktail, wedge salad met blauwe kaas, hamburger met ijsbergsla.",
+    "en": "Prawn cocktail, wedge salad with blue cheese, burger with iceberg lettuce."
+   }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 35
+ },
+ "frisee": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "thinning": {
+    "nl": "Zaai 1 cm diep, binnen vanaf mei of buiten vanaf juni. Plant uit of dun uit tot 30 cm in de rij, 35 cm tussen de rijen. Niet te dicht: dan rot het hart sneller.",
+    "en": "Sow 1 cm deep, indoors from May or outdoors from June. Plant out or thin to 30 cm in the row, 35 cm between rows. Not too close, or the heart rots more easily."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Zaai niet te vroeg: door kou bij jonge planten, droogte of hitte schiet frisée door. Voor een geel, zacht hart dek je de droge krop ongeveer 2 weken af met een bord of bind je hem losjes samen. Kijk daarbij uit voor slakken en rot.",
+    "en": "Do not sow too early: cold on young plants, drought or heat makes frisée bolt. For a yellow, tender heart, cover the dry head with a plate for about 2 weeks or tie it up loosely. Watch out for slugs and rot."
+   },
+   "taste": {
+    "nl": "Licht bitter en fris; het gele hart is het zachtst.",
+    "en": "Slightly bitter and fresh; the yellow heart is the mildest."
+   },
+   "cooking": {
+    "nl": "Rauw in salades, ook lekker met een warme dressing.",
+    "en": "Raw in salads, also good with a warm dressing."
+   },
+   "dishes": {
+    "nl": "Salade lyonnaise met spek en gepocheerd ei, salade met geitenkaas en walnoot, frisée met appel.",
+    "en": "Salade lyonnaise with bacon and poached egg, salad with goat's cheese and walnut, frisée with apple."
+   }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 35
  }
 }
