@@ -293,8 +293,21 @@ class GardenVoice:
         for plant in self.data.garden.plants:
             own.setdefault(plant.name, []).append(plant)
         for name, plants in own.items():
-            names.add(name, Target(plants[0].crop_id, plants[0].variety, tuple(p.uid for p in plants)))
+            target = Target(plants[0].crop_id, plants[0].variety, tuple(p.uid for p in plants))
+            names.add(name, target)
+            # Encyclopedia plants are only in the list of names while they grow in the garden.
+            for spoken in self._guide_names(plants[0]):
+                names.add(spoken, target)
         return names
+
+    def _guide_names(self, plant: GardenPlant) -> tuple[str, ...]:
+        """Return the other names of a plant that comes from the encyclopedia."""
+        crops = self.data.crops
+        if (variety := crops.variety(plant.variety)) and variety.extended:
+            return (*variety.names.values(), *variety.short_names, *variety.aliases)
+        if (crop := crops.get(plant.crop_id)) and crop.extended and not plant.variety:
+            return (*crop.names.values(), *crop.aliases)
+        return ()
 
     # ---------- sentences ----------
 

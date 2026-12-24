@@ -1,0 +1,112 @@
+# crop id|latin name|groups: k herb, g vegetable (flowers come from flowers_existing.txt)
+tomato|Solanum lycopersicum|t
+cucumber|Cucumis sativus|g
+courgette|Cucurbita pepo|g
+pumpkin|Cucurbita maxima|g
+bell_pepper|Capsicum annuum|g
+chili_pepper|Capsicum annuum|g
+eggplant|Solanum melongena|g
+lettuce|Lactuca sativa|g
+endive|Cichorium endivia|g
+spinach|Spinacia oleracea|g
+rocket|Eruca vesicaria|g
+lambs_lettuce|Valerianella locusta|g
+swiss_chard|Beta vulgaris subsp. vulgaris|g
+kale|Brassica oleracea var. sabellica|g
+brussels_sprouts|Brassica oleracea var. gemmifera|g
+broccoli|Brassica oleracea var. italica|g
+cauliflower|Brassica oleracea var. botrytis|g
+cabbage|Brassica oleracea var. capitata|g
+kohlrabi|Brassica oleracea var. gongylodes|g
+radish|Raphanus sativus|g
+carrot|Daucus carota subsp. sativus|g
+beetroot|Beta vulgaris|g
+parsnip|Pastinaca sativa|g
+celeriac|Apium graveolens var. rapaceum|g
+leek|Allium ampeloprasum|g
+onion|Allium cepa|g
+shallot|Allium cepa var. aggregatum|g
+garlic|Allium sativum|g
+potato|Solanum tuberosum|a
+pea|Pisum sativum|g
+snow_pea|Pisum sativum var. saccharatum|g
+broad_bean|Vicia faba|g
+green_bean|Phaseolus vulgaris|g
+runner_bean|Phaseolus coccineus|g
+sweet_corn|Zea mays convar. saccharata|g
+strawberry|Fragaria × ananassa|g
+rhubarb|Rheum rhabarbarum|g
+asparagus|Asparagus officinalis|g
+basil|Ocimum basilicum|k
+parsley|Petroselinum crispum|k
+chives|Allium schoenoprasum|k
+dill|Anethum graveolens|k
+coriander|Coriandrum sativum|k
+thyme|Thymus vulgaris|k
+gherkin|Cucumis sativus|g
+melon|Cucumis melo|g
+ground_cherry|Physalis peruviana|g
+summer_purslane|Portulaca oleracea|g
+winter_purslane|Claytonia perfoliata|g
+turnip|Brassica rapa subsp. rapa|g
+salsify|Scorzonera hispanica|g
+celery|Apium graveolens var. dulce|g
+leaf_celery|Apium graveolens var. secalinum|k
+cress|Lepidium sativum|kg
+alfalfa|Medicago sativa|g
+fennel|Foeniculum vulgare var. azoricum|g
+chicory|Cichorium intybus var. foliosum|g
+red_cabbage|Brassica oleracea var. capitata f. rubra|g
+savoy_cabbage|Brassica oleracea var. sabauda|g
+chinese_cabbage|Brassica rapa subsp. pekinensis|g
+onion_seed|Allium cepa|g
+spring_onion|Allium fistulosum|g
+chervil|Anthriscus cerefolium|k
+oregano|Origanum vulgare|k
+sage|Salvia officinalis|k
+rosemary|Salvia rosmarinus|k
+mint|Mentha|k
+mustard|Sinapis alba|kg
+phacelia|Phacelia tanacetifolia|
+lovage|Levisticum officinale|k
+tarragon|Artemisia dracunculus|k
+lemon_balm|Melissa officinalis|k
+savory|Satureja hortensis|k
+marjoram|Origanum majorana|k
+bay_laurel|Laurus nobilis|k
+sorrel|Rumex acetosa|kg
+borage|Borago officinalis|k
+nasturtium|Tropaeolum majus|k
+chamomile|Matricaria chamomilla|k
+lemongrass|Cymbopogon citratus|k
+lavender|Lavandula angustifolia|k
+garlic_chives|Allium tuberosum|k
+stevia|Stevia rebaudiana|k
+calendula|Calendula officinalis|k
+artichoke|Cynara cardunculus var. scolymus|g
+jerusalem_artichoke|Helianthus tuberosus|g
+romanesco|Brassica oleracea var. botrytis|g
+pak_choi|Brassica rapa subsp. chinensis|g
+pointed_cabbage|Brassica oleracea var. capitata|g
+cavolo_nero|Brassica oleracea var. palmifolia|g
+turnip_greens|Brassica rapa|g
+romaine|Lactuca sativa var. longifolia|g
+daikon|Raphanus sativus var. longipinnatus|g
+hamburg_parsley|Petroselinum crispum var. tuberosum|g
+marrowfat_pea|Pisum sativum|g
+watermelon|Citrullus lanatus|g
+mizuna|Brassica rapa var. nipposinica|g
+horseradish|Armoracia rusticana|kg
+oca|Oxalis tuberosa|g
+radicchio|Cichorium intybus|g
+nz_spinach|Tetragonia tetragonioides|g
+red_onion|Allium cepa|g
+salad_burnet|Sanguisorba minor|k
+hyssop|Hyssopus officinalis|k
+watercress|Nasturtium officinale|kg
+shiso|Perilla frutescens|k
+lemon_verbena|Aloysia citrodora|k
+curry_plant|Helichrysum italicum|k
+wild_garlic|Allium ursinum|k
+iceberg_lettuce|Lactuca sativa|g
+frisee|Cichorium endivia var. crispum|g

@@ -223,3 +223,15 @@ async def test_works_without_voice(hass: HomeAssistant, entry) -> None:
     """Moestuin also loads when Home Assistant has no voice assistant."""
     assert "conversation" not in hass.config.components
     assert entry.state.name == "LOADED"
+
+
+async def test_plant_from_the_encyclopedia_while_in_the_garden(hass: HomeAssistant, say, entry) -> None:
+    """Encyclopedia plants answer to their short name and aliases once they grow in the garden."""
+    for crop in ("tomato_sakura", "hokkaido"):
+        await hass.services.async_call(DOMAIN, "add_plant", {"crop": crop}, blocking=True)
+    await say("Ik heb 500 gram Sakura geoogst")
+    await say("Ik heb twee red kuri geoogst")
+    assert diary(entry) == [
+        ("Tomaat 'Sakura'", "harvest", TODAY, 500, "g", None),
+        ("Hokkaidopompoen", "harvest", TODAY, 2, "pieces", None),
+    ]

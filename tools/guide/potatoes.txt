@@ -1,0 +1,92 @@
+# name|earliness 0-3|cooking w/a/f|skin|flesh|resistance|note nl|note en
+# earliness: 0 very early, 1 early, 2 mid, 3 late · cooking: w waxy, a all-round, f floury · resistance: b blight, - none claimed, s susceptible
+Annabelle|1|w|yellow|yellow|s|Lange, gladde knollen; ideaal om jong te rooien.|Long, smooth tubers; ideal lifted young.
+Ditta|2|w|yellow|yellow|-|Bewaart goed en blijft mooi heel.|Stores well and holds together.
+Sarpo Mira|3|f|red|white|b|Een van de sterkste rassen tegen phytophthora. Groeit groot, geef ruimte.|One of the toughest against blight. Grows large, give it space.
+Vitabella|1|w|yellow|yellow|b|Vroeg én sterk tegen phytophthora: veilige keuze voor beginners.|Early and tough against blight: a safe choice for beginners.
+Carolus|2|f|yellow, pink eyes|yellow|b|Opvallende roze ogen en sterk tegen phytophthora.|Striking pink eyes and tough against blight.
+Alouette|2|f|red|yellow|b|Rode schil, geel vlees en sterk loof.|Red skin, yellow flesh and healthy foliage.
+Twinner|1|f|yellow|yellow|b|Vroeg en sterk, dus vaak klaar voor de phytophthora komt.|Early and tough, so often ready before blight arrives.
+Twister|2|f|yellow|yellow|b|Goed voor biologische teelt.|Well suited to organic growing.
+Levante|3|a|yellow|light yellow|b|Late bewaaraardappel met gezond loof.|Late keeper with healthy foliage.
+Sevilla|3|f|yellow|yellow|b|Late fritesaardappel; laat hem goed afrijpen.|Late chipper; let it mature fully.
+Allians|2|w|yellow|dark yellow|b|Stevige, lange knollen met diepgele kleur.|Firm, long tubers with deep yellow colour.
+Alix|1|w|light yellow|white|b|Vroege saladeaardappel.|Early salad potato.
+Camillo|2|w|yellow|yellow|b|Saladeaardappel met sterk loof.|Salad potato with tough foliage.
+Oscar|2|w|yellow|yellow|b|Saladeaardappel uit de lijst van robuuste rassen.|Salad potato from the list of robust varieties.
+Peter Pan|3|w|yellow|yellow|b|Late vastkoker, goed te bewaren.|Late waxy variety that stores well.
+Tentation|2|w|yellow|yellow|b|Robuuste vastkoker voor de biologische moestuin.|Robust waxy variety for organic plots.
+Zen|1|w|yellow|light yellow|b|Vroege, robuuste saladeaardappel.|Early, robust salad potato.
+Vitanoire|1|w|purple|purple|b|Paars van binnen en van buiten; vroege robuuste kleuraardappel.|Purple inside and out; an early, robust coloured potato.
+Beyoncé|3|f|yellow|yellow|b|Robuust en droog kokend, goed voor chips.|Robust and dry-cooking, good for crisps.
+Esperanto|3|f|yellow|yellow|b|Late, zetmeelrijke aardappel voor chips en friet.|Late, starchy potato for crisps and chips.
+Alanis|3|f|light yellow|light yellow|b|Robuuste fritesaardappel.|Robust chipping potato.
+Kelly|3|f|light yellow|white|b|Grote knollen voor friet; wit vlees.|Large tubers for chips; white flesh.
+Cammeo|2|a|yellow|light yellow|b|Veelzijdig en sterk tegen phytophthora.|Versatile and tough against blight.
+Cephora|2|f|yellow|light yellow|b|Geschikt voor vroege friet en puree.|Good for early chips and mash.
+Connect|2|f|yellow|light yellow|b|Zacht kokend met robuust loof.|Soft-cooking with robust foliage.
+Delila|3|f|red|yellow|b|Rode schil, lekker als thuisfriet.|Red skin, good for home-made chips.
+Ecrin|3|f|yellow|light yellow|b|Voor soep, puree en oven.|For soup, mash and the oven.
+Jacky|2|f|yellow|light yellow|b|Geeft veel kleine knollen: leuk als krieltjes.|Gives many small tubers: nice as baby potatoes.
+Maïwen|2|f|yellow|yellow|b|Robuust Frans ras voor verse consumptie.|Robust French variety for fresh use.
+Otolia|2|a|light yellow|light yellow|b|Veelzijdig, ook voor friet.|Versatile, also for chips.
+Passion|2|f|yellow|light yellow|b|Kruimig en robuust.|Floury and robust.
+Tinca|2|f|yellow|yellow|b|Kruimige aardappel uit de lijst van robuuste rassen.|Floury potato from the list of robust varieties.
+Toutatis|3|f|yellow|yellow|b|Voor puree en keukenfriet.|For mash and home-made chips.
+Byzance|2|f|yellow|yellow|b|Veelbelovend robuust ras voor verse consumptie.|Promising robust variety for fresh use.
+Athena|2|f|yellow|yellow|b|Kruimig, voor dagelijks gebruik.|Floury, for everyday use.
+Aubaine|2|w|yellow|yellow|b|Vastkokend en robuust.|Waxy and robust.
+Nola|2|w|yellow|dark yellow|b|Saladeaardappel met diepgeel vlees.|Salad potato with deep yellow flesh.
+Reza|2|f|red|dark yellow|b|Rode schil met diepgeel vlees.|Red skin with deep yellow flesh.
+Audace|3|f|yellow|yellow|b|Veelzijdig en geschikt voor friet.|Versatile and good for chips.
+Musica|2|a|yellow|yellow|-|Hoge opbrengst en mooie gladde knollen.|High yield and smooth tubers.
+Melody|3|a|yellow|yellow|-|Gladde knollen, goed te bewaren.|Smooth tubers that store well.
+Obama|1|a|yellow|yellow|-|Vroege tafelaardappel.|Early table potato.
+Glorietta|0|w|yellow|yellow|-|Zeer vroeg, langwerpig en vastkokend.|Very early, long and waxy.
+Bildtstar|3|a|red|light yellow|-|Fries ras met rode schil, goed te bewaren.|Frisian red-skinned variety that stores well.
+Roseval|2|w|dark red|yellow, pink ring|s|Klein, langwerpig met een roze gloed in het vlees.|Small and long with a pink tinge in the flesh.
+Belle de Fontenay|1|w|light yellow|yellow|s|Oud Frans ras, bekend om de smaak.|Old French variety, known for its flavour.
+Pink Fir Apple|3|w|pink|light yellow|s|Knobbelige, lange knollen; kook ze in de schil. Laat ras, dus let extra op phytophthora.|Knobbly, long tubers; boil in the skin. Late, so watch closely for blight.
+Anya|2|w|pinkish beige|cream|-|Gladdere kruising met Pink Fir Apple.|Smoother cross of Pink Fir Apple.
+Jazzy|2|w|light yellow|cream|-|Veel kleine knollen, ook voor in een pot.|Many small tubers, also good in a pot.
+Juliette|2|w|yellow|yellow|-|Lange vastkokende aardappel, warm en koud lekker.|Long waxy potato, good hot or cold.
+Amandine|1|w|light yellow|light yellow|s|Franse saladeaardappel met dunne schil.|French salad potato with thin skin.
+Linzer Delikatess|1|w|yellow|yellow|-|Kleine, langwerpige saladeaardappel.|Small, long salad potato.
+Sieglinde|1|w|yellow|yellow|s|Oud Duits ras, klassiek voor aardappelsalade.|Old German variety, a classic for potato salad.
+Linda|2|w|yellow|dark yellow|-|Geliefd Duits ras met boterachtige smaak.|Beloved German variety with a buttery flavour.
+Marfona|2|a|light yellow|light yellow|-|Grote knollen, ideaal om te poffen.|Large tubers, ideal for baking.
+Vivaldi|2|a|yellow|light yellow|-|Zacht en smeuïg, geschikt voor potten.|Soft and moist, suitable for pots.
+Maris Piper|3|f|light yellow|cream|s|Klassieker voor friet en ovenaardappelen.|The classic for chips and roasting.
+Maris Peer|2|w|light yellow|cream|-|Stevige krieltjes; paarse bloemen.|Firm baby potatoes; purple flowers.
+Maris Bard|0|w|white|white|-|Zeer vroeg en droogtetolerant.|Very early and drought tolerant.
+King Edward|3|f|light yellow, pink patches|cream|s|Beroemde ovenaardappel met roze vlekken.|Famous roasting potato with pink patches.
+Rooster|3|f|red|light yellow|-|Ierse allrounder met rode schil.|Irish all-rounder with red skin.
+Red Duke of York|1|f|red|light yellow|s|Rode variant van Eersteling. Jong vaster, later kruimig.|Red form of Eersteling. Firmer when young, floury later.
+Red Norland|1|a|red|white|-|Vroeg, klein en rood; lekker als krieltje.|Early, small and red; good as baby potatoes.
+Foremost|1|w|white|white|-|Blijft bij het koken mooi heel.|Holds together well when boiled.
+Arran Pilot|1|w|white|white|-|Oude, betrouwbare vroege aardappel.|Old, reliable early potato.
+Pentland Javelin|1|w|white|white|-|Vroege aardappel met wit, vast vlees.|Early potato with white, firm flesh.
+Rocket|0|w|white|white|-|Een van de snelste; ook goed in een pot of zak.|One of the fastest; also good in a pot or bag.
+Swift|0|w|white|white|-|Heel snel en compact, ideaal voor potten.|Very quick and compact, ideal for pots.
+Lady Christl|1|w|light yellow|cream|-|Vroege aardappel met gladde, lichte schil.|Early potato with a smooth, pale skin.
+Casablanca|1|w|white|cream|-|Gladde knollen; grote zijn goed voor friet.|Smooth tubers; large ones make good chips.
+Epicure|1|f|white|cream|s|Oud ras dat goed herstelt na nachtvorst.|Old variety that recovers well from frost.
+Home Guard|1|f|white|cream|s|Oude vroege aardappel; rooi hem jong.|Old early variety; lift it young.
+Sharpe's Express|1|f|light yellow|cream|s|Oud Brits ras; stoom hem, bij koken valt hij uiteen.|Old British variety; steam it, as it breaks up when boiled.
+International Kidney|2|w|light yellow|cream|s|Het ras achter de bekende Jersey Royal.|The variety behind the famous Jersey Royal.
+British Queen|2|f|white|white|s|Meer dan honderd jaar oud en heerlijk kruimig.|Over a century old and beautifully floury.
+Kestrel|2|a|light, purple eyes|cream|-|Paarse ogen en minder last van slakken.|Purple eyes and less slug damage.
+Nadine|2|w|light yellow|cream|-|Gladde, vochtige aardappel die niet verkleurt.|Smooth, moist potato that does not discolour.
+Maxine|2|w|red|white|-|Rood met stevig wit vlees.|Red with firm white flesh.
+Estima|2|a|light yellow|light yellow|-|Betrouwbaar en goed om te poffen.|Reliable and good for baking.
+Wilja|2|a|yellow|light yellow|-|Veelzijdig, met hoge opbrengst.|Versatile, with a high yield.
+Santé|3|a|yellow|light yellow|-|Goede algemene weerstand; geliefd in biologische tuinen.|Good general resistance; popular in organic gardens.
+Cara|3|a|white, pink eyes|cream|b|Sterk en productief, verdraagt droogte.|Tough and productive, tolerates drought.
+Setanta|3|f|red|yellow|b|Droog en luchtig, sterk tegen knolphytophthora.|Dry and fluffy, tough against tuber blight.
+Orla|1|a|cream|light yellow|b|Vroeg te rooien en sterk tegen phytophthora.|Can be lifted early and is tough against blight.
+Lady Balfour|3|a|light, pink patches|cream|b|Doet het goed op arme grond en zonder kunstmest.|Does well on poor soil and without synthetic feed.
+Picasso|3|w|cream, red eyes|cream|-|Bewaart goed, maar slakken lusten hem graag.|Stores well, but slugs love it.
+Golden Wonder|3|f|russet brown|light yellow|-|Zeer kruimig; smaak wordt beter door bewaren.|Very floury; flavour improves in storage.
+Mayan Gold|2|f|yellow|deep gold|s|Peruaans type (Phureja): bakken en roosteren, niet koken.|Peruvian type (Phureja): fry and roast, do not boil.
+Blauwe Congo~Blue Congo|3|f|dark purple|purple|-|Paarsblauw vlees dat bij het koken lichter wordt.|Purple-blue flesh that turns paler when boiled.
+Vitelotte|3|f|dark purple|purple|s|Oud Frans ras met kleine knobbelige knollen en lage opbrengst.|Old French variety with small knobbly tubers and a low yield.

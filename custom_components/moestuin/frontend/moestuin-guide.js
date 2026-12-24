@@ -1,0 +1,423 @@
+/*
+ * Moestuin encyclopedia: look up every plant and variety, and add it to your garden.
+ * Used by moestuin-card.js; data comes from the websocket commands in guide.py.
+ */
+
+const PAGE = 60;
+const ACTIONS = {
+  sow_indoors: { color: "#e07a3f", soft: "#fde6d6" },
+  sow_outdoors: { color: "#e8a317", soft: "#fdf0c8" },
+  plant_out: { color: "#3f9a4a", soft: "#dcf1d6" },
+  harvest: { color: "#b8456f", soft: "#f8dde7" },
+};
+const GROUPS = {
+  herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato",
+};
+
+const TEXTS = {
+  nl: {
+    intro: (n) => `Zoek in ${n} planten en rassen.`,
+    search: "Zoek op naam, bijv. viooltje of Charlotte",
+    all: "Alles",
+    groups: { herb: "Kruiden", flower: "Eetbare bloemen", vegetable: "Groenten", tomato: "Tomaten", potato: "Aardappelen" },
+    when: "Wanneer",
+    any: "Hele jaar",
+    now: { sow: "Nu zaaien", plant_out: "Nu planten", harvest: "Nu oogsten" },
+    sun: "Standplaats",
+    any_sun: "Elke plek",
+    suns: { full_sun: "Volle zon", partial_shade: "Halfschaduw", shade: "Schaduw" },
+    count: (n) => (n === 1 ? "1 plant gevonden" : `${n} planten gevonden`),
+    none: "Niets gevonden. Probeer een andere naam of haal een filter weg.",
+    more: "Meer tonen",
+    back: "Terug naar de lijst",
+    add: "Voeg toe aan mijn moestuin",
+    adding: "Bezig…",
+    added: "Toegevoegd aan je moestuin.",
+    add_failed: "Toevoegen is niet gelukt. Probeer het opnieuw.",
+    failed: "De encyclopedie kon niet laden.",
+    retry: "Opnieuw proberen",
+    loading: "Encyclopedie laden…",
+    buy: "Zaden kopen",
+    actions: { sow_indoors: "Binnen zaaien", sow_outdoors: "Buiten zaaien", plant_out: "Uitplanten of poten", harvest: "Oogsten" },
+    calendar: "Kalender",
+    needs: "In het kort",
+    facts: { sun: "Standplaats", water: "Water", feeding: "Voeding", soil: "Grond", germ: "Kiemt vanaf", soil_temp: "Poten vanaf", min: "Verdraagt tot", row: "In de rij", rows: "Tussen de rijen", days: "Tot de oogst" },
+    levels: { low: "weinig", medium: "gemiddeld", high: "veel", light: "weinig", heavy: "veel" },
+    soils: { rich: "humusrijk", loose: "los en steenvrij", well_drained: "goed doorlatend", any: "elke tuingrond" },
+    days: (n) => `±${n} dagen`,
+    week: "l/m² per week",
+    grow: "Teeltinfo",
+    kitchen: "In de keuken",
+    tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
+    caution: "Let op",
+    flower_note: "Eet alleen bloemen die je zeker herkent en die niet bespoten zijn, dus niet uit de bloemist of het tuincentrum. Begin met een klein beetje, zeker bij een pollenallergie.",
+    friends: "Goede buren",
+    enemies: "Liever niet naast",
+    months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    months_long: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+  },
+  en: {
+    intro: (n) => `Search ${n} plants and varieties.`,
+    search: "Search by name, e.g. pansy or Charlotte",
+    all: "All",
+    groups: { herb: "Herbs", flower: "Edible flowers", vegetable: "Vegetables", tomato: "Tomatoes", potato: "Potatoes" },
+    when: "When",
+    any: "All year",
+    now: { sow: "Sow now", plant_out: "Plant now", harvest: "Harvest now" },
+    sun: "Position",
+    any_sun: "Any position",
+    suns: { full_sun: "Full sun", partial_shade: "Partial shade", shade: "Shade" },
+    count: (n) => (n === 1 ? "1 plant found" : `${n} plants found`),
+    none: "Nothing found. Try another name or remove a filter.",
+    more: "Show more",
+    back: "Back to the list",
+    add: "Add to my garden",
+    adding: "Adding…",
+    added: "Added to your garden.",
+    add_failed: "Could not add the plant. Please try again.",
+    failed: "The plant guide could not load.",
+    retry: "Try again",
+    loading: "Loading the plant guide…",
+    buy: "Buy seeds",
+    actions: { sow_indoors: "Sow indoors", sow_outdoors: "Sow outdoors", plant_out: "Plant out", harvest: "Harvest" },
+    calendar: "Calendar",
+    needs: "At a glance",
+    facts: { sun: "Position", water: "Water", feeding: "Feeding", soil: "Soil", germ: "Germinates from", soil_temp: "Plant from", min: "Hardy to", row: "In the row", rows: "Between rows", days: "To harvest" },
+    levels: { low: "low", medium: "medium", high: "high", light: "light", heavy: "heavy" },
+    soils: { rich: "rich in humus", loose: "loose and stone-free", well_drained: "well drained", any: "any garden soil" },
+    days: (n) => `about ${n} days`,
+    week: "l/m² per week",
+    grow: "Growing info",
+    kitchen: "In the kitchen",
+    tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
+    caution: "Caution",
+    flower_note: "Only eat flowers you can identify with certainty and that have not been sprayed, so none from a florist or garden centre. Start with a little, especially with a pollen allergy.",
+    friends: "Good neighbours",
+    enemies: "Better not next to",
+    months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+    months_long: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  },
+};
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Ignore case and accents, so "frisee" finds "Frisée".
+const plain = (value) => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+class MoestuinGuide extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._filter = { query: "", group: "", when: "", sun: "" };
+    this._shown = PAGE;
+    // Set before the element was defined? Then run it through the setter now.
+    if (Object.prototype.hasOwnProperty.call(this, "context")) {
+      const context = this.context;
+      delete this.context;
+      this.context = context;
+    }
+  }
+
+  set context(context) {
+    const first = !this._context;
+    const changed = !first && context.language !== this._context.language;
+    this._context = context;
+    this.toggleAttribute("dark", context.dark);
+    if (first || changed) this._load();
+  }
+
+  get context() {
+    return this._context;
+  }
+
+  get _t() {
+    return TEXTS[this._context.language] || TEXTS.en;
+  }
+
+  _call(message) {
+    return this._context.hass.connection.sendMessagePromise({ ...message, language: TEXTS[this._context.language] ? this._context.language : "en" });
+  }
+
+  async _load() {
+    this._plant = null;
+    this._frame(`<p class="muted">${esc(this._t.loading)}</p>`);
+    try {
+      const { plants } = await this._call({ type: "moestuin/guide/list" });
+      // Plants first, then the tomato and potato varieties.
+      this._plants = plants
+        .map((p) => ({ ...p, find: plain(`${p.name} ${p.search}`) }))
+        .sort((a, b) => Boolean(a.type) - Boolean(b.type));
+      this._renderList();
+    } catch (err) {
+      console.error("Moestuin: could not load the encyclopedia", err);
+      this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
+      this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
+    }
+  }
+
+  _frame(html) {
+    this.shadowRoot.innerHTML = `<style>${STYLES}</style><div class="guide">${html}</div>`;
+  }
+
+  _icon(id, cls) {
+    return `<img class="${cls}" src="/moestuin_static/icons/${esc(id)}.svg?v=${esc(this._context.version)}" alt="" loading="lazy">`;
+  }
+
+  // ---------- list ----------
+
+  _matches() {
+    const { query, group, when, sun } = this._filter;
+    const month = new Date().getMonth() + 1;
+    const words = plain(query).split(/\s+/).filter(Boolean);
+    const found = this._plants.filter((p) => {
+      if (group && !p.groups.includes(group)) return false;
+      if (sun && p.sun !== sun) return false;
+      if (when === "sow" && ![...p.months.sow_indoors, ...p.months.sow_outdoors].includes(month)) return false;
+      if ((when === "plant_out" || when === "harvest") && !p.months[when].includes(month)) return false;
+      return words.every((word) => p.find.includes(word));
+    });
+    // Plants whose own name starts with the search come first.
+    const start = words.join(" ");
+    return start ? found.sort((a, b) => plain(b.name).startsWith(start) - plain(a.name).startsWith(start)) : found;
+  }
+
+  _strip(months) {
+    const now = new Date().getMonth() + 1;
+    return `<div class="strip" aria-hidden="true">${this._t.months
+      .map((_, i) => {
+        const active = Object.keys(ACTIONS).filter((a) => months[a].includes(i + 1));
+        return `<span class="${i + 1 === now ? "now" : ""}">${active.map((a) => `<i style="background:${ACTIONS[a].color}"></i>`).join("")}</span>`;
+      })
+      .join("")}</div>`;
+  }
+
+  _renderList() {
+    const t = this._t;
+    const f = this._filter;
+    const option = (value, label, current) => `<option value="${value}" ${value === current ? "selected" : ""}>${esc(label)}</option>`;
+    const size = (group) => this._plants.filter((p) => !group || p.groups.includes(group)).length;
+    this._frame(`
+      <p class="muted intro">${esc(t.intro(this._plants.length))}</p>
+      <input id="query" type="search" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" value="${esc(f.query)}">
+      <div class="groups">${["", ...Object.keys(GROUPS)]
+        .map((g) => `<button class="group" data-group="${g}" aria-pressed="${g === f.group}">${g ? this._icon(GROUPS[g], "gi") : ""}${esc(g ? t.groups[g] : t.all)} <small>${size(g)}</small></button>`)
+        .join("")}</div>
+      <div class="selects">
+        <label>${esc(t.when)}<select id="when">${option("", t.any, f.when)}${Object.entries(t.now).map(([k, v]) => option(k, v, f.when)).join("")}</select></label>
+        <label>${esc(t.sun)}<select id="sun">${option("", t.any_sun, f.sun)}${Object.entries(t.suns).map(([k, v]) => option(k, v, f.sun)).join("")}</select></label>
+      </div>
+      <div class="legend">${Object.keys(ACTIONS).map((a) => `<span><i style="background:${ACTIONS[a].color}"></i>${esc(t.actions[a])}</span>`).join("")}</div>
+      <div id="results"></div>`);
+    const root = this.shadowRoot;
+    const change = (key, value) => {
+      this._filter[key] = value;
+      this._shown = PAGE;
+      this._renderResults();
+    };
+    root.querySelector("#query").addEventListener("input", (ev) => change("query", ev.target.value));
+    root.querySelector("#when").addEventListener("change", (ev) => change("when", ev.target.value));
+    root.querySelector("#sun").addEventListener("change", (ev) => change("sun", ev.target.value));
+    root.querySelectorAll("[data-group]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("[data-group]").forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+        change("group", btn.dataset.group);
+      })
+    );
+    this._renderResults();
+  }
+
+  _renderResults() {
+    const t = this._t;
+    const found = this._matches();
+    const results = this.shadowRoot.querySelector("#results");
+    results.innerHTML = found.length
+      ? `<p class="muted count" role="status">${esc(t.count(found.length))}</p>
+        <div class="grid">${found
+          .slice(0, this._shown)
+          .map((p) => `<button class="item" data-plant="${esc(p.id)}">
+            ${this._icon(p.icon, "ii")}
+            <span class="text"><b>${esc(p.name)}</b><span class="sub ${p.type ? "" : "latin"}">${esc(p.type || p.latin)}</span>${this._strip(p.months)}</span>
+          </button>`)
+          .join("")}</div>
+        ${found.length > this._shown ? `<button class="primary more" id="more">${esc(t.more)}</button>` : ""}`
+      : `<p class="none" role="status">${esc(t.none)}</p>`;
+    results.querySelectorAll("[data-plant]").forEach((btn) => btn.addEventListener("click", () => this._open(btn.dataset.plant)));
+    results.querySelector("#more")?.addEventListener("click", () => {
+      this._shown += PAGE;
+      this._renderResults();
+    });
+  }
+
+  // ---------- one plant ----------
+
+  async _open(id) {
+    this._from = this._plant ? this._from : id;
+    try {
+      this._plant = await this._call({ type: "moestuin/guide/plant", plant_id: id });
+      this._renderPlant();
+    } catch (err) {
+      console.error("Moestuin: could not open plant", err);
+      this._frame(`<button class="link" id="back">‹ ${esc(this._t.back)}</button><p>${esc(this._t.failed)}</p>`);
+      this.shadowRoot.querySelector("#back").addEventListener("click", () => this._close());
+    }
+  }
+
+  _close() {
+    this._plant = null;
+    this._renderList();
+    const button = [...this.shadowRoot.querySelectorAll("[data-plant]")].find((b) => b.dataset.plant === this._from);
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: "center" });
+  }
+
+  _renderPlant() {
+    const t = this._t;
+    const p = this._plant;
+    const now = new Date().getMonth() + 1;
+    const tuber = p.plant_out.length && !p.sow_indoors.length && !p.sow_outdoors.length;
+    const facts = [
+      [t.facts.sun, t.suns[p.sun]],
+      [t.facts.water, `${t.levels[p.water]}, ±${p.water_l_m2_week} ${t.week}`],
+      [t.facts.feeding, t.levels[p.feeding]],
+      [t.facts.soil, t.soils[p.soil]],
+      [tuber ? t.facts.soil_temp : t.facts.germ, p.germination_min_c === null || p.germination_min_c === undefined ? null : `${p.germination_min_c} °C`],
+      [t.facts.min, `${p.min_temp_c} °C`],
+      [t.facts.row, `${p.spacing_cm} cm`],
+      [t.facts.rows, p.row_spacing_cm ? `${p.row_spacing_cm} cm` : null],
+      [t.facts.days, p.days_to_harvest ? t.days(p.days_to_harvest) : null],
+    ].filter(([, value]) => value);
+    const tips = (keys) => keys.filter((k) => p.tips[k]).map((k) => `<h4>${esc(t.tips[k])}</h4><p>${esc(p.tips[k])}</p>`).join("");
+    const rows = Object.keys(ACTIONS).filter((a) => p[a]?.length);
+    const neighbours = (list, label, cls) =>
+      list.length ? `<div class="nb"><h4>${esc(label)}</h4>${list.map((o) => `<button class="chip ${cls}" data-plant="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>` : "";
+    this._frame(`
+      <button class="link" id="back">‹ ${esc(t.back)}</button>
+      <div class="head">
+        ${this._icon(p.icon, "hero")}
+        <div>
+          <h2 tabindex="-1">${esc(p.name)}</h2>
+          ${p.type ? `<div>${esc(p.type)}</div>` : ""}
+          <div class="latin muted">${esc(p.latin)}</div>
+          <div class="tags">${p.groups.map((g) => `<span>${esc(t.groups[g])}</span>`).join("")}</div>
+          <div class="act">
+            <button class="primary" id="add">${esc(t.add)}</button>
+            ${p.shop_url ? `<a class="link" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored">${esc(t.buy)}</a>` : ""}
+          </div>
+          <div id="message" role="status"></div>
+        </div>
+      </div>
+      ${p.tips.caution ? `<div class="caution"><b>${esc(t.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
+      ${p.groups.includes("flower") ? `<div class="caution soft">${esc(t.flower_note)}</div>` : ""}
+      <section><h3>${esc(t.calendar)}</h3>
+        <table><thead><tr><th></th>${t.months.map((m, i) => `<th class="${i + 1 === now ? "now" : ""}" title="${esc(t.months_long[i])}">${m}</th>`).join("")}</tr></thead>
+        <tbody>${rows
+          .map((a) => `<tr><th>${esc(t.actions[a])}</th>${t.months
+            .map((_, i) => `<td class="${i + 1 === now ? "now" : ""}">${p[a].includes(i + 1) ? `<i style="background:${ACTIONS[a].color}" title="${esc(t.actions[a])}: ${esc(t.months_long[i])}"></i>` : ""}</td>`)
+            .join("")}</tr>`)
+          .join("")}</tbody></table>
+      </section>
+      <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      <div class="two">
+        <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care"])}</section>
+        <section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>
+      </div>
+      ${p.friends.length || p.enemies.length ? `<section>${neighbours(p.friends, t.friends, "friend")}${neighbours(p.enemies, t.enemies, "enemy")}</section>` : ""}`);
+    const root = this.shadowRoot;
+    root.querySelector("#back").addEventListener("click", () => this._close());
+    root.querySelector("#add").addEventListener("click", (ev) => this._add(ev.currentTarget));
+    root.querySelectorAll("[data-plant]").forEach((btn) => btn.addEventListener("click", () => this._open(btn.dataset.plant)));
+    root.querySelector("h2").focus({ preventScroll: true });
+    this.scrollIntoView({ block: "start" });
+  }
+
+  async _add(button) {
+    const t = this._t;
+    const message = this.shadowRoot.querySelector("#message");
+    button.disabled = true;
+    button.textContent = t.adding;
+    try {
+      await this._context.hass.callService("moestuin", "add_plant", { crop: this._plant.id });
+      message.textContent = t.added;
+    } catch (err) {
+      console.error("Moestuin: could not add plant", err);
+      message.textContent = t.add_failed;
+    }
+    button.disabled = false;
+    button.textContent = t.add;
+  }
+}
+
+const STYLES = `
+  :host { display: block; scroll-margin-top: 64px; --bg: #fbf7ec; --surface: #fff; --text: #263022; --muted: #626d59; --green: #3a8345; --green-dark: #2f6f38; --soft: #e3f2d9; --line: rgba(120,130,100,0.3); }
+  :host([dark]) { --bg: #1f2219; --surface: #2a2e23; --text: #eef0e4; --muted: #aab39b; --green: #7cc36d; --green-dark: #a5dc97; --soft: #34432b; }
+  * { box-sizing: border-box; }
+  .guide { color: var(--text); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  h2:focus { outline: none; }
+  .muted { color: var(--muted); }
+  .intro { margin: 0 0 8px; }
+  #query { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+  .groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .group { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-weight: 700; }
+  .group small { font-weight: 400; color: var(--muted); }
+  .group[aria-pressed="true"] { background: var(--soft); border-color: var(--green); color: var(--green-dark); }
+  .gi { width: 22px; height: 22px; }
+  .selects { display: flex; flex-wrap: wrap; gap: 12px; }
+  .selects label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+  select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; }
+  .count { margin: 10px 0 8px; font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 10px; }
+  .item { display: flex; gap: 12px; align-items: center; text-align: left; border: 1px solid transparent; background: var(--surface); border-radius: 16px; padding: 10px 12px; box-shadow: 0 2px 8px rgba(60,70,40,0.08); }
+  .item:hover { border-color: var(--green); }
+  .ii { width: 52px; height: 52px; flex: none; }
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+  .sub { font-size: 0.82rem; color: var(--muted); }
+  .latin { font-style: italic; }
+  .strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 4px; }
+  .strip span { height: 9px; border-radius: 3px; background: rgba(120,130,100,0.15); display: flex; overflow: hidden; }
+  .strip span.now { box-shadow: 0 0 0 1.5px var(--green); }
+  .strip i { flex: 1; }
+  .primary { background: var(--green); color: #fff; font-weight: 700; border: none; border-radius: 12px; padding: 10px 18px; }
+  :host([dark]) .primary { color: #15200f; }
+  .primary:disabled { opacity: 0.6; }
+  .more { display: block; margin: 16px auto 0; }
+  .none { padding: 24px 0; text-align: center; color: var(--muted); }
+  .link { background: none; border: none; color: var(--green-dark); font-weight: 700; padding: 6px 0; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .head { display: flex; gap: 20px; align-items: center; margin: 8px 0 14px; flex-wrap: wrap; }
+  .head > div { flex: 1; min-width: 220px; }
+  .hero { width: 128px; height: 128px; background: var(--soft); border-radius: 24px; padding: 14px; }
+  h2 { margin: 0 0 2px; font-size: 1.5rem; line-height: 1.2; }
+  h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  h4 { margin: 10px 0 2px; font-size: 0.9rem; }
+  p { line-height: 1.45; }
+  section p { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tags span { background: var(--soft); color: var(--green-dark); border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; font-weight: 700; }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  #message { font-weight: 700; color: var(--green-dark); margin-top: 6px; }
+  #message:empty { display: none; }
+  .caution { background: #fdf0c8; color: #5c4400; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; line-height: 1.4; }
+  .caution.soft { background: var(--soft); color: var(--text); font-size: 0.9rem; }
+  section { background: var(--surface); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(60,70,40,0.08); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 12px; align-items: start; }
+  table { width: 100%; color: inherit; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 0.85rem; }
+  th:first-child { width: 30%; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+  thead th { font-weight: 700; color: var(--muted); }
+  thead th.now { color: var(--green-dark); text-decoration: underline; }
+  td { height: 20px; padding: 0; border-radius: 5px; background: rgba(120,130,100,0.13); }
+  td i { display: block; height: 20px; border-radius: 5px; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px 14px; margin: 0; }
+  dt { font-size: 0.8rem; color: var(--muted); }
+  dd { margin: 0; font-weight: 700; }
+  .nb h4 { margin-top: 4px; }
+  .chip { border: none; border-radius: 999px; padding: 5px 12px; margin: 4px 6px 4px 0; font-size: 0.85rem; background: #dcf1d6; color: #2f6f38; }
+  .chip.enemy { background: #f9d9d2; color: #94301a; }
+`;
+
+if (!customElements.get("moestuin-guide")) customElements.define("moestuin-guide", MoestuinGuide);

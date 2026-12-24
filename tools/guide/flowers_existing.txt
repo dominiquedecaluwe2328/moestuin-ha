@@ -1,0 +1,35 @@
+# crop id|how to eat the flower nl|en   (crops that already exist and also belong to the edible flowers)
+borage|Bloemen: haal de harige kelk eraf en strooi de blauwe sterren over salade of vries ze in ijsblokjes.|Flowers: remove the hairy calyx and scatter the blue stars over salad or freeze them in ice cubes.
+nasturtium|Bloemen, blad en knoppen zijn eetbaar en smaken peperig als waterkers.|Flowers, leaves and buds are edible and taste peppery like watercress.
+calendula|Gebruik alleen de losse bloemblaadjes, vers of gedroogd, in soep, rijst en boter.|Use only the loose petals, fresh or dried, in soup, rice and butter.
+chamomile|Droog de bloemhoofdjes voor thee. Niet gebruiken bij een allergie voor composieten.|Dry the flower heads for tea. Do not use if you are allergic to the daisy family.
+lavender|Gebruik weinig bloemen: de smaak is sterk. Lekker in suiker, honing en koekjes.|Use few flowers: the flavour is strong. Nice in sugar, honey and biscuits.
+chives|Trek de paarse bolletjes uit elkaar en strooi ze over salade en ei.|Pull the purple globes apart and scatter over salad and eggs.
+garlic_chives|De witte bloemen en knoppen smaken naar milde knoflook.|The white flowers and buds taste of mild garlic.
+courgette|Pluk vooral mannelijke bloemen (dunne steel), zodat er vruchten blijven komen. Haal de stamper eruit en vul ze.|Pick mainly male flowers (thin stem) so fruits keep coming. Remove the centre and stuff them.
+pumpkin|Mannelijke bloemen kun je vullen of kort bakken.|Male flowers can be stuffed or briefly fried.
+sage|De paarse bloemen zijn milder dan het blad; lekker in boter en salade.|The purple flowers are milder than the leaves; good in butter and salad.
+rosemary|Strooi de kleine bloemen op het laatst over het gerecht; niet meekoken.|Scatter the small flowers at the end; do not cook them.
+thyme|De bloemen smaken als mild tijmblad.|The flowers taste like mild thyme leaves.
+basil|De bloemen zijn milder dan het blad. Laat er maar enkele komen: de plant wordt anders houtig.|The flowers are milder than the leaves. Allow only a few, or the plant turns woody.
+mint|De bloemtoppen geven een zachte muntsmaak aan drankjes en desserts.|The flower tips give drinks and desserts a gentle mint flavour.
+dill|Bloemschermen zijn klassiek bij het inmaken van augurken.|Flower heads are the classic for pickling gherkins.
+fennel|De gele bloemen smaken zoet naar anijs; lekker bij vis.|The yellow flowers taste of sweet anise; good with fish.
+coriander|De witte bloemen zijn milder dan het blad.|The white flowers are milder than the leaves.
+chervil|De fijne witte bloemen smaken naar peterselie en anijs.|The delicate white flowers taste of parsley and anise.
+marjoram|Bloemknoppen zijn geurig op pizza en in kruidenboter.|Flower buds are fragrant on pizza and in herb butter.
+oregano|De bloemen zijn kruidig en lekker over tomaat en pizza.|The flowers are aromatic and good over tomatoes and pizza.
+hyssop|De blauwe bloemen zijn sterk en licht bitter: gebruik weinig.|The blue flowers are strong and slightly bitter: use little.
+lemon_balm|De kleine witte bloemen zijn citroenachtig, lekker in thee.|The small white flowers are lemony, nice in tea.
+savory|De bloemen zijn licht peperig, lekker bij bonen.|The flowers are slightly peppery, good with beans.
+lovage|De gele bloemen smaken mild naar selderij.|The yellow flowers taste mildly of celery.
+salad_burnet|De bloemhoofdjes smaken licht naar komkommer.|The flower heads taste faintly of cucumber.
+wild_garlic|De witte sterren smaken naar knoflook. Wees zeker van de plant: het blad lijkt op dat van lelietje-van-dalen en herfsttijloos, die giftig zijn.|The white stars taste of garlic. Be certain of the plant: the leaves resemble lily of the valley and autumn crocus, which are poisonous.
+rocket|De crèmekleurige bloemen zijn pittig en nootachtig.|The cream flowers are peppery and nutty.
+radish|De roze-witte bloemen smaken mild naar radijs.|The pink-white flowers taste mildly of radish.
+mustard|De gele bloemen zijn pittig. Niet eten bij mosterdallergie.|The yellow flowers are hot. Avoid with a mustard allergy.
+pea|Bloemen en jonge scheuten van de eetbare erwt smaken naar verse erwt. Let op: siererwt (lathyrus) is giftig.|Flowers and young shoots of garden peas taste of fresh pea. Note: ornamental sweet pea is poisonous.
+runner_bean|De rode bloemen smaken licht naar boon. Laat er genoeg staan voor de oogst en eet er maar enkele.|The red flowers taste lightly of beans. Leave enough for the crop and eat only a few.
+chicory|De blauwe bloemblaadjes zijn mild-bitter in salade.|The blue petals are mildly bitter in salad.
+artichoke|Je eet de gesloten bloemknop; zodra hij opengaat is hij te taai.|You eat the closed flower bud; once it opens it is too tough.
+broccoli|Ook open gele bloempjes zijn eetbaar en smaken mild naar broccoli.|Open yellow flowers are edible too and taste mildly of broccoli.

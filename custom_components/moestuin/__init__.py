@@ -77,6 +77,7 @@ from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
 from .frontend import async_register_app_panel, async_register_card, async_remove_app_panel
 from .garden import Garden
+from .guide import async_register_guide
 from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
@@ -179,6 +180,7 @@ REMOVE_LOG_ENTRY_SCHEMA = vol.Schema(
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the Moestuin actions and the dashboard card."""
     await async_register_card(hass)
+    async_register_guide(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)

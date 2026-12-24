@@ -36,7 +36,7 @@ def month_events(data: MoestuinData, year: int, month: int) -> list[CalendarEven
     end = _month_start(year, month + 1)
     in_garden = {plant.crop_id for plant in data.garden.growing}
     events: list[CalendarEvent] = []
-    for action, crops in data.crops.for_month(month).items():
+    for action, crops in data.crops.for_month(month, in_garden).items():
         early = own_early_plants(data, month, action)
         if not crops and not early:
             continue

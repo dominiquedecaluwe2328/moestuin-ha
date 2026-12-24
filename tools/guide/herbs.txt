@@ -1,0 +1,299 @@
+@thai_basil|Thaise basilicum|Thai basil|Ocimum basilicum var. thyrsiflora|lamiaceae|seed||Horapa|=basil
+3,4,5||5,6|6,7,8,9|z|m|m|r|10|25|30|60|18
+Zeer warmteminnend: het best in kas of op de vensterbank. Knijp bloemknoppen weg voor meer blad.|Very heat-loving: best under glass or on the windowsill. Pinch out flower buds for more leaves.
+Anijs, drop en basilicum.|Anise, liquorice and basil.|Op het laatst toevoegen, of rauw.|Add at the end, or use raw.
+Groene curry, pho, roerbak met kip.|Green curry, pho, chicken stir-fry.
+@lemon_basil|Citroenbasilicum|Lemon basil|Ocimum × africanum|lamiaceae|seed||Kemangi|=basil
+3,4,5||5,6|6,7,8,9|z|m|m|r|10|25|30|60|18
+Bloeit snel: top wekelijks en zaai een tweede keer in juni.|Flowers quickly: pinch weekly and sow again in June.
+Fris citroenachtig.|Fresh and lemony.|Rauw of op het laatst.|Raw or added at the end.
+Visgerecht, pesto met citroen, Indonesische pepesan.|Fish, lemon pesto, Indonesian pepesan.
+@purple_basil|Rode basilicum|Purple basil|Ocimum basilicum 'Dark Opal'|lamiaceae|seed||Paarse basilicum;Dark Opal|basil:#6b2f6e
+3,4,5||5,6|6,7,8,9|z|m|m|r|10|25|30|65|18
+Kleurt het mooist in volle zon. Groeit iets trager dan groene basilicum.|Best colour in full sun. Grows a bit slower than green basil.
+Kruidig met een kruidnageltoets.|Spicy with a clove note.|Rauw; kleurt azijn roze.|Raw; turns vinegar pink.
+Basilicumazijn, tomatensalade, rode pesto.|Basil vinegar, tomato salad, red pesto.
+@greek_basil|Griekse basilicum|Greek basil|Ocimum minimum|lamiaceae|seed||Struikbasilicum|=basil
+3,4,5||5,6|6,7,8,9|z|m|l|w|9|20|25|60|18
+Groeit als een compact bolletje met kleine blaadjes, ideaal voor een pot.|Grows as a compact ball with tiny leaves, ideal for a pot.
+Pittig en sterk.|Spicy and strong.|Hele kleine blaadjes rauw.|Tiny leaves whole and raw.
+Griekse salade, pizza, tomatensoep.|Greek salad, pizza, tomato soup.
+@holy_basil|Heilige basilicum (tulsi)|Holy basil|Ocimum tenuiflorum|lamiaceae|seed||Tulsi;Kaprao|=basil
+3,4||6|7,8,9|z|m|m|r|10|30|35|75|20
+Kiemt traag en wil veel warmte.|Slow to germinate and wants plenty of warmth.
+Peper, kruidnagel en munt.|Pepper, clove and mint.|Meebakken of als thee.|Fried or as tea.
+Pad kra pao, tulsithee, curry.|Pad kra pao, tulsi tea, curry.
+@cinnamon_basil|Kaneelbasilicum|Cinnamon basil|Ocimum basilicum 'Cinnamon'|lamiaceae|seed||Mexicaanse basilicum|=basil
+3,4,5||5,6|6,7,8,9|z|m|m|r|10|25|30|65|18
+Mooie paarse stelen en roze bloemen die bijen lokken.|Lovely purple stems and pink flowers that attract bees.
+Warm, kaneelachtig.|Warm, like cinnamon.|In thee, fruit en zoete gerechten.|In tea, fruit and sweet dishes.
+Fruitsalade, thee, perzikcompote.|Fruit salad, tea, peach compote.
+@peppermint|Pepermunt|Peppermint|Mentha × piperita|lamiaceae|plant|||=mint
+||3,4,5,9|5,6,7,8,9|p|h|m|r|-25|30|40||
+Woekert: plant in een pot of met een wortelbarrière. Knip voor de bloei terug.|Spreads: plant in a pot or with a root barrier. Cut back before flowering.
+Sterk, koel en mentholachtig.|Strong, cool and menthol.|Vers of gedroogd in thee en desserts.|Fresh or dried in tea and desserts.
+Pepermuntthee, chocoladedessert, siroop.|Peppermint tea, chocolate dessert, syrup.
+@spearmint|Groene munt|Spearmint|Mentha spicata|lamiaceae|plant||Kruizemunt|=mint
+||3,4,5,9|5,6,7,8,9|p|h|m|r|-25|30|40||
+Woekert: plant in een pot. Neem elke 2 à 3 jaar een verse stek.|Spreads: plant in a pot. Take a fresh cutting every 2 to 3 years.
+Zacht, zoet en fris.|Gentle, sweet and fresh.|Rauw in salades, sauzen en drankjes.|Raw in salads, sauces and drinks.
+Tabouleh, muntsaus, mojito.|Tabbouleh, mint sauce, mojito.
+@moroccan_mint|Marokkaanse munt|Moroccan mint|Mentha spicata var. crispa 'Moroccan'|lamiaceae|plant||Theemunt|=mint
+||3,4,5,9|5,6,7,8,9|z|h|m|r|-20|30|40||
+Knip vaak hele stelen, dan groeit hij vol terug.|Cut whole stems often so it regrows densely.
+Zoet, fris en vol.|Sweet, fresh and full.|Hele takjes in heet water.|Whole sprigs in hot water.
+Marokkaanse muntthee, couscous, yoghurtdip.|Moroccan mint tea, couscous, yoghurt dip.
+@apple_mint|Appelmunt|Apple mint|Mentha suaveolens|lamiaceae|plant||Wollige munt|=mint
+||3,4,5,9|5,6,7,8,9|p|m|m|a|-25|40|45||
+Behaard blad en stevige groei; begrens de wortels.|Hairy leaves and vigorous growth; contain the roots.
+Mild, fruitig als appel.|Mild, fruity like apple.|Rauw of in water; fijnsnijden vanwege de haartjes.|Raw or in water; chop finely because of the hairs.
+Muntwater, fruitsalade, erwtjes met munt.|Mint water, fruit salad, peas with mint.
+@chocolate_mint|Chocolademunt|Chocolate mint|Mentha × piperita 'Chocolate'|lamiaceae|plant|||=mint
+||3,4,5,9|5,6,7,8,9|p|m|m|r|-20|30|40||
+Donkere stelen; houd hem in een pot en apart van andere munt.|Dark stems; keep it in a pot, apart from other mints.
+Munt met een vleugje chocola.|Mint with a hint of chocolate.|In desserts en warme dranken.|In desserts and hot drinks.
+IJs, chocolademousse, thee.|Ice cream, chocolate mousse, tea.
+@strawberry_mint|Aardbeimunt|Strawberry mint|Mentha 'Strawberry'|lamiaceae|plant|||=mint
+||4,5,9|5,6,7,8,9|p|m|m|r|-15|25|30||
+Blijft kleiner dan andere munt en is geschikt voor een balkonbak.|Stays smaller than other mints and suits a balcony box.
+Fruitig en zacht muntig.|Fruity and gently minty.|Rauw in zoete gerechten en drankjes.|Raw in sweet dishes and drinks.
+Aardbeiensalade, limonade, yoghurt.|Strawberry salad, lemonade, yoghurt.
+@lemon_thyme|Citroentijm|Lemon thyme|Thymus × citriodorus|lamiaceae|plant|||=thyme
+||4,5,9|4,5,6,7,8,9,10|z|l|l|w|-15|25|30||
+Wil een droge, zonnige plek. Snoei licht na de bloei.|Wants a dry, sunny spot. Trim lightly after flowering.
+Tijm met frisse citroen.|Thyme with fresh lemon.|Meebakken of rauw fijngehakt.|Cooked, or chopped raw.
+Kip met citroentijm, vis uit de oven, thee.|Lemon thyme chicken, baked fish, tea.
+@creeping_thyme|Kruiptijm|Creeping thyme|Thymus serpyllum|lamiaceae|plant|kf|Wilde tijm|=thyme
+3,4||4,5,9|5,6,7,8,9|z|l|l|w|-25|20|25||13
+Lage bodembedekker tussen tegels en op muurtjes.|Low ground cover between paving and on walls.
+Milder dan gewone tijm.|Milder than common thyme.|Meestoven, bloemen rauw.|Cooked in stews, flowers raw.
+Geroosterde groenten, kruidenolie, thee.|Roast vegetables, herb oil, tea.
+@winter_savory|Winterbonenkruid|Winter savory|Satureja montana|lamiaceae|plant||Bergbonenkruid|=savory
+3,4||4,5,9|4,5,6,7,8,9,10|z|l|l|w|-20|30|35||15
+Vaste plant: knip in het voorjaar terug tot boven het oude hout.|Perennial: cut back in spring to just above the old wood.
+Peperig en krachtig.|Peppery and strong.|Meekoken met bonen en stoofpotten.|Cook with beans and stews.
+Tuinbonen met bonenkruid, linzensoep, worst.|Broad beans with savory, lentil soup, sausage.
+@greek_oregano|Griekse oregano|Greek oregano|Origanum vulgare subsp. hirtum|lamiaceae|plant|||=oregano
+3,4||4,5,9|6,7,8,9|z|l|l|w|-15|30|35||15
+De sterkste smaak krijg je net voor de bloei, in volle zon en op arme grond.|Strongest flavour just before flowering, in full sun and poor soil.
+Heel kruidig, bijna scherp.|Very aromatic, almost hot.|Gedroogd het lekkerst; meestoven.|Best dried; cook in dishes.
+Griekse salade, souvlaki, pizza.|Greek salad, souvlaki, pizza.
+@purple_sage|Paarse salie|Purple sage|Salvia officinalis 'Purpurascens'|lamiaceae|plant||Rode salie|sage:#7a5a80
+||4,5,9|4,5,6,7,8,9,10|z|l|l|w|-12|45|50||
+Snoei in april terug tot het onderste blad en bescherm bij strenge vorst.|Prune in April to the lowest leaves and protect in hard frost.
+Warm en kruidig.|Warm and spicy.|Bakken in boter of meestoven.|Fry in butter or cook in stews.
+Saltimbocca, gnocchi met salieboter, pompoen.|Saltimbocca, gnocchi with sage butter, squash.
+@clary_sage|Muskaatsalie|Clary sage|Salvia sclarea|lamiaceae|seed|kf|Scharlei|spike:#b9a0d8
+3,4|4,5,8|5,9|6,7,8|z|l|l|w|-18|45|50|365|12
+Tweejarig: bloeit in het tweede jaar en zaait zich uit.|Biennial: flowers in its second year and self-seeds.
+Muskaatachtig en warm.|Nutmeg-like and warm.|Bloemen in thee, jong blad gebakken.|Flowers in tea, young leaves fried.
+Saliebeignets, kruidenwijn, thee.|Sage fritters, herb wine, tea.
+!Niet gebruiken bij zwangerschap.|Do not use when pregnant.
+@flat_parsley|Platte peterselie|Flat-leaf parsley|Petroselinum crispum var. neapolitanum|apiaceae|seed||Bladpeterselie;Italiaanse peterselie|=parsley
+2,3|3,4,5,6,7|5|5,6,7,8,9,10,11|p|m|m|r|-8|15|25|80|8
+Kiemt traag, tot 4 weken: houd vochtig. Knip de buitenste stelen eerst.|Slow to germinate, up to 4 weeks: keep moist. Cut outer stems first.
+Voller dan krulpeterselie.|Fuller than curly parsley.|Rauw of op het laatst toevoegen.|Raw or added at the end.
+Tabouleh, gremolata, chimichurri.|Tabbouleh, gremolata, chimichurri.
+@vietnamese_coriander|Vietnamese koriander|Vietnamese coriander|Persicaria odorata|polygonaceae|plant||Rau ram;Laksablad|=mint
+||5,6|6,7,8,9,10|p|h|m|r|5|30|35||
+Vorstgevoelig en dol op water; overwinter binnen als stek.|Frost tender and loves water; overwinter indoors as a cutting.
+Koriander met peper en citroen.|Coriander with pepper and lemon.|Rauw, op het laatst toevoegen.|Raw, added at the end.
+Laksa, zomerrolletjes, kipsalade.|Laksa, summer rolls, chicken salad.
+@culantro|Stinkdistel (culantro)|Culantro|Eryngium foetidum|apiaceae|seed||Lange koriander;Ngo gai|=rocket
+3,4||6|7,8,9,10|p|h|m|r|10|15|20|90|20
+Kiemt traag en houdt van warmte en schaduw. Knip bloemstengels weg.|Slow to germinate, likes warmth and shade. Cut off flower stems.
+Veel sterker dan koriander.|Much stronger than coriander.|Meekoken; de smaak blijft goed.|Cook it in; the flavour holds.
+Sofrito, pho, Caribische stoofpot.|Sofrito, pho, Caribbean stew.
+@cumin|Komijn|Cumin|Cuminum cyminum|apiaceae|seed|||=dill
+3,4|5|5|8,9|z|l|l|w|5|10|20|120|15
+Heeft een lange, warme zomer nodig. Oogst als de zaden bruin worden.|Needs a long, warm summer. Harvest when seeds turn brown.
+Warm, aards.|Warm, earthy.|Zaden roosteren en malen.|Toast and grind the seeds.
+Hummus, chili, komijnekaas.|Hummus, chilli, cumin cheese.
+@caraway|Karwij|Caraway|Carum carvi|apiaceae|seed||Kummel|=dill
+|3,4,8||6,7|z|m|m|r|-20|20|30|420|8
+Tweejarig: zaad oogst je in het tweede jaar, vroeg in de ochtend tegen uitvallen.|Biennial: harvest seed in the second year, early in the morning so it does not drop.
+Warm en anijsachtig.|Warm and anise-like.|Zaden in brood, kool en kaas.|Seeds in bread, cabbage and cheese.
+Roggebrood, zuurkool, goulash.|Rye bread, sauerkraut, goulash.
+!Pluk karwij nooit in het wild: giftige schermbloemen lijken er sterk op.|Never pick caraway in the wild: poisonous umbellifers look very similar.
+@anise|Anijs|Anise|Pimpinella anisum|apiaceae|seed||Groene anijs|=dill
+|4,5||8,9|z|m|l|w|2|15|25|120|12
+Zaai ter plaatse, verplanten verdraagt hij slecht. Bescherm tegen wind.|Sow in place, dislikes transplanting. Shelter from wind.
+Zoet, dropachtig.|Sweet, liquorice-like.|Zaden in thee, gebak en brood.|Seeds in tea, pastries and bread.
+Anijsmelk, muisjes, anijskoekjes.|Anise milk, sugared aniseed, anise biscuits.
+@fenugreek|Fenegriek|Fenugreek|Trigonella foenum-graecum|fabaceae|seed||Methi|=alfalfa
+|4,5,6,7||5,6,7,8,9|z|m|l|w|0|10|20|40|10
+Snel blad binnen 5 weken; bindt stikstof en is ook een goede groenbemester.|Quick leaves within 5 weeks; fixes nitrogen and doubles as green manure.
+Bitter, nootachtig, currygeur.|Bitter, nutty, curry scent.|Blad koken, zaden roosteren.|Cook leaves, toast seeds.
+Aloo methi, currypoeder, fenegriekkaas.|Aloo methi, curry powder, fenugreek cheese.
+!Zaden niet in grote hoeveelheden gebruiken bij zwangerschap. Kan reageren bij pinda-allergie.|Do not use large amounts of seed when pregnant. May cause reactions with a peanut allergy.
+@nigella|Nigelle (zwarte komijn)|Nigella|Nigella sativa|ranunculaceae|seed||Kalonji;Zwarte komijn|star:#dbe8f5
+|3,4,5||7,8,9|z|l|l|w|-5|15|25|110|10
+Zaai ter plaatse. Oogst de doosjes als ze bruin en droog zijn.|Sow in place. Harvest the pods when brown and dry.
+Peperig, licht uiachtig.|Peppery, slightly oniony.|Zaden op brood of in curry.|Seeds on bread or in curry.
+Naan, Turks brood, linzencurry.|Naan, Turkish bread, lentil curry.
+!Alleen Nigella sativa is een keukenkruid. Zaad van juffertje-in-het-groen (Nigella damascena) kun je beter niet eten.|Only Nigella sativa is a kitchen spice. Better not eat seeds of love-in-a-mist (Nigella damascena).
+@angelica|Engelwortel|Angelica|Angelica archangelica|apiaceae|seed||Aartsengelwortel|=lovage
+|8,9|3,4|5,6,7|p|h|m|r|-30|80|90|365|8
+Verse zaden kiemen het best. Wordt tot 2 meter hoog; sterft na de bloei af.|Fresh seed germinates best. Up to 2 metres tall; dies after flowering.
+Zoet, muskusachtig.|Sweet, musky.|Jonge stelen konfijten of meekoken met rabarber.|Candy young stems or cook with rhubarb.
+Gekonfijte engelwortel, rabarbercompote, likeur.|Candied angelica, rhubarb compote, liqueur.
+!Pluk nooit in het wild: hij lijkt op de dodelijk giftige waterscheerling. Sap kan in de zon huiduitslag geven.|Never pick in the wild: it resembles deadly water hemlock. The sap can cause a rash in sunlight.
+@sweet_cicely|Roomse kervel|Sweet cicely|Myrrhis odorata|apiaceae|seed|kf||=chervil
+|9,10|3,4|4,5,6,7,8|p|m|m|r|-25|50|60|365|3
+Zaad heeft vorst nodig om te kiemen. Vaste plant voor halfschaduw.|Seed needs frost to germinate. Perennial for partial shade.
+Zoet, anijs.|Sweet, anise.|Blad met zuur fruit: dan is minder suiker nodig.|Leaves with tart fruit: you need less sugar.
+Rabarber met roomse kervel, fruitsalade, omelet.|Rhubarb with sweet cicely, fruit salad, omelette.
+!Pluk nooit in het wild: hij lijkt op giftige schermbloemen.|Never pick in the wild: it resembles poisonous umbellifers.
+@korean_mint|Koreaanse munt|Korean mint|Agastache rugosa|lamiaceae|seed|kf|Baechohyang|spike:#a07ac8
+3,4|5|5|7,8,9|z|m|l|w|-15|35|40|100|15
+Vaste plant die droge wintergrond nodig heeft.|Perennial that needs dry soil in winter.
+Munt met anijs.|Mint with anise.|Rauw, in thee of in pannenkoek.|Raw, in tea or pancakes.
+Koreaanse hartige pannenkoek, thee, visstoof.|Korean savoury pancake, tea, fish stew.
+@catnip|Kattenkruid (echt)|Catnip|Nepeta cataria|lamiaceae|seed|kf|Wild kattenkruid|spike:#e6dff0
+3,4|4,5|5,9|6,7,8,9|z|l|l|w|-25|35|40|80|12
+Bescherm jonge planten met gaas als er katten in de buurt zijn.|Protect young plants with mesh if there are cats about.
+Muntachtig en aards.|Minty and earthy.|Gedroogd in thee.|Dried in tea.
+Kruidenthee, kruidenboter, kattenspeeltje.|Herbal tea, herb butter, cat toy.
+!Niet gebruiken bij zwangerschap.|Do not use when pregnant.
+@epazote|Epazote|Epazote|Dysphania ambrosioides|amaranthaceae|seed||Mexicaans theekruid|=oregano
+3,4|5|5,6|7,8,9|z|l|l|w|0|30|35|60|15
+Zaait zich sterk uit: verwijder bloeiwijzen op tijd.|Self-seeds strongly: remove flower heads in time.
+Sterk, harsachtig met citrus.|Strong, resinous with citrus.|Een paar blaadjes meekoken met bonen.|Cook a few leaves with beans.
+Zwarte bonen, quesadilla, tortillasoep.|Black beans, quesadilla, tortilla soup.
+!Gebruik maar een paar blaadjes en nooit de olie of zaden: die zijn giftig. Niet bij zwangerschap.|Use only a few leaves, and never the oil or seeds: these are toxic. Not when pregnant.
+@mexican_tarragon|Mexicaanse dragon|Mexican tarragon|Tagetes lucida|asteraceae|seed|kf|Winterdragon|daisy:#f4c430
+3,4||5,6|7,8,9,10|z|m|l|w|0|30|35|90|18
+Doet het in warmte beter dan gewone dragon. Overwinter vorstvrij.|Does better in heat than French tarragon. Overwinter frost-free.
+Dragon en anijs.|Tarragon and anise.|Blad op het laatst; bloemen rauw.|Leaves at the end; flowers raw.
+Kip met dragonsaus, kruidenazijn, thee.|Chicken in tarragon sauce, herb vinegar, tea.
+@mitsuba|Mitsuba|Mitsuba|Cryptotaenia japonica|apiaceae|seed||Japanse peterselie|=parsley
+3|4,5,8|5|6,7,8,9,10|s|h|m|r|-10|15|25|60|10
+Een van de weinige kruiden voor echte schaduw. Houd de grond vochtig.|One of the few herbs for real shade. Keep the soil moist.
+Peterselie, selderij en kervel.|Parsley, celery and chervil.|Rauw of heel kort verwarmd.|Raw or very briefly heated.
+Misosoep, chawanmushi, salade.|Miso soup, chawanmushi, salad.
+@wasabi|Wasabi|Wasabi|Eutrema japonicum|brassicaceae|plant|gk|Japanse mierikswortel|=horseradish
+||4,5,9|3,4,10,11|s|h|m|r|-5|30|35||
+Wil koele schaduw en steeds vochtige grond. Wortelstok oogst je na ongeveer 2 jaar.|Wants cool shade and constantly moist soil. Harvest the rhizome after about 2 years.
+Scherp en fris, trekt snel weg.|Hot and fresh, fades quickly.|Vers raspen; blad kort bakken.|Grate fresh; fry leaves briefly.
+Sushi, soba, wasabimayonaise.|Sushi, soba, wasabi mayonnaise.
+@ginger|Gember|Ginger|Zingiber officinale|zingiberaceae|tuber|gk||rhizome:#d9b06a
+2,3,4||6|9,10,11|p|m|h|r|12|25|30|240|20
+Leg een stuk wortel met ogen in een pot, binnen op 20 °C. Oogst als het blad geel wordt.|Put a piece of rhizome with buds in a pot, indoors at 20 °C. Harvest when leaves turn yellow.
+Scherp, fris en citrusachtig.|Hot, fresh and citrusy.|Raspen, bakken of trekken.|Grate, fry or infuse.
+Gemberthee, roerbak, gemberkoek.|Ginger tea, stir-fry, gingerbread.
+@turmeric|Kurkuma|Turmeric|Curcuma longa|zingiberaceae|tuber||Geelwortel|rhizome:#ef9a1f
+2,3||6|10,11|p|m|h|r|14|30|35|270|22
+Kamerplant of kasplant. Start warm en geef pas veel water als er blad is.|House or greenhouse plant. Start warm and only water well once leaves appear.
+Aards, warm en licht bitter.|Earthy, warm and slightly bitter.|Vers raspen of drogen; kleurt sterk af.|Grate fresh or dry; it stains strongly.
+Curry, gouden melk, gele rijst.|Curry, golden milk, yellow rice.
+@curry_leaf|Curryblad|Curry leaf|Murraya koenigii|rutaceae|plant||Kerrieblad;Karipatta|=bay_laurel
+||5,6|6,7,8,9|z|m|m|w|8|60|70||
+Kuipplant: overwinter licht boven 10 °C en geef dan weinig water.|Tub plant: overwinter bright above 10 °C and water sparingly then.
+Citrus, noot en kerrie.|Citrus, nutty and curry-like.|Kort bakken in hete olie.|Fry briefly in hot oil.
+Dal, dosa, kokoscurry.|Dal, dosa, coconut curry.
+@myrtle|Mirte|Myrtle|Myrtus communis|myrtaceae|plant|||=bay_laurel
+||4,5|7,8,9,10,11|z|m|m|w|-6|70|80||
+In een pot op een beschutte plek; binnenhalen bij strenge vorst.|In a pot in a sheltered spot; bring in during hard frost.
+Harsachtig, jeneverbes en rozemarijn.|Resinous, juniper and rosemary.|Takjes meestoven, bessen drogen.|Cook sprigs in stews, dry the berries.
+Sardijns speenvarken, mirtelikeur, wildstoof.|Sardinian suckling pig, myrtle liqueur, game stew.
+@juniper|Jeneverbes|Juniper|Juniperus communis|cupressaceae|plant|||conifer:#4b6f8f
+||3,4,10|9,10,11|z|l|l|w|-30|120|150||
+Alleen vrouwelijke planten geven bessen, met een mannelijke plant in de buurt. Bessen rijpen in 2 tot 3 jaar.|Only female plants bear berries, with a male nearby. Berries take 2 to 3 years to ripen.
+Harsachtig, dennen en peper.|Resinous, pine and pepper.|Bessen kneuzen en meestoven.|Crush berries and cook with dishes.
+Zuurkool, wildstoof, marinade.|Sauerkraut, game stew, marinade.
+!Alleen de gewone jeneverbes is eetbaar; sierjeneverbessen zoals sabina zijn giftig. Niet bij zwangerschap of nierklachten.|Only common juniper is edible; ornamentals such as savin are poisonous. Not when pregnant or with kidney problems.
+@mugwort|Bijvoet|Mugwort|Artemisia vulgaris|asteraceae|seed|||=tarragon
+|3,4,9|4|7,8|z|l|l|a|-25|50|60|110|8
+Knip de toppen voor de bloei: daarna wordt hij bitter en geeft hij veel hooikoortspollen.|Cut the tips before flowering: later it turns bitter and sheds hay fever pollen.
+Bitter en kruidig.|Bitter and aromatic.|Toppen meebraden met vet vlees.|Roast the tips with fatty meat.
+Gebraden gans, eend, Japanse mochi.|Roast goose, duck, Japanese mochi.
+!Niet gebruiken bij zwangerschap of allergie voor bijvoet.|Do not use when pregnant or allergic to mugwort.
+@nettle|Grote brandnetel|Stinging nettle|Urtica dioica|urticaceae|plant|gk|Brandnetel|=lemon_balm
+||3,4,9,10|3,4,5,9|p|m|h|r|-30|40|50||
+Pluk met handschoenen alleen jonge toppen voor de bloei. Begrens de wortels; waardplant voor vlinders.|Wear gloves and pick only young tips before flowering. Contain the roots; host plant for butterflies.
+Spinazieachtig en vol.|Like spinach, full-flavoured.|Altijd koken, blancheren of drogen: dan prikt hij niet meer.|Always cook, blanch or dry: that removes the sting.
+Brandnetelsoep, brandnetelkaas, risotto.|Nettle soup, nettle cheese, risotto.
+@ground_elder|Zevenblad|Ground elder|Aegopodium podagraria|apiaceae|plant|gk||=leaf_celery
+||3,4,9|3,4,5,6|s|m|l|a|-30|30|30||
+Woekert heel sterk: niet aanplanten, wel opeten als het er al staat.|Extremely invasive: do not plant it, but do eat it if it is already there.
+Peterselie en wortel.|Parsley and carrot.|Jong blad rauw of als spinazie.|Young leaves raw or like spinach.
+Zevenbladpesto, soep, quiche.|Ground elder pesto, soup, quiche.
+!Wees zeker van de plant: er zijn giftige schermbloemen die erop lijken.|Be certain of the plant: poisonous umbellifers can look similar.
+@sweet_woodruff|Lievevrouwebedstro|Sweet woodruff|Galium odoratum|rubiaceae|plant|kf||star:#ffffff
+||3,4,9,10|4,5|s|m|l|r|-25|20|25||
+Bodembedekker voor schaduw onder struiken. Pluk net voor de bloei.|Ground cover for shade under shrubs. Pick just before flowering.
+Vanille en hooi, na licht drogen.|Vanilla and hay, after light drying.|Kort laten trekken in drank of room.|Infuse briefly in drinks or cream.
+Meiwijn, siroop, ijs.|May wine, syrup, ice cream.
+!Gebruik weinig: bevat cumarine. Niet bij bloedverdunners, leverklachten of zwangerschap.|Use little: contains coumarin. Not with blood thinners, liver problems or pregnancy.
+@marshmallow|Echte heemst|Marshmallow|Althaea officinalis|malvaceae|seed|kf|Heemst|mallow:#f1d6e2
+3,4|4,5,9|5,9|7,8,9,10|z|h|m|r|-25|50|60|365|12
+Vaste plant voor vochtige grond. Wortels oogst je in het tweede of derde najaar.|Perennial for moist soil. Harvest roots in the second or third autumn.
+Mild en zacht.|Mild and soft.|Bloemen rauw, wortel in koud water laten trekken.|Flowers raw, root steeped in cold water.
+Heemstthee, bloemensalade, ouderwetse spekjes.|Marshmallow tea, flower salad, old-style marshmallows.
+@meadowsweet|Moerasspirea|Meadowsweet|Filipendula ulmaria|rosaceae|plant|kf||umbel:#fbf4d8
+||3,4,9|6,7,8|p|h|m|r|-30|45|50||
+Voor natte grond of de vijverrand.|For wet soil or a pond edge.
+Amandel en honing.|Almond and honey.|Bloemen laten trekken in siroop of room.|Infuse flowers in syrup or cream.
+Bloemensiroop, panna cotta, sorbet.|Flower syrup, panna cotta, sorbet.
+!Bevat salicylaten, verwant aan aspirine: niet bij aspirine-allergie, bloedverdunners, zwangerschap of voor kinderen.|Contains salicylates, related to aspirin: not with aspirin allergy, blood thinners, pregnancy or for children.
+@valerian|Valeriaan|Valerian|Valeriana officinalis|caprifoliaceae|seed|||umbel:#f3dbe6
+3,4|4,5|5,9|9,10,11|p|h|m|r|-25|45|50|500|12
+Wortels oogst je in het tweede najaar. Knip bloemen weg voor dikkere wortels.|Harvest roots in the second autumn. Remove flowers for thicker roots.
+Aards en sterk ruikend.|Earthy with a strong smell.|Gedroogde wortel in thee.|Dried root in tea.
+Avondthee met munt, valeriaanmelk met honing, kruidenmengsel.|Evening tea with mint, valerian milk with honey, herbal blend.
+!Maakt slaperig: niet combineren met slaapmiddelen of alcohol en niet gebruiken bij zwangerschap.|Causes drowsiness: do not combine with sedatives or alcohol, and do not use when pregnant.
+@echinacea|Rode zonnehoed|Purple coneflower|Echinacea purpurea|asteraceae|seed|kf|Zonnehoed|daisy:#c45a9a
+2,3|4,5|5,9|7,8,9|z|m|m|w|-25|40|45|365|15
+Vaste plant, bloeit goed vanaf het tweede jaar. Laat zaadhoofden staan voor vogels.|Perennial, flowers well from the second year. Leave seed heads for birds.
+Bloemig, licht tintelend en bitter.|Floral, slightly tingling and bitter.|Bloemblaadjes en blad in thee.|Petals and leaves in tea.
+Kruidenthee, siroop, honing met bloemblaadjes.|Herbal tea, syrup, honey with petals.
+!Niet gebruiken bij allergie voor composieten of bij een auto-immuunziekte zonder overleg met je arts.|Do not use with a daisy family allergy, or with an autoimmune disease without asking your doctor.
+@nepitella|Bergsteentijm|Lesser calamint|Clinopodium nepeta|lamiaceae|plant|kf|Nepitella;Calamintha|spike:#d5d9f0
+3,4||4,5,9|6,7,8,9,10|z|l|l|w|-20|30|35||15
+Bloeit lang en trekt veel bijen aan.|Flowers for a long time and attracts many bees.
+Munt met oregano.|Mint with oregano.|Blad meebakken met paddenstoelen.|Fry leaves with mushrooms.
+Paddenstoelen met nepitella, artisjok, gegrilde courgette.|Mushrooms with nepitella, artichoke, grilled courgette.
+!Niet in grote hoeveelheden en niet bij zwangerschap.|Not in large amounts and not when pregnant.
+@licorice|Zoethout|Liquorice|Glycyrrhiza glabra|fabaceae|plant|||root:#a8793f
+3,4||4,5|10,11|z|m|m|r|-12|50|70||15
+Diepe, losse grond nodig. Wortels oogst je na 3 jaar.|Needs deep, loose soil. Harvest roots after 3 years.
+Zeer zoet, drop.|Very sweet, liquorice.|Wortel kauwen of in thee trekken.|Chew the root or steep in tea.
+Zoethoutthee, drop, siroop.|Liquorice tea, liquorice, syrup.
+!Eet niet te veel en niet bij hoge bloeddruk, plaspillen of zwangerschap: zoethout kan de bloeddruk verhogen.|Do not eat much, and not with high blood pressure, diuretics or pregnancy: liquorice can raise blood pressure.
+@sichuan_pepper|Sichuanpeper|Sichuan pepper|Zanthoxylum simulans|rutaceae|plant||Szechuanpeper|berry:#b8443a
+||3,4,10|9,10|z|m|m|w|-20|200|250||
+Winterharde struik met stekels. Oogst als de rode doosjes openspringen.|Hardy thorny shrub. Harvest when the red husks split open.
+Citrus en tintelend.|Citrus and tingling.|Alleen de schil roosteren en malen; gooi de zwarte zaadjes weg.|Toast and grind only the husk; discard the black seeds.
+Mapo tofu, dan dan noedels, vijfkruidenpoeder.|Mapo tofu, dan dan noodles, five-spice powder.
+@garlic_mustard|Look-zonder-look|Garlic mustard|Alliaria petiolata|brassicaceae|seed|gk||=lemon_balm
+|8,9,10||3,4,5,6|p|m|l|a|-25|20|25|180|3
+Tweejarig en zaait zich sterk uit: laat niet alle planten zaad vormen.|Biennial and self-seeds strongly: do not let every plant set seed.
+Milde knoflook en mosterd.|Mild garlic and mustard.|Jong blad en bloemen rauw.|Young leaves and flowers raw.
+Pesto, kruidenkaas, aardappelsalade.|Pesto, herb cheese, potato salad.
+@chickweed|Vogelmuur|Chickweed|Stellaria media|caryophyllaceae|seed|gk|Muur|star:#ffffff
+|2,3,4,8,9,10||3,4,5,10,11|p|m|l|a|-15|10|15|40|5
+Groeit vaak vanzelf in koele maanden en bedekt kale grond.|Often grows by itself in cool months and covers bare soil.
+Mild, als jonge maïs of sla.|Mild, like young corn or lettuce.|Rauw, of kort slinken.|Raw, or briefly wilted.
+Voorjaarssalade, pesto, broodje kaas.|Spring salad, pesto, cheese sandwich.
+!Verwar niet met guichelheil: die is giftig en heeft vierkante stengels en oranje of blauwe bloemen.|Do not confuse with scarlet pimpernel: it is poisonous, with square stems and orange or blue flowers.
+@cuban_oregano|Jamaicaanse tijm|Cuban oregano|Coleus amboinicus|lamiaceae|plant||Spaanse tijm;Cubaanse oregano|=sage
+||5,6|6,7,8,9,10|p|l|m|w|8|30|35||
+Vlezig blad: geef weinig water. Kamerplant in de winter.|Fleshy leaves: water little. Keep as a houseplant in winter.
+Oregano en tijm, heel sterk.|Oregano and thyme, very strong.|Fijngesneden meekoken.|Finely chopped and cooked.
+Jerk chicken, bonenstoof, beignets van blad.|Jerk chicken, bean stew, leaf fritters.
+@blood_sorrel|Bloedzuring|Red-veined sorrel|Rumex sanguineus|polygonaceae|seed|gk|Roodnervige zuring|sage:#8e2f45
+3|4,5,8,9|5|5,6,7,8,9,10|p|m|m|r|-20|20|30|55|8
+Pluk jong voor de mooiste kleur en malste smaak. Knip bloemstengels weg.|Pick young for the best colour and tenderness. Remove flower stems.
+Mild zurig.|Mildly tart.|Jong blad rauw, ouder blad gekookt.|Young leaves raw, older leaves cooked.
+Gemengde salade, zuringsaus, sandwich.|Mixed salad, sorrel sauce, sandwich.
+!Bevat oxaalzuur: eet met mate, zeker bij nierstenen.|Contains oxalic acid: eat in moderation, especially with kidney stones.
+@scurvy_grass|Echt lepelblad|Scurvy grass|Cochlearia officinalis|brassicaceae|seed|gk|Lepelblad|=watercress
+|3,4,8,9||3,4,5,6,10,11|p|h|l|a|-20|15|20|60|8
+Winterhard: levert vers blad als er weinig anders is.|Hardy: gives fresh leaves when little else does.
+Scherp en zout, als mierikswortel.|Hot and salty, like horseradish.|Rauw, fijngesneden.|Raw, finely chopped.
+Boterham met lepelblad, salade, kruidenkwark.|Scurvy grass sandwich, salad, herb quark.
+@bronze_fennel|Bronzen venkel|Bronze fennel|Foeniculum vulgare 'Purpureum'|apiaceae|seed|kf|Kruidenvenkel|=dill
+3,4|4,5|5|5,6,7,8,9,10|z|m|m|w|-15|50|60|90|10
+Vaste plant tot 1,8 m die geen knol vormt. Zaait zich uit.|Perennial up to 1.8 m that forms no bulb. Self-seeds.
+Zoet, anijs.|Sweet, anise.|Blad, bloemen en zaad gebruiken.|Use leaves, flowers and seeds.
+Gebakken zalm, venkelthee, salade.|Baked salmon, fennel tea, salad.

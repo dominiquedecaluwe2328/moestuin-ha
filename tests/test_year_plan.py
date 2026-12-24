@@ -65,11 +65,14 @@ def test_amounts_are_for_known_crops() -> None:
 def test_every_plannable_crop_gets_a_plan(garden: Garden) -> None:
     """Each crop has sensible months, also those without an amount of their own."""
     for yields in (YIELDS, Yields({})):
-        for crop in CROPS.crops:
+        for crop in CROPS.all_crops:
             if yields.get(crop) is None:
                 continue
             wishes = [{"crop_id": crop.id, "amount": "normal"}]
             plan = make_plan(garden, CROPS, yields, year=2027, persons=1, wishes=wishes, today=WINTER)
+            if plan.unplaced:  # Only trees from the encyclopedia are too big for a bed.
+                assert plan.unplaced == [crop.id] and crop.extended and plant_area(crop) > 1.2 * 4, crop.id
+                continue
             assert plan.blocks, crop.id
             for block in plan.blocks:
                 assert block.ground_month <= block.harvest_from <= max(block.end_month, block.harvest_from), crop.id

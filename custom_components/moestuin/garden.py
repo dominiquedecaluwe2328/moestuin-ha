@@ -70,11 +70,7 @@ class GardenPlant:
     @classmethod
     def from_crop(cls, crop: Crop, language: str, variety: Variety | None = None) -> GardenPlant:
         """Create a plant from a crop (and optionally one of its varieties)."""
-        details = crop_details(crop)
-        if variety:
-            details.update(variety.details)
-            details["tips"] = {**details["tips"], **{key: dict(value) for key, value in variety.tips.items()}}
-            details["variety_type"] = dict(variety.types)
+        details = crop_details(crop, variety)
         return cls(
             uid=uuid.uuid4().hex,
             name=variety.name(language) if variety else crop.name(language),
@@ -300,6 +296,7 @@ class GardenPlant:
             "water_l_m2_week": self.details.get("water_l_m2_week"),
             "sun_key": self.details.get("sun"),
             "variety": self.variety,
+            "icon": self.details.get("icon"),
             "variety_type": (self.details.get("variety_type") or {}).get(language),
             "tips": self.tips(language),
             "days_to_harvest": self.details.get("days_to_harvest"),
@@ -359,9 +356,9 @@ def fertilize_season(day: date) -> date:
     return day
 
 
-def crop_details(crop: Crop) -> dict[str, Any]:
-    """Return the detail fields of a crop."""
-    return {
+def crop_details(crop: Crop, variety: Variety | None = None) -> dict[str, Any]:
+    """Return the detail fields of a crop, or of one of its varieties."""
+    details: dict[str, Any] = {
         "sun": crop.sun,
         "water": crop.water,
         "feeding": crop.feeding,
@@ -373,8 +370,14 @@ def crop_details(crop: Crop) -> dict[str, Any]:
         "germination_min_c": crop.germination_min_c,
         "row_spacing_cm": crop.row_spacing_cm,
         "tips": {key: dict(value) for key, value in crop.tips.items()},
+        "icon": crop.icon,
         **{action: list(crop.months(action)) for action in ACTIONS},
     }
+    if variety:
+        details.update(variety.details)
+        details["tips"].update({key: dict(value) for key, value in variety.tips.items()})
+        details["variety_type"] = dict(variety.types)
+    return details
 
 
 @dataclass(slots=True)
@@ -424,7 +427,7 @@ class Garden:
                 plant.family = plant.family or crop.family
                 if plant.source == "database":
                     # Keep the calendar and needs in step with the built-in list.
-                    plant.details = {**plant.details, **crop_details(crop)}
+                    plant.details = {**plant.details, **crop_details(crop, crops.variety(plant.variety))}
             plant.ensure_log()
             self._plants[plant.uid] = plant
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}

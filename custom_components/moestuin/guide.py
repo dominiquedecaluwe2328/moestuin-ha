@@ -1,0 +1,129 @@
+"""The plant encyclopedia: look up every plant and variety Moestuin knows.
+
+The card reads it over the websocket when the encyclopedia is opened. The list is too
+large for entity attributes, which are sent to every open dashboard.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.components import websocket_api
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant, callback
+
+from .const import ACTIONS, DOMAIN
+from .crops import Crop, CropDatabase, Variety
+from .data import MoestuinData
+from .garden import crop_details
+
+GROUP_OF_CROP = {"tomato": "tomato", "potato": "potato"}
+LANGUAGES = ("nl", "en")
+
+
+@callback
+def async_register_guide(hass: HomeAssistant) -> None:
+    """Register the websocket commands."""
+    websocket_api.async_register_command(hass, ws_guide_list)
+    websocket_api.async_register_command(hass, ws_guide_plant)
+
+
+def _loaded(hass: HomeAssistant) -> MoestuinData | None:
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        if entry.state is ConfigEntryState.LOADED:
+            return entry.runtime_data
+    return None
+
+
+def _search_names(crop: Crop, variety: Variety | None) -> str:
+    """Return the other names a plant can be found by, in both languages."""
+    if variety:
+        return " ".join([*variety.names.values(), *variety.aliases]).casefold()
+    return " ".join([*crop.names.values(), *crop.aliases, crop.latin]).casefold()
+
+
+def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, Any]:
+    details = variety.details if variety else {}
+    return {
+        "id": variety.id if variety else crop.id,
+        "crop_id": crop.id,
+        "name": (variety or crop).name(language),
+        "latin": crop.latin,
+        "type": variety.type(language) if variety else None,
+        "groups": [GROUP_OF_CROP[crop.id]] if variety else list(crop.groups),
+        "icon": crop.icon or crop.id,
+        "sun": details.get("sun", crop.sun),
+        "months": {action: list(details.get(action, crop.months(action))) for action in ACTIONS},
+        "caution": "caution" in crop.tips,
+        "search": _search_names(crop, variety),
+    }
+
+
+def guide_list(crops: CropDatabase, language: str) -> list[dict[str, Any]]:
+    """Return a short entry for every plant and variety, sorted by name."""
+    entries = [_summary(crop, None, language) for crop in crops.all_crops]
+    entries.extend(
+        _summary(crop, variety, language)
+        for variety in crops.all_varieties
+        if (crop := crops.get(variety.crop_id))
+    )
+    return sorted(entries, key=lambda item: item["name"].casefold())
+
+
+def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, Any] | None:
+    """Return everything known about one plant or variety."""
+    variety = None
+    if (crop := crops.get(plant_id)) is None:
+        if (variety := crops.variety(plant_id)) is None or (crop := crops.get(variety.crop_id)) is None:
+            return None
+    details = crop_details(crop, variety)
+    details.pop("variety_type", None)
+    details.pop("icon", None)
+    tips = {key: value.get(language) or value["nl"] for key, value in details.pop("tips").items()}
+
+    def names(ids: list[str]) -> list[dict[str, str]]:
+        return [{"id": i, "name": other.name(language)} for i in ids if (other := crops.get(i))]
+
+    return {
+        **_summary(crop, variety, language),
+        **details,
+        "tips": tips,
+        "friends": names(crops.friends(crop.id)),
+        "enemies": names(crops.enemies(crop.id)),
+    }
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "moestuin/guide/list", vol.Optional("language", default="nl"): vol.In(LANGUAGES)}
+)
+@callback
+def ws_guide_list(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Send the short list of all plants."""
+    if (data := _loaded(hass)) is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Moestuin is not loaded")
+        return
+    connection.send_result(msg["id"], {"plants": guide_list(data.crops, msg["language"])})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "moestuin/guide/plant",
+        vol.Required("plant_id"): str,
+        vol.Optional("language", default="nl"): vol.In(LANGUAGES),
+    }
+)
+@callback
+def ws_guide_plant(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Send all details of one plant."""
+    data = _loaded(hass)
+    plant = guide_plant(data.crops, msg["plant_id"], msg["language"]) if data else None
+    if data is None or plant is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown plant")
+        return
+    connection.send_result(msg["id"], {**plant, "shop_url": data.shop_url(plant["name"])})

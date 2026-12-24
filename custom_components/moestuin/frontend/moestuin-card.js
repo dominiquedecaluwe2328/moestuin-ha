@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.25.0";
+const CARD_VERSION = "0.26.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie" },
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
@@ -44,7 +44,7 @@ const I18N = {
     water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten" },
+    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
     kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
@@ -185,7 +185,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide" },
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
@@ -218,7 +218,7 @@ const I18N = {
     water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes" },
+    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
     kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
@@ -405,6 +405,7 @@ const TAB_ICONS = {
   seeds: "mdi:seed-outline",
   health: "mdi:bug-check-outline",
   calendar: "mdi:calendar-month",
+  guide: "mdi:book-open-page-variant",
 };
 
 // Each garden action has its own cheerful colour, used everywhere (tiles, calendar, legend).
@@ -555,7 +556,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -676,6 +677,9 @@ class MoestuinCard extends HTMLElement {
   }
 
   _iconUrl(item) {
+    // Encyclopedia plants bring their own drawing.
+    const plant = typeof item === "object" ? item : (this._state("garden")?.attributes.plants || []).find((p) => p.name === item);
+    if (plant?.icon) return `${ICON_BASE}/${plant.icon}.svg?v=${CARD_VERSION}`;
     const id = typeof item === "object" ? item.crop_id || item.id || this._cropsByName()[item.name]?.id : this._cropsByName()[item]?.id;
     return `${ICON_BASE}/${CROP_ICONS.has(id) ? id : "sprout"}.svg?v=${CARD_VERSION}`;
   }
@@ -721,6 +725,11 @@ class MoestuinCard extends HTMLElement {
   _render() {
     if (!this._config || !this._hass) return;
     if (this._showWizard()) return;
+    // Do not disturb someone who is typing or choosing in the encyclopedia.
+    if (this._tab === "guide" && this._guide?.isConnected && this.shadowRoot.activeElement === this._guide) {
+      this._updateGuide();
+      return;
+    }
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -746,6 +755,12 @@ class MoestuinCard extends HTMLElement {
           .join("")}</nav>` : ""}
         <div class="body">${body}</div>
       </ha-card>`;
+    this._mountGuide();
+
+    // On a phone the tabs scroll sideways: keep the open one in view.
+    const nav = this.shadowRoot.querySelector("nav");
+    const active = nav?.querySelector(".active");
+    if (active) nav.scrollLeft = active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
 
     this.shadowRoot.querySelectorAll("button.tab").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -995,7 +1010,8 @@ class MoestuinCard extends HTMLElement {
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
           ${this._tipBlock(p.tips, ["thinning", "water", "fertilizer", "care"], t.tips_title)}
-          ${this._tipBlock(p.tips, ["taste", "cooking", "dishes"], t.kitchen_title, "kitchen")}
+          ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
+          ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
@@ -1850,6 +1866,31 @@ class MoestuinCard extends HTMLElement {
       </table></div>`;
   }
 
+  // The encyclopedia is an element of its own (moestuin-guide.js), loaded when first opened.
+  // It is kept between renders, so a search is never lost.
+  _render_guide() {
+    return `<div id="guide-slot"></div>`;
+  }
+
+  _mountGuide() {
+    const slot = this.shadowRoot.querySelector("#guide-slot");
+    if (!slot) return;
+    if (!this._guide) {
+      this._guide = document.createElement("moestuin-guide");
+      if (!customElements.get("moestuin-guide")) {
+        import(new URL(`./moestuin-guide.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the encyclopedia", err)
+        );
+      }
+    }
+    slot.replaceWith(this._guide);
+    this._updateGuide();
+  }
+
+  _updateGuide() {
+    this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION };
+  }
+
   // ---------- year plan (moestuin-yearplan.js) ----------
 
   _render_yearplan() {
@@ -2076,6 +2117,7 @@ const STYLES = `
   details.tips { margin: 6px 0 2px; font-size: 0.82rem; }
   details.tips summary { cursor: pointer; color: var(--mt-green, #4f7a3a); font-weight: 600; }
   details.tips p { margin: 4px 0; line-height: 1.35; }
+  .caution { font-size: 0.82rem; line-height: 1.35; background: #fdf0c8; color: #5c4400; border-radius: 10px; padding: 7px 10px; }
   details.tips.kitchen summary { color: #a0522d; }
   .progress .bar { height: 8px; border-radius: 999px; background: var(--mt-leaf-soft); overflow: hidden; }
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
