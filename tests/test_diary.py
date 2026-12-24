@@ -99,7 +99,7 @@ async def test_harvest_is_logged(hass: HomeAssistant, entry, freezer: FrozenDate
     assert plant["next_fertilize"] is None
 
 
-async def test_fertilize_notification(hass: HomeAssistant, entry, freezer: FrozenDateTimeFactory) -> None:
+async def test_fertilize_notification(hass: HomeAssistant, entry, separate_messages, freezer: FrozenDateTimeFactory) -> None:
     """A notification is sent on the day a plant needs feeding."""
     freezer.move_to("2027-05-01 12:00:00+02:00")
     await hass.services.async_call(DOMAIN, "log_action", {"plant": "Tomaat", "action": "plant_out"}, blocking=True)
