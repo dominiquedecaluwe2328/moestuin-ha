@@ -2,6 +2,22 @@
  "tomato": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 90 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 90 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Dief wekelijks de zijscheuten uit en bind de plant op. Houd het blad droog tegen phytophthora; een afdakje helpt buiten.",
+    "en": "Pinch out side shoots weekly and tie in the plant. Keep the leaves dry against blight; a roof helps outdoors."
+   },
    "taste": {
     "nl": "Zoet-zuur, sappig en aromatisch.",
     "en": "Sweet-sour, juicy and aromatic."
@@ -14,11 +30,29 @@
     "nl": "Tomatensoep met balletjes, caprese, pastasaus.",
     "en": "Tomato soup with meatballs, caprese, pasta sauce."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 90
  },
  "cucumber": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 100 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 100 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Laat ranken langs een net of draad groeien. Zeer kouwelijk: pas na half mei naar buiten, liefst in de kas. Oogst jong, dan blijft de plant dragen.",
+    "en": "Train up a net or string. Very frost-tender: plant out after mid-May, ideally under glass. Pick young to keep it cropping."
+   },
    "taste": {
     "nl": "Fris, licht en waterig, mild.",
     "en": "Fresh, light and watery, mild."
@@ -31,11 +65,29 @@
     "nl": "Tzatziki, komkommersalade met dille, gazpacho.",
     "en": "Tzatziki, cucumber salad with dill, gazpacho."
    }
-  }
+  },
+  "germination_min_c": 16,
+  "row_spacing_cm": 100
  },
  "courgette": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 100 cm in de rij, 100 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 100 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 100 cm apart, 100 cm between rows. You can also sow outdoors: then thin to 100 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Geef veel ruimte. Oogst op 15 tot 20 cm, anders worden het mergpompoenen. Meeldauw op het blad laat in de zomer is normaal.",
+    "en": "Give it room. Harvest at 15 to 20 cm or they turn into marrows. Powdery mildew late in summer is normal."
+   },
    "taste": {
     "nl": "Mild en licht nootachtig.",
     "en": "Mild and slightly nutty."
@@ -48,11 +100,29 @@
     "nl": "Ratatouille, courgettesoep, gevulde courgette.",
     "en": "Ratatouille, courgette soup, stuffed courgette."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 100
  },
  "pumpkin": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 150 cm in de rij, 150 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 150 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 150 cm apart, 150 cm between rows. You can also sow outdoors: then thin to 150 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Laat de ranken lopen of leid ze over een boog. Leg een plankje onder de vrucht. Oogst voor de vorst als de steel verhoutst.",
+    "en": "Let the vines run or train them over an arch. Put a board under the fruit. Harvest before frost once the stalk turns woody."
+   },
    "taste": {
     "nl": "Zoet, romig en nootachtig.",
     "en": "Sweet, creamy and nutty."
@@ -65,11 +135,29 @@
     "nl": "Pompoensoep, geroosterde pompoen met feta, pompoenrisotto.",
     "en": "Pumpkin soup, roast pumpkin with feta, pumpkin risotto."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 150
  },
  "bell_pepper": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Heeft veel warmte nodig: het best in de kas of tegen een zonnige muur. Steun de plant als de vruchten zwaar worden.",
+    "en": "Needs lots of warmth: best under glass or against a sunny wall. Support the plant when the fruits get heavy."
+   },
    "taste": {
     "nl": "Zoet en fris (rood en geel zoeter dan groen).",
     "en": "Sweet and fresh (red and yellow sweeter than green)."
@@ -82,11 +170,29 @@
     "nl": "Gevulde paprika, peperonata, paprikasoep.",
     "en": "Stuffed peppers, peperonata, pepper soup."
    }
-  }
+  },
+  "germination_min_c": 18,
+  "row_spacing_cm": 60
  },
  "chili_pepper": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 45 cm in de rij, 50 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 45 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Kiemt traag en warm (20 tot 28°C). Groeit ook goed in een pot op een zonnig terras. Minder water geeft scherpere pepers.",
+    "en": "Germinates slowly and warm (20 to 28°C). Also grows well in a pot on a sunny patio. Less water gives hotter chillies."
+   },
    "taste": {
     "nl": "Pittig tot heet, fruitig.",
     "en": "Spicy to hot, fruity."
@@ -99,11 +205,29 @@
     "nl": "Chili con carne, sambal, pasta arrabbiata.",
     "en": "Chilli con carne, sambal, pasta arrabbiata."
    }
-  }
+  },
+  "germination_min_c": 20,
+  "row_spacing_cm": 50
  },
  "eggplant": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 70 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 70 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Zeer warmteminnend, eigenlijk een kasplant. Laat 5 tot 6 vruchten per plant staan voor mooie aubergines.",
+    "en": "Very warmth-loving, really a greenhouse plant. Keep 5 to 6 fruits per plant for good aubergines."
+   },
    "taste": {
     "nl": "Mild, romig en licht bitter.",
     "en": "Mild, creamy and slightly bitter."
@@ -116,11 +240,29 @@
     "nl": "Moussaka, baba ganoush, aubergine parmigiana.",
     "en": "Moussaka, baba ganoush, aubergine parmigiana."
    }
-  }
+  },
+  "germination_min_c": 20,
+  "row_spacing_cm": 70
  },
  "lettuce": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 30 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 30 cm between rows. You can also sow outdoors: then thin to 30 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaai elke 3 weken een beetje voor een doorlopende oogst. Schiet snel door bij hitte en droogte: zaai in de zomer in halfschaduw.",
+    "en": "Sow a little every 3 weeks for a steady harvest. Bolts quickly in heat and drought: in summer sow in partial shade."
+   },
    "taste": {
     "nl": "Mild, fris en zacht.",
     "en": "Mild, fresh and soft."
@@ -133,11 +275,29 @@
     "nl": "Gemengde salade, sla met spek en ei, slawraps.",
     "en": "Mixed salad, lettuce with bacon and egg, lettuce wraps."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 30
  },
  "endive": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 35 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 35 cm between rows. You can also sow outdoors: then thin to 30 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Bind de krop een week voor de oogst samen voor een blankere, mildere andijvie. Bestand tegen lichte vorst.",
+    "en": "Tie the head together a week before harvest for paler, milder leaves. Copes with light frost."
+   },
    "taste": {
     "nl": "Licht bitter en fris.",
     "en": "Slightly bitter and fresh."
@@ -150,11 +310,29 @@
     "nl": "Stamppot rauwe andijvie, andijvie met spekjes, andijviesoep.",
     "en": "Raw endive stamppot, endive with bacon, endive soup."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 35
  },
  "spinach": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Een koele-seizoensgroente: schiet in bloei bij lange dagen en warmte. Zaai in het voorjaar en de nazomer.",
+    "en": "A cool-season crop: bolts with long days and heat. Sow in spring and late summer."
+   },
    "taste": {
     "nl": "Zacht, licht mineraal.",
     "en": "Soft, slightly mineral."
@@ -167,11 +345,29 @@
     "nl": "Spinazie met ei, quiche, spinazie à la crème.",
     "en": "Spinach with egg, quiche, creamed spinach."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 25
  },
  "rocket": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 20 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 20 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Groeit snel en schiet door in de hitte. Pluk de buitenste blaadjes, dan groeit het hart door. Aardvlooien: houd de grond vochtig.",
+    "en": "Fast-growing and bolts in heat. Pick the outer leaves so the heart keeps growing. Flea beetles: keep the soil moist."
+   },
    "taste": {
     "nl": "Pittig, peperig en nootachtig.",
     "en": "Peppery and nutty."
@@ -184,11 +380,29 @@
     "nl": "Rucolasalade met parmezaan, pizza met rucola, rucolapesto.",
     "en": "Rocket salad with parmesan, pizza with rocket, rocket pesto."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 20
  },
  "lambs_lettuce": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 15 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 15 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaai na de zomer op een vaste, onkruidvrije plek. Winterhard: oogst de hele winter door.",
+    "en": "Sow after summer on firm, weed-free soil. Hardy: harvest all winter."
+   },
    "taste": {
     "nl": "Zacht en nootachtig.",
     "en": "Soft and nutty."
@@ -201,11 +415,29 @@
     "nl": "Veldsla met spek en croutons, veldsla met peer en noten.",
     "en": "Lamb's lettuce with bacon and croutons, with pear and nuts."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 15
  },
  "swiss_chard": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 40 cm uit elkaar. Dun uit tot 30 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 40 cm apart. Thin to 30 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Pluk steeds de buitenste bladeren, dan blijft de plant maanden geven. Overwintert vaak in een zachte winter.",
+    "en": "Keep picking the outer leaves and it crops for months. Often overwinters in a mild winter."
+   },
    "taste": {
     "nl": "Mild, iets aards; stelen sappig.",
     "en": "Mild, slightly earthy; juicy stems."
@@ -218,11 +450,29 @@
     "nl": "Snijbiet met knoflook, snijbietquiche, gegratineerde stelen.",
     "en": "Chard with garlic, chard quiche, stem gratin."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 40
  },
  "kale": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 60 cm uit elkaar. Dun uit tot 50 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 60 cm apart. Thin to 50 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Vorst maakt boerenkool zoeter: oogst vanaf de eerste nachtvorst. Bescherm tegen koolwitjes met een net.",
+    "en": "Frost makes kale sweeter: harvest from the first frost. Protect against cabbage whites with a net."
+   },
    "taste": {
     "nl": "Stevig, kruidig, zoeter na vorst.",
     "en": "Robust and savoury, sweeter after frost."
@@ -235,11 +485,29 @@
     "nl": "Boerenkoolstamppot met worst, boerenkoolchips, soep.",
     "en": "Kale stamppot with sausage, kale crisps, soup."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "brussels_sprouts": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 70 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 60 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 70 cm between rows. You can also sow outdoors: then thin to 60 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Plant stevig aan en aanaarden tegen omwaaien. Breek in de herfst de top uit voor grotere spruiten. Net tegen koolvlieg en rupsen.",
+    "en": "Plant firmly and earth up against wind. Pinch out the top in autumn for bigger sprouts. Net against cabbage fly and caterpillars."
+   },
    "taste": {
     "nl": "Licht bitter en nootachtig, zoeter na vorst.",
     "en": "Slightly bitter and nutty, sweeter after frost."
@@ -252,11 +520,29 @@
     "nl": "Geroosterde spruitjes met spek, spruitjesstamppot, spruitjes met kastanjes.",
     "en": "Roast sprouts with bacon, sprout stamppot, sprouts with chestnuts."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 70
  },
  "broccoli": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Oogst de hoofdscheut voor de bloemetjes geel worden; daarna komen zijscheuten. Insectengaas tegen rupsen.",
+    "en": "Cut the main head before the buds turn yellow; side shoots follow. Insect mesh against caterpillars."
+   },
    "taste": {
     "nl": "Mild, fris en licht nootachtig.",
     "en": "Mild, fresh and slightly nutty."
@@ -269,11 +555,29 @@
     "nl": "Broccolisoep, roerbak met broccoli, ovenschotel.",
     "en": "Broccoli soup, broccoli stir-fry, broccoli bake."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "cauliflower": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 60 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Mag nooit droogvallen, anders blijft de kool klein. Vouw bladeren over de kool tegen verkleuring door de zon.",
+    "en": "Never let it dry out, or the curd stays small. Fold leaves over the curd to keep it white."
+   },
    "taste": {
     "nl": "Mild en licht zoet.",
     "en": "Mild and slightly sweet."
@@ -286,11 +590,29 @@
     "nl": "Bloemkool met kaassaus, geroosterde bloemkool, bloemkoolrijst.",
     "en": "Cauliflower cheese, roast cauliflower, cauliflower rice."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 60
  },
  "cabbage": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Plant diep en stevig. Gelijkmatig water geven voorkomt barsten. Net tegen koolvlieg en koolwitjes.",
+    "en": "Plant deep and firm. Even watering prevents splitting. Net against cabbage fly and cabbage whites."
+   },
    "taste": {
     "nl": "Fris, zoetig en knapperig.",
     "en": "Fresh, sweetish and crunchy."
@@ -303,11 +625,29 @@
     "nl": "Koolsla, zuurkool, gestoofde witte kool.",
     "en": "Coleslaw, sauerkraut, braised white cabbage."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "kohlrabi": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 25 cm in de rij, 30 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 25 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 25 cm apart, 30 cm between rows. You can also sow outdoors: then thin to 25 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Oogst als de knol zo groot is als een tennisbal, anders wordt hij houtig. Gelijkmatig water geven.",
+    "en": "Harvest at tennis-ball size or it turns woody. Water evenly."
+   },
    "taste": {
     "nl": "Zacht, zoetig en knapperig, als koolstronk maar milder.",
     "en": "Mild, sweet and crunchy."
@@ -320,11 +660,29 @@
     "nl": "Koolrabisalade met appel, koolrabi in roomsaus, frietjes uit de oven.",
     "en": "Kohlrabi and apple salad, kohlrabi in cream sauce, oven fries."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 30
  },
  "radish": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 15 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 15 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Klaar in 4 weken. Te laat oogsten geeft voos en scherp. Zaai elke 2 weken een rijtje.",
+    "en": "Ready in 4 weeks. Harvesting late makes them pithy and hot. Sow a row every 2 weeks."
+   },
    "taste": {
     "nl": "Pittig, fris en knapperig.",
     "en": "Peppery, fresh and crunchy."
@@ -337,11 +695,29 @@
     "nl": "Radijsjes met boter en zout, radijssalade, ingelegde radijs.",
     "en": "Radishes with butter and salt, radish salad, pickled radish."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 15
  },
  "carrot": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaai in losse, steenvrije grond zonder verse mest (anders vertakte wortels). Gaas tegen de wortelvlieg.",
+    "en": "Sow in loose, stone-free soil without fresh manure (or the roots fork). Mesh against carrot fly."
+   },
    "taste": {
     "nl": "Zoet en knapperig.",
     "en": "Sweet and crunchy."
@@ -354,11 +730,29 @@
     "nl": "Hutspot, wortelsoep, geroosterde wortels met honing.",
     "en": "Hutspot, carrot soup, honey-roasted carrots."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 25
  },
  "beetroot": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Elk zaadje is een kluwen van meerdere kiemplantjes: dun uit tot 1 per plek. Oogst op 5 tot 8 cm.",
+    "en": "Each seed is a cluster of seedlings: thin to 1 per spot. Harvest at 5 to 8 cm."
+   },
    "taste": {
     "nl": "Zoet en aards.",
     "en": "Sweet and earthy."
@@ -371,11 +765,29 @@
     "nl": "Bietensalade met geitenkaas, borsjtsj, ingelegde bietjes.",
     "en": "Beetroot and goat's cheese salad, borscht, pickled beetroot."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 30
  },
  "parsnip": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 35 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 35 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Gebruik altijd vers zaad, ouder zaad kiemt slecht. Kiemt traag (3 tot 4 weken). Vorst maakt hem zoeter.",
+    "en": "Always use fresh seed, old seed germinates poorly. Germinates slowly (3 to 4 weeks). Frost makes it sweeter."
+   },
    "taste": {
     "nl": "Zoet, nootachtig en kruidig.",
     "en": "Sweet, nutty and spicy."
@@ -388,11 +800,29 @@
     "nl": "Pastinaaksoep, geroosterde pastinaak, pastinaakpuree.",
     "en": "Parsnip soup, roast parsnip, parsnip mash."
    }
-  }
+  },
+  "germination_min_c": 6,
+  "row_spacing_cm": 35
  },
  "celeriac": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 40 cm in de rij, 50 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Lichtkiemer: zaad niet bedekken. Verwijder in de zomer zijwortels en onderste bladeren voor een gladde knol.",
+    "en": "Needs light to germinate: don't cover the seed. In summer remove side roots and lower leaves for a smooth root."
+   },
    "taste": {
     "nl": "Kruidig selderijaroma, nootachtig.",
     "en": "Spicy celery flavour, nutty."
@@ -405,11 +835,29 @@
     "nl": "Knolselderijpuree, céleri rémoulade, selderijsoep.",
     "en": "Celeriac mash, céleri rémoulade, celeriac soup."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "leek": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 15 cm in de rij, 35 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 15 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 15 cm apart, 35 cm between rows. You can also sow outdoors: then thin to 15 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Plant in een diep plantgat en aanaarden voor een lang wit deel. Insectengaas tegen preimot.",
+    "en": "Plant in deep holes and earth up for a long white shaft. Insect mesh against leek moth."
+   },
    "taste": {
     "nl": "Mild uienaroma, zoetig.",
     "en": "Mild onion flavour, sweetish."
@@ -422,11 +870,29 @@
     "nl": "Preisoep, preitaart, prei met ham en kaassaus.",
     "en": "Leek soup, leek tart, leeks with ham and cheese sauce."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 35
  },
  "onion": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 10 cm uit elkaar in de rij, 25 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 10 cm apart in the row, 25 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Poot de plantuitjes met het puntje net boven de grond. Stop met water geven als het loof omvalt; laat drogen voor bewaren.",
+    "en": "Plant sets with the tip just showing. Stop watering when the tops fall over; dry them before storing."
+   },
    "taste": {
     "nl": "Scherp rauw, zoet na bakken.",
     "en": "Sharp raw, sweet when cooked."
@@ -439,11 +905,29 @@
     "nl": "Franse uiensoep, gekarameliseerde uien, uientaart.",
     "en": "French onion soup, caramelised onions, onion tart."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 25
  },
  "shallot": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 15 cm uit elkaar in de rij, 25 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 15 cm apart in the row, 25 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Poot vroeg, iedere sjalot geeft een trosje van 6 tot 10. Na de oogst goed laten drogen.",
+    "en": "Plant early, each shallot gives a cluster of 6 to 10. Dry well after harvest."
+   },
    "taste": {
     "nl": "Fijn en zoeter dan ui.",
     "en": "Delicate and sweeter than onion."
@@ -456,11 +940,29 @@
     "nl": "Vinaigrette met sjalot, beurre blanc, gekonfijte sjalotten.",
     "en": "Shallot vinaigrette, beurre blanc, confit shallots."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 25
  },
  "garlic": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 15 cm uit elkaar in de rij, 25 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 15 cm apart in the row, 25 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Herfstpoten geeft grotere bollen: teentjes 5 cm diep, punt naar boven. Verwijder bloemstengels in juni.",
+    "en": "Autumn planting gives bigger bulbs: cloves 5 cm deep, tip up. Remove flower stalks in June."
+   },
    "taste": {
     "nl": "Scherp rauw, zoet en romig gepoft.",
     "en": "Sharp raw, sweet and creamy roasted."
@@ -473,11 +975,29 @@
     "nl": "Aioli, gepofte knoflook, pasta aglio e olio.",
     "en": "Aioli, roast garlic, pasta aglio e olio."
    }
-  }
+  },
+  "germination_min_c": 3,
+  "row_spacing_cm": 25
  },
  "potato": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 35 cm uit elkaar in de rij, 70 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 35 cm apart in the row, 70 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Laat voorkiemen, poot 10 cm diep en aanaarden als het loof 15 cm is. Controleer vanaf juni op phytophthora.",
+    "en": "Chit first, plant 10 cm deep and earth up when foliage is 15 cm. Check for blight from June."
+   },
    "taste": {
     "nl": "Mild en vol, kruimig of vastkokend.",
     "en": "Mild and full, floury or waxy."
@@ -490,11 +1010,29 @@
     "nl": "Frietjes, stamppot, gratin.",
     "en": "Fries, stamppot, gratin."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 70
  },
  "pea": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 50 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 50 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Geef rijshout of gaas om in te klimmen. Oogst vaak en jong voor zoete erwtjes.",
+    "en": "Give twigs or netting to climb. Pick often and young for sweet peas."
+   },
    "taste": {
     "nl": "Zoet en fris.",
     "en": "Sweet and fresh."
@@ -507,11 +1045,29 @@
     "nl": "Erwtensoep met munt, risotto met erwtjes, erwtjes en worteltjes.",
     "en": "Pea and mint soup, pea risotto, peas and carrots."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 50
  },
  "snow_pea": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 50 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 50 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Klimt graag: zet gaas of takken. Pluk de peulen plat, voor de erwtjes opzwellen.",
+    "en": "Likes to climb: provide netting or twigs. Pick the pods flat, before the peas swell."
+   },
    "taste": {
     "nl": "Zoet en knapperig.",
     "en": "Sweet and crunchy."
@@ -524,11 +1080,29 @@
     "nl": "Roerbak met peultjes, peultjessalade, Aziatische noedels.",
     "en": "Snow pea stir-fry, snow pea salad, Asian noodles."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 50
  },
  "broad_bean": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 50 cm uit elkaar. Dun uit tot 20 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 50 cm apart. Thin to 20 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Kan vroeg en verdraagt koude. Top de plant na de eerste peulen tegen zwarte luis.",
+    "en": "Can go in early and copes with cold. Pinch out the tops after the first pods against blackfly."
+   },
    "taste": {
     "nl": "Romig en nootachtig, licht bitter.",
     "en": "Creamy and nutty, slightly bitter."
@@ -541,11 +1115,29 @@
     "nl": "Tuinbonen met spekjes, tuinbonenpuree, salade met feta.",
     "en": "Broad beans with bacon, broad bean purée, salad with feta."
    }
-  }
+  },
+  "germination_min_c": 3,
+  "row_spacing_cm": 50
  },
  "green_bean": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 10 cm in de rij, 45 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 10 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 10 cm apart, 45 cm between rows. You can also sow outdoors: then thin to 10 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Pas zaaien als de grond warm is (na half mei), anders rotten de bonen. Pluk om de paar dagen.",
+    "en": "Only sow when the soil is warm (after mid-May) or the beans rot. Pick every few days."
+   },
    "taste": {
     "nl": "Fris, knapperig en mild.",
     "en": "Fresh, crunchy and mild."
@@ -558,11 +1150,29 @@
     "nl": "Boontjes met spek, salade niçoise, boontjes in tomatensaus.",
     "en": "Green beans with bacon, salade niçoise, beans in tomato sauce."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 45
  },
  "runner_bean": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 20 cm in de rij, 80 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 20 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 20 cm apart, 80 cm between rows. You can also sow outdoors: then thin to 20 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Zet stevige stokken van 2,5 m. Bij hitte vallen bloemen af: water geven en sproeien helpt.",
+    "en": "Put up sturdy 2.5 m poles. Flowers drop in heat: watering and misting helps."
+   },
    "taste": {
     "nl": "Stevig en vol boonaroma.",
     "en": "Firm with a full bean flavour."
@@ -575,11 +1185,29 @@
     "nl": "Snijbonen met aardappelen, gestoofde stokbonen, snijbonen in het zuur.",
     "en": "Runner beans with potatoes, braised runner beans, pickled beans."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 80
  },
  "sweet_corn": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 40 cm in de rij, 60 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 40 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 40 cm apart, 60 cm between rows. You can also sow outdoors: then thin to 40 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Plant in een blok in plaats van één rij, voor betere bestuiving door de wind. Oogst als de draden bruin zijn.",
+    "en": "Plant in a block, not a single row, for better wind pollination. Harvest when the silks turn brown."
+   },
    "taste": {
     "nl": "Zoet en sappig.",
     "en": "Sweet and juicy."
@@ -592,11 +1220,29 @@
     "nl": "Gegrilde maiskolf met boter, maissoep, maissalade.",
     "en": "Grilled corn on the cob, corn soup, corn salad."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 60
  },
  "strawberry": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Plant met het hart precies op de grond. Leg stro onder de vruchten. Verwijder uitlopers en vernieuw de planten om de 3 jaar.",
+    "en": "Plant with the crown at soil level. Lay straw under the fruit. Remove runners and renew plants every 3 years."
+   },
    "taste": {
     "nl": "Zoet, sappig en geurig.",
     "en": "Sweet, juicy and fragrant."
@@ -609,11 +1255,29 @@
     "nl": "Aardbeien met slagroom, aardbeienjam, aardbeientaart.",
     "en": "Strawberries and cream, strawberry jam, strawberry tart."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 60
  },
  "rhubarb": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 100 cm, 100 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 100 cm apart, 100 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Oogst niet in het eerste jaar en nooit na juni. Verwijder bloemstengels. Blad is giftig.",
+    "en": "Don't harvest in the first year or after June. Remove flower stalks. The leaves are poisonous."
+   },
    "taste": {
     "nl": "Fris en zuur.",
     "en": "Fresh and sour."
@@ -626,11 +1290,29 @@
     "nl": "Rabarbercompote, rabarbercrumble, rabarbertaart.",
     "en": "Rhubarb compote, rhubarb crumble, rhubarb pie."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 100
  },
  "asparagus": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 40 cm, 120 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 40 cm apart, 120 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Pas in het derde jaar oogsten, en na 21 juni stoppen zodat de plant kan aansterken. Een bed gaat 15 tot 20 jaar mee.",
+    "en": "Start harvesting in year three and stop after 21 June so the plant can recover. A bed lasts 15 to 20 years."
+   },
    "taste": {
     "nl": "Fijn, zoetig en licht bitter.",
     "en": "Delicate, sweetish and slightly bitter."
@@ -643,11 +1325,29 @@
     "nl": "Asperges op Vlaamse wijze, aspergesoep, gegrilde groene asperges.",
     "en": "Flemish-style asparagus, asparagus soup, grilled green asparagus."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 120
  },
  "basil": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 25 cm in de rij, 30 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 25 cm apart, 30 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Kouwelijk: pas na half mei naar buiten. Knip toppen boven een bladpaar, dan vertakt hij. Verwijder bloemen.",
+    "en": "Frost-tender: outdoors after mid-May. Pinch above a leaf pair so it branches. Remove flowers."
+   },
    "taste": {
     "nl": "Zoet, kruidig, licht anijs.",
     "en": "Sweet, spicy, hint of anise."
@@ -660,11 +1360,29 @@
     "nl": "Pesto, caprese, pizza margherita.",
     "en": "Pesto, caprese, pizza margherita."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 30
  },
  "parsley": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 20 cm in de rij, 25 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 20 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 20 cm apart, 25 cm between rows. You can also sow outdoors: then thin to 20 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Kiemt heel traag (tot 4 weken): week het zaad een nacht in. Tweejarig; in het tweede jaar bloeit hij.",
+    "en": "Germinates very slowly (up to 4 weeks): soak seed overnight. Biennial; it flowers in year two."
+   },
    "taste": {
     "nl": "Fris en groen.",
     "en": "Fresh and green."
@@ -677,11 +1395,29 @@
     "nl": "Tabouleh, gremolata, peterseliesaus.",
     "en": "Tabbouleh, gremolata, parsley sauce."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 25
  },
  "chives": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 20 cm in de rij, 25 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 20 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 20 cm apart, 25 cm between rows. You can also sow outdoors: then thin to 20 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Knip vaak, dan groeit hij dicht. Scheur de pol om de 3 jaar. Bloemen zijn eetbaar.",
+    "en": "Cut often to keep it bushy. Divide the clump every 3 years. The flowers are edible."
+   },
    "taste": {
     "nl": "Mild uiaroma.",
     "en": "Mild onion flavour."
@@ -694,11 +1430,29 @@
     "nl": "Roerei met bieslook, kruidenkwark, aardappelsalade.",
     "en": "Scrambled eggs with chives, herb quark, potato salad."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 25
  },
  "dill": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 20 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 20 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Verplant slecht: zaai meteen ter plaatse. Zaai om de 3 weken voor vers blad. Niet naast venkel (kruising).",
+    "en": "Hates transplanting: sow in place. Sow every 3 weeks for fresh leaves. Not next to fennel (cross-pollination)."
+   },
    "taste": {
     "nl": "Fris en anijsachtig.",
     "en": "Fresh and anise-like."
@@ -711,11 +1465,29 @@
     "nl": "Gravad lax, komkommersalade, augurken in het zuur.",
     "en": "Gravlax, cucumber salad, pickled gherkins."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 30
  },
  "coriander": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Schiet snel in bloei bij warmte: zaai in halfschaduw en vaak een beetje. Laat een paar planten zaad zetten.",
+    "en": "Bolts quickly in heat: sow in partial shade, little and often. Let a few plants set seed."
+   },
    "taste": {
     "nl": "Fris en citrusachtig (sommigen proeven zeep).",
     "en": "Fresh and citrusy (some taste soap)."
@@ -728,11 +1500,29 @@
     "nl": "Guacamole, Thaise curry, salsa.",
     "en": "Guacamole, Thai curry, salsa."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 25
  },
  "thyme": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 25 cm, 30 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 25 cm apart, 30 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Houdt van arme, droge grond. Snoei na de bloei licht terug, niet in het oude hout.",
+    "en": "Likes poor, dry soil. Trim lightly after flowering, not into old wood."
+   },
    "taste": {
     "nl": "Kruidig en warm.",
     "en": "Savoury and warm."
@@ -745,11 +1535,29 @@
     "nl": "Stoofvlees, geroosterde groenten, tijmaardappelen.",
     "en": "Stews, roast vegetables, thyme potatoes."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 30
  },
  "gherkin": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 100 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 60 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 100 cm between rows. You can also sow outdoors: then thin to 60 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Leid langs een net. Pluk dagelijks klein voor het inmaken. Zeer kouwelijk.",
+    "en": "Train up a net. Pick small daily for pickling. Very frost-tender."
+   },
    "taste": {
     "nl": "Fris en knapperig.",
     "en": "Fresh and crunchy."
@@ -762,11 +1570,29 @@
     "nl": "Augurken in het zuur, piccalilly, bij paté.",
     "en": "Pickled gherkins, piccalilli, with pâté."
    }
-  }
+  },
+  "germination_min_c": 16,
+  "row_spacing_cm": 100
  },
  "melon": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 80 cm in de rij, 100 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 80 cm apart, 100 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Eigenlijk alleen in de kas of onder glas. Top na 4 à 5 bladeren en laat 3 tot 4 vruchten per plant.",
+    "en": "Really only under glass. Pinch out after 4 to 5 leaves and keep 3 to 4 fruits per plant."
+   },
    "taste": {
     "nl": "Zoet, sappig en geurig.",
     "en": "Sweet, juicy and fragrant."
@@ -779,11 +1605,29 @@
     "nl": "Meloen met ham, fruitsalade, meloensorbet.",
     "en": "Melon with ham, fruit salad, melon sorbet."
    }
-  }
+  },
+  "germination_min_c": 18,
+  "row_spacing_cm": 100
  },
  "ground_cherry": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 80 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 80 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Groeit breed en wild. Oogst als de lampionnetjes droog en papierachtig zijn; de vruchten vallen vaak vanzelf.",
+    "en": "Grows wide and sprawling. Harvest when the husks are dry and papery; fruits often drop on their own."
+   },
    "taste": {
     "nl": "Zoetzuur en tropisch.",
     "en": "Sweet-sour and tropical."
@@ -796,11 +1640,29 @@
     "nl": "Ananaskersjam, in chocolade gedoopt, in fruitsalade.",
     "en": "Ground cherry jam, dipped in chocolate, in fruit salad."
    }
-  }
+  },
+  "germination_min_c": 18,
+  "row_spacing_cm": 80
  },
  "summer_purslane": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Kan pas als het warm is. Snijd boven de onderste bladeren, dan groeit hij opnieuw uit.",
+    "en": "Only when it is warm. Cut above the lowest leaves and it regrows."
+   },
    "taste": {
     "nl": "Fris, licht zuur en zoutig.",
     "en": "Fresh, slightly sour and salty."
@@ -813,11 +1675,29 @@
     "nl": "Postelein met spek en aardappelen, Griekse salade, roerbak.",
     "en": "Purslane with bacon and potatoes, Greek salad, stir-fry."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 25
  },
  "winter_purslane": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 20 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 20 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Kiemt alleen koel (onder 12°C): zaai na de zomer. Winterhard, ook in de koude bak.",
+    "en": "Only germinates cool (below 12°C): sow after summer. Hardy, also in a cold frame."
+   },
    "taste": {
     "nl": "Mild en fris.",
     "en": "Mild and fresh."
@@ -830,11 +1710,29 @@
     "nl": "Winterpostelein met spek, salade, stamppot.",
     "en": "Winter purslane with bacon, salad, stamppot."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 20
  },
  "turnip": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Groeit snel; oogst jong voor zachte raapjes. Aardvlooien: grond vochtig houden of gaas.",
+    "en": "Fast-growing; harvest young for tender turnips. Flea beetles: keep soil moist or use mesh."
+   },
    "taste": {
     "nl": "Mild en licht pittig.",
     "en": "Mild and slightly peppery."
@@ -847,11 +1745,29 @@
     "nl": "Raapjes in boter, raapstamppot, groentesoep.",
     "en": "Buttered turnips, turnip stamppot, vegetable soup."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 30
  },
  "salsify": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Heeft diepe, losse grond nodig. Laat staan tot de winter en oogst voorzichtig: de wortels breken snel.",
+    "en": "Needs deep, loose soil. Leave until winter and lift carefully: the roots snap easily."
+   },
    "taste": {
     "nl": "Fijn, nootachtig, iets zoals asperge.",
     "en": "Delicate, nutty, a bit like asparagus."
@@ -864,11 +1780,29 @@
     "nl": "Schorseneren in witte saus, gebakken schorseneren, gratin.",
     "en": "Salsify in white sauce, fried salsify, gratin."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 30
  },
  "celery": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 45 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 45 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Lichtkiemer. Houd vochtig. Bind de stelen in of aanaarden voor bleke, malse stengels.",
+    "en": "Needs light to germinate. Keep moist. Wrap or earth up the stalks for pale, tender stems."
+   },
    "taste": {
     "nl": "Fris, knapperig en kruidig.",
     "en": "Fresh, crunchy and savoury."
@@ -881,11 +1815,29 @@
     "nl": "Waldorfsalade, selderijsoep, bolognese.",
     "en": "Waldorf salad, celery soup, bolognese."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 45
  },
  "leaf_celery": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 20 cm in de rij, 30 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 20 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 20 cm apart, 30 cm between rows. You can also sow outdoors: then thin to 20 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Snijd steeds de buitenste stelen. Sterk van smaak, een paar planten is genoeg.",
+    "en": "Keep cutting the outer stems. Strong flavour, a few plants are enough."
+   },
    "taste": {
     "nl": "Krachtig selderijaroma.",
     "en": "Strong celery flavour."
@@ -898,11 +1850,29 @@
     "nl": "Groentesoep, stoofpot, bouillon.",
     "en": "Vegetable soup, stew, stock."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 30
  },
  "cress": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai dicht op een vochtige ondergrond of breedwerpig in de tuin; niet uitdunnen.",
+    "en": "Sow densely on a damp base or broadcast in the garden; no thinning needed."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Klaar in een week, ook op de vensterbank op een vochtig keukenpapier.",
+    "en": "Ready in a week, also on the windowsill on damp kitchen paper."
+   },
    "taste": {
     "nl": "Pittig en fris.",
     "en": "Peppery and fresh."
@@ -915,11 +1885,29 @@
     "nl": "Eiersalade met tuinkers, op brood, in soep.",
     "en": "Egg salad with cress, on bread, in soup."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 10
  },
  "alfalfa": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Niet in de tuin: zaai als kiemgroente in een kiempot, 1 à 2 eetlepels zaad per pot.",
+    "en": "Not in the garden: grow as sprouts in a jar, 1 to 2 tablespoons of seed per jar."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Als kiemgroente: spoel 2 keer per dag in een kiempot en eet na 5 tot 7 dagen. Hygiëne is belangrijk.",
+    "en": "As sprouts: rinse twice a day in a sprouting jar and eat after 5 to 7 days. Keep everything clean."
+   },
    "taste": {
     "nl": "Fris, mild en nootachtig.",
     "en": "Fresh, mild and nutty."
@@ -932,11 +1920,29 @@
     "nl": "Op broodjes, in salades, in wraps.",
     "en": "On sandwiches, in salads, in wraps."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 5
  },
  "fennel": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 40 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 40 cm between rows. You can also sow outdoors: then thin to 30 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Zaai pas na de langste dag (juni-juli), anders schiet hij door. Aanaarden voor een witte knol.",
+    "en": "Sow after the longest day (June-July) or it bolts. Earth up for a white bulb."
+   },
    "taste": {
     "nl": "Zoet en anijsachtig.",
     "en": "Sweet and anise-like."
@@ -949,11 +1955,29 @@
     "nl": "Venkelsalade met sinaasappel, gegratineerde venkel, vis met venkel.",
     "en": "Fennel and orange salad, fennel gratin, fish with fennel."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 40
  },
  "chicory": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 40 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 40 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Rooi de wortels in november en laat ze in het donker trekken voor de witloofkroppen.",
+    "en": "Lift the roots in November and force them in the dark for the chicons."
+   },
    "taste": {
     "nl": "Licht bitter en fris.",
     "en": "Slightly bitter and fresh."
@@ -966,11 +1990,29 @@
     "nl": "Witloof met ham en kaassaus, witloofsalade, gestoofd witloof.",
     "en": "Chicory with ham and cheese sauce, chicory salad, braised chicory."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 40
  },
  "red_cabbage": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 50 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows. You can also sow outdoors: then thin to 50 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Lange teelt: plant stevig en geef genoeg ruimte. Net tegen koolvlieg en rupsen.",
+    "en": "Long season: plant firmly and give enough space. Net against cabbage fly and caterpillars."
+   },
    "taste": {
     "nl": "Zoetig en stevig.",
     "en": "Sweetish and firm."
@@ -983,11 +2025,29 @@
     "nl": "Rode kool met appeltjes, rodekoolsalade, stoofpot.",
     "en": "Red cabbage with apples, red cabbage slaw, stew."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "savoy_cabbage": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Winterhard en vorst maakt hem zoeter. Net tegen rupsen.",
+    "en": "Hardy, and frost makes it sweeter. Net against caterpillars."
+   },
    "taste": {
     "nl": "Mild en zoetig, zacht blad.",
     "en": "Mild and sweetish, tender leaves."
@@ -1000,11 +2060,29 @@
     "nl": "Savooiekool met worst, koolrolletjes, stamppot.",
     "en": "Savoy cabbage with sausage, cabbage rolls, stamppot."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "chinese_cabbage": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 35 cm in de rij, 45 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 35 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 35 cm apart, 45 cm between rows. You can also sow outdoors: then thin to 35 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Zaai pas na half juni, anders schiet hij door. Nooit laten uitdrogen. Gaas tegen aardvlooien.",
+    "en": "Sow after mid-June or it bolts. Never let it dry out. Mesh against flea beetles."
+   },
    "taste": {
     "nl": "Mild, fris en sappig.",
     "en": "Mild, fresh and juicy."
@@ -1017,11 +2095,29 @@
     "nl": "Kimchi, roerbak, Chinese koolsalade.",
     "en": "Kimchi, stir-fry, Chinese cabbage salad."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 45
  },
  "onion_seed": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 10 cm in de rij, 25 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 10 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 10 cm apart, 25 cm between rows. You can also sow outdoors: then thin to 10 cm."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Lange teelt. Houd vrij van onkruid. Stop met water geven als het loof omvalt.",
+    "en": "Long season. Keep weed-free. Stop watering when the tops fall over."
+   },
    "taste": {
     "nl": "Scherp rauw, zoet na bakken.",
     "en": "Sharp raw, sweet when cooked."
@@ -1034,11 +2130,29 @@
     "nl": "Uiensoep, uienringen, uientaart.",
     "en": "Onion soup, onion rings, onion tart."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 25
  },
  "spring_onion": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 15 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 15 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaai om de 3 weken een rijtje. Oogst als potloodstengels.",
+    "en": "Sow a row every 3 weeks. Harvest at pencil thickness."
+   },
    "taste": {
     "nl": "Fris en mild uiaroma.",
     "en": "Fresh, mild onion flavour."
@@ -1051,11 +2165,29 @@
     "nl": "Roerbak, Aziatische noedels, gegrilde lente-ui.",
     "en": "Stir-fry, Asian noodles, grilled spring onions."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 15
  },
  "chervil": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 20 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 20 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Groeit graag koel en in halfschaduw. Schiet snel door in de zomer: zaai vaak een beetje.",
+    "en": "Likes cool conditions and partial shade. Bolts quickly in summer: sow little and often."
+   },
    "taste": {
     "nl": "Fijn anijs- en peterseliearoma.",
     "en": "Delicate anise-parsley flavour."
@@ -1068,11 +2200,29 @@
     "nl": "Kervelsoep, omelet met kervel, bij vis.",
     "en": "Chervil soup, chervil omelette, with fish."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 20
  },
  "oregano": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 40 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 40 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Lichtkiemer. Houdt van droog en zon; knip na de bloei terug.",
+    "en": "Needs light to germinate. Likes dry and sunny; cut back after flowering."
+   },
    "taste": {
     "nl": "Kruidig en warm.",
     "en": "Savoury and warm."
@@ -1085,11 +2235,29 @@
     "nl": "Pizza, tomatensaus, Griekse salade.",
     "en": "Pizza, tomato sauce, Greek salad."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 40
  },
  "sage": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 40 cm in de rij, 50 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Snoei in het voorjaar terug tot net boven het oude hout. Natte winters zijn erger dan vorst.",
+    "en": "Prune back in spring to just above old wood. Wet winters are worse than frost."
+   },
    "taste": {
     "nl": "Kruidig en licht bitter.",
     "en": "Savoury and slightly bitter."
@@ -1102,11 +2270,29 @@
     "nl": "Saltimbocca, pasta met salieboter, gevulde kip.",
     "en": "Saltimbocca, pasta with sage butter, stuffed chicken."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "rosemary": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 50 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Goed doorlatende grond, natte voeten in de winter is fataal. In strenge winter afdekken of in pot binnen.",
+    "en": "Well-drained soil, wet feet in winter are fatal. Cover in harsh winters or bring the pot in."
+   },
    "taste": {
     "nl": "Krachtig, harsachtig.",
     "en": "Strong and resinous."
@@ -1119,11 +2305,29 @@
     "nl": "Rozemarijnaardappelen, lamsbout, focaccia.",
     "en": "Rosemary potatoes, roast lamb, focaccia."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 60
  },
  "mint": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 40 cm, 50 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Woekert: plant in een pot of in een bodemloze emmer in de grond. Knip vaak.",
+    "en": "Spreads wildly: plant in a pot or a bottomless bucket sunk in the ground. Cut often."
+   },
    "taste": {
     "nl": "Fris en koel.",
     "en": "Fresh and cool."
@@ -1136,11 +2340,29 @@
     "nl": "Muntthee, tabouleh, erwtensoep met munt.",
     "en": "Mint tea, tabbouleh, pea and mint soup."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "mustard": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Breedwerpig zaaien of in rijen van 15 cm; niet uitdunnen.",
+    "en": "Broadcast or sow in rows 15 cm apart; no thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Niet bemesten: deze plant voedt juist de bodem.",
+    "en": "No feeding: this plant feeds the soil."
+   },
+   "care": {
+    "nl": "Groenbemester: maai voor de zaadzetting en spit onder. Geen kool erna (zelfde familie, knolvoet).",
+    "en": "Green manure: mow before it sets seed and dig in. No cabbages after it (same family, clubroot)."
+   },
    "taste": {
     "nl": "Groenbemester: niet bedoeld voor de keuken.",
     "en": "Green manure: not meant for the kitchen."
@@ -1153,11 +2375,29 @@
     "nl": "Geen; spit hem onder voor een betere bodem.",
     "en": "None; dig it in for better soil."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 15
  },
  "phacelia": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Breedwerpig zaaien of in rijen van 15 cm; niet uitdunnen.",
+    "en": "Broadcast or sow in rows 15 cm apart; no thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Niet bemesten: deze plant voedt juist de bodem.",
+    "en": "No feeding: this plant feeds the soil."
+   },
+   "care": {
+    "nl": "Groenbemester die bijen lokt. Maai voor de zaadzetting; vriest in de winter dood en wordt mulch.",
+    "en": "Bee-friendly green manure. Mow before seeding; it dies in frost and becomes mulch."
+   },
    "taste": {
     "nl": "Groenbemester: niet eetbaar.",
     "en": "Green manure: not edible."
@@ -1170,11 +2410,29 @@
     "nl": "Geen.",
     "en": "None."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 15
  },
  "lovage": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 60 cm, 80 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 60 cm apart, 80 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Wordt een grote vaste plant van 2 m. Eén plant is genoeg voor een gezin.",
+    "en": "Becomes a large perennial up to 2 m. One plant is enough for a family."
+   },
    "taste": {
     "nl": "Krachtig selderij-maggiaroma.",
     "en": "Strong celery-stock flavour."
@@ -1187,11 +2445,29 @@
     "nl": "Groentesoep, bouillon, aardappelsalade.",
     "en": "Vegetable soup, stock, potato salad."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 80
  },
  "tarragon": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 50 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Kies Franse dragon (stekplant, beste smaak). Snijd in de herfst af en dek af in de winter.",
+    "en": "Choose French tarragon (from cuttings, best flavour). Cut back in autumn and mulch in winter."
+   },
    "taste": {
     "nl": "Fijn anijsaroma, zoetig.",
     "en": "Delicate anise flavour, sweetish."
@@ -1204,11 +2480,29 @@
     "nl": "Bearnaisesaus, kip met dragon, dragonazijn.",
     "en": "Béarnaise sauce, tarragon chicken, tarragon vinegar."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 60
  },
  "lemon_balm": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 40 cm in de rij, 50 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 40 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 40 cm apart, 50 cm between rows. You can also sow outdoors: then thin to 40 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaait zich makkelijk uit: knip na de bloei terug. Ook goed in halfschaduw.",
+    "en": "Self-seeds easily: cut back after flowering. Also fine in partial shade."
+   },
    "taste": {
     "nl": "Fris citroenaroma.",
     "en": "Fresh lemon flavour."
@@ -1221,11 +2515,29 @@
     "nl": "Melissethee, fruitsalade, limonade.",
     "en": "Lemon balm tea, fruit salad, lemonade."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "savory": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 25 cm in de rij, 30 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 25 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 25 cm apart, 30 cm between rows. You can also sow outdoors: then thin to 25 cm."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Lichtkiemer. Zet hem tussen de bonen: hij zou luizen weren.",
+    "en": "Needs light to germinate. Plant between beans: said to deter aphids."
+   },
    "taste": {
     "nl": "Pittig en peperig.",
     "en": "Spicy and peppery."
@@ -1238,11 +2550,29 @@
     "nl": "Sperziebonen met bonenkruid, bonensoep, stoofpot.",
     "en": "Green beans with savory, bean soup, stew."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 30
  },
  "marjoram": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 25 cm in de rij, 30 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 25 cm apart, 30 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Lichtkiemer en kouwelijk: pas na half mei buiten.",
+    "en": "Needs light to germinate and is frost-tender: outdoors after mid-May."
+   },
    "taste": {
     "nl": "Zoet en kruidig, milder dan oregano.",
     "en": "Sweet and savoury, milder than oregano."
@@ -1255,11 +2585,29 @@
     "nl": "Gehaktballen, erwtensoep, tomatensaus.",
     "en": "Meatballs, pea soup, tomato sauce."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 30
  },
  "bay_laurel": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 100 cm, 100 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 100 cm apart, 100 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Niet winterhard bij strenge vorst: in pot houden en vorstvrij overwinteren. Weinig water in de winter.",
+    "en": "Not hardy in severe frost: keep in a pot and overwinter frost-free. Little water in winter."
+   },
    "taste": {
     "nl": "Kruidig en warm.",
     "en": "Savoury and warm."
@@ -1272,11 +2620,29 @@
     "nl": "Stoofvlees, bouillon, rijstpudding.",
     "en": "Beef stew, stock, rice pudding."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 100
  },
  "sorrel": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 35 cm uit elkaar. Dun uit tot 30 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 35 cm apart. Thin to 30 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Vaste plant: verwijder bloemstengels voor meer blad. Pluk jong blad, dat is het malst.",
+    "en": "Perennial: remove flower stalks for more leaves. Pick young leaves, they are the most tender."
+   },
    "taste": {
     "nl": "Fris en zuur, citroenachtig.",
     "en": "Fresh and sour, lemony."
@@ -1289,11 +2655,29 @@
     "nl": "Zuringsoep, zuringsaus bij vis, salade.",
     "en": "Sorrel soup, sorrel sauce with fish, salad."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 35
  },
  "borage": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 50 cm uit elkaar. Dun uit tot 40 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 50 cm apart. Thin to 40 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Bijenmagneet die zichzelf uitzaait. Verplant slecht: zaai ter plaatse.",
+    "en": "A bee magnet that self-seeds. Dislikes transplanting: sow in place."
+   },
    "taste": {
     "nl": "Fris, komkommerachtig.",
     "en": "Fresh, cucumber-like."
@@ -1306,11 +2690,29 @@
     "nl": "Bloemen in salade, in ijsblokjes, in limonade.",
     "en": "Flowers in salad, in ice cubes, in lemonade."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 50
  },
  "nasturtium": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 40 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 40 cm between rows. You can also sow outdoors: then thin to 30 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Arme grond geeft meer bloemen, rijke grond meer blad. Lokt zwarte luis weg van andere planten.",
+    "en": "Poor soil gives more flowers, rich soil more leaves. Lures blackfly away from other plants."
+   },
    "taste": {
     "nl": "Pittig en peperig, als waterkers.",
     "en": "Peppery, like watercress."
@@ -1323,11 +2725,29 @@
     "nl": "Bloemensalade, 'kappertjes', kruidenboter.",
     "en": "Flower salad, 'capers', herb butter."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 40
  },
  "chamomile": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 25 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 25 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Lichtkiemer: zaad alleen aandrukken. Pluk de bloemen bij zonnig weer en droog ze.",
+    "en": "Needs light to germinate: just press seed in. Pick flowers on a sunny day and dry them."
+   },
    "taste": {
     "nl": "Zacht, honingachtig.",
     "en": "Soft, honey-like."
@@ -1340,11 +2760,29 @@
     "nl": "Kamillethee, kamille-ijs, siroop.",
     "en": "Chamomile tea, chamomile ice cream, syrup."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 25
  },
  "lemongrass": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 60 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 60 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Tropische plant: in pot zetten en binnen overwinteren bij minimaal 10°C.",
+    "en": "Tropical plant: grow in a pot and overwinter indoors at 10°C or more."
+   },
    "taste": {
     "nl": "Fris citrusaroma.",
     "en": "Fresh citrus flavour."
@@ -1357,11 +2795,29 @@
     "nl": "Tom yum, Thaise curry, citroengrasthee.",
     "en": "Tom yum, Thai curry, lemongrass tea."
    }
-  }
+  },
+  "germination_min_c": 20,
+  "row_spacing_cm": 60
  },
  "lavender": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 40 cm, 50 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Snoei na de bloei en in het voorjaar terug, nooit in het kale hout. Kalkrijke, droge grond.",
+    "en": "Prune after flowering and in spring, never into bare wood. Limy, dry soil."
+   },
    "taste": {
     "nl": "Bloemig en licht bitter.",
     "en": "Floral and slightly bitter."
@@ -1374,11 +2830,29 @@
     "nl": "Lavendelsiroop, lavendelkoekjes, herbes de Provence.",
     "en": "Lavender syrup, lavender biscuits, herbes de Provence."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "garlic_chives": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 20 cm in de rij, 30 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 20 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 20 cm apart, 30 cm between rows. You can also sow outdoors: then thin to 20 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Vaste plant; knip vaak. Haal uitgebloeide bloemen weg, anders zaait hij overal uit.",
+    "en": "Perennial; cut often. Remove spent flowers or it self-seeds everywhere."
+   },
    "taste": {
     "nl": "Mild knoflookaroma.",
     "en": "Mild garlic flavour."
@@ -1391,11 +2865,29 @@
     "nl": "Dumplings, roerei, noedels.",
     "en": "Dumplings, scrambled eggs, noodles."
    }
-  }
+  },
+  "germination_min_c": 12,
+  "row_spacing_cm": 30
  },
  "stevia": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 40 cm, 50 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Niet winterhard: in pot binnen overwinteren. Oogst blad voor de bloei, dan is het het zoetst.",
+    "en": "Not hardy: overwinter indoors in a pot. Pick leaves before flowering, when they are sweetest."
+   },
    "taste": {
     "nl": "Zeer zoet met een licht dropachtige nasmaak.",
     "en": "Very sweet with a slight liquorice aftertaste."
@@ -1408,11 +2900,29 @@
     "nl": "Thee, limonade, desserts.",
     "en": "Tea, lemonade, desserts."
    }
-  }
+  },
+  "germination_min_c": 20,
+  "row_spacing_cm": 50
  },
  "calendula": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 30 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 30 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Bloeit lang als je uitgebloeide bloemen wegknipt. Zaait zichzelf uit en lokt nuttige insecten.",
+    "en": "Flowers for long if you deadhead. Self-seeds and attracts beneficial insects."
+   },
    "taste": {
     "nl": "Licht kruidig en bitter.",
     "en": "Slightly spicy and bitter."
@@ -1425,11 +2935,29 @@
     "nl": "Bloemensalade, kruidenboter, rijst met goudsbloem.",
     "en": "Flower salad, herb butter, calendula rice."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 30
  },
  "artichoke": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 90 cm in de rij, 100 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 90 cm apart, 100 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Vaste plant voor een warme plek. Dek in de winter af met stro of blad tegen vorst.",
+    "en": "Perennial for a warm spot. Cover with straw or leaves in winter against frost."
+   },
    "taste": {
     "nl": "Fijn, nootachtig en licht bitter.",
     "en": "Delicate, nutty and slightly bitter."
@@ -1442,11 +2970,29 @@
     "nl": "Artisjok met vinaigrette, gevulde artisjok, artisjokdip.",
     "en": "Artichoke with vinaigrette, stuffed artichoke, artichoke dip."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 100
  },
  "jerusalem_artichoke": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 50 cm uit elkaar in de rij, 75 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 50 cm apart in the row, 75 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Woekert en wordt tot 3 m hoog: kies een vaste hoek. Laat de knollen in de grond en oogst naar behoefte.",
+    "en": "Spreads and grows up to 3 m: give it its own corner. Leave tubers in the ground and dig as needed."
+   },
    "taste": {
     "nl": "Zoet en nootachtig, als artisjok.",
     "en": "Sweet and nutty, like artichoke."
@@ -1459,11 +3005,29 @@
     "nl": "Aardpeersoep, geroosterde aardpeer, chips.",
     "en": "Jerusalem artichoke soup, roasted, crisps."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 75
  },
  "romanesco": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 70 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 70 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Lastiger dan bloemkool: gelijkmatig water en voeding, anders vormt hij geen roos.",
+    "en": "Trickier than cauliflower: even water and feeding or it won't form a head."
+   },
    "taste": {
     "nl": "Mild en nootachtig, fijner dan bloemkool.",
     "en": "Mild and nutty, finer than cauliflower."
@@ -1476,11 +3040,29 @@
     "nl": "Geroosterde romanesco, pasta met romanesco, gratin.",
     "en": "Roast romanesco, pasta with romanesco, gratin."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 70
  },
  "pak_choi": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 25 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 25 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Schiet door bij lange dagen: zaai in het voorjaar of na de zomer. Gaas tegen aardvlooien.",
+    "en": "Bolts with long days: sow in spring or after summer. Mesh against flea beetles."
+   },
    "taste": {
     "nl": "Mild, sappig en fris.",
     "en": "Mild, juicy and fresh."
@@ -1493,11 +3075,29 @@
     "nl": "Paksoi met oestersaus, noedelsoep, roerbak.",
     "en": "Pak choi with oyster sauce, noodle soup, stir-fry."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 30
  },
  "pointed_cabbage": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 45 cm in de rij, 50 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 45 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 45 cm apart, 50 cm between rows. You can also sow outdoors: then thin to 45 cm."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Snelle, malse kool. Net tegen koolvlieg en rupsen.",
+    "en": "Quick, tender cabbage. Net against cabbage fly and caterpillars."
+   },
    "taste": {
     "nl": "Zoet en mals.",
     "en": "Sweet and tender."
@@ -1510,11 +3110,29 @@
     "nl": "Spitskool met spek, koolsla, roerbak.",
     "en": "Pointed cabbage with bacon, coleslaw, stir-fry."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 50
  },
  "cavolo_nero": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 60 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 50 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 60 cm between rows. You can also sow outdoors: then thin to 50 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Pluk de onderste bladeren, dan groeit hij als een palmboompje door. Winterhard.",
+    "en": "Pick the lower leaves and it grows on like a little palm tree. Hardy."
+   },
    "taste": {
     "nl": "Diep, kruidig en licht zoet.",
     "en": "Deep, savoury and slightly sweet."
@@ -1527,11 +3145,29 @@
     "nl": "Ribollita, pasta met palmkool, minestrone.",
     "en": "Ribollita, pasta with cavolo nero, minestrone."
    }
-  }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 60
  },
  "turnip_greens": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 15 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 15 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Maai na 6 weken af. Breedwerpig of in rijtjes zaaien.",
+    "en": "Cut after 6 weeks. Broadcast or sow in rows."
+   },
    "taste": {
     "nl": "Fris en licht pittig.",
     "en": "Fresh and slightly peppery."
@@ -1544,11 +3180,29 @@
     "nl": "Raapstelenstamppot, salade, soep.",
     "en": "Turnip greens stamppot, salad, soup."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 15
  },
  "romaine": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 35 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 30 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 35 cm between rows. You can also sow outdoors: then thin to 30 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Bestand tegen warmte en schiet minder snel door dan kropsla. Bind samen voor een blank hart.",
+    "en": "Copes with heat and bolts less than butterhead. Tie together for a pale heart."
+   },
    "taste": {
     "nl": "Knapperig en fris, licht zoet.",
     "en": "Crunchy and fresh, slightly sweet."
@@ -1561,11 +3215,29 @@
     "nl": "Caesarsalade, gegrilde bindsla, wraps.",
     "en": "Caesar salad, grilled romaine, wraps."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 35
  },
  "daikon": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 35 cm uit elkaar. Dun uit tot 15 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 35 cm apart. Thin to 15 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zaai in de nazomer voor de beste wortels. Diepe, losse grond.",
+    "en": "Sow in late summer for the best roots. Deep, loose soil."
+   },
    "taste": {
     "nl": "Mild pittig en sappig.",
     "en": "Mildly peppery and juicy."
@@ -1578,11 +3250,29 @@
     "nl": "Ingelegde rammenas, salade, miso-soep.",
     "en": "Pickled daikon, salad, miso soup."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 35
  },
  "hamburg_parsley": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Lange teelt; laat staan tot de winter. Winterhard.",
+    "en": "Long season; leave until winter. Hardy."
+   },
    "taste": {
     "nl": "Zoet, met een peterselie- en selderijaroma.",
     "en": "Sweet, with a parsley-celery flavour."
@@ -1595,11 +3285,29 @@
     "nl": "Wortelpeterseliesoep, geroosterde wortels, puree.",
     "en": "Parsley root soup, roast roots, mash."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 30
  },
  "marrowfat_pea": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 50 cm uit elkaar. Dun uit tot 5 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 50 cm apart. Thin to 5 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Vlinderbloemige: maakt zelf stikstof aan, dus geen mest nodig. Wat compost volstaat.",
+    "en": "Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough."
+   },
+   "care": {
+    "nl": "Klimt: zet takken of gaas. Laat de peulen aan de plant drogen voor droge kapucijners.",
+    "en": "Climbs: give twigs or netting. Let the pods dry on the plant for dried peas."
+   },
    "taste": {
     "nl": "Vol, bloemig en nootachtig.",
     "en": "Full, floury and nutty."
@@ -1612,11 +3320,29 @@
     "nl": "Kapucijners met spek en zuur, soep, stoofpot.",
     "en": "Marrowfat peas with bacon and pickles, soup, stew."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 50
  },
  "watermelon": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 100 cm in de rij, 150 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 100 cm apart, 150 cm between rows."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+    "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+   },
+   "care": {
+    "nl": "Alleen in de kas of in een heel warme zomer. Leg de vrucht op een plankje en geef minder water als ze rijpen.",
+    "en": "Only under glass or in a very warm summer. Put fruit on a board and water less as they ripen."
+   },
    "taste": {
     "nl": "Zeer sappig, zoet en verfrissend.",
     "en": "Very juicy, sweet and refreshing."
@@ -1629,11 +3355,29 @@
     "nl": "Watermeloen met feta en munt, sorbet, smoothie.",
     "en": "Watermelon with feta and mint, sorbet, smoothie."
    }
-  }
+  },
+  "germination_min_c": 20,
+  "row_spacing_cm": 150
  },
  "mizuna": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 25 cm uit elkaar. Dun uit tot 20 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 25 cm apart. Thin to 20 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Snijd en laat opnieuw uitgroeien. Schiet door bij lange dagen.",
+    "en": "Cut and come again. Bolts with long days."
+   },
    "taste": {
     "nl": "Mild pittig en fris.",
     "en": "Mildly peppery and fresh."
@@ -1646,11 +3390,29 @@
     "nl": "Gemengde salade, noedelsoep, roerbak.",
     "en": "Mixed salad, noodle soup, stir-fry."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 25
  },
  "horseradish": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 50 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 50 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Woekert sterk: in een emmer of afgebakende hoek planten. Oogst in de winter.",
+    "en": "Spreads strongly: plant in a bucket or fenced corner. Harvest in winter."
+   },
    "taste": {
     "nl": "Zeer scherp en prikkelend.",
     "en": "Very hot and pungent."
@@ -1663,11 +3425,29 @@
     "nl": "Mierikswortelsaus bij rosbief, bij gerookte vis, in mayonaise.",
     "en": "Horseradish sauce with roast beef, with smoked fish, in mayo."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 60
  },
  "oca": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 40 cm uit elkaar in de rij, 60 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 40 cm apart in the row, 60 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Vormt pas knollen in de herfst (korte dagen): oogst na de eerste vorst als het loof afsterft.",
+    "en": "Only forms tubers in autumn (short days): harvest after the first frost when the tops die back."
+   },
    "taste": {
     "nl": "Fris en licht zuur, wordt zoeter na drogen in de zon.",
     "en": "Fresh and slightly sour, sweeter after sun-drying."
@@ -1680,11 +3460,29 @@
     "nl": "Geroosterde oca, salade, gebakken oca.",
     "en": "Roast oca, salad, fried oca."
    }
-  }
+  },
+  "germination_min_c": 8,
+  "row_spacing_cm": 60
  },
  "radicchio": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 35 cm uit elkaar. Dun uit tot 30 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 35 cm apart. Thin to 30 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Zaai in de zomer; kleurt dieprood na koude nachten.",
+    "en": "Sow in summer; turns deep red after cold nights."
+   },
    "taste": {
     "nl": "Bitter en knapperig.",
     "en": "Bitter and crunchy."
@@ -1697,11 +3495,29 @@
     "nl": "Radicchiorisotto, gegrilde radicchio, salade met peer.",
     "en": "Radicchio risotto, grilled radicchio, salad with pear."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 35
  },
  "nz_spinach": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 60 cm in de rij, 60 cm tussen de rijen. Buiten zaaien kan ook: dun dan uit tot 60 cm.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 60 cm apart, 60 cm between rows. You can also sow outdoors: then thin to 60 cm."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Schiet niet door in de hitte, een goede zomervervanger van spinazie. Pluk steeds de toppen.",
+    "en": "Does not bolt in heat, a good summer substitute for spinach. Keep picking the tips."
+   },
    "taste": {
     "nl": "Mild, als spinazie.",
     "en": "Mild, like spinach."
@@ -1714,11 +3530,29 @@
     "nl": "Als spinazie, in quiche, soep.",
     "en": "Like spinach, in quiche, soup."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 60
  },
  "red_onion": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 10 cm uit elkaar in de rij, 25 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 10 cm apart in the row, 25 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Zoals gewone plantuien. Laat na de oogst goed drogen; bewaart iets korter.",
+    "en": "Like ordinary onion sets. Dry well after harvest; keeps a little less long."
+   },
    "taste": {
     "nl": "Zoeter en milder dan gele ui.",
     "en": "Sweeter and milder than yellow onion."
@@ -1731,11 +3565,29 @@
     "nl": "Ingelegde rode ui, salsa, geroosterde uien.",
     "en": "Pickled red onions, salsa, roast onions."
    }
-  }
+  },
+  "germination_min_c": 5,
+  "row_spacing_cm": 25
  },
  "salad_burnet": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 35 cm uit elkaar. Dun uit tot 30 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 35 cm apart. Thin to 30 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Vaste plant, wintergroen. Knip bloemen weg voor mals blad.",
+    "en": "Perennial, evergreen. Cut off flowers for tender leaves."
+   },
    "taste": {
     "nl": "Fris komkommeraroma.",
     "en": "Fresh cucumber flavour."
@@ -1748,11 +3600,29 @@
     "nl": "Salade, kruidenboter, groene saus.",
     "en": "Salad, herb butter, green sauce."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 35
  },
  "hyssop": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 40 cm in de rij, 40 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 40 cm apart, 40 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Bijenplant voor droge, zonnige plekken. Snoei in het voorjaar terug.",
+    "en": "Bee plant for dry, sunny spots. Prune back in spring."
+   },
    "taste": {
     "nl": "Kruidig, muntachtig en licht bitter.",
     "en": "Spicy, minty and slightly bitter."
@@ -1765,11 +3635,29 @@
     "nl": "Peulvruchtenstoofpot, thee, bij vette gerechten.",
     "en": "Pulse stews, tea, with rich dishes."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 40
  },
  "watercress": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Zaai buiten dun in rijen van 15 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+    "en": "Sow thinly outdoors in rows 15 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Heeft constant natte grond nodig: in een bak met water of aan de rand van een vijver.",
+    "en": "Needs constantly wet soil: in a tub of water or at a pond's edge."
+   },
    "taste": {
     "nl": "Pittig en peperig.",
     "en": "Peppery and pungent."
@@ -1782,11 +3670,29 @@
     "nl": "Waterkerssoep, salade, op brood.",
     "en": "Watercress soup, salad, on sandwiches."
    }
-  }
+  },
+  "germination_min_c": 10,
+  "row_spacing_cm": 15
  },
  "shiso": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 30 cm in de rij, 40 cm tussen de rijen.",
+    "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 30 cm apart, 40 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Lichtkiemer die warmte nodig heeft. Knip toppen voor een bossige plant.",
+    "en": "Needs light and warmth to germinate. Pinch tips for a bushy plant."
+   },
    "taste": {
     "nl": "Fris, munt- en anijsachtig.",
     "en": "Fresh, minty and anise-like."
@@ -1799,11 +3705,29 @@
     "nl": "Sushi, tempura van shisoblad, salade.",
     "en": "Sushi, shiso leaf tempura, salad."
    }
-  }
+  },
+  "germination_min_c": 18,
+  "row_spacing_cm": 40
  },
  "lemon_verbena": {
   "water_l_m2_week": 15,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 60 cm, 60 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 60 cm apart, 60 cm between rows."
+   },
+   "water": {
+    "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+    "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Niet winterhard: in pot vorstvrij overwinteren. Verliest in de winter zijn blad.",
+    "en": "Not hardy: overwinter frost-free in a pot. Loses its leaves in winter."
+   },
    "taste": {
     "nl": "Intens citroenaroma.",
     "en": "Intense lemon flavour."
@@ -1816,11 +3740,29 @@
     "nl": "Verveinethee, panna cotta, siroop.",
     "en": "Verbena tea, panna cotta, syrup."
    }
-  }
+  },
+  "germination_min_c": 18,
+  "row_spacing_cm": 60
  },
  "curry_plant": {
   "water_l_m2_week": 10,
   "tips": {
+   "thinning": {
+    "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 40 cm, 50 cm tussen de rijen.",
+    "en": "Usually bought as a young plant: no sowing or thinning. Plant 40 cm apart, 50 cm between rows."
+   },
+   "water": {
+    "nl": "Weinig water nodig: alleen gieten bij lange droogte, ±10 l/m² per week. Liever te droog dan te nat.",
+    "en": "Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet."
+   },
+   "fertilizer": {
+    "nl": "Lichte eter: geen verse mest. Wat compost bij het zaaien of planten is genoeg.",
+    "en": "Light feeder: no fresh manure. A little compost at sowing or planting is enough."
+   },
+   "care": {
+    "nl": "Sierplant met kerriegeur. Droge, schrale grond en een snoeibeurt na de bloei.",
+    "en": "Ornamental with a curry scent. Dry, poor soil and a trim after flowering."
+   },
    "taste": {
     "nl": "Kerriegeur, maar bitter: niet echt eetbaar.",
     "en": "Curry scent, but bitter: not really edible."
@@ -1833,11 +3775,29 @@
     "nl": "Rijst of soep met een takje voor aroma.",
     "en": "Rice or soup with a sprig for aroma."
    }
-  }
+  },
+  "germination_min_c": 15,
+  "row_spacing_cm": 50
  },
  "wild_garlic": {
   "water_l_m2_week": 25,
   "tips": {
+   "thinning": {
+    "nl": "Poten, niet zaaien: 20 cm uit elkaar in de rij, 20 cm tussen de rijen. Niet uitdunnen.",
+    "en": "Plant, don't sow: 20 cm apart in the row, 20 cm between rows. No thinning."
+   },
+   "water": {
+    "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+    "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+   },
+   "fertilizer": {
+    "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+    "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+   },
+   "care": {
+    "nl": "Houdt van vochtige halfschaduw onder bomen. Zaad heeft een koude periode nodig; bolletjes planten gaat sneller.",
+    "en": "Likes moist partial shade under trees. Seed needs a cold spell; planting bulbs is faster."
+   },
    "taste": {
     "nl": "Knoflookachtig, fris en mild.",
     "en": "Garlicky, fresh and mild."
@@ -1850,6 +3810,8 @@
     "nl": "Daslookpesto, daslooksoep, kruidenboter.",
     "en": "Wild garlic pesto, wild garlic soup, herb butter."
    }
-  }
+  },
+  "germination_min_c": 3,
+  "row_spacing_cm": 20
  }
 }
