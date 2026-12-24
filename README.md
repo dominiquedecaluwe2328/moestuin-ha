@@ -22,6 +22,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Wisselteelt**: een waarschuwing als een gewas uit dezelfde familie de afgelopen 3 jaar al in hetzelfde bed stond.
 - **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
 - **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas.
+- **Praten tegen je moestuin**: zeg tegen de spraakassistent van Home Assistant "Ik heb twee kilo tomaten geoogst" en het staat in je logboek. Zie [Praten tegen je moestuin](#praten-tegen-je-moestuin).
 - **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
 - **Zadenvoorraad**: welke zaden je hebt, tot wanneer ze goed kiemen (berekend per plantenfamilie) en welke je nu kunt zaaien, met een kooplink als ze op of over datum zijn. De maandmelding noemt de zaden uit je voorraad die je nu kunt zaaien.
 - **Water geven per bed**: houdt de regen bij en ziet wanneer een bed droog staat (na 2 tot 5 droge dagen, afhankelijk van de warmte). Koppel een bodemvochtsensor of een slimme kraan per bed: dan meet hij echt en zet je de kraan met één knop een aantal minuten open.
@@ -43,6 +44,18 @@ type: custom:moestuin-card
 # default_tab: garden
 # title: Onze moestuin
 ```
+
+## Praten tegen je moestuin
+
+Dit werkt met Assist, de spraakassistent van Home Assistant, zonder iets in te stellen. Je kunt de zinnen inspreken of typen, in het Nederlands of Engels:
+
+- **Oogsten:** "Ik heb twee kilo tomaten en drie courgettes geoogst"
+- **Zaaien en planten:** "Ik heb gisteren sla gezaaid in bed 1", "Ik heb aardappels gepoot"
+- **Verzorgen:** "Ik heb de pompoenen bemest", "Ik heb bed 1 water gegeven" (dit noteert het water, de kraan gaat niet open)
+- **Navragen:** "Hoeveel tomaten heb ik dit jaar geoogst?", "Wanneer heb ik sla gezaaid?"
+- **Herstellen:** "Verwijder de laatste oogst"
+
+Gebruik je een AI als spraakassistent, dan kan die ook vrijere zinnen in je plantagenda zetten.
 
 ## Installatie
 
@@ -77,6 +90,10 @@ Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest 
 1. In Home Assistant, open the **Marketplace** and search for **Moestuin**, or use *Add from link* with this repository's URL.
 2. Install it and go to **Settings → Devices & services → Add integration → Moestuin**.
 3. Choose your language and check your garden location.
+
+### Talk to your garden
+
+Works with Assist, Home Assistant's voice assistant, without any setup. Say or type "I harvested two kilos of tomatoes", "I sowed lettuce in bed 1 yesterday", "I fertilized the pumpkins", "How many tomatoes did I harvest this year?" or "Delete the last harvest". An AI voice assistant can also note freer sentences in your planting diary.
 
 ### Seed shop links and privacy
 

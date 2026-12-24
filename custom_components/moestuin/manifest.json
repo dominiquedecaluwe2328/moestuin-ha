@@ -1,6 +1,10 @@
 {
   "domain": "moestuin",
   "name": "Moestuin",
+  "after_dependencies": [
+    "conversation",
+    "llm"
+  ],
   "codeowners": [
     "@dominiquedecaluwe2328"
   ],
@@ -16,5 +20,5 @@
   "issue_tracker": "https://github.com/dominiquedecaluwe2328/moestuin-ha/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.17.0"
+  "version": "0.23.0"
 }
