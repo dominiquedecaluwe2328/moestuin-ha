@@ -13,7 +13,7 @@ from custom_components.moestuin.notifications import build_messages
 SEEDS = "sensor.moestuin_seed_stock"
 
 
-async def test_seed_stock(hass: HomeAssistant, entry, freezer: FrozenDateTimeFactory) -> None:
+async def test_seed_stock(hass: HomeAssistant, entry, separate_messages, freezer: FrozenDateTimeFactory) -> None:
     """Seeds get a use-by year from their family, a status and a sow-now flag."""
     freezer.move_to("2027-04-10 12:00:00+02:00")
     carrot = await hass.services.async_call(

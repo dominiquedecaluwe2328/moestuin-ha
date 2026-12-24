@@ -15,6 +15,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.moestuin.const import (
     CONF_LANGUAGE,
     CONF_NOTIFY_SERVICE,
+    CONF_NOTIFY_WEEKLY,
     CONF_WEATHER_ENTITY,
     DOMAIN,
 )
@@ -138,3 +139,10 @@ async def entry(hass: HomeAssistant, weather, notifications) -> MockConfigEntry:
     assert await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
     return config_entry
+
+
+@pytest.fixture
+async def separate_messages(hass: HomeAssistant, entry) -> None:
+    """Turn the weekend overview off, so every subject gets its own message."""
+    hass.config_entries.async_update_entry(entry, options={CONF_NOTIFY_WEEKLY: False})
+    await hass.async_block_till_done()
