@@ -1432,5 +1432,34 @@ ICONS.update({
 })
 
 
+# ---------------------------------------------------------------- extra salads
+def iceberg_lettuce():
+    out = wavy(18, 42, 13, 1.8, 7, "#6fb548") + wavy(46, 42, 13, 1.8, 7, "#6fb548")
+    out += wavy(32, 33, 21, 1, 9, "#b5dc7c")
+    out += path("M12 32 Q20 18 34 14 Q28 30 32 52 Q16 48 12 32Z", "#cbe99a")
+    out += path("M52 32 Q46 18 34 14 Q42 30 32 52 Q48 48 52 32Z", "#dcf2b4")
+    out += line("M32 52 Q22 40 22 28 M27 42 L18 36 M32 52 Q42 40 43 28 M38 42 L47 36", "#9cc96a", 1.2)
+    out += shine(26, 21, 5, 2, -30, 0.5)
+    return out
+
+
+def frisee():
+    """Thin, curly leaves around a pale heart."""
+    out = ""
+    for count, length, color, width, turn in (
+        (14, 27, "#5f9e33", 3.4, 0), (12, 20, "#a4cf4c", 3.4, 13), (9, 12, "#f2ec94", 3.2, 4),
+    ):
+        for i in range(count):
+            leaf_line = (
+                f"M0 0 Q{n(length * 0.5)} 4 {length} 0 M{n(length * 0.55)} 2 L{n(length * 0.8)} 5 "
+                f"M{n(length * 0.65)} 1.5 L{n(length * 0.88)} -4"
+            )
+            out += group(line(leaf_line, color, width * 0.75), f"translate(32 33) rotate({n(turn + 360 * i / count)})")
+    return out + dot(32, 33, 4, "#fbf8d0")
+
+
+ICONS.update({"iceberg_lettuce": iceberg_lettuce, "frisee": frisee})
+
+
 if __name__ == "__main__":
     main()

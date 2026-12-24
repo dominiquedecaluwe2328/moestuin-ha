@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.17.0";
+const CARD_VERSION = "0.17.1";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -409,7 +409,7 @@ const CROP_ICONS = new Set([
   "artichoke", "jerusalem_artichoke", "romanesco", "pak_choi", "pointed_cabbage", "cavolo_nero",
   "turnip_greens", "romaine", "daikon", "hamburg_parsley", "marrowfat_pea", "watermelon", "mizuna",
   "horseradish", "oca", "radicchio", "nz_spinach", "red_onion", "salad_burnet", "hyssop", "watercress",
-  "shiso", "lemon_verbena", "curry_plant", "wild_garlic",
+  "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
 
 const WEATHER_ICONS = {

@@ -160,7 +160,7 @@ PHOTO_TITLES: dict[str, str] = {
     "chinese_cabbage": "Napa cabbage", "onion_seed": "Onion", "spring_onion": "Scallion",
     "chervil": "Chervil", "oregano": "Oregano", "sage": "Salvia officinalis",
     "rosemary": "Rosemary", "mint": "Mentha", "mustard": "Sinapis alba",
-    "phacelia": "Phacelia tanacetifolia",
+    "phacelia": "Phacelia tanacetifolia", "iceberg_lettuce": "Iceberg lettuce", "frisee": "Endive",
 }
 
 
