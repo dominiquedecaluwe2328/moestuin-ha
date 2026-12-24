@@ -1,0 +1,223 @@
+"""Where a bed is: open ground, greenhouse, cold frame or pot.
+
+The place changes the calendar, the need for water and the cold a plant can take.
+All numbers are cautious rules of thumb for *unheated* greenhouses and frames.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from typing import Any, Final
+
+from .const import (
+    ACTION_HARVEST,
+    ACTION_PLANT_OUT,
+    ACTION_SOW_INDOORS,
+    ACTION_SOW_OUTDOORS,
+    ACTIONS,
+    DEFAULT_LANGUAGE,
+)
+
+ATTR_LOCATION: Final = "location"
+
+OPEN: Final = "open"
+GREENHOUSE: Final = "greenhouse"
+COLD_FRAME: Final = "cold_frame"
+POT: Final = "pot"
+LOCATIONS: Final = [OPEN, GREENHOUSE, COLD_FRAME, POT]
+COVERED: Final = (GREENHOUSE, COLD_FRAME)  # no rain gets in, and the season is longer
+
+# Width and length (cm) of a new bed.
+DEFAULT_SIZE: Final = {GREENHOUSE: (200, 300), COLD_FRAME: (120, 80), POT: (50, 50)}
+
+# How much warmer the coldest moment of the night is than in the open, in °C.
+NIGHT_WARMTH_C: Final = {GREENHOUSE: 3.0, COLD_FRAME: 2.0}
+# Roots in a pot freeze sooner than in the ground: hardy plants take this much less frost.
+POT_HARDINESS_LOSS_C: Final = 5.0
+# Daytime heat under glass, compared with the forecast.
+DAY_WARMTH_C: Final = {GREENHOUSE: 5.0, COLD_FRAME: 5.0}
+
+TEXTS: Final[dict[str, dict[str, str]]] = {
+    "nl": {
+        "name.greenhouse": "Kas",
+        "name.cold_frame": "Koude bak",
+        "name.pot": "Pot",
+        "in.greenhouse": "in de kas",
+        "in.cold_frame": "in de koude bak",
+        "for.greenhouse": "voor de kas",
+        "for.cold_frame": "voor de koude bak",
+        "frost": "Kans op nachtvorst ({temp}°C op {day}).",
+        "cold": "Koude nacht verwacht ({temp}°C op {day}), geen vorst.",
+        "advice.greenhouse": "In de kas: leg vliesdoek over {crops} en houd de kas 's nachts dicht.",
+        "advice.cold_frame": "In de koude bak: houd het deksel dicht en leg er een deken of noppenfolie op voor {crops}.",
+        "advice.pot": "In pot: zet {crops} binnen, of tegen de gevel met noppenfolie om de pot.",
+        "month.greenhouse": "In je kas kun je nu ook al zaaien of planten: {crops}.",
+        "month.cold_frame": "In je koude bak kun je nu ook al zaaien of planten: {crops}.",
+    },
+    "en": {
+        "name.greenhouse": "Greenhouse",
+        "name.cold_frame": "Cold frame",
+        "name.pot": "Pot",
+        "in.greenhouse": "in the greenhouse",
+        "in.cold_frame": "in the cold frame",
+        "for.greenhouse": "for the greenhouse",
+        "for.cold_frame": "for the cold frame",
+        "frost": "Frost is possible ({temp}°C on {day}).",
+        "cold": "Cold night expected ({temp}°C on {day}), no frost.",
+        "advice.greenhouse": "In the greenhouse: put fleece over {crops} and keep it closed at night.",
+        "advice.cold_frame": "In the cold frame: keep the lid closed and cover it with a blanket or bubble wrap for {crops}.",
+        "advice.pot": "In pots: bring {crops} inside, or move them against the house with bubble wrap around the pot.",
+        "month.greenhouse": "In your greenhouse you can already sow or plant: {crops}.",
+        "month.cold_frame": "In your cold frame you can already sow or plant: {crops}.",
+    },
+}
+
+
+def place_text(language: str, key: str, **kwargs: object) -> str:
+    """Return a text about a place in the given language, falling back to Dutch."""
+    value = TEXTS.get(language, {}).get(key) or TEXTS[DEFAULT_LANGUAGE][key]
+    return value.format(**kwargs) if kwargs else value
+
+
+# ---------- calendar ----------
+
+
+def _runs(months: Iterable[int]) -> list[tuple[int, int]]:
+    """Return the first and last month of each unbroken period, also across the new year."""
+    wanted = set(months)
+    if len(wanted) == 12:
+        return []
+    runs = []
+    for start in sorted(wanted):
+        if (start - 2) % 12 + 1 in wanted:
+            continue
+        end = start
+        while end % 12 + 1 in wanted:
+            end = end % 12 + 1
+        runs.append((start, end))
+    return runs
+
+
+def place_months(
+    months: Mapping[str, Iterable[int]], min_temp_c: float | None, location: str
+) -> dict[str, list[int]]:
+    """Return the calendar of a crop for a place.
+
+    Under glass the season starts a month earlier in spring and lasts a month longer in
+    autumn. Tender crops never go into a greenhouse before April, and a cold frame
+    does not protect them enough to change their calendar.
+    """
+    result = {action: sorted({int(m) for m in months.get(action) or []}) for action in ACTIONS}
+    tender = min_temp_c is None or min_temp_c > 0
+    if location not in COVERED or (location == COLD_FRAME and tender):
+        return result
+    if not result[ACTION_SOW_OUTDOORS] and not result[ACTION_PLANT_OUT]:
+        return result  # grown indoors (sprouts)
+
+    # The first month in which each action may start, and the last month it may be stretched to.
+    first = {
+        ACTION_SOW_INDOORS: 1,
+        ACTION_SOW_OUTDOORS: 4 if tender else 2,
+        ACTION_PLANT_OUT: 4 if tender else 2,
+        ACTION_HARVEST: 4,
+    }
+    last = {
+        ACTION_SOW_OUTDOORS: 0 if tender else 10,
+        ACTION_HARVEST: 10 if tender else 11,
+    }
+    for action, own in result.items():
+        extra = set(own)
+        for start, end in _runs(own):
+            # Summer sowing gains nothing from glass, an earlier first harvest does.
+            if first[action] < start <= (8 if action == ACTION_HARVEST else 6):
+                extra.add(start - 1)
+            if 8 <= end < last.get(action, 0):
+                extra.add(end + 1)
+        result[action] = sorted(extra)
+    return result
+
+
+# ---------- cold ----------
+
+
+def too_cold(low: float, min_temp_c: float, location: str) -> bool:
+    """Return whether a night with this forecast low is too cold for a plant in this place."""
+    if location == POT and min_temp_c < 0:
+        min_temp_c = min(0.0, min_temp_c + POT_HARDINESS_LOSS_C)
+    return low + NIGHT_WARMTH_C.get(location, 0.0) < min_temp_c
+
+
+def cold_advice(language: str, at_risk: Mapping[str, list[str]]) -> list[str]:
+    """Return what to do for the plants at risk that are not in open ground."""
+    return [
+        place_text(language, f"advice.{location}", crops=", ".join(at_risk[location]))
+        for location in LOCATIONS
+        if location != OPEN and at_risk.get(location)
+    ]
+
+
+# ---------- water ----------
+
+
+def dry_days_for(high: float | None, location: str) -> int:
+    """Return how many days without water a bed in this place can take."""
+    if high is None:
+        return 2 if location != OPEN else 3
+    if location == POT:
+        return 1 if high >= 22 else 2 if high >= 15 else 4
+    if location in COVERED:
+        if high < 8:
+            return 10  # hardly any evaporation in winter; wet soil makes plants rot
+        high += DAY_WARMTH_C[location]
+        if high >= 30:
+            return 1
+    if high >= 25:
+        return 2
+    return 5 if high < 15 else 3
+
+
+def rain_needed(normal_mm: float, location: str) -> float | None:
+    """Return how much rain counts as watering, or None where no rain gets in."""
+    if location in COVERED:
+        return None
+    # Leaves keep much of the rain off a pot.
+    return normal_mm * 2 if location == POT else normal_mm
+
+
+# ---------- what is possible earlier (or longer) under glass ----------
+
+
+def early_crops(data: Any, month: int, actions: Iterable[str]) -> dict[str, list[str]]:
+    """Return, per covered place the user has, the crops that can go in there this month but not outside."""
+    result: dict[str, list[str]] = {}
+    places = {bed.location for bed in data.garden.beds}
+    actions = list(actions)
+    for location in COVERED:
+        if location not in places:
+            continue
+        names = set()
+        for crop in data.crops.crops:
+            if crop.kind == "green_manure":
+                continue
+            months = {action: crop.months(action) for action in ACTIONS}
+            inside = place_months(months, crop.min_temp_c, location)
+            if any(month in inside[a] and month not in months[a] for a in actions):
+                names.add(crop.name(data.language))
+        if names:
+            result[location] = sorted(names)
+    return result
+
+
+def own_early_plants(data: Any, month: int, action: str) -> list[str]:
+    """Return the user's plants under glass for which this action fits now, but not outside."""
+    names = set()
+    for plant in data.garden.growing:
+        location = data.garden.location_of(plant)
+        if location not in COVERED:
+            continue
+        outside = plant.details.get(action) or []
+        if month in plant.months(location)[action] and month not in outside:
+            # Sowing indoors happens on the windowsill, for a place under glass later.
+            key = f"{'for' if action == ACTION_SOW_INDOORS else 'in'}.{location}"
+            names.add(f"{plant.name} ({place_text(data.language, key)})")
+    return sorted(names)

@@ -19,6 +19,7 @@ from homeassistant.util import dt as dt_util
 from .const import ACTION_PLANT_OUT, ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, DOMAIN, LOG_SET_OUT
 from .crops import Crop, CropDatabase
 from .garden import Bed, GardenPlant
+from .locations import OPEN, POT
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -288,7 +289,8 @@ def async_register_setup_garden(hass: HomeAssistant, loaded: Callable[[], Moestu
         plants: list[GardenPlant] = []
         for item in proposal.beds:
             bed = Bed(
-                id=uuid.uuid4().hex[:12], name=item.name, x=item.x, y=item.y, width=item.width, length=item.length
+                id=uuid.uuid4().hex[:12], name=item.name, x=item.x, y=item.y, width=item.width, length=item.length,
+                location=POT if call.data["place"] == PLACE_BALCONY else OPEN,
             )
             beds.append(bed)
             for crop in item.crops:

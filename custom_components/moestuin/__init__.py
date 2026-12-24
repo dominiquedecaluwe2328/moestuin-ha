@@ -68,6 +68,7 @@ from .const import (
     SERVICE_SET_PLAN,
 )
 from .garden import Bed
+from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
 from .pests import Pests, async_identify
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
@@ -121,6 +122,7 @@ SAVE_BED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_Y): vol.All(vol.Coerce(int), vol.Range(min=0, max=100000)),
         vol.Optional(ATTR_WIDTH): SIZE,
         vol.Optional(ATTR_LENGTH): SIZE,
+        vol.Optional(ATTR_LOCATION): vol.In(LOCATIONS),
         vol.Optional(ATTR_MOISTURE_ENTITY): vol.Any(cv.entity_id, None, ""),
         vol.Optional(ATTR_MOISTURE_MIN): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=0, max=100)), None),
         vol.Optional(ATTR_VALVE_ENTITY): vol.Any(cv.entity_domain(["valve", "switch"]), None, ""),
@@ -193,7 +195,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_ACTION),
             call.data.get(ATTR_BED),
         )
-        return plant.as_attributes(data.language)
+        return plant.as_attributes(data.language, data.garden.location_of(plant))
 
     async def log_action(call: ServiceCall) -> ServiceResponse:
         data = loaded()
@@ -208,10 +210,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_UNIT),
             call.data.get(ATTR_PHOTO),
         )
-        return {"plant": plant.as_attributes(data.language), "entry": entry}
+        return {"plant": plant.as_attributes(data.language, data.garden.location_of(plant)), "entry": entry}
 
     async def save_bed(call: ServiceCall) -> ServiceResponse:
-        garden = loaded().garden
+        data = loaded()
+        garden = data.garden
         bed = garden.find_bed(call.data.get(ATTR_BED_ID))
         if bed is None:
             if call.data.get(ATTR_BED_ID):
@@ -219,8 +222,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             # New beds go below the others, so they never land on top of one.
             y = max((b.y + b.length for b in garden.beds), default=0)
             bed = Bed(id=uuid.uuid4().hex[:12], name=f"Bed {len(garden.beds) + 1}", y=y + 50 if garden.beds else 0)
+            if (location := call.data.get(ATTR_LOCATION, OPEN)) != OPEN:
+                bed.width, bed.length = DEFAULT_SIZE[location]
+                same = sum(b.location == location for b in garden.beds)
+                bed.name = place_text(data.language, f"name.{location}") + (f" {same + 1}" if same else "")
         for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH, ATTR_MOISTURE_ENTITY,
-                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES):
+                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION):
             if key in call.data:
                 setattr(bed, key, call.data[key] if call.data[key] != "" else None)
         await garden.async_save_bed(bed)
@@ -300,7 +307,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async def move_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
         plant = await data.async_move_plant(call.data[ATTR_PLANT], call.data.get(ATTR_BED))
-        return plant.as_attributes(data.language)
+        return plant.as_attributes(data.language, data.garden.location_of(plant))
 
     async def review_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
@@ -311,7 +318,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_VERDICT),
             call.data.get(ATTR_NOTES),
         )
-        return plant.as_attributes(data.language)
+        return plant.as_attributes(data.language, data.garden.location_of(plant))
 
     async def remove_log_entry(call: ServiceCall) -> None:
         await loaded().async_remove_log_entry(call.data[ATTR_PLANT], call.data[ATTR_ENTRY_ID])

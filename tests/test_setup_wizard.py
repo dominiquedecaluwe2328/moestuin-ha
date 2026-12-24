@@ -153,6 +153,7 @@ async def test_setup_garden(hass: HomeAssistant, entry) -> None:
 async def test_garden_in_use_is_left_alone(hass: HomeAssistant, entry) -> None:
     """The wizard never changes a garden that has plants or beds."""
     await call(hass, place="balcony", size="small")
+    assert {bed.location for bed in entry.runtime_data.garden.beds} == {"pot"}
     before = [p.uid for p in entry.runtime_data.garden.plants]
     with pytest.raises(ServiceValidationError):
         await call(hass, place="garden")
