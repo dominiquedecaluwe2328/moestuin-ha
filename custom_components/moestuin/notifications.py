@@ -1,4 +1,4 @@
-"""Push notifications: frost, dry weather and the monthly overview."""
+"""Push notifications: the weekend overview, frost, dry weather and the monthly overview."""
 
 from __future__ import annotations
 
@@ -18,25 +18,34 @@ from .const import (
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
+    CONF_NOTIFY_WEEKLY,
     DEFAULT_NOTIFY_TIME,
     REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .texts import MONTHS, text
 from .water import bed_water_status
+from .weekly import SATURDAY, is_hot, weekly_message
 
 _LOGGER = logging.getLogger(__name__)
 
 
 def build_messages(data: MoestuinData, now: datetime) -> list[str]:
-    """Return the notifications that are due at this moment."""
+    """Return the notifications that are due at this moment.
+
+    With the weekend overview on, Saturday brings one message with everything in it.
+    On other days only what cannot wait is sent: real frost, and dry beds in hot weather.
+    """
+    weekly = bool(data.option(CONF_NOTIFY_WEEKLY, True))
+    if weekly and now.weekday() == SATURDAY:
+        return [weekly_message(data, now)]
     language = data.language
     messages: list[str] = []
     weather = data.weather.data
 
     if data.option(CONF_NOTIFY_FROST, True) and weather:
         risky, info = frost_risk(data)
-        if risky:
+        if risky and (info["frost"] or not weekly):
             day = datetime.fromisoformat(info["date"]).date()
             day_text = f"{day.day} {MONTHS[language][day.month - 1]}"
             temp = f"{info['lowest_temperature']:g}"
@@ -49,7 +58,11 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
             else:
                 messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
 
-    if data.option(CONF_NOTIFY_WATER, True) and data.garden.outside(now.date()):
+    if (
+        data.option(CONF_NOTIFY_WATER, True)
+        and data.garden.outside(now.date())
+        and (not weekly or is_hot(weather))
+    ):
         if data.garden.beds:
             dry = [
                 bed.name
@@ -60,6 +73,9 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
                 messages.append(text(language, "notify.water_beds", beds=", ".join(dry)))
         elif weather and weather.is_dry:
             messages.append(text(language, "notify.water"))
+
+    if weekly:
+        return messages
 
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []
