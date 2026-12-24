@@ -80,6 +80,7 @@ from .garden import Garden
 from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
+from .voice import async_setup_voice
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -388,6 +389,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_setup_notifications(hass, entry)
+    await async_setup_voice(hass, entry)
     await hass.async_add_executor_job(_make_media_folder, hass)
 
     async def _record_rain(now: datetime) -> None:

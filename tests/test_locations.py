@@ -133,7 +133,7 @@ async def test_cold_night_not_for_the_greenhouse(hass: HomeAssistant, entry) -> 
 
 
 @pytest.mark.parametrize("forecast", [{"forecast": make_forecast([-1, 3, 9, 12, 12, 12], [14] * 6, [0] * 6)}])
-async def test_frost_message_per_place(hass: HomeAssistant, entry) -> None:
+async def test_frost_message_per_place(hass: HomeAssistant, entry, separate_messages) -> None:
     """The message says what to do in the greenhouse and with pots."""
     await _bed(hass, "greenhouse", "Tomaat")
     await _bed(hass, "pot", "Basilicum")
@@ -192,7 +192,7 @@ async def test_pots_dry_out_sooner(hass: HomeAssistant, entry) -> None:
     assert _water(hass, bed)["needs"] is False
 
 
-async def test_calendar_and_overviews_in_april(hass: HomeAssistant, april, entry) -> None:
+async def test_calendar_and_overviews_in_april(hass: HomeAssistant, april, entry, separate_messages) -> None:
     """Tomatoes can go into the greenhouse in April; the overviews and message say so."""
     sensor = "sensor.moestuin_plant_out_this_month"
     assert hass.states.get(sensor).attributes["under_glass"] == {}

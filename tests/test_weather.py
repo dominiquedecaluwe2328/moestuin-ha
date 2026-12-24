@@ -62,7 +62,7 @@ async def test_dry(hass: HomeAssistant, entry) -> None:
     assert any("water" in message for message in messages)
 
 
-async def test_monthly_message_and_calendar(hass: HomeAssistant, entry) -> None:
+async def test_monthly_message_and_calendar(hass: HomeAssistant, entry, separate_messages) -> None:
     """On the first of the month an overview is sent; the calendar has events."""
     first_of_may = datetime(2027, 5, 1, 8, tzinfo=dt_util.DEFAULT_TIME_ZONE)
     messages = build_messages(entry.runtime_data, first_of_may)
