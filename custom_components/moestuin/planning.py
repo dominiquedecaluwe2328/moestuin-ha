@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
-from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ROTATION_FAMILIES, ROTATION_YEARS
+from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS, ROTATION_FAMILIES, ROTATION_YEARS
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden
+from .locations import place_months
 
 CATCH_CROP_MAX_DAYS = 60
 MAX_SUGGESTIONS = 8
 
 
-def _goes_in_now(crop: Crop, month: int) -> bool:
-    """Whether a crop can be sown outdoors or planted out this month or next."""
+def _goes_in_now(crop: Crop, month: int, location: str) -> bool:
+    """Whether a crop can be sown or planted in this place this month or next."""
     months = {month, month % 12 + 1}
-    return bool(months & (set(crop.months(ACTION_SOW_OUTDOORS)) | set(crop.months(ACTION_PLANT_OUT))))
+    own = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location)
+    return bool(months & {*own[ACTION_SOW_OUTDOORS], *own[ACTION_PLANT_OUT]})
 
 
 def bed_suggestions(
@@ -39,7 +41,7 @@ def bed_suggestions(
     fitting = [
         crop
         for crop in crops.crops
-        if _goes_in_now(crop, month) and crop.id not in enemies and crop.id not in growing_ids
+        if _goes_in_now(crop, month, bed.location) and crop.id not in enemies and crop.id not in growing_ids
     ]
     after = sorted((c for c in fitting if c.family not in recent_families), key=rank)
     between = (
