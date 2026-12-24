@@ -20,6 +20,7 @@ from .planning import bed_suggestions
 from .task_weather import best_days
 from .water import bed_water_status
 from .texts import MONTHS
+from .year_plan_sensor import YearPlanSensor
 
 
 async def async_setup_entry(
@@ -35,6 +36,7 @@ async def async_setup_entry(
         TipSensor(entry),
         SeedStockSensor(entry),
         PestsSensor(entry),
+        YearPlanSensor(entry),
     ]
     entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
     async_add_entities(entities)

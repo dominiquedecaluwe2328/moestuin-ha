@@ -35,6 +35,18 @@
     },
     "review_plant": {
       "service": "mdi:star-check-outline"
+    },
+    "make_year_plan": {
+      "service": "mdi:calendar-star"
+    },
+    "delete_year_plan": {
+      "service": "mdi:calendar-remove"
+    },
+    "move_plan_block": {
+      "service": "mdi:cursor-move"
+    },
+    "complete_plan_task": {
+      "service": "mdi:calendar-check"
     }
   }
 }

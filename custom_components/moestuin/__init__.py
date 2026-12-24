@@ -78,6 +78,8 @@ from .garden import Garden
 from .shop import Shop
 from .tips import Tips
 from .notifications import async_setup_notifications
+from .year_plan import YearPlans, Yields
+from .year_plan_services import async_register_year_plan_services
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -359,6 +361,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         DOMAIN, SERVICE_MOVE_PLANT, move_plant, schema=MOVE_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
+    async_register_year_plan_services(hass, loaded)
     return True
 
 
@@ -370,9 +373,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     pests = await hass.async_add_executor_job(Pests.load)
     garden = Garden(hass)
     await garden.async_load(crops)
+    year_plans = YearPlans(hass, await hass.async_add_executor_job(Yields.load))
+    await year_plans.async_load()
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
-        crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests
+        crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests,
+        year_plans=year_plans,
     )
     # The integration also works without weather, so don't block setup on it.
     await weather.async_refresh()

@@ -431,3 +431,65 @@ move_plant:
       example: "Bed 1"
       selector:
         text:
+make_year_plan:
+  fields:
+    crops:
+      required: true
+      example: '["Tomaat", {"crop": "Sla", "amount": "lots"}]'
+      selector:
+        object:
+    persons:
+      required: false
+      default: 2
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    year:
+      required: false
+      selector:
+        number:
+          min: 2020
+          max: 2100
+          mode: box
+delete_year_plan:
+  fields:
+    year:
+      required: true
+      selector:
+        number:
+          min: 2020
+          max: 2100
+          mode: box
+move_plan_block:
+  fields:
+    block_id:
+      required: true
+      selector:
+        text:
+    bed:
+      required: true
+      example: "Bed 1"
+      selector:
+        text:
+complete_plan_task:
+  fields:
+    block_id:
+      required: true
+      selector:
+        text:
+    action:
+      required: true
+      selector:
+        select:
+          translation_key: log_action
+          options:
+            - "sow_indoors"
+            - "sow_outdoors"
+            - "plant_out"
+            - "set_out"
+    date:
+      required: false
+      selector:
+        date:

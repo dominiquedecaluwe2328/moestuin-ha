@@ -1,0 +1,496 @@
+/*
+ * Moestuin year plan: choose what you want to eat, get a plan with amounts, months and beds.
+ * Used by moestuin-card.js, which keeps one element alive so choices survive a redraw.
+ * mode "plan" shows the whole plan, mode "suggest" only the crop suggestions.
+ */
+
+const T = {
+  nl: {
+    title: "Wat wil je eten?",
+    intro: "Kies je gewassen en voor hoeveel personen. Moestuin rekent uit hoeveel planten je nodig hebt, wanneer je begint en in welk bed ze passen.",
+    persons: "Personen", year: "Jaar", pick: "Zoek een gewas, bijv. Prei", popular: "Veel gekozen", chosen: (n) => `Jouw keuze (${n})`,
+    amount: { little: "weinig", normal: "gewoon", lots: "veel" }, amount_hint: "Tik op weinig, gewoon of veel om de hoeveelheid aan te passen.",
+    make: "Maak mijn jaarplan", remake: "Plan opnieuw maken", making: "Even rekenen…", cancel: "Annuleren", edit: "Aanpassen",
+    from_garden: "Neem mijn moestuin over",
+    unknown: (n) => `${n} staat niet in de gewassenlijst.`, failed: "Het plan maken is niet gelukt.",
+    heading: (y) => `Jaarplan ${y}`, summary: (p, c) => `${p} ${p === 1 ? "persoon" : "personen"} · ${c} ${c === 1 ? "gewas" : "gewassen"}`,
+    no_beds: (m) => `Je hebt nog geen bedden getekend. Voor dit plan heb je ongeveer ${m} m² nodig. Teken je bedden op het tabblad Plattegrond en maak het plan opnieuw, dan krijgt elk gewas een plek.`,
+    scaled: (pct, need, have) => `Alles tegelijk past niet: op het drukste moment is ongeveer ${need} m² nodig en je bedden zijn samen ${have} m². Daarom staat er ongeveer ${pct}% van de hoeveelheid in het plan.`,
+    unplaced: (n) => `Geen plek gevonden voor ${n}. Kies minder gewassen of maak een bed erbij.`,
+    present: (n) => `Groeit al in je moestuin en is niet opnieuw ingepland: ${n}.`,
+    too_late: (n) => `Te laat om dit jaar nog te beginnen: ${n}.`,
+    tasks: "Wat doe je wanneer", beds: "Wat staat waar", shopping: "Boodschappenlijst",
+    action: { sow_indoors: "binnen zaaien", sow_outdoors: "buiten zaaien", plant_out: "uitplanten", set_out: "poten" },
+    plants: (n) => `${n} ${n === 1 ? "plant" : "planten"}`, row: (m) => `${m} m rij`,
+    seedlings: "koop jonge plantjes", done: "Gedaan", is_done: "Gedaan", harvest: "Oogsten", no_bed: "Nog geen bed",
+    move: "Ander bed", friends: (n) => `goede buren: ${n}`, enemies: (n) => `slechte buur in dit bed: ${n}`,
+    rotation: (n) => `zelfde familie stond hier al: ${n}`, stays: "blijft staan",
+    first_harvest: (n) => (n === 1 ? "eerste oogst volgend jaar" : `eerste oogst over ${n} jaar`),
+    legend: { raise: "voorzaaien", grow: "groeit in het bed", pick: "oogsten" },
+    show_all: "Hele jaar tonen", show_less: "Minder tonen", empty_bed: "Dit bed blijft vrij. Ruimte voor een extra gewas of een groenbemester.",
+    in_stock: "zaad in huis", buy: "Kopen", all_there: "Je hebt alles al in huis of in de grond.",
+    kind: { seed: "zaad", bulb: "plantgoed", tuber: "pootgoed", plant: "plantjes" },
+    for_n: (n) => `voor ${n} ${n === 1 ? "plant" : "planten"}`,
+    suggest: "Past goed bij jouw moestuin", suggest_hint: "Voorstellen op basis van wat er bij jou groeit of in je plan staat.",
+    why: { friends: (r) => `goede buur van ${r.names.join(", ")}`, repeat: () => "wilde je weer telen", rotation: () => "nieuwe familie, goed voor de wisselteelt", soon: (r, t) => `${t.action[r.action]} in ${t.months[r.month - 1]}` },
+    add_plan: "In plan", add_garden: "Toevoegen", added: "Toegevoegd",
+    pending: (n) => `${n} toegevoegd aan je keuze. Maak het plan opnieuw om de plek te bepalen.`,
+    months: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    letters: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+  },
+  en: {
+    title: "What do you want to eat?",
+    intro: "Choose your crops and for how many people. Moestuin works out how many plants you need, when to start and which bed they fit in.",
+    persons: "People", year: "Year", pick: "Find a crop, e.g. Leek", popular: "Often chosen", chosen: (n) => `Your choice (${n})`,
+    amount: { little: "a little", normal: "normal", lots: "a lot" }, amount_hint: "Tap a little, normal or a lot to change the amount.",
+    make: "Make my year plan", remake: "Make the plan again", making: "Working it out…", cancel: "Cancel", edit: "Change",
+    from_garden: "Copy from my garden",
+    unknown: (n) => `${n} is not in the crop list.`, failed: "Making the plan did not work.",
+    heading: (y) => `Year plan ${y}`, summary: (p, c) => `${p} ${p === 1 ? "person" : "people"} · ${c} ${c === 1 ? "crop" : "crops"}`,
+    no_beds: (m) => `You have not drawn any beds yet. This plan needs about ${m} m². Draw your beds on the Garden plan tab and make the plan again to give every crop a spot.`,
+    scaled: (pct, need, have) => `Not everything fits: the busiest moment needs about ${need} m² and your beds are ${have} m² together. The plan has about ${pct}% of the amounts.`,
+    unplaced: (n) => `No spot found for ${n}. Choose fewer crops or add a bed.`,
+    present: (n) => `Already in your garden, so not planned again: ${n}.`,
+    too_late: (n) => `Too late to start this year: ${n}.`,
+    tasks: "What to do when", beds: "What grows where", shopping: "Shopping list",
+    action: { sow_indoors: "sow indoors", sow_outdoors: "sow outdoors", plant_out: "plant out", set_out: "set out" },
+    plants: (n) => `${n} ${n === 1 ? "plant" : "plants"}`, row: (m) => `${m} m row`,
+    seedlings: "buy young plants", done: "Done", is_done: "Done", harvest: "Harvest", no_bed: "No bed yet",
+    move: "Other bed", friends: (n) => `good neighbours: ${n}`, enemies: (n) => `bad neighbour in this bed: ${n}`,
+    rotation: (n) => `same family grew here before: ${n}`, stays: "stays",
+    first_harvest: (n) => (n === 1 ? "first harvest next year" : `first harvest in ${n} years`),
+    legend: { raise: "raising", grow: "in the bed", pick: "harvest" },
+    show_all: "Show whole year", show_less: "Show less", empty_bed: "This bed stays free. Room for another crop or green manure.",
+    in_stock: "seed in stock", buy: "Buy", all_there: "You have everything in stock or in the ground.",
+    kind: { seed: "seed", bulb: "sets", tuber: "tubers", plant: "young plants" },
+    for_n: (n) => `for ${n} ${n === 1 ? "plant" : "plants"}`,
+    suggest: "Goes well with your garden", suggest_hint: "Suggestions based on what you grow or have in your plan.",
+    why: { friends: (r) => `good neighbour of ${r.names.join(", ")}`, repeat: () => "you wanted to grow it again", rotation: () => "a new family, good for crop rotation", soon: (r, t) => `${t.action[r.action]} in ${t.months[r.month - 1]}` },
+    add_plan: "Plan it", add_garden: "Add", added: "Added",
+    pending: (n) => `${n} added to your choice. Make the plan again to give it a spot.`,
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    letters: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+  },
+};
+
+const POPULAR = [
+  "tomato", "lettuce", "potato", "carrot", "onion", "courgette", "green_bean", "leek", "cucumber", "radish",
+  "beetroot", "spinach", "strawberry", "pea", "kale", "bell_pepper", "basil", "parsley",
+];
+const AMOUNTS = ["little", "normal", "lots"];
+const COLORS = { sow_indoors: "#e07a3f", sow_outdoors: "#e8a317", plant_out: "#3f9a4a", set_out: "#8a5a3c" };
+const ICONS = { sow_indoors: "mdi:home-variant", sow_outdoors: "mdi:seed", plant_out: "mdi:shovel", set_out: "mdi:tray-arrow-down", harvest: "mdi:basket" };
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+class MoestuinYearPlan extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._wishes = null; // Map crop id -> amount, while choosing
+    this._persons = null;
+    this._year = null;
+    this._editing = false;
+    this._message = "";
+    this._busy = false;
+    this._all = false;
+    this._added = new Set();
+  }
+
+  // data: { hass, mode, lang, dark, plan state, crops, beds, plants, icon(id) }
+  set data(data) {
+    this._d = data;
+    this.toggleAttribute("dark", Boolean(data.dark));
+    this.toggleAttribute("compact", data.mode === "suggest");
+    this._render();
+  }
+
+  get _t() {
+    return T[this._d.lang] || T.en;
+  }
+
+  get _attrs() {
+    return this._d.state?.attributes || {};
+  }
+
+  _num(value) {
+    return Number(value).toLocaleString(this._d.lang, { maximumFractionDigits: 1 });
+  }
+
+  _crop(id) {
+    return this._d.crops.find((c) => c.id === id);
+  }
+
+  _startEditing() {
+    const plan = this._attrs.plan;
+    this._wishes = new Map((plan?.wishes || []).map((w) => [w.crop_id, w.amount]));
+    this._persons = plan?.persons || 2;
+    this._year = plan?.year || this._attrs.default_year;
+    this._editing = true;
+  }
+
+  _call(service, data) {
+    return this._d.hass.callService("moestuin", service, data, undefined, true);
+  }
+
+  _render() {
+    if (!this._d) return;
+    const plan = this._attrs.plan;
+    let html = "";
+    if (this._d.mode === "suggest") {
+      html = this._suggestions();
+    } else {
+      if (!plan && !this._editing) this._startEditing();
+      html = this._editing ? this._form() : this._summary(plan) + this._tasks(plan) + this._beds(plan) + this._shopping(plan);
+      html += this._suggestions();
+    }
+    const search = this.shadowRoot.querySelector("#search");
+    const typed = search?.value || "";
+    const focused = search && this.shadowRoot.activeElement === search;
+    this.shadowRoot.innerHTML = `<style>${STYLES}</style>${html}`;
+    const field = this.shadowRoot.querySelector("#search");
+    if (field) {
+      field.value = typed;
+      if (focused) field.focus();
+    }
+    this._wire();
+  }
+
+  // ---------- choosing ----------
+
+  _form() {
+    const t = this._t;
+    const plannable = new Set(this._attrs.plannable || []);
+    const names = this._d.crops.filter((c) => plannable.has(c.id));
+    const now = new Date().getFullYear();
+    const years = [...new Set([now, now + 1, this._year])].sort();
+    const chosen = [...this._wishes].map(([id, amount]) => {
+      const crop = this._crop(id);
+      return crop ? `<div class="wish">${this._d.icon(crop)}<b>${esc(crop.name)}</b>
+        <span class="seg">${AMOUNTS.map((a) => `<button data-amount="${esc(id)}|${a}" class="${a === amount ? "on" : ""}" aria-pressed="${a === amount}">${esc(t.amount[a])}</button>`).join("")}</span>
+        <button class="x" data-drop="${esc(id)}" aria-label="×"><ha-icon icon="mdi:close"></ha-icon></button></div>` : "";
+    }).join("");
+    const popular = POPULAR.filter((id) => plannable.has(id) && !this._wishes.has(id)).map((id) => this._crop(id)).filter(Boolean);
+    const own = (this._d.plants || []).some((p) => !p.harvested && plannable.has(p.crop_id) && !this._wishes.has(p.crop_id));
+    return `<section class="box">
+      <h3>🍽️ ${esc(t.title)}</h3>
+      <p class="muted">${esc(t.intro)}</p>
+      <div class="settings">
+        <div class="setting"><span>${esc(t.persons)}</span><span class="stepper"><button data-persons="-1" aria-label="−">−</button><b>${this._persons}</b><button data-persons="1" aria-label="+">+</button></span></div>
+        <div class="setting"><span>${esc(t.year)}</span><span class="seg">${years.map((y) => `<button data-year="${y}" class="${y === this._year ? "on" : ""}">${y}</button>`).join("")}</span></div>
+      </div>
+      <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="search" list="plan-crops" placeholder="${esc(t.pick)}">
+        <datalist id="plan-crops">${names.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist></div>
+      ${popular.length ? `<div class="sub">${esc(t.popular)}</div><div class="chips">${popular.map((c) => `<button class="chip" data-pick="${esc(c.id)}">${this._d.icon(c)}${esc(c.name)}</button>`).join("")}</div>` : ""}
+      ${own ? `<button class="link" id="own">🪴 ${esc(t.from_garden)}</button>` : ""}
+      ${chosen ? `<div class="sub">${esc(t.chosen(this._wishes.size))}</div><div class="muted small">${esc(t.amount_hint)}</div><div class="wishes">${chosen}</div>` : ""}
+      ${this._message ? `<div class="note warn">${esc(this._message)}</div>` : ""}
+      <div class="buttons"><button class="primary" id="make" ${this._busy || !this._wishes.size ? "disabled" : ""}>${esc(this._busy ? t.making : this._attrs.plan ? t.remake : t.make)}</button>
+        ${this._attrs.plan ? `<button class="pill" id="cancel">${esc(t.cancel)}</button>` : ""}</div>
+    </section>`;
+  }
+
+  // ---------- the plan ----------
+
+  _summary(plan) {
+    const t = this._t;
+    const notes = this._message ? [["warn", this._message]] : [];
+    if (!plan.beds_m2) notes.push(["warn", t.no_beds(this._num(plan.needed_m2))]);
+    else if (plan.scale < 1) notes.push(["warn", t.scaled(Math.round(plan.scale * 100), this._num(plan.needed_m2), this._num(plan.beds_m2))]);
+    if (plan.unplaced.length) notes.push(["warn", t.unplaced(plan.unplaced.join(", "))]);
+    if (plan.too_late.length) notes.push(["info", t.too_late(plan.too_late.join(", "))]);
+    if (plan.present.length) notes.push(["info", t.present(plan.present.join(", "))]);
+    return `<section class="box head">
+      <div class="head-row"><div><h3>📅 ${esc(t.heading(plan.year))}</h3>
+        <div class="muted">${esc(t.summary(plan.persons, new Set(plan.blocks.map((b) => b.crop_id)).size))}</div></div>
+        <button class="pill" id="edit"><ha-icon icon="mdi:pencil"></ha-icon>${esc(t.edit)}</button></div>
+      ${notes.map(([cls, text]) => `<div class="note ${cls}">${esc(text)}</div>`).join("")}
+    </section>`;
+  }
+
+  _amount(item) {
+    const t = this._t;
+    return item.row_m ? `${t.plants(item.count)} (${t.row(this._num(item.row_m))})` : t.plants(item.count);
+  }
+
+  // Counts the months from now to a month of the plan, negative when it has passed.
+  _away(plan, month) {
+    const now = new Date();
+    return (plan.year - now.getFullYear()) * 12 + month - 1 - now.getMonth();
+  }
+
+  _tasks(plan) {
+    const t = this._t;
+    const months = [];
+    for (let m = 1; m <= 12; m++) {
+      const tasks = plan.tasks.filter((x) => x.month === m);
+      const picks = [...new Map(plan.blocks.filter((b) => b.harvest_from <= m && Math.min(b.end_month, 12) >= m).map((b) => [b.crop_id, b])).values()];
+      if (tasks.length || picks.length) months.push({ m, tasks, picks });
+    }
+    // Past months stay visible only while something in them still has to be done.
+    const open = months.filter(({ m, tasks }) => this._away(plan, m) >= 0 || tasks.some((x) => !x.done));
+    const shown = this._all ? months : open.slice(0, 3);
+    return `<section class="box"><h3>🗓️ ${esc(t.tasks)}</h3>
+      ${shown.map(({ m, tasks, picks }) => `<div class="month ${this._away(plan, m) === 0 ? "now" : ""}"><div class="m-name">${esc(t.months[m - 1])}</div>
+        ${tasks.map((x) => `<div class="task ${x.done ? "done" : ""}">
+          <span class="a-dot" style="--c:${COLORS[x.action]}"><ha-icon icon="${ICONS[x.action]}"></ha-icon></span>
+          <div class="grow"><b>${esc(x.name)}</b> ${esc(t.action[x.action])}
+            <div class="muted small">${esc(this._amount(x))}${x.seedlings ? ` · ${esc(t.seedlings)}` : ""}${x.bed && x.action !== "sow_indoors" ? ` · ${esc(x.bed)}` : ""}</div></div>
+          ${x.done ? `<span class="ok">✓ ${esc(t.is_done)}</span>` : this._away(plan, m) <= 1 ? `<button class="pill" data-done="${esc(x.block_id)}|${x.action}">${esc(t.done)}</button>` : ""}
+        </div>`).join("")}
+        ${picks.length ? `<div class="picks"><ha-icon icon="${ICONS.harvest}"></ha-icon><span><b>${esc(t.harvest)}:</b> ${esc(picks.map((b) => b.name).join(", "))}</span></div>` : ""}
+      </div>`).join("")}
+      ${months.length > shown.length || this._all ? `<button class="link" id="all">${esc(this._all ? t.show_less : t.show_all)}</button>` : ""}
+    </section>`;
+  }
+
+  _beds(plan) {
+    const t = this._t;
+    const groups = (this._d.beds || []).map((bed) => ({ bed, blocks: plan.blocks.filter((b) => b.bed_id === bed.id) }));
+    const loose = plan.blocks.filter((b) => !b.bed_id);
+    if (loose.length) groups.push({ bed: null, blocks: loose });
+    // Sowings of the same crop in one bed share a row.
+    const perCrop = (blocks) => {
+      const crops = new Map();
+      for (const b of [...blocks].sort((x, y) => x.ground_month - y.ground_month)) crops.set(b.crop_id, [...(crops.get(b.crop_id) || []), b]);
+      return [...crops.values()];
+    };
+    const names = (list, key) => [...new Set(list.flatMap((b) => b[key]))].join(", ");
+    const row = (list) => {
+      const first = list[0];
+      const phase = (b, m) => {
+        if (m >= b.ground_month && m <= b.end_month) return m >= b.harvest_from ? 3 : 2;
+        return b.sow_month && m >= b.sow_month && m < b.ground_month ? 1 : 0;
+      };
+      const cells = t.letters.map((_, i) => ["", "raise", "grow", "pick"][Math.max(...list.map((b) => phase(b, i + 1)))]);
+      const away = Math.floor((first.harvest_from - 1) / 12);
+      const same = list.every((b) => b.count === first.count);
+      const amount = same ? `${list.length > 1 ? `${list.length} × ` : ""}${this._amount(first)}` : list.map((b) => this._amount(b)).join(" + ");
+      const extra = [first.perennial ? t.stays : "", away > 0 ? t.first_harvest(away) : ""].filter(Boolean).join(", ");
+      const beds = (this._d.beds || []).filter((x) => x.id !== first.bed_id);
+      const [rotation, enemies, friends] = [names(list, "rotation"), names(list, "enemies"), names(list, "friends")];
+      return `<div class="g-row"><div class="g-name">${this._d.icon({ crop_id: first.crop_id, name: first.name })}<div class="grow"><b>${esc(first.name)}</b>
+          <div class="muted small">${esc(amount)}${extra ? ` · ${esc(extra)}` : ""}</div></div>
+          ${beds.length ? `<select data-move="${esc(list.map((b) => b.id).join("|"))}" aria-label="${esc(`${t.move}: ${first.name}`)}"><option value="">${esc(t.move)}</option>${beds.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
+        <div class="g-bar">${cells.map((c) => `<i class="${c}"></i>`).join("")}</div>
+        ${rotation ? `<div class="bad small">🔄 ${esc(t.rotation(rotation))}</div>` : ""}
+        ${enemies ? `<div class="bad small">⚠️ ${esc(t.enemies(enemies))}</div>` : ""}
+        ${friends ? `<div class="good small">💚 ${esc(t.friends(friends))}</div>` : ""}</div>`;
+    };
+    return `<section class="box"><h3>🧑‍🌾 ${esc(t.beds)}</h3>
+      <div class="legend">${["raise", "grow", "pick"].map((k) => `<span><i class="${k}"></i>${esc(t.legend[k])}</span>`).join("")}</div>
+      ${groups.map(({ bed, blocks }) => `<div class="bed"><div class="bed-title"><b>${esc(bed ? bed.name : t.no_bed)}</b>${bed ? `<span class="muted small">${this._num(bed.width / 100)} × ${this._num(bed.length / 100)} m</span>` : ""}</div>
+        ${blocks.length ? `<div class="g-bar letters">${t.letters.map((l) => `<span>${l}</span>`).join("")}</div>${perCrop(blocks).map(row).join("")}` : `<div class="muted small">${esc(t.empty_bed)}</div>`}
+      </div>`).join("")}
+    </section>`;
+  }
+
+  _shopping(plan) {
+    const t = this._t;
+    return `<section class="box"><h3>🛒 ${esc(t.shopping)}</h3>
+      ${plan.shopping.length ? plan.shopping.map((s) => `<div class="task ${s.in_stock ? "done" : ""}">${this._d.icon({ crop_id: s.crop_id, name: s.name })}
+        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">${esc(t.kind[s.kind] || t.kind.seed)} ${esc(t.for_n(s.count))}</div></div>
+        ${s.in_stock ? `<span class="ok">✓ ${esc(t.in_stock)}</span>` : s.shop_url ? `<a class="pill" href="${esc(s.shop_url)}" target="_blank" rel="noopener sponsored">${esc(t.buy)}</a>` : ""}</div>`).join("") : `<div class="muted">${esc(t.all_there)}</div>`}
+    </section>`;
+  }
+
+  // ---------- suggestions ----------
+
+  _suggestions() {
+    const t = this._t;
+    const inPlan = this._d.mode !== "suggest";
+    const list = (this._attrs.suggestions || []).filter((s) => !(this._editing && this._wishes?.has(s.crop_id))).slice(0, inPlan ? 8 : 4);
+    if (!list.length) return "";
+    return `<section class="box suggest"><h3>💡 ${esc(t.suggest)}</h3><div class="muted small">${esc(t.suggest_hint)}</div>
+      <div class="ideas">${list.map((s) => `<div class="idea">${this._d.icon({ crop_id: s.crop_id, name: s.name })}
+        <div class="grow"><b>${esc(s.name)}</b><div class="muted small">${esc(s.reasons.map((r) => t.why[r.key]?.(r, t)).filter(Boolean).join(" · "))}</div></div>
+        <button class="pill" data-idea="${esc(s.crop_id)}" ${this._added.has(s.crop_id) ? "disabled" : ""}>${this._added.has(s.crop_id) ? esc(t.added) : `＋ ${esc(inPlan ? t.add_plan : t.add_garden)}`}</button></div>`).join("")}</div>
+    </section>`;
+  }
+
+  // ---------- actions ----------
+
+  _wire() {
+    const root = this.shadowRoot;
+    const on = (selector, event, handler) => root.querySelectorAll(selector).forEach((el) => el.addEventListener(event, () => handler(el)));
+    const pick = (id) => {
+      if (!this._wishes.has(id)) this._wishes.set(id, "normal");
+      this._message = "";
+      this._render();
+    };
+    on("#edit", "click", () => {
+      this._startEditing();
+      this._message = "";
+      this._render();
+    });
+    on("#cancel", "click", () => {
+      this._editing = false;
+      this._message = "";
+      this._render();
+    });
+    on("#all", "click", () => ((this._all = !this._all), this._render()));
+    on("#make", "click", () => this._make());
+    on("#own", "click", () => {
+      const plannable = new Set(this._attrs.plannable || []);
+      for (const p of this._d.plants) if (!p.harvested && plannable.has(p.crop_id) && !this._wishes.has(p.crop_id)) this._wishes.set(p.crop_id, "normal");
+      this._render();
+    });
+    on("[data-persons]", "click", (el) => {
+      this._persons = Math.max(1, Math.min(20, this._persons + Number(el.dataset.persons)));
+      this._render();
+    });
+    on("[data-year]", "click", (el) => ((this._year = Number(el.dataset.year)), this._render()));
+    on("[data-pick]", "click", (el) => pick(el.dataset.pick));
+    on("[data-drop]", "click", (el) => (this._wishes.delete(el.dataset.drop), this._render()));
+    on("[data-amount]", "click", (el) => {
+      const [id, amount] = el.dataset.amount.split("|");
+      this._wishes.set(id, amount);
+      this._render();
+    });
+    on("[data-done]", "click", async (el) => {
+      el.disabled = true;
+      const [block_id, action] = el.dataset.done.split("|");
+      await this._try(() => this._call("complete_plan_task", { block_id, action }));
+    });
+    on("[data-move]", "change", (el) => el.value && this._try(async () => {
+      for (const block_id of el.dataset.move.split("|")) await this._call("move_plan_block", { block_id, bed: el.value });
+    }));
+    on("[data-idea]", "click", async (el) => {
+      const id = el.dataset.idea;
+      if (this._d.mode === "suggest") {
+        el.disabled = true;
+        if (await this._try(() => this._call("add_plant", { crop: id }))) this._added.add(id);
+        this._render();
+        return;
+      }
+      if (!this._editing) this._startEditing();
+      this._wishes.set(id, "normal");
+      this._message = this._t.pending(this._crop(id)?.name || id);
+      this._render();
+      this.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    // Choosing from the list picks right away; typing needs Enter.
+    const search = root.querySelector("#search");
+    const find = (strict) => {
+      const wanted = search.value.trim().toLowerCase();
+      if (!wanted) return;
+      const plannable = new Set(this._attrs.plannable || []);
+      const options = this._d.crops.filter((c) => plannable.has(c.id));
+      const crop = options.find((c) => c.name.toLowerCase() === wanted) || (strict ? null : options.find((c) => c.name.toLowerCase().startsWith(wanted)));
+      if (crop) {
+        search.value = "";
+        pick(crop.id);
+      } else if (!strict) {
+        this._message = this._t.unknown(search.value.trim());
+        this._render();
+      }
+    };
+    search?.addEventListener("input", (ev) => (ev.inputType === "insertReplacementText" || !ev.inputType) && find(true));
+    search?.addEventListener("keydown", (ev) => ev.key === "Enter" && find(false));
+  }
+
+  async _try(action) {
+    try {
+      await action();
+      return true;
+    } catch (err) {
+      console.error("Moestuin year plan", err);
+      this._message = err?.message || this._t.failed;
+      this._render();
+      return false;
+    }
+  }
+
+  async _make() {
+    if (this._busy) return;
+    this._busy = true;
+    this._message = "";
+    this._render();
+    const crops = [...this._wishes].map(([crop, amount]) => ({ crop, amount }));
+    const ok = await this._try(() => this._call("make_year_plan", { crops, persons: this._persons, year: this._year }));
+    this._busy = false;
+    if (ok) this._editing = false;
+    this._render();
+  }
+}
+
+const STYLES = `
+  :host { container-type: inline-size; display: flex; flex-direction: column; gap: 14px; color: var(--mt-text); }
+  :host([compact]) { margin-top: 14px; }
+  h3 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 800; }
+  p { margin: 0 0 10px; line-height: 1.4; }
+  .muted { color: var(--mt-muted); } .small { font-size: 0.82rem; }
+  .grow { flex: 1; min-width: 0; }
+  .box { background: var(--mt-surface); border-radius: 18px; padding: 14px 16px; box-shadow: var(--mt-shadow); }
+  .sub { font-weight: 800; margin: 14px 0 6px; }
+  img.ci { width: 26px; height: 26px; flex: none; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; } button:disabled { opacity: 0.55; cursor: default; }
+  button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--mt-green); outline-offset: 2px; }
+  .primary { border: none; border-radius: 12px; padding: 11px 18px; font-weight: 800; background: var(--mt-green); color: #fff; }
+  :host([dark]) .primary, :host([dark]) .seg button.on { color: #15200f; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; border: none; border-radius: 999px; padding: 6px 13px; font-size: 0.86rem; font-weight: 700;
+    background: var(--mt-leaf-soft); color: var(--mt-green-dark); text-decoration: none; white-space: nowrap; }
+  :host([dark]) .pill { color: #cfe8c2; }
+  .pill ha-icon { --mdc-icon-size: 16px; }
+  .link { border: none; background: none; padding: 8px 0 0; font-weight: 700; color: var(--mt-green); }
+  .settings { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 12px; }
+  .setting { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .stepper { display: inline-flex; align-items: center; gap: 12px; }
+  .stepper button { width: 34px; height: 34px; border: none; border-radius: 50%; background: var(--mt-leaf-soft); font-size: 1.2rem; font-weight: 800; }
+  .seg { display: inline-flex; background: var(--mt-bg); border-radius: 999px; padding: 3px; }
+  .seg button { border: none; background: none; border-radius: 999px; padding: 5px 11px; font-size: 0.84rem; font-weight: 700; color: var(--mt-muted); white-space: nowrap; }
+  .seg button.on { background: var(--mt-green); color: #fff; }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--mt-bg); border-radius: 14px; padding: 4px 12px; color: var(--mt-muted); }
+  .search input { flex: 1; min-width: 0; border: none; background: none; outline: none; padding: 9px 0; color: var(--mt-text); }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--mt-green); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 999px; padding: 6px 13px 6px 8px; background: var(--mt-bg); font-size: 0.9rem; font-weight: 600; }
+  .chip img.ci { width: 22px; height: 22px; }
+  .chip:hover { background: var(--mt-leaf-soft); }
+  .wishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 20px; margin-top: 6px; }
+  .wish { display: flex; align-items: center; gap: 8px; padding: 4px 0; min-width: 0; }
+  .wish b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .x { border: none; background: none; color: var(--mt-muted); padding: 6px; }
+  .buttons { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+  .note { border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 0.92rem; line-height: 1.4; }
+  .note.warn { background: #fdeccd; color: #6e470a; } .note.info { background: var(--mt-leaf-soft); }
+  :host([dark]) .note.warn { background: #45391f; color: #f4cd85; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .month { padding: 10px 0 6px; }
+  .month + .month { border-top: 1px solid rgba(120, 130, 100, 0.2); }
+  .m-name { font-weight: 800; text-transform: capitalize; margin-bottom: 4px; }
+  .month.now .m-name { color: var(--mt-green); }
+  .task { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .task.done > :not(.ok) { opacity: 0.55; }
+  .a-dot { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--c); color: #fff; display: inline-flex; align-items: center; justify-content: center; --mdc-icon-size: 17px; }
+  .ok { color: var(--mt-green); font-weight: 700; font-size: 0.86rem; white-space: nowrap; }
+  .picks { display: flex; gap: 10px; padding: 6px 0; font-size: 0.92rem; } .picks ha-icon { color: #b8456f; width: 32px; text-align: center; --mdc-icon-size: 20px; flex: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; margin: 6px 0 2px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 18px; height: 10px; border-radius: 4px; }
+  i.raise { background: #e07a3f; } i.grow { background: #6cb06a; } i.pick { background: #b8456f; }
+  .bed { padding: 12px 0 4px; } .bed + .bed { border-top: 1px solid rgba(120, 130, 100, 0.2); }
+  .bed-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; font-size: 1.02rem; }
+  .g-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+  .g-bar i { height: 10px; border-radius: 3px; } .g-bar i:not([class]), .g-bar i[class=""] { background: rgba(120, 130, 100, 0.13); }
+  .letters span { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--mt-muted); }
+  .g-row { padding: 6px 0 8px; } .g-name { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .g-row > .small { margin-top: 4px; }
+  select { border: none; border-radius: 999px; background: var(--mt-bg); color: var(--mt-muted); padding: 5px 8px; font-size: 0.8rem; max-width: 110px; }
+  .bad { color: #a8412c; } .good { color: var(--mt-green-dark); }
+  :host([dark]) .picks ha-icon { color: #e58bae; }
+  :host([dark]) .bad { color: #f0a08f; } :host([dark]) .good { color: var(--mt-green); }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 20px; margin-top: 8px; }
+  .idea { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .idea img.ci { width: 32px; height: 32px; }
+  @container (max-width: 420px) {
+    .box { padding: 12px; } .wishes, .ideas { grid-template-columns: 1fr; }
+    .wish { flex-wrap: wrap; } .wish .x { order: 1; } .wish .seg { order: 2; flex-basis: 100%; } .wish .seg button { flex: 1; }
+  }
+`;
+
+if (!customElements.get("moestuin-year-plan")) {
+  customElements.define("moestuin-year-plan", MoestuinYearPlan);
+}
