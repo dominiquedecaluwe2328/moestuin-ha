@@ -7,7 +7,7 @@ from custom_components.moestuin.crops import CropDatabase
 
 VALID = {
     "kind": {"seed", "bulb", "tuber", "plant", "green_manure"},
-    "sun": {"full_sun", "partial_shade"},
+    "sun": {"full_sun", "partial_shade", "shade"},
     "water": {"low", "medium", "high"},
     "feeding": {"light", "medium", "heavy"},
     "soil": {"rich", "loose", "well_drained", "any"},
@@ -84,3 +84,60 @@ def test_companions_are_symmetric() -> None:
             assert crop.id in db.friends(other)
         for other in enemies:
             assert crop.id in db.enemies(other)
+
+
+MIN_TIPS = {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
+
+
+def test_varieties_have_minimum_details(db: CropDatabase) -> None:
+    """20 tomato and 10 potato varieties, each with the minimum details Dominique asked for."""
+    assert len(db.varieties_of("tomato")) == 20
+    assert len(db.varieties_of("potato")) == 10
+    assert len({v.id for v in db.varieties}) == len(db.varieties)
+    for variety in db.varieties:
+        details = variety.details
+        assert variety.name("nl") and variety.name("en") and variety.type("nl") and variety.type("en")
+        for field, allowed in VALID.items():
+            if field != "kind":
+                assert details[field] in allowed, (variety.id, field)
+        assert details["harvest"], variety.id
+        assert details["sow_indoors"] or details["sow_outdoors"] or details["plant_out"], variety.id
+        for action in ACTIONS:
+            assert all(1 <= month <= 12 for month in details[action]), variety.id
+        assert isinstance(details["germination_min_c"], int), variety.id
+        assert details["spacing_cm"] > 0 and details["row_spacing_cm"] >= details["spacing_cm"], variety.id
+        assert set(variety.tips) == MIN_TIPS, variety.id
+        for tip in variety.tips.values():
+            assert tip["nl"] and tip["en"], variety.id
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Moneymaker", "moneymaker"),
+        ("Tomaat 'Moneymaker'", "moneymaker"),
+        ("tomaat moneymaker", "moneymaker"),
+        ("Coeur de Boeuf", "ossenhart"),
+        ("Gardener’s Delight", "gardeners_delight"),
+        ("Bintje", "bintje"),
+        ("Aardappel Desiree", "desiree"),
+        ("Potato 'Charlotte'", "charlotte"),
+        ("Tomaat", None),
+        ("Aardappel", None),
+    ],
+)
+def test_find_variety(db: CropDatabase, name: str, expected: str | None) -> None:
+    """Varieties are found by their bare name, full name or alias."""
+    variety = db.find_variety(name)
+    assert (variety.id if variety else None) == expected
+
+
+def test_every_crop_has_kitchen_info_and_water_amount(db: CropDatabase) -> None:
+    """Each crop has taste, cooking and dishes (NL + EN) and a water amount."""
+    for crop in db.crops:
+        assert {"taste", "cooking", "dishes"} <= set(crop.tips), crop.id
+        for tip in crop.tips.values():
+            assert tip["nl"] and tip["en"], crop.id
+        assert isinstance(crop.water_l_m2_week, int) and crop.water_l_m2_week > 0, crop.id
+    for variety in db.varieties:
+        assert variety.details["water_l_m2_week"] > 0, variety.id

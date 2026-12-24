@@ -22,6 +22,8 @@ async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
     assert item["summary"] == "Tomaat"
     assert "Water: veel" in item["description"]
     assert "Uitplanten: mei - juni" in item["description"]
+    assert "Hoeveelheid water: ±25 liter per m² per week" in item["description"]
+    assert "Smaak: Zoet-zuur" in item["description"]
 
     garden = hass.states.get("sensor.moestuin_my_garden")
     assert garden.state == "1"
@@ -31,6 +33,32 @@ async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
 
     month = hass.states.get("sensor.moestuin_harvest_this_month")
     assert month is not None
+
+
+async def test_add_variety(hass: HomeAssistant, entry) -> None:
+    """A variety keeps its crop (icons, neighbours, pests) but brings its own details."""
+    await hass.services.async_call(
+        "todo", "add_item", {"item": "Moneymaker"}, target={"entity_id": TODO}, blocking=True
+    )
+    items = await hass.services.async_call(
+        "todo", "get_items", {}, target={"entity_id": TODO}, blocking=True, return_response=True
+    )
+    item = items[TODO]["items"][0]
+    assert item["summary"] == "Tomaat 'Moneymaker'"
+    assert "Minimale kiemtemperatuur: 15°C" in item["description"]
+    assert "Afstand tussen de rijen: 90 cm" in item["description"]
+    assert "Extra aandacht: Dief wekelijks" in item["description"]
+    assert "Uitplanten: mei" in item["description"]
+
+    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    assert plant["crop_id"] == "tomato"
+    assert plant["variety"] == "moneymaker"
+    assert plant["variety_type"] == "ronde trostomaat, klassieker"
+    assert plant["germination_min_c"] == 15
+    assert plant["row_spacing_cm"] == 90
+    assert plant["water_l_m2_week"] == 25
+    assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
+    assert "Gerechten: Tomaat-mozzarella" in item["description"]
 
 
 async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:
