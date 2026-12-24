@@ -134,7 +134,7 @@ async def test_early_planting_from_the_diary(hass: HomeAssistant, april, entry) 
     "forecast",
     [{"forecast": make_forecast([10, 10, 8, 5, 5, 8], [12] * 6, [0] * 6, DECEMBER)}],
 )
-async def test_mild_december_no_warning(hass: HomeAssistant, december, entry) -> None:
+async def test_mild_december_no_warning(hass: HomeAssistant, december, entry, separate_messages) -> None:
     """The real case of 24 December: 8 °C at night and tender plants on the list: no warning at all."""
     await _add(hass, "Basilicum", "Courgette", "Komkommer", "Tomaat")
     assert hass.states.get(FROST).state == "off"
@@ -145,7 +145,7 @@ async def test_mild_december_no_warning(hass: HomeAssistant, december, entry) ->
     "forecast",
     [{"forecast": make_forecast([14, 8, 12, 12, 12, 12], [22] * 6, [0] * 6)}],
 )
-async def test_cold_night_is_not_called_frost(hass: HomeAssistant, entry) -> None:
+async def test_cold_night_is_not_called_frost(hass: HomeAssistant, entry, separate_messages) -> None:
     """8 °C in May is too cold for basil, but it is not night frost."""
     await _add(hass, "Basilicum", "Sla")
     state = hass.states.get(FROST)

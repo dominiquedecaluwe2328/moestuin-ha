@@ -13,9 +13,10 @@
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
+          "notify_weekly": "Weekoverzicht op zaterdagochtend",
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
-          "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
@@ -28,7 +29,9 @@
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
           "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
-          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou."
+          "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
+          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
+          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend."
         }
       }
     }
@@ -42,9 +45,10 @@
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
+          "notify_weekly": "Weekoverzicht op zaterdagochtend",
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
-          "notify_monthly": "Maandoverzicht op de 1e van de maand",
+          "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
@@ -58,7 +62,9 @@
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
           "sidebar": "Voegt een Moestuin-app toe aan het menu van Home Assistant.",
           "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Moestuin een kleine vergoeding krijgen, zonder extra kosten voor jou.",
-          "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Moestuin, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd."
+          "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Moestuin, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
+          "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Moestuin ook op andere dagen.",
+          "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend."
         }
       }
     }
@@ -218,6 +224,55 @@
         "cold_frame": "Koude bak",
         "pot": "Pot"
       }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Tuin",
+        "raised": "Verhoogde bakken",
+        "balcony": "Balkon of terras"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Klein",
+        "medium": "Gemiddeld",
+        "large": "Groot"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Zand",
+        "clay": "Klei",
+        "loam": "Leem",
+        "peat": "Veen",
+        "unknown": "Weet ik niet"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Volle zon",
+        "partial_shade": "Halfschaduw",
+        "shade": "Schaduw"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Beginner",
+        "experienced": "Gevorderd"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Salades",
+        "fruiting": "Vruchtgroenten",
+        "roots": "Wortels en aardappelen",
+        "legumes": "Bonen en erwten",
+        "cabbages": "Kolen",
+        "leafy": "Bladgroenten",
+        "onions": "Uien, prei en knoflook",
+        "herbs": "Kruiden",
+        "fruit": "Fruit"
+      }
     }
   },
   "entity": {
@@ -296,6 +351,9 @@
     },
     "plant_not_found": {
       "message": "Deze plant staat niet in je moestuin."
+    },
+    "garden_not_empty": {
+      "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een lege moestuin."
     },
     "plan_year_past": {
       "message": "Kies dit jaar of een later jaar."
@@ -573,6 +631,44 @@
         "bed": {
           "name": "Bed",
           "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Moestuin klaarzetten",
+      "description": "Maakt bedden met passende gewassen op basis van een paar antwoorden (de startwizard). Werkt alleen als je moestuin nog leeg is.",
+      "fields": {
+        "place": {
+          "name": "Plek",
+          "description": "Waar je gaat tuinieren."
+        },
+        "size": {
+          "name": "Grootte",
+          "description": "Hoeveel ruimte je hebt."
+        },
+        "soil": {
+          "name": "Grondsoort",
+          "description": "Alleen van belang in de volle grond."
+        },
+        "sun": {
+          "name": "Zon",
+          "description": "Hoeveel zon de plek krijgt."
+        },
+        "experience": {
+          "name": "Ervaring",
+          "description": "Beginners krijgen makkelijke gewassen."
+        },
+        "foods": {
+          "name": "Wat eet je graag?",
+          "description": "Leeg laten kiest van alles wat."
+        },
+        "leave_out": {
+          "name": "Weglaten",
+          "description": "Gewassen uit het voorstel die je niet wilt."
+        },
+        "preview": {
+          "name": "Alleen voorstel",
+          "description": "Laat het voorstel zien zonder iets op te slaan."
         }
       }
     },

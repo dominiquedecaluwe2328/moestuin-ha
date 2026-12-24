@@ -17,7 +17,7 @@ from custom_components.moestuin.task_weather import best_days
 GARDEN = "sensor.moestuin_my_garden"
 
 
-async def test_review_plant(hass: HomeAssistant, entry, freezer: FrozenDateTimeFactory) -> None:
+async def test_review_plant(hass: HomeAssistant, entry, separate_messages, freezer: FrozenDateTimeFactory) -> None:
     """A review is stored per plant and the latest per crop is shown."""
     freezer.move_to("2027-05-01 12:00:00+02:00")
     await hass.services.async_call(DOMAIN, "add_plant", {"crop": "tomaat"}, blocking=True)

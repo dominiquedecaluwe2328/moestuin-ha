@@ -13,9 +13,10 @@
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
+          "notify_weekly": "Weekend overview on Saturday morning",
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
-          "notify_monthly": "Monthly overview on the 1st",
+          "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
@@ -28,7 +29,9 @@
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
           "sidebar": "Adds a Moestuin app to the Home Assistant menu.",
-          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you."
+          "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you.",
+          "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
+          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning."
         }
       }
     }
@@ -42,9 +45,10 @@
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
+          "notify_weekly": "Weekend overview on Saturday morning",
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
-          "notify_monthly": "Monthly overview on the 1st",
+          "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
@@ -58,7 +62,9 @@
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
           "sidebar": "Adds a Moestuin app to the Home Assistant menu.",
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Moestuin may receive a small commission through these links, at no extra cost to you.",
-          "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Moestuin makers, so they can be added in a later version. Nothing about you or your garden is sent."
+          "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Moestuin makers, so they can be added in a later version. Nothing about you or your garden is sent.",
+          "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
+          "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning."
         }
       }
     }
@@ -218,6 +224,55 @@
         "cold_frame": "Cold frame",
         "pot": "Pot"
       }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Garden",
+        "raised": "Raised beds",
+        "balcony": "Balcony or patio"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Sand",
+        "clay": "Clay",
+        "loam": "Loam",
+        "peat": "Peat",
+        "unknown": "I don't know"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Full sun",
+        "partial_shade": "Partial shade",
+        "shade": "Shade"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Beginner",
+        "experienced": "Experienced"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Salads",
+        "fruiting": "Fruiting vegetables",
+        "roots": "Roots and potatoes",
+        "legumes": "Beans and peas",
+        "cabbages": "Cabbages",
+        "leafy": "Leafy greens",
+        "onions": "Onions, leeks and garlic",
+        "herbs": "Herbs",
+        "fruit": "Fruit"
+      }
     }
   },
   "entity": {
@@ -296,6 +351,9 @@
     },
     "plant_not_found": {
       "message": "This plant is not in your garden."
+    },
+    "garden_not_empty": {
+      "message": "Your garden is already set up. The setup wizard only works in an empty garden."
     },
     "plan_year_past": {
       "message": "Choose this year or a later year."
@@ -573,6 +631,44 @@
         "bed": {
           "name": "Bed",
           "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Set up garden",
+      "description": "Creates beds with fitting crops from a few answers (the setup wizard). Only works while your garden is still empty.",
+      "fields": {
+        "place": {
+          "name": "Place",
+          "description": "Where you are going to garden."
+        },
+        "size": {
+          "name": "Size",
+          "description": "How much room you have."
+        },
+        "soil": {
+          "name": "Soil",
+          "description": "Only matters in open ground."
+        },
+        "sun": {
+          "name": "Sun",
+          "description": "How much sun the place gets."
+        },
+        "experience": {
+          "name": "Experience",
+          "description": "Beginners get easy crops."
+        },
+        "foods": {
+          "name": "What do you like to eat?",
+          "description": "Leave empty for a bit of everything."
+        },
+        "leave_out": {
+          "name": "Leave out",
+          "description": "Crops from the suggestion that you do not want."
+        },
+        "preview": {
+          "name": "Suggestion only",
+          "description": "Show the suggestion without saving anything."
         }
       }
     },

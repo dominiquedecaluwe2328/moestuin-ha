@@ -35,6 +35,7 @@ from .const import (
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
+    CONF_NOTIFY_WEEKLY,
     CONF_SHOP_LINKS,
     CONF_SHARE_PLANTS,
     CONF_SIDEBAR,
@@ -94,6 +95,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
         )
     schema.update(
         {
+            vol.Required(CONF_NOTIFY_WEEKLY, default=current.get(CONF_NOTIFY_WEEKLY, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_FROST, default=current.get(CONF_NOTIFY_FROST, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_WATER, default=current.get(CONF_NOTIFY_WATER, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_MONTHLY, default=current.get(CONF_NOTIFY_MONTHLY, True)): BooleanSelector(),

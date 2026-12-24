@@ -169,6 +169,7 @@ const I18N = {
     planted: "Geplant",
     days_left: (n) => (n <= 0 ? "Klaar om te oogsten!" : `Nog ±${n} dagen tot de oogst`),
     empty_garden: "Je moestuin is nog leeg. Voeg hierboven je eerste plant toe en zie hem groeien!",
+    wizard: "Start de wizard",
     ai_note: "Aangevuld door AI",
     yours: "in je tuin",
     nothing: "Niets deze maand",
@@ -342,6 +343,7 @@ const I18N = {
     planted: "Planted",
     days_left: (n) => (n <= 0 ? "Ready to harvest!" : `About ${n} days to harvest`),
     empty_garden: "Your garden is still empty. Add your first plant above and watch it grow!",
+    wizard: "Start the wizard",
     ai_note: "Filled in by AI",
     yours: "in your garden",
     nothing: "Nothing this month",
@@ -448,6 +450,8 @@ const CROP_ICONS = new Set([
   "horseradish", "oca", "radicchio", "nz_spinach", "red_onion", "salad_burnet", "hyssop", "watercress",
   "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
+
+const loadWizard = () => import(`/moestuin_static/moestuin-wizard.js?v=${CARD_VERSION}`);
 
 const WEATHER_ICONS = {
   "clear-night": "mdi:weather-night",
@@ -573,6 +577,11 @@ class MoestuinCard extends HTMLElement {
     }
   }
 
+  showTab(tab) {
+    this._tab = tab;
+    this._render();
+  }
+
   getCardSize() {
     return 8;
   }
@@ -680,10 +689,38 @@ class MoestuinCard extends HTMLElement {
     return `<image href="${this._iconUrl(item)}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
   }
 
+  // ---------- setup wizard (moestuin-wizard.js) ----------
+
+  // Show the wizard instead of the card while the garden is empty. Returns whether it did.
+  _showWizard() {
+    if (this._config.wizard === false || !this._config.tabs.includes("garden")) return false;
+    if (!customElements.get("moestuin-wizard")) {
+      loadWizard().then(() => this._render(), (err) => console.error("Moestuin: wizard not loaded", err));
+      return false;
+    }
+    if (!this._wizard) {
+      this._wizard = document.createElement("moestuin-wizard");
+      this._wizard.addEventListener("moestuin-wizard-closed", (ev) => {
+        if (ev.detail.finished) this._tab = "garden";
+        this._render();
+      });
+    }
+    if (!this._wizard.visible(this._state("garden"))) return false;
+    this._wizard.language = this._config.language;
+    this._wizard.hass = this._hass;
+    if (!this._wizard.isConnected) {
+      const dark = Boolean(this._hass.themes?.darkMode);
+      this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="${dark ? "dark" : ""}"><div class="body"></div></ha-card>`;
+      this.shadowRoot.querySelector(".body").appendChild(this._wizard);
+    }
+    return true;
+  }
+
   // ---------- rendering ----------
 
   _render() {
     if (!this._config || !this._hass) return;
+    if (this._showWizard()) return;
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -743,6 +780,12 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
+    this.shadowRoot.querySelector("#wizard-open")?.addEventListener("click", () => {
+      if (this._wizard) {
+        this._wizard.open();
+        this._render();
+      } else this.dispatchEvent(new CustomEvent("moestuin-wizard-open", { bubbles: true, composed: true }));
+    });
     this._wireAgenda();
     this._wirePlan();
     this._wireSeeds();
@@ -922,7 +965,8 @@ class MoestuinCard extends HTMLElement {
       const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
       return { pct, left: p.days_to_harvest - days };
     };
-    const growingIds = new Set(growing.map((x) => x.crop_id).filter(Boolean));
+    // Plants in different beds are not neighbours.
+    const near = (p, id) => growing.some((x) => x.crop_id === id && (!x.bed_id || !p.bed_id || x.bed_id === p.bed_id));
     // Only the gardener's own photos; without one the plant's drawing is shown.
     const photosOf = (p) => (p.log || []).filter((e) => e.photo).map((e) => e.photo).reverse();
     const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.svg?v=${CARD_VERSION}` : null);
@@ -932,7 +976,7 @@ class MoestuinCard extends HTMLElement {
     };
     const card = (p) => {
       const prog = p.harvested ? null : progress(p);
-      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => growingIds.has(id)).map((id) => this._cropById(id)?.name);
+      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => near(p, id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
         <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${!photoOf(p) && paintingOf(p) ? "painted" : ""}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) || paintingOf(p) ? `background-image:url('${esc(photoOf(p) || paintingOf(p))}')` : ""}">
@@ -978,7 +1022,7 @@ class MoestuinCard extends HTMLElement {
       <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
-        : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}</div>`}
+        : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}<div style="margin-top:14px"><button class="primary" id="wizard-open">${esc(t.wizard)}</button></div></div>`}
       <div data-year-plan="suggest"></div>`;
   }
 

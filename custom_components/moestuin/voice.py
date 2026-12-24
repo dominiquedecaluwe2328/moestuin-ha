@@ -1,0 +1,713 @@
+"""Talk to your garden: "Ik heb twee kilo tomaten geoogst" goes into the planting diary.
+
+There are two ways in, and both end up in GardenVoice:
+- Fixed sentences for Home Assistant's own voice assistant (Assist). These use the
+  sentence trigger, the same one automations use, so nothing has to be copied to the
+  config folder.
+- An intent that an AI voice assistant can use as a tool, for any other wording.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+import logging
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.core import CALLBACK_TYPE, Context, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import config_validation as cv, intent
+from homeassistant.helpers.script import ScriptRunResult
+from homeassistant.helpers.trigger import async_initialize_triggers, async_validate_trigger_config
+from homeassistant.util import dt as dt_util
+
+from .const import (
+    ACTION_HARVEST,
+    ACTION_PLANT_OUT,
+    ACTION_SOW_INDOORS,
+    ACTION_SOW_OUTDOORS,
+    DOMAIN,
+    HARVEST_UNITS,
+    LOG_FERTILIZE,
+    LOG_SET_OUT,
+    LOG_WATER,
+)
+from .data import MoestuinConfigEntry, MoestuinData
+from .garden import GardenPlant
+from .texts import MONTHS
+from .voice_parser import FERTILIZE, HARVEST, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
+
+_LOGGER = logging.getLogger(__name__)
+
+INTENT_LOG = "MoestuinLog"
+INTENT_DESCRIPTION = (
+    "Records something the user did in their vegetable garden in the planting diary: "
+    "harvesting, sowing, planting, feeding or watering a plant. Call it once per plant."
+)
+INTENT_ACTIONS = [
+    ACTION_HARVEST, ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT, LOG_FERTILIZE, LOG_WATER,
+]
+STARTS = (ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT)
+
+# Sentences in Home Assistant's template format. {what} and {rest} match any words; the
+# whole sentence is then read by voice_parser.
+_NL_DONE = (
+    "(geoogst|geplukt|gerooid|gezaaid|voorgezaaid|ingezaaid|uitgezaaid|geplant|uitgeplant|gepoot"
+    "|bemest|gemest|mest gegeven|water gegeven|gewaterd|begoten)"
+)
+_NL_DAY = (
+    "(vandaag|gisteren|eergisteren|zonet|net|zojuist|(gister|gisteren|van)[ ](ochtend|morgen|middag|avond)"
+    "|[afgelopen|vorige] (maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|week))"
+)
+_NL_LOG = "[(de|het|mijn)] (moestuin|logboek|moestuinlogboek|oogstlogboek|plantagenda)"
+_EN_DONE = (
+    "(harvested|picked|dug up|sowed|sown|planted|planted out|transplanted|fertilized|fertilised|watered)"
+)
+_EN_DO = "(harvest|pick|sow|plant|plant out|fertilize|fertilise|water)"
+_EN_DAY = (
+    "(today|yesterday|this (morning|afternoon|evening)|yesterday (morning|afternoon|evening)"
+    "|[last|on] (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|last week)"
+)
+SENTENCES: dict[str, list[str]] = {
+    "nl": [
+        f"[(noteer|schrijf op|onthoud)] [dat] (ik|we|wij) (heb|hebben) {{what}} {_NL_DONE} [{{rest}}]",
+        f"(noteer|schrijf op|onthoud) dat (ik|we|wij) {{what}} {_NL_DONE} (heb|hebben)",
+        f"(noteer|schrijf op|onthoud) {{what}} {_NL_DONE} [{{rest}}]",
+        f"{_NL_DAY} (heb ik|hebben we|hebben wij) {{what}} {_NL_DONE} [{{rest}}]",
+        "(ik|we|wij) (heb|hebben) (water|mest) gegeven aan {what}",
+        "{what} geoogst",
+        "zet {what} in [het|mijn] oogstlogboek",
+        "(hoeveel|wat) [{what}] (heb ik|hebben we|hebben wij) [{rest}] geoogst",
+        f"wanneer (heb ik|hebben we|hebben wij) {{what}} {_NL_DONE}",
+        f"(vergeet|verwijder|wis|schrap) [de|mijn] laatste oogst [(uit|van|in) {_NL_LOG}]",
+        f"(vergeet|verwijder|wis|schrap) [de|het|mijn] laatste (notitie|regel|invoer) (uit|van|in) {_NL_LOG}",
+        "draai [de|mijn] laatste oogst terug",
+    ],
+    "en": [
+        f"[(note|log)] [that] (I|we) [have|just|have just] {_EN_DONE} {{what}}",
+        f"[(note|log)] [that] (I've|we've|Ive|weve) [just] {_EN_DONE} {{what}}",
+        f"{_EN_DAY} (I|we) [have] {_EN_DONE} {{what}}",
+        "(log|note) [a|the|my] harvest of {what}",
+        "how (many|much) {what} (did|have) (I|we) (harvest|harvested|pick|picked) [{rest}]",
+        "what (did|have) (I|we) (harvest|harvested) [{rest}]",
+        f"when did (I|we) [last] {_EN_DO} {{what}}",
+        "(undo|delete|remove|forget) [the|my] last (harvest|garden entry|garden log entry)",
+    ],
+}
+
+# Ways to say a plant that are not in the crop list.
+SPOKEN_NAMES: dict[str, tuple[str, ...]] = {
+    "potato": ("pieper", "patat"),
+    "brussels_sprouts": ("spruit", "sprout"),
+    "cabbage": ("kool",),
+    "green_bean": ("boon", "slaboon", "bean", "french bean"),
+    "bell_pepper": ("pepper", "sweet pepper"),
+    "beetroot": ("beet",),
+    "courgette": ("zucchini",),
+    "eggplant": ("aubergine",),
+    "rocket": ("arugula",),
+    "spring_onion": ("scallion", "bosui"),
+    "coriander": ("cilantro",),
+    "sweet_corn": ("corn", "maiskolf"),
+    "lettuce": ("salade",),
+}
+
+TEXTS: dict[str, dict[str, str]] = {
+    "nl": {
+        "and": "en",
+        "of": " ",
+        "kg": "{n} kilo",
+        "g": "{n} gram",
+        "pieces": "{n} stuks",
+        "pieces.one": "{n} stuk",
+        "bunches": "{n} bossen",
+        "bunches.one": "{n} bos",
+        "noted": "Genoteerd: {plants} {done}{day}.",
+        "done.harvest": "geoogst",
+        "done.sow_indoors": "binnen gezaaid",
+        "done.sow_outdoors": "buiten gezaaid",
+        "done.plant_out": "uitgeplant",
+        "done.set_out": "gepoot",
+        "done.fertilize": "bemest",
+        "done.water": "water gegeven",
+        "day.today": "",
+        "day.yesterday": " gisteren",
+        "day.other": " op {day} {month}",
+        "added": "{plants} stond nog niet in je moestuin en heb ik toegevoegd.",
+        "total": "Dit jaar heb je nu {total} {plant}.",
+        "several": "Je hebt meer {plant} staan. Noem het ras of het bed als je een andere bedoelde.",
+        "unknown": "{plants} ken ik niet, dus dat heb ik niet genoteerd. Zet de plant eerst in Mijn moestuin.",
+        "unknown_bed": "{bed} staat niet op je plattegrond.",
+        "no_plant": "Ik heb niet verstaan om welke plant het gaat. Er is niets genoteerd.",
+        "one_action": "Dat waren meerdere dingen tegelijk. Vertel ze me een voor een, dan noteer ik ze goed.",
+        "negated": "Goed, dan noteer ik niets.",
+        "failed": "Het is niet gelukt om dat te noteren.",
+        "all_beds": "alle bedden",
+        "all_plants": "alle planten",
+        "empty": "Er staan nog geen planten in je moestuin waarvoor ik dat kan noteren.",
+        "undone": "Weggehaald: {plants} {done}.",
+        "nothing_to_undo": "Ik heb niets om weg te halen. Oudere regels verwijder je in de plantagenda.",
+        "harvested": "{period} heb je {plants} geoogst.",
+        "not_harvested": "{period} staat er geen oogst van {plant} in je logboek.",
+        "nothing_harvested": "{period} staat er nog geen oogst in je logboek.",
+        "times": "{plant} ({n} keer, zonder hoeveelheid)",
+        "last_time": "{plant}: voor het laatst {done} op {day} {month} {year}.",
+        "never": "Ik zie in je plantagenda niet dat {plant} is {done}.",
+        "period.year": "Dit jaar",
+        "period.last_year": "Vorig jaar",
+        "period.month": "Deze maand",
+        "period.week": "Deze week",
+        "period.today": "Vandaag",
+        "period.yesterday": "Gisteren",
+        "ask.sow": "gezaaid",
+        "ask.plant": "geplant",
+    },
+    "en": {
+        "and": "and",
+        "of": " of ",
+        "kg": "{n} kilos",
+        "kg.one": "{n} kilo",
+        "g": "{n} grams",
+        "pieces": "{n} pieces",
+        "pieces.one": "{n} piece",
+        "bunches": "{n} bunches",
+        "bunches.one": "{n} bunch",
+        "noted": "Noted: {plants} {done}{day}.",
+        "done.harvest": "harvested",
+        "done.sow_indoors": "sown indoors",
+        "done.sow_outdoors": "sown outdoors",
+        "done.plant_out": "planted out",
+        "done.set_out": "set out",
+        "done.fertilize": "fed",
+        "done.water": "watered",
+        "day.today": "",
+        "day.yesterday": " yesterday",
+        "day.other": " on {month} {day}",
+        "added": "{plants} was not in your garden yet, so I added it.",
+        "total": "That makes {total} of {plant} this year.",
+        "several": "You are growing more than one {plant}. Name the variety or the bed if you meant another.",
+        "unknown": "I don't know {plants}, so I did not note that. Add the plant to My garden first.",
+        "unknown_bed": "{bed} is not on your garden plan.",
+        "no_plant": "I did not catch which plant you mean. Nothing was noted.",
+        "one_action": "Those were several things at once. Tell me one at a time and I will note them properly.",
+        "negated": "All right, I will not note anything.",
+        "failed": "I could not note that.",
+        "all_beds": "all beds",
+        "all_plants": "all plants",
+        "empty": "There are no plants in your garden yet that I can note this for.",
+        "undone": "Removed: {plants} {done}.",
+        "nothing_to_undo": "I have nothing to remove. You can delete older entries in the planting diary.",
+        "harvested": "{period} you harvested {plants}.",
+        "not_harvested": "{period} there is no harvest of {plant} in your diary.",
+        "nothing_harvested": "{period} there is no harvest in your diary yet.",
+        "times": "{plant} ({n} times, without an amount)",
+        "last_time": "{plant}: last {done} on {month} {day}, {year}.",
+        "never": "Your planting diary does not say {plant} was {done}.",
+        "period.year": "This year",
+        "period.last_year": "Last year",
+        "period.month": "This month",
+        "period.week": "This week",
+        "period.today": "Today",
+        "period.yesterday": "Yesterday",
+        "ask.sow": "sown",
+        "ask.plant": "planted",
+    },
+}
+
+# Which diary entries a question like "when did I sow" is about.
+ASKED_ACTIONS = {
+    HARVEST: (ACTION_HARVEST,),
+    SOW: (ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS),
+    PLANT: (ACTION_PLANT_OUT, LOG_SET_OUT),
+    FERTILIZE: (LOG_FERTILIZE,),
+    WATER: (LOG_WATER,),
+}
+
+
+def _say(language: str, key: str, **values: object) -> str:
+    return TEXTS[language][key].format(**values)
+
+
+def _join(language: str, parts: list[str]) -> str:
+    if len(parts) < 2:
+        return "".join(parts)
+    return f"{', '.join(parts[:-1])} {TEXTS[language]['and']} {parts[-1]}"
+
+
+def _capital(value: str) -> str:
+    return value[:1].upper() + value[1:]
+
+
+def _amount(language: str, amount: float, unit: str) -> str:
+    key = f"{unit}.one" if amount == 1 and f"{unit}.one" in TEXTS[language] else unit
+    number = f"{round(amount, 2):.2f}".rstrip("0").rstrip(".")
+    return _say(language, key, n=number.replace(".", ",") if language == "nl" else number)
+
+
+def _plant_name(plant: GardenPlant) -> str:
+    """Return the name without additions such as "(plantuitjes)"."""
+    return plant.name.split(" (")[0]
+
+
+@dataclass(slots=True)
+class _Undo:
+    """How the garden was before the last spoken entry."""
+
+    done: str
+    # (plant, entry id, planted_on before, bed before, whether the plant was added)
+    entries: list[tuple[str, str, str | None, str | None, bool]] = field(default_factory=list)
+    beds: dict[str, str | None] = field(default_factory=dict)
+
+
+class GardenVoice:
+    """Turn spoken sentences into diary entries and answers."""
+
+    def __init__(self, hass: HomeAssistant, data: MoestuinData) -> None:
+        """Initialize for one garden."""
+        self.hass = hass
+        self.data = data
+        self._undo: _Undo | None = None
+        self._base_names = self._crop_names()
+
+    # ---------- names ----------
+
+    def _crop_names(self) -> list[tuple[str, Target]]:
+        crops = self.data.crops
+        names: list[tuple[str, Target]] = []
+        for crop in crops.crops:
+            target = Target(crop_id=crop.id)
+            names += [(n, target) for n in (*crop.names.values(), *crop.aliases, *SPOKEN_NAMES.get(crop.id, ()))]
+        for variety in crops.varieties:
+            target = Target(crop_id=variety.crop_id, variety_id=variety.id)
+            names += [(n, target) for n in (*variety.names.values(), *variety.short_names, *variety.aliases)]
+        return names
+
+    def names(self) -> PlantNames:
+        """Return all names that can be said now: the crop list and the user's own plants."""
+        names = PlantNames()
+        for name, target in self._base_names:
+            names.add(name, target)
+        own: dict[str, list[GardenPlant]] = {}
+        for plant in self.data.garden.plants:
+            own.setdefault(plant.name, []).append(plant)
+        for name, plants in own.items():
+            names.add(name, Target(plants[0].crop_id, plants[0].variety, tuple(p.uid for p in plants)))
+        return names
+
+    # ---------- sentences ----------
+
+    async def async_handle(self, sentence: str, language: str) -> str:
+        """Do what a sentence says and return the answer to speak."""
+        try:
+            return await self._async_handle(sentence, language)
+        except HomeAssistantError as err:
+            _LOGGER.warning("Could not handle '%s': %s", sentence, err)
+            return _say(language, "failed")
+
+    async def _async_handle(self, sentence: str, language: str) -> str:
+        words = tokenize(sentence)
+        first = words[0] if words else ""
+        if first in ("vergeet", "verwijder", "wis", "schrap", "draai", "undo", "delete", "remove", "forget"):
+            return await self.async_undo(language)
+        garden = self.data.garden
+        today = dt_util.now().date()
+        parsed = parse(sentence, self.names(), {bed.id: bed.name for bed in garden.beds}, today)
+        if first in ("wanneer", "when"):
+            return self._last_time(parsed, language)
+        if first in ("hoeveel", "wat", "how", "what", "heb", "hebben", "is", "zijn"):
+            return self._harvest_answer(parsed, set(words), today, language)
+        if parsed.negated:
+            return _say(language, "negated")
+        if len(parsed.actions) != 1:
+            return _say(language, "one_action" if parsed.actions else "no_plant")
+        return await self._async_log(parsed, today, language)
+
+    async def _async_log(self, parsed: Parsed, today: date, language: str) -> str:
+        action = parsed.actions[0]
+        day = parsed.day or today
+        extra: list[str] = []
+        if parsed.unknown_bed:
+            extra.append(_say(language, "unknown_bed", bed=_capital(parsed.unknown_bed)))
+        if parsed.unknown:
+            extra.append(_say(language, "unknown", plants=_capital(_join(language, parsed.unknown)))
+                         if language == "nl" else _say(language, "unknown", plants=_join(language, parsed.unknown)))
+        if not parsed.items:
+            if parsed.unknown:
+                return " ".join(extra)
+            if action in (WATER, FERTILIZE) and (parsed.bed_id or parsed.everything):
+                return await self._async_log_everything(action, parsed.bed_id, day, today, language)
+            return " ".join([*extra, _say(language, "no_plant")])
+
+        undo = _Undo(done="")
+        said: dict[str, list[str]] = {}
+        added: list[str] = []
+        hints: list[str] = []
+        for item in parsed.items:
+            for plant, log_action, is_new in await self._async_plants_for(item, action, parsed, day):
+                extra_hint = await self._async_add_entry(plant, log_action, day, item, parsed.bed_id, is_new, undo, language)
+                said.setdefault(log_action, []).append(self._describe(plant, item, log_action, language))
+                if is_new:
+                    added.append(_plant_name(plant))
+                hints += [hint for hint in extra_hint if hint not in hints]
+            if action == HARVEST and len(self._growing(item)) > 1 and not parsed.bed_id:
+                hints.append(_say(language, "several", plant=item.spoken))
+        self._undo = undo
+        undo.done = " ".join(
+            _say(language, "undone", plants=_join(language, plants), done=_say(language, f"done.{log_action}"))
+            for log_action, plants in said.items()
+        )
+        answer = [
+            _say(language, "noted", plants=_join(language, plants), done=_say(language, f"done.{log_action}"),
+                 day=self._day(day, today, language))
+            for log_action, plants in said.items()
+        ]
+        if added:
+            answer.append(_say(language, "added", plants=_join(language, added)))
+        return " ".join([*answer, *hints, *extra])
+
+    def _growing(self, item: Item) -> list[GardenPlant]:
+        """Return the plants still growing that a spoken name can mean."""
+        uids = {uid for target in item.targets for uid in target.uids}
+        crops = {t.crop_id for t in item.targets if t.crop_id and not t.variety_id}
+        varieties = {t.variety_id for t in item.targets if t.variety_id}
+        return [
+            plant for plant in self.data.garden.plants
+            if not plant.harvested
+            and (plant.uid in uids or plant.crop_id in crops or (plant.variety and plant.variety in varieties))
+        ]
+
+    async def _async_plants_for(
+        self, item: Item, action: str, parsed: Parsed, day: date
+    ) -> list[tuple[GardenPlant, str, bool]]:
+        """Return the plants an entry belongs to, adding one when there is none yet."""
+        growing = self._growing(item)
+        bed_id = parsed.bed_id
+        in_bed = [p for p in growing if bed_id and p.bed_id == bed_id]
+        if action in (WATER, FERTILIZE) and growing:
+            return [(p, self._log_action(action, p, parsed, day), False) for p in in_bed or growing]
+        if action in (SOW, PLANT):
+            # Last year's lettuce, or lettuce in another bed, is not the lettuce sown today.
+            growing = [
+                p for p in growing
+                if p.season_year in (None, day.year) and (not bed_id or p.bed_id in (None, bed_id))
+            ]
+            if action == PLANT:
+                waiting = [p for p in growing if not any(e["action"] in (ACTION_PLANT_OUT, LOG_SET_OUT) for e in p.log)]
+                growing = waiting or growing
+        elif not growing:
+            # Already ticked off as harvested, but there was one more.
+            uids = {uid for target in item.targets for uid in target.uids}
+            growing = [p for p in self.data.garden.plants if p.uid in uids and p.season_year == day.year]
+        candidates = [p for p in growing if bed_id and p.bed_id == bed_id] or growing
+        if candidates:
+            plant = max(candidates, key=lambda p: max((e["date"] for e in p.log), default=""))
+            return [(plant, self._log_action(action, plant, parsed, day), False)]
+        plant = await self.data.async_add_plant(self.hass, self._new_name(item), bed=bed_id)
+        return [(plant, self._log_action(action, plant, parsed, day), True)]
+
+    def _new_name(self, item: Item) -> str:
+        """Return the name for a plant that is not in the garden yet."""
+        crops = self.data.crops
+        target = next((t for t in item.targets if t.crop_id and not t.variety_id), item.targets[0])
+        if target.variety_id and (variety := crops.variety(target.variety_id)):
+            return variety.name(self.data.language)
+        if target.crop_id and (crop := crops.get(target.crop_id)):
+            return crop.name(self.data.language)
+        plant = self.data.garden.get(target.uids[0]) if target.uids else None
+        return plant.name if plant else item.spoken
+
+    def _log_action(self, action: str, plant: GardenPlant, parsed: Parsed, day: date) -> str:
+        """Return the diary action: sowing is indoors or outdoors, tubers are set out."""
+        if action == PLANT:
+            return LOG_SET_OUT if plant.kind in ("bulb", "tuber") else ACTION_PLANT_OUT
+        if action != SOW:
+            return {HARVEST: ACTION_HARVEST, FERTILIZE: LOG_FERTILIZE, WATER: LOG_WATER}[action]
+        if parsed.bed_id:
+            return ACTION_SOW_OUTDOORS
+        if parsed.indoors is not None:
+            return ACTION_SOW_INDOORS if parsed.indoors else ACTION_SOW_OUTDOORS
+        indoors = plant.details.get(ACTION_SOW_INDOORS) or []
+        outdoors = plant.details.get(ACTION_SOW_OUTDOORS) or []
+        if day.month in outdoors:
+            return ACTION_SOW_OUTDOORS
+        return ACTION_SOW_INDOORS if day.month in indoors or (indoors and not outdoors) else ACTION_SOW_OUTDOORS
+
+    async def _async_add_entry(
+        self, plant: GardenPlant, action: str, day: date, item: Item, bed_id: str | None,
+        is_new: bool, undo: _Undo, language: str,
+    ) -> list[str]:
+        """Write one diary entry. Return anything worth saying about it."""
+        garden = self.data.garden
+        before = (plant.planted_on, plant.bed_id)
+        note, amount, unit = item.note, item.amount, item.unit
+        if action != ACTION_HARVEST:
+            if amount is not None:
+                note = _amount(self.data.language, amount, unit or "pieces")
+            amount = unit = None
+        # Only fill in a bed; a slip of the tongue should not move a plant.
+        bed = bed_id if plant.bed_id is None else None
+        if action == LOG_WATER and (watered := garden.find_bed(bed or plant.bed_id)):
+            undo.beds.setdefault(watered.id, watered.last_watered)
+        _, entry = await self.data.async_log_action(
+            self.hass, plant.uid, action, day, note, bed=bed, amount=amount, unit=unit
+        )
+        undo.entries.append((plant.uid, str(entry["id"]), *before, is_new))
+        if action != ACTION_HARVEST or amount is None:
+            return []
+        entries = [
+            e for e in plant.log
+            if e["action"] == ACTION_HARVEST and e.get("amount") is not None and e["date"][:4] == str(day.year)
+        ]
+        if len(entries) < 2 or day.year != dt_util.now().year:
+            return []
+        return [_say(language, "total", total=_join(language, _totals(entries, language)), plant=_plant_name(plant))]
+
+    def _describe(self, plant: GardenPlant, item: Item, action: str, language: str) -> str:
+        name = _plant_name(plant)
+        if item.amount is not None and action not in (LOG_WATER, LOG_FERTILIZE):
+            return _amount(language, item.amount, item.unit or "pieces") + TEXTS[language]["of"] + name
+        return f"{item.note} {name}" if item.note else name
+
+    def _day(self, day: date, today: date, language: str) -> str:
+        if day == today:
+            return _say(language, "day.today")
+        if day == today - timedelta(days=1):
+            return _say(language, "day.yesterday")
+        return _say(language, "day.other", day=day.day, month=MONTHS[language][day.month - 1])
+
+    async def _async_log_everything(
+        self, action: str, bed_id: str | None, day: date, today: date, language: str
+    ) -> str:
+        """Water or feed one bed, or the whole garden."""
+        garden = self.data.garden
+        undo = _Undo(done="")
+        beds = [b for b in garden.beds if bed_id in (None, b.id)]
+        if action == WATER and beds:
+            for bed in beds:
+                undo.beds[bed.id] = bed.last_watered
+                if not bed.last_watered or bed.last_watered < day.isoformat():
+                    bed.last_watered = day.isoformat()
+                await garden.async_save_bed(bed)
+            names = beds[0].name if bed_id else _say(language, "all_beds")
+        else:
+            plants = [
+                p for p in garden.plants
+                if not p.harvested and (not bed_id or p.bed_id == bed_id)
+                and (action == WATER or p.fertilize_interval is not None)
+            ]
+            if not plants:
+                return _say(language, "empty")
+            log_action = LOG_WATER if action == WATER else LOG_FERTILIZE
+            for plant in plants:
+                await self._async_add_entry(plant, log_action, day, Item([], ""), None, False, undo, language)
+            names = beds[0].name if bed_id else _say(language, "all_plants")
+        done = _say(language, f"done.{action}")
+        undo.done = _say(language, "undone", plants=names, done=done)
+        self._undo = undo
+        return _say(language, "noted", plants=names, done=done, day=self._day(day, today, language))
+
+    # ---------- undo ----------
+
+    async def async_undo(self, language: str) -> str:
+        """Take back what was said last."""
+        undo, self._undo = self._undo, None
+        if undo is None:
+            return _say(language, "nothing_to_undo")
+        garden = self.data.garden
+        for uid, entry_id, planted_on, bed_id, is_new in reversed(undo.entries):
+            if (plant := garden.get(uid)) is None or not plant.remove_log(entry_id):
+                continue
+            if is_new and not plant.log:
+                await garden.async_remove([uid])
+                continue
+            plant.planted_on, plant.bed_id = planted_on, bed_id
+            await garden.async_update(plant)
+        for bed_id, last_watered in undo.beds.items():
+            if bed := garden.find_bed(bed_id):
+                bed.last_watered = last_watered
+                await garden.async_save_bed(bed)
+        return undo.done
+
+    # ---------- questions ----------
+
+    def _asked_plants(self, item: Item) -> list[GardenPlant]:
+        uids = {uid for target in item.targets for uid in target.uids}
+        crops = {t.crop_id for t in item.targets if t.crop_id and not t.variety_id}
+        return [p for p in self.data.garden.plants if p.uid in uids or p.crop_id in crops]
+
+    def _harvest_answer(self, parsed: Parsed, words: set[str], today: date, language: str) -> str:
+        """Answer "how many tomatoes did I harvest this year"."""
+        start, end, key = date(today.year, 1, 1), today, "year"
+        if parsed.day == today:
+            start, key = today, "today"
+        elif parsed.day == today - timedelta(days=1):
+            start = end = parsed.day
+            key = "yesterday"
+        elif {"vorig", "last"} & words and {"jaar", "year", "seizoen", "season"} & words:
+            start, end, key = date(today.year - 1, 1, 1), date(today.year - 1, 12, 31), "last_year"
+        elif {"maand", "month"} & words:
+            start, key = today.replace(day=1), "month"
+        elif "week" in words:
+            start, key = today - timedelta(days=today.weekday()), "week"
+        period = _say(language, f"period.{key}")
+
+        def harvests(plants: list[GardenPlant]) -> list[dict[str, Any]]:
+            return [
+                e for p in plants for e in p.log
+                if e["action"] == ACTION_HARVEST and start.isoformat() <= e["date"] <= end.isoformat()
+            ]
+
+        if not parsed.items and parsed.unknown and not set(parsed.unknown[0].split()) <= PERIOD_WORDS:
+            return _say(language, "not_harvested", period=period, plant=parsed.unknown[0])
+        if parsed.items:
+            groups = [(item.spoken, self._asked_plants(item)) for item in parsed.items]
+        else:
+            by_name: dict[str, list[GardenPlant]] = {}
+            for plant in self.data.garden.plants:
+                by_name.setdefault(_plant_name(plant), []).append(plant)
+            groups = list(by_name.items())
+        parts: list[str] = []
+        for name, plants in groups:
+            if not (entries := harvests(plants)):
+                continue
+            weighed = [e for e in entries if e.get("amount") is not None]
+            if weighed:
+                parts.append(_join(language, _totals(weighed, language)) + TEXTS[language]["of"] + name)
+            else:
+                parts.append(_say(language, "times", plant=name, n=len(entries)))
+        if parts:
+            return _say(language, "harvested", period=period, plants=_join(language, parts))
+        if parsed.items:
+            return _say(language, "not_harvested", period=period, plant=_join(language, [n for n, _ in groups]))
+        return _say(language, "nothing_harvested", period=period)
+
+    def _last_time(self, parsed: Parsed, language: str) -> str:
+        """Answer "when did I sow the lettuce"."""
+        if not parsed.items or not parsed.actions:
+            return _say(language, "no_plant").split(". ")[0].rstrip(".") + "."
+        action = parsed.actions[0]
+        answers = []
+        for item in parsed.items:
+            entries = [e for p in self._asked_plants(item) for e in p.log if e["action"] in ASKED_ACTIONS[action]]
+            if not entries:
+                done = _say(language, f"ask.{action}" if action in (SOW, PLANT) else f"done.{action}")
+                answers.append(_say(language, "never", plant=item.spoken, done=done))
+                continue
+            entry = max(entries, key=lambda e: e["date"])
+            day = date.fromisoformat(entry["date"])
+            answers.append(_say(
+                language, "last_time", plant=_capital(item.spoken), done=_say(language, f"done.{entry['action']}"),
+                day=day.day, month=MONTHS[language][day.month - 1], year=day.year,
+            ))
+        return " ".join(answers)
+
+    # ---------- AI assistants ----------
+
+    async def async_handle_intent(self, slots: dict[str, Any], language: str) -> str:
+        """Record what an AI assistant understood."""
+        names = self.names()
+        if not (targets := names.find(t for t in tokenize(slots["plant"]) if t != ",")):
+            return _say(language, "unknown", plants=slots["plant"])
+        log_action: str = slots["action"]
+        action = next(kind for kind, actions in ASKED_ACTIONS.items() if log_action in actions)
+        item = Item(targets, slots["plant"], slots.get("amount"), slots.get("unit"), slots.get("note"))
+        if item.amount is not None and item.unit is None:
+            item.unit = "pieces"
+        bed = self.data.garden.find_bed(slots.get("bed"))
+        parsed = Parsed(
+            actions=[action], items=[item], day=slots.get("date"), bed_id=bed.id if bed else None,
+            unknown_bed=None if bed else slots.get("bed"),
+            indoors=log_action == ACTION_SOW_INDOORS if action == SOW else None,
+        )
+        return await self._async_log(parsed, dt_util.now().date(), language)
+
+
+PERIOD_WORDS = {"dit", "deze", "jaar", "maand", "week", "seizoen", "vorig", "this", "year", "month", "season", "so", "far", "tot", "nu", "toe"}
+
+
+def _totals(entries: list[dict[str, Any]], language: str) -> list[str]:
+    """Add up harvest amounts, with grams and kilos together."""
+    totals: dict[str, float] = {}
+    for entry in entries:
+        unit, amount = entry.get("unit") or "kg", float(entry["amount"])
+        if unit == "g":
+            unit, amount = "kg", amount / 1000
+        totals[unit] = totals.get(unit, 0) + amount
+    return [
+        _amount(language, amount * 1000, "g") if unit == "kg" and amount < 1 else _amount(language, amount, unit)
+        for unit, amount in totals.items()
+    ]
+
+
+class LogIntentHandler(intent.IntentHandler):
+    """Lets AI voice assistants record garden work."""
+
+    intent_type = INTENT_LOG
+    description = INTENT_DESCRIPTION
+
+    def __init__(self, voice: GardenVoice) -> None:
+        """Initialize the handler."""
+        self.voice = voice
+
+    @property
+    def slot_schema(self) -> dict[Any, Any]:
+        """Return what the assistant can fill in."""
+        return {
+            vol.Required("action", description="What the user did"): vol.In(INTENT_ACTIONS),
+            vol.Required("plant", description="Name of the plant, as the user said it"): cv.string,
+            vol.Optional("amount", description="How much was harvested"): vol.All(
+                vol.Coerce(float), vol.Range(min=0)
+            ),
+            vol.Optional("unit", description="Unit of the amount"): vol.In(HARVEST_UNITS),
+            vol.Optional("date", description="Day it was done, as YYYY-MM-DD, if not today"): cv.date,
+            vol.Optional("bed", description="Name of the garden bed"): cv.string,
+            vol.Optional("note", description="Anything else worth remembering"): cv.string,
+        }
+
+    async def async_handle(self, intent_obj: intent.Intent) -> intent.IntentResponse:
+        """Record it."""
+        slots = {key: slot["value"] for key, slot in self.async_validate_slots(intent_obj.slots).items()}
+        language = "en" if intent_obj.language.startswith("en") else "nl"
+        response = intent_obj.create_response()
+        try:
+            response.async_set_speech(await self.voice.async_handle_intent(slots, language))
+        except HomeAssistantError as err:
+            raise intent.IntentHandleError(str(err)) from err
+        return response
+
+
+async def async_setup_voice(hass: HomeAssistant, entry: MoestuinConfigEntry) -> None:
+    """Listen for garden sentences while Moestuin is loaded."""
+    voice = GardenVoice(hass, entry.runtime_data)
+    intent.async_register(hass, LogIntentHandler(voice))
+    entry.async_on_unload(lambda: intent.async_remove(hass, INTENT_LOG))
+
+    if "conversation" not in hass.config.components:
+        _LOGGER.debug("No voice assistant in this Home Assistant, so no garden sentences")
+        return
+    for language, sentences in SENTENCES.items():
+        if remove := await _async_listen(hass, voice, language, sentences):
+            entry.async_on_unload(remove)
+
+
+async def _async_listen(
+    hass: HomeAssistant, voice: GardenVoice, language: str, sentences: list[str]
+) -> CALLBACK_TYPE | None:
+    """Answer these sentences, using the same trigger as automations do."""
+
+    async def answer(variables: dict[str, Any], context: Context | None = None) -> ScriptRunResult:
+        speech = await voice.async_handle(variables["trigger"]["sentence"], language)
+        return ScriptRunResult(conversation_response=speech, service_response=None, variables={})
+
+    @callback
+    def log(level: int, message: str, **kwargs: Any) -> None:
+        _LOGGER.log(level, "%s", message, **kwargs)
+
+    try:
+        triggers = await async_validate_trigger_config(hass, [{"platform": "conversation", "command": sentences}])
+    except vol.Invalid as err:
+        _LOGGER.error("Garden sentences are not available: %s", err)
+        return None
+    return await async_initialize_triggers(hass, triggers, answer, DOMAIN, "Moestuin", log)
