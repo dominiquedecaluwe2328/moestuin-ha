@@ -71,6 +71,7 @@ from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
 from .pests import Pests, async_identify
 from .seeds import Seed
+from .setup_wizard import async_register_setup_garden
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
@@ -353,6 +354,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         DOMAIN, SERVICE_WATER_BED, water_bed, schema=WATER_BED_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
+    async_register_setup_garden(hass, loaded)
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_REVIEW_PLANT, review_plant, schema=REVIEW_PLANT_SCHEMA,

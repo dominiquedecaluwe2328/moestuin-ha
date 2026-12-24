@@ -1,0 +1,36 @@
+{
+  "salad": [
+    ["lettuce", 1, true], ["rocket", 1, true], ["radish", 1, true], ["lambs_lettuce", 1, true], ["romaine", 1, true],
+    ["spring_onion", 1, true], ["endive", 2, false], ["winter_purslane", 1, true], ["radicchio", 2, false]
+  ],
+  "fruiting": [
+    ["courgette", 1, false], ["tomato", 2, true], ["cucumber", 2, false], ["bell_pepper", 2, true], ["pumpkin", 1, false],
+    ["chili_pepper", 2, true], ["sweet_corn", 2, false], ["eggplant", 3, true], ["melon", 3, false]
+  ],
+  "roots": [
+    ["potato", 1, true], ["carrot", 2, true], ["beetroot", 1, true], ["radish", 1, true], ["parsnip", 2, false],
+    ["turnip", 1, false], ["celeriac", 3, false]
+  ],
+  "legumes": [
+    ["green_bean", 1, true], ["snow_pea", 1, true], ["pea", 1, true], ["broad_bean", 1, false], ["runner_bean", 1, false]
+  ],
+  "cabbages": [
+    ["kale", 1, false], ["kohlrabi", 1, true], ["pak_choi", 2, true], ["pointed_cabbage", 2, false], ["broccoli", 2, false],
+    ["brussels_sprouts", 2, false], ["savoy_cabbage", 2, false], ["cauliflower", 3, false]
+  ],
+  "leafy": [
+    ["swiss_chard", 1, true], ["spinach", 1, true], ["nz_spinach", 1, false], ["pak_choi", 2, true], ["endive", 2, false],
+    ["turnip_greens", 1, true]
+  ],
+  "onions": [
+    ["onion", 1, false], ["garlic", 1, true], ["leek", 2, false], ["shallot", 1, false], ["spring_onion", 1, true],
+    ["red_onion", 1, false]
+  ],
+  "herbs": [
+    ["parsley", 1, true], ["chives", 1, true], ["basil", 2, true], ["thyme", 1, true], ["mint", 1, true],
+    ["oregano", 1, true], ["dill", 1, true], ["coriander", 2, true], ["rosemary", 1, true], ["sage", 1, true]
+  ],
+  "fruit": [
+    ["strawberry", 1, true], ["rhubarb", 1, false], ["ground_cherry", 2, true], ["melon", 3, false], ["watermelon", 3, false]
+  ]
+}
