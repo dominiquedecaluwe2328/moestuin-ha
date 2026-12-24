@@ -441,3 +441,77 @@ move_plant:
       example: "Bed 1"
       selector:
         text:
+setup_garden:
+  fields:
+    place:
+      required: true
+      selector:
+        select:
+          translation_key: wizard_place
+          options:
+            - garden
+            - raised
+            - balcony
+    size:
+      required: false
+      selector:
+        select:
+          translation_key: wizard_size
+          options:
+            - small
+            - medium
+            - large
+    soil:
+      required: false
+      selector:
+        select:
+          translation_key: wizard_soil
+          options:
+            - sand
+            - clay
+            - loam
+            - peat
+            - unknown
+    sun:
+      required: false
+      selector:
+        select:
+          translation_key: wizard_sun
+          options:
+            - full_sun
+            - partial_shade
+            - shade
+    experience:
+      required: false
+      selector:
+        select:
+          translation_key: wizard_experience
+          options:
+            - beginner
+            - experienced
+    foods:
+      required: false
+      selector:
+        select:
+          translation_key: wizard_foods
+          multiple: true
+          options:
+            - salad
+            - fruiting
+            - roots
+            - legumes
+            - cabbages
+            - leafy
+            - onions
+            - herbs
+            - fruit
+    leave_out:
+      required: false
+      example: "[\"tomato\"]"
+      selector:
+        object:
+    preview:
+      required: false
+      default: false
+      selector:
+        boolean:

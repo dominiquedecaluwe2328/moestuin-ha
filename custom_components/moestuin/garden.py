@@ -560,6 +560,12 @@ class Garden:
         self.plan_width, self.plan_length = width, length
         await self._async_save()
 
+    async def async_setup(self, beds: list[Bed], plants: list[GardenPlant], width: int, length: int) -> None:
+        """Fill the garden in one go (used by the setup wizard)."""
+        self._beds.update({bed.id: bed for bed in beds})
+        self._plants.update({plant.uid: plant for plant in plants})
+        await self.async_set_plan(width, length)
+
     def rotation_conflicts(
         self, bed_id: str | None, family: str | None, year: int, exclude: str | None = None
     ) -> list[GardenPlant]:

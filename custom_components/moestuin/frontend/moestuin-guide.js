@@ -143,7 +143,10 @@ class MoestuinGuide extends HTMLElement {
     this._frame(`<p class="muted">${esc(this._t.loading)}</p>`);
     try {
       const { plants } = await this._call({ type: "moestuin/guide/list" });
-      this._plants = plants.map((p) => ({ ...p, find: plain(`${p.name} ${p.search}`) }));
+      // Plants first, then the tomato and potato varieties.
+      this._plants = plants
+        .map((p) => ({ ...p, find: plain(`${p.name} ${p.search}`) }))
+        .sort((a, b) => Boolean(a.type) - Boolean(b.type));
       this._renderList();
     } catch (err) {
       console.error("Moestuin: could not load the encyclopedia", err);
@@ -403,7 +406,7 @@ const STYLES = `
   .caution.soft { background: var(--soft); color: var(--text); font-size: 0.9rem; }
   section { background: var(--surface); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(60,70,40,0.08); }
   .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 12px; align-items: start; }
-  table { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 0.85rem; }
+  table { width: 100%; color: inherit; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 0.85rem; }
   th:first-child { width: 30%; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
   thead th { font-weight: 700; color: var(--muted); }
   thead th.now { color: var(--green-dark); text-decoration: underline; }

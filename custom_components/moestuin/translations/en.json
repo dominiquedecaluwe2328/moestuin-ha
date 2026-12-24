@@ -224,6 +224,55 @@
         "cold_frame": "Cold frame",
         "pot": "Pot"
       }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Garden",
+        "raised": "Raised beds",
+        "balcony": "Balcony or patio"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Sand",
+        "clay": "Clay",
+        "loam": "Loam",
+        "peat": "Peat",
+        "unknown": "I don't know"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Full sun",
+        "partial_shade": "Partial shade",
+        "shade": "Shade"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Beginner",
+        "experienced": "Experienced"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Salads",
+        "fruiting": "Fruiting vegetables",
+        "roots": "Roots and potatoes",
+        "legumes": "Beans and peas",
+        "cabbages": "Cabbages",
+        "leafy": "Leafy greens",
+        "onions": "Onions, leeks and garlic",
+        "herbs": "Herbs",
+        "fruit": "Fruit"
+      }
     }
   },
   "entity": {
@@ -299,6 +348,9 @@
     },
     "plant_not_found": {
       "message": "This plant is not in your garden."
+    },
+    "garden_not_empty": {
+      "message": "Your garden is already set up. The setup wizard only works in an empty garden."
     }
   },
   "services": {
@@ -567,6 +619,44 @@
         "bed": {
           "name": "Bed",
           "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Set up garden",
+      "description": "Creates beds with fitting crops from a few answers (the setup wizard). Only works while your garden is still empty.",
+      "fields": {
+        "place": {
+          "name": "Place",
+          "description": "Where you are going to garden."
+        },
+        "size": {
+          "name": "Size",
+          "description": "How much room you have."
+        },
+        "soil": {
+          "name": "Soil",
+          "description": "Only matters in open ground."
+        },
+        "sun": {
+          "name": "Sun",
+          "description": "How much sun the place gets."
+        },
+        "experience": {
+          "name": "Experience",
+          "description": "Beginners get easy crops."
+        },
+        "foods": {
+          "name": "What do you like to eat?",
+          "description": "Leave empty for a bit of everything."
+        },
+        "leave_out": {
+          "name": "Leave out",
+          "description": "Crops from the suggestion that you do not want."
+        },
+        "preview": {
+          "name": "Suggestion only",
+          "description": "Show the suggestion without saving anything."
         }
       }
     }

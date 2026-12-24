@@ -10,10 +10,17 @@ const loadCard = () =>
     ? Promise.resolve()
     : import(new URL(`./moestuin-card.js?v=${PANEL_VERSION}`, import.meta.url).href);
 
+const loadWizard = () =>
+  customElements.get("moestuin-wizard")
+    ? Promise.resolve()
+    : import(new URL(`./moestuin-wizard.js?v=${PANEL_VERSION}`, import.meta.url).href);
+
 class MoestuinPanel extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    // Without this the element has no width before the first build, and wide screens start narrow.
+    this.shadowRoot.innerHTML = "<style>:host { display: block; }</style>";
     this._cards = [];
     this._layout = null;
   }
@@ -34,7 +41,7 @@ class MoestuinPanel extends HTMLElement {
   }
 
   connectedCallback() {
-    loadCard().then(() => this._update());
+    Promise.all([loadCard(), loadWizard()]).then(() => this._update());
     this._onResize = () => this._update();
     window.addEventListener("resize", this._onResize);
   }
@@ -44,7 +51,7 @@ class MoestuinPanel extends HTMLElement {
   }
 
   _update() {
-    if (!this._hass || !customElements.get("moestuin-card")) return;
+    if (!this._hass || !customElements.get("moestuin-card") || !customElements.get("moestuin-wizard")) return;
     const wide = !this._narrow && this.offsetWidth > 900;
     const layout = wide ? "wide" : "narrow";
     if (layout !== this._layout) {
@@ -52,11 +59,38 @@ class MoestuinPanel extends HTMLElement {
       this._build(wide);
     }
     for (const card of this._cards) card.hass = this._hass;
+    this._updateWizard();
     const menu = this.shadowRoot.querySelector("ha-menu-button");
     if (menu) {
       menu.hass = this._hass;
       menu.narrow = this._narrow;
     }
+  }
+
+  // The setup wizard takes the whole page. One wizard for every layout, so resizing keeps the answers.
+  _updateWizard() {
+    if (!this._wizard) {
+      this._wizard = document.createElement("moestuin-wizard");
+      this._wizard.addEventListener("moestuin-wizard-closed", (ev) => {
+        if (ev.detail.finished && this._layout === "narrow") this._cards[0].showTab("garden");
+        this._update();
+      });
+      this.shadowRoot.addEventListener("moestuin-wizard-open", () => {
+        this._wizard.open();
+        this._update();
+      });
+    }
+    const id = Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden")?.entity_id;
+    const show = this._wizard.visible(this._hass.states[id]);
+    const slot = this.shadowRoot.getElementById("wizard");
+    if (show) {
+      this._wizard.hass = this._hass;
+      if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
+    }
+    // The encyclopedia can be read while the garden is still empty.
+    const guide = this._layout === "wide" && this._view === "guide";
+    slot.hidden = !show || guide;
+    this.shadowRoot.querySelector(".grid").hidden = show || guide;
   }
 
   _build(wide) {
@@ -78,9 +112,10 @@ class MoestuinPanel extends HTMLElement {
           border-radius: 999px; padding: 7px 16px; cursor: pointer;
         }
         .views button[aria-selected="true"] { background: #fff; color: #2f6f38; font-weight: 700; }
-        [hidden] { display: none !important; }
         .content { padding: 16px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
         .grid { display: grid; gap: 16px; }
+        [hidden] { display: none !important; }
+        #wizard { padding: 8px 0 24px; }
         .grid.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
         .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
       </style>
@@ -90,7 +125,7 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="guide">${words.guide}</button>
         </div>` : ""}
       </div>
-      <div class="content"><div class="grid ${wide ? "wide" : ""}">
+      <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
       </div>${wide ? `<div id="guide" hidden></div>` : ""}</div>`;
     const make = (config) => {
@@ -106,34 +141,37 @@ class MoestuinPanel extends HTMLElement {
           [left, make({ tabs: ["month"] })],
           [left, make({ tabs: ["agenda"] })],
           [left, make({ tabs: ["seeds"] })],
-          [right, make({ tabs: ["garden"] })],
+          [right, make({ tabs: ["garden"], wizard: false })],
           [right, make({ tabs: ["plan"] })],
           [right, make({ tabs: ["health"] })],
           [right, make({ tabs: ["calendar"] })],
         ].map(([col, card]) => (col.appendChild(card), card))
-      : [left.appendChild(make({}))];
+      : [left.appendChild(make({ wizard: false }))];
     if (wide) this._wireViews(make);
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
   }
 
   // Wide screens: switch between the garden and the encyclopedia, which gets the full width.
   _wireViews(make) {
-    const grid = this.shadowRoot.querySelector(".grid");
     const guide = this.shadowRoot.getElementById("guide");
     const buttons = [...this.shadowRoot.querySelectorAll("[data-view]")];
     const show = (view) => {
       this._view = view;
       if (view === "guide" && !guide.firstChild) {
-        const card = make({ tabs: ["guide"] });
+        const card = make({ tabs: ["guide"], wizard: false });
         guide.appendChild(card);
         this._cards.push(card);
         card.hass = this._hass;
       }
-      grid.hidden = view === "guide";
       guide.hidden = view !== "guide";
       buttons.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
     };
-    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        show(b.dataset.view);
+        this._updateWizard();
+      })
+    );
     show(this._view || "garden");
   }
 }

@@ -1,6 +1,10 @@
 {
   "domain": "moestuin",
   "name": "Moestuin",
+  "after_dependencies": [
+    "conversation",
+    "llm"
+  ],
   "codeowners": [
     "@dominiquedecaluwe2328"
   ],
