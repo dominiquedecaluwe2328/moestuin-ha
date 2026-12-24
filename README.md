@@ -19,6 +19,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 - **Bemestingsagenda**: per plant wanneer je weer moet bemesten (zware eters elke 2 weken, middelmatige elke 4, lichte elke 8, van april tot en met september), met een pushmelding op de dag zelf.
 - **Goede en slechte buren**: bij het kiezen van een plant zie je welke gewassen er graag naast groeien en welke niet, en een waarschuwing als een slechte buur al in je moestuin staat.
 - **Tuinplattegrond**: teken je bedden op maat, sleep ze op hun plek en zie per bed wat er staat.
+- **Kas, koude bak en potten**: kies per bed waar het staat. De zaai- en oogstkalender, het water geven en de vorstmeldingen passen zich daarop aan.
 - **Wisselteelt**: een waarschuwing als een gewas uit dezelfde familie de afgelopen 3 jaar al in hetzelfde bed stond.
 - **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
 - **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas.
