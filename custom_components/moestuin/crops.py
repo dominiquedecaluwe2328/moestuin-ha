@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
@@ -37,6 +38,13 @@ class Crop:
     water_l_m2_week: int | None = None
     germination_min_c: int | None = None
     row_spacing_cm: int | None = None
+    # For the encyclopedia, from guide.json.
+    latin: str = ""
+    groups: tuple[str, ...] = ()  # herb, flower, vegetable, tomato, potato
+    icon: str | None = None
+    # Only in the encyclopedia: can be looked up and added to the garden, but is left
+    # out of "this month", the calendar and suggestions, which would become endless.
+    extended: bool = False
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
@@ -66,6 +74,13 @@ class Crop:
             spacing_cm=data["spacing_cm"],
             days_to_harvest=data.get("days_to_harvest"),
             aliases=tuple(data.get("aliases", [])),
+            tips=data.get("tips", {}),
+            water_l_m2_week=data.get("water_l_m2_week"),
+            germination_min_c=data.get("germination_min_c"),
+            row_spacing_cm=data.get("row_spacing_cm"),
+            latin=data.get("latin", ""),
+            groups=tuple(data.get("groups", [])),
+            icon=data.get("icon"),
         )
 
 
@@ -84,6 +99,7 @@ class Variety:
     details: dict[str, Any]
     tips: dict[str, dict[str, str]]
     aliases: tuple[str, ...] = ()
+    extended: bool = False  # only in the encyclopedia, see Crop.extended
 
     def name(self, language: str) -> str:
         """Return the variety name in the given language."""
@@ -164,11 +180,35 @@ class CropDatabase:
                 else crop
                 for crop in crops
             ]
+        guide_file = path.with_name("guide.json")
+        if guide_file.exists():
+            with guide_file.open(encoding="utf-8") as file:
+                guide = json.load(file)
+            known = guide["existing"]
+            crops = [
+                replace(
+                    crop,
+                    latin=known[crop.id]["latin"],
+                    groups=tuple(known[crop.id]["groups"]),
+                    tips={**crop.tips, **known[crop.id].get("tips", {})},
+                )
+                if crop.id in known
+                else crop
+                for crop in crops
+            ]
+            crops.extend(replace(Crop.from_dict(item), extended=True) for item in guide["crops"])
+            for crop_id, items in guide["varieties"].items():
+                varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
         return cls(crops, companions, varieties)
 
     @property
     def varieties(self) -> list[Variety]:
-        """Return all varieties."""
+        """Return the varieties of the main list, without the extra ones of the encyclopedia."""
+        return [variety for variety in self._varieties.values() if not variety.extended]
+
+    @property
+    def all_varieties(self) -> list[Variety]:
+        """Return all varieties, including those of the encyclopedia."""
         return list(self._varieties.values())
 
     def variety(self, variety_id: str | None) -> Variety | None:
@@ -184,6 +224,8 @@ class CropDatabase:
         wanted = " ".join(name.replace("’", "'").replace('"', "'").split()).casefold()
         if variety := self._varieties.get(wanted.replace(" ", "_")):
             return variety
+        if self.find(wanted):
+            return None  # a crop, not a variety: "Rocket" is also a potato
         plain = wanted.replace("'", "")
         for variety in self._varieties.values():
             crop = self._crops[variety.crop_id]
@@ -204,12 +246,17 @@ class CropDatabase:
         return [i for i in self._companions.get(crop_id, {}).get("enemies", []) if i in self._crops]
 
     def __len__(self) -> int:
-        """Return the number of crops."""
-        return len(self._crops)
+        """Return the number of crops in the main list."""
+        return len(self.crops)
 
     @property
     def crops(self) -> list[Crop]:
-        """Return all crops."""
+        """Return the crops of the main list, without the extra plants of the encyclopedia."""
+        return [crop for crop in self._crops.values() if not crop.extended]
+
+    @property
+    def all_crops(self) -> list[Crop]:
+        """Return all crops, including the extra plants of the encyclopedia."""
         return list(self._crops.values())
 
     def get(self, crop_id: str) -> Crop | None:
@@ -229,11 +276,19 @@ class CropDatabase:
                 return crop
         return None
 
-    def for_month(self, month: int) -> dict[str, list[Crop]]:
-        """Return, per garden action, the crops that fit the given month."""
+    def for_month(self, month: int, include: Iterable[str | None] = ()) -> dict[str, list[Crop]]:
+        """Return, per garden action, the crops that fit the given month.
+
+        Encyclopedia plants only count when their id is in `include` (the user's garden).
+        """
         if not 1 <= month <= 12:
             raise ValueError(f"Invalid month: {month}")
+        wanted = set(include)
         return {
-            action: [crop for crop in self._crops.values() if month in crop.months(action)]
+            action: [
+                crop
+                for crop in self._crops.values()
+                if month in crop.months(action) and (not crop.extended or crop.id in wanted)
+            ]
             for action in ACTIONS
         }

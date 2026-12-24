@@ -9,8 +9,8 @@ from custom_components.moestuin.share import share_payload
 
 URL = "https://inbox.example/plant"
 AI = {
-    "name": "Yacon", "sun": "full_sun", "water": "medium", "feeding": "light", "soil": "loose",
-    "min_temp_c": 0, "spacing_cm": 40, "plant_out": ["5"], "harvest": ["11"], "wikipedia_title": "Yacon",
+    "name": "Arracacha", "sun": "full_sun", "water": "medium", "feeding": "light", "soil": "loose",
+    "min_temp_c": 0, "spacing_cm": 40, "plant_out": ["5"], "harvest": ["11"], "wikipedia_title": "Arracacha",
 }
 
 
@@ -23,9 +23,9 @@ def _ai(hass: HomeAssistant) -> None:
 
 def test_payload_has_only_plant_data() -> None:
     """Only the plant name, language, growing details and version are sent."""
-    payload = share_payload(" Yacon ", "nl", {**AI, "notes": "achter de schuur", "latitude": 51.0}, "0.14.0")
+    payload = share_payload(" Arracacha ", "nl", {**AI, "notes": "achter de schuur", "latitude": 51.0}, "0.14.0")
     assert set(payload) == {"name", "language", "details", "version"}
-    assert payload["name"] == "Yacon"
+    assert payload["name"] == "Arracacha"
     assert "notes" not in payload["details"] and "latitude" not in payload["details"]
     assert payload["details"]["harvest"] == ["11"]
 
@@ -36,12 +36,12 @@ async def test_shared_when_turned_on(hass: HomeAssistant, entry, no_wikipedia) -
     hass.config_entries.async_update_entry(entry, options={**entry.options, CONF_SHARE_PLANTS: True})
     _ai(hass)
     with patch("custom_components.moestuin.share.SHARE_URL", URL):
-        await hass.services.async_call(DOMAIN, "add_plant", {"crop": "Yacon", "notes": "geheim"}, blocking=True)
+        await hass.services.async_call(DOMAIN, "add_plant", {"crop": "Arracacha", "notes": "geheim"}, blocking=True)
         await hass.async_block_till_done()
     posts = [call for call in no_wikipedia.mock_calls if str(call[1]) == URL]
     assert len(posts) == 1
     sent = posts[0][2]
-    assert sent["name"] == "Yacon" and sent["details"]["water"] == "medium"
+    assert sent["name"] == "Arracacha" and sent["details"]["water"] == "medium"
     assert "geheim" not in str(sent)
 
 
@@ -50,6 +50,6 @@ async def test_not_shared_by_default(hass: HomeAssistant, entry, no_wikipedia) -
     no_wikipedia.post(URL, json={"ok": True})
     _ai(hass)
     with patch("custom_components.moestuin.share.SHARE_URL", URL):
-        await hass.services.async_call(DOMAIN, "add_plant", {"crop": "Yacon"}, blocking=True)
+        await hass.services.async_call(DOMAIN, "add_plant", {"crop": "Arracacha"}, blocking=True)
         await hass.async_block_till_done()
     assert not [call for call in no_wikipedia.mock_calls if str(call[1]) == URL]

@@ -73,7 +73,7 @@ async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:
         return {
             "conversation_id": "1",
             "data": {
-                "name": "Yacon",
+                "name": "Arracacha",
                 "sun": "full_sun",
                 "water": "medium",
                 "feeding": "light",
@@ -82,7 +82,7 @@ async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:
                 "spacing_cm": 40,
                 "plant_out": ["5"],
                 "harvest": ["11", "12"],
-                "wikipedia_title": "Yacon (plant)",
+                "wikipedia_title": "Arracacha (plant)",
             },
         }
 
@@ -92,12 +92,12 @@ async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:
     response = await hass.services.async_call(
         DOMAIN,
         "add_plant",
-        {"crop": "Yacon", "planted_on": date(2026, 5, 1), "notes": "achter de schuur"},
+        {"crop": "Arracacha", "planted_on": date(2026, 5, 1), "notes": "achter de schuur"},
         blocking=True,
         return_response=True,
     )
     assert len(calls) == 1
-    assert "Yacon" in calls[0].data["instructions"]
+    assert "Arracacha" in calls[0].data["instructions"]
     assert response["source"] == "ai"
     assert response["water"] == "gemiddeld"
     assert response["planted_on"] == "2026-05-01"
@@ -107,7 +107,7 @@ async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:
 async def test_add_unknown_crop_without_ai(hass: HomeAssistant, entry) -> None:
     """Without AI an unknown plant is still added."""
     response = await hass.services.async_call(
-        DOMAIN, "add_plant", {"crop": "Yacon"}, blocking=True, return_response=True
+        DOMAIN, "add_plant", {"crop": "Arracacha"}, blocking=True, return_response=True
     )
     assert response["source"] == "manual"
 

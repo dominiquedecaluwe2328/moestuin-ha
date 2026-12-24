@@ -81,7 +81,9 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
 
     if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1:
         lines = []
-        for action, crops in data.crops.for_month(now.month).items():
+        for action, crops in data.crops.for_month(
+            now.month, (plant.crop_id for plant in data.garden.growing)
+        ).items():
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
         early = early_crops(data, now.month, (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT))

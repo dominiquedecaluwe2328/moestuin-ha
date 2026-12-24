@@ -130,7 +130,8 @@ class ThisMonthSensor(MoestuinEntity, SensorEntity):
         self.async_write_ha_state()
 
     def _crops(self) -> list[Any]:
-        return self.data.crops.for_month(dt_util.now().month)[self._action]
+        in_garden = (plant.crop_id for plant in self.data.garden.growing)
+        return self.data.crops.for_month(dt_util.now().month, in_garden)[self._action]
 
     @property
     def native_value(self) -> int:

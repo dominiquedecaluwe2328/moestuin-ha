@@ -91,8 +91,8 @@ MIN_TIPS = {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dish
 
 def test_varieties_have_minimum_details(db: CropDatabase) -> None:
     """20 tomato and 10 potato varieties, each with the minimum details Dominique asked for."""
-    assert len(db.varieties_of("tomato")) == 20
-    assert len(db.varieties_of("potato")) == 10
+    assert len([v for v in db.varieties if v.crop_id == "tomato"]) == 20
+    assert len([v for v in db.varieties if v.crop_id == "potato"]) == 10
     assert len({v.id for v in db.varieties}) == len(db.varieties)
     for variety in db.varieties:
         details = variety.details
@@ -143,7 +143,7 @@ def test_salads_have_full_details(db: CropDatabase, name: str, crop_id: str) -> 
     """Lettuce, iceberg, rocket and frisée are separate crops with all minimum details."""
     crop = db.find(name)
     assert crop is not None and crop.id == crop_id
-    assert set(crop.tips) == MIN_TIPS
+    assert MIN_TIPS <= set(crop.tips)
     assert isinstance(crop.germination_min_c, int)
     assert crop.row_spacing_cm >= crop.spacing_cm
 
@@ -151,7 +151,7 @@ def test_salads_have_full_details(db: CropDatabase, name: str, crop_id: str) -> 
 def test_every_crop_has_kitchen_info_and_water_amount(db: CropDatabase) -> None:
     """Each crop has the minimum details: all tips (NL + EN), germination, rows and water."""
     for crop in db.crops:
-        assert set(crop.tips) == MIN_TIPS, crop.id
+        assert MIN_TIPS <= set(crop.tips), crop.id
         assert isinstance(crop.germination_min_c, int), crop.id
         assert crop.row_spacing_cm and crop.row_spacing_cm >= crop.spacing_cm, crop.id
         for tip in crop.tips.values():
