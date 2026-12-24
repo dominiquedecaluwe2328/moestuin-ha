@@ -86,7 +86,7 @@ def test_companions_are_symmetric() -> None:
             assert crop.id in db.enemies(other)
 
 
-MIN_TIPS = {"thinning", "water", "fertilizer", "care"}
+MIN_TIPS = {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
 
 
 def test_varieties_have_minimum_details(db: CropDatabase) -> None:

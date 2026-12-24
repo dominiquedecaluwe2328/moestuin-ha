@@ -54,7 +54,8 @@ async def test_add_variety(hass: HomeAssistant, entry) -> None:
     assert plant["variety_type"] == "ronde trostomaat, klassieker"
     assert plant["germination_min_c"] == 15
     assert plant["row_spacing_cm"] == 90
-    assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care"}
+    assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
+    assert "Gerechten: Tomaat-mozzarella" in item["description"]
 
 
 async def test_add_unknown_crop_uses_ai(hass: HomeAssistant, entry) -> None:

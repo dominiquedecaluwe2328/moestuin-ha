@@ -42,7 +42,8 @@ const I18N = {
     planned_for: "Gepland voor",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht" },
+    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten" },
+    kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
     plan_save: "Opslaan",
@@ -210,7 +211,8 @@ const I18N = {
     planned_for: "Planned for",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention" },
+    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes" },
+    kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
     plan_save: "Save",
@@ -886,7 +888,8 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
-          ${Object.keys(p.tips || {}).length ? `<details class="tips"><summary>${esc(t.tips_title)}</summary>${Object.entries(p.tips).map(([k, v]) => `<p><b>${esc(t.tip_labels[k] || k)}</b> ${esc(v)}</p>`).join("")}</details>` : ""}
+          ${this._tipBlock(p.tips, ["thinning", "water", "fertilizer", "care"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["taste", "cooking", "dishes"], t.kitchen_title, "kitchen")}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
@@ -914,6 +917,14 @@ class MoestuinCard extends HTMLElement {
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}</div>`}`;
+  }
+
+  // A fold-out block with some of a plant's tips (growing info, or kitchen info).
+  _tipBlock(tips, keys, title, cls = "") {
+    const t = this._t;
+    const rows = keys.filter((k) => tips?.[k]);
+    if (!rows.length) return "";
+    return `<details class="tips ${cls}"><summary>${esc(title)}</summary>${rows.map((k) => `<p><b>${esc(t.tip_labels[k] || k)}</b> ${esc(tips[k])}</p>`).join("")}</details>`;
   }
 
   _isoToday() {
@@ -1866,6 +1877,7 @@ const STYLES = `
   details.tips { margin: 6px 0 2px; font-size: 0.82rem; }
   details.tips summary { cursor: pointer; color: var(--mt-green, #4f7a3a); font-weight: 600; }
   details.tips p { margin: 4px 0; line-height: 1.35; }
+  details.tips.kitchen summary { color: #a0522d; }
   .progress .bar { height: 8px; border-radius: 999px; background: var(--mt-leaf-soft); overflow: hidden; }
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
   .p-text { font-size: 0.8rem; color: var(--mt-green-dark); font-weight: 700; margin-top: 3px; }
