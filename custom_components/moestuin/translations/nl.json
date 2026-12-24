@@ -306,6 +306,9 @@
       },
       "tip": {
         "name": "Tip van de dag"
+      },
+      "year_plan": {
+        "name": "Jaarplan"
       }
     },
     "binary_sensor": {
@@ -351,6 +354,15 @@
     },
     "garden_not_empty": {
       "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een lege moestuin."
+    },
+    "plan_year_past": {
+      "message": "Kies dit jaar of een later jaar."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} staat niet in de gewassenlijst of kan niet in een jaarplan."
+    },
+    "plan_block_not_found": {
+      "message": "Deze taak staat niet meer in je jaarplan."
     }
   },
   "services": {
@@ -657,6 +669,66 @@
         "preview": {
           "name": "Alleen voorstel",
           "description": "Laat het voorstel zien zonder iets op te slaan."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Jaarplan maken",
+      "description": "Rekent uit hoeveel planten je nodig hebt en verdeelt ze over je bedden, met wisselteelt en goede buren.",
+      "fields": {
+        "crops": {
+          "name": "Gewassen",
+          "description": "Wat wil je eten? Een lijst met gewassen, eventueel met amount: little, normal of lots."
+        },
+        "persons": {
+          "name": "Aantal personen",
+          "description": "Voor hoeveel personen je kweekt."
+        },
+        "year": {
+          "name": "Jaar",
+          "description": "Leeg laten is het komende seizoen."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Jaarplan verwijderen",
+      "description": "Verwijdert het plan van een jaar. Planten in je moestuin blijven staan.",
+      "fields": {
+        "year": {
+          "name": "Jaar",
+          "description": "Het jaar van het plan."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Gepland gewas verplaatsen",
+      "description": "Zet een gewas uit het jaarplan in een ander bed.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "Het id van het onderdeel van het plan."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed op je plattegrond."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Taak uit jaarplan afvinken",
+      "description": "Legt een taak uit het jaarplan vast in de plantagenda en zet de plant in Mijn moestuin.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "Het id van het onderdeel van het plan."
+        },
+        "action": {
+          "name": "Wat heb je gedaan",
+          "description": "Zaaien, uitplanten of poten."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg laten is vandaag."
         }
       }
     }

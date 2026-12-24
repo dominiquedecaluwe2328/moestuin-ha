@@ -143,6 +143,7 @@ class MoestuinPanel extends HTMLElement {
           [left, make({ tabs: ["seeds"] })],
           [right, make({ tabs: ["garden"], wizard: false })],
           [right, make({ tabs: ["plan"] })],
+          [right, make({ tabs: ["yearplan"] })],
           [right, make({ tabs: ["health"] })],
           [right, make({ tabs: ["calendar"] })],
         ].map(([col, card]) => (col.appendChild(card), card))
