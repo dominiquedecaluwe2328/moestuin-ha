@@ -197,7 +197,7 @@ def _cycle(month: int) -> int:
 
 def plant_area(crop: Crop) -> float:
     """Return the bed space of one plant in m²."""
-    row = getattr(crop, "row_spacing_cm", None) or max(crop.spacing_cm, MIN_ROW_CM)
+    row = crop.row_spacing_cm or max(crop.spacing_cm, MIN_ROW_CM)
     return crop.spacing_cm * row / 10000
 
 

@@ -24,6 +24,9 @@ async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
     assert "Uitplanten: mei - juni" in item["description"]
     assert "Hoeveelheid water: ±25 liter per m² per week" in item["description"]
     assert "Smaak: Zoet-zuur" in item["description"]
+    assert "Minimale kiemtemperatuur: 15°C" in item["description"]
+    assert "Afstand tussen de rijen: 90 cm" in item["description"]
+    assert "Extra aandacht: Dief wekelijks" in item["description"]
 
     garden = hass.states.get("sensor.moestuin_my_garden")
     assert garden.state == "1"

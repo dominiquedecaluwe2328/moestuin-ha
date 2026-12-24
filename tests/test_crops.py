@@ -149,9 +149,11 @@ def test_salads_have_full_details(db: CropDatabase, name: str, crop_id: str) -> 
 
 
 def test_every_crop_has_kitchen_info_and_water_amount(db: CropDatabase) -> None:
-    """Each crop has taste, cooking and dishes (NL + EN) and a water amount."""
+    """Each crop has the minimum details: all tips (NL + EN), germination, rows and water."""
     for crop in db.crops:
-        assert {"taste", "cooking", "dishes"} <= set(crop.tips), crop.id
+        assert set(crop.tips) == MIN_TIPS, crop.id
+        assert isinstance(crop.germination_min_c, int), crop.id
+        assert crop.row_spacing_cm and crop.row_spacing_cm >= crop.spacing_cm, crop.id
         for tip in crop.tips.values():
             assert tip["nl"] and tip["en"], crop.id
         assert isinstance(crop.water_l_m2_week, int) and crop.water_l_m2_week > 0, crop.id
