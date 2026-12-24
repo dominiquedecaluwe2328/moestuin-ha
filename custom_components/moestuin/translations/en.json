@@ -210,6 +210,14 @@
         "pieces": "pieces",
         "bunches": "bunches"
       }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Open ground",
+        "greenhouse": "Greenhouse",
+        "cold_frame": "Cold frame",
+        "pot": "Pot"
+      }
     }
   },
   "entity": {
@@ -377,6 +385,10 @@
         "name": {
           "name": "Name",
           "description": "For example Bed 1 or Greenhouse."
+        },
+        "location": {
+          "name": "Place",
+          "description": "Open ground, greenhouse, cold frame or pot. Adjusts the calendar, watering and frost warnings."
         },
         "x": {
           "name": "From the left",

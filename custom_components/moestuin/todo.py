@@ -56,7 +56,7 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
             summary=plant.name,
             status=TodoItemStatus.COMPLETED if plant.harvested else TodoItemStatus.NEEDS_ACTION,
             due=date.fromisoformat(plant.planted_on) if plant.planted_on else None,
-            description=plant.describe(self.data.language),
+            description=plant.describe(self.data.language, self.data.garden.location_of(plant)),
         )
 
     @property
@@ -85,8 +85,8 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
             plant.harvested = harvested
         plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
         # The description is generated; keep only what the user typed below it.
-        if item.description is not None and item.description != plant.describe(self.data.language):
-            generated = plant.describe(self.data.language)
+        if item.description is not None and item.description != plant.describe(self.data.language, self.data.garden.location_of(plant)):
+            generated = plant.describe(self.data.language, self.data.garden.location_of(plant))
             notes = item.description
             if plant.notes and generated.endswith(plant.notes):
                 generated = generated[: -len(plant.notes)].rstrip()

@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 from .const import ACTIONS, LOG_FERTILIZE
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
+from .locations import own_early_plants
 from .texts import text
 
 
@@ -36,18 +37,19 @@ def month_events(data: MoestuinData, year: int, month: int) -> list[CalendarEven
     in_garden = {plant.crop_id for plant in data.garden.growing}
     events: list[CalendarEvent] = []
     for action, crops in data.crops.for_month(month).items():
-        if not crops:
+        early = own_early_plants(data, month, action)
+        if not crops and not early:
             continue
         names = sorted(crop.name(language) for crop in crops)
         mine = sorted(crop.name(language) for crop in crops if crop.id in in_garden)
         # Put the user's own plants first in the title.
-        title_names = mine + [name for name in names if name not in mine]
+        title_names = mine + early + [name for name in names if name not in mine]
         events.append(
             CalendarEvent(
                 start=start,
                 end=end,
                 summary=f"{text(language, action)}: {', '.join(title_names)}",
-                description="\n".join(f"• {name}" for name in names),
+                description="\n".join(f"• {name}" for name in early + names),
                 uid=f"{action}-{start.isoformat()}",
             )
         )
