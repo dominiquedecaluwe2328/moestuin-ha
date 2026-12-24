@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.21.1";
+const PANEL_VERSION = "0.24.0";
 
 const loadCard = () =>
   customElements.get("moestuin-card")
