@@ -8,8 +8,10 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -138,9 +140,20 @@ class WeatherCoordinator(DataUpdateCoordinator[GardenWeather]):
         entry = self.config_entry
         return entry.options.get(CONF_WEATHER_ENTITY, entry.data.get(CONF_WEATHER_ENTITY))
 
+    def async_refresh_when_available(self) -> CALLBACK_TYPE:
+        """Fetch as soon as the weather entity appears: after a restart it often starts later than we do."""
+
+        async def _state_changed(event: Event[EventStateChangedData]) -> None:
+            old, new = event.data["old_state"], event.data["new_state"]
+            was_away = old is None or old.state == STATE_UNAVAILABLE
+            if was_away and new is not None and new.state != STATE_UNAVAILABLE:
+                await self.async_refresh()
+
+        return async_track_state_change_event(self.hass, self.weather_entity or [], _state_changed)
+
     async def _async_update_data(self) -> GardenWeather:
         entity_id = self.weather_entity
-        if not entity_id or (state := self.hass.states.get(entity_id)) is None:
+        if not entity_id or (state := self.hass.states.get(entity_id)) is None or state.state == STATE_UNAVAILABLE:
             raise UpdateFailed(f"Weather entity {entity_id} is not available")
         try:
             response = await self.hass.services.async_call(

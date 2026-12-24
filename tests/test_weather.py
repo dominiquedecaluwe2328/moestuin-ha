@@ -10,7 +10,7 @@ from homeassistant.util import dt as dt_util
 from custom_components.moestuin.calendar import month_events
 from custom_components.moestuin.notifications import build_messages
 
-from .conftest import make_forecast
+from .conftest import WEATHER, make_forecast
 
 FROST = "binary_sensor.moestuin_night_frost"
 WATER = "binary_sensor.moestuin_watering_needed"
@@ -80,3 +80,22 @@ async def test_monthly_message_and_calendar(hass: HomeAssistant, entry, separate
         blocking=True, return_response=True,
     )
     assert len(response["calendar.moestuin_sowing_and_harvest_calendar"]["events"]) == 8
+
+
+@pytest.mark.parametrize("missing", ["removed", "unavailable"])
+async def test_weather_source_that_starts_later(hass: HomeAssistant, entry, missing: str) -> None:
+    """After a restart the weather is fetched as soon as the weather source is there."""
+    if missing == "removed":
+        hass.states.async_remove(WEATHER)
+    else:
+        hass.states.async_set(WEATHER, "unavailable")
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.moestuin_weather_today").state == "unavailable"
+    assert hass.states.get(FROST).state == "unavailable"
+
+    hass.states.async_set(WEATHER, "pouring", {"temperature": 7})
+    await hass.async_block_till_done()
+    state = hass.states.get("sensor.moestuin_weather_today")
+    assert float(state.state) == 7 and len(state.attributes["forecast"]) == 5
+    assert hass.states.get(FROST).state == "off"
