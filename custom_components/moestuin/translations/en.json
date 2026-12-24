@@ -306,6 +306,9 @@
       },
       "tip": {
         "name": "Tip of the day"
+      },
+      "year_plan": {
+        "name": "Year plan"
       }
     },
     "binary_sensor": {
@@ -351,6 +354,15 @@
     },
     "garden_not_empty": {
       "message": "Your garden is already set up. The setup wizard only works in an empty garden."
+    },
+    "plan_year_past": {
+      "message": "Choose this year or a later year."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} is not in the crop list or can't be part of a year plan."
+    },
+    "plan_block_not_found": {
+      "message": "This task is no longer in your year plan."
     }
   },
   "services": {
@@ -657,6 +669,66 @@
         "preview": {
           "name": "Suggestion only",
           "description": "Show the suggestion without saving anything."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Make year plan",
+      "description": "Works out how many plants you need and spreads them over your beds, with crop rotation and good neighbours.",
+      "fields": {
+        "crops": {
+          "name": "Crops",
+          "description": "What do you want to eat? A list of crops, optionally with amount: little, normal or lots."
+        },
+        "persons": {
+          "name": "Number of people",
+          "description": "How many people you grow for."
+        },
+        "year": {
+          "name": "Year",
+          "description": "Leave empty for the coming season."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Delete year plan",
+      "description": "Deletes the plan of a year. Plants in your garden stay.",
+      "fields": {
+        "year": {
+          "name": "Year",
+          "description": "The year of the plan."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Move planned crop",
+      "description": "Puts a crop from the year plan in another bed.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "The id of the part of the plan."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed on your garden plan."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Complete year plan task",
+      "description": "Records a task from the year plan in the planting diary and adds the plant to My garden.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "The id of the part of the plan."
+        },
+        "action": {
+          "name": "What did you do",
+          "description": "Sowing, planting out or setting out."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today."
         }
       }
     }

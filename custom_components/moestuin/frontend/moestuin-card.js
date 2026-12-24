@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.24.0";
+const CARD_VERSION = "0.25.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender" },
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
@@ -185,7 +185,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar" },
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
@@ -401,6 +401,7 @@ const TAB_ICONS = {
   garden: "mdi:sprout",
   agenda: "mdi:notebook-edit",
   plan: "mdi:floor-plan",
+  yearplan: "mdi:calendar-star",
   seeds: "mdi:seed-outline",
   health: "mdi:bug-check-outline",
   calendar: "mdi:calendar-month",
@@ -517,6 +518,7 @@ const KEYS = [
   "this_month_harvest",
   "seeds",
   "pests",
+  "year_plan",
 ];
 
 const esc = (value) =>
@@ -553,7 +555,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -788,6 +790,7 @@ class MoestuinCard extends HTMLElement {
     this._wirePlan();
     this._wireSeeds();
     this._wireHealth();
+    this._mountYearPlan();
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -1019,7 +1022,8 @@ class MoestuinCard extends HTMLElement {
       <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
-        : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}<div style="margin-top:14px"><button class="primary" id="wizard-open">${esc(t.wizard)}</button></div></div>`}`;
+        : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}<div style="margin-top:14px"><button class="primary" id="wizard-open">${esc(t.wizard)}</button></div></div>`}
+      <div data-year-plan="suggest"></div>`;
   }
 
   // A fold-out block with some of a plant's tips (growing info, or kitchen info).
@@ -1844,6 +1848,40 @@ class MoestuinCard extends HTMLElement {
           .map((r) => `<tr><th>${this._icon(r)}${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
           .join("")}</tbody>
       </table></div>`;
+  }
+
+  // ---------- year plan (moestuin-yearplan.js) ----------
+
+  _render_yearplan() {
+    return `<div data-year-plan="plan"></div>`;
+  }
+
+  // The year plan elements live outside the redraw, so what the user is choosing is kept.
+  _mountYearPlan() {
+    const slots = this.shadowRoot.querySelectorAll("[data-year-plan]");
+    if (!slots.length) return;
+    if (!customElements.get("moestuin-year-plan")) {
+      import(new URL(`./moestuin-yearplan.js?v=${CARD_VERSION}`, import.meta.url).href).then(() => this._mountYearPlan());
+      return;
+    }
+    this._yearPlans = this._yearPlans || {};
+    const garden = this._state("garden")?.attributes || {};
+    slots.forEach((slot) => {
+      const mode = slot.dataset.yearPlan;
+      const el = (this._yearPlans[mode] = this._yearPlans[mode] || document.createElement("moestuin-year-plan"));
+      el.data = {
+        hass: this._hass,
+        mode,
+        lang: this._lang,
+        dark: Boolean(this._hass.themes?.darkMode),
+        state: this._state("year_plan"),
+        crops: this._state("crop_database")?.attributes.crops || [],
+        beds: garden.beds || [],
+        plants: garden.plants || [],
+        icon: (item) => this._icon(item),
+      };
+      slot.replaceChildren(el);
+    });
   }
 
   // ---------- actions ----------

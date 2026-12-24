@@ -28,6 +28,7 @@ from .pests import Pests
 from .share import async_share_plant
 from .shop import Shop
 from .tips import Tips
+from .year_plan import YearPlans
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -43,6 +44,7 @@ class MoestuinData:
     shop: Shop
     entry: ConfigEntry
     pests: Pests
+    year_plans: YearPlans
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""
