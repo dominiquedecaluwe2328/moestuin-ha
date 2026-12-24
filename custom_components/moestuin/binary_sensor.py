@@ -40,8 +40,12 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
         for plant in data.garden.outside(coldest.day)
         if plant.min_temp_c is not None and coldest.low < plant.min_temp_c
     )
-    general = coldest.low <= FROST_THRESHOLD_C and coldest.day.month in FROST_SEASON_MONTHS
+    # Real night frost only at or below 0 °C. Above that, a warning is only about
+    # tender plants for which the night is too cold (basil below 12 °C, for example).
+    frost = coldest.low <= FROST_THRESHOLD_C
+    general = frost and coldest.day.month in FROST_SEASON_MONTHS
     return general or bool(at_risk), {
+        "frost": frost,
         "lowest_temperature": coldest.low,
         "date": coldest.day.isoformat(),
         "plants_at_risk": at_risk,
