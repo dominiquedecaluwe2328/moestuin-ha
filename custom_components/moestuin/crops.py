@@ -35,6 +35,8 @@ class Crop:
     # Growing and kitchen tips per language, from crop_tips.json.
     tips: dict[str, dict[str, str]] = field(default_factory=dict)
     water_l_m2_week: int | None = None
+    germination_min_c: int | None = None
+    row_spacing_cm: int | None = None
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
@@ -155,6 +157,8 @@ class CropDatabase:
                     crop,
                     tips=extra[crop.id].get("tips", {}),
                     water_l_m2_week=extra[crop.id].get("water_l_m2_week"),
+                    germination_min_c=extra[crop.id].get("germination_min_c"),
+                    row_spacing_cm=extra[crop.id].get("row_spacing_cm"),
                 )
                 if crop.id in extra
                 else crop
