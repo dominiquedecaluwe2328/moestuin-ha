@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, 1.15, 1.9], [0, .03, 0]);
+function bean(pts, r, col) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+  const geo = new THREE.TubeGeometry(curve, 60, r, 12, false); const p = geo.attributes.position; const n = 61;
+  for (let i = 0; i < p.count; i++) { const seg = Math.floor(i / 13), t = seg / (n - 1), c0 = curve.getPoint(Math.min(1, t));
+    const f = Math.pow(Math.sin(Math.PI * Math.min(1, .02 + t * .97)), .35) * (1 + .06 * Math.sin(t * 40)); p.setXYZ(i, c0.x + (p.getX(i) - c0.x) * f, c0.y + (p.getY(i) - c0.y) * f * .85, c0.z + (p.getZ(i) - c0.z) * f); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: col, roughness: .4, clearcoat: .3 })); m.castShadow = m.receiveShadow = true; scene.add(m);
+}
+for (let i = 0; i < 11; i++) { const x0 = -.3 + rnd() * .12, z0 = -.15 + i * .032 + (rnd() - .5) * .02, L = .48 + rnd() * .14, bend = (rnd() - .5) * .14, y0 = .016 + (i % 2) * .012 + (i > 5 ? .01 : 0);
+  bean([[x0, y0, z0], [x0 + L * .33, y0 + .004, z0 + bend], [x0 + L * .66, y0 + .004, z0 + bend * 1.3], [x0 + L, y0, z0 + bend * .5 - .04]], .016, ['#4f8a2c', '#5e9a34', '#46802a'][i % 3]); }
+for (let k = 0; k < 2; k++) { const lf = leaf({ L: .3, Wd: .16, elev: .1, curl: .2, cup: .1, ruf: 0, freq: 6, base: '#7aa850', mid: '#447a2a', edge: '#33601f', az: Math.PI * (1.25 + k * .2), shape: 'lance', ground: false, nu: 24, nv: 36, ribAmt: .4, veinAmt: .12 }); lf.position.set(-.38, .01, -.2 + k * .15); scene.add(lf); }
+finish();</script></body></html>

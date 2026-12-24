@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix } from './common.mjs';
+shadowGround();
+view([0, 1.0, 2.0], [0, .06, 0]);
+function potato(x, z, s, ry, seed) {
+  const g = new THREE.SphereGeometry(.1 * s, 64, 48); const p = g.attributes.position, col = [];
+  const eyes = []; for (let i = 0; i < 7; i++) eyes.push(new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize());
+  for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i)); const n = v.clone().normalize();
+    let f = 1 + .08 * (fbm(n.x * 2 + seed, n.y * 2 + n.z * 2) - .5) + .02 * (fbm(n.x * 9, n.z * 9 + n.y * 4) - .5); let eye = 0;
+    for (const e of eyes) { const d = n.distanceTo(e); if (d < .18) { f -= .04 * (1 - d / .18); eye = Math.max(eye, 1 - d / .18); } }
+    v.multiplyScalar(f); v.x *= 1.45; v.y *= .8; p.setXYZ(i, v.x, v.y, v.z);
+    const cc = mix('#c9a46a', '#a8834e', fbm(n.x * 12 + seed, n.y * 12 + n.z * 6)).lerp(c('#7a5a34'), eye * .6);
+    if (fbm(n.x * 30, n.z * 30 + n.y * 10) > .66) cc.lerp(c('#8a6a40'), .5);
+    col.push(cc.r, cc.g, cc.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85 })); m.castShadow = m.receiveShadow = true;
+  m.position.set(x, .075 * s, z); m.rotation.y = ry; scene.add(m);
+}
+potato(-.2, 0, 1.15, .3, 1); potato(.12, -.08, 1, -.4, 4); potato(.05, .22, .85, .9, 7); potato(.33, .15, .7, 1.6, 9);
+finish();</script></body></html>

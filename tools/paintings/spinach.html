@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, 1.3, 2.0], [0, .05, 0]);
+const plant = new THREE.Group(); scene.add(plant);
+[[9, .36, .16, .45, .7], [7, .3, .14, .8, .7], [5, .22, .11, 1.1, .6]].forEach(([n, L, W, elev, curl], ri) => {
+  for (let k = 0; k < n; k++) { const az = (k + ri * .5 + rnd() * .3) / n * 6.28;
+    const st = new THREE.Group();
+    const lf = leaf({ L: L * (.85 + rnd() * .3), Wd: W, elev, curl, cup: .25, ruf: .002, freq: 5, base: '#6a9a44', mid: '#3a7428', edge: '#27561c', az, shape: 'round', ground: true, nu: 24, nv: 40, rough: .32, ribAmt: .5, ribColor: '#a8c880', veinAmt: .1, r0: .02, bump: 0 });
+    plant.add(lf); }
+});
+finish();</script></body></html>

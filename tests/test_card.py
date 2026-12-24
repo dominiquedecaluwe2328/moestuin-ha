@@ -98,7 +98,7 @@ async def test_icons_are_served(hass: HomeAssistant, hass_client, fake_frontend,
 
 
 def test_paintings_exist() -> None:
-    """Every crop the card lists as painted has its watercolour picture."""
+    """Every crop the card lists as painted has its picture."""
     import re
     from pathlib import Path
 
@@ -108,4 +108,4 @@ def test_paintings_exist() -> None:
     painted = re.findall(r'"([a-z_]+)"', card[start : card.index("]);", start)])
     assert len(painted) >= 20
     for crop in painted:
-        assert (base / "paintings" / f"{crop}.svg").is_file(), crop
+        assert (base / "paintings" / f"{crop}.webp").is_file(), crop

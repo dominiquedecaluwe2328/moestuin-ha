@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.26.1";
+const CARD_VERSION = "0.27.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -984,7 +984,7 @@ class MoestuinCard extends HTMLElement {
     const near = (p, id) => growing.some((x) => x.crop_id === id && (!x.bed_id || !p.bed_id || x.bed_id === p.bed_id));
     // Only the gardener's own photos; without one the plant's drawing is shown.
     const photosOf = (p) => (p.log || []).filter((e) => e.photo).map((e) => e.photo).reverse();
-    const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.svg?v=${CARD_VERSION}` : null);
+    const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.webp?v=${CARD_VERSION}` : null);
     const photoOf = (p) => {
       const list = photosOf(p);
       return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
@@ -2100,7 +2100,7 @@ const STYLES = `
   }
   .photo-badge .ci { width: 30px; height: 30px; }
   .photo.more { cursor: pointer; }
-  .photo.painted { background-color: #fbf6e9; background-size: contain; height: 150px; }
+  .photo.painted { background-color: #f6f0e2; background-size: cover; background-position: center 60%; height: 150px; }
   .photo-count { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.85); color: #3b3a2c; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
   .photo-pill { background: #e2e9ee; color: #3f5566; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }

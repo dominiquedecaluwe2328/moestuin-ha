@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, .8, 2.1], [0, .28, 0]);
+function stem(a, h, lean) {
+  const x = Math.cos(a) * lean, z = Math.sin(a) * lean * .6;
+  const st = tube([[0, 0, 0], [x * .4, h * .55, z * .4], [x, h, z]], .005, '#5f8f34'); scene.add(st);
+  const tip = st.curve.getPoint(1);
+  for (let q = 0; q < 12; q++) { const lf = leaf({ L: .07, Wd: .035, elev: .2 + rnd() * 1.2, curl: .5, cup: .3, ruf: .012, freq: 30, base: '#7ab048', mid: '#3f7e24', edge: '#2e661c', az: rnd() * 6.28, shape: 'round', teeth: 6, depth: .35, ground: false, nu: 16, nv: 22, rough: .45, bump: .004 }); lf.position.set(tip.x + (rnd() - .5) * .05, tip.y + (rnd() - .5) * .04, tip.z + (rnd() - .5) * .05); scene.add(lf); }
+}
+for (let k = 0; k < 20; k++) stem(k * 2.4, .2 + rnd() * .16, .1 + rnd() * .16);
+contact(0, 0, .3, .22, .5);
+finish();</script></body></html>
