@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.16.0";
+const CARD_VERSION = "0.17.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -38,6 +38,14 @@ const I18N = {
     clash: (names) => `Let op: ${names} staat al in je moestuin. Zet ze niet naast elkaar.`,
     good_match: (names) => `Mooi: ${names} uit je moestuin groeit hier graag naast.`,
     bad_neighbour: "Slechte buur",
+    germ: "kiemt vanaf",
+    planned_for: "Gepland voor",
+    week: "week",
+    water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
+    spacing_title: "Afstand in de rij × tussen de rijen",
+    tips_title: "Teeltinfo",
+    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten" },
+    kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
     plan_save: "Opslaan",
@@ -203,6 +211,14 @@ const I18N = {
     clash: (names) => `Careful: ${names} is already in your garden. Don't plant them side by side.`,
     good_match: (names) => `Nice: ${names} from your garden likes growing next to it.`,
     bad_neighbour: "Bad neighbour",
+    germ: "germinates from",
+    planned_for: "Planned for",
+    week: "week",
+    water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
+    spacing_title: "Spacing in the row × between rows",
+    tips_title: "Growing info",
+    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes" },
+    kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
     plan_save: "Save",
@@ -849,6 +865,8 @@ class MoestuinCard extends HTMLElement {
     const progress = (p) => {
       if (!p.planted_on || !p.days_to_harvest) return null;
       const days = Math.floor((today - new Date(p.planted_on + "T12:00:00")) / 86400000);
+      // Not sown or planted yet (date in the future): nothing to count down.
+      if (days < 0) return null;
       const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
       return { pct, left: p.days_to_harvest - days };
     };
@@ -872,16 +890,21 @@ class MoestuinCard extends HTMLElement {
         </div>
         <div class="info">
           <div class="name">${esc(p.name)}</div>
+          ${p.variety_type ? `<div class="muted small variety-type">${esc(p.variety_type)}</div>` : ""}
           <div class="facts">
             ${p.sun ? `<span class="fact sun">☀️ ${esc(p.sun)}</span>` : ""}
-            ${p.water ? `<span class="fact water">💧 ${esc(p.water)}</span>` : ""}
+            ${p.water ? `<span class="fact water" ${p.water_l_m2_week ? `title="${esc(t.water_amount_title)}"` : ""}>💧 ${esc(p.water)}${p.water_l_m2_week ? ` · ${round(p.water_l_m2_week)} l/m²/${esc(t.week)}` : ""}</span>` : ""}
             ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
+            ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
+            ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
+          ${this._tipBlock(p.tips, ["thinning", "water", "fertilizer", "care"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["taste", "cooking", "dishes"], t.kitchen_title, "kitchen")}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           <div class="muted small">
-            ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
+            ${p.planted_on ? `${esc(p.planted_on > this._isoToday() ? t.planned_for : t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
             ${p.source === "ai" ? ` · ${esc(t.ai_note)}` : ""}
           </div>
           <div class="actions">
@@ -897,13 +920,21 @@ class MoestuinCard extends HTMLElement {
       <div class="add">
         <span class="add-emoji">🌱</span>
         <input id="plant-input" list="crop-list" placeholder="${esc(t.add_placeholder)}" ${this._busy ? "disabled" : ""}>
-        <datalist id="crop-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
+        <datalist id="crop-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}${(this._state("crop_database")?.attributes.varieties || []).map((v) => `<option value="${esc(v.name)}">${esc(v.type)}</option>`).join("")}</datalist>
         <button id="plant-add" class="primary" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.adding : t.add)}</button>
       </div>
       <div id="plant-tip" class="tip-slot"></div>
       ${growing.length || harvested.length
         ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}</div>`}`;
+  }
+
+  // A fold-out block with some of a plant's tips (growing info, or kitchen info).
+  _tipBlock(tips, keys, title, cls = "") {
+    const t = this._t;
+    const rows = keys.filter((k) => tips?.[k]);
+    if (!rows.length) return "";
+    return `<details class="tips ${cls}"><summary>${esc(title)}</summary>${rows.map((k) => `<p><b>${esc(t.tip_labels[k] || k)}</b> ${esc(tips[k])}</p>`).join("")}</details>`;
   }
 
   _isoToday() {
@@ -1850,6 +1881,13 @@ const STYLES = `
   .fact.sun { background: #fdf0c8; color: #7a5a00; }
   .fact.water { background: #dcecf8; color: #1f5a85; }
   .fact.temp { background: #fde6d6; color: #8a4a1f; }
+  .fact.germ { background: #e3f0d8; color: #3d6b22; }
+  .fact.space { background: #efe9df; color: #6b5a3e; }
+  .variety-type { margin-top: -2px; }
+  details.tips { margin: 6px 0 2px; font-size: 0.82rem; }
+  details.tips summary { cursor: pointer; color: var(--mt-green, #4f7a3a); font-weight: 600; }
+  details.tips p { margin: 4px 0; line-height: 1.35; }
+  details.tips.kitchen summary { color: #a0522d; }
   .progress .bar { height: 8px; border-radius: 999px; background: var(--mt-leaf-soft); overflow: hidden; }
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
   .p-text { font-size: 0.8rem; color: var(--mt-green-dark); font-weight: 700; margin-top: 3px; }

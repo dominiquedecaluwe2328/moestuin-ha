@@ -1,0 +1,1967 @@
+{
+ "version": 1,
+ "varieties": {
+  "tomato": [
+   {
+    "id": "moneymaker",
+    "name": {
+     "nl": "Tomaat 'Moneymaker'",
+     "en": "Tomato 'Moneymaker'"
+    },
+    "type": {
+     "nl": "ronde trostomaat, klassieker",
+     "en": "round truss tomato, a classic"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Betrouwbaar buiten en in de kas, maar gevoelig voor phytophthora: zet hem buiten onder een afdakje. Top de plant eind augustus, dan rijpen de laatste trossen nog af.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Reliable outdoors and under glass, but prone to blight: give it a roof outdoors. Pinch out the top at the end of August so the last trusses still ripen."
+     },
+     "taste": {
+      "nl": "Mild, frisszoet en sappig; een echte allrounder.",
+      "en": "Mild, fresh-sweet and juicy; a true all-rounder."
+     },
+     "cooking": {
+      "nl": "Rauw, gegrild, gestoofd of tot soep en saus.",
+      "en": "Raw, grilled, stewed or made into soup and sauce."
+     },
+     "dishes": {
+      "nl": "Tomaat-mozzarella, Vlaamse tomatensoep met balletjes, tomaat-garnaal.",
+      "en": "Tomato and mozzarella, tomato soup with meatballs, tomato stuffed with shrimp."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "marmande",
+    "name": {
+     "nl": "Tomaat 'Marmande'",
+     "en": "Tomato 'Marmande'"
+    },
+    "type": {
+     "nl": "geribde vleestomaat",
+     "en": "ribbed beefsteak tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 80,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Halfhoge plant: dief alleen de onderste zijscheuten en laat 4 tot 5 trossen staan. Steun de zware trossen. Wisselend water geven geeft barsten.",
+      "en": "Semi-determinate: only remove the lower side shoots and keep 4 to 5 trusses. Support the heavy trusses. Uneven watering makes the fruit split."
+     },
+     "taste": {
+      "nl": "Vol en kruidig, stevig vruchtvlees met weinig zaad.",
+      "en": "Full and savoury, firm flesh with few seeds."
+     },
+     "cooking": {
+      "nl": "In plakken rauw, gevuld en gebakken in de oven, of in saus.",
+      "en": "Sliced raw, stuffed and baked, or in sauce."
+     },
+     "dishes": {
+      "nl": "Tomates farcies, Provençaalse tomaten, panzanella.",
+      "en": "Tomates farcies, Provençal tomatoes, panzanella."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "ossenhart",
+    "name": {
+     "nl": "Tomaat 'Ossenhart' (Coeur de Boeuf)",
+     "en": "Tomato 'Oxheart' (Coeur de Boeuf)"
+    },
+    "type": {
+     "nl": "grote hartvormige vleestomaat",
+     "en": "large heart-shaped beefsteak"
+    },
+    "sow_indoors": [
+     3
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5
+    ],
+    "harvest": [
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 85,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 70,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Hoort het liefst in de kas of tegen een warme muur. Houd maximaal 5 trossen en dun grote trossen uit tot 3 à 4 vruchten.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Best in a greenhouse or against a warm wall. Keep at most 5 trusses and thin big trusses to 3 or 4 fruits."
+     },
+     "taste": {
+      "nl": "Zoet en zacht, vlezig met nauwelijks zuur en weinig sap.",
+      "en": "Sweet and mellow, meaty with hardly any acidity or juice."
+     },
+     "cooking": {
+      "nl": "Vooral rauw in dikke plakken; ook goed voor een snelle saus.",
+      "en": "Mostly raw in thick slices; also good for a quick sauce."
+     },
+     "dishes": {
+      "nl": "Carpaccio van tomaat, caprese, bruschetta.",
+      "en": "Tomato carpaccio, caprese, bruschetta."
+     }
+    },
+    "aliases": [
+     "Coeur de Boeuf",
+     "Oxheart",
+     "Ossenhart"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "gardeners_delight",
+    "name": {
+     "nl": "Tomaat 'Gardener's Delight'",
+     "en": "Tomato 'Gardener's Delight'"
+    },
+    "type": {
+     "nl": "zoete kerstomaat",
+     "en": "sweet cherry tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 65,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Zeer productief en ook buiten goed. Pluk vaak, dan blijft hij doorgaan. Na veel regen kunnen de vruchten barsten.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Very productive and good outdoors too. Pick often to keep it cropping. Fruits can split after heavy rain."
+     },
+     "taste": {
+      "nl": "Heel zoet met een frisse zuurtoets, intense smaak.",
+      "en": "Very sweet with a fresh tang, intense flavour."
+     },
+     "cooking": {
+      "nl": "Rauw uit de hand, in salades, of kort gepoft in de oven.",
+      "en": "Raw as a snack, in salads, or briefly roasted."
+     },
+     "dishes": {
+      "nl": "Pasta met gepofte kerstomaatjes, Griekse salade, tomatentaart.",
+      "en": "Pasta with roasted cherry tomatoes, Greek salad, tomato tart."
+     }
+    },
+    "aliases": [
+     "Gardeners Delight"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "sweet_million",
+    "name": {
+     "nl": "Tomaat 'Sweet Million' F1",
+     "en": "Tomato 'Sweet Million' F1"
+    },
+    "type": {
+     "nl": "kerstomaat met lange trossen",
+     "en": "cherry tomato with long trusses"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 65,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. F1-ras: zaad zelf winnen loont niet. Groeit erg hoog, zorg voor een stok van 2 meter of meer.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. F1 hybrid: saving your own seed does not pay off. Grows very tall, use a cane of 2 metres or more."
+     },
+     "taste": {
+      "nl": "Zoet en fris, knapperig velletje.",
+      "en": "Sweet and fresh with a crisp skin."
+     },
+     "cooking": {
+      "nl": "Rauw als snack of in salades, gepoft of gekonfijt.",
+      "en": "Raw as a snack or in salads, roasted or confit."
+     },
+     "dishes": {
+      "nl": "Kerstomaatjes-confit, couscoussalade, focaccia met tomaatjes.",
+      "en": "Cherry tomato confit, couscous salad, tomato focaccia."
+     }
+    },
+    "aliases": [
+     "Sweet Million"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "roma",
+    "name": {
+     "nl": "Tomaat 'Roma'",
+     "en": "Tomato 'Roma'"
+    },
+    "type": {
+     "nl": "pruimtomaat voor saus",
+     "en": "plum tomato for sauce"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Struikvorm: niet dieven, wel een kort stokje en stro onder de plant. Gevoelig voor neusrot: geef gelijkmatig water en wat kalk.",
+      "en": "Bush type: no pinching out, just a short cane and straw under the plant. Prone to blossom end rot: water evenly and add some lime."
+     },
+     "taste": {
+      "nl": "Mild en vlezig, weinig sap en zaad.",
+      "en": "Mild and meaty, little juice and few seeds."
+     },
+     "cooking": {
+      "nl": "Ideaal om in te koken, te drogen of te pureren.",
+      "en": "Ideal for cooking down, drying or puréeing."
+     },
+     "dishes": {
+      "nl": "Tomatensaus, passata, gedroogde tomaten in olie.",
+      "en": "Tomato sauce, passata, sun-dried tomatoes in oil."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "san_marzano",
+    "name": {
+     "nl": "Tomaat 'San Marzano'",
+     "en": "Tomato 'San Marzano'"
+    },
+    "type": {
+     "nl": "lange pruimtomaat, Italiaanse sauslegende",
+     "en": "long plum tomato, the Italian sauce classic"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 85,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 55,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Heeft veel warmte nodig, het liefst kas of beschutte zonnige plek. Gevoelig voor neusrot: gelijkmatig water geven.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Needs plenty of warmth, ideally a greenhouse or sheltered sunny spot. Prone to blossom end rot: water evenly."
+     },
+     "taste": {
+      "nl": "Zoet en diep van smaak, laag in zuur, vlezig.",
+      "en": "Sweet and deep, low in acid, meaty."
+     },
+     "cooking": {
+      "nl": "Dé saustomaat: inkoken, inmaken of roosteren.",
+      "en": "The sauce tomato: cook down, preserve or roast."
+     },
+     "dishes": {
+      "nl": "Pizza margherita, spaghetti al pomodoro, shakshuka.",
+      "en": "Pizza margherita, spaghetti al pomodoro, shakshuka."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "black_krim",
+    "name": {
+     "nl": "Tomaat 'Black Krim'",
+     "en": "Tomato 'Black Krim'"
+    },
+    "type": {
+     "nl": "donkerrode vleestomaat, oud ras",
+     "en": "dark red beefsteak, heirloom"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 80,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 70,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Hittelievend oud ras, het best in de kas. Vruchten barsten snel: oogst zodra ze bovenaan nog groen-bruin zijn.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Heat-loving heirloom, best under glass. Fruits split easily: pick while the shoulders are still greenish-brown."
+     },
+     "taste": {
+      "nl": "Rijk, licht zoutig en rokerig.",
+      "en": "Rich, slightly salty and smoky."
+     },
+     "cooking": {
+      "nl": "Rauw in plakken, of kort gegrild.",
+      "en": "Raw in slices, or briefly grilled."
+     },
+     "dishes": {
+      "nl": "Tomatensalade met rode ui, BLT-sandwich, gazpacho.",
+      "en": "Tomato salad with red onion, BLT sandwich, gazpacho."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "brandywine",
+    "name": {
+     "nl": "Tomaat 'Brandywine'",
+     "en": "Tomato 'Brandywine'"
+    },
+    "type": {
+     "nl": "roze vleestomaat met topsmaak",
+     "en": "pink beefsteak with top flavour"
+    },
+    "sow_indoors": [
+     3
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5
+    ],
+    "harvest": [
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 90,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 70,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Lange groeitijd en aardappelblad: zaai vroeg en geef hem een kas. Houd 4 tot 5 trossen en steun de zware vruchten.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Long season and potato-leaved: sow early and give it a greenhouse. Keep 4 to 5 trusses and support the heavy fruit."
+     },
+     "taste": {
+      "nl": "Zeer aromatisch, zoet met een fijne zuurbalans; een van de lekkerste.",
+      "en": "Very aromatic, sweet with a fine acid balance; one of the tastiest."
+     },
+     "cooking": {
+      "nl": "Vooral rauw, op brood of in salade; zonde om lang te koken.",
+      "en": "Mainly raw, on bread or in salads; a shame to cook long."
+     },
+     "dishes": {
+      "nl": "Tomatensandwich met mayonaise, caprese, tomatentartaar.",
+      "en": "Tomato sandwich with mayo, caprese, tomato tartare."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "green_zebra",
+    "name": {
+     "nl": "Tomaat 'Green Zebra'",
+     "en": "Tomato 'Green Zebra'"
+    },
+    "type": {
+     "nl": "groen-geel gestreepte tomaat",
+     "en": "green and yellow striped tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 55,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Rijp als de groene vrucht geel kleurt en zacht aanvoelt. Frisse, zurige smaak.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Ripe when the green fruit turns yellowish and feels soft. Fresh, tangy flavour."
+     },
+     "taste": {
+      "nl": "Fris en pittig zurig, citroenachtig.",
+      "en": "Fresh and tangy, lemony."
+     },
+     "cooking": {
+      "nl": "Rauw in salades en salsa's; mooi in een kleurrijke schotel.",
+      "en": "Raw in salads and salsas; pretty in a colourful dish."
+     },
+     "dishes": {
+      "nl": "Groene salsa, gemengde tomatensalade, gebakken groene tomaten.",
+      "en": "Green salsa, mixed tomato salad, fried green tomatoes."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "tigerella",
+    "name": {
+     "nl": "Tomaat 'Tigerella'",
+     "en": "Tomato 'Tigerella'"
+    },
+    "type": {
+     "nl": "rood-geel gestreepte tomaat",
+     "en": "red and yellow striped tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 70,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 55,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Vroeg en vrij koudebestendig, dus ook buiten een goede keuze.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Early and fairly cold tolerant, so a good choice outdoors too."
+     },
+     "taste": {
+      "nl": "Fris en levendig, zoet-zuur.",
+      "en": "Fresh and lively, sweet-sour."
+     },
+     "cooking": {
+      "nl": "Rauw in salades en op een plank; ook lekker gepoft.",
+      "en": "Raw in salads and on a platter; also good roasted."
+     },
+     "dishes": {
+      "nl": "Tomatensalade met basilicum, bruschetta, tomatenquiche.",
+      "en": "Tomato salad with basil, bruschetta, tomato quiche."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "ailsa_craig",
+    "name": {
+     "nl": "Tomaat 'Ailsa Craig'",
+     "en": "Tomato 'Ailsa Craig'"
+    },
+    "type": {
+     "nl": "middelgrote ronde tomaat, oud Schots ras",
+     "en": "medium round tomato, old Scottish variety"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Smaakvol oud ras dat ook buiten goed rijpt. Top de plant eind augustus, dan rijpen de laatste trossen nog af.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Tasty old variety that ripens well outdoors. Pinch out the top at the end of August so the last trusses still ripen."
+     },
+     "taste": {
+      "nl": "Klassiek vol en zoet, goed in balans.",
+      "en": "Classic full and sweet, well balanced."
+     },
+     "cooking": {
+      "nl": "Rauw, gestoofd of in soep.",
+      "en": "Raw, stewed or in soup."
+     },
+     "dishes": {
+      "nl": "Tomatensoep, tomaat met ei en bieslook, ratatouille.",
+      "en": "Tomato soup, tomato with egg and chives, ratatouille."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "saint_pierre",
+    "name": {
+     "nl": "Tomaat 'Saint-Pierre'",
+     "en": "Tomato 'Saint-Pierre'"
+    },
+    "type": {
+     "nl": "grote ronde Franse tomaat",
+     "en": "large round French tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 80,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Late, groeikrachtige plant voor een warme plek. Gevoelig voor phytophthora, verwijder aangetaste bladeren meteen.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Late, vigorous plant for a warm spot. Prone to blight, remove affected leaves straight away."
+     },
+     "taste": {
+      "nl": "Zoet, zacht en sappig met weinig zuur.",
+      "en": "Sweet, mild and juicy with little acidity."
+     },
+     "cooking": {
+      "nl": "Rauw, gevuld en gebakken, of in saus.",
+      "en": "Raw, stuffed and baked, or in sauce."
+     },
+     "dishes": {
+      "nl": "Gevulde tomaten met gehakt, tian van groenten, tomatensaus.",
+      "en": "Stuffed tomatoes with mince, vegetable tian, tomato sauce."
+     }
+    },
+    "aliases": [
+     "Saint Pierre"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "matina",
+    "name": {
+     "nl": "Tomaat 'Matina'",
+     "en": "Tomato 'Matina'"
+    },
+    "type": {
+     "nl": "vroege kleine ronde tomaat",
+     "en": "early small round tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 60,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Een van de vroegste rassen en goed bestand tegen een koele zomer: ideaal voor buiten.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. One of the earliest varieties and copes with a cool summer: ideal outdoors."
+     },
+     "taste": {
+      "nl": "Fris en vol, zoet met een zuurtje.",
+      "en": "Fresh and full, sweet with a tang."
+     },
+     "cooking": {
+      "nl": "Rauw in salades of op brood; ook goed voor saus.",
+      "en": "Raw in salads or on bread; also good for sauce."
+     },
+     "dishes": {
+      "nl": "Tomatensalade, omelet met tomaat, snelle pastasaus.",
+      "en": "Tomato salad, tomato omelette, quick pasta sauce."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "sungold",
+    "name": {
+     "nl": "Tomaat 'Sungold' F1",
+     "en": "Tomato 'Sungold' F1"
+    },
+    "type": {
+     "nl": "oranje kerstomaat, zeer zoet",
+     "en": "orange cherry tomato, very sweet"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 60,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Barst snel na een regenbui: pluk ze net voor ze helemaal oranje zijn. F1-ras.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Splits easily after rain: pick just before fully orange. F1 hybrid."
+     },
+     "taste": {
+      "nl": "Uitzonderlijk zoet en fruitig, bijna tropisch.",
+      "en": "Exceptionally sweet and fruity, almost tropical."
+     },
+     "cooking": {
+      "nl": "Rauw als snoeptomaatje, in salades of kort gebakken.",
+      "en": "Raw as a sweet snack, in salads or quickly pan-fried."
+     },
+     "dishes": {
+      "nl": "Salade met burrata, pasta met gele tomaatjes, tomatenspiesjes.",
+      "en": "Burrata salad, pasta with golden tomatoes, tomato skewers."
+     }
+    },
+    "aliases": [
+     "Sungold"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "ferline",
+    "name": {
+     "nl": "Tomaat 'Ferline' F1",
+     "en": "Tomato 'Ferline' F1"
+    },
+    "type": {
+     "nl": "vleestomaat, tolerant voor phytophthora",
+     "en": "beefsteak, blight tolerant"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Gekweekt voor buiten: verdraagt phytophthora beter dan de meeste rassen. Toch blad droog houden.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Bred for outdoors: copes with blight better than most varieties. Still keep the leaves dry."
+     },
+     "taste": {
+      "nl": "Vol en sappig, mild zoet.",
+      "en": "Full and juicy, mildly sweet."
+     },
+     "cooking": {
+      "nl": "Rauw in plakken, gegrild of in saus.",
+      "en": "Raw in slices, grilled or in sauce."
+     },
+     "dishes": {
+      "nl": "Gegrilde tomaten bij de barbecue, tomatensoep, caprese.",
+      "en": "Grilled tomatoes at a barbecue, tomato soup, caprese."
+     }
+    },
+    "aliases": [
+     "Ferline"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "crimson_crush",
+    "name": {
+     "nl": "Tomaat 'Crimson Crush' F1",
+     "en": "Tomato 'Crimson Crush' F1"
+    },
+    "type": {
+     "nl": "ronde tomaat, sterk tegen phytophthora",
+     "en": "round tomato, strongly blight resistant"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Dief wekelijks de zijscheuten uit en bind de stengel op aan een stok of touw. Zeer resistent tegen phytophthora, daardoor de veiligste keuze voor buiten zonder afdak.",
+      "en": "Pinch out side shoots weekly and tie the stem to a cane or string. Highly resistant to blight, the safest choice outdoors without a roof."
+     },
+     "taste": {
+      "nl": "Zoet en sappig, aangenaam fris.",
+      "en": "Sweet and juicy, pleasantly fresh."
+     },
+     "cooking": {
+      "nl": "Rauw, gestoofd, in soep of saus.",
+      "en": "Raw, stewed, in soup or sauce."
+     },
+     "dishes": {
+      "nl": "Tomatensoep, lasagne, tomatensalade met ui.",
+      "en": "Tomato soup, lasagne, tomato and onion salad."
+     }
+    },
+    "aliases": [
+     "Crimson Crush"
+    ],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "yellow_pear",
+    "name": {
+     "nl": "Tomaat 'Yellow Pear'",
+     "en": "Tomato 'Yellow Pear'"
+    },
+    "type": {
+     "nl": "gele peervormige kerstomaat",
+     "en": "yellow pear-shaped cherry tomato"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 70,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 60,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Wordt groot en breed: dief de zijscheuten of leid hem op 2 stengels. Zeer productief, ook buiten.",
+      "en": "Grows big and wide: pinch out side shoots or train on 2 stems. Very productive, also outdoors."
+     },
+     "taste": {
+      "nl": "Mild en zoet, weinig zuur.",
+      "en": "Mild and sweet, low acidity."
+     },
+     "cooking": {
+      "nl": "Rauw in salades, ingelegd of gekonfijt.",
+      "en": "Raw in salads, pickled or confit."
+     },
+     "dishes": {
+      "nl": "Kleurrijke salade, ingelegde tomaatjes, pasta primavera.",
+      "en": "Colourful salad, pickled tomatoes, pasta primavera."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "stupice",
+    "name": {
+     "nl": "Tomaat 'Stupice'",
+     "en": "Tomato 'Stupice'"
+    },
+    "type": {
+     "nl": "vroege kleine tomaat uit Tsjechië",
+     "en": "early small tomato from the Czech Republic"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 55,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 50,
+    "row_spacing_cm": 90,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "Geef regelmatig en gelijkmatig water aan de voet, liefst 's ochtends. Nooit over het blad, dat lokt phytophthora uit.",
+      "en": "Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight."
+     },
+     "fertilizer": {
+      "nl": "Werk bij het uitplanten compost of goed verteerde mest door de grond. Geef vanaf de eerste vruchtjes elke 2 weken tomatenmest (kaliumrijk).",
+      "en": "Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks."
+     },
+     "care": {
+      "nl": "Kan tegen koelere nachten en draagt heel vroeg. Halfhoog: dief alleen onderaan en geef een stok.",
+      "en": "Copes with cooler nights and crops very early. Semi-determinate: only pinch out low down and give it a cane."
+     },
+     "taste": {
+      "nl": "Rijk en zoet-zurig, verrassend veel smaak voor een vroeg ras.",
+      "en": "Rich and sweet-tart, surprisingly tasty for an early variety."
+     },
+     "cooking": {
+      "nl": "Rauw in salades, op brood of in een snelle saus.",
+      "en": "Raw in salads, on bread or in a quick sauce."
+     },
+     "dishes": {
+      "nl": "Tomaat op toast met olijfolie, zomersalade, tomatensaus.",
+      "en": "Tomato on toast with olive oil, summer salad, tomato sauce."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   },
+   {
+    "id": "tumbling_tom",
+    "name": {
+     "nl": "Tomaat 'Tumbling Tom'",
+     "en": "Tomato 'Tumbling Tom'"
+    },
+    "type": {
+     "nl": "hangende kerstomaat voor pot en bak",
+     "en": "trailing cherry tomato for pots and baskets"
+    },
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 60,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 10,
+    "germination_min_c": 15,
+    "spacing_cm": 30,
+    "row_spacing_cm": 40,
+    "tips": {
+     "thinning": {
+      "nl": "Zaai binnen dun (1 cm diep). Verspeen naar een eigen potje zodra het eerste echte blad er is; plant uit als de plant 20 tot 25 cm is.",
+      "en": "Sow thinly indoors (1 cm deep). Prick out into individual pots once the first true leaf shows; plant out at 20 to 25 cm tall."
+     },
+     "water": {
+      "nl": "In een pot droogt de grond snel uit: op warme dagen elke dag water geven, maar laat geen water in de schotel staan.",
+      "en": "Pots dry out fast: water daily on warm days, but don't leave water standing in the saucer."
+     },
+     "fertilizer": {
+      "nl": "Gebruik potgrond met startbemesting en geef vanaf de bloei elke week vloeibare tomatenmest.",
+      "en": "Use compost with base fertiliser and from flowering give liquid tomato feed every week."
+     },
+     "care": {
+      "nl": "Niet dieven en niet opbinden: laat de plant over de rand hangen. Ideaal voor balkon of hanging basket.",
+      "en": "No pinching out, no tying: let it trail over the edge. Ideal for a balcony or hanging basket."
+     },
+     "taste": {
+      "nl": "Zoet en fris, kleine hapklare tomaatjes.",
+      "en": "Sweet and fresh, small bite-size tomatoes."
+     },
+     "cooking": {
+      "nl": "Rauw van de plant, in salades of gepoft.",
+      "en": "Raw off the plant, in salads or roasted."
+     },
+     "dishes": {
+      "nl": "Tomaatjes met mozzarella-balletjes, wraps, gepofte tomaatjes bij vis.",
+      "en": "Cherry tomatoes with mozzarella balls, wraps, roasted tomatoes with fish."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 25
+   }
+  ],
+  "potato": [
+   {
+    "id": "bintje",
+    "name": {
+     "nl": "Aardappel 'Bintje'",
+     "en": "Potato 'Bintje'"
+    },
+    "type": {
+     "nl": "middenvroeg, kruimig, frietaardappel",
+     "en": "second early, floury, chip potato"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 110,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Zeer gevoelig voor phytophthora: controleer het loof vanaf juni wekelijks en haal zieke planten meteen weg.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Very prone to blight: check the foliage weekly from June and remove sick plants at once."
+     },
+     "taste": {
+      "nl": "Kruimig en vol aardappelsmaak.",
+      "en": "Floury with a full potato flavour."
+     },
+     "cooking": {
+      "nl": "Frietjes, puree, stoemp en gebakken; valt bij koken snel uit elkaar.",
+      "en": "Chips, mash, stoemp and frying; falls apart when boiled."
+     },
+     "dishes": {
+      "nl": "Belgische frieten, stoemp met wortelen, aardappelkroketten.",
+      "en": "Belgian fries, stoemp with carrots, potato croquettes."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "charlotte",
+    "name": {
+     "nl": "Aardappel 'Charlotte'",
+     "en": "Potato 'Charlotte'"
+    },
+    "type": {
+     "nl": "middenvroeg, vastkokend, salade-aardappel",
+     "en": "second early, waxy, salad potato"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 90,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Oogst als het loof begint te vergelen. Bewaart goed, maar houd de knollen donker zodat ze niet groen worden.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Harvest when the foliage starts to yellow. Stores well; keep the tubers in the dark so they don't turn green."
+     },
+     "taste": {
+      "nl": "Fijn, licht nootachtig en boterig.",
+      "en": "Delicate, slightly nutty and buttery."
+     },
+     "cooking": {
+      "nl": "Koken in de schil, stomen, salades en gebakken schijfjes.",
+      "en": "Boiled in the skin, steamed, salads and sautéed slices."
+     },
+     "dishes": {
+      "nl": "Aardappelsalade, krieltjes met rozemarijn, gratin dauphinois.",
+      "en": "Potato salad, rosemary new potatoes, gratin dauphinois."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "nicola",
+    "name": {
+     "nl": "Aardappel 'Nicola'",
+     "en": "Potato 'Nicola'"
+    },
+    "type": {
+     "nl": "middenvroeg, vastkokend",
+     "en": "second early, waxy"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 100,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Goed bestand tegen schurft en droogte. Fijne bewaaraardappel.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Good resistance to scab and drought. A fine keeper."
+     },
+     "taste": {
+      "nl": "Zacht en boterig, mooi geel vlees.",
+      "en": "Mild and buttery with yellow flesh."
+     },
+     "cooking": {
+      "nl": "Koken, bakken, roosteren en salade; blijft heel.",
+      "en": "Boiling, frying, roasting and salads; holds its shape."
+     },
+     "dishes": {
+      "nl": "Gebakken aardappelen met spek, ovenschotel, Spaanse tortilla.",
+      "en": "Fried potatoes with bacon, oven bake, Spanish tortilla."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "agria",
+    "name": {
+     "nl": "Aardappel 'Agria'",
+     "en": "Potato 'Agria'"
+    },
+    "type": {
+     "nl": "middenlaat, licht kruimig, voor friet en puree",
+     "en": "maincrop, slightly floury, for chips and mash"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4,
+     5
+    ],
+    "harvest": [
+     9,
+     10
+    ],
+    "days_to_harvest": 130,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Grote knollen en redelijk tolerant voor phytophthora. Laat na het afsterven van het loof nog 2 weken in de grond voor een stevige schil.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Big tubers and fairly blight tolerant. Leave in the ground 2 weeks after the foliage dies for a firm skin."
+     },
+     "taste": {
+      "nl": "Vol en licht zoet, goudgeel vlees.",
+      "en": "Full and slightly sweet, golden flesh."
+     },
+     "cooking": {
+      "nl": "Friet, puree, oven en gebakken; licht kruimig.",
+      "en": "Chips, mash, oven and frying; slightly floury."
+     },
+     "dishes": {
+      "nl": "Huisgemaakte frietjes, ovenaardappelen, hachis parmentier.",
+      "en": "Home-made fries, roast potatoes, hachis parmentier."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "la_ratte",
+    "name": {
+     "nl": "Aardappel 'La Ratte'",
+     "en": "Potato 'La Ratte'"
+    },
+    "type": {
+     "nl": "middenlaat, vastkokend, nootachtige smaak",
+     "en": "maincrop, waxy, nutty flavour"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     8,
+     9
+    ],
+    "days_to_harvest": 120,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Kleine, langwerpige knolletjes: oogst voorzichtig met een riek. Gevoelig voor phytophthora.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Small, elongated tubers: lift carefully with a fork. Prone to blight."
+     },
+     "taste": {
+      "nl": "Uitgesproken nootachtig en romig, een fijnproeversaardappel.",
+      "en": "Distinctly nutty and creamy, a gourmet potato."
+     },
+     "cooking": {
+      "nl": "In de schil koken of stomen, kort bakken, salades.",
+      "en": "Boil or steam in the skin, sauté, salads."
+     },
+     "dishes": {
+      "nl": "Lauwe aardappelsalade met mosterdvinaigrette, gebakken met tijm, bij vis.",
+      "en": "Warm potato salad with mustard dressing, sautéed with thyme, with fish."
+     }
+    },
+    "aliases": [
+     "Ratte"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "dore",
+    "name": {
+     "nl": "Aardappel 'Doré'",
+     "en": "Potato 'Doré'"
+    },
+    "type": {
+     "nl": "zeer vroeg, vastkokend, nieuwe aardappel",
+     "en": "first early, waxy, new potato"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Pas poten als de grond zo'n 8°C is. Dek bij nachtvorst het jonge loof af met vlies of aarde. Eet ze vers, ze bewaren kort.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Plant once the soil is about 8°C. Cover young foliage with fleece or soil when frost threatens. Eat them fresh, they don't keep long."
+     },
+     "taste": {
+      "nl": "Fijn, fris en mild; heerlijk als nieuwe aardappel.",
+      "en": "Delicate, fresh and mild; lovely as a new potato."
+     },
+     "cooking": {
+      "nl": "Kort koken in de schil, stomen of kort bakken.",
+      "en": "Boil briefly in the skin, steam or sauté."
+     },
+     "dishes": {
+      "nl": "Nieuwe aardappeltjes met boter en peterselie, met asperges, krieltjes.",
+      "en": "New potatoes with butter and parsley, with asparagus, baby potatoes."
+     }
+    },
+    "aliases": [
+     "Dore"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "frieslander",
+    "name": {
+     "nl": "Aardappel 'Frieslander'",
+     "en": "Potato 'Frieslander'"
+    },
+    "type": {
+     "nl": "vroeg, kruimig",
+     "en": "first early, floury"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": 80,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Vroeg geoogst omzeil je meestal de phytophthora. Dek jong loof af bij late vorst.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Harvested early, it usually escapes blight. Cover young foliage against late frost."
+     },
+     "taste": {
+      "nl": "Vol en kruimig, smaakvol.",
+      "en": "Full and floury, flavourful."
+     },
+     "cooking": {
+      "nl": "Puree, stamppot en koken; ook frietjes.",
+      "en": "Mash, stamppot and boiling; also chips."
+     },
+     "dishes": {
+      "nl": "Stamppot andijvie, puree met jus, vroege frietjes.",
+      "en": "Endive stamppot, mash with gravy, early fries."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "eersteling",
+    "name": {
+     "nl": "Aardappel 'Eersteling'",
+     "en": "Potato 'Eersteling'"
+    },
+    "type": {
+     "nl": "zeer vroeg, kruimig, oud ras",
+     "en": "first early, floury, old variety"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": 75,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Een van de vroegste rassen: ideaal om het seizoen te openen. Daarna is er plaats voor een tweede teelt.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. One of the earliest varieties: ideal to open the season. Leaves room for a second crop afterwards."
+     },
+     "taste": {
+      "nl": "Kruimig en zacht, klassieke vroege smaak.",
+      "en": "Floury and soft, classic early flavour."
+     },
+     "cooking": {
+      "nl": "Koken, puree en stamppot.",
+      "en": "Boiling, mash and stamppot."
+     },
+     "dishes": {
+      "nl": "Nieuwe aardappelen met boter, stamppot, aardappelsoep.",
+      "en": "New potatoes with butter, stamppot, potato soup."
+     }
+    },
+    "aliases": [
+     "Duke of York"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "desiree",
+    "name": {
+     "nl": "Aardappel 'Désirée'",
+     "en": "Potato 'Désirée'"
+    },
+    "type": {
+     "nl": "middenlaat, rode schil, vastkokend",
+     "en": "maincrop, red skin, waxy"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4,
+     5
+    ],
+    "harvest": [
+     9,
+     10
+    ],
+    "days_to_harvest": 120,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Goed bestand tegen droogte, maar gevoelig voor schurft: geen kalk geven en houd de grond tijdens de knolvorming vochtig.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Copes well with drought but is prone to scab: don't lime and keep the soil moist while tubers form."
+     },
+     "taste": {
+      "nl": "Vol en licht zoet, romig geel vlees onder een rode schil.",
+      "en": "Full and slightly sweet, creamy yellow flesh under a red skin."
+     },
+     "cooking": {
+      "nl": "Koken, roosteren, gratin en puree; veelzijdig.",
+      "en": "Boiling, roasting, gratin and mash; versatile."
+     },
+     "dishes": {
+      "nl": "Ovenaardappelen, gratin, rösti.",
+      "en": "Roast potatoes, gratin, rösti."
+     }
+    },
+    "aliases": [
+     "Desiree"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "kennebec",
+    "name": {
+     "nl": "Aardappel 'Kennebec'",
+     "en": "Potato 'Kennebec'"
+    },
+    "type": {
+     "nl": "middenlaat, kruimig, Belgische frietaardappel",
+     "en": "maincrop, floury, Belgian chip potato"
+    },
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 115,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 40,
+    "row_spacing_cm": 70,
+    "tips": {
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Grote knollen en flinke opbrengst. Gevoelig voor phytophthora: ruim tijd plantafstand en controleer het loof.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Large tubers and a good yield. Prone to blight: allow ample spacing and check the foliage."
+     },
+     "taste": {
+      "nl": "Kruimig en vol, neutraal goed.",
+      "en": "Floury and full, nicely neutral."
+     },
+     "cooking": {
+      "nl": "Frietjes (twee keer bakken), puree en oven.",
+      "en": "Fries (double-fried), mash and oven."
+     },
+     "dishes": {
+      "nl": "Belgische frieten, kroketten, aardappelpuree.",
+      "en": "Belgian fries, croquettes, mashed potatoes."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   }
+  ]
+ }
+}
