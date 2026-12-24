@@ -13,7 +13,7 @@ from custom_components.moestuin.const import DOMAIN
 from custom_components.moestuin.crops import CropDatabase
 from custom_components.moestuin.garden import Bed, Garden, GardenPlant
 from custom_components.moestuin.suggestions import suggest_crops
-from custom_components.moestuin.year_plan import Block, YearPlan, YearPlans, Yields, make_plan, plant_area
+from custom_components.moestuin.year_plan import Block, YearPlan, YearPlans, Yields, make_plan, move_block, plant_area
 
 PLAN = "sensor.moestuin_year_plan"
 GARDEN = "sensor.moestuin_my_garden"
@@ -139,6 +139,28 @@ def test_what_is_already_there(garden: Garden) -> None:
     assert sorted(plan.present) == ["garlic", "strawberry"]
     assert {b.crop_id for b in plan.blocks} == {"tomato"}
     assert {b.bed_id for b in plan.blocks} <= {"b1", "b2"}  # rotation
+
+
+def test_greenhouse(garden: Garden) -> None:
+    """Tomatoes prefer the greenhouse and start earlier there; cabbage stays outside."""
+    garden._beds["kas"] = Bed(id="kas", name="Kas", width=200, length=300, location="greenhouse")
+    plan = _plan(garden, "tomato", "kale", "leek")
+    tomato, kale = (next(b for b in plan.blocks if b.crop_id == c) for c in ("tomato", "kale"))
+    assert tomato.bed_id == "kas"
+    assert tomato.ground_month == 4
+    assert kale.bed_id != "kas"
+    # In open ground the tomato has to wait another month.
+    move_block(tomato, garden.find_bed("b1"), garden, CROPS.get("tomato"), YIELDS.get(CROPS.get("tomato")))
+    assert (tomato.bed_id, tomato.ground_month) == ("b1", 5)
+
+
+def test_only_a_pot(hass: HomeAssistant) -> None:
+    """A balcony with one pot gets a small plan."""
+    garden = Garden(hass)
+    garden._beds["pot"] = Bed(id="pot", name="Pot", width=50, length=50, location="pot")
+    plan = _plan(garden, "basil", "lettuce", persons=1)
+    assert plan.blocks
+    assert all(b.bed_id == "pot" for b in plan.blocks)
 
 
 def test_without_beds(hass: HomeAssistant) -> None:

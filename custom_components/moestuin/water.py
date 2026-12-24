@@ -8,22 +8,13 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 
 from .coordinator import GardenWeather
+from .const import IN_GROUND_ACTIONS
 from .garden import Bed, Garden
+from .locations import COVERED, dry_days_for, rain_needed
 
 WET_RAIN_MM = 5.0  # a day with this much rain counts as watering
 RAIN_COMING_MM = 3.0
 DEFAULT_MOISTURE_MIN = 30.0
-
-
-def dry_days_needed(high: float | None) -> int:
-    """How many dry days a bed can take, depending on the heat."""
-    if high is None:
-        return 3
-    if high >= 25:
-        return 2
-    if high < 15:
-        return 5
-    return 3
 
 
 def bed_water_status(
@@ -32,7 +23,12 @@ def bed_water_status(
     """Return whether a bed needs water, and why."""
     growing = [p for p in garden.outside(today) if p.bed_id == bed.id]
     days = weather.days if weather else []
-    rain_coming = sum((d.precipitation or 0) for d in days[:2])
+    covered = bed.location in COVERED
+    # No rain gets into a greenhouse or closed cold frame, and a pot needs more of it.
+    wet_mm = rain_needed(WET_RAIN_MM, bed.location)
+    enough_coming = rain_needed(RAIN_COMING_MM, bed.location)
+    rain_coming = 0.0 if covered else sum((d.precipitation or 0) for d in days[:2])
+    rain_helps = enough_coming is not None and rain_coming >= enough_coming
     high = days[0].high if days else None
     result: dict[str, Any] = {
         "needs": False,
@@ -41,6 +37,7 @@ def bed_water_status(
         "moisture": None,
         "rain_coming_mm": round(rain_coming, 1),
         "last_watered": bed.last_watered,
+        "covered": covered,
     }
     if not growing:
         return result
@@ -53,16 +50,27 @@ def bed_water_status(
         if moisture is not None:
             result["moisture"] = moisture
             dry = moisture < (bed.moisture_min or DEFAULT_MOISTURE_MIN)
-            if dry and rain_coming >= RAIN_COMING_MM:
+            if dry and rain_helps:
                 result["reason"] = "rain_coming"
             else:
                 result["needs"] = dry
                 result["reason"] = "sensor_dry" if dry else "sensor_ok"
             return result
 
-    wet_days = [d for d, mm in garden.rain.items() if mm >= WET_RAIN_MM]
+    wet_days = [d for d, mm in garden.rain.items() if wet_mm is not None and mm >= wet_mm]
     if bed.last_watered:
         wet_days.append(bed.last_watered)
+    if covered:
+        # Sowing and planting go with watering, so count from there as well.
+        wet_days.extend(
+            item["date"]
+            for plant in growing
+            for item in plant.log
+            if item["action"] in IN_GROUND_ACTIONS and item["date"] <= today.isoformat()
+        )
+        if not wet_days:
+            result.update(needs=True, reason="dry_inside")
+            return result
     if not wet_days:
         # Nothing known yet: only warn when the coming days are dry and warm.
         if weather and weather.is_dry:
@@ -70,8 +78,8 @@ def bed_water_status(
         return result
     dry_days = (today - date.fromisoformat(max(wet_days))).days
     result["dry_days"] = dry_days
-    if dry_days >= dry_days_needed(high):
-        if rain_coming >= RAIN_COMING_MM:
+    if dry_days >= dry_days_for(high, bed.location):
+        if rain_helps:
             result["reason"] = "rain_coming"
         else:
             result.update(needs=True, reason="dry_days")

@@ -34,6 +34,7 @@ from .const import (
     ROTATION_YEARS,
 )
 from .crops import Crop, CropDatabase, Variety
+from .locations import OPEN, place_months
 from .seeds import Seed
 from .texts import month_ranges, text
 
@@ -201,19 +202,22 @@ class GardenPlant:
             upcoming = fertilize_season(upcoming + timedelta(days=interval))
         return dates
 
-    def outdoor_months(self) -> set[int]:
+    def months(self, location: str = OPEN) -> dict[str, list[int]]:
+        """Return the calendar of this plant, adjusted to where it stands."""
+        return place_months(self.details, self.min_temp_c, location)
+
+    def outdoor_months(self, location: str = OPEN) -> set[int]:
         """Return the months in which this plant is normally outside in the garden.
 
         That is from the first month it is sown outdoors or planted out, up to and
         including the last harvest month. Empty when the plant has no calendar.
         """
+        months = self.months(location)
         return outdoor_months(
-            self.details.get(ACTION_SOW_OUTDOORS) or [],
-            self.details.get(ACTION_PLANT_OUT) or [],
-            self.details.get(ACTION_HARVEST) or [],
+            months[ACTION_SOW_OUTDOORS], months[ACTION_PLANT_OUT], months[ACTION_HARVEST]
         )
 
-    def in_season(self, day: date) -> bool:
+    def in_season(self, day: date, location: str = OPEN) -> bool:
         """Return True when this plant is outside in the garden on the given day.
 
         A diary entry (sown outdoors, planted out, set out) in the last weeks counts
@@ -233,7 +237,7 @@ class GardenPlant:
         if not any(self.details.get(action) for action in ACTIONS):
             # No calendar known (added by hand): assume the usual growing season.
             return day.month in DEFAULT_OUTDOOR_MONTHS
-        return day.month in self.outdoor_months()
+        return day.month in self.outdoor_months(location)
 
     @property
     def min_temp_c(self) -> float | None:
@@ -241,7 +245,7 @@ class GardenPlant:
         value = self.details.get("min_temp_c")
         return float(value) if isinstance(value, (int, float)) else None
 
-    def describe(self, language: str) -> str:
+    def describe(self, language: str, location: str = OPEN) -> str:
         """Return a readable description for the to-do list and the dashboard."""
         lines: list[str] = []
         for key in DETAIL_FIELDS:
@@ -259,8 +263,8 @@ class GardenPlant:
             lines.append(f"{text(language, 'label.spacing')}: {spacing} cm")
         if rows := self.details.get("row_spacing_cm"):
             lines.append(f"{text(language, 'label.row_spacing')}: {rows} cm")
-        for action in ACTIONS:
-            if months := self.details.get(action):
+        for action, months in self.months(location).items():
+            if months:
                 lines.append(f"{text(language, action)}: {month_ranges(months, language)}")
         for key, tip in self.tips(language).items():
             lines.append(f"{text(language, f'tip.{key}')}: {tip}")
@@ -273,7 +277,7 @@ class GardenPlant:
             lines.append(self.notes)
         return "\n".join(lines)
 
-    def as_attributes(self, language: str) -> dict[str, Any]:
+    def as_attributes(self, language: str, location: str = OPEN) -> dict[str, Any]:
         """Return a compact dict for entity attributes and the dashboard card."""
         return {
             "uid": self.uid,
@@ -299,7 +303,8 @@ class GardenPlant:
             "variety_type": (self.details.get("variety_type") or {}).get(language),
             "tips": self.tips(language),
             "days_to_harvest": self.details.get("days_to_harvest"),
-            "months": {action: self.details.get(action, []) for action in ACTIONS},
+            "months": self.months(location),
+            "location": location,
             "kind": self.kind,
             "feeding_key": self.details.get("feeding"),
             "fertilize_every_days": self.fertilize_interval,
@@ -387,6 +392,7 @@ class Bed:
     valve_entity: str | None = None
     water_minutes: int = 15
     last_watered: str | None = None
+    location: str = OPEN  # open, greenhouse, cold_frame or pot
 
     def as_attributes(self) -> dict[str, Any]:
         """Return the bed for the dashboard."""
@@ -440,7 +446,12 @@ class Garden:
 
     def outside(self, day: date) -> list[GardenPlant]:
         """Return the plants that are outside in the garden on this day (in season)."""
-        return [plant for plant in self._plants.values() if plant.in_season(day)]
+        return [plant for plant in self._plants.values() if plant.in_season(day, self.location_of(plant))]
+
+    def location_of(self, plant: GardenPlant) -> str:
+        """Return where a plant stands: the place of its bed, or open ground without a bed."""
+        bed = self._beds.get(plant.bed_id) if plant.bed_id else None
+        return bed.location if bed else OPEN
 
     def get(self, uid: str) -> GardenPlant | None:
         """Return one plant."""

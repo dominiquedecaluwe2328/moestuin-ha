@@ -12,10 +12,11 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import ACTIONS
+from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
+from .locations import COVERED, early_crops, own_early_plants, place_months
 from .planning import bed_suggestions
 from .task_weather import best_days
 from .water import bed_water_status
@@ -70,6 +71,13 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "id": crop.id,
                         "name": crop.name(language),
                         "months": {action: list(crop.months(action)) for action in ACTIONS},
+                        # The calendar under glass, for beds in a greenhouse or cold frame.
+                        "place_months": {
+                            location: place_months(
+                                {a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location
+                            )
+                            for location in COVERED
+                        },
                         "shop_url": self.data.shop_url(crop.name(language)),
                         "family": crop.family,
                         "friends": self.data.crops.friends(crop.id),
@@ -113,7 +121,8 @@ class ThisMonthSensor(MoestuinEntity, SensorEntity):
         self._attr_icon = self.ICONS[action]
 
     async def async_added_to_hass(self) -> None:
-        """Refresh just after midnight, so a new month shows up."""
+        """Refresh when the garden changes, and just after midnight for a new month."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
         self.async_on_remove(
             async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
         )
@@ -140,6 +149,11 @@ class ThisMonthSensor(MoestuinEntity, SensorEntity):
             "month": MONTHS[language][dt_util.now().month - 1],
             "crops": sorted(crop.name(language) for crop in crops),
             "in_my_garden": sorted(crop.name(language) for crop in crops if crop.id in in_garden),
+            # Extra possibilities under glass: for sowing and planting all crops, and the user's own plants.
+            "under_glass": early_crops(self.data, dt_util.now().month, [self._action])
+            if self._action in (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT)
+            else {},
+            "my_plants_under_glass": own_early_plants(self.data, dt_util.now().month, self._action),
         }
 
 
@@ -187,7 +201,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
         return {
             "plants": [
                 {
-                    **plant.as_attributes(language),
+                    **plant.as_attributes(language, garden.location_of(plant)),
                     "shop_url": self.data.shop_url(plant.name),
                     "rotation_warning": rotation(plant),
                 }

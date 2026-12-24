@@ -228,6 +228,16 @@ save_bed:
       example: "Bed 1"
       selector:
         text:
+    location:
+      required: false
+      selector:
+        select:
+          translation_key: bed_location
+          options:
+            - open
+            - greenhouse
+            - cold_frame
+            - pot
     x:
       required: false
       selector:

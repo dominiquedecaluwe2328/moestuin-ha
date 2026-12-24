@@ -13,7 +13,7 @@ of the year after.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 import json
 from math import ceil
@@ -29,12 +29,14 @@ from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
+    ACTIONS,
     DOMAIN,
     LOG_SET_OUT,
     ROTATION_FAMILIES,
 )
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden, GardenPlant
+from .locations import GREENHOUSE, OPEN, POT, place_months
 
 YIELDS_FILE = Path(__file__).parent / "data" / "yields.json"
 STORAGE_VERSION = 1
@@ -51,6 +53,11 @@ DEFAULT_PATCH_M2 = 0.5
 MAX_CROPS_PER_BED = 4
 # From this month on, a new plan is for next year.
 NEXT_YEAR_FROM = 9
+# Crops that do better in a greenhouse. Others only go there when the rest is full.
+GREENHOUSE_CROPS = frozenset(
+    {"tomato", "cucumber", "bell_pepper", "chili_pepper", "eggplant", "melon", "watermelon", "ground_cherry",
+     "gherkin", "basil"}
+)
 GROUND_ACTIONS = (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT)
 
 
@@ -195,6 +202,14 @@ def _cycle(month: int) -> int:
     return (month - 1) % 12 + 1
 
 
+def _in_place(crop: Crop, location: str) -> Crop:
+    """Return the crop with its calendar for a greenhouse, cold frame or pot."""
+    if location == OPEN:
+        return crop
+    months = place_months({action: crop.months(action) for action in ACTIONS}, crop.min_temp_c, location)
+    return replace(crop, **{action: tuple(own) for action, own in months.items()})
+
+
 def plant_area(crop: Crop) -> float:
     """Return the bed space of one plant in m²."""
     row = crop.row_spacing_cm or max(crop.spacing_cm, MIN_ROW_CM)
@@ -306,7 +321,8 @@ def _present_plants(
         if not plant.planted_on:
             continue  # only on the list, not started yet
         started = date.fromisoformat(plant.planted_on)
-        ready, last = _harvest_window(crop, started.month, started.month, info.long)
+        placed = _in_place(crop, garden.location_of(plant))
+        ready, last = _harvest_window(placed, started.month, started.month, info.long)
         shift = (year - started.year) * 12
         if last - shift < 1 or started.year > year:
             continue
@@ -327,6 +343,7 @@ class _Layout:
         self.garden = garden
         self.crops = crops
         self.year = year
+        self.location = {bed.id: bed.location for bed in garden.beds}
         self.area = {bed.id: bed.width * bed.length / 10000 for bed in garden.beds}
         self.free = {bed_id: [area] * 13 for bed_id, area in self.area.items()}  # index = month
         self.growing: dict[str, list[tuple[str, range]]] = {bed_id: [] for bed_id in self.area}
@@ -383,11 +400,16 @@ class _Layout:
                 # Keeping a family together leaves more beds free for it next year,
                 # but it should not follow itself in the same season.
                 score += 4 if together else -15
+        location = self.location[bed_id]
+        if location == GREENHOUSE:
+            score += 20 if crop.id in GREENHOUSE_CROPS else -15
+        elif location == POT and crop.spacing_cm > 50:
+            score -= 30
         # A bed with a bit of everything is hard to look after and to rotate.
         crowd = len({other_id for other_id, _ in self.growing[bed_id]} | {crop.id})
         return score + min(bonus, 18) - 4 * max(0, crowd - MAX_CROPS_PER_BED)
 
-    def place(self, crop: Crop, count: int, options: list[Block], batch: int) -> None:
+    def place(self, crop: Crop, count: int, options: dict[str, list[Block]], batch: int) -> None:
         """Put a crop in the best spot, spread over more beds if needed."""
         area = plant_area(crop)
         left = count
@@ -395,11 +417,12 @@ class _Layout:
         while left > (count * 0.2 if left < count else 0):
             best: tuple[float, str, Block, int] | None = None
             for bed_id in self.area:
-                for option in options:
+                here = options.get(self.location[bed_id], [])
+                for option in here:
                     number = min(left, self._fits(bed_id, option, area))
                     if number < 1:
                         continue
-                    score = self._rate(bed_id, option, crop, options[0])
+                    score = self._rate(bed_id, option, crop, here[0])
                     # Everything in one bed is nicer than spread out, and a full bed is
                     # better than two half empty ones.
                     score += 30 * number / left
@@ -427,7 +450,12 @@ class _Demand:
     crop: Crop
     count: int  # plants in this batch
     batch: int
-    options: list[Block]
+    options: dict[str, list[Block]]  # per kind of place, the best start first
+
+    @property
+    def usual(self) -> Block:
+        """Return the most common way to grow it, in open ground if there is any."""
+        return (self.options.get(OPEN) or next(iter(self.options.values())))[0]
 
     @property
     def area(self) -> float:
@@ -453,7 +481,7 @@ def _peak(demands: Iterable[_Demand]) -> float:
     """Return the space needed at the busiest moment."""
     months = [0.0] * 13
     for demand in demands:
-        for month in demand.options[0].months:
+        for month in demand.usual.months:
             months[month] += demand.area
     return round(max(months), 1)
 
@@ -473,6 +501,7 @@ def make_plan(
     plan = YearPlan(year=year, persons=persons, wishes=[dict(wish) for wish in wishes])
     first_month = today.month if year == today.year else 1
     wanted = {wish["crop_id"] for wish in wishes}
+    locations = sorted({bed.location for bed in garden.beds}, key=lambda place: place != OPEN) or [OPEN]
     kept = [
         block
         for block in (previous.blocks if previous else [])
@@ -496,36 +525,49 @@ def make_plan(
         if crop.id in returning and not done:
             plan.present.append(crop.id)
             continue
-        options = _options(crop, info, first_month)
+        options = {
+            location: found
+            for location in locations
+            if (found := _options(_in_place(crop, location), info, first_month))
+        }
         if not options:
             if not done:
                 plan.too_late.append(crop.id)
             continue
-        # Halfway the season only the sowings that are left are planned.
-        share = len(options) / len(_options(crop, info, 1))
-        todo = max(1, round(info.batches * share)) - sum(month >= first_month for month in done.values())
         if info.batches == 1 and done:
             continue
-        options = [option for option in options if option.ground_month not in done.values()]
-        if todo < 1 or not options:
+        # Halfway the season only the sowings that are left are planned.
+        usual = OPEN if OPEN in options else next(iter(options))
+        share = len(options[usual]) / len(_options(_in_place(crop, usual), info, 1))
+        todo = max(1, round(info.batches * share)) - sum(month >= first_month for month in done.values())
+        groups: dict[str, list[list[Block]]] = {}
+        for location, found in options.items():
+            if left := [option for option in found if option.ground_month not in done.values()]:
+                groups[location] = _batches(left, todo)
+        if todo < 1 or not groups:
             continue
         per_batch = ceil(info.plants(persons, wish.get("amount", "normal")) / info.batches)
         demands.extend(
-            _Demand(crop, per_batch, max(done, default=0) + index, group)
-            for index, group in enumerate(_batches(options, todo), start=1)
+            _Demand(
+                crop,
+                per_batch,
+                max(done, default=0) + index + 1,
+                {location: group[index] for location, group in groups.items() if index < len(group)},
+            )
+            for index in range(max(len(group) for group in groups.values()))
         )
     plan.needed_m2 = _peak(demands)
 
     if not garden.beds:
         # Without beds there is still a calendar and a shopping list.
-        plan.blocks = kept + [_copy(d.options[0], count=d.count, batch=d.batch) for d in demands]
+        plan.blocks = kept + [_copy(d.usual, count=d.count, batch=d.batch) for d in demands]
         _sort(plan.blocks)
         return plan
 
     orders: list[Callable[[_Demand], Any]] = [
-        lambda d: (not d.options[0].perennial, -d.area, d.crop.id, d.batch),
+        lambda d: (not d.usual.perennial, -d.area, d.crop.id, d.batch),
         lambda d: (d.crop.family, -d.area, d.crop.id, d.batch),
-        lambda d: (d.options[0].ground_month, -d.area, d.crop.id, d.batch),
+        lambda d: (d.usual.ground_month, -d.area, d.crop.id, d.batch),
     ]
     best: _Layout | None = None
     for scale in SCALES:
@@ -546,6 +588,21 @@ def make_plan(
     plan.unplaced = [crop_id for crop_id in best.missing if crop_id not in placed]
     _sort(plan.blocks)
     return plan
+
+
+def move_block(block: Block, bed: Bed, garden: Garden, crop: Crop, info: Yield) -> None:
+    """Put a block in another bed. Months change when the new bed is in another kind of place."""
+    old = garden.find_bed(block.bed_id)
+    block.bed_id = bed.id
+    if _started(block, garden) or (old.location if old else OPEN) == bed.location:
+        return
+    options = _options(_in_place(crop, bed.location), info, 1)
+    option = min(options, key=lambda o: (o.harvest_from > 12, abs(o.ground_month - block.ground_month)), default=None)
+    if option is not None:
+        keep = ("id", "crop_id", "count", "bed_id", "batch", "plant_uid")
+        for key in Block.__slots__:
+            if key not in keep:
+                setattr(block, key, getattr(option, key))
 
 
 def _sort(blocks: list[Block]) -> None:

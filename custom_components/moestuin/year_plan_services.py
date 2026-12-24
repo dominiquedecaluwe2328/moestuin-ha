@@ -23,6 +23,7 @@ from .year_plan import (
     default_year,
     describe_plan,
     make_plan,
+    move_block,
     waiting_plant,
 )
 
@@ -109,7 +110,10 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
         plan, block = found
         if (bed := data.garden.find_bed(call.data[ATTR_BED])) is None:
             raise _error("bed_not_found")
-        block.bed_id = bed.id
+        crop = data.crops.get(block.crop_id)
+        if crop is None or (info := data.year_plans.yields.get(crop)) is None:
+            raise _error("plan_block_not_found")
+        move_block(block, bed, data.garden, crop, info)
         if block.plant_uid and data.garden.get(block.plant_uid):
             await data.async_move_plant(block.plant_uid, bed.id)
         await data.year_plans.async_save(plan)

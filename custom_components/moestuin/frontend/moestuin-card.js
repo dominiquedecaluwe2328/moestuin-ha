@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.22.0";
+const CARD_VERSION = "0.25.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -354,6 +354,42 @@ const I18N = {
     days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     today: "Today",
     buy: "Buy seeds",
+  },
+};
+
+// Where a bed is: open ground, greenhouse, cold frame or pot.
+const PLACES = ["open", "greenhouse", "cold_frame", "pot"];
+const PLACE_ICONS = { open: "mdi:sprout", greenhouse: "mdi:greenhouse", cold_frame: "mdi:window-closed-variant", pot: "mdi:pot-mix" };
+const PLACE_TEXT = {
+  nl: {
+    title: "Plek",
+    sow_here: "Hier zaaien",
+    name: { open: "Open grond", greenhouse: "Kas", cold_frame: "Koude bak", pot: "Pot" },
+    hint: {
+      greenhouse: "In de kas begint het seizoen ongeveer een maand eerder en duurt het langer. Regen telt niet mee, dus geef zelf water. Vorstmeldingen houden rekening met 3 graden extra warmte.",
+      cold_frame: "In de koude bak kunnen winterharde gewassen ongeveer een maand eerder. Vorstgevoelige planten wachten tot het buiten kan. Regen telt niet mee, dus geef zelf water.",
+      pot: "Een pot droogt sneller uit en bevriest eerder dan de volle grond. Je krijgt daarom eerder een melding voor water en vorst.",
+    },
+    under_glass: { greenhouse: "Nu al in je kas", cold_frame: "Nu al in je koude bak" },
+    calendar: { greenhouse: "In de kas", cold_frame: "In de koude bak" },
+    dry_inside: "Hier komt geen regen. Geef water en tik op de knop, dan houd ik het bij.",
+    dry_days: (d) => `${d} ${d === 1 ? "dag" : "dagen"} geen water gehad. Tijd om water te geven!`,
+    ok: (d) => (d === 0 ? "Vandaag water gehad." : `${d} ${d === 1 ? "dag" : "dagen"} geleden water gehad. Nog goed.`),
+  },
+  en: {
+    title: "Place",
+    sow_here: "Sow here",
+    name: { open: "Open ground", greenhouse: "Greenhouse", cold_frame: "Cold frame", pot: "Pot" },
+    hint: {
+      greenhouse: "In the greenhouse the season starts about a month earlier and lasts longer. Rain does not count, so water it yourself. Frost warnings allow for 3 degrees of extra warmth.",
+      cold_frame: "In a cold frame hardy crops can start about a month earlier. Tender plants wait until they can go outside. Rain does not count, so water it yourself.",
+      pot: "A pot dries out faster and freezes sooner than open ground, so you get water and frost warnings earlier.",
+    },
+    under_glass: { greenhouse: "Already possible in your greenhouse", cold_frame: "Already possible in your cold frame" },
+    calendar: { greenhouse: "In the greenhouse", cold_frame: "In the cold frame" },
+    dry_inside: "No rain gets in here. Water it and tap the button, and I'll keep track.",
+    dry_days: (d) => `No water for ${d} ${d === 1 ? "day" : "days"}. Time to water!`,
+    ok: (d) => (d === 0 ? "Watered today." : `Watered ${d} ${d === 1 ? "day" : "days"} ago. Still fine.`),
   },
 };
 
@@ -787,10 +823,12 @@ class MoestuinCard extends HTMLElement {
     const warnings = [];
     if (frost?.state === "on") {
       const plants = frost.attributes.plants_at_risk || [];
+      const advice = frost.attributes.advice || [];
+      const inOpen = frost.attributes.open_ground_at_risk || plants;
       // Older versions had no "frost" attribute: treat those as frost.
       const real = frost.attributes.frost !== false;
       warnings.push(`<div class="alert cold"><span class="a-icon">${real ? "❄️" : "🌡️"}</span>
-        <div><b>${esc(real ? t.frost : t.cold)} (${round(frost.attributes.lowest_temperature)}°)</b>${plants.length ? `<div>${esc(real ? t.frost_plants : t.cold_plants)}: ${esc(plants.join(", "))}</div>` : ""}</div></div>`);
+        <div><b>${esc(real ? t.frost : t.cold)} (${round(frost.attributes.lowest_temperature)}°)</b>${inOpen.length ? `<div>${esc(real ? t.frost_plants : t.cold_plants)}: ${esc(inOpen.join(", "))}</div>` : ""}${advice.map((a) => `<div>${esc(a)}</div>`).join("")}</div></div>`);
     }
     if (water?.state === "on") {
       const beds = water.attributes.beds || [];
@@ -853,8 +891,19 @@ class MoestuinCard extends HTMLElement {
           <span class="tile-count">${names.length}</span>
         </div>
         <div class="chips">${names.length ? ordered.map(chip).join("") : `<span class="muted">${esc(t.nothing)}</span>`}</div>
+        ${this._underGlass(state, chip)}
       </section>`;
     }).join("")}</div>`;
+  }
+
+  // Extra possibilities this month for people with a greenhouse or cold frame.
+  _underGlass(state, chip) {
+    const p = PLACE_TEXT[this._lang];
+    const own = state?.attributes.my_plants_under_glass || [];
+    const rows = Object.entries(state?.attributes.under_glass || {}).map(([place, names]) =>
+      `<details class="glass"><summary><ha-icon icon="${PLACE_ICONS[place]}"></ha-icon>${esc(p.under_glass[place])} (${names.length})</summary><div class="chips">${names.map(chip).join("")}</div></details>`);
+    if (own.length) rows.unshift(`<div class="chips">${own.map((n) => `<span class="chip mine">${this._icon(n.replace(/ \(.*\)$/, ""))}${esc(n)} <span class="star">★</span></span>`).join("")}</div>`);
+    return rows.length ? `<div class="glass-box">${rows.join("")}</div>` : "";
   }
 
   _render_garden() {
@@ -1295,14 +1344,19 @@ class MoestuinCard extends HTMLElement {
       // Lay the plant emojis out in a small grid inside the bed.
       const cols = Math.max(1, Math.floor(b.width / 45));
       const cell = Math.min(b.width / cols, 45);
-      const icons = inBed.slice(0, 40).map((p, i) => {
+      const place = PLACES.includes(b.location) ? b.location : "open";
+      const pot = place === "pot";
+      const icons = pot
+        ? inBed.slice(0, 1).map((p) => this._svgIcon(p, b.x + b.width / 2, b.y + b.length / 2, Math.min(b.width, b.length) * 0.75)).join("")
+        : inBed.slice(0, 40).map((p, i) => {
         const cx = b.x + 10 + (i % cols) * cell + cell / 2 - 5;
         const cy = b.y + label * 2.2 + Math.floor(i / cols) * cell + cell / 2;
         return cy < b.y + b.length ? this._svgIcon(p, cx, cy, cell * 0.8) : "";
       }).join("");
-      return `<g class="bed ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
-        <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${Math.min(14, b.width / 8)}"/>
-        <text class="bed-name" x="${b.x + 8}" y="${b.y + label * 1.2}" font-size="${label}">${warn ? "⚠️ " : ""}${b.water?.needs ? "💧 " : ""}${esc(b.name)}</text>
+      return `<g class="bed place-${place} ${b.id === this._bedSel ? "sel" : ""} ${warn ? "warn" : ""} ${b.water?.needs ? "thirsty" : ""}" data-bed="${esc(b.id)}">
+        <rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.length}" rx="${pot ? Math.min(b.width, b.length) / 2 : Math.min(14, b.width / 8)}"/>
+        ${this._panes(b, place)}
+        <text class="bed-name" x="${pot ? b.x + b.width / 2 : b.x + 8}" y="${pot ? b.y + b.length + label * 1.1 : b.y + label * 1.2}" ${pot ? 'text-anchor="middle"' : ""} font-size="${label}">${warn ? "⚠️ " : ""}${b.water?.needs ? "💧 " : ""}${esc(b.name)}</text>
         ${icons}
       </g>`;
     }).join("");
@@ -1315,6 +1369,7 @@ class MoestuinCard extends HTMLElement {
     let detail = "";
     if (sel) {
       const inBed = plants.filter((p) => p.bed_id === sel.id);
+      const selPlace = PLACES.includes(sel.location) ? sel.location : "open";
       const enemies = new Set();
       for (const p of inBed.filter((x) => !x.harvested)) {
         for (const id of this._cropById(p.crop_id)?.enemies || []) {
@@ -1343,10 +1398,15 @@ class MoestuinCard extends HTMLElement {
           <button class="primary" id="bed-save">${esc(t.plan_save)}</button>
           <button class="pill ghost" id="bed-delete" title="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
         </div>
+        <div class="place-row" role="group" aria-label="${esc(PLACE_TEXT[this._lang].title)}">
+          <b>${esc(PLACE_TEXT[this._lang].title)}</b>
+          ${PLACES.map((p) => `<button class="pill place-btn ${p === selPlace ? "on" : ""}" data-place="${p}" aria-pressed="${p === selPlace}"><ha-icon icon="${PLACE_ICONS[p]}"></ha-icon>${esc(PLACE_TEXT[this._lang].name[p])}</button>`).join("")}
+        </div>
+        ${PLACE_TEXT[this._lang].hint[selPlace] ? `<div class="muted small">${esc(PLACE_TEXT[this._lang].hint[selPlace])}</div>` : ""}
         ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
         ${sel.water ? `<div class="water-row ${sel.water.needs ? "needs" : ""}">
           <span class="w-drop">💧</span>
-          <div class="feed-name"><b>${esc(t.water_reason[sel.water.reason]?.(sel.water) || "")}</b>
+          <div class="feed-name"><b>${esc(this._waterText(sel.water))}</b>
             ${sel.last_watered ? `<div class="muted small">${esc(t.water_last(this._fmtDate(sel.last_watered)))}</div>` : ""}</div>
           ${sel.water.reason !== "empty" ? `<button class="pill water" id="bed-water"><ha-icon icon="${sel.valve_entity ? "mdi:water-pump" : "mdi:watering-can"}"></ha-icon>${esc(sel.valve_entity ? t.water_valve(sel.water_minutes || 15) : t.water_done)}</button>` : ""}
         </div>` : ""}
@@ -1375,6 +1435,7 @@ class MoestuinCard extends HTMLElement {
       <section class="box">
         <div class="plan-bar">
           <button class="primary" id="bed-new"><ha-icon icon="mdi:plus"></ha-icon> ${esc(t.plan_new_bed)}</button>
+          ${PLACES.slice(1).map((p) => `<button class="pill" data-new-place="${p}"><ha-icon icon="${PLACE_ICONS[p]}"></ha-icon>${esc(PLACE_TEXT[this._lang].name[p])}</button>`).join("")}
           <span class="plan-size">${esc(t.plan_size)}
             <input id="plan-w" type="number" min="1" step="0.5" value="${size.width / 100}"> × <input id="plan-l" type="number" min="1" step="0.5" value="${size.length / 100}"> ${esc(t.meters)}
             <button class="pill" id="plan-save">${esc(t.plan_save)}</button></span>
@@ -1384,6 +1445,47 @@ class MoestuinCard extends HTMLElement {
       </section>
       ${detail}
     </div>`;
+  }
+
+  // Glass panes, drawn over a greenhouse or cold frame.
+  _panes(b, place) {
+    if (place !== "greenhouse" && place !== "cold_frame") return "";
+    const lines = [];
+    for (let y = 50; y < b.length; y += 50) lines.push(`<line x1="${b.x}" y1="${b.y + y}" x2="${b.x + b.width}" y2="${b.y + y}"/>`);
+    const middle = b.x + b.width / 2;
+    lines.push(`<line x1="${middle}" y1="${b.y}" x2="${middle}" y2="${b.y + b.length}"/>`);
+    return `<g class="panes">${lines.join("")}</g>`;
+  }
+
+  // Watering text for a bed: no mention of rain where no rain gets in.
+  _waterText(w) {
+    const t = this._t;
+    if (w.covered) {
+      const p = PLACE_TEXT[this._lang];
+      if (w.reason === "dry_inside") return p.dry_inside;
+      if (w.reason === "dry_days" || w.reason === "ok") return p[w.reason](w.dry_days);
+    }
+    return t.water_reason[w.reason]?.(w) || "";
+  }
+
+  // When a crop can be sown, planted and harvested in a greenhouse or cold frame.
+  _placeCalendar(crop) {
+    const t = this._t;
+    const place = this._plan().beds.find((b) => b.id === this._bedSel)?.location;
+    const months = crop.place_months?.[place];
+    if (!months) return "";
+    const range = (list) => {
+      if (list.length === 12) return `${t.months[0]} - ${t.months[11]}`;
+      const starts = list.filter((m) => !list.includes(((m + 10) % 12) + 1));
+      return starts.map((start) => {
+        let end = start;
+        while (list.includes((end % 12) + 1)) end = (end % 12) + 1;
+        return start === end ? t.months[start - 1] : `${t.months[start - 1]} - ${t.months[end - 1]}`;
+      }).join(", ");
+    };
+    // Inside a bed "sow outdoors" means sowing right there.
+    const parts = ACTIONS.filter((a) => months[a]?.length).map((a) => `${a === "sow_outdoors" ? PLACE_TEXT[this._lang].sow_here : t[a]}: ${range(months[a])}`);
+    return parts.length ? `<div class="nb-alert place"><ha-icon icon="${PLACE_ICONS[place]}"></ha-icon> ${esc(PLACE_TEXT[this._lang].calendar[place])}. ${esc(parts.join(" · "))}</div>` : "";
   }
 
   // Rotation and neighbour warnings while choosing a plant for the selected bed.
@@ -1396,7 +1498,7 @@ class MoestuinCard extends HTMLElement {
     const inBed = this._plan().plants.filter((p) => p.bed_id === this._bedSel && !p.harvested);
     const foes = inBed.filter((p) => (crop.enemies || []).includes(p.crop_id)).map((p) => p.name);
     const friends = inBed.filter((p) => (crop.friends || []).includes(p.crop_id)).map((p) => p.name);
-    const parts = [];
+    const parts = [this._placeCalendar(crop)].filter(Boolean);
     if (earlier.length) parts.push(`<div class="nb-alert bad">🔄 ${esc(t.rotation(earlier.map((p) => `${p.name} (${p.year})`).join(", ")))}</div>`);
     if (foes.length) parts.push(`<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy(foes.join(", ")))}</div>`);
     if (friends.length) parts.push(`<div class="nb-alert good">💚 ${esc(t.good_match(friends.join(", ")))}</div>`);
@@ -1408,12 +1510,15 @@ class MoestuinCard extends HTMLElement {
     const svg = root.querySelector("#plan-svg");
     if (!svg) return;
     const call = (service, data) => this._hass.callService("moestuin", service, data, undefined, true, true);
-    root.querySelector("#bed-new")?.addEventListener("click", async () => {
-      const res = await call("save_bed", {});
+    const newBed = async (data) => {
+      const res = await call("save_bed", data);
       this._bedSel = res?.response?.id || this._bedSel;
       this._lastKey = null;
       this._render();
-    });
+    };
+    root.querySelector("#bed-new")?.addEventListener("click", () => newBed({}));
+    root.querySelectorAll("[data-new-place]").forEach((btn) => btn.addEventListener("click", () => newBed({ location: btn.dataset.newPlace })));
+    root.querySelectorAll("[data-place]").forEach((btn) => btn.addEventListener("click", () => saveBed({ location: btn.dataset.place })));
     root.querySelector("#plan-save")?.addEventListener("click", () => {
       const w = Math.round(Number(root.querySelector("#plan-w").value) * 100);
       const l = Math.round(Number(root.querySelector("#plan-l").value) * 100);
@@ -1463,7 +1568,8 @@ class MoestuinCard extends HTMLElement {
     });
     const sel = this._bedSel;
     if (!sel) return;
-    root.querySelector("#bed-save")?.addEventListener("click", () =>
+    // Changing the place also keeps what was typed in the other fields.
+    const saveBed = (extra = {}) =>
       call("save_bed", {
         bed_id: sel,
         name: root.querySelector("#bed-name").value.trim() || undefined,
@@ -1471,8 +1577,9 @@ class MoestuinCard extends HTMLElement {
         length: Number(root.querySelector("#bed-length").value),
         moisture_entity: root.querySelector("#bed-moisture").value.trim(),
         valve_entity: root.querySelector("#bed-valve").value.trim(),
-      })
-    );
+        ...extra,
+      });
+    root.querySelector("#bed-save")?.addEventListener("click", () => saveBed());
     root.querySelector("#bed-water")?.addEventListener("click", () => call("water_bed", { bed: sel }));
     root.querySelector("#bed-delete")?.addEventListener("click", () => {
       call("delete_bed", { bed_id: sel });
@@ -1998,6 +2105,19 @@ const STYLES = `
   .bed rect { fill: #a7784f; stroke: #7a5232; stroke-width: 4; }
   .bed.sel rect { stroke: #3f8f4a; stroke-width: 8; }
   .bed.warn rect { stroke: #d0603a; }
+  .bed.place-greenhouse rect { fill: #a9cfc6; stroke: #4f8a7d; }
+  .bed.place-cold_frame rect { fill: #c3d3b0; stroke: #8a6a45; }
+  .bed.place-pot rect { fill: #c9714a; stroke: #96492a; }
+  .bed.sel rect { stroke: #3f8f4a; }
+  .panes line { stroke: rgba(255, 255, 255, 0.65); stroke-width: 3; pointer-events: none; }
+  .place-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .place-row .pill, .plan-bar .pill { display: inline-flex; align-items: center; gap: 5px; }
+  .place-btn.on { background: var(--mt-green-dark); color: #fff; }
+  .nb-alert.place { background: #d9ebe6; color: #245e51; }
+  .nb-alert.place ha-icon { --mdc-icon-size: 18px; }
+  .glass-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .glass summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+  .glass summary ha-icon { --mdc-icon-size: 18px; margin-right: 5px; }
   .bed-name { fill: #fff8ea; font-weight: 800; paint-order: stroke; stroke: rgba(70, 45, 20, 0.5); stroke-width: 3px; }
   .bed-detail { display: flex; flex-direction: column; gap: 10px; }
   .bed-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
