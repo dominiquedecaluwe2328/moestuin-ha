@@ -98,7 +98,9 @@
    ],
    "crops": [
     "lettuce",
+    "iceberg_lettuce",
     "endive",
+    "frisee",
     "spinach",
     "courgette",
     "cucumber",
@@ -535,6 +537,7 @@
    ],
    "crops": [
     "lettuce",
+    "iceberg_lettuce",
     "onion",
     "spinach",
     "cucumber",
@@ -576,6 +579,7 @@
    "crops": [
     "strawberry",
     "lettuce",
+    "iceberg_lettuce",
     "tomato",
     "green_bean"
    ],
