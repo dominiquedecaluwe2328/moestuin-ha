@@ -22,6 +22,8 @@ async def test_add_known_crop_via_list(hass: HomeAssistant, entry) -> None:
     assert item["summary"] == "Tomaat"
     assert "Water: veel" in item["description"]
     assert "Uitplanten: mei - juni" in item["description"]
+    assert "Hoeveelheid water: ±25 liter per m² per week" in item["description"]
+    assert "Smaak: Zoet-zuur" in item["description"]
 
     garden = hass.states.get("sensor.moestuin_my_garden")
     assert garden.state == "1"
@@ -54,6 +56,7 @@ async def test_add_variety(hass: HomeAssistant, entry) -> None:
     assert plant["variety_type"] == "ronde trostomaat, klassieker"
     assert plant["germination_min_c"] == 15
     assert plant["row_spacing_cm"] == 90
+    assert plant["water_l_m2_week"] == 25
     assert set(plant["tips"]) == {"thinning", "water", "fertilizer", "care", "taste", "cooking", "dishes"}
     assert "Gerechten: Tomaat-mozzarella" in item["description"]
 

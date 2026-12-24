@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
 from typing import Any
@@ -32,6 +32,9 @@ class Crop:
     spacing_cm: int
     days_to_harvest: int | None
     aliases: tuple[str, ...] = ()
+    # Growing and kitchen tips per language, from crop_tips.json.
+    tips: dict[str, dict[str, str]] = field(default_factory=dict)
+    water_l_m2_week: int | None = None
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
@@ -142,7 +145,22 @@ class CropDatabase:
             with varieties_file.open(encoding="utf-8") as file:
                 for crop_id, items in json.load(file)["varieties"].items():
                     varieties.extend(Variety.from_dict(crop_id, item) for item in items)
-        return cls([Crop.from_dict(item) for item in raw["crops"]], companions, varieties)
+        crops = [Crop.from_dict(item) for item in raw["crops"]]
+        tips_file = path.with_name("crop_tips.json")
+        if tips_file.exists():
+            with tips_file.open(encoding="utf-8") as file:
+                extra = json.load(file)
+            crops = [
+                replace(
+                    crop,
+                    tips=extra[crop.id].get("tips", {}),
+                    water_l_m2_week=extra[crop.id].get("water_l_m2_week"),
+                )
+                if crop.id in extra
+                else crop
+                for crop in crops
+            ]
+        return cls(crops, companions, varieties)
 
     @property
     def varieties(self) -> list[Variety]:

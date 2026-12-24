@@ -40,6 +40,8 @@ const I18N = {
     bad_neighbour: "Slechte buur",
     germ: "kiemt vanaf",
     planned_for: "Gepland voor",
+    week: "week",
+    water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
     tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten" },
@@ -209,6 +211,8 @@ const I18N = {
     bad_neighbour: "Bad neighbour",
     germ: "germinates from",
     planned_for: "Planned for",
+    week: "week",
+    water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
     tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes" },
@@ -883,7 +887,7 @@ class MoestuinCard extends HTMLElement {
           ${p.variety_type ? `<div class="muted small variety-type">${esc(p.variety_type)}</div>` : ""}
           <div class="facts">
             ${p.sun ? `<span class="fact sun">☀️ ${esc(p.sun)}</span>` : ""}
-            ${p.water ? `<span class="fact water">💧 ${esc(p.water)}</span>` : ""}
+            ${p.water ? `<span class="fact water" ${p.water_l_m2_week ? `title="${esc(t.water_amount_title)}"` : ""}>💧 ${esc(p.water)}${p.water_l_m2_week ? ` · ${round(p.water_l_m2_week)} l/m²/${esc(t.week)}` : ""}</span>` : ""}
             ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}

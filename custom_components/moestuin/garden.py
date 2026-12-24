@@ -69,7 +69,7 @@ class GardenPlant:
         details = crop_details(crop)
         if variety:
             details.update(variety.details)
-            details["tips"] = {key: dict(value) for key, value in variety.tips.items()}
+            details["tips"] = {**details["tips"], **{key: dict(value) for key, value in variety.tips.items()}}
             details["variety_type"] = dict(variety.types)
         return cls(
             uid=uuid.uuid4().hex,
@@ -214,6 +214,8 @@ class GardenPlant:
                 lines.append(f"{label}: {text(language, f'{key}.{value}')}")
         if self.min_temp_c is not None:
             lines.append(f"{text(language, 'label.min_temp')}: {self.min_temp_c:g}°C")
+        if litres := self.details.get("water_l_m2_week"):
+            lines.append(f"{text(language, 'label.water_amount')}: {text(language, 'water_amount').format(litres=litres)}")
         if (germ := self.details.get("germination_min_c")) is not None:
             lines.append(f"{text(language, 'label.germination')}: {germ}°C")
         if spacing := self.details.get("spacing_cm"):
@@ -254,6 +256,7 @@ class GardenPlant:
             "spacing_cm": self.details.get("spacing_cm"),
             "row_spacing_cm": self.details.get("row_spacing_cm"),
             "germination_min_c": self.details.get("germination_min_c"),
+            "water_l_m2_week": self.details.get("water_l_m2_week"),
             "sun_key": self.details.get("sun"),
             "variety": self.variety,
             "variety_type": (self.details.get("variety_type") or {}).get(language),
@@ -300,6 +303,8 @@ def crop_details(crop: Crop) -> dict[str, Any]:
         "min_temp_c": crop.min_temp_c,
         "spacing_cm": crop.spacing_cm,
         "days_to_harvest": crop.days_to_harvest,
+        "water_l_m2_week": crop.water_l_m2_week,
+        "tips": {key: dict(value) for key, value in crop.tips.items()},
         **{action: list(crop.months(action)) for action in ACTIONS},
     }
 

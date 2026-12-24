@@ -65,7 +65,8 @@
       "en": "Tomato and mozzarella, tomato soup with meatballs, tomato stuffed with shrimp."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "marmande",
@@ -130,7 +131,8 @@
       "en": "Tomates farcies, Provençal tomatoes, panzanella."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "ossenhart",
@@ -197,7 +199,8 @@
      "Coeur de Boeuf",
      "Oxheart",
      "Ossenhart"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "gardeners_delight",
@@ -265,7 +268,8 @@
     },
     "aliases": [
      "Gardeners Delight"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "sweet_million",
@@ -333,7 +337,8 @@
     },
     "aliases": [
      "Sweet Million"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "roma",
@@ -397,7 +402,8 @@
       "en": "Tomato sauce, passata, sun-dried tomatoes in oil."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "san_marzano",
@@ -462,7 +468,8 @@
       "en": "Pizza margherita, spaghetti al pomodoro, shakshuka."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "black_krim",
@@ -525,7 +532,8 @@
       "en": "Tomato salad with red onion, BLT sandwich, gazpacho."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "brandywine",
@@ -588,7 +596,8 @@
       "en": "Tomato sandwich with mayo, caprese, tomato tartare."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "green_zebra",
@@ -652,7 +661,8 @@
       "en": "Green salsa, mixed tomato salad, fried green tomatoes."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "tigerella",
@@ -717,7 +727,8 @@
       "en": "Tomato salad with basil, bruschetta, tomato quiche."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "ailsa_craig",
@@ -782,7 +793,8 @@
       "en": "Tomato soup, tomato with egg and chives, ratatouille."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "saint_pierre",
@@ -848,7 +860,8 @@
     },
     "aliases": [
      "Saint Pierre"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "matina",
@@ -913,7 +926,8 @@
       "en": "Tomato salad, tomato omelette, quick pasta sauce."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "sungold",
@@ -981,7 +995,8 @@
     },
     "aliases": [
      "Sungold"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "ferline",
@@ -1049,7 +1064,8 @@
     },
     "aliases": [
      "Ferline"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "crimson_crush",
@@ -1117,7 +1133,8 @@
     },
     "aliases": [
      "Crimson Crush"
-    ]
+    ],
+    "water_l_m2_week": 25
    },
    {
     "id": "yellow_pear",
@@ -1183,7 +1200,8 @@
       "en": "Colourful salad, pickled tomatoes, pasta primavera."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "stupice",
@@ -1248,7 +1266,8 @@
       "en": "Tomato on toast with olive oil, summer salad, tomato sauce."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    },
    {
     "id": "tumbling_tom",
@@ -1313,7 +1332,8 @@
       "en": "Cherry tomatoes with mozzarella balls, wraps, roasted tomatoes with fish."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 25
    }
   ],
   "potato": [
@@ -1375,7 +1395,8 @@
       "en": "Belgian fries, stoemp with carrots, potato croquettes."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "charlotte",
@@ -1436,7 +1457,8 @@
       "en": "Potato salad, rosemary new potatoes, gratin dauphinois."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "nicola",
@@ -1496,7 +1518,8 @@
       "en": "Fried potatoes with bacon, oven bake, Spanish tortilla."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "agria",
@@ -1557,7 +1580,8 @@
       "en": "Home-made fries, roast potatoes, hachis parmentier."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "la_ratte",
@@ -1619,7 +1643,8 @@
     },
     "aliases": [
      "Ratte"
-    ]
+    ],
+    "water_l_m2_week": 15
    },
    {
     "id": "dore",
@@ -1682,7 +1707,8 @@
     },
     "aliases": [
      "Dore"
-    ]
+    ],
+    "water_l_m2_week": 15
    },
    {
     "id": "frieslander",
@@ -1743,7 +1769,8 @@
       "en": "Endive stamppot, mash with gravy, early fries."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    },
    {
     "id": "eersteling",
@@ -1806,7 +1833,8 @@
     },
     "aliases": [
      "Duke of York"
-    ]
+    ],
+    "water_l_m2_week": 15
    },
    {
     "id": "desiree",
@@ -1869,7 +1897,8 @@
     },
     "aliases": [
      "Desiree"
-    ]
+    ],
+    "water_l_m2_week": 15
    },
    {
     "id": "kennebec",
@@ -1930,7 +1959,8 @@
       "en": "Belgian fries, croquettes, mashed potatoes."
      }
     },
-    "aliases": []
+    "aliases": [],
+    "water_l_m2_week": 15
    }
   ]
  }

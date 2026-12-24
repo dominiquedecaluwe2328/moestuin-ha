@@ -1,0 +1,1855 @@
+{
+ "tomato": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Zoet-zuur, sappig en aromatisch.",
+    "en": "Sweet-sour, juicy and aromatic."
+   },
+   "cooking": {
+    "nl": "Rauw, gegrild, gepoft, gestoofd, tot soep of saus.",
+    "en": "Raw, grilled, roasted, stewed, in soup or sauce."
+   },
+   "dishes": {
+    "nl": "Tomatensoep met balletjes, caprese, pastasaus.",
+    "en": "Tomato soup with meatballs, caprese, pasta sauce."
+   }
+  }
+ },
+ "cucumber": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris, licht en waterig, mild.",
+    "en": "Fresh, light and watery, mild."
+   },
+   "cooking": {
+    "nl": "Rauw in plakjes, ingelegd of in koude soep.",
+    "en": "Raw in slices, pickled or in cold soup."
+   },
+   "dishes": {
+    "nl": "Tzatziki, komkommersalade met dille, gazpacho.",
+    "en": "Tzatziki, cucumber salad with dill, gazpacho."
+   }
+  }
+ },
+ "courgette": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Mild en licht nootachtig.",
+    "en": "Mild and slightly nutty."
+   },
+   "cooking": {
+    "nl": "Grillen, bakken, roosteren, in soep of rauw in linten.",
+    "en": "Grill, fry, roast, in soup or raw in ribbons."
+   },
+   "dishes": {
+    "nl": "Ratatouille, courgettesoep, gevulde courgette.",
+    "en": "Ratatouille, courgette soup, stuffed courgette."
+   }
+  }
+ },
+ "pumpkin": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, romig en nootachtig.",
+    "en": "Sweet, creamy and nutty."
+   },
+   "cooking": {
+    "nl": "Roosteren, stomen, pureren, in soep of taart.",
+    "en": "Roast, steam, purée, in soup or pie."
+   },
+   "dishes": {
+    "nl": "Pompoensoep, geroosterde pompoen met feta, pompoenrisotto.",
+    "en": "Pumpkin soup, roast pumpkin with feta, pumpkin risotto."
+   }
+  }
+ },
+ "bell_pepper": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en fris (rood en geel zoeter dan groen).",
+    "en": "Sweet and fresh (red and yellow sweeter than green)."
+   },
+   "cooking": {
+    "nl": "Rauw, gegrild, geroosterd, gevuld of gestoofd.",
+    "en": "Raw, grilled, roasted, stuffed or stewed."
+   },
+   "dishes": {
+    "nl": "Gevulde paprika, peperonata, paprikasoep.",
+    "en": "Stuffed peppers, peperonata, pepper soup."
+   }
+  }
+ },
+ "chili_pepper": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Pittig tot heet, fruitig.",
+    "en": "Spicy to hot, fruity."
+   },
+   "cooking": {
+    "nl": "Vers fijngesneden, gedroogd, in olie of saus.",
+    "en": "Finely chopped fresh, dried, in oil or sauce."
+   },
+   "dishes": {
+    "nl": "Chili con carne, sambal, pasta arrabbiata.",
+    "en": "Chilli con carne, sambal, pasta arrabbiata."
+   }
+  }
+ },
+ "eggplant": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild, romig en licht bitter.",
+    "en": "Mild, creamy and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Grillen, roosteren, bakken of stoven.",
+    "en": "Grill, roast, fry or stew."
+   },
+   "dishes": {
+    "nl": "Moussaka, baba ganoush, aubergine parmigiana.",
+    "en": "Moussaka, baba ganoush, aubergine parmigiana."
+   }
+  }
+ },
+ "lettuce": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild, fris en zacht.",
+    "en": "Mild, fresh and soft."
+   },
+   "cooking": {
+    "nl": "Rauw in salades en op brood.",
+    "en": "Raw in salads and on bread."
+   },
+   "dishes": {
+    "nl": "Gemengde salade, sla met spek en ei, slawraps.",
+    "en": "Mixed salad, lettuce with bacon and egg, lettuce wraps."
+   }
+  }
+ },
+ "endive": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Licht bitter en fris.",
+    "en": "Slightly bitter and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw fijngesneden of kort gestoofd.",
+    "en": "Raw and finely cut, or briefly braised."
+   },
+   "dishes": {
+    "nl": "Stamppot rauwe andijvie, andijvie met spekjes, andijviesoep.",
+    "en": "Raw endive stamppot, endive with bacon, endive soup."
+   }
+  }
+ },
+ "spinach": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zacht, licht mineraal.",
+    "en": "Soft, slightly mineral."
+   },
+   "cooking": {
+    "nl": "Jong rauw in salade, ouder kort slinken of stoven.",
+    "en": "Young leaves raw, older leaves wilted or braised."
+   },
+   "dishes": {
+    "nl": "Spinazie met ei, quiche, spinazie à la crème.",
+    "en": "Spinach with egg, quiche, creamed spinach."
+   }
+  }
+ },
+ "rocket": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Pittig, peperig en nootachtig.",
+    "en": "Peppery and nutty."
+   },
+   "cooking": {
+    "nl": "Rauw in salade of op pizza na het bakken.",
+    "en": "Raw in salads or on pizza after baking."
+   },
+   "dishes": {
+    "nl": "Rucolasalade met parmezaan, pizza met rucola, rucolapesto.",
+    "en": "Rocket salad with parmesan, pizza with rocket, rocket pesto."
+   }
+  }
+ },
+ "lambs_lettuce": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Zacht en nootachtig.",
+    "en": "Soft and nutty."
+   },
+   "cooking": {
+    "nl": "Rauw in wintersalades.",
+    "en": "Raw in winter salads."
+   },
+   "dishes": {
+    "nl": "Veldsla met spek en croutons, veldsla met peer en noten.",
+    "en": "Lamb's lettuce with bacon and croutons, with pear and nuts."
+   }
+  }
+ },
+ "swiss_chard": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild, iets aards; stelen sappig.",
+    "en": "Mild, slightly earthy; juicy stems."
+   },
+   "cooking": {
+    "nl": "Blad kort stoven, stelen bakken of gratineren.",
+    "en": "Braise the leaves, fry or gratin the stems."
+   },
+   "dishes": {
+    "nl": "Snijbiet met knoflook, snijbietquiche, gegratineerde stelen.",
+    "en": "Chard with garlic, chard quiche, stem gratin."
+   }
+  }
+ },
+ "kale": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Stevig, kruidig, zoeter na vorst.",
+    "en": "Robust and savoury, sweeter after frost."
+   },
+   "cooking": {
+    "nl": "Koken, stoven, bakken of als chips uit de oven.",
+    "en": "Boil, braise, fry or bake into crisps."
+   },
+   "dishes": {
+    "nl": "Boerenkoolstamppot met worst, boerenkoolchips, soep.",
+    "en": "Kale stamppot with sausage, kale crisps, soup."
+   }
+  }
+ },
+ "brussels_sprouts": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Licht bitter en nootachtig, zoeter na vorst.",
+    "en": "Slightly bitter and nutty, sweeter after frost."
+   },
+   "cooking": {
+    "nl": "Koken, roosteren of bakken.",
+    "en": "Boil, roast or pan-fry."
+   },
+   "dishes": {
+    "nl": "Geroosterde spruitjes met spek, spruitjesstamppot, spruitjes met kastanjes.",
+    "en": "Roast sprouts with bacon, sprout stamppot, sprouts with chestnuts."
+   }
+  }
+ },
+ "broccoli": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild, fris en licht nootachtig.",
+    "en": "Mild, fresh and slightly nutty."
+   },
+   "cooking": {
+    "nl": "Kort koken, stomen, roerbakken of roosteren.",
+    "en": "Boil briefly, steam, stir-fry or roast."
+   },
+   "dishes": {
+    "nl": "Broccolisoep, roerbak met broccoli, ovenschotel.",
+    "en": "Broccoli soup, broccoli stir-fry, broccoli bake."
+   }
+  }
+ },
+ "cauliflower": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Mild en licht zoet.",
+    "en": "Mild and slightly sweet."
+   },
+   "cooking": {
+    "nl": "Koken, roosteren, pureren of rauw.",
+    "en": "Boil, roast, purée or raw."
+   },
+   "dishes": {
+    "nl": "Bloemkool met kaassaus, geroosterde bloemkool, bloemkoolrijst.",
+    "en": "Cauliflower cheese, roast cauliflower, cauliflower rice."
+   }
+  }
+ },
+ "cabbage": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, zoetig en knapperig.",
+    "en": "Fresh, sweetish and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw als koolsla, stoven, inleggen.",
+    "en": "Raw as coleslaw, braised, fermented."
+   },
+   "dishes": {
+    "nl": "Koolsla, zuurkool, gestoofde witte kool.",
+    "en": "Coleslaw, sauerkraut, braised white cabbage."
+   }
+  }
+ },
+ "kohlrabi": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zacht, zoetig en knapperig, als koolstronk maar milder.",
+    "en": "Mild, sweet and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw in reepjes of salade, kort koken of stoven.",
+    "en": "Raw in sticks or salad, boil or braise briefly."
+   },
+   "dishes": {
+    "nl": "Koolrabisalade met appel, koolrabi in roomsaus, frietjes uit de oven.",
+    "en": "Kohlrabi and apple salad, kohlrabi in cream sauce, oven fries."
+   }
+  }
+ },
+ "radish": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Pittig, fris en knapperig.",
+    "en": "Peppery, fresh and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw, ingelegd of kort geroosterd.",
+    "en": "Raw, pickled or briefly roasted."
+   },
+   "dishes": {
+    "nl": "Radijsjes met boter en zout, radijssalade, ingelegde radijs.",
+    "en": "Radishes with butter and salt, radish salad, pickled radish."
+   }
+  }
+ },
+ "carrot": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en knapperig.",
+    "en": "Sweet and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw, koken, stoven, roosteren of in soep.",
+    "en": "Raw, boiled, braised, roasted or in soup."
+   },
+   "dishes": {
+    "nl": "Hutspot, wortelsoep, geroosterde wortels met honing.",
+    "en": "Hutspot, carrot soup, honey-roasted carrots."
+   }
+  }
+ },
+ "beetroot": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en aards.",
+    "en": "Sweet and earthy."
+   },
+   "cooking": {
+    "nl": "Koken, roosteren, rauw geraspt of inleggen.",
+    "en": "Boil, roast, grate raw or pickle."
+   },
+   "dishes": {
+    "nl": "Bietensalade met geitenkaas, borsjtsj, ingelegde bietjes.",
+    "en": "Beetroot and goat's cheese salad, borscht, pickled beetroot."
+   }
+  }
+ },
+ "parsnip": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, nootachtig en kruidig.",
+    "en": "Sweet, nutty and spicy."
+   },
+   "cooking": {
+    "nl": "Roosteren, pureren of in soep.",
+    "en": "Roast, purée or in soup."
+   },
+   "dishes": {
+    "nl": "Pastinaaksoep, geroosterde pastinaak, pastinaakpuree.",
+    "en": "Parsnip soup, roast parsnip, parsnip mash."
+   }
+  }
+ },
+ "celeriac": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig selderijaroma, nootachtig.",
+    "en": "Spicy celery flavour, nutty."
+   },
+   "cooking": {
+    "nl": "Koken, pureren, roosteren of rauw geraspt.",
+    "en": "Boil, purée, roast or grate raw."
+   },
+   "dishes": {
+    "nl": "Knolselderijpuree, céleri rémoulade, selderijsoep.",
+    "en": "Celeriac mash, céleri rémoulade, celeriac soup."
+   }
+  }
+ },
+ "leek": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild uienaroma, zoetig.",
+    "en": "Mild onion flavour, sweetish."
+   },
+   "cooking": {
+    "nl": "Stoven, in soep, gratineren of grillen.",
+    "en": "Braise, in soup, gratin or grill."
+   },
+   "dishes": {
+    "nl": "Preisoep, preitaart, prei met ham en kaassaus.",
+    "en": "Leek soup, leek tart, leeks with ham and cheese sauce."
+   }
+  }
+ },
+ "onion": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Scherp rauw, zoet na bakken.",
+    "en": "Sharp raw, sweet when cooked."
+   },
+   "cooking": {
+    "nl": "Rauw, bakken, stoven, karamelliseren.",
+    "en": "Raw, fried, stewed, caramelised."
+   },
+   "dishes": {
+    "nl": "Franse uiensoep, gekarameliseerde uien, uientaart.",
+    "en": "French onion soup, caramelised onions, onion tart."
+   }
+  }
+ },
+ "shallot": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Fijn en zoeter dan ui.",
+    "en": "Delicate and sweeter than onion."
+   },
+   "cooking": {
+    "nl": "Rauw in dressings, fijn bakken, konfijten.",
+    "en": "Raw in dressings, gently fried, confit."
+   },
+   "dishes": {
+    "nl": "Vinaigrette met sjalot, beurre blanc, gekonfijte sjalotten.",
+    "en": "Shallot vinaigrette, beurre blanc, confit shallots."
+   }
+  }
+ },
+ "garlic": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Scherp rauw, zoet en romig gepoft.",
+    "en": "Sharp raw, sweet and creamy roasted."
+   },
+   "cooking": {
+    "nl": "Rauw, bakken, poffen of inmaken.",
+    "en": "Raw, fried, roasted or preserved."
+   },
+   "dishes": {
+    "nl": "Aioli, gepofte knoflook, pasta aglio e olio.",
+    "en": "Aioli, roast garlic, pasta aglio e olio."
+   }
+  }
+ },
+ "potato": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild en vol, kruimig of vastkokend.",
+    "en": "Mild and full, floury or waxy."
+   },
+   "cooking": {
+    "nl": "Koken, bakken, frituren, pureren of roosteren.",
+    "en": "Boil, fry, deep-fry, mash or roast."
+   },
+   "dishes": {
+    "nl": "Frietjes, stamppot, gratin.",
+    "en": "Fries, stamppot, gratin."
+   }
+  }
+ },
+ "pea": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en fris.",
+    "en": "Sweet and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw uit de dop, kort koken, pureren.",
+    "en": "Raw from the pod, briefly boiled, puréed."
+   },
+   "dishes": {
+    "nl": "Erwtensoep met munt, risotto met erwtjes, erwtjes en worteltjes.",
+    "en": "Pea and mint soup, pea risotto, peas and carrots."
+   }
+  }
+ },
+ "snow_pea": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en knapperig.",
+    "en": "Sweet and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw, kort roerbakken of blancheren.",
+    "en": "Raw, quickly stir-fried or blanched."
+   },
+   "dishes": {
+    "nl": "Roerbak met peultjes, peultjessalade, Aziatische noedels.",
+    "en": "Snow pea stir-fry, snow pea salad, Asian noodles."
+   }
+  }
+ },
+ "broad_bean": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Romig en nootachtig, licht bitter.",
+    "en": "Creamy and nutty, slightly bitter."
+   },
+   "cooking": {
+    "nl": "Doppen, kort koken en dubbel doppen; pureren.",
+    "en": "Pod, boil briefly and peel; purée."
+   },
+   "dishes": {
+    "nl": "Tuinbonen met spekjes, tuinbonenpuree, salade met feta.",
+    "en": "Broad beans with bacon, broad bean purée, salad with feta."
+   }
+  }
+ },
+ "green_bean": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, knapperig en mild.",
+    "en": "Fresh, crunchy and mild."
+   },
+   "cooking": {
+    "nl": "Kort koken, stomen, bakken of inmaken.",
+    "en": "Boil briefly, steam, fry or preserve."
+   },
+   "dishes": {
+    "nl": "Boontjes met spek, salade niçoise, boontjes in tomatensaus.",
+    "en": "Green beans with bacon, salade niçoise, beans in tomato sauce."
+   }
+  }
+ },
+ "runner_bean": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Stevig en vol boonaroma.",
+    "en": "Firm with a full bean flavour."
+   },
+   "cooking": {
+    "nl": "Snijden en koken, stoven of inmaken.",
+    "en": "Slice and boil, braise or preserve."
+   },
+   "dishes": {
+    "nl": "Snijbonen met aardappelen, gestoofde stokbonen, snijbonen in het zuur.",
+    "en": "Runner beans with potatoes, braised runner beans, pickled beans."
+   }
+  }
+ },
+ "sweet_corn": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en sappig.",
+    "en": "Sweet and juicy."
+   },
+   "cooking": {
+    "nl": "Koken, grillen of roosteren; vers het lekkerst.",
+    "en": "Boil, grill or roast; best fresh."
+   },
+   "dishes": {
+    "nl": "Gegrilde maiskolf met boter, maissoep, maissalade.",
+    "en": "Grilled corn on the cob, corn soup, corn salad."
+   }
+  }
+ },
+ "strawberry": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, sappig en geurig.",
+    "en": "Sweet, juicy and fragrant."
+   },
+   "cooking": {
+    "nl": "Vers, in desserts, jam of smoothies.",
+    "en": "Fresh, in desserts, jam or smoothies."
+   },
+   "dishes": {
+    "nl": "Aardbeien met slagroom, aardbeienjam, aardbeientaart.",
+    "en": "Strawberries and cream, strawberry jam, strawberry tart."
+   }
+  }
+ },
+ "rhubarb": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en zuur.",
+    "en": "Fresh and sour."
+   },
+   "cooking": {
+    "nl": "Stoven met suiker, in taart of compote; blad niet eten.",
+    "en": "Stew with sugar, in pie or compote; do not eat the leaves."
+   },
+   "dishes": {
+    "nl": "Rabarbercompote, rabarbercrumble, rabarbertaart.",
+    "en": "Rhubarb compote, rhubarb crumble, rhubarb pie."
+   }
+  }
+ },
+ "asparagus": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Fijn, zoetig en licht bitter.",
+    "en": "Delicate, sweetish and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Schillen (wit), koken, stomen of grillen.",
+    "en": "Peel (white), boil, steam or grill."
+   },
+   "dishes": {
+    "nl": "Asperges op Vlaamse wijze, aspergesoep, gegrilde groene asperges.",
+    "en": "Flemish-style asparagus, asparagus soup, grilled green asparagus."
+   }
+  }
+ },
+ "basil": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, kruidig, licht anijs.",
+    "en": "Sweet, spicy, hint of anise."
+   },
+   "cooking": {
+    "nl": "Vers op het laatst toevoegen, pesto.",
+    "en": "Add fresh at the end, pesto."
+   },
+   "dishes": {
+    "nl": "Pesto, caprese, pizza margherita.",
+    "en": "Pesto, caprese, pizza margherita."
+   }
+  }
+ },
+ "parsley": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en groen.",
+    "en": "Fresh and green."
+   },
+   "cooking": {
+    "nl": "Vers fijngehakt, in sauzen en marinades.",
+    "en": "Freshly chopped, in sauces and marinades."
+   },
+   "dishes": {
+    "nl": "Tabouleh, gremolata, peterseliesaus.",
+    "en": "Tabbouleh, gremolata, parsley sauce."
+   }
+  }
+ },
+ "chives": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild uiaroma.",
+    "en": "Mild onion flavour."
+   },
+   "cooking": {
+    "nl": "Vers knippen, niet meekoken.",
+    "en": "Snip fresh, do not cook."
+   },
+   "dishes": {
+    "nl": "Roerei met bieslook, kruidenkwark, aardappelsalade.",
+    "en": "Scrambled eggs with chives, herb quark, potato salad."
+   }
+  }
+ },
+ "dill": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en anijsachtig.",
+    "en": "Fresh and anise-like."
+   },
+   "cooking": {
+    "nl": "Vers bij vis en saus, zaad in het zuur.",
+    "en": "Fresh with fish and sauces, seeds for pickling."
+   },
+   "dishes": {
+    "nl": "Gravad lax, komkommersalade, augurken in het zuur.",
+    "en": "Gravlax, cucumber salad, pickled gherkins."
+   }
+  }
+ },
+ "coriander": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en citrusachtig (sommigen proeven zeep).",
+    "en": "Fresh and citrusy (some taste soap)."
+   },
+   "cooking": {
+    "nl": "Vers op het einde, zaad gemalen als specerij.",
+    "en": "Fresh at the end, seeds ground as a spice."
+   },
+   "dishes": {
+    "nl": "Guacamole, Thaise curry, salsa.",
+    "en": "Guacamole, Thai curry, salsa."
+   }
+  }
+ },
+ "thyme": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig en warm.",
+    "en": "Savoury and warm."
+   },
+   "cooking": {
+    "nl": "Meestoven en -roosteren.",
+    "en": "Stew and roast with it."
+   },
+   "dishes": {
+    "nl": "Stoofvlees, geroosterde groenten, tijmaardappelen.",
+    "en": "Stews, roast vegetables, thyme potatoes."
+   }
+  }
+ },
+ "gherkin": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris en knapperig.",
+    "en": "Fresh and crunchy."
+   },
+   "cooking": {
+    "nl": "Vooral inmaken in azijn of zout.",
+    "en": "Mainly pickled in vinegar or brine."
+   },
+   "dishes": {
+    "nl": "Augurken in het zuur, piccalilly, bij paté.",
+    "en": "Pickled gherkins, piccalilli, with pâté."
+   }
+  }
+ },
+ "melon": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, sappig en geurig.",
+    "en": "Sweet, juicy and fragrant."
+   },
+   "cooking": {
+    "nl": "Vers, in salades of met ham.",
+    "en": "Fresh, in salads or with ham."
+   },
+   "dishes": {
+    "nl": "Meloen met ham, fruitsalade, meloensorbet.",
+    "en": "Melon with ham, fruit salad, melon sorbet."
+   }
+  }
+ },
+ "ground_cherry": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoetzuur en tropisch.",
+    "en": "Sweet-sour and tropical."
+   },
+   "cooking": {
+    "nl": "Vers, in desserts of jam.",
+    "en": "Fresh, in desserts or jam."
+   },
+   "dishes": {
+    "nl": "Ananaskersjam, in chocolade gedoopt, in fruitsalade.",
+    "en": "Ground cherry jam, dipped in chocolate, in fruit salad."
+   }
+  }
+ },
+ "summer_purslane": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, licht zuur en zoutig.",
+    "en": "Fresh, slightly sour and salty."
+   },
+   "cooking": {
+    "nl": "Rauw in salade of kort gestoofd.",
+    "en": "Raw in salads or briefly braised."
+   },
+   "dishes": {
+    "nl": "Postelein met spek en aardappelen, Griekse salade, roerbak.",
+    "en": "Purslane with bacon and potatoes, Greek salad, stir-fry."
+   }
+  }
+ },
+ "winter_purslane": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild en fris.",
+    "en": "Mild and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw in wintersalades of kort slinken.",
+    "en": "Raw in winter salads or briefly wilted."
+   },
+   "dishes": {
+    "nl": "Winterpostelein met spek, salade, stamppot.",
+    "en": "Winter purslane with bacon, salad, stamppot."
+   }
+  }
+ },
+ "turnip": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild en licht pittig.",
+    "en": "Mild and slightly peppery."
+   },
+   "cooking": {
+    "nl": "Koken, stoven, roosteren of in soep.",
+    "en": "Boil, braise, roast or in soup."
+   },
+   "dishes": {
+    "nl": "Raapjes in boter, raapstamppot, groentesoep.",
+    "en": "Buttered turnips, turnip stamppot, vegetable soup."
+   }
+  }
+ },
+ "salsify": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fijn, nootachtig, iets zoals asperge.",
+    "en": "Delicate, nutty, a bit like asparagus."
+   },
+   "cooking": {
+    "nl": "Schillen (met handschoenen), koken, bakken of in saus.",
+    "en": "Peel (wear gloves), boil, fry or in sauce."
+   },
+   "dishes": {
+    "nl": "Schorseneren in witte saus, gebakken schorseneren, gratin.",
+    "en": "Salsify in white sauce, fried salsify, gratin."
+   }
+  }
+ },
+ "celery": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris, knapperig en kruidig.",
+    "en": "Fresh, crunchy and savoury."
+   },
+   "cooking": {
+    "nl": "Rauw, in soep, stoven of als basis van sauzen.",
+    "en": "Raw, in soup, braised or as a sauce base."
+   },
+   "dishes": {
+    "nl": "Waldorfsalade, selderijsoep, bolognese.",
+    "en": "Waldorf salad, celery soup, bolognese."
+   }
+  }
+ },
+ "leaf_celery": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Krachtig selderijaroma.",
+    "en": "Strong celery flavour."
+   },
+   "cooking": {
+    "nl": "Klein beetje meekoken in soep en stoofpot.",
+    "en": "Cook a little in soups and stews."
+   },
+   "dishes": {
+    "nl": "Groentesoep, stoofpot, bouillon.",
+    "en": "Vegetable soup, stew, stock."
+   }
+  }
+ },
+ "cress": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Pittig en fris.",
+    "en": "Peppery and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw knippen over gerechten.",
+    "en": "Snip raw over dishes."
+   },
+   "dishes": {
+    "nl": "Eiersalade met tuinkers, op brood, in soep.",
+    "en": "Egg salad with cress, on bread, in soup."
+   }
+  }
+ },
+ "alfalfa": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, mild en nootachtig.",
+    "en": "Fresh, mild and nutty."
+   },
+   "cooking": {
+    "nl": "Rauw als kiemgroente.",
+    "en": "Raw as sprouts."
+   },
+   "dishes": {
+    "nl": "Op broodjes, in salades, in wraps.",
+    "en": "On sandwiches, in salads, in wraps."
+   }
+  }
+ },
+ "fennel": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en anijsachtig.",
+    "en": "Sweet and anise-like."
+   },
+   "cooking": {
+    "nl": "Rauw dun geschaafd, roosteren, stoven of grillen.",
+    "en": "Raw thinly shaved, roasted, braised or grilled."
+   },
+   "dishes": {
+    "nl": "Venkelsalade met sinaasappel, gegratineerde venkel, vis met venkel.",
+    "en": "Fennel and orange salad, fennel gratin, fish with fennel."
+   }
+  }
+ },
+ "chicory": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Licht bitter en fris.",
+    "en": "Slightly bitter and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw, stoven of gratineren.",
+    "en": "Raw, braised or gratinated."
+   },
+   "dishes": {
+    "nl": "Witloof met ham en kaassaus, witloofsalade, gestoofd witloof.",
+    "en": "Chicory with ham and cheese sauce, chicory salad, braised chicory."
+   }
+  }
+ },
+ "red_cabbage": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoetig en stevig.",
+    "en": "Sweetish and firm."
+   },
+   "cooking": {
+    "nl": "Stoven met appel, rauw als salade.",
+    "en": "Braise with apple, raw as salad."
+   },
+   "dishes": {
+    "nl": "Rode kool met appeltjes, rodekoolsalade, stoofpot.",
+    "en": "Red cabbage with apples, red cabbage slaw, stew."
+   }
+  }
+ },
+ "savoy_cabbage": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild en zoetig, zacht blad.",
+    "en": "Mild and sweetish, tender leaves."
+   },
+   "cooking": {
+    "nl": "Kort stoven, blancheren of vullen.",
+    "en": "Braise briefly, blanch or stuff."
+   },
+   "dishes": {
+    "nl": "Savooiekool met worst, koolrolletjes, stamppot.",
+    "en": "Savoy cabbage with sausage, cabbage rolls, stamppot."
+   }
+  }
+ },
+ "chinese_cabbage": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Mild, fris en sappig.",
+    "en": "Mild, fresh and juicy."
+   },
+   "cooking": {
+    "nl": "Rauw, roerbakken of fermenteren.",
+    "en": "Raw, stir-fried or fermented."
+   },
+   "dishes": {
+    "nl": "Kimchi, roerbak, Chinese koolsalade.",
+    "en": "Kimchi, stir-fry, Chinese cabbage salad."
+   }
+  }
+ },
+ "onion_seed": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Scherp rauw, zoet na bakken.",
+    "en": "Sharp raw, sweet when cooked."
+   },
+   "cooking": {
+    "nl": "Rauw, bakken, stoven, karamelliseren.",
+    "en": "Raw, fried, stewed, caramelised."
+   },
+   "dishes": {
+    "nl": "Uiensoep, uienringen, uientaart.",
+    "en": "Onion soup, onion rings, onion tart."
+   }
+  }
+ },
+ "spring_onion": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en mild uiaroma.",
+    "en": "Fresh, mild onion flavour."
+   },
+   "cooking": {
+    "nl": "Rauw in ringen, kort roerbakken of grillen.",
+    "en": "Raw in rings, quickly stir-fried or grilled."
+   },
+   "dishes": {
+    "nl": "Roerbak, Aziatische noedels, gegrilde lente-ui.",
+    "en": "Stir-fry, Asian noodles, grilled spring onions."
+   }
+  }
+ },
+ "chervil": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fijn anijs- en peterseliearoma.",
+    "en": "Delicate anise-parsley flavour."
+   },
+   "cooking": {
+    "nl": "Vers op het laatst, niet meekoken.",
+    "en": "Fresh at the end, do not cook."
+   },
+   "dishes": {
+    "nl": "Kervelsoep, omelet met kervel, bij vis.",
+    "en": "Chervil soup, chervil omelette, with fish."
+   }
+  }
+ },
+ "oregano": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig en warm.",
+    "en": "Savoury and warm."
+   },
+   "cooking": {
+    "nl": "Vers of gedroogd, meekoken.",
+    "en": "Fresh or dried, cooked with the dish."
+   },
+   "dishes": {
+    "nl": "Pizza, tomatensaus, Griekse salade.",
+    "en": "Pizza, tomato sauce, Greek salad."
+   }
+  }
+ },
+ "sage": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig en licht bitter.",
+    "en": "Savoury and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Bakken in boter, meestoven.",
+    "en": "Fry in butter, cook with stews."
+   },
+   "dishes": {
+    "nl": "Saltimbocca, pasta met salieboter, gevulde kip.",
+    "en": "Saltimbocca, pasta with sage butter, stuffed chicken."
+   }
+  }
+ },
+ "rosemary": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Krachtig, harsachtig.",
+    "en": "Strong and resinous."
+   },
+   "cooking": {
+    "nl": "Meeroosteren en -grillen, takjes later verwijderen.",
+    "en": "Roast and grill with it, remove sprigs later."
+   },
+   "dishes": {
+    "nl": "Rozemarijnaardappelen, lamsbout, focaccia.",
+    "en": "Rosemary potatoes, roast lamb, focaccia."
+   }
+  }
+ },
+ "mint": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris en koel.",
+    "en": "Fresh and cool."
+   },
+   "cooking": {
+    "nl": "Vers in thee, salades en desserts.",
+    "en": "Fresh in tea, salads and desserts."
+   },
+   "dishes": {
+    "nl": "Muntthee, tabouleh, erwtensoep met munt.",
+    "en": "Mint tea, tabbouleh, pea and mint soup."
+   }
+  }
+ },
+ "mustard": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Groenbemester: niet bedoeld voor de keuken.",
+    "en": "Green manure: not meant for the kitchen."
+   },
+   "cooking": {
+    "nl": "Jonge blaadjes zijn pittig en eetbaar, maar laat de plant vooral staan voor de grond.",
+    "en": "Young leaves are peppery and edible, but mainly grow it for the soil."
+   },
+   "dishes": {
+    "nl": "Geen; spit hem onder voor een betere bodem.",
+    "en": "None; dig it in for better soil."
+   }
+  }
+ },
+ "phacelia": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Groenbemester: niet eetbaar.",
+    "en": "Green manure: not edible."
+   },
+   "cooking": {
+    "nl": "Niet voor de keuken; de bloemen zijn een feest voor bijen.",
+    "en": "Not for the kitchen; the flowers are a feast for bees."
+   },
+   "dishes": {
+    "nl": "Geen.",
+    "en": "None."
+   }
+  }
+ },
+ "lovage": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Krachtig selderij-maggiaroma.",
+    "en": "Strong celery-stock flavour."
+   },
+   "cooking": {
+    "nl": "Spaarzaam meekoken in soep en stoofpot.",
+    "en": "Use sparingly in soups and stews."
+   },
+   "dishes": {
+    "nl": "Groentesoep, bouillon, aardappelsalade.",
+    "en": "Vegetable soup, stock, potato salad."
+   }
+  }
+ },
+ "tarragon": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Fijn anijsaroma, zoetig.",
+    "en": "Delicate anise flavour, sweetish."
+   },
+   "cooking": {
+    "nl": "Vers in sauzen en bij kip, vis en ei.",
+    "en": "Fresh in sauces and with chicken, fish and egg."
+   },
+   "dishes": {
+    "nl": "Bearnaisesaus, kip met dragon, dragonazijn.",
+    "en": "Béarnaise sauce, tarragon chicken, tarragon vinegar."
+   }
+  }
+ },
+ "lemon_balm": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris citroenaroma.",
+    "en": "Fresh lemon flavour."
+   },
+   "cooking": {
+    "nl": "Vers in thee, desserts en salades.",
+    "en": "Fresh in tea, desserts and salads."
+   },
+   "dishes": {
+    "nl": "Melissethee, fruitsalade, limonade.",
+    "en": "Lemon balm tea, fruit salad, lemonade."
+   }
+  }
+ },
+ "savory": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Pittig en peperig.",
+    "en": "Spicy and peppery."
+   },
+   "cooking": {
+    "nl": "Meekoken met bonen.",
+    "en": "Cook with beans."
+   },
+   "dishes": {
+    "nl": "Sperziebonen met bonenkruid, bonensoep, stoofpot.",
+    "en": "Green beans with savory, bean soup, stew."
+   }
+  }
+ },
+ "marjoram": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en kruidig, milder dan oregano.",
+    "en": "Sweet and savoury, milder than oregano."
+   },
+   "cooking": {
+    "nl": "Vers of gedroogd, op het einde toevoegen.",
+    "en": "Fresh or dried, add at the end."
+   },
+   "dishes": {
+    "nl": "Gehaktballen, erwtensoep, tomatensaus.",
+    "en": "Meatballs, pea soup, tomato sauce."
+   }
+  }
+ },
+ "bay_laurel": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig en warm.",
+    "en": "Savoury and warm."
+   },
+   "cooking": {
+    "nl": "Blad meetrekken in stoofpot en bouillon, daarna verwijderen.",
+    "en": "Simmer leaves in stews and stock, then remove."
+   },
+   "dishes": {
+    "nl": "Stoofvlees, bouillon, rijstpudding.",
+    "en": "Beef stew, stock, rice pudding."
+   }
+  }
+ },
+ "sorrel": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris en zuur, citroenachtig.",
+    "en": "Fresh and sour, lemony."
+   },
+   "cooking": {
+    "nl": "Rauw in salade, kort slinken in soep of saus.",
+    "en": "Raw in salads, wilted into soup or sauce."
+   },
+   "dishes": {
+    "nl": "Zuringsoep, zuringsaus bij vis, salade.",
+    "en": "Sorrel soup, sorrel sauce with fish, salad."
+   }
+  }
+ },
+ "borage": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, komkommerachtig.",
+    "en": "Fresh, cucumber-like."
+   },
+   "cooking": {
+    "nl": "Jonge blaadjes en bloemen rauw.",
+    "en": "Young leaves and flowers raw."
+   },
+   "dishes": {
+    "nl": "Bloemen in salade, in ijsblokjes, in limonade.",
+    "en": "Flowers in salad, in ice cubes, in lemonade."
+   }
+  }
+ },
+ "nasturtium": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Pittig en peperig, als waterkers.",
+    "en": "Peppery, like watercress."
+   },
+   "cooking": {
+    "nl": "Blad en bloemen rauw, knoppen inleggen als kappertjes.",
+    "en": "Leaves and flowers raw, pickle buds like capers."
+   },
+   "dishes": {
+    "nl": "Bloemensalade, 'kappertjes', kruidenboter.",
+    "en": "Flower salad, 'capers', herb butter."
+   }
+  }
+ },
+ "chamomile": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Zacht, honingachtig.",
+    "en": "Soft, honey-like."
+   },
+   "cooking": {
+    "nl": "Bloemen drogen voor thee.",
+    "en": "Dry the flowers for tea."
+   },
+   "dishes": {
+    "nl": "Kamillethee, kamille-ijs, siroop.",
+    "en": "Chamomile tea, chamomile ice cream, syrup."
+   }
+  }
+ },
+ "lemongrass": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Fris citrusaroma.",
+    "en": "Fresh citrus flavour."
+   },
+   "cooking": {
+    "nl": "Kneuzen en meekoken, of fijn snijden.",
+    "en": "Bruise and simmer, or slice finely."
+   },
+   "dishes": {
+    "nl": "Tom yum, Thaise curry, citroengrasthee.",
+    "en": "Tom yum, Thai curry, lemongrass tea."
+   }
+  }
+ },
+ "lavender": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Bloemig en licht bitter.",
+    "en": "Floral and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Spaarzaam: bloemen in desserts, siroop of thee.",
+    "en": "Sparingly: flowers in desserts, syrup or tea."
+   },
+   "dishes": {
+    "nl": "Lavendelsiroop, lavendelkoekjes, herbes de Provence.",
+    "en": "Lavender syrup, lavender biscuits, herbes de Provence."
+   }
+  }
+ },
+ "garlic_chives": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild knoflookaroma.",
+    "en": "Mild garlic flavour."
+   },
+   "cooking": {
+    "nl": "Vers knippen, kort roerbakken.",
+    "en": "Snip fresh, quick stir-fry."
+   },
+   "dishes": {
+    "nl": "Dumplings, roerei, noedels.",
+    "en": "Dumplings, scrambled eggs, noodles."
+   }
+  }
+ },
+ "stevia": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zeer zoet met een licht dropachtige nasmaak.",
+    "en": "Very sweet with a slight liquorice aftertaste."
+   },
+   "cooking": {
+    "nl": "Blad vers of gedroogd als zoetmiddel.",
+    "en": "Fresh or dried leaves as a sweetener."
+   },
+   "dishes": {
+    "nl": "Thee, limonade, desserts.",
+    "en": "Tea, lemonade, desserts."
+   }
+  }
+ },
+ "calendula": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Licht kruidig en bitter.",
+    "en": "Slightly spicy and bitter."
+   },
+   "cooking": {
+    "nl": "Bloemblaadjes rauw als kleur en garnering.",
+    "en": "Petals raw for colour and garnish."
+   },
+   "dishes": {
+    "nl": "Bloemensalade, kruidenboter, rijst met goudsbloem.",
+    "en": "Flower salad, herb butter, calendula rice."
+   }
+  }
+ },
+ "artichoke": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fijn, nootachtig en licht bitter.",
+    "en": "Delicate, nutty and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Koken of stomen en blad voor blad eten; hartjes bakken.",
+    "en": "Boil or steam and eat leaf by leaf; fry the hearts."
+   },
+   "dishes": {
+    "nl": "Artisjok met vinaigrette, gevulde artisjok, artisjokdip.",
+    "en": "Artichoke with vinaigrette, stuffed artichoke, artichoke dip."
+   }
+  }
+ },
+ "jerusalem_artichoke": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en nootachtig, als artisjok.",
+    "en": "Sweet and nutty, like artichoke."
+   },
+   "cooking": {
+    "nl": "Koken, roosteren, pureren of rauw geschaafd.",
+    "en": "Boil, roast, purée or shave raw."
+   },
+   "dishes": {
+    "nl": "Aardpeersoep, geroosterde aardpeer, chips.",
+    "en": "Jerusalem artichoke soup, roasted, crisps."
+   }
+  }
+ },
+ "romanesco": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Mild en nootachtig, fijner dan bloemkool.",
+    "en": "Mild and nutty, finer than cauliflower."
+   },
+   "cooking": {
+    "nl": "Kort koken, stomen of roosteren.",
+    "en": "Boil briefly, steam or roast."
+   },
+   "dishes": {
+    "nl": "Geroosterde romanesco, pasta met romanesco, gratin.",
+    "en": "Roast romanesco, pasta with romanesco, gratin."
+   }
+  }
+ },
+ "pak_choi": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Mild, sappig en fris.",
+    "en": "Mild, juicy and fresh."
+   },
+   "cooking": {
+    "nl": "Kort roerbakken, stomen of grillen.",
+    "en": "Stir-fry quickly, steam or grill."
+   },
+   "dishes": {
+    "nl": "Paksoi met oestersaus, noedelsoep, roerbak.",
+    "en": "Pak choi with oyster sauce, noodle soup, stir-fry."
+   }
+  }
+ },
+ "pointed_cabbage": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Zoet en mals.",
+    "en": "Sweet and tender."
+   },
+   "cooking": {
+    "nl": "Rauw, kort roerbakken of stoven.",
+    "en": "Raw, quickly stir-fried or braised."
+   },
+   "dishes": {
+    "nl": "Spitskool met spek, koolsla, roerbak.",
+    "en": "Pointed cabbage with bacon, coleslaw, stir-fry."
+   }
+  }
+ },
+ "cavolo_nero": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Diep, kruidig en licht zoet.",
+    "en": "Deep, savoury and slightly sweet."
+   },
+   "cooking": {
+    "nl": "Stoven, in soep of als chips.",
+    "en": "Braise, in soup or as crisps."
+   },
+   "dishes": {
+    "nl": "Ribollita, pasta met palmkool, minestrone.",
+    "en": "Ribollita, pasta with cavolo nero, minestrone."
+   }
+  }
+ },
+ "turnip_greens": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en licht pittig.",
+    "en": "Fresh and slightly peppery."
+   },
+   "cooking": {
+    "nl": "Rauw fijngesneden of kort gestoofd.",
+    "en": "Raw and finely chopped, or briefly braised."
+   },
+   "dishes": {
+    "nl": "Raapstelenstamppot, salade, soep.",
+    "en": "Turnip greens stamppot, salad, soup."
+   }
+  }
+ },
+ "romaine": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Knapperig en fris, licht zoet.",
+    "en": "Crunchy and fresh, slightly sweet."
+   },
+   "cooking": {
+    "nl": "Rauw, of in de lengte gegrild.",
+    "en": "Raw, or grilled lengthwise."
+   },
+   "dishes": {
+    "nl": "Caesarsalade, gegrilde bindsla, wraps.",
+    "en": "Caesar salad, grilled romaine, wraps."
+   }
+  }
+ },
+ "daikon": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild pittig en sappig.",
+    "en": "Mildly peppery and juicy."
+   },
+   "cooking": {
+    "nl": "Rauw geraspt, inleggen of stoven.",
+    "en": "Grated raw, pickled or braised."
+   },
+   "dishes": {
+    "nl": "Ingelegde rammenas, salade, miso-soep.",
+    "en": "Pickled daikon, salad, miso soup."
+   }
+  }
+ },
+ "hamburg_parsley": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zoet, met een peterselie- en selderijaroma.",
+    "en": "Sweet, with a parsley-celery flavour."
+   },
+   "cooking": {
+    "nl": "Koken, roosteren, pureren of in soep.",
+    "en": "Boil, roast, purée or in soup."
+   },
+   "dishes": {
+    "nl": "Wortelpeterseliesoep, geroosterde wortels, puree.",
+    "en": "Parsley root soup, roast roots, mash."
+   }
+  }
+ },
+ "marrowfat_pea": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Vol, bloemig en nootachtig.",
+    "en": "Full, floury and nutty."
+   },
+   "cooking": {
+    "nl": "Drogen, weken en lang koken.",
+    "en": "Dry, soak and simmer long."
+   },
+   "dishes": {
+    "nl": "Kapucijners met spek en zuur, soep, stoofpot.",
+    "en": "Marrowfat peas with bacon and pickles, soup, stew."
+   }
+  }
+ },
+ "watermelon": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Zeer sappig, zoet en verfrissend.",
+    "en": "Very juicy, sweet and refreshing."
+   },
+   "cooking": {
+    "nl": "Vers, in salades of als sap.",
+    "en": "Fresh, in salads or as juice."
+   },
+   "dishes": {
+    "nl": "Watermeloen met feta en munt, sorbet, smoothie.",
+    "en": "Watermelon with feta and mint, sorbet, smoothie."
+   }
+  }
+ },
+ "mizuna": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild pittig en fris.",
+    "en": "Mildly peppery and fresh."
+   },
+   "cooking": {
+    "nl": "Rauw in salade of kort slinken.",
+    "en": "Raw in salads or briefly wilted."
+   },
+   "dishes": {
+    "nl": "Gemengde salade, noedelsoep, roerbak.",
+    "en": "Mixed salad, noodle soup, stir-fry."
+   }
+  }
+ },
+ "horseradish": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Zeer scherp en prikkelend.",
+    "en": "Very hot and pungent."
+   },
+   "cooking": {
+    "nl": "Rauw geraspt, kort voor het serveren.",
+    "en": "Grated raw, just before serving."
+   },
+   "dishes": {
+    "nl": "Mierikswortelsaus bij rosbief, bij gerookte vis, in mayonaise.",
+    "en": "Horseradish sauce with roast beef, with smoked fish, in mayo."
+   }
+  }
+ },
+ "oca": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris en licht zuur, wordt zoeter na drogen in de zon.",
+    "en": "Fresh and slightly sour, sweeter after sun-drying."
+   },
+   "cooking": {
+    "nl": "Rauw, koken, roosteren of bakken.",
+    "en": "Raw, boiled, roasted or fried."
+   },
+   "dishes": {
+    "nl": "Geroosterde oca, salade, gebakken oca.",
+    "en": "Roast oca, salad, fried oca."
+   }
+  }
+ },
+ "radicchio": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Bitter en knapperig.",
+    "en": "Bitter and crunchy."
+   },
+   "cooking": {
+    "nl": "Rauw in salade, grillen of in risotto.",
+    "en": "Raw in salads, grilled or in risotto."
+   },
+   "dishes": {
+    "nl": "Radicchiorisotto, gegrilde radicchio, salade met peer.",
+    "en": "Radicchio risotto, grilled radicchio, salad with pear."
+   }
+  }
+ },
+ "nz_spinach": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Mild, als spinazie.",
+    "en": "Mild, like spinach."
+   },
+   "cooking": {
+    "nl": "Kort blancheren of stoven.",
+    "en": "Blanch or braise briefly."
+   },
+   "dishes": {
+    "nl": "Als spinazie, in quiche, soep.",
+    "en": "Like spinach, in quiche, soup."
+   }
+  }
+ },
+ "red_onion": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Zoeter en milder dan gele ui.",
+    "en": "Sweeter and milder than yellow onion."
+   },
+   "cooking": {
+    "nl": "Rauw in salade, inleggen of roosteren.",
+    "en": "Raw in salads, pickled or roasted."
+   },
+   "dishes": {
+    "nl": "Ingelegde rode ui, salsa, geroosterde uien.",
+    "en": "Pickled red onions, salsa, roast onions."
+   }
+  }
+ },
+ "salad_burnet": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Fris komkommeraroma.",
+    "en": "Fresh cucumber flavour."
+   },
+   "cooking": {
+    "nl": "Jonge blaadjes rauw.",
+    "en": "Young leaves raw."
+   },
+   "dishes": {
+    "nl": "Salade, kruidenboter, groene saus.",
+    "en": "Salad, herb butter, green sauce."
+   }
+  }
+ },
+ "hyssop": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kruidig, muntachtig en licht bitter.",
+    "en": "Spicy, minty and slightly bitter."
+   },
+   "cooking": {
+    "nl": "Spaarzaam vers of gedroogd.",
+    "en": "Sparingly, fresh or dried."
+   },
+   "dishes": {
+    "nl": "Peulvruchtenstoofpot, thee, bij vette gerechten.",
+    "en": "Pulse stews, tea, with rich dishes."
+   }
+  }
+ },
+ "watercress": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Pittig en peperig.",
+    "en": "Peppery and pungent."
+   },
+   "cooking": {
+    "nl": "Rauw of in soep.",
+    "en": "Raw or in soup."
+   },
+   "dishes": {
+    "nl": "Waterkerssoep, salade, op brood.",
+    "en": "Watercress soup, salad, on sandwiches."
+   }
+  }
+ },
+ "shiso": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Fris, munt- en anijsachtig.",
+    "en": "Fresh, minty and anise-like."
+   },
+   "cooking": {
+    "nl": "Vers bij sushi, salades en tempura.",
+    "en": "Fresh with sushi, salads and tempura."
+   },
+   "dishes": {
+    "nl": "Sushi, tempura van shisoblad, salade.",
+    "en": "Sushi, shiso leaf tempura, salad."
+   }
+  }
+ },
+ "lemon_verbena": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "taste": {
+    "nl": "Intens citroenaroma.",
+    "en": "Intense lemon flavour."
+   },
+   "cooking": {
+    "nl": "Vers of gedroogd voor thee en desserts.",
+    "en": "Fresh or dried for tea and desserts."
+   },
+   "dishes": {
+    "nl": "Verveinethee, panna cotta, siroop.",
+    "en": "Verbena tea, panna cotta, syrup."
+   }
+  }
+ },
+ "curry_plant": {
+  "water_l_m2_week": 10,
+  "tips": {
+   "taste": {
+    "nl": "Kerriegeur, maar bitter: niet echt eetbaar.",
+    "en": "Curry scent, but bitter: not really edible."
+   },
+   "cooking": {
+    "nl": "Hooguit een takje laten meetrekken en verwijderen.",
+    "en": "At most simmer a sprig and remove it."
+   },
+   "dishes": {
+    "nl": "Rijst of soep met een takje voor aroma.",
+    "en": "Rice or soup with a sprig for aroma."
+   }
+  }
+ },
+ "wild_garlic": {
+  "water_l_m2_week": 25,
+  "tips": {
+   "taste": {
+    "nl": "Knoflookachtig, fris en mild.",
+    "en": "Garlicky, fresh and mild."
+   },
+   "cooking": {
+    "nl": "Vers, niet lang koken.",
+    "en": "Fresh, do not cook long."
+   },
+   "dishes": {
+    "nl": "Daslookpesto, daslooksoep, kruidenboter.",
+    "en": "Wild garlic pesto, wild garlic soup, herb butter."
+   }
+  }
+ }
+}

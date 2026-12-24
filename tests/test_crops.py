@@ -130,3 +130,14 @@ def test_find_variety(db: CropDatabase, name: str, expected: str | None) -> None
     """Varieties are found by their bare name, full name or alias."""
     variety = db.find_variety(name)
     assert (variety.id if variety else None) == expected
+
+
+def test_every_crop_has_kitchen_info_and_water_amount(db: CropDatabase) -> None:
+    """Each crop has taste, cooking and dishes (NL + EN) and a water amount."""
+    for crop in db.crops:
+        assert {"taste", "cooking", "dishes"} <= set(crop.tips), crop.id
+        for tip in crop.tips.values():
+            assert tip["nl"] and tip["en"], crop.id
+        assert isinstance(crop.water_l_m2_week, int) and crop.water_l_m2_week > 0, crop.id
+    for variety in db.varieties:
+        assert variety.details["water_l_m2_week"] > 0, variety.id
