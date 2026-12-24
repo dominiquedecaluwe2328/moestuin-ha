@@ -370,6 +370,8 @@ def crop_details(crop: Crop) -> dict[str, Any]:
         "spacing_cm": crop.spacing_cm,
         "days_to_harvest": crop.days_to_harvest,
         "water_l_m2_week": crop.water_l_m2_week,
+        "germination_min_c": crop.germination_min_c,
+        "row_spacing_cm": crop.row_spacing_cm,
         "tips": {key: dict(value) for key, value in crop.tips.items()},
         **{action: list(crop.months(action)) for action in ACTIONS},
     }
