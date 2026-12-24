@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix } from './common.mjs';
+shadowGround();
+view([0, 1.15, 2.1], [0, .1, 0]);
+function berry(R, H, col1, col2, x, z, ry) {
+  const prof = t => [R * Math.pow(Math.sin(Math.PI * Math.min(.995, .03 + Math.pow(t, .7) * .97)), .8), t * H];
+  const m = lathe(prof, (t, a) => mix(col2, col1, Math.min(1, .3 + t * 1.2 + (fbm(a * 3, t * 8) - .5) * .4)).lerp(c('#f6eed0'), t > .94 ? .5 : 0),
+    { mat: { roughness: .3, clearcoat: .9, clearcoatRoughness: .2 } });
+  const g = new THREE.Group(); g.add(m);
+  const N = 120, seeds = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), new THREE.MeshStandardMaterial({ color: '#d9b452', roughness: .5 }), N);
+  const mt = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i = 0; i < N; i++) { const t = .06 + .84 * rnd(), a = rnd() * 6.28, [rr, y] = prof(t);
+    mt.compose(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr), q, new THREE.Vector3(.0038, .0055, .0038)); seeds.setMatrixAt(i, mt); }
+  g.add(seeds);
+  for (let k = 0; k < 9; k++) { const s = leaf({ L: R * .8, Wd: R * .18, elev: .15, curl: .7, cup: .2, ruf: 0, freq: 1, base: '#7aa244', mid: '#4f8228', edge: '#3d6c20', az: k / 9 * 6.28, shape: 'lance', ground: false, nu: 8, nv: 16 }); s.position.y = H * .97; g.add(s); }
+  g.add(tube([[0, H * .97, 0], [0, H + .05, 0], [0, H + .1, .03]], .007, '#5d8a34'));
+  g.rotation.set(0, ry, Math.PI / 2 - .12); g.position.set(x, R * .92, z); scene.add(g);
+}
+berry(.13, .28, '#d3202a', '#b8141e', -.12, .12, .3);
+berry(.12, .26, '#de2c34', '#c0161e', .2, .2, -.5);
+berry(.1, .22, '#f0d0a0', '#e89a78', .42, -.08, .4);
+function trifoliate(x, z, az, s) {
+  const g = new THREE.Group();
+  g.add(tube([[0, 0, 0], [0, .05 * s, -.03], [0, .08 * s, -.06]], .006, '#6b8f3a', { hairs: 80 }));
+  [-1, 0, 1].forEach(k => { const lf = leaf({ L: .3 * s, Wd: .13 * s, elev: .12, curl: .25, cup: .12, ruf: .003, freq: 10, base: '#78a248', mid: '#3e7126', edge: '#2f5a1c', az: Math.PI + k * .95, shape: 'round', teeth: 14, depth: .12, ground: false, nu: 26, nv: 44, veinAmt: .12, ribAmt: .3 }); lf.position.set(0, .08 * s, -.06); g.add(lf); });
+  g.position.set(x, 0, z); g.rotation.y = az; scene.add(g);
+}
+trifoliate(-.35, -.25, -.4, 1); trifoliate(.15, -.35, .2, 1.05); trifoliate(.6, -.2, .7, .9);
+const fl = new THREE.Group();
+for (let k = 0; k < 5; k++) { const p = leaf({ L: .065, Wd: .04, elev: .2, curl: .2, cup: .25, ruf: 0, freq: 1, base: '#ffffff', mid: '#fbfbf4', edge: '#f0eee2', az: k * 1.256, shape: 'round', ground: false, nu: 10, nv: 14, ribAmt: 0 }); fl.add(p); }
+const ctr = new THREE.Mesh(new THREE.SphereGeometry(.022, 16, 10), new THREE.MeshStandardMaterial({ color: '#e8c030', roughness: .7 })); ctr.scale.y = .5; fl.add(ctr);
+fl.position.set(-.55, .1, .1); fl.rotation.x = .7; scene.add(fl);
+scene.add(tube([[-.5, 0, -.15], [-.54, .08, -.02], [-.55, .1, .1]], .005, '#6b8f3a'));
+finish();</script></body></html>

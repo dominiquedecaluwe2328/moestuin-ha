@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, .75, 2.0], [0, .15, 0]);
+function onion(x, z, s, rot) {
+  const g = new THREE.Group(); const R = .15 * s;
+  const P = [[.04, 0], [.42, .06], [.72, .17], [.93, .33], [1.0, .5], [.98, .66], [.88, .84], [.68, 1.02], [.42, 1.18], [.2, 1.3], [.08, 1.38], [.06, 1.5], [.045, 1.68], [.02, 1.78]];
+  const prof = smoothProfile(P, R);
+  const b = lathe(prof, (t, a) => mix('#a4602a', '#c88a46', fbm(a * 6, t * 3)).lerp(c('#e6c08a'), (fbm(a * 30, t * 1.5) - .4) * .5).lerp(c('#8e5426'), Math.pow(Math.max(0, Math.sin(a * 23 + t * 2)), 80) * .3).lerp(c('#e6d0a8'), t > .78 ? Math.min(1, (t - .78) * 5) * .6 : 0),
+    { deform: (t, a) => 1 + .004 * (fbm(a * 5, t * 4) - .5), mat: { roughness: .55, clearcoat: .2, clearcoatRoughness: .5, sheen: .4, sheenColor: new THREE.Color('#ffe8c0') } });
+  g.add(b);
+  for (let k = 0; k < 26; k++) { const a = rnd() * 6.28, l = .03 + rnd() * .04; g.add(tube([[Math.cos(a) * .005, .012, Math.sin(a) * .005], [Math.cos(a) * l * .5, .002, Math.sin(a) * l * .5], [Math.cos(a) * l, .004 + rnd() * .01, Math.sin(a) * l]], .0012, '#d4c4a0')); }
+  g.position.set(x, 0, z); g.rotation.set(rot[0], rot[1], rot[2]); scene.add(g); contact(x + .04, z + R * .25, R * 1.5, R * 1.1, .8);
+}
+onion(-.2, -.02, 1, [0, 0, .05]); onion(.2, -.08, .9, [0, 1, -.07]); onion(.02, .22, .72, [0, 2, .12]);
+finish();</script></body></html>

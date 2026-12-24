@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, .8, 2.1], [0, .16, 0]);
+function pepper(x, z, R, H, col1, col2, rot) {
+  const P = [[.05, 0], [.45, .02], [.75, .08], [.92, .22], [1.0, .42], [1.0, .62], [.96, .78], [.82, .9], [.5, .95], [.22, .9], [.08, .88]];
+  const prof = smoothProfile(P.map(([r, y]) => [r, y * H / R]), R);
+  const m = lathe(prof, (t, a) => mix(col2, col1, .55 + .3 * Math.cos(a * 4) + (fbm(a * 3, t * 5) - .5) * .3),
+    { na: 120, nt: 100, deform: (t, a) => 1 - .14 * Math.pow(Math.abs(Math.sin(a * 2)), 2.5) * (t < .3 ? 1.3 - t : .55 + .4 * t) - (t < .12 ? .25 * Math.pow(Math.abs(Math.sin(a * 2)), .8) * (1 - t / .12) : 0), mat: { roughness: .2, clearcoat: 1, clearcoatRoughness: .08 } });
+  const g = new THREE.Group(); g.add(m);
+  g.add(tube([[0, H * .86, 0], [.0, H * .98, 0], [.02, H + .04, .01], [.05, H + .08, .02]], .014, '#4f7a2a', { r1: .01 }));
+  for (let k = 0; k < 5; k++) { const s2 = leaf({ L: .045, Wd: .02, elev: .1, curl: .6, cup: .2, ruf: 0, freq: 1, base: '#5a8a30', mid: '#4a7a28', edge: '#3a6420', az: k * 1.256, shape: 'lance', ground: false, nu: 6, nv: 10 }); s2.position.y = H * .88; g.add(s2); }
+  g.position.set(x, 0, z); g.rotation.set(...rot); scene.add(g); contact(x, z + R * .2, R * 1.3, R * 1.0, .7);
+}
+pepper(-.22, 0, .15, .26, '#d8261c', '#a8140e', [0, .3, .04]);
+pepper(.16, -.05, .14, .25, '#f4c418', '#e0a010', [0, 1.2, -.05]);
+pepper(-.02, .26, .12, .21, '#4a8a2a', '#2e6a1c', [0, 2.2, 0]);
+finish();</script></body></html>

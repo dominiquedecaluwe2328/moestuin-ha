@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, rnd, c, finish, fbm, sun, shadowGround, view, lathe, tube, mix, contact, smoothProfile } from './common.mjs';
+shadowGround();
+view([0, 1.0, 2.1], [0, .06, 0]);
+function leek(x, z, ry, s) {
+  const g = new THREE.Group(); const R = .045 * s, Ls = .5 * s;
+  const shaft = lathe(t => [R * (1 + .1 * t) * (t < .04 ? .8 + t * 5 : 1), t * Ls], (t, a) => mix('#f4f2e6', '#e8ecd0', t * 1.4).lerp(c('#9cbf6a'), Math.max(0, (t - .6) / .4) * .9).lerp(c('#ddd8c8'), Math.pow(Math.max(0, Math.cos(a * 18)), 30) * .2),
+    { mat: { roughness: .4, clearcoat: .4 } });
+  shaft.rotation.z = -Math.PI / 2; g.add(shaft);
+  for (let k = 0; k < 22; k++) { const a = rnd() * 6.28, l = .03 + rnd() * .04; g.add(tube([[0, Math.cos(a) * R * .5, Math.sin(a) * R * .5], [-l * .5, Math.cos(a) * (R * .5 + l * .4), Math.sin(a) * (R * .5 + l * .4)], [-l, Math.cos(a) * (R * .3 + l * .7), Math.sin(a) * (R * .3 + l * .7)]], .0012, '#e6dcc4')); }
+  for (let k = 0; k < 6; k++) { const lf = leaf({ L: .55 * s * (.8 + rnd() * .3), Wd: .045 * s, elev: .05 + k * .02, curl: .15 + rnd() * .25, cup: .9, ruf: 0, freq: 1, base: '#8fb05a', mid: '#4e7a3a', edge: '#3a6034', az: Math.PI / 2 + (k - 2.5) * .12, shape: 'lance', ground: false, nu: 12, nv: 40, rough: .45, ribAmt: .2 });
+    lf.position.set(Ls * .98, 0, 0); lf.rotation.z += (k - 2.5) * .25; g.add(lf); }
+  g.position.set(x, R * 1.0, z); g.rotation.y = ry; scene.add(g); contact(x + Ls * .5, z, Ls * .6, R * 2, .5);
+}
+leek(-.55, -.02, .06, 1.1); leek(-.5, .14, -.08, 1);
+finish();</script></body></html>

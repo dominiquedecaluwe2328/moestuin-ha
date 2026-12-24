@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<script type="module">
+import { THREE, scene, cam, leaf, addSoil, rnd, c, finish } from './common.mjs';
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: .35 }));
+gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
+const plant = new THREE.Group(); scene.add(plant);
+const rings = [
+  { n: 9, L: .66, Wd: .3, elev: .45, curl: .9, cup: .2, ruf: .02, freq: 17, base: '#d6e6a4', mid: '#7fb246', edge: '#3c7424', r0: .06 },
+  { n: 8, L: .52, Wd: .27, elev: .85, curl: 1.0, cup: .3, ruf: .018, freq: 16, base: '#deebb0', mid: '#8fbf50', edge: '#4a8a2c', r0: .05 },
+  { n: 7, L: .42, Wd: .25, elev: 1.25, curl: .9, cup: .45, ruf: .015, freq: 15, base: '#e6f0bc', mid: '#a4cd60', edge: '#5f9f36', r0: .04 },
+  { n: 6, L: .32, Wd: .22, elev: 1.6, curl: .7, cup: .6, ruf: .012, freq: 14, base: '#eff5c6', mid: '#bddb78', edge: '#83b94a', r0: .03 },
+  { n: 5, L: .24, Wd: .19, elev: 1.95, curl: .5, cup: .75, ruf: .008, freq: 12, base: '#f4f8cf', mid: '#d2e78e', edge: '#a4cd60', r0: .02 },
+];
+rings.forEach((r, ri) => {
+  for (let k = 0; k < r.n; k++) {
+    const az = (k + ri * .5 + rnd() * .3) / r.n * Math.PI * 2;
+    const s = .9 + rnd() * .2;
+    plant.add(leaf({ ...r, L: r.L * s, Wd: r.Wd * (.9 + rnd() * .2), elev: r.elev + (rnd() - .5) * .15, az, veinAmt: .18 }));
+  }
+});
+plant.rotation.y = .3;
+finish();
+</script></body></html>
