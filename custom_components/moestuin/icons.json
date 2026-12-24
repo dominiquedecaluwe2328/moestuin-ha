@@ -35,6 +35,9 @@
     },
     "review_plant": {
       "service": "mdi:star-check-outline"
+    },
+    "setup_garden": {
+      "service": "mdi:auto-fix"
     }
   }
 }
