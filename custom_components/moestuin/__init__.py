@@ -393,6 +393,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
         year_plans=year_plans,
     )
     # The integration also works without weather, so don't block setup on it.
+    entry.async_on_unload(weather.async_refresh_when_available())
     await weather.async_refresh()
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
