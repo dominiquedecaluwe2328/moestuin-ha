@@ -155,6 +155,8 @@ const I18N = {
     harvest: "Oogsten",
     frost: "Kans op nachtvorst",
     frost_plants: "Dek af",
+    cold: "Koude nacht",
+    cold_plants: "Te koud voor",
     water: "Droog en warm: geef water",
     no_warnings: "Alles in orde in de tuin",
     tip: "Tip van de dag",
@@ -326,6 +328,8 @@ const I18N = {
     harvest: "Harvest",
     frost: "Night frost possible",
     frost_plants: "Cover",
+    cold: "Cold night",
+    cold_plants: "Too cold for",
     water: "Dry and warm: water your garden",
     no_warnings: "All is well in the garden",
     tip: "Tip of the day",
@@ -780,8 +784,10 @@ class MoestuinCard extends HTMLElement {
     const warnings = [];
     if (frost?.state === "on") {
       const plants = frost.attributes.plants_at_risk || [];
-      warnings.push(`<div class="alert cold"><span class="a-icon">❄️</span>
-        <div><b>${esc(t.frost)} (${round(frost.attributes.lowest_temperature)}°)</b>${plants.length ? `<div>${esc(t.frost_plants)}: ${esc(plants.join(", "))}</div>` : ""}</div></div>`);
+      // Older versions had no "frost" attribute: treat those as frost.
+      const real = frost.attributes.frost !== false;
+      warnings.push(`<div class="alert cold"><span class="a-icon">${real ? "❄️" : "🌡️"}</span>
+        <div><b>${esc(real ? t.frost : t.cold)} (${round(frost.attributes.lowest_temperature)}°)</b>${plants.length ? `<div>${esc(real ? t.frost_plants : t.cold_plants)}: ${esc(plants.join(", "))}</div>` : ""}</div></div>`);
     }
     if (water?.state === "on") {
       const beds = water.attributes.beds || [];

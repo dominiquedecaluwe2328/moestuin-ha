@@ -331,8 +331,9 @@ class PestsSensor(MoestuinEntity, SensorEntity):
         self.async_write_ha_state()
 
     def _active(self) -> list[dict[str, Any]]:
-        crops = {p.crop_id: p.name for p in self.data.garden.growing if p.crop_id}
-        return self.data.pests.active(dt_util.now().month, crops, self.data.language)
+        today = dt_util.now().date()
+        crops = {p.crop_id: p.name for p in self.data.garden.outside(today) if p.crop_id}
+        return self.data.pests.active(today.month, crops, self.data.language)
 
     @property
     def native_value(self) -> int:

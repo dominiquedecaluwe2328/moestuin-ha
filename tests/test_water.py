@@ -3,6 +3,7 @@
 from datetime import date
 
 from freezegun.api import FrozenDateTimeFactory
+import pytest
 
 from homeassistant.core import HomeAssistant, ServiceCall
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
@@ -17,6 +18,7 @@ def _bed(hass: HomeAssistant, name: str) -> dict:
     return next(b for b in hass.states.get(GARDEN).attributes["beds"] if b["name"] == name)
 
 
+@pytest.mark.parametrize("forecast", [{"forecast": []}])
 async def test_water_per_bed(hass: HomeAssistant, entry, freezer: FrozenDateTimeFactory) -> None:
     """Beds need water after dry days; a moisture sensor wins; a valve opens and closes."""
     freezer.move_to("2027-06-10 12:00:00+02:00")

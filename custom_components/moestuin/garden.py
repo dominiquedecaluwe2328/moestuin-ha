@@ -14,7 +14,9 @@ from homeassistant.helpers.storage import Store
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
+    ACTION_SOW_OUTDOORS,
     ACTIONS,
+    DEFAULT_OUTDOOR_MONTHS,
     DOMAIN,
     FERTILIZE_FIRST_MONTH,
     FERTILIZE_INTERVAL_DAYS,
@@ -27,6 +29,7 @@ from .const import (
     LOG_PROBLEM,
     LOG_PHOTO,
     LOG_WATER,
+    RECENT_START_DAYS,
     ROTATION_FAMILIES,
     ROTATION_YEARS,
 )
@@ -198,6 +201,40 @@ class GardenPlant:
             upcoming = fertilize_season(upcoming + timedelta(days=interval))
         return dates
 
+    def outdoor_months(self) -> set[int]:
+        """Return the months in which this plant is normally outside in the garden.
+
+        That is from the first month it is sown outdoors or planted out, up to and
+        including the last harvest month. Empty when the plant has no calendar.
+        """
+        return outdoor_months(
+            self.details.get(ACTION_SOW_OUTDOORS) or [],
+            self.details.get(ACTION_PLANT_OUT) or [],
+            self.details.get(ACTION_HARVEST) or [],
+        )
+
+    def in_season(self, day: date) -> bool:
+        """Return True when this plant is outside in the garden on the given day.
+
+        A diary entry (sown outdoors, planted out, set out) in the last weeks counts
+        too, so a plant put out early still gets its frost warning. The automatic
+        first entry made when a plant is added to the list does not count: adding
+        basil to the list in December does not mean it stands outside.
+        """
+        if self.harvested:
+            return False
+        started = [
+            date.fromisoformat(item["date"])
+            for item in self.log
+            if item["action"] in IN_GROUND_ACTIONS and item.get("id") != "start"
+        ]
+        if any(start <= day and (day - start).days <= RECENT_START_DAYS for start in started):
+            return True
+        if not any(self.details.get(action) for action in ACTIONS):
+            # No calendar known (added by hand): assume the usual growing season.
+            return day.month in DEFAULT_OUTDOOR_MONTHS
+        return day.month in self.outdoor_months()
+
     @property
     def min_temp_c(self) -> float | None:
         """Return the lowest temperature this plant tolerates."""
@@ -284,6 +321,30 @@ def _iso(day: date | None) -> str | None:
     return day.isoformat() if day else None
 
 
+def outdoor_months(sow_outdoors: list[int], plant_out: list[int], harvest: list[int]) -> set[int]:
+    """Return the months a crop stands outside: from sowing/planting out up to the last harvest.
+
+    Works across the turn of the year (garlic planted in October, harvested in July).
+    A crop that is never sown outdoors or planted out (sprouts such as alfalfa) is
+    never outside.
+    """
+    starts = {int(m) for m in [*sow_outdoors, *plant_out] if 1 <= int(m) <= 12}
+    if not starts:
+        return set()
+    harvests = {int(m) for m in harvest if 1 <= int(m) <= 12}
+    months = set(harvests)
+    for start in starts:
+        month = start
+        # Walk forward to the first harvest month, then through the harvest months.
+        for _ in range(12):
+            months.add(month)
+            nxt = month % 12 + 1
+            if month in harvests and nxt not in harvests:
+                break
+            month = nxt
+    return months
+
+
 def fertilize_season(day: date) -> date:
     """Move a feeding date into the feeding season (April - September)."""
     if day.month < FERTILIZE_FIRST_MONTH:
@@ -353,6 +414,9 @@ class Garden:
             if crops and plant.crop_id and (crop := crops.get(plant.crop_id)):
                 plant.kind = plant.kind or crop.kind
                 plant.family = plant.family or crop.family
+                if plant.source == "database":
+                    # Keep the calendar and needs in step with the built-in list.
+                    plant.details = {**plant.details, **crop_details(crop)}
             plant.ensure_log()
             self._plants[plant.uid] = plant
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
@@ -371,6 +435,10 @@ class Garden:
     def growing(self) -> list[GardenPlant]:
         """Return the plants that are not harvested yet."""
         return [plant for plant in self._plants.values() if not plant.harvested]
+
+    def outside(self, day: date) -> list[GardenPlant]:
+        """Return the plants that are outside in the garden on this day (in season)."""
+        return [plant for plant in self._plants.values() if plant.in_season(day)]
 
     def get(self, uid: str) -> GardenPlant | None:
         """Return one plant."""
