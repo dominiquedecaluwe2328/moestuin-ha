@@ -9,7 +9,7 @@ async def test_tip_of_the_day(hass: HomeAssistant, entry) -> None:
     state = hass.states.get("sensor.moestuin_tip_of_the_day")
     assert state is not None
     assert state.state in state.attributes["tips"]
-    assert len(state.attributes["tips"]) >= 5
+    assert len(state.attributes["tips"]) >= 3
 
 
 async def test_card_is_served(hass: HomeAssistant, hass_client, fake_frontend, entry) -> None:

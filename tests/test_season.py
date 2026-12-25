@@ -1,6 +1,6 @@
 """Tests for the season review and the weather for garden tasks."""
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
@@ -11,9 +11,13 @@ from homeassistant.util import dt as dt_util
 
 from custom_components.moestuin.const import DOMAIN
 from custom_components.moestuin.coordinator import ForecastDay, GardenWeather
+from custom_components.moestuin.crops import CropDatabase
+from custom_components.moestuin.garden import Bed, Garden, GardenPlant
 from custom_components.moestuin.notifications import build_messages
 from custom_components.moestuin.task_weather import best_days
+from custom_components.moestuin.water import bed_water_status
 
+CROPS = CropDatabase.load()
 GARDEN = "sensor.moestuin_my_garden"
 
 
@@ -84,6 +88,79 @@ def test_best_days_none_when_too_cold_or_wet() -> None:
 
 
 async def test_weather_sensor_has_best_days(hass: HomeAssistant, entry) -> None:
-    """The weather sensor carries the best days for the card."""
-    attrs = hass.states.get("sensor.moestuin_weather_today").attributes
-    assert [t["task"] for t in attrs["best_days"]] == ["sow", "fertilize", "water"]
+    """The weather sensor carries the best days for the card, for what is in the garden."""
+    def shown() -> list[str]:
+        return [t["task"] for t in hass.states.get("sensor.moestuin_weather_today").attributes["best_days"]]
+
+    # Nothing in the garden yet: nothing to feed or water.
+    assert shown() == ["sow"]
+    await hass.services.async_call(DOMAIN, "add_plant", {"crop": "tomaat"}, blocking=True)
+    await hass.services.async_call(
+        DOMAIN, "log_action", {"plant": "Tomaat", "action": "plant_out", "date": "2027-05-01"}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert shown() == ["sow", "fertilize", "water"]
+
+
+def _plant(crop: str, bed: str | None = None, **log: date) -> GardenPlant:
+    plant = GardenPlant.from_crop(CROPS.get(crop), "nl")
+    plant.uid = crop
+    plant.bed_id = bed
+    for action, day in log.items():
+        plant.add_log(action, day)
+    return plant
+
+
+def _garden(hass: HomeAssistant, *plants: GardenPlant, beds: tuple[Bed, ...] = ()) -> Garden:
+    garden = Garden(hass)
+    garden._plants = {plant.uid: plant for plant in plants}
+    garden._beds = {bed.id: bed for bed in beds}
+    return garden
+
+
+def _mild(start: date) -> GardenWeather:
+    """Dry and mild all week: without a season, everything would be fine today."""
+    return GardenWeather("sunny", 15, [ForecastDay(start + timedelta(days=i), "sunny", 15, 6, 0, None) for i in range(6)])
+
+
+def _tasks(day: date, garden: Garden | None) -> list[str]:
+    return [t["task"] for t in best_days(_mild(day), garden, day)]
+
+
+async def test_no_advice_out_of_season(hass: HomeAssistant) -> None:
+    """At the end of December there is nothing to sow, feed or water, however mild it is."""
+    garden = _garden(
+        hass,
+        _plant("strawberry", "a", plant_out=date(2026, 4, 10)), _plant("kale", "a", plant_out=date(2026, 6, 10)), _plant("tomato"),
+        beds=(Bed(id="a", name="A", last_watered="2026-10-01"),),
+    )
+    for day in (date(2026, 11, 15), date(2026, 12, 25), date(2027, 1, 20), date(2027, 2, 10)):
+        assert _tasks(day, garden) == []
+        assert _tasks(day, None) == []
+        assert not bed_water_status(None, garden, garden.beds[0], _mild(day), day)["needs"]
+    assert _tasks(date(2027, 5, 20), garden) == ["sow", "fertilize", "water"]
+
+
+async def test_own_plant_extends_sowing_season(hass: HomeAssistant) -> None:
+    """Garlic goes in the ground in October, so then there is a planting day for whoever grows it."""
+    day = date(2026, 10, 10)
+    assert "sow" not in _tasks(day, _garden(hass, _plant("tomato")))
+    assert "sow" in _tasks(day, _garden(hass, _plant("garlic")))
+    assert "sow" not in _tasks(day, _garden(hass, _plant("garlic", set_out=date(2026, 10, 2))))
+
+
+async def test_feeding_waits_for_the_first_plant_that_is_due(hass: HomeAssistant) -> None:
+    """The best feeding day is never before a plant needs it."""
+    garden = _garden(hass, _plant("tomato", plant_out=date(2027, 5, 20)))
+    assert "fertilize" not in _tasks(date(2027, 5, 24), garden)
+    feed = {t["task"]: t for t in best_days(_mild(date(2027, 5, 31)), garden, date(2027, 5, 31))}["fertilize"]
+    assert feed["date"] == "2027-06-03"
+
+
+def test_missed_feed_moves_to_spring() -> None:
+    """A feed that was missed is overdue in September, but not advised in winter."""
+    plant = _plant("strawberry", plant_out=date(2026, 5, 1))
+    assert plant.next_fertilize(date(2026, 9, 20)) == date(2026, 5, 29)
+    assert plant.next_fertilize(date(2026, 10, 2)) == date(2027, 4, 1)
+    assert plant.next_fertilize(date(2026, 12, 25)) == date(2027, 4, 1)
+    assert plant.next_fertilize(date(2027, 2, 1)) == date(2027, 4, 1)

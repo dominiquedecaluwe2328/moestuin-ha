@@ -10,6 +10,7 @@ import uuid
 
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
 
 from .const import (
     ACTION_HARVEST,
@@ -178,15 +179,22 @@ class GardenPlant:
         """Return when this plant was last fed."""
         return self._last([LOG_FERTILIZE])
 
-    def next_fertilize(self) -> date | None:
-        """Return when this plant should be fed next (may be in the past)."""
+    def next_fertilize(self, today: date | None = None) -> date | None:
+        """Return when this plant should be fed next.
+
+        May be in the past, but only during the feeding season: a feed that was missed
+        in September is not advised in December, but moves to April.
+        """
         interval = self.fertilize_interval
         if self.harvested or interval is None:
             return None
         base = self.last_fertilized or self._first(IN_GROUND_ACTIONS)
         if base is None:
             return None  # not in the ground yet
-        return fertilize_season(base + timedelta(days=interval))
+        today = today or dt_util.now().date()
+        due = fertilize_season(base + timedelta(days=interval))
+        season = fertilize_season(today)
+        return due if season == today else max(due, season)
 
     def fertilize_dates(self, until: date) -> list[date]:
         """Return the planned feeding dates from the next one up to a date."""

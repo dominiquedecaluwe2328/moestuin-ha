@@ -352,7 +352,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         feed = [
             plant.name
             for plant in garden.outside(today)
-            if plant.uid not in not_outside and (due := plant.next_fertilize()) and due <= until
+            if plant.uid not in not_outside and (due := plant.next_fertilize(today)) and due <= until
         ]
     if feed and (hold := _hold(weather, weekend, None)):
         waiting[hold].append(f"{_t(language, 'feeding_task')} ({_names(feed, language)})")
