@@ -117,7 +117,7 @@ def build_messages(data: MoestuinData, now: datetime) -> list[str]:
         today = now.date()
         due = []
         for plant in data.garden.outside(today):
-            upcoming = plant.next_fertilize()
+            upcoming = plant.next_fertilize(today)
             # On the day itself, and once a week (Monday) while it is overdue.
             if upcoming and (upcoming == today or (upcoming < today and today.weekday() == 0)):
                 due.append(plant.name)

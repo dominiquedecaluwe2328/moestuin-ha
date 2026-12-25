@@ -40,6 +40,14 @@
    {
     "nl": "Werk compost door de bovenste laag van de grond, vooral waar zware eters komen.",
     "en": "Work compost into the top layer of soil, especially where heavy feeders will grow."
+   },
+   {
+    "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
+    "en": "Heavy feeders like cabbage, tomato and pumpkin love compost. Light feeders like carrots and beans don't."
+   },
+   {
+    "nl": "Goede buren: wortel en ui helpen elkaar tegen de wortel- en uienvlieg.",
+    "en": "Good neighbours: carrots and onions help keep each other's flies away."
    }
   ],
   "4": [
@@ -54,6 +62,18 @@
    {
     "nl": "Let op nachtvorst: zet jonge planten 's nachts binnen of dek ze af met vlies.",
     "en": "Watch for night frost: bring young plants in or cover them with fleece at night."
+   },
+   {
+    "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
+    "en": "Heavy feeders like cabbage, tomato and pumpkin love compost. Light feeders like carrots and beans don't."
+   },
+   {
+    "nl": "Goede buren: wortel en ui helpen elkaar tegen de wortel- en uienvlieg.",
+    "en": "Good neighbours: carrots and onions help keep each other's flies away."
+   },
+   {
+    "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
+    "en": "Flowers like marigold and nasturtium attract helpful insects to your garden."
    }
   ],
   "5": [
@@ -68,6 +88,10 @@
    {
     "nl": "Mulch tussen de planten met gras of stro: minder onkruid en de grond blijft vochtig.",
     "en": "Mulch between plants with grass clippings or straw: fewer weeds and moister soil."
+   },
+   {
+    "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
+    "en": "Flowers like marigold and nasturtium attract helpful insects to your garden."
    }
   ],
   "6": [
@@ -96,6 +120,10 @@
    {
     "nl": "Controleer koolplanten op rupsen van het koolwitje, of bescherm ze met een insectengaas.",
     "en": "Check cabbages for cabbage white caterpillars, or protect them with insect netting."
+   },
+   {
+    "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
+    "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
    }
   ],
   "8": [
@@ -110,6 +138,10 @@
    {
     "nl": "Lege bedden? Zaai een groenbemester zoals facelia of gele mosterd.",
     "en": "Empty beds? Sow a green manure such as phacelia or mustard."
+   },
+   {
+    "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
+    "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
    }
   ],
   "9": [
@@ -124,6 +156,10 @@
    {
     "nl": "Plant nieuwe aardbeiplanten, dan hebben ze volgend jaar al een flinke oogst.",
     "en": "Plant new strawberry plants now for a good crop next year."
+   },
+   {
+    "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
+    "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
    }
   ],
   "10": [
@@ -138,6 +174,14 @@
    {
     "nl": "Breng compost of stalmest op lege bedden: de winter doet de rest.",
     "en": "Spread compost or manure on empty beds: winter does the rest."
+   },
+   {
+    "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
+    "en": "Heavy feeders like cabbage, tomato and pumpkin love compost. Light feeders like carrots and beans don't."
+   },
+   {
+    "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
+    "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
    }
   ],
   "11": [
@@ -169,22 +213,5 @@
    }
   ]
  },
- "general": [
-  {
-   "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
-   "en": "Heavy feeders like cabbage, tomato and pumpkin love compost. Light feeders like carrots and beans don't."
-  },
-  {
-   "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
-   "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
-  },
-  {
-   "nl": "Goede buren: wortel en ui helpen elkaar tegen de wortel- en uienvlieg.",
-   "en": "Good neighbours: carrots and onions help keep each other's flies away."
-  },
-  {
-   "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
-   "en": "Flowers like marigold and nasturtium attract helpful insects to your garden."
-  }
- ]
+ "general": []
 }

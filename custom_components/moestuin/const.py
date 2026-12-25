@@ -85,6 +85,12 @@ FERTILIZE_INTERVAL_DAYS: Final = {"heavy": 14, "medium": 28, "light": 56}
 FERTILIZE_FIRST_MONTH: Final = 4
 FERTILIZE_LAST_MONTH: Final = 9
 
+# Months to give advice on sowing and planting outside in general. Outside them (garlic in
+# October) only when a plant in the garden can go outside that month.
+SOW_SEASON_MONTHS: Final = (3, 4, 5, 6, 7, 8, 9)
+# Months in which beds in the open ground may need water; in winter the soil stays moist.
+WATER_SEASON_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
+
 SERVICE_LOG_ACTION: Final = "log_action"
 SERVICE_REMOVE_LOG_ENTRY: Final = "remove_log_entry"
 ATTR_PLANT: Final = "plant"
