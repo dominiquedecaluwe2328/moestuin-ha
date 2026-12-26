@@ -1,0 +1,181 @@
+"""Tests for the climate zones."""
+
+import pytest
+
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
+from homeassistant.core import HomeAssistant
+
+from custom_components.moestuin.climate import (
+    AUTO,
+    CONF_CLIMATE,
+    CONTINENTAL,
+    COOL,
+    MILD,
+    TEMPERATE,
+    ZONES,
+    detect_zone,
+    zone_for,
+)
+from custom_components.moestuin.const import ACTIONS
+from custom_components.moestuin.coordinator import parse_forecast
+from custom_components.moestuin.crops import CropDatabase
+from custom_components.moestuin.garden import outdoor_months
+from custom_components.moestuin.tips import Tips
+
+DATABASES = {zone: CropDatabase.load(zone=zone) for zone in ZONES}
+
+
+@pytest.mark.parametrize(
+    ("place", "zone"),
+    [
+        ((52.37, 4.9, 0), TEMPERATE),  # Amsterdam
+        ((50.88, 5.98, 200), TEMPERATE),  # Heerlen, the highest part of the Netherlands
+        ((51.05, 3.72, 10), TEMPERATE),  # Ghent
+        ((50.42, 6.02, 480), TEMPERATE),  # Malmedy, Belgian Ardennes
+        ((51.75, -1.26, 60), TEMPERATE),  # Oxford
+        ((53.48, -2.24, 40), TEMPERATE),  # Manchester
+        ((53.26, -1.91, 310), COOL),  # Buxton, on high ground
+        ((56.46, -2.97, 20), COOL),  # Dundee
+        ((54.6, -5.93, 10), COOL),  # Belfast
+        ((44.84, -0.58, 10), TEMPERATE),  # Bordeaux
+        ((43.3, 5.37, 20), MILD),  # Marseille
+        ((44.9, 6.64, 1300), COOL),  # Briancon
+        ((48.14, 11.58, 520), CONTINENTAL),  # Munich
+        ((52.52, 13.4, 40), CONTINENTAL),  # Berlin
+        ((50.94, 6.96, 50), TEMPERATE),  # Cologne
+        ((47.8, 8.0, 900), COOL),  # Black Forest
+        ((50.06, 19.94, 220), CONTINENTAL),  # Krakow
+        ((40.71, -74.0, 10), TEMPERATE),  # New York: unknown, so nothing changes
+        ((None, None, None), TEMPERATE),
+    ],
+)
+def test_zone_for(place, zone) -> None:
+    """The zone follows from the location and the height."""
+    assert zone_for(*place) == zone
+
+
+def test_the_lowlands_keep_their_calendar() -> None:
+    """Gardens in the Netherlands and Belgium get the calendars as they are in the data files."""
+    tomato = DATABASES[TEMPERATE].get("tomato")
+    assert (tomato.sow_indoors, tomato.plant_out, tomato.harvest) == ((3, 4), (5, 6), (7, 8, 9, 10))
+    assert "half mei" in DATABASES[TEMPERATE].get("cucumber").tips["care"]["nl"]
+
+
+@pytest.mark.parametrize(
+    ("zone", "crop", "action", "months"),
+    [
+        (COOL, "tomato", "plant_out", (6,)),
+        (COOL, "courgette", "sow_outdoors", (6,)),
+        (COOL, "radish", "sow_outdoors", (4, 5, 6, 7, 8)),
+        (COOL, "potato", "plant_out", (4, 5)),
+        (COOL, "onion", "harvest", (8, 9)),
+        (MILD, "tomato", "plant_out", (4, 5, 6)),
+        (MILD, "pea", "sow_outdoors", (2, 3, 4, 5, 6)),
+        (MILD, "endive", "sow_outdoors", (6, 7)),  # sown earlier it bolts
+        (CONTINENTAL, "tomato", "plant_out", (5, 6)),
+        (CONTINENTAL, "broad_bean", "sow_outdoors", (3, 4)),
+        (CONTINENTAL, "parsnip", "harvest", (10, 11, 12)),
+        (CONTINENTAL, "chicory", "harvest", (1, 2, 3, 11, 12)),  # forced indoors
+    ],
+)
+def test_calendar_per_zone(zone, crop, action, months) -> None:
+    """The calendar moves with the climate."""
+    assert DATABASES[zone].get(crop).months(action) == months
+
+
+@pytest.mark.parametrize("zone", ZONES)
+def test_every_crop_keeps_its_actions(zone) -> None:
+    """A climate never adds or takes away a way to grow a crop, and frost-tender crops stay in until it is safe."""
+    first = {COOL: 6, MILD: 4}.get(zone, 5)
+    for crop in DATABASES[TEMPERATE].all_crops:
+        moved = DATABASES[zone].get(crop.id)
+        for action in ACTIONS:
+            months = moved.months(action)
+            assert bool(months) == bool(crop.months(action)), (crop.id, action)
+            assert list(months) == sorted(set(months)) or zone == TEMPERATE, (crop.id, action)
+            assert all(1 <= month <= 12 for month in months), (crop.id, action)
+        if crop.min_temp_c >= 5 and crop.plant_out and min(crop.plant_out) >= 5:
+            assert min(moved.plant_out) >= first, crop.id
+
+
+def test_varieties_follow_their_crop() -> None:
+    """Varieties with their own months are moved too."""
+    base, cool = DATABASES[TEMPERATE], DATABASES[COOL]
+    tomatoes = [v for v in base.varieties_of("tomato") if 5 in v.details.get("plant_out", [])]
+    for variety in tomatoes:
+        assert cool.variety(variety.id).details["plant_out"] == [6]
+    assert len(cool.all_varieties) == len(base.all_varieties)
+
+
+def test_leeks_stand_outside_all_winter() -> None:
+    """Leeks that are not dug in January still get a warning for severe frost."""
+    assert {1, 2} <= outdoor_months([4], [6, 7], [3, 9, 10, 11, 12])
+
+
+@pytest.mark.parametrize("zone", ZONES)
+def test_tips_per_zone(zone) -> None:
+    """There is a tip in every month, and tomatoes go outside at the right moment."""
+    tips = Tips.load()
+    for month in range(1, 13):
+        assert len(tips.for_month(month, "en", zone)) >= 2
+    safe = {COOL: 6, MILD: 4}.get(zone, 5)
+    for month in range(1, 13):
+        go = any("beans" in tip and "can go outside" in tip for tip in tips.for_month(month, "en", zone))
+        assert go == (month == safe)
+
+
+@pytest.mark.parametrize("language", ["nl", "en"])
+def test_growing_tips_per_zone(language) -> None:
+    """The date after the last frost in the growing tips moves along."""
+    for zone in (COOL, MILD):
+        for item in [*DATABASES[zone].all_crops, *DATABASES[zone].all_varieties]:
+            for tip in item.tips.values():
+                assert "half mei" not in tip[language] and "mid-May" not in tip[language], item.id
+    assert "vanaf begin juni naar buiten" in DATABASES[COOL].get("cucumber").tips["care"]["nl"]
+
+
+def test_weather_in_other_units() -> None:
+    """Fahrenheit and inches are converted, so frost is recognised."""
+    attributes = {"temperature": 50, "temperature_unit": "°F", "precipitation_unit": "in"}
+    day = {"datetime": "2027-05-15T12:00:00+00:00", "temperature": 59, "templow": 30.2, "precipitation": 0.5}
+    weather = parse_forecast(attributes, "sunny", [day])
+    assert weather.temperature == 10
+    assert (weather.today.high, weather.today.low, weather.today.precipitation) == (15, -1, 12.7)
+
+
+async def test_choose_a_climate(hass: HomeAssistant, entry) -> None:
+    """The climate is found from the location, until the user picks another one."""
+    assert entry.runtime_data.crops.zone == TEMPERATE
+    attributes = hass.states.get("sensor.moestuin_crop_database").attributes
+    assert (attributes["climate"], attributes["climate_auto"]) == (TEMPERATE, True)
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    suggested = {str(key): key.default() for key in result["data_schema"].schema if callable(key.default)}
+    assert suggested[CONF_CLIMATE] == AUTO
+    hass.config_entries.async_update_entry(entry, options={CONF_CLIMATE: COOL})
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    attributes = hass.states.get("sensor.moestuin_crop_database").attributes
+    assert (attributes["climate"], attributes["climate_auto"]) == (COOL, False)
+    tomato = next(crop for crop in attributes["crops"] if crop["id"] == "tomato")
+    assert tomato["months"]["plant_out"] == [6]
+
+
+async def test_height_only_counts_near_home(hass: HomeAssistant) -> None:
+    """Home Assistant knows the height of the house, not of a garden far away."""
+    hass.config.latitude, hass.config.longitude, hass.config.elevation = 47.0, 9.0, 900
+    assert detect_zone(hass, 47.0, 9.0) == COOL
+    assert detect_zone(hass, 52.1, 5.1) == TEMPERATE
+
+
+async def test_scottish_garden(hass: HomeAssistant, entry) -> None:
+    """A garden near Edinburgh gets the cool calendar, also for plants that are already in it."""
+    await hass.services.async_call(
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+    )
+    data = {**entry.data, CONF_LATITUDE: 55.95, CONF_LONGITUDE: -3.19}
+    hass.config_entries.async_update_entry(entry, data=data)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
+    assert plant["months"]["plant_out"] == [6]

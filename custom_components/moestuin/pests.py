@@ -9,6 +9,8 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
+from .climate import DESCRIPTIONS, TEMPERATE
+
 DATA_FILE = Path(__file__).parent / "data" / "pests.json"
 LANGUAGE_NAMES = {"nl": "Dutch", "en": "English"}
 
@@ -86,13 +88,14 @@ async def async_identify(
     plant_name: str | None,
     language: str,
     entity_id: str | None,
+    zone: str = TEMPERATE,
 ) -> dict[str, Any]:
     """Ask the configured AI what is wrong with a plant on a photo."""
     if not hass.services.has_service("ai_task", "generate_data"):
         raise HomeAssistantError("No AI Task integration is set up in Home Assistant")
     known = ", ".join(f"{pid} ({pests.get(pid)['name']['en']})" for pid in pests.ids)  # type: ignore[index]
     instructions = (
-        "You are an experienced organic vegetable gardener in the Netherlands and Belgium. "
+        f"You are an experienced organic vegetable gardener in {DESCRIPTIONS[zone]}. "
         f"Look at the photo of {'a ' + plant_name + ' plant' if plant_name else 'a garden plant'} "
         "and tell what pest, disease or problem you see, if any. "
         f"Known problems: {known}. "

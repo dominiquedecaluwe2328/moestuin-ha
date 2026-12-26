@@ -8,12 +8,13 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.const import STATE_UNAVAILABLE, UnitOfPrecipitationDepth, UnitOfTemperature
 from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
+from homeassistant.util.unit_conversion import BaseUnitConverter, DistanceConverter, TemperatureConverter
 
 from .const import (
     CONF_WEATHER_ENTITY,
@@ -81,6 +82,13 @@ class GardenWeather:
         return rain < DRY_MAX_PRECIPITATION_MM and warm is not None and warm >= DRY_MIN_TEMPERATURE_C
 
 
+def _convert(value: float | None, unit: Any, to_unit: str, converter: type[BaseUnitConverter]) -> float | None:
+    """Convert to the unit used here; Home Assistant may show °F or inches."""
+    if value is None or unit == to_unit or unit not in converter.VALID_UNITS:
+        return value
+    return round(converter.convert(value, unit, to_unit), 1)
+
+
 def _float(value: Any) -> float | None:
     try:
         return float(value)
@@ -92,6 +100,15 @@ def parse_forecast(state_attributes: dict[str, Any], condition: str | None, fore
     """Turn a weather entity's state and daily forecast into GardenWeather."""
     days: list[ForecastDay] = []
     seen: set[date] = set()
+
+    def celsius(value: Any) -> float | None:
+        unit = state_attributes.get("temperature_unit")
+        return _convert(_float(value), unit, UnitOfTemperature.CELSIUS, TemperatureConverter)
+
+    def millimetres(value: Any) -> float | None:
+        unit = state_attributes.get("precipitation_unit")
+        return _convert(_float(value), unit, UnitOfPrecipitationDepth.MILLIMETERS, DistanceConverter)
+
     for item in forecast:
         moment = dt_util.parse_datetime(str(item.get("datetime", "")))
         if moment is None:
@@ -104,9 +121,9 @@ def parse_forecast(state_attributes: dict[str, Any], condition: str | None, fore
             ForecastDay(
                 day=day,
                 condition=item.get("condition"),
-                high=_float(item.get("temperature")),
-                low=_float(item.get("templow")),
-                precipitation=_float(item.get("precipitation")),
+                high=celsius(item.get("temperature")),
+                low=celsius(item.get("templow")),
+                precipitation=millimetres(item.get("precipitation")),
                 precipitation_probability=_float(item.get("precipitation_probability")),
             )
         )
@@ -114,7 +131,7 @@ def parse_forecast(state_attributes: dict[str, Any], condition: str | None, fore
     days = [d for d in days if d.day >= today][:FORECAST_DAYS]
     return GardenWeather(
         condition=condition,
-        temperature=_float(state_attributes.get("temperature")),
+        temperature=celsius(state_attributes.get("temperature")),
         days=days,
     )
 

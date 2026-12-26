@@ -352,6 +352,8 @@ def outdoor_months(sow_outdoors: list[int], plant_out: list[int], harvest: list[
             if month in harvests and nxt not in harvests:
                 break
             month = nxt
+    if {3, 12} <= harvests:
+        months |= {1, 2}  # it cannot be dug from frozen ground, but it still stands there
     return months
 
 
