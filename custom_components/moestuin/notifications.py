@@ -16,6 +16,7 @@ from .const import (
     ACTION_SOW_OUTDOORS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
+    CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TIME,
@@ -35,6 +36,21 @@ _LOGGER = logging.getLogger(__name__)
 
 def build_messages(data: MoestuinData, now: datetime) -> list[str]:
     """Return the notifications that are due at this moment.
+
+    Microgreens grow in days, so a tray that is ready is mentioned on the day itself.
+    On Saturday it is part of the weekend overview.
+    """
+    messages = garden_messages(data, now)
+    if data.option(CONF_NOTIFY_MICROGREENS, True):
+        trays = data.trays.messages(now.date(), data.language)
+        if trays and messages and now.weekday() == SATURDAY and data.option(CONF_NOTIFY_WEEKLY, True):
+            return ["\n".join([messages[0], *trays])]
+        messages += trays
+    return messages
+
+
+def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
+    """Return the notifications about the garden.
 
     With the weekend overview on, Saturday brings one message with everything in it.
     On other days only what cannot wait is sent: real frost, and dry beds in hot weather.

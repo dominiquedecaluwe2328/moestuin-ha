@@ -17,6 +17,7 @@ from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .locations import COVERED, early_crops, own_early_plants, place_months
+from .microgreens_sensor import MicrogreensSensor
 from .planning import bed_suggestions
 from .task_weather import best_days
 from .water import bed_water_status
@@ -38,6 +39,7 @@ async def async_setup_entry(
         SeedStockSensor(entry),
         PestsSensor(entry),
         YearPlanSensor(entry),
+        MicrogreensSensor(entry),
     ]
     entities.extend(ThisMonthSensor(entry, action) for action in ACTIONS)
     async_add_entities(entities)

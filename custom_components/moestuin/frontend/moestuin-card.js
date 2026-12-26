@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.27.1";
+const CARD_VERSION = "0.28.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie" },
+    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten" },
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
@@ -185,7 +185,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide" },
+    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens" },
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
@@ -406,6 +406,7 @@ const TAB_ICONS = {
   health: "mdi:bug-check-outline",
   calendar: "mdi:calendar-month",
   guide: "mdi:book-open-page-variant",
+  microgreens: "mdi:grass",
 };
 
 // Each garden action has its own cheerful colour, used everywhere (tiles, calendar, legend).
@@ -520,6 +521,7 @@ const KEYS = [
   "seeds",
   "pests",
   "year_plan",
+  "microgreens",
 ];
 
 const esc = (value) =>
@@ -556,7 +558,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "month", "garden", "microgreens", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -730,6 +732,11 @@ class MoestuinCard extends HTMLElement {
       this._updateGuide();
       return;
     }
+    // The same for the microgreens: that element redraws itself when a tray changes.
+    if (this._tab === "microgreens" && this._microgreens?.isConnected && this.shadowRoot.activeElement === this._microgreens) {
+      this._updateMicrogreens();
+      return;
+    }
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -756,6 +763,7 @@ class MoestuinCard extends HTMLElement {
         <div class="body">${body}</div>
       </ha-card>`;
     this._mountGuide();
+    this._mountMicrogreens();
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -1889,6 +1897,33 @@ class MoestuinCard extends HTMLElement {
 
   _updateGuide() {
     this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION };
+  }
+
+  // ---------- microgreens (moestuin-microgreens.js) ----------
+
+  _render_microgreens() {
+    return `<div id="microgreens-slot"></div>`;
+  }
+
+  _mountMicrogreens() {
+    const slot = this.shadowRoot.querySelector("#microgreens-slot");
+    if (!slot) return;
+    if (!this._microgreens) {
+      this._microgreens = document.createElement("moestuin-microgreens");
+      if (!customElements.get("moestuin-microgreens")) {
+        import(new URL(`./moestuin-microgreens.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the microgreens", err)
+        );
+      }
+    }
+    slot.replaceWith(this._microgreens);
+    this._updateMicrogreens();
+  }
+
+  _updateMicrogreens() {
+    this._microgreens.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, state: this._state("microgreens"),
+    };
   }
 
   // ---------- year plan (moestuin-yearplan.js) ----------

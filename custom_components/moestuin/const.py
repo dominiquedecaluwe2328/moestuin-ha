@@ -23,6 +23,7 @@ CONF_SHARE_PLANTS: Final = "share_new_plants"
 SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
+CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
 
 LANGUAGES: Final = ["nl", "en"]
 DEFAULT_LANGUAGE: Final = "nl"

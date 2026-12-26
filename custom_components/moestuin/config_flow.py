@@ -31,6 +31,7 @@ from .const import (
     CONF_LOCATION,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_FERTILIZE,
+    CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TIME,
@@ -100,6 +101,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             vol.Required(CONF_NOTIFY_WATER, default=current.get(CONF_NOTIFY_WATER, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_MONTHLY, default=current.get(CONF_NOTIFY_MONTHLY, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_FERTILIZE, default=current.get(CONF_NOTIFY_FERTILIZE, True)): BooleanSelector(),
+            vol.Required(CONF_NOTIFY_MICROGREENS, default=current.get(CONF_NOTIFY_MICROGREENS, True)): BooleanSelector(),
             vol.Required(
                 CONF_NOTIFY_TIME, default=current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)
             ): TimeSelector(),

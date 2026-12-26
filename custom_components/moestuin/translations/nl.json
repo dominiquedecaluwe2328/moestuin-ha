@@ -18,6 +18,7 @@
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
+          "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
@@ -50,6 +51,7 @@
           "notify_water": "Melding bij droogte",
           "notify_monthly": "Maandoverzicht op de 1e van de maand (zonder weekoverzicht)",
           "notify_fertilize": "Melding als het tijd is om te bemesten",
+          "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Moestuin in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen",
@@ -273,6 +275,35 @@
         "herbs": "Kruiden",
         "fruit": "Fruit"
       }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Tuinkers",
+        "radish": "Radijs",
+        "daikon": "Daikon",
+        "broccoli": "Broccoli",
+        "red_cabbage": "Rode kool",
+        "kohlrabi": "Paarse koolrabi",
+        "mustard": "Mosterd",
+        "rocket": "Rucola",
+        "mizuna": "Mizuna",
+        "pea": "Erwtenscheuten",
+        "sunflower": "Zonnebloem",
+        "alfalfa": "Alfalfa",
+        "red_clover": "Rode klaver",
+        "fenugreek": "Fenegriek",
+        "lentil": "Linzen",
+        "mung_bean": "Taugé (mungboon)",
+        "wheatgrass": "Tarwegras",
+        "buckwheat": "Boekweit",
+        "amaranth": "Rode amarant",
+        "beetroot": "Rode biet",
+        "basil": "Basilicum",
+        "coriander": "Koriander",
+        "shiso": "Rode shiso",
+        "leek": "Prei",
+        "popcorn": "Maisscheuten"
+      }
     }
   },
   "entity": {
@@ -309,6 +340,9 @@
       },
       "year_plan": {
         "name": "Jaarplan"
+      },
+      "microgreens": {
+        "name": "Kiemgroenten"
       }
     },
     "binary_sensor": {
@@ -363,6 +397,18 @@
     },
     "plan_block_not_found": {
       "message": "Deze taak staat niet meer in je jaarplan."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} staat niet in de lijst met kiemgroenten."
+    },
+    "tray_not_found": {
+      "message": "Deze kweekschaal is er niet meer."
+    },
+    "microgreens_future": {
+      "message": "Kies vandaag of een eerdere dag."
+    },
+    "microgreens_too_early": {
+      "message": "De oogst kan niet voor het zaaien zijn."
     }
   },
   "services": {
@@ -729,6 +775,48 @@
         "date": {
           "name": "Datum",
           "description": "Leeg laten is vandaag."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Kiemgroenten zaaien",
+      "description": "Start een kweekschaal met kiemgroenten. Moestuin houdt bij wanneer hij in het licht mag en wanneer je kunt oogsten.",
+      "fields": {
+        "crop": {
+          "name": "Soort",
+          "description": "Welke kiemgroente je zaait."
+        },
+        "date": {
+          "name": "Gezaaid op",
+          "description": "Standaard vandaag."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Kiemgroenten oogsten",
+      "description": "Legt vast dat je een kweekschaal hebt geoogst.",
+      "fields": {
+        "tray": {
+          "name": "Kweekschaal",
+          "description": "De id van de schaal, of de naam van de kiemgroente."
+        },
+        "date": {
+          "name": "Geoogst op",
+          "description": "Standaard vandaag."
+        },
+        "amount": {
+          "name": "Hoeveelheid",
+          "description": "In gram."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Kweekschaal verwijderen",
+      "description": "Verwijdert een kweekschaal, bijvoorbeeld als het is mislukt.",
+      "fields": {
+        "tray": {
+          "name": "Kweekschaal",
+          "description": "De id van de schaal, of de naam van de kiemgroente."
         }
       }
     }

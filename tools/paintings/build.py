@@ -25,8 +25,10 @@ for n in names:
         open(f'{OUT}/{n}.svg', 'w').write(real.scene_svg(n))
         rast(f'{OUT}/{n}.svg', f'{OUT}/{n}.png')
     else:
-        subprocess.run(['node', os.path.join(HERE, 'render.js'), n], check=True, capture_output=True)
-        meta = json.load(open(os.path.join(HERE, f'{n}.json'))) if os.path.exists(os.path.join(HERE, f'{n}.json')) else {}
+        tray = n.startswith("mg_")  # microgreens: all drawn by microgreens.html
+        subprocess.run(['node', os.path.join(HERE, 'render_microgreens.js' if tray else 'render.js'), n.removeprefix("mg_")],
+                       check=True, capture_output=True)
+        meta = {"fill": [.86, .84], "bottom": 328, "crumbs": False} if tray else json.load(open(os.path.join(HERE, f'{n}.json'))) if os.path.exists(os.path.join(HERE, f'{n}.json')) else {}
         R = Image.open(os.path.join(HERE, 'out', f'{n}.png')).convert('RGB')
         mask = ImageChops.difference(R, Image.new('RGB', R.size, 'white')).convert('L').point(lambda v: 255 if v > 60 else 0)
         bx = mask.getbbox()
@@ -48,5 +50,8 @@ for n in names:
         layer.paste(big, (round(x * S), round(y * S)))
         out = ImageChops.multiply(ImageChops.multiply(bg, layer), Image.blend(TEX, Image.new('RGB', TEX.size, 'white'), .6))
         out.save(f'{OUT}/{n}.png')
-    Image.open(f'{OUT}/{n}.png').convert('RGB').save(f'{OUT}/{n}.webp', quality=82, method=6)
+    final = Image.open(f'{OUT}/{n}.png').convert('RGB')
+    if n.startswith("mg_"):
+        final = final.resize((640, 360), Image.LANCZOS)
+    final.save(f'{OUT}/{n}.webp', quality=82, method=6)
     print(n, os.path.getsize(f'{OUT}/{n}.webp') // 1024, 'KB')

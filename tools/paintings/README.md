@@ -18,3 +18,11 @@ cp /tmp/paintings/*.webp ../../custom_components/moestuin/frontend/paintings/
 ```
 
 A new painted crop also needs its id in `CROP_PAINTINGS` in `moestuin-card.js` (a test checks the file exists).
+
+Microgreens (`frontend/microgreens/<id>.webp`, 640x360) are all drawn by `microgreens.html`, one entry per kind in `PLANTS`:
+
+```
+python3 build.py /tmp/paintings mg_daikon mg_pea ...
+```
+
+Copy `mg_<id>.webp` to `frontend/microgreens/<id>.webp`. A new kind also needs an entry in `data/microgreens.json`.

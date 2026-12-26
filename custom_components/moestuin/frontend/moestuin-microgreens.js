@@ -1,0 +1,484 @@
+/*
+ * Moestuin microgreens: grow on a tray indoors, all year round.
+ * Used by moestuin-card.js; the list comes from the websocket command in microgreens.py,
+ * the user's trays from the microgreens sensor.
+ */
+
+const TEXTS = {
+  nl: {
+    intro: "Vers groen van je vensterbank, het hele jaar door.",
+    mine: "Mijn kweekschalen",
+    none_yet: "Je hebt nog geen kweekschaal staan. Kies hieronder een soort en zaai je eerste schaal.",
+    choose: "Wat wil je kweken?",
+    filters: { all: "Alles", easy: "Makkelijk", fast: "Snel klaar", special: "Eens iets anders" },
+    levels: { easy: "Makkelijk", medium: "Gemiddeld", hard: "Voor gevorderden" },
+    days: ([a, b]) => `${a} tot ${b} dagen`,
+    special: "Bijzonder",
+    back: "Terug naar kiemgroenten",
+    loading: "Kiemgroenten laden…",
+    failed: "De kiemgroenten konden niet laden.",
+    retry: "Opnieuw proberen",
+    action_failed: "Dat is niet gelukt. Probeer het opnieuw.",
+    day: (n) => (n === 0 ? "Vandaag gezaaid" : `Dag ${n}`),
+    stage: { dark: "Staat donker", light: "Staat in het licht", ready: "Klaar om te oogsten", late: "Oogst snel" },
+    next: {
+      dark: (d) => `${d} in het licht zetten`,
+      harvest: (d) => `Oogsten vanaf ${d}`,
+      ready: (d) => `Op zijn best tot en met ${d}`,
+      late: "Later worden ze taai of bitter",
+    },
+    care: { tray: "Vernevel elke dag en houd de grond vochtig, niet nat.", sprouter: "Spoel 2 keer per dag en laat goed uitlekken." },
+    harvest: "Geoogst",
+    amount: "Hoeveel gram? (mag leeg)",
+    save: "Opslaan",
+    cancel: "Annuleren",
+    remove: "Verwijderen",
+    remove_sure: "Echt verwijderen?",
+    history: "Eerder geoogst",
+    harvested_after: (n) => `na ${n} dagen`,
+    again: "Opnieuw zaaien",
+    start: "Zaai een schaal",
+    sown_on: "Gezaaid op",
+    started: "Je schaal staat bij Mijn kweekschalen.",
+    buy: "Zaden kopen",
+    how: "Zo kweek je het",
+    steps: { soak: "Weken", sow: "Zaaien", dark: "Donker", light: "Licht", harvest: "Oogsten" },
+    soak: ([a, b]) => `Laat het zaad ${a === b ? a : `${a} tot ${b}`} uur weken in koud water.`,
+    soak_time: ([a, b]) => `${a === b ? a : `${a}-${b}`} uur`,
+    sow: {
+      tray: (g) => `Vul een schaal van 20 × 30 cm met 2 à 3 cm vochtige potgrond of een kweekmatje. Strooi er ongeveer ${g} gram zaad gelijkmatig over en druk het aan.`,
+      sprouter: (g) => `Verdeel ongeveer ${g} gram zaad over een kiemschaal met rooster, zonder grond. Spoel 2 keer per dag met koud water en laat goed uitlekken.`,
+    },
+    dark: "Dek de schaal af zodat het donker blijft. Houd vochtig en kijk elke dag even.",
+    dark_always: "Houd de schaal tot de oogst donker.",
+    light: "Haal het deksel eraf en zet de schaal licht, zonder felle middagzon.",
+    light_now: "Zet de schaal meteen licht, zonder felle middagzon.",
+    harvest_step: { tray: "Knip met een schone schaar vlak boven de grond en spoel af. In de koelkast blijft het een paar dagen goed.", sprouter: "Spoel nog een keer goed, laat uitlekken en bewaar in de koelkast. Eet ze binnen een paar dagen." },
+    day_n: (n) => `dag ${n}`,
+    day_range: (a, b) => `dag ${a}-${b}`,
+    facts: { level: "Moeilijkheid", harvest: "Klaar na", seed: "Zaad per schaal", temp: "Temperatuur", regrow: "Groeit terug" },
+    once: "Ja, één keer",
+    tips: { grow: "Tip", taste: "Smaak", dishes: "Lekker bij" },
+    caution: "Let op",
+    safe_title: "Veilig eten",
+    safe: "Gebruik zaad dat voor kiemgroenten is bedoeld, want gewoon tuinzaad kan behandeld zijn. Werk met een schone schaal en schone handen. Ben je zwanger, ouder of heb je weinig weerstand, of kook je voor jonge kinderen? Eet kiemgroenten dan alleen goed verhit.",
+    safe_sprouts: "Kiemen uit een kiemschaal groeien warm en vochtig, en daar houden bacteriën ook van. Verhit ze daarom kort voor je ze eet.",
+    safe_never: "Kweek nooit kiemen van tomaat, paprika, aubergine of aardappel: die zijn giftig.",
+    fuzz: "Witte haartjes vlak bij het zaad zijn meestal wortelhaartjes. Verdwijnen ze als je water vernevelt, dan is het geen schimmel.",
+  },
+  en: {
+    intro: "Fresh greens from your windowsill, all year round.",
+    mine: "My trays",
+    none_yet: "You have no tray growing yet. Choose a kind below and sow your first tray.",
+    choose: "What would you like to grow?",
+    filters: { all: "All", easy: "Easy", fast: "Quick", special: "Something different" },
+    levels: { easy: "Easy", medium: "Medium", hard: "Advanced" },
+    days: ([a, b]) => `${a} to ${b} days`,
+    special: "Unusual",
+    back: "Back to microgreens",
+    loading: "Loading microgreens…",
+    failed: "The microgreens could not load.",
+    retry: "Try again",
+    action_failed: "That did not work. Please try again.",
+    day: (n) => (n === 0 ? "Sown today" : `Day ${n}`),
+    stage: { dark: "In the dark", light: "In the light", ready: "Ready to harvest", late: "Harvest soon" },
+    next: {
+      dark: (d) => `Move into the light ${d}`,
+      harvest: (d) => `Harvest from ${d}`,
+      ready: (d) => `At its best until ${d}`,
+      late: "They turn tough or bitter later on",
+    },
+    care: { tray: "Mist every day and keep the soil moist, not wet.", sprouter: "Rinse twice a day and drain well." },
+    harvest: "Harvested",
+    amount: "How many grams? (optional)",
+    save: "Save",
+    cancel: "Cancel",
+    remove: "Remove",
+    remove_sure: "Really remove?",
+    history: "Harvested before",
+    harvested_after: (n) => `after ${n} days`,
+    again: "Sow again",
+    start: "Sow a tray",
+    sown_on: "Sown on",
+    started: "Your tray is now under My trays.",
+    buy: "Buy seeds",
+    how: "How to grow it",
+    steps: { soak: "Soak", sow: "Sow", dark: "Dark", light: "Light", harvest: "Harvest" },
+    soak: ([a, b]) => `Soak the seed in cold water for ${a === b ? a : `${a} to ${b}`} hours.`,
+    soak_time: ([a, b]) => `${a === b ? a : `${a}-${b}`} hours`,
+    sow: {
+      tray: (g) => `Fill a 20 × 30 cm tray with 2 to 3 cm of moist potting soil or a growing mat. Spread about ${g} grams of seed evenly and press it down.`,
+      sprouter: (g) => `Spread about ${g} grams of seed over a sprouting tray with a grid, without soil. Rinse twice a day with cold water and drain well.`,
+    },
+    dark: "Cover the tray to keep it dark. Keep it moist and check it every day.",
+    dark_always: "Keep the tray dark until harvest.",
+    light: "Take the cover off and put the tray in the light, away from harsh midday sun.",
+    light_now: "Put the tray in the light straight away, away from harsh midday sun.",
+    harvest_step: { tray: "Cut just above the soil with clean scissors and rinse. It keeps for a few days in the fridge.", sprouter: "Rinse well once more, drain and keep in the fridge. Eat within a few days." },
+    day_n: (n) => `day ${n}`,
+    day_range: (a, b) => `day ${a}-${b}`,
+    facts: { level: "Difficulty", harvest: "Ready after", seed: "Seed per tray", temp: "Temperature", regrow: "Grows back" },
+    once: "Yes, once",
+    tips: { grow: "Tip", taste: "Taste", dishes: "Good with" },
+    caution: "Caution",
+    safe_title: "Eating safely",
+    safe: "Use seed sold for sprouting or microgreens, because ordinary garden seed may be treated. Work with a clean tray and clean hands. Pregnant, older or with a weak immune system, or cooking for young children? Then only eat them well heated.",
+    safe_sprouts: "Sprouts from a sprouting tray grow warm and moist, and bacteria like that too. So heat them briefly before eating.",
+    safe_never: "Never sprout tomato, pepper, aubergine or potato: those are poisonous.",
+    fuzz: "White fuzz close to the seed is usually root hair. If it disappears when you mist it, it is not mould.",
+  },
+};
+
+const FILTERS = {
+  all: () => true,
+  easy: (m) => m.level === "easy",
+  fast: (m) => m.harvest_days[0] <= 7,
+  special: (m) => m.special,
+};
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const isoToday = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+
+class MoestuinMicrogreens extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._filter = "all";
+    this._open = null; // id of the microgreen that is shown in full
+    this._harvesting = null; // id of the tray whose amount is asked
+    this._removing = null;
+    this._error = false;
+    // Set before the element was defined? Then run it through the setter now.
+    if (Object.prototype.hasOwnProperty.call(this, "context")) {
+      const context = this.context;
+      delete this.context;
+      this.context = context;
+    }
+  }
+
+  set context(context) {
+    const first = !this._context;
+    const language = !first && context.language !== this._context.language;
+    // The state object is replaced only when a tray changed, so other updates never redraw.
+    const trays = first || context.state !== this._context.state || context.dark !== this._context.dark;
+    this._context = context;
+    this.toggleAttribute("dark", context.dark);
+    if (first || language) this._load();
+    else if (trays && this._list && !this._open) this._render();
+  }
+
+  get context() {
+    return this._context;
+  }
+
+  get _lang() {
+    return TEXTS[this._context.language] ? this._context.language : "en";
+  }
+
+  get _t() {
+    return TEXTS[this._lang];
+  }
+
+  async _load() {
+    this._frame(`<p class="muted">${esc(this._t.loading)}</p>`);
+    try {
+      const { microgreens } = await this._context.hass.connection.sendMessagePromise({ type: "moestuin/microgreens/list", language: this._lang });
+      this._list = microgreens.sort((a, b) => a.name.localeCompare(b.name));
+      this._render();
+    } catch (err) {
+      console.error("Moestuin: could not load the microgreens", err);
+      this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
+      this.shadowRoot.querySelector("#retry").addEventListener("click", () => this._load());
+    }
+  }
+
+  _frame(html) {
+    this.shadowRoot.innerHTML = `<style>${STYLES}</style><div class="micro">${html}</div>`;
+  }
+
+  _picture(id, cls) {
+    return `<img class="${cls}" src="/moestuin_static/microgreens/${esc(id)}.webp?v=${esc(this._context.version)}" alt="" loading="lazy">`;
+  }
+
+  _date(iso) {
+    const options = { weekday: "long", day: "numeric", month: "long" };
+    return new Date(`${iso}T12:00:00`).toLocaleDateString(this._lang === "nl" ? "nl-NL" : "en-GB", options);
+  }
+
+  async _act(service, data) {
+    this._error = false;
+    try {
+      await this._context.hass.callService("moestuin", service, data);
+      return true;
+    } catch (err) {
+      console.error(`Moestuin: ${service} failed`, err);
+      this._error = true;
+      return false;
+    }
+  }
+
+  _render() {
+    const item = this._open && this._list.find((m) => m.id === this._open);
+    if (item) this._renderItem(item);
+    else this._renderList();
+  }
+
+  // ---------- trays and list ----------
+
+  _bar(tray) {
+    const [from, until] = tray.harvest_days;
+    const dark = tray.dark_days === null ? from : tray.dark_days;
+    const part = (days, cls) => (days > 0 ? `<span class="${cls}" style="flex:${days}"></span>` : "");
+    const at = Math.min(100, (tray.day / until) * 100);
+    return `<div class="bar" aria-hidden="true">${part(dark, "p-dark")}${part(from - dark, "p-light")}${part(until - from, "p-ready")}<i style="left:${at}%"></i></div>`;
+  }
+
+  _tray(tray) {
+    const t = this._t;
+    const s = tray.stage;
+    const next = s === "late" ? t.next.late
+      : s === "ready" ? t.next.ready(this._date(tray.ready_until))
+      : s === "dark" && tray.light_on ? t.next.dark(this._date(tray.light_on))
+      : t.next.harvest(this._date(tray.ready_from));
+    const actions = this._harvesting === tray.id
+      ? `<form class="amount" data-amount="${esc(tray.id)}"><label>${esc(t.amount)}<input type="number" min="0" step="1" inputmode="numeric"></label>
+          <button class="primary">${esc(t.save)}</button><button type="button" class="soft" data-cancel>${esc(t.cancel)}</button></form>`
+      : `<div class="buttons"><button class="${s === "ready" || s === "late" ? "primary" : "soft"}" data-harvest="${esc(tray.id)}">${esc(t.harvest)}</button>
+          <button class="quiet" data-remove="${esc(tray.id)}">${esc(this._removing === tray.id ? t.remove_sure : t.remove)}</button></div>`;
+    return `<article class="tray ${s}">
+      <button class="shot" data-open="${esc(tray.crop_id)}" aria-label="${esc(tray.name)}">${this._picture(tray.crop_id, "")}<span class="badge">${esc(t.day(tray.day))}</span></button>
+      <div class="in"><h4>${esc(tray.name)}</h4>
+        <div class="state">${esc(t.stage[s])}</div>
+        ${this._bar(tray)}
+        <p>${esc(next[0].toUpperCase() + next.slice(1))}</p>
+        ${s === "dark" || s === "light" ? `<p class="muted">${esc(t.care[tray.method])}</p>` : ""}
+        ${actions}</div>
+    </article>`;
+  }
+
+  _renderList() {
+    const t = this._t;
+    const { trays = [], harvested = [] } = this._context.state?.attributes || {};
+    const shown = this._list.filter(FILTERS[this._filter]);
+    this._frame(`
+      <p class="muted intro">${esc(t.intro)}</p>
+      <div role="alert">${this._error ? `<div class="caution">${esc(t.action_failed)}</div>` : ""}</div>
+      <h3>${esc(t.mine)}</h3>
+      ${trays.length ? `<div class="trays">${trays.map((tray) => this._tray(tray)).join("")}</div>` : `<p class="empty">${esc(t.none_yet)}</p>`}
+      ${harvested.length ? `<details ${this._history ? "open" : ""}><summary>${esc(t.history)} (${harvested.length})</summary><ul>${harvested
+        .map((h) => `<li><span><b>${esc(h.name)}</b> <span class="muted">${esc(this._date(h.harvested_on))}, ${esc(t.harvested_after(daysBetween(h.sown_on, h.harvested_on)))}${h.amount_g ? `, ${esc(h.amount_g)} g` : ""}</span></span>
+          <button class="soft" data-again="${esc(h.crop_id)}">${esc(t.again)}</button></li>`)
+        .join("")}</ul></details>` : ""}
+      <h3>${esc(t.choose)}</h3>
+      <div class="filters">${Object.keys(FILTERS)
+        .map((f) => `<button data-filter="${f}" aria-pressed="${f === this._filter}">${esc(t.filters[f])} <small>${this._list.filter(FILTERS[f]).length}</small></button>`)
+        .join("")}</div>
+      <div class="grid">${shown
+        .map((m) => `<button class="item" data-open="${esc(m.id)}">${this._picture(m.id, "")}
+          <span class="text"><b>${esc(m.name)}</b><span class="muted">${esc(t.days(m.harvest_days))} · ${esc(t.levels[m.level].toLowerCase())}</span></span></button>`)
+        .join("")}</div>
+      ${this._safety(null)}`);
+    const root = this.shadowRoot;
+    const on = (selector, handler) => root.querySelectorAll(selector).forEach((el) => el.addEventListener("click", () => handler(el)));
+    on("[data-open]", (el) => {
+      this._from = el.dataset.open;
+      this._show(el.dataset.open);
+    });
+    on("[data-filter]", (el) => {
+      this._filter = el.dataset.filter;
+      this._render();
+      this.shadowRoot.querySelector(`[data-filter="${this._filter}"]`).focus({ preventScroll: true });
+    });
+    on("[data-harvest]", (el) => {
+      this._harvesting = el.dataset.harvest;
+      this._removing = null;
+      this._render();
+      this.shadowRoot.querySelector("[data-amount] input").focus({ preventScroll: true });
+    });
+    on("[data-cancel]", () => {
+      this._harvesting = null;
+      this._render();
+    });
+    on("[data-remove]", async (el) => {
+      const id = el.dataset.remove;
+      const sure = this._removing === id;
+      this._removing = sure ? null : id;
+      if (sure) await this._act("delete_microgreens", { tray: id });
+      this._render();
+      this.shadowRoot.querySelector(`[data-remove="${id}"]`)?.focus({ preventScroll: true });
+    });
+    on("[data-again]", async (el) => {
+      el.disabled = true;
+      await this._act("start_microgreens", { crop: el.dataset.again });
+      this._render();
+    });
+    root.querySelector("details")?.addEventListener("toggle", (ev) => (this._history = ev.target.open));
+    root.querySelector("[data-amount]")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const amount = ev.target.querySelector("input").value;
+      this._harvesting = null;
+      await this._act("harvest_microgreens", { tray: ev.target.dataset.amount, ...(amount ? { amount: Number(amount) } : {}) });
+      this._render();
+    });
+  }
+
+  _safety(item) {
+    const t = this._t;
+    return `<section class="safe"><h3>${esc(t.safe_title)}</h3>
+      ${item?.method === "sprouter" ? `<p>${esc(t.safe_sprouts)}</p>` : ""}<p>${esc(t.safe)}</p>
+      ${item ? "" : `<p>${esc(t.safe_never)}</p>`}<p>${esc(t.fuzz)}</p></section>`;
+  }
+
+  // ---------- one microgreen ----------
+
+  _show(id) {
+    this._open = id;
+    this._error = false;
+    this._render();
+    this.shadowRoot.querySelector("h2")?.focus({ preventScroll: true });
+    this.scrollIntoView({ block: "start" });
+  }
+
+  _close() {
+    this._open = null;
+    this._render();
+    const button = this.shadowRoot.querySelector(`.item[data-open="${this._from}"]`);
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: "center" });
+  }
+
+  _steps(m) {
+    const t = this._t;
+    const [from, until] = m.harvest_days;
+    const steps = [];
+    if (m.soak_hours) steps.push(["soak", t.soak_time(m.soak_hours), t.soak(m.soak_hours)]);
+    steps.push(["sow", t.day_n(0), t.sow[m.method](m.seed_g)]);
+    if (m.dark_days === null) steps.push(["dark", t.day_range(0, from), t.dark_always]);
+    else if (m.dark_days === 0) steps.push(["light", t.day_range(0, from), t.light_now]);
+    else steps.push(["dark", t.day_range(0, m.dark_days), t.dark], ["light", t.day_range(m.dark_days, from), t.light]);
+    steps.push(["harvest", t.day_range(from, until), t.harvest_step[m.method]]);
+    return steps;
+  }
+
+  _renderItem(m) {
+    const t = this._t;
+    const facts = [
+      [t.facts.harvest, t.days(m.harvest_days)],
+      [t.facts.level, t.levels[m.level]],
+      [t.facts.seed, `±${m.seed_g} g`],
+      [t.facts.temp, `${m.temp_c[0]}-${m.temp_c[1]} °C`],
+      ...(m.regrow ? [[t.facts.regrow, t.once]] : []),
+    ];
+    this._frame(`
+      <button class="link" id="back">‹ ${esc(t.back)}</button>
+      <div class="head">${this._picture(m.id, "hero")}
+        <div class="who"><h2 tabindex="-1">${esc(m.name)}</h2><div class="latin muted">${esc(m.latin)}</div>
+          ${m.special ? `<span class="tag">${esc(t.special)}</span>` : ""}
+          <dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <form id="start"><label>${esc(t.sown_on)}<input type="date" value="${isoToday()}" max="${isoToday()}" required></label><button class="primary">${esc(t.start)}</button>
+            ${m.shop_url ? `<a class="link" href="${esc(m.shop_url)}" target="_blank" rel="noopener sponsored">${esc(t.buy)}</a>` : ""}</form>
+          <div id="message" role="status"></div></div></div>
+      ${m.tips.caution ? `<div class="caution"><b>${esc(t.caution)}</b> ${esc(m.tips.caution)}</div>` : ""}
+      <section><h3>${esc(t.how)}</h3><ol class="steps">${this._steps(m)
+        .map(([key, when, text]) => `<li class="s-${key}"><div><b>${esc(t.steps[key])}</b> <span class="muted">${esc(when)}</span></div><p>${esc(text)}</p></li>`)
+        .join("")}</ol></section>
+      <section class="three">${["grow", "taste", "dishes"].map((k) => `<div><h4>${esc(t.tips[k])}</h4><p>${esc(m.tips[k])}</p></div>`).join("")}</section>
+      ${this._safety(m)}`);
+    const root = this.shadowRoot;
+    root.querySelector("#back").addEventListener("click", () => this._close());
+    root.querySelector("#start").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const button = ev.target.querySelector("button");
+      button.disabled = true;
+      const done = await this._act("start_microgreens", { crop: m.id, date: ev.target.querySelector("input").value });
+      button.disabled = false;
+      root.querySelector("#message").textContent = done ? t.started : t.action_failed;
+    });
+  }
+}
+
+const STYLES = `
+  :host { display: block; scroll-margin-top: 64px; --surface: #fff; --text: #263022; --muted: #626d59; --green: #3a8345; --green-dark: #2f6f38; --soft: #e3f2d9; --line: rgba(120,130,100,0.3); --p-dark: #6d6489; --p-light: #f0c33c; --p-ready: #4fa552; }
+  :host([dark]) { --surface: #2a2e23; --text: #eef0e4; --muted: #aab39b; --green: #7cc36d; --green-dark: #a5dc97; --soft: #34432b; --p-dark: #8c82ad; }
+  * { box-sizing: border-box; }
+  .micro { color: var(--text); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  h2:focus { outline: none; }
+  h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+  h4 { margin: 0 0 2px; font-size: 1rem; }
+  p { margin: 0; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  .empty { background: var(--surface); border-radius: 16px; padding: 14px 16px; }
+  .trays { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+  .tray { background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 2px 8px rgba(60,70,40,0.08); display: flex; flex-direction: column; }
+  .tray.ready, .tray.late { box-shadow: 0 0 0 2px var(--p-ready); }
+  .shot { position: relative; border: none; padding: 0; display: block; background: none; }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 75%; }
+  .badge { position: absolute; left: 10px; top: 10px; background: #fff; color: #2f6f38; border-radius: 999px; padding: 3px 11px; font-weight: 700; font-size: 0.85rem; }
+  .in { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .in p { font-size: 0.92rem; }
+  .state { font-weight: 700; color: var(--green-dark); font-size: 0.92rem; }
+  .bar { position: relative; display: flex; gap: 2px; height: 10px; margin: 4px 0; }
+  .bar span:first-child { border-radius: 6px 0 0 6px; } .bar span:nth-last-child(2) { border-radius: 0 6px 6px 0; }
+  .p-dark { background: var(--p-dark); } .p-light { background: var(--p-light); } .p-ready { background: var(--p-ready); }
+  .bar i { position: absolute; top: -4px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; border: 4px solid #2f6f38; }
+  .buttons { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .primary, .soft, .quiet { border: none; border-radius: 12px; padding: 9px 16px; font-weight: 700; }
+  .primary { background: var(--green); color: #fff; }
+  :host([dark]) .primary { color: #15200f; }
+  .primary:disabled { opacity: 0.6; }
+  .soft { background: var(--soft); color: var(--green-dark); }
+  .quiet { background: none; color: var(--muted); font-weight: 400; padding-inline: 8px; }
+  .amount { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+  input { padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1rem; min-width: 0; }
+  :host([dark]) input { color-scheme: dark; }
+  .amount label { flex: 1 1 100%; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--green-dark); }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  ul .soft { padding: 6px 12px; font-size: 0.88rem; flex: none; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filters button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 13px; font-weight: 700; }
+  .filters small { font-weight: 400; color: var(--muted); }
+  .filters button[aria-pressed="true"] { background: var(--soft); border-color: var(--green); color: var(--green-dark); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr)); gap: 12px; }
+  .item { display: flex; flex-direction: column; text-align: left; padding: 0; border: none; border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: 0 2px 8px rgba(60,70,40,0.08); }
+  .item:hover { box-shadow: 0 0 0 2px var(--green); }
+  .item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .text { padding: 8px 12px 11px; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+  .text .muted { font-size: 0.82rem; }
+  .link { background: none; border: none; color: var(--green-dark); font-weight: 700; padding: 6px 0; text-decoration: none; }
+  .head { display: flex; flex-wrap: wrap; gap: 18px; margin: 8px 0 14px; align-items: center; }
+  .hero { flex: 1 1 300px; min-width: 0; width: 100%; max-width: 560px; border-radius: 20px; display: block; }
+  .who { flex: 1 1 260px; min-width: 0; }
+  .latin { font-style: italic; }
+  .tag { display: inline-block; margin-top: 6px; background: var(--soft); color: var(--green-dark); border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; font-weight: 700; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px 14px; margin: 14px 0; }
+  dt { font-size: 0.8rem; color: var(--muted); }
+  dd { margin: 0; font-weight: 700; }
+  #start { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  #message { font-weight: 700; color: var(--green-dark); margin-top: 8px; }
+  #message:empty { display: none; }
+  section { background: var(--surface); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(60,70,40,0.08); }
+  section h3 { margin-top: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: block; border-left: 6px solid var(--p-ready); padding: 2px 0 2px 14px; margin-bottom: 10px; }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps .s-soak { border-color: #5aa5cf; } .steps .s-sow { border-color: #a07a55; } .steps .s-dark { border-color: var(--p-dark); } .steps .s-light { border-color: var(--p-light); }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 20px; }
+  .safe { margin-top: 18px; background: var(--soft); box-shadow: none; }
+  .safe p + p { margin-top: 8px; }
+  .caution { background: #fdf0c8; color: #5c4400; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; line-height: 1.4; }
+`;
+
+if (!customElements.get("moestuin-microgreens")) customElements.define("moestuin-microgreens", MoestuinMicrogreens);

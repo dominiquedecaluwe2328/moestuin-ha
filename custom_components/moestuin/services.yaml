@@ -577,3 +577,68 @@ setup_garden:
       default: false
       selector:
         boolean:
+start_microgreens:
+  fields:
+    crop:
+      required: true
+      example: "daikon"
+      selector:
+        select:
+          mode: dropdown
+          sort: true
+          translation_key: microgreen
+          options:
+            - cress
+            - radish
+            - daikon
+            - broccoli
+            - red_cabbage
+            - kohlrabi
+            - mustard
+            - rocket
+            - mizuna
+            - pea
+            - sunflower
+            - alfalfa
+            - red_clover
+            - fenugreek
+            - lentil
+            - mung_bean
+            - wheatgrass
+            - buckwheat
+            - amaranth
+            - beetroot
+            - basil
+            - coriander
+            - shiso
+            - leek
+            - popcorn
+    date:
+      required: false
+      selector:
+        date:
+harvest_microgreens:
+  fields:
+    tray:
+      required: true
+      example: "daikon"
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:
+    amount:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 5000
+          unit_of_measurement: g
+          mode: box
+delete_microgreens:
+  fields:
+    tray:
+      required: true
+      selector:
+        text:

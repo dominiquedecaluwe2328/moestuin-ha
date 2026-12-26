@@ -120,6 +120,11 @@ def diary_events(data: MoestuinData, start: date, end: date) -> list[CalendarEve
                         uid=f"{plant.uid}-{LOG_FERTILIZE}-{day.isoformat()}",
                     )
                 )
+    events.extend(
+        CalendarEvent(start=day, end=day + timedelta(days=1), summary=summary, uid=uid)
+        for day, summary, uid in data.trays.events(language)
+        if start <= day < end
+    )
     events.sort(key=lambda event: (event.start, event.summary))
     return events
 
@@ -134,8 +139,9 @@ class PlantingDiaryCalendar(MoestuinEntity, CalendarEntity):
         super().__init__(entry, "planting_diary")
 
     async def async_added_to_hass(self) -> None:
-        """Update whenever the garden changes."""
+        """Update whenever the garden or a tray of microgreens changes."""
         self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(self.data.trays.async_add_listener(self.async_write_ha_state))
 
     @property
     def event(self) -> CalendarEvent | None:
