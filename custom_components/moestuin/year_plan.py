@@ -24,6 +24,7 @@ import uuid
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 
+from .climate import season_month, season_start, season_year
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -51,7 +52,7 @@ MIN_ROW_CM = 20
 DEFAULT_PATCH_M2 = 0.5
 # More different crops than this in one bed is avoided when there is another spot.
 MAX_CROPS_PER_BED = 4
-# From this month on, a new plan is for next year.
+# From this month of the garden year on, a new plan is for the next one.
 NEXT_YEAR_FROM = 9
 # Crops that do better in a greenhouse. Others only go there when the rest is full.
 GREENHOUSE_CROPS = frozenset(
@@ -128,7 +129,10 @@ class Yields:
 
 @dataclass(slots=True)
 class Block:
-    """A number of plants of one crop, in one bed, for some months."""
+    """A number of plants of one crop, in one bed, for some months.
+
+    Months are counted from the first month of the plan (YearPlan.start).
+    """
 
     id: str
     crop_id: str
@@ -176,6 +180,7 @@ class YearPlan:
     present: list[str] = field(default_factory=list)  # already in the garden
     too_late: list[str] = field(default_factory=list)  # sowing time has passed
     needed_m2: float = 0.0  # bed space for the full amounts, at the busiest moment
+    start: int = 1  # the month in which the plan begins: August where winter is the growing season
 
     def as_dict(self) -> dict[str, Any]:
         """Return the plan in its stored form."""
@@ -190,9 +195,9 @@ class YearPlan:
         return cls(**{**data, "blocks": [Block(**item) for item in data.get("blocks", [])]})
 
 
-def default_year(today: date) -> int:
-    """Return the year a new plan is for."""
-    return today.year + 1 if today.month >= NEXT_YEAR_FROM else today.year
+def default_year(today: date, start: int = 1) -> int:
+    """Return the year a new plan is for, when the garden year begins in month start."""
+    return season_year(today, start) + (season_month(today.month, start) >= NEXT_YEAR_FROM)
 
 
 # ---------- timing ----------
@@ -202,12 +207,18 @@ def _cycle(month: int) -> int:
     return (month - 1) % 12 + 1
 
 
-def _in_place(crop: Crop, location: str) -> Crop:
-    """Return the crop with its calendar for a greenhouse, cold frame or pot."""
-    if location == OPEN:
+def _in_place(crop: Crop, location: str, zone: str, start: int) -> Crop:
+    """Return the crop with its calendar for a greenhouse, cold frame or pot.
+
+    The months are counted from the start of the garden year, so a winter season
+    is one unbroken period for the planner.
+    """
+    if location == OPEN and start == 1:
         return crop
-    months = place_months({action: crop.months(action) for action in ACTIONS}, crop.min_temp_c, location)
-    return replace(crop, **{action: tuple(own) for action, own in months.items()})
+    months = place_months({action: crop.months(action) for action in ACTIONS}, crop.min_temp_c, location, zone)
+    return replace(
+        crop, **{action: tuple(sorted(season_month(month, start) for month in own)) for action, own in months.items()}
+    )
 
 
 def plant_area(crop: Crop) -> float:
@@ -303,7 +314,7 @@ def _options(crop: Crop, info: Yield, first_month: int) -> list[Block]:
 
 
 def _present_plants(
-    garden: Garden, crops: CropDatabase, yields: Yields, year: int, persons: int, skip: set[str]
+    garden: Garden, crops: CropDatabase, yields: Yields, year: int, persons: int, skip: set[str], start: int = 1
 ) -> list[Occupied]:
     """Return the plants that are (still) in the beds in the plan year."""
     result = []
@@ -321,12 +332,13 @@ def _present_plants(
         if not plant.planted_on:
             continue  # only on the list, not started yet
         started = date.fromisoformat(plant.planted_on)
-        placed = _in_place(crop, garden.location_of(plant))
-        ready, last = _harvest_window(placed, started.month, started.month, info.long)
-        shift = (year - started.year) * 12
-        if last - shift < 1 or started.year > year:
+        placed = _in_place(crop, garden.location_of(plant), crops.zone, start)
+        month = season_month(started.month, start)
+        ready, last = _harvest_window(placed, month, month, info.long)
+        shift = (year - season_year(started, start)) * 12
+        if last - shift < 1 or shift < 0:
             continue
-        months = range(max(1, started.month - shift), min(12, last - shift) + 1)
+        months = range(max(1, month - shift), min(12, last - shift) + 1)
         result.append(Occupied(crop.id, plant.bed_id, months, area, ready > shift))
     return result
 
@@ -338,11 +350,13 @@ class _Layout:
     """The beds while they are being filled."""
 
     def __init__(
-        self, garden: Garden, crops: CropDatabase, year: int, present: list[Occupied], kept: list[Block]
+        self, garden: Garden, crops: CropDatabase, year: int, present: list[Occupied], kept: list[Block],
+        start: int = 1,
     ) -> None:
         self.garden = garden
         self.crops = crops
         self.year = year
+        self.start = start
         self.location = {bed.id: bed.location for bed in garden.beds}
         self.area = {bed.id: bed.width * bed.length / 10000 for bed in garden.beds}
         self.free = {bed_id: [area] * 13 for bed_id, area in self.area.items()}  # index = month
@@ -367,7 +381,7 @@ class _Layout:
     def _rotates_badly(self, bed_id: str, family: str) -> bool:
         key = (bed_id, family)
         if key not in self._rotation:
-            self._rotation[key] = bool(self.garden.rotation_conflicts(bed_id, family, self.year))
+            self._rotation[key] = bool(self.garden.rotation_conflicts(bed_id, family, self.year, start=self.start))
         return self._rotation[key]
 
     def _fits(self, bed_id: str, option: Block, area: float) -> int:
@@ -498,17 +512,19 @@ def make_plan(
     previous: YearPlan | None = None,
 ) -> YearPlan:
     """Make the plan for a year. Blocks of the previous plan that were started stay put."""
-    plan = YearPlan(year=year, persons=persons, wishes=[dict(wish) for wish in wishes])
-    first_month = today.month if year == today.year else 1
+    plan = YearPlan(year=year, persons=persons, wishes=[dict(wish) for wish in wishes], start=season_start(crops.zone))
+    start = plan.start
+    first_month = season_month(today.month, start) if year == season_year(today, start) else 1
     wanted = {wish["crop_id"] for wish in wishes}
     locations = sorted({bed.location for bed in garden.beds}, key=lambda place: place != OPEN) or [OPEN]
     kept = [
         block
-        for block in (previous.blocks if previous else [])
+        # After a move to another climate the started plants are found in the garden itself.
+        for block in (previous.blocks if previous and previous.start == start else [])
         if block.crop_id in wanted and _started(block, garden)
     ]
     present = _present_plants(
-        garden, crops, yields, year, persons, {block.plant_uid for block in kept if block.plant_uid}
+        garden, crops, yields, year, persons, {block.plant_uid for block in kept if block.plant_uid}, start
     )
     returning = {item.crop_id for item in present if item.returns}
     kept_batches: dict[str, dict[int, int]] = {}  # crop -> batch -> month
@@ -528,7 +544,7 @@ def make_plan(
         options = {
             location: found
             for location in locations
-            if (found := _options(_in_place(crop, location), info, first_month))
+            if (found := _options(_in_place(crop, location, crops.zone, start), info, first_month))
         }
         if not options:
             if not done:
@@ -538,7 +554,7 @@ def make_plan(
             continue
         # Halfway the season only the sowings that are left are planned.
         usual = OPEN if OPEN in options else next(iter(options))
-        share = len(options[usual]) / len(_options(_in_place(crop, usual), info, 1))
+        share = len(options[usual]) / len(_options(_in_place(crop, usual, crops.zone, start), info, 1))
         todo = max(1, round(info.batches * share)) - sum(month >= first_month for month in done.values())
         groups: dict[str, list[list[Block]]] = {}
         for location, found in options.items():
@@ -573,7 +589,7 @@ def make_plan(
     for scale in SCALES:
         layouts = []
         for order in orders:
-            layout = _Layout(garden, crops, year, present, kept)
+            layout = _Layout(garden, crops, year, present, kept, start)
             for demand in sorted(demands, key=order):
                 count = max(1, round(demand.count * scale))
                 layout.place(demand.crop, count, demand.options, demand.batch)
@@ -590,13 +606,13 @@ def make_plan(
     return plan
 
 
-def move_block(block: Block, bed: Bed, garden: Garden, crop: Crop, info: Yield) -> None:
+def move_block(block: Block, bed: Bed, garden: Garden, crop: Crop, info: Yield, start: int = 1) -> None:
     """Put a block in another bed. Months change when the new bed is in another kind of place."""
     old = garden.find_bed(block.bed_id)
     block.bed_id = bed.id
     if _started(block, garden) or (old.location if old else OPEN) == bed.location:
         return
-    options = _options(_in_place(crop, bed.location), info, 1)
+    options = _options(_in_place(crop, bed.location, garden.zone, start), info, 1)
     option = min(options, key=lambda o: (o.harvest_from > 12, abs(o.ground_month - block.ground_month)), default=None)
     if option is not None:
         keep = ("id", "crop_id", "count", "bed_id", "batch", "plant_uid")
@@ -648,7 +664,7 @@ def describe_plan(
     tasks: list[dict[str, Any]] = []
     shopping: dict[str, dict[str, Any]] = {}
     linked = {block.plant_uid for block in plan.blocks if block.plant_uid}
-    present = _present_plants(garden, crops, yields, plan.year, plan.persons, linked)
+    present = _present_plants(garden, crops, yields, plan.year, plan.persons, linked, plan.start)
 
     for block in plan.blocks:
         crop = crops.get(block.crop_id)
@@ -666,7 +682,7 @@ def describe_plan(
             for other_id, months in neighbours
             if months.start < block.months.stop and block.months.start < months.stop
         }
-        rotation = garden.rotation_conflicts(block.bed_id if bed else None, crop.family, plan.year, block.plant_uid)
+        rotation = garden.rotation_conflicts(block.bed_id if bed else None, crop.family, plan.year, block.plant_uid, plan.start)
         done = _done_actions(block, garden)
         name = crop.name(language)
         common = {
@@ -732,6 +748,7 @@ def describe_plan(
 
     return {
         "year": plan.year,
+        "start_month": plan.start,
         "persons": plan.persons,
         "wishes": plan.wishes,
         "scale": plan.scale,
@@ -785,7 +802,7 @@ class YearPlans:
 
     def current(self, today: date) -> YearPlan | None:
         """Return the plan to show: the one made last, unless its year is over."""
-        years = [year for year in self._plans if year >= today.year]
+        years = [year for year, plan in self._plans.items() if year >= season_year(today, plan.start)]
         if self._active in years:
             return self._plans[self._active]
         return self._plans[min(years)] if years else None

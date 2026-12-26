@@ -9,6 +9,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
+from .climate import season_start
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .suggestions import suggest_crops
@@ -48,10 +49,12 @@ class YearPlanSensor(MoestuinEntity, SensorEntity):
         """Return the plan, the crops to choose from and suggestions for this garden."""
         data = self.data
         today = dt_util.now().date()
+        start = season_start(data.crops.zone)
         yields = data.year_plans.yields
         plan = data.year_plans.current(today)
         return {
-            "default_year": default_year(today),
+            "default_year": default_year(today, start),
+            "season_start": start,
             "plan": describe_plan(plan, data.garden, data.crops, yields, data.language, data.shop_url)
             if plan
             else None,

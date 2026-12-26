@@ -23,6 +23,7 @@ from homeassistant.helpers.script import ScriptRunResult
 from homeassistant.helpers.trigger import async_initialize_triggers, async_validate_trigger_config
 from homeassistant.util import dt as dt_util
 
+from .climate import season_start, season_year
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -398,13 +399,15 @@ class GardenVoice:
         growing = self._growing(item)
         bed_id = parsed.bed_id
         in_bed = [p for p in growing if bed_id and p.bed_id == bed_id]
+        start = season_start(self.data.garden.zone)
+        season = season_year(day, start)
         if action in (WATER, FERTILIZE) and growing:
             return [(p, self._log_action(action, p, parsed, day), False) for p in in_bed or growing]
         if action in (SOW, PLANT):
             # Last year's lettuce, or lettuce in another bed, is not the lettuce sown today.
             growing = [
                 p for p in growing
-                if p.season_year in (None, day.year) and (not bed_id or p.bed_id in (None, bed_id))
+                if p.season(start) in (None, season) and (not bed_id or p.bed_id in (None, bed_id))
             ]
             if action == PLANT:
                 waiting = [p for p in growing if not any(e["action"] in (ACTION_PLANT_OUT, LOG_SET_OUT) for e in p.log)]
@@ -412,7 +415,7 @@ class GardenVoice:
         elif not growing:
             # Already ticked off as harvested, but there was one more.
             uids = {uid for target in item.targets for uid in target.uids}
-            growing = [p for p in self.data.garden.plants if p.uid in uids and p.season_year == day.year]
+            growing = [p for p in self.data.garden.plants if p.uid in uids and p.season(start) == season]
         candidates = [p for p in growing if bed_id and p.bed_id == bed_id] or growing
         if candidates:
             plant = max(candidates, key=lambda p: max((e["date"] for e in p.log), default=""))

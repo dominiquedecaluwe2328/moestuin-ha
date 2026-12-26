@@ -16,6 +16,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
+from .climate import feed_season
 from .const import ACTION_PLANT_OUT, ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, DOMAIN, LOG_SET_OUT
 from .crops import Crop, CropDatabase
 from .garden import Bed, GardenPlant
@@ -66,7 +67,6 @@ SOIL_FIT: dict[str, dict[str, float]] = {
     "peat": {"rich": 0.5, "loose": 0.5, "well_drained": -0.5},
 }
 # During the growing season, crops that can start within this many months go first.
-SEASON_MONTHS = range(4, 10)
 SOON_MONTHS = 2
 
 
@@ -126,7 +126,7 @@ def next_start(crop: Crop, month: int) -> tuple[str, int]:
     return action, best[2]
 
 
-def _score(choice: Choice, rank: int, answers: dict[str, Any], month: int) -> float:
+def _score(choice: Choice, rank: int, answers: dict[str, Any], month: int, zone: str) -> float:
     crop = choice.crop
     score = -0.5 * rank
     if answers["experience"] == "beginner":
@@ -136,7 +136,7 @@ def _score(choice: Choice, rank: int, answers: dict[str, Any], month: int) -> fl
         score += SOIL_FIT.get(answers["soil"], {}).get(crop.soil, 0)
     if answers["sun"] == "partial_shade":
         score += 2 if crop.sun == "partial_shade" else -1
-    if month in SEASON_MONTHS and (next_start(crop, month)[1] - month) % 12 <= SOON_MONTHS:
+    if month in feed_season(zone) and (next_start(crop, month)[1] - month) % 12 <= SOON_MONTHS:
         score += 3
     return score
 
@@ -202,7 +202,7 @@ def propose(
     for food in foods:
         reasons = [_unsuitable(choice, answers, beds[0]) for choice in choices[food]]
         fitting = [
-            (_score(choice, rank, answers, month), choice.crop)
+            (_score(choice, rank, answers, month, crops.zone), choice.crop)
             for rank, (choice, reason) in enumerate(zip(choices[food], reasons, strict=True))
             if reason is None
         ]

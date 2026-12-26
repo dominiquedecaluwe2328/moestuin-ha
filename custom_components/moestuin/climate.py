@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import replace
+from datetime import date
 from functools import cache
 import json
 from math import asin, cos, radians, sin, sqrt
@@ -33,10 +34,20 @@ from .const import (
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    CONTINENTAL,
+    COOL,
     FERTILIZE_MONTHS,
     FROST_SEASON_MONTHS,
+    MILD,
+    NORDIC,
+    REVIEW_MONTH,
     SOW_SEASON_MONTHS,
+    TEMPERATE,
+    TROPICAL,
+    TURNED_AROUND,
+    WARM,
     WATER_SEASON_MONTHS,
+    ZONES,
 )
 from .locations import month_runs
 
@@ -48,16 +59,6 @@ if TYPE_CHECKING:
 
 CONF_CLIMATE: Final = "climate"
 AUTO: Final = "auto"
-TEMPERATE: Final = "temperate"  # North Sea and Atlantic lowlands: the calendars as they are
-MILD: Final = "mild"  # around the Mediterranean, the inland south-east of the USA
-WARM: Final = "warm"  # hardly any frost, hot summers: the far south of Europe, Gulf coast, California
-TROPICAL: Final = "tropical"  # no frost at all: south Florida, Hawaii
-CONTINENTAL: Final = "continental"  # Central Europe: cold winters, warm summers
-COOL: Final = "cool"  # Scotland, southern Scandinavia, Atlantic Canada and high ground
-NORDIC: Final = "nordic"  # a short summer: the far north, the Canadian prairies, Alaska
-ZONES: Final = [TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL]
-# Here the cool season is the growing season; the months are in data/calendars.json.
-TURNED_AROUND: Final = (WARM, TROPICAL)
 CALENDARS_FILE: Final = Path(__file__).parent / "data" / "calendars.json"
 
 # From this height the season is a month shorter than in the lowlands around it.
@@ -329,6 +330,32 @@ FEED_SEASON: Final[dict[str, tuple[int, ...]]] = {
     WARM: ALL_YEAR,
     TROPICAL: ALL_YEAR,
 }
+
+
+# Where winter is the growing season, a garden year runs from August up to and including July.
+SEASON_START: Final[dict[str, int]] = {WARM: 8, TROPICAL: 8}
+# The two months in which someone is asked to look back on the season.
+REVIEW_MONTHS: Final[dict[str, tuple[int, int]]] = {MILD: (11, 12), WARM: (6, 7), TROPICAL: (5, 6)}
+
+
+def season_start(zone: str) -> int:
+    """Return the month in which the garden year begins."""
+    return SEASON_START.get(zone, 1)
+
+
+def season_year(day: date, start: int) -> int:
+    """Return the year in which the garden year of this day began."""
+    return day.year - (day.month < start)
+
+
+def season_month(month: int, start: int) -> int:
+    """Return the place of a month in the garden year, 1 for the first one."""
+    return (month - start) % 12 + 1
+
+
+def review_months(zone: str) -> tuple[int, int]:
+    """Return the months in which the season is over and can be looked back on."""
+    return REVIEW_MONTHS.get(zone, (REVIEW_MONTH, REVIEW_MONTH + 1))
 
 
 def sow_season(zone: str) -> tuple[int, ...]:

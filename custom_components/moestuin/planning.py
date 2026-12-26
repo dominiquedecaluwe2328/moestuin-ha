@@ -11,10 +11,10 @@ CATCH_CROP_MAX_DAYS = 60
 MAX_SUGGESTIONS = 8
 
 
-def _goes_in_now(crop: Crop, month: int, location: str) -> bool:
+def _goes_in_now(crop: Crop, month: int, location: str, zone: str) -> bool:
     """Whether a crop can be sown or planted in this place this month or next."""
     months = {month, month % 12 + 1}
-    own = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location)
+    own = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location, zone)
     return bool(months & {*own[ACTION_SOW_OUTDOORS], *own[ACTION_PLANT_OUT]})
 
 
@@ -41,7 +41,7 @@ def bed_suggestions(
     fitting = [
         crop
         for crop in crops.crops
-        if _goes_in_now(crop, month, bed.location) and crop.id not in enemies and crop.id not in growing_ids
+        if _goes_in_now(crop, month, bed.location, crops.zone) and crop.id not in enemies and crop.id not in growing_ids
     ]
     after = sorted((c for c in fitting if c.family not in recent_families), key=rank)
     between = (

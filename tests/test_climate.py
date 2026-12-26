@@ -1,5 +1,7 @@
 """Tests for the climate zones."""
 
+from datetime import date
+
 import pytest
 
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
@@ -21,6 +23,8 @@ from custom_components.moestuin.climate import (
     detect_zone,
     feed_season,
     pest_months,
+    review_months,
+    season_start,
     water_season,
     zone_for,
     zone_months,
@@ -28,10 +32,14 @@ from custom_components.moestuin.climate import (
 from custom_components.moestuin.const import ACTIONS
 from custom_components.moestuin.coordinator import parse_forecast
 from custom_components.moestuin.crops import CropDatabase
-from custom_components.moestuin.garden import outdoor_months
+from custom_components.moestuin.garden import Bed, Garden, GardenPlant, outdoor_months
+from custom_components.moestuin.guide import guide_plant
+from custom_components.moestuin.locations import place_months
 from custom_components.moestuin.tips import Tips
+from custom_components.moestuin.year_plan import YearPlans, Yields, default_year, describe_plan, make_plan, move_block
 
 DATABASES = {zone: CropDatabase.load(zone=zone) for zone in ZONES}
+YIELDS = Yields.load()
 
 
 @pytest.mark.parametrize(
@@ -266,7 +274,7 @@ def test_seasons() -> None:
 
 @pytest.mark.parametrize("zone", [TEMPERATE, WARM])
 def test_months_per_region(zone) -> None:
-    """The encyclopedia compares the regions, whatever the climate of the garden is."""
+    """The schedules in docs know every region, whatever the climate of the garden is."""
     db = DATABASES[zone]
     for plant in (db.get("tomato"), db.varieties_of("tomato")[0]):
         regions = db.region_months(plant.id)
@@ -287,3 +295,150 @@ async def test_feeding_in_florida(hass: HomeAssistant, entry) -> None:
     garden = entry.runtime_data.garden
     assert garden.zone == TROPICAL
     assert 12 in garden.plants[0].feed_months
+
+
+def _garden(hass: HomeAssistant, zone: str) -> Garden:
+    """A garden with three open beds and a greenhouse."""
+    garden = Garden(hass)
+    garden.zone = zone
+    for number, location in enumerate(("open", "open", "open", "greenhouse")):
+        garden._beds[f"b{number}"] = Bed(id=f"b{number}", name=f"Bed {number}", width=120, length=500, location=location)
+    return garden
+
+
+def _grown(garden: Garden, crop_id: str, day: str) -> GardenPlant:
+    """A plant in the first bed."""
+    plant = GardenPlant.from_crop(DATABASES[garden.zone].get(crop_id), "en")
+    plant.planted_on, plant.bed_id = day, "b0"
+    garden._plants[plant.uid] = plant
+    return plant
+
+
+def _plan(garden: Garden, today: date, *crops: str):
+    year = default_year(today, season_start(garden.zone))
+    wishes = [{"crop_id": crop, "amount": "normal"} for crop in crops]
+    return make_plan(garden, DATABASES[garden.zone], YIELDS, year=year, persons=2, wishes=wishes, today=today)
+
+
+@pytest.mark.parametrize(
+    ("zone", "day", "year"),
+    [
+        (TEMPERATE, date(2026, 8, 31), 2026), (TEMPERATE, date(2026, 9, 1), 2027), (NORDIC, date(2027, 1, 1), 2027),
+        (WARM, date(2026, 8, 1), 2026), (WARM, date(2027, 2, 1), 2026), (WARM, date(2027, 4, 1), 2027),
+    ],
+)
+def test_default_plan_year(zone, day, year) -> None:
+    """In the far south a plan runs from August up to and including July."""
+    assert default_year(day, season_start(zone)) == year
+
+
+@pytest.mark.parametrize("zone", [WARM, TROPICAL])
+def test_year_plan_across_the_new_year(hass: HomeAssistant, zone) -> None:
+    """Winter is one season: cabbages go in before the new year and lettuce carries on after it."""
+    garden = _garden(hass, zone)
+    plan = _plan(garden, date(2027, 6, 1), "broccoli", "lettuce", "garlic", "tomato")
+    assert (plan.year, plan.start) == (2027, 8)
+    assert not plan.unplaced and not plan.too_late
+
+    def month(place: int) -> int:
+        return (place + 6) % 12 + 1
+
+    crops = DATABASES[zone]
+    for block in plan.blocks:
+        crop = crops.get(block.crop_id)
+        assert month(block.ground_month) in {*crop.months("sow_outdoors"), *crop.months("plant_out")}
+        assert month(block.harvest_from) in crop.months("harvest")
+    lettuce = {month(b.ground_month) for b in plan.blocks if b.crop_id == "lettuce"}
+    assert lettuce & {9, 10, 11, 12} and lettuce & {1, 2, 3}
+    broccoli = next(b for b in plan.blocks if b.crop_id == "broccoli")
+    assert (month(broccoli.sow_month), month(broccoli.ground_month)) == (9, 10)
+    assert describe_plan(plan, garden, crops, YIELDS, "en", lambda _: None)["start_month"] == 8
+
+
+def test_year_plan_halfway_a_winter_season(hass: HomeAssistant) -> None:
+    """In January the plan of last August still runs, and what grows there counts."""
+    garden = _garden(hass, WARM)
+    _grown(garden, "broccoli", "2026-11-10")
+    plan = _plan(garden, date(2027, 1, 5), "broccoli", "carrot", "garlic")
+    assert plan.year == 2026
+    assert plan.present == ["broccoli"]
+    assert plan.too_late == ["garlic"]
+    assert plan.blocks and all(block.ground_month >= 6 for block in plan.blocks)
+
+    plans = YearPlans(hass, YIELDS)
+    plans._plans[2026] = plan
+    assert plans.current(date(2027, 7, 31)) is plan
+    assert plans.current(date(2027, 8, 1)) is None
+
+
+def test_rotation_in_a_winter_season(hass: HomeAssistant) -> None:
+    """A cabbage from February belongs to the season that began in August."""
+    garden = _garden(hass, WARM)
+    plant = _grown(garden, "broccoli", "2027-02-10")
+    assert plant.season_year == 2027 and plant.season(8) == 2026
+    assert garden.rotation_conflicts("b0", "brassicaceae", 2027, start=8) == [plant]
+    assert garden.rotation_conflicts("b0", "brassicaceae", 2026, start=8) == []
+
+
+def test_move_to_another_bed_keeps_the_season(hass: HomeAssistant) -> None:
+    """Months stay counted from August when a block goes to another kind of place."""
+    garden = _garden(hass, WARM)
+    plan = _plan(garden, date(2027, 6, 1), "tomato")
+    block = plan.blocks[0]
+    before = block.ground_month
+    crop = DATABASES[WARM].get("tomato")
+    other = "b0" if garden.find_bed(block.bed_id).location == "greenhouse" else "b3"
+    move_block(block, garden.find_bed(other), garden, crop, YIELDS.get(crop), plan.start)
+    assert (block.bed_id, block.ground_month) == (other, before)
+
+
+def test_glass_per_zone() -> None:
+    """How much earlier a greenhouse starts depends on the climate."""
+
+    def tomato(zone: str) -> list[int]:
+        crop = DATABASES[zone].get("tomato")
+        months = {action: crop.months(action) for action in ACTIONS}
+        return place_months(months, crop.min_temp_c, "greenhouse", zone)["plant_out"]
+
+    assert (min(tomato(TEMPERATE)), min(tomato(NORDIC)), min(tomato(MILD))) == (4, 5, 3)
+    for zone in TURNED_AROUND:
+        assert tomato(zone) == sorted(DATABASES[zone].get("tomato").months("plant_out"))
+
+
+@pytest.mark.parametrize(
+    ("zone", "planted", "day", "asked"),
+    [
+        (TEMPERATE, "2026-05-10", date(2026, 10, 1), True), (TEMPERATE, "2025-05-10", date(2026, 10, 1), False),
+        (WARM, "2026-10-10", date(2027, 6, 1), True), (WARM, "2026-05-10", date(2027, 6, 1), False),
+    ],
+)
+def test_review_of_the_season(hass: HomeAssistant, zone, planted, day, asked) -> None:
+    """The look back is about the season that ends, also when it began before the new year."""
+    garden = _garden(hass, zone)
+    _grown(garden, "carrot", planted)
+    assert day.month in review_months(zone)
+    assert bool(garden.to_review(day)) is asked
+
+
+async def test_climate_of_a_plant(hass: HomeAssistant, entry) -> None:
+    """Plants know the climate, for their season, feeding and place."""
+    data = {**entry.data, CONF_LATITUDE: 25.76, CONF_LONGITUDE: -80.19}  # Miami
+    hass.config_entries.async_update_entry(entry, data=data)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.services.async_call(
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+    )
+    plant = entry.runtime_data.garden.plants[0]
+    assert plant.climate == TROPICAL
+    assert plant.as_attributes("en")["feed_months"] == list(range(1, 13))
+    by_hand = GardenPlant(uid="x", name="Arracacha", details={"climate": TROPICAL})
+    assert by_hand.in_season(date(2027, 1, 15))
+    assert not GardenPlant(uid="y", name="Arracacha").in_season(date(2027, 1, 15))
+    assert hass.states.get("sensor.moestuin_year_plan").attributes["season_start"] == 8
+
+
+def test_guide_shows_only_the_own_region() -> None:
+    """The encyclopedia gives the months of the region of the garden, not of all regions."""
+    plant = guide_plant(DATABASES[MILD], "tomato", "en")
+    assert plant["region"] == MILD
+    assert "regions" not in plant

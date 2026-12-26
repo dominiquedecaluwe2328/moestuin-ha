@@ -229,7 +229,8 @@ class MoestuinYearPlan extends HTMLElement {
     const t = this._t;
     const plannable = new Set(this._attrs.plannable || []);
     const names = this._d.crops.filter((c) => plannable.has(c.id));
-    const now = new Date().getFullYear();
+    const start = this._attrs.season_start || 1;
+    const now = new Date().getFullYear() - (new Date().getMonth() + 1 < start ? 1 : 0);
     const years = [...new Set([now, now + 1, this._year])].sort();
     const chosen = [...this._wishes].map(([id, amount]) => {
       const crop = this._crop(id);
@@ -244,7 +245,7 @@ class MoestuinYearPlan extends HTMLElement {
       <p class="muted">${esc(t.intro)}</p>
       <div class="settings">
         <div class="setting"><span>${esc(t.persons)}</span><span class="stepper"><button data-persons="-1" aria-label="−">−</button><b>${this._persons}</b><button data-persons="1" aria-label="+">+</button></span></div>
-        <div class="setting"><span>${esc(t.year)}</span><span class="seg">${years.map((y) => `<button data-year="${y}" class="${y === this._year ? "on" : ""}">${y}</button>`).join("")}</span></div>
+        <div class="setting"><span>${esc(t.year)}</span><span class="seg">${years.map((y) => `<button data-year="${y}" class="${y === this._year ? "on" : ""}">${this._yearName(y, start)}</button>`).join("")}</span></div>
       </div>
       <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="search" list="plan-crops" placeholder="${esc(t.pick)}">
         <datalist id="plan-crops">${names.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist></div>
@@ -268,7 +269,7 @@ class MoestuinYearPlan extends HTMLElement {
     if (plan.too_late.length) notes.push(["info", t.too_late(plan.too_late.join(", "))]);
     if (plan.present.length) notes.push(["info", t.present(plan.present.join(", "))]);
     return `<section class="box head">
-      <div class="head-row"><div><h3>📅 ${esc(t.heading(plan.year))}</h3>
+      <div class="head-row"><div><h3>📅 ${esc(t.heading(this._yearName(plan.year, plan.start_month)))}</h3>
         <div class="muted">${esc(t.summary(plan.persons, new Set(plan.blocks.map((b) => b.crop_id)).size))}</div></div>
         <button class="pill" id="edit"><ha-icon icon="mdi:pencil"></ha-icon>${esc(t.edit)}</button></div>
       ${notes.map(([cls, text]) => `<div class="note ${cls}">${esc(text)}</div>`).join("")}
@@ -280,10 +281,21 @@ class MoestuinYearPlan extends HTMLElement {
     return item.row_m ? `${t.plants(item.count)} (${t.row(this._num(item.row_m))})` : t.plants(item.count);
   }
 
+  // Where winter is the growing season, a garden year runs from August up to and including July.
+  _yearName(year, start) {
+    return (start || 1) > 1 ? `${year}/${year + 1}` : `${year}`;
+  }
+
+  // The months of a plan are counted from its first month: turn a list of January to December around.
+  _inOrder(plan, list) {
+    const first = (plan.start_month || 1) - 1;
+    return [...list.slice(first), ...list.slice(0, first)];
+  }
+
   // Counts the months from now to a month of the plan, negative when it has passed.
   _away(plan, month) {
     const now = new Date();
-    return (plan.year - now.getFullYear()) * 12 + month - 1 - now.getMonth();
+    return (plan.year - now.getFullYear()) * 12 + (plan.start_month || 1) + month - 2 - now.getMonth();
   }
 
   _tasks(plan) {
@@ -298,7 +310,7 @@ class MoestuinYearPlan extends HTMLElement {
     const open = months.filter(({ m, tasks }) => this._away(plan, m) >= 0 || tasks.some((x) => !x.done));
     const shown = this._all ? months : open.slice(0, 3);
     return `<section class="box"><h3>🗓️ ${esc(t.tasks)}</h3>
-      ${shown.map(({ m, tasks, picks }) => `<div class="month ${this._away(plan, m) === 0 ? "now" : ""}"><div class="m-name">${esc(t.months[m - 1])}</div>
+      ${shown.map(({ m, tasks, picks }) => `<div class="month ${this._away(plan, m) === 0 ? "now" : ""}"><div class="m-name">${esc(this._inOrder(plan, t.months)[m - 1])}</div>
         ${tasks.map((x) => `<div class="task ${x.done ? "done" : ""}">
           <span class="a-dot" style="--c:${COLORS[x.action]}"><ha-icon icon="${ICONS[x.action]}"></ha-icon></span>
           <div class="grow"><b>${esc(x.name)}</b> ${esc(t.action[x.action])}
@@ -347,7 +359,7 @@ class MoestuinYearPlan extends HTMLElement {
     return `<section class="box"><h3>🧑‍🌾 ${esc(t.beds)}</h3>
       <div class="legend">${["raise", "grow", "pick"].map((k) => `<span><i class="${k}"></i>${esc(t.legend[k])}</span>`).join("")}</div>
       ${groups.map(({ bed, blocks }) => `<div class="bed"><div class="bed-title"><b>${esc(bed ? bed.name : t.no_bed)}</b>${bed ? `<span class="muted small">${this._num(bed.width / 100)} × ${this._num(bed.length / 100)} m</span>` : ""}</div>
-        ${blocks.length ? `<div class="g-bar letters">${t.letters.map((l) => `<span>${l}</span>`).join("")}</div>${perCrop(blocks).map(row).join("")}` : `<div class="muted small">${esc(t.empty_bed)}</div>`}
+        ${blocks.length ? `<div class="g-bar letters">${this._inOrder(plan, t.letters).map((l) => `<span>${l}</span>`).join("")}</div>${perCrop(blocks).map(row).join("")}` : `<div class="muted small">${esc(t.empty_bed)}</div>`}
       </div>`).join("")}
     </section>`;
   }
