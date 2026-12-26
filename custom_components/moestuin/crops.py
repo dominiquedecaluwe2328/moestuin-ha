@@ -81,6 +81,7 @@ class Crop:
             latin=data.get("latin", ""),
             groups=tuple(data.get("groups", [])),
             icon=data.get("icon"),
+            extended=data.get("extended", False),
         )
 
 

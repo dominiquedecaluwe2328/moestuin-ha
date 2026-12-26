@@ -3,7 +3,10 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.27.1";
+const PANEL_VERSION = "0.28.0";
+
+// Parts that get the full width on a wide screen, next to the garden itself.
+const FULL_VIEWS = ["microgreens", "guide"];
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -87,16 +90,16 @@ class MoestuinPanel extends HTMLElement {
       this._wizard.hass = this._hass;
       if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
     }
-    // The encyclopedia can be read while the garden is still empty.
-    const guide = this._layout === "wide" && this._view === "guide";
-    slot.hidden = !show || guide;
-    this.shadowRoot.querySelector(".grid").hidden = show || guide;
+    // The microgreens and the encyclopedia also work while the garden is still empty.
+    const full = this._layout === "wide" && FULL_VIEWS.includes(this._view);
+    slot.hidden = !show || full;
+    this.shadowRoot.querySelector(".grid").hidden = show || full;
   }
 
   _build(wide) {
     const title = this._panel?.title || "Moestuin";
     const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
-    const words = lang === "nl" ? { garden: "Mijn tuin", guide: "Encyclopedie" } : { garden: "My garden", guide: "Plant guide" };
+    const words = lang === "nl" ? { garden: "Mijn tuin", microgreens: "Kiemgroenten", guide: "Encyclopedie" } : { garden: "My garden", microgreens: "Microgreens", guide: "Plant guide" };
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; height: 100%; background: #f3eedf; overflow-y: auto; }
@@ -122,12 +125,13 @@ class MoestuinPanel extends HTMLElement {
       <div class="toolbar"><ha-menu-button></ha-menu-button><span>${title}</span>
         ${wide ? `<div class="views" role="tablist">
           <button role="tab" data-view="garden">${words.garden}</button>
+          <button role="tab" data-view="microgreens">${words.microgreens}</button>
           <button role="tab" data-view="guide">${words.guide}</button>
         </div>` : ""}
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
-      </div>${wide ? `<div id="guide" hidden></div>` : ""}</div>`;
+      </div>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}</div>`;
     const make = (config) => {
       const card = document.createElement("moestuin-card");
       card.setConfig(config);
@@ -152,19 +156,19 @@ class MoestuinPanel extends HTMLElement {
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
   }
 
-  // Wide screens: switch between the garden and the encyclopedia, which gets the full width.
+  // Wide screens: switch between the garden and the parts that get the full width.
   _wireViews(make) {
-    const guide = this.shadowRoot.getElementById("guide");
     const buttons = [...this.shadowRoot.querySelectorAll("[data-view]")];
     const show = (view) => {
       this._view = view;
-      if (view === "guide" && !guide.firstChild) {
-        const card = make({ tabs: ["guide"], wizard: false });
-        guide.appendChild(card);
+      const page = FULL_VIEWS.includes(view) && this.shadowRoot.getElementById(view);
+      if (page && !page.firstChild) {
+        const card = make({ tabs: [view], wizard: false });
+        page.appendChild(card);
         this._cards.push(card);
         card.hass = this._hass;
       }
-      guide.hidden = view !== "guide";
+      for (const id of FULL_VIEWS) this.shadowRoot.getElementById(id).hidden = view !== id;
       buttons.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
     };
     buttons.forEach((b) =>

@@ -1,0 +1,1073 @@
+{
+ "microgreens": [
+  {
+   "id": "cress",
+   "name": {
+    "nl": "Tuinkers",
+    "en": "Garden cress"
+   },
+   "latin": "Lepidium sativum",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    7,
+    10
+   ],
+   "seed_g": 8,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Kers",
+    "Sterrenkers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De zaden worden slijmerig als ze nat zijn: niet weken, wel vaak vernevelen. Lukt ook op een laagje watten of keukenpapier.",
+     "en": "The seeds turn slimy when wet: do not soak them, but mist often. Also grows on cotton wool or kitchen paper."
+    },
+    "taste": {
+     "nl": "Pittig en fris, een beetje als mosterd.",
+     "en": "Peppery and fresh, a little like mustard."
+    },
+    "dishes": {
+     "nl": "Op een boterham met ei of kaas, door kwark, op soep.",
+     "en": "On bread with egg or cheese, in quark, on soup."
+    }
+   }
+  },
+  {
+   "id": "radish",
+   "name": {
+    "nl": "Radijs",
+    "en": "Radish"
+   },
+   "latin": "Raphanus sativus",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    6,
+    10
+   ],
+   "seed_g": 14,
+   "temp_c": [
+    15,
+    24
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Radijskers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De snelste van allemaal en ideaal om mee te beginnen. Leg de eerste dagen een licht gewicht op de zaden, dan wortelen ze stevig.",
+     "en": "The fastest of all and ideal for a first try. Put a light weight on the seeds for the first days, so they root firmly."
+    },
+    "taste": {
+     "nl": "Knapperig en scherp, precies radijs.",
+     "en": "Crunchy and sharp, just like a radish."
+    },
+    "dishes": {
+     "nl": "Op brood met roomkaas, in salades, op een pokébowl.",
+     "en": "On bread with cream cheese, in salads, on a poke bowl."
+    }
+   }
+  },
+  {
+   "id": "daikon",
+   "name": {
+    "nl": "Daikon",
+    "en": "Daikon radish"
+   },
+   "latin": "Raphanus sativus var. longipinnatus",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    7,
+    10
+   ],
+   "seed_g": 13,
+   "temp_c": [
+    15,
+    24
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Rettichkers",
+    "Kaiware",
+    "Daikon cress"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Zeer kiemkrachtig, met lange witte stelen. Oogst voor het eerste echte blad verschijnt, daarna worden de stelen draderig.",
+     "en": "Germinates very strongly, with long white stems. Harvest before the first true leaf appears, after that the stems turn stringy."
+    },
+    "taste": {
+     "nl": "Pittig als rettich, met een frisse nasmaak.",
+     "en": "Hot like white radish, with a fresh finish."
+    },
+    "dishes": {
+     "nl": "In sushi en rijstrolletjes, op ramen, bij gegrilde vis.",
+     "en": "In sushi and rice rolls, on ramen, with grilled fish."
+    }
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": {
+    "nl": "Broccoli",
+    "en": "Broccoli"
+   },
+   "latin": "Brassica oleracea var. italica",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 7,
+   "temp_c": [
+    16,
+    24
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Broccokers",
+    "Broccolikers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Zaai dun genoeg: te dicht op elkaar gaan ze rotten. Zorg voor frisse lucht rond de schaal.",
+     "en": "Do not sow too thickly: crowded seedlings rot. Keep fresh air moving around the tray."
+    },
+    "taste": {
+     "nl": "Zacht, met een lichte koolsmaak.",
+     "en": "Mild, with a light cabbage flavour."
+    },
+    "dishes": {
+     "nl": "Op een broodje avocado, in een smoothie, door een salade.",
+     "en": "On avocado toast, in a smoothie, in a salad."
+    }
+   }
+  },
+  {
+   "id": "red_cabbage",
+   "name": {
+    "nl": "Rode kool",
+    "en": "Red cabbage"
+   },
+   "latin": "Brassica oleracea var. capitata f. rubra",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 7,
+   "temp_c": [
+    16,
+    24
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Rodekoolkers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De paarse kleur wordt dieper met veel licht en een wat koelere plek.",
+     "en": "The purple colour deepens with plenty of light and a slightly cooler spot."
+    },
+    "taste": {
+     "nl": "Zacht en een beetje zoet.",
+     "en": "Mild and slightly sweet."
+    },
+    "dishes": {
+     "nl": "In koolsalade, op tacos, als kleur op een witte soep.",
+     "en": "In slaw, on tacos, as colour on a pale soup."
+    }
+   }
+  },
+  {
+   "id": "kohlrabi",
+   "name": {
+    "nl": "Paarse koolrabi",
+    "en": "Purple kohlrabi"
+   },
+   "latin": "Brassica oleracea var. gongylodes",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 7,
+   "temp_c": [
+    16,
+    24
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Koolrabi",
+    "Kohlrabi"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Groeit net zo makkelijk als broccoli, maar met felpaarse stelen. Geef veel licht voor de mooiste kleur.",
+     "en": "Grows as easily as broccoli, but with bright purple stems. Give plenty of light for the best colour."
+    },
+    "taste": {
+     "nl": "Zacht en zoetig, als rauwe koolrabi.",
+     "en": "Mild and sweet, like raw kohlrabi."
+    },
+    "dishes": {
+     "nl": "Door een appelsalade, op een burger, bij witvis.",
+     "en": "In an apple salad, on a burger, with white fish."
+    }
+   }
+  },
+  {
+   "id": "mustard",
+   "name": {
+    "nl": "Mosterd",
+    "en": "Mustard"
+   },
+   "latin": "Brassica juncea",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Mosterdkers",
+    "Mosterdcress"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Fijn zaad: strooi het gelijkmatig met een zoutstrooier. Niet weken.",
+     "en": "Fine seed: spread it evenly with a salt shaker. Do not soak."
+    },
+    "taste": {
+     "nl": "Scherp, het prikt in je neus als mosterd.",
+     "en": "Hot, it tickles your nose like mustard."
+    },
+    "dishes": {
+     "nl": "Op rosbief, in een aardappelsalade, bij kaas.",
+     "en": "On roast beef, in potato salad, with cheese."
+    }
+   }
+  },
+  {
+   "id": "rocket",
+   "name": {
+    "nl": "Rucola",
+    "en": "Rocket"
+   },
+   "latin": "Eruca vesicaria",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 4,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Rucolakers",
+    "Arugula"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De zaden worden slijmerig als ze nat zijn, dus niet weken. Vernevel in plaats van te gieten.",
+     "en": "The seeds turn slimy when wet, so do not soak them. Mist instead of pouring."
+    },
+    "taste": {
+     "nl": "Nootachtig en peperig.",
+     "en": "Nutty and peppery."
+    },
+    "dishes": {
+     "nl": "Op pizza na het bakken, op carpaccio, door pasta.",
+     "en": "On pizza after baking, on carpaccio, in pasta."
+    }
+   }
+  },
+  {
+   "id": "mizuna",
+   "name": {
+    "nl": "Mizuna",
+    "en": "Mizuna"
+   },
+   "latin": "Brassica rapa var. nipposinica",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Japanse mosterdsla"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Oogst je iets later, dan krijg je de sierlijke geveerde blaadjes erbij.",
+     "en": "Harvest a little later and you also get the pretty feathered leaves."
+    },
+    "taste": {
+     "nl": "Mild kruidig, veel zachter dan mosterd.",
+     "en": "Gently spicy, much milder than mustard."
+    },
+    "dishes": {
+     "nl": "In een Aziatische salade, op noedels, bij zalm.",
+     "en": "In an Asian salad, on noodles, with salmon."
+    }
+   }
+  },
+  {
+   "id": "pea",
+   "name": {
+    "nl": "Erwtenscheuten",
+    "en": "Pea shoots"
+   },
+   "latin": "Pisum sativum",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 4,
+   "harvest_days": [
+    8,
+    14
+   ],
+   "seed_g": 110,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": false,
+   "regrow": true,
+   "aliases": [
+    "Erwt",
+    "Erwtenkers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Gebruik gewone gedroogde groene erwten voor kiemgroente. Knip boven het onderste blaadje, dan groeien ze nog een keer aan.",
+     "en": "Use whole dried green peas sold for sprouting. Cut above the lowest leaf and they grow back once."
+    },
+    "taste": {
+     "nl": "Zoet en knapperig, als verse doperwten.",
+     "en": "Sweet and crunchy, like fresh garden peas."
+    },
+    "dishes": {
+     "nl": "Kort roerbakken met knoflook, door risotto, rauw in een salade.",
+     "en": "Briefly stir-fried with garlic, in risotto, raw in a salad."
+    }
+   }
+  },
+  {
+   "id": "sunflower",
+   "name": {
+    "nl": "Zonnebloem",
+    "en": "Sunflower"
+   },
+   "latin": "Helianthus annuus",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 4,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 70,
+   "temp_c": [
+    18,
+    24
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Zonnebloemscheuten"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Leg een gewicht op de zaden: zo duwen ze zich los en vallen de harde schillen er makkelijker af. Veeg de laatste schillen weg met je hand.",
+     "en": "Put a weight on the seeds: they push against it and shed their hard hulls more easily. Brush off the last hulls by hand."
+    },
+    "taste": {
+     "nl": "Nootachtig en stevig, met veel beet.",
+     "en": "Nutty and firm, with a good bite."
+    },
+    "dishes": {
+     "nl": "Als basis van een salade, in een wrap, door pesto.",
+     "en": "As the base of a salad, in a wrap, in pesto."
+    }
+   }
+  },
+  {
+   "id": "alfalfa",
+   "name": {
+    "nl": "Alfalfa",
+    "en": "Alfalfa"
+   },
+   "latin": "Medicago sativa",
+   "level": "easy",
+   "method": "sprouter",
+   "soak_hours": [
+    6,
+    8
+   ],
+   "dark_days": 4,
+   "harvest_days": [
+    5,
+    7
+   ],
+   "seed_g": 10,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Luzerne"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Zet de kiemen de laatste dag in het licht, dan kleuren de blaadjes groen.",
+     "en": "Put the sprouts in the light on the last day, so the leaves turn green."
+    },
+    "taste": {
+     "nl": "Fris en zacht nootachtig.",
+     "en": "Fresh and gently nutty."
+    },
+    "dishes": {
+     "nl": "Op een broodje gezond, in een wrap, op een salade.",
+     "en": "On a sandwich, in a wrap, on a salad."
+    },
+    "caution": {
+     "nl": "Eet er geen grote hoeveelheden van als je lupus hebt: alfalfa bevat een stof die klachten kan uitlokken.",
+     "en": "Do not eat large amounts if you have lupus: alfalfa contains a substance that can trigger symptoms."
+    }
+   }
+  },
+  {
+   "id": "red_clover",
+   "name": {
+    "nl": "Rode klaver",
+    "en": "Red clover"
+   },
+   "latin": "Trifolium pratense",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 8,
+   "temp_c": [
+    16,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Klaver",
+    "Clover"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Lijkt op alfalfa, maar groeit goed op een kweekschaal. Laat je hem langer staan, dan zie je de eerste klaverblaadjes.",
+     "en": "Similar to alfalfa, but does well on a tray. Leave it longer and you will see the first clover leaves."
+    },
+    "taste": {
+     "nl": "Mild en een beetje zoet.",
+     "en": "Mild and slightly sweet."
+    },
+    "dishes": {
+     "nl": "Op brood, in een omelet, door een groene salade.",
+     "en": "On bread, in an omelette, in a green salad."
+    }
+   }
+  },
+  {
+   "id": "fenugreek",
+   "name": {
+    "nl": "Fenegriek",
+    "en": "Fenugreek"
+   },
+   "latin": "Trigonella foenum-graecum",
+   "level": "easy",
+   "method": "sprouter",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 2,
+   "harvest_days": [
+    4,
+    6
+   ],
+   "seed_g": 30,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Methi"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Oogst jong, als de kiem net zo lang is als een vingerkootje. Daarna worden ze bitter.",
+     "en": "Harvest young, when the sprout is about 2 to 3 cm long. After that they turn bitter."
+    },
+    "taste": {
+     "nl": "Kruidig, als kerrie, met een klein bittertje.",
+     "en": "Spicy like curry, with a slight bitterness."
+    },
+    "dishes": {
+     "nl": "In een Indiase curry, door linzensoep, kort meegebakken met ei.",
+     "en": "In an Indian curry, in lentil soup, briefly fried with egg."
+    },
+    "caution": {
+     "nl": "Fenegriek is familie van de pinda. Wees voorzichtig bij een pinda-allergie.",
+     "en": "Fenugreek is related to the peanut. Be careful with a peanut allergy."
+    }
+   }
+  },
+  {
+   "id": "lentil",
+   "name": {
+    "nl": "Linzen",
+    "en": "Lentils"
+   },
+   "latin": "Lens culinaris",
+   "level": "easy",
+   "method": "sprouter",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 2,
+   "harvest_days": [
+    3,
+    5
+   ],
+   "seed_g": 60,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Linze",
+    "Lentil"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Gebruik hele linzen, want gespleten linzen kiemen niet. Klaar zodra de kiem zo lang is als de linze zelf of iets langer.",
+     "en": "Use whole lentils, because split lentils do not sprout. Ready when the sprout is as long as the lentil itself or a bit longer."
+    },
+    "taste": {
+     "nl": "Zacht en nootachtig.",
+     "en": "Mild and nutty."
+    },
+    "dishes": {
+     "nl": "Door soep, in een roerbakschotel, lauwwarm in een salade.",
+     "en": "In soup, in a stir-fry, lukewarm in a salad."
+    },
+    "caution": {
+     "nl": "Kook of roerbak ze een paar minuten: rauwe peulvruchten zijn slecht verteerbaar.",
+     "en": "Cook or stir-fry them for a few minutes: raw pulses are hard to digest."
+    }
+   }
+  },
+  {
+   "id": "mung_bean",
+   "name": {
+    "nl": "Taugé (mungboon)",
+    "en": "Bean sprouts (mung bean)"
+   },
+   "latin": "Vigna radiata",
+   "level": "medium",
+   "method": "sprouter",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": null,
+   "harvest_days": [
+    4,
+    6
+   ],
+   "seed_g": 60,
+   "temp_c": [
+    20,
+    25
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [
+    "Taugé",
+    "Tauge",
+    "Mungboon",
+    "Mungbonen",
+    "Mung bean"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Houd ze de hele tijd donker, anders worden ze groen en bitter. Een klein gewicht erop geeft dikke, stevige stelen.",
+     "en": "Keep them dark the whole time, otherwise they turn green and bitter. A small weight on top gives thick, firm stems."
+    },
+    "taste": {
+     "nl": "Fris, sappig en knapperig.",
+     "en": "Fresh, juicy and crunchy."
+    },
+    "dishes": {
+     "nl": "In nasi en bami, in loempia's, in een pad thai.",
+     "en": "In fried rice and noodles, in spring rolls, in pad thai."
+    },
+    "caution": {
+     "nl": "Altijd kort verhitten: roerbakken of met kokend water overgieten.",
+     "en": "Always heat briefly: stir-fry or pour boiling water over them."
+    }
+   }
+  },
+  {
+   "id": "wheatgrass",
+   "name": {
+    "nl": "Tarwegras",
+    "en": "Wheatgrass"
+   },
+   "latin": "Triticum aestivum",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 2,
+   "harvest_days": [
+    8,
+    10
+   ],
+   "seed_g": 210,
+   "temp_c": [
+    16,
+    22
+   ],
+   "special": false,
+   "regrow": true,
+   "aliases": [
+    "Tarwe"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Knip bij 15 tot 18 cm. Je kunt een tweede keer knippen, al smaakt dat minder zoet.",
+     "en": "Cut at 15 to 18 cm. You can cut a second time, though it tastes less sweet."
+    },
+    "taste": {
+     "nl": "Zoet en grasachtig.",
+     "en": "Sweet and grassy."
+    },
+    "dishes": {
+     "nl": "Pers er sap van of doe een klein beetje in een smoothie. Het gras zelf is te vezelig om te kauwen.",
+     "en": "Press it for juice or add a little to a smoothie. The grass itself is too fibrous to chew."
+    }
+   }
+  },
+  {
+   "id": "buckwheat",
+   "name": {
+    "nl": "Boekweit",
+    "en": "Buckwheat"
+   },
+   "latin": "Fagopyrum esculentum",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": [
+    4,
+    8
+   ],
+   "dark_days": 4,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 45,
+   "temp_c": [
+    18,
+    24
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [],
+   "tips": {
+    "grow": {
+     "nl": "Gebruik ongepelde boekweit; gepelde grutten kiemen slecht. Vernevel de schillen, dan laten ze makkelijker los.",
+     "en": "Use unhulled buckwheat; hulled groats sprout poorly. Mist the hulls so they come off more easily."
+    },
+    "taste": {
+     "nl": "Zacht en friszuur.",
+     "en": "Mild and slightly tart."
+    },
+    "dishes": {
+     "nl": "In een salade, op een pannenkoek met zalm, als garnering.",
+     "en": "In a salad, on a pancake with salmon, as a garnish."
+    },
+    "caution": {
+     "nl": "Eet dit als garnering en niet elke dag veel. Boekweitgroen bevat een stof die je huid gevoeliger kan maken voor zonlicht.",
+     "en": "Eat this as a garnish and not in large amounts every day. Buckwheat greens contain a substance that can make your skin more sensitive to sunlight."
+    }
+   }
+  },
+  {
+   "id": "amaranth",
+   "name": {
+    "nl": "Rode amarant",
+    "en": "Red amaranth"
+   },
+   "latin": "Amaranthus",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 5,
+   "harvest_days": [
+    12,
+    16
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    21,
+    26
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Amarant",
+    "Amaranth"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Heel fijn zaad dat warmte wil. Druk het alleen aan, dek het niet af met grond en houd het vochtig met een plantenspuit.",
+     "en": "Very fine seed that likes warmth. Only press it down, do not cover it with soil, and keep it moist with a mister."
+    },
+    "taste": {
+     "nl": "Zacht en aards, een beetje als spinazie.",
+     "en": "Mild and earthy, a little like spinach."
+    },
+    "dishes": {
+     "nl": "Als felroze garnering op soep, vis of een dessert.",
+     "en": "As a bright pink garnish on soup, fish or a dessert."
+    }
+   }
+  },
+  {
+   "id": "beetroot",
+   "name": {
+    "nl": "Rode biet",
+    "en": "Beetroot"
+   },
+   "latin": "Beta vulgaris",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": [
+    4,
+    8
+   ],
+   "dark_days": 5,
+   "harvest_days": [
+    10,
+    16
+   ],
+   "seed_g": 12,
+   "temp_c": [
+    16,
+    24
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Biet",
+    "Beet"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Elk bietenzaad is een kluwen met meer zaadjes. Weken helpt, en een dun laagje grond erover houdt ze vochtig.",
+     "en": "Each beet seed is a cluster of several seeds. Soaking helps, and a thin layer of soil on top keeps them moist."
+    },
+    "taste": {
+     "nl": "Aards en zoet, als rode biet.",
+     "en": "Earthy and sweet, like beetroot."
+    },
+    "dishes": {
+     "nl": "Met geitenkaas en walnoot, op een carpaccio, bij linzen.",
+     "en": "With goat's cheese and walnuts, on carpaccio, with lentils."
+    }
+   }
+  },
+  {
+   "id": "basil",
+   "name": {
+    "nl": "Basilicum",
+    "en": "Basil"
+   },
+   "latin": "Ocimum basilicum",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 5,
+   "harvest_days": [
+    16,
+    24
+   ],
+   "seed_g": 4,
+   "temp_c": [
+    21,
+    26
+   ],
+   "special": false,
+   "regrow": false,
+   "aliases": [],
+   "tips": {
+    "grow": {
+     "nl": "Wil warmte en geduld. De zaden vormen een geleilaagje: niet weken en niet te nat houden.",
+     "en": "Needs warmth and patience. The seeds form a jelly layer: do not soak them and do not keep them too wet."
+    },
+    "taste": {
+     "nl": "Vol basilicumaroma, sterker dan het grote blad.",
+     "en": "Full basil aroma, stronger than the large leaves."
+    },
+    "dishes": {
+     "nl": "Op een tomatensalade, op pizza, bij aardbeien.",
+     "en": "On a tomato salad, on pizza, with strawberries."
+    }
+   }
+  },
+  {
+   "id": "coriander",
+   "name": {
+    "nl": "Koriander",
+    "en": "Coriander"
+   },
+   "latin": "Coriandrum sativum",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": [
+    2,
+    4
+   ],
+   "dark_days": 7,
+   "harvest_days": [
+    20,
+    28
+   ],
+   "seed_g": 15,
+   "temp_c": [
+    16,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Cilantro"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Kneus de ronde zaden voorzichtig in tweeën, dan kiemen ze sneller en gelijkmatiger. Kiemen duurt een tot twee weken.",
+     "en": "Gently crush the round seeds in half, so they sprout faster and more evenly. Germination takes one to two weeks."
+    },
+    "taste": {
+     "nl": "Fris en citrusachtig, heel uitgesproken.",
+     "en": "Fresh and citrusy, very distinct."
+    },
+    "dishes": {
+     "nl": "Op tacos, in een curry, door guacamole.",
+     "en": "On tacos, in a curry, in guacamole."
+    }
+   }
+  },
+  {
+   "id": "shiso",
+   "name": {
+    "nl": "Rode shiso",
+    "en": "Red shiso"
+   },
+   "latin": "Perilla frutescens",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 0,
+   "harvest_days": [
+    16,
+    22
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    20,
+    25
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Shiso",
+    "Perilla"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Kiemt in het licht: druk het zaad aan en dek het niet af met grond. Zet de schaal warm.",
+     "en": "Sprouts in light: press the seed down and do not cover it with soil. Keep the tray warm."
+    },
+    "taste": {
+     "nl": "Tussen munt, anijs en komijn in.",
+     "en": "Somewhere between mint, anise and cumin."
+    },
+    "dishes": {
+     "nl": "Bij sushi en sashimi, op een komkommersalade, in een cocktail.",
+     "en": "With sushi and sashimi, on a cucumber salad, in a cocktail."
+    }
+   }
+  },
+  {
+   "id": "leek",
+   "name": {
+    "nl": "Prei",
+    "en": "Leek"
+   },
+   "latin": "Allium porrum",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 6,
+   "harvest_days": [
+    14,
+    21
+   ],
+   "seed_g": 20,
+   "temp_c": [
+    16,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Preikers",
+    "Preischeuten"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Groeit als dunne sprietjes met het zwarte zaadje nog bovenop. Dat hoort zo en je kunt het mee-eten.",
+     "en": "Grows as thin blades with the black seed still on top. That is normal and you can eat it."
+    },
+    "taste": {
+     "nl": "Zachte uiensmaak.",
+     "en": "Mild onion flavour."
+    },
+    "dishes": {
+     "nl": "Op een eitje, op aardappelsoep, door kruidenboter.",
+     "en": "On an egg, on potato soup, in herb butter."
+    }
+   }
+  },
+  {
+   "id": "popcorn",
+   "name": {
+    "nl": "Maisscheuten",
+    "en": "Popcorn shoots"
+   },
+   "latin": "Zea mays",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": [
+    4,
+    6
+   ],
+   "dark_days": null,
+   "harvest_days": [
+    6,
+    10
+   ],
+   "seed_g": 115,
+   "temp_c": [
+    20,
+    25
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Mais",
+    "Popcorn",
+    "Corn shoots"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Gebruik onbewerkte popcornmais. Houd de scheuten donker: dan blijven ze geel en zoet, in het licht worden ze bitter en taai.",
+     "en": "Use untreated popping corn. Keep the shoots dark: they stay yellow and sweet, in the light they turn bitter and tough."
+    },
+    "taste": {
+     "nl": "Verrassend zoet, als rauwe suikermais.",
+     "en": "Surprisingly sweet, like raw sweetcorn."
+    },
+    "dishes": {
+     "nl": "Op een dessert, in een salade met garnalen, als snack.",
+     "en": "On a dessert, in a salad with prawns, as a snack."
+    }
+   }
+  }
+ ]
+}

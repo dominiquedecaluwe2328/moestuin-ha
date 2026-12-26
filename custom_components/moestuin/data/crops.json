@@ -1825,20 +1825,7 @@
    },
    "kind": "seed",
    "family": "brassicaceae",
-   "sow_indoors": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
+   "sow_indoors": [],
    "sow_outdoors": [
     3,
     4,
@@ -1917,7 +1904,8 @@
    "aliases": [
     "Kiemen",
     "Luzerne"
-   ]
+   ],
+   "extended": true
   },
   {
    "id": "fennel",

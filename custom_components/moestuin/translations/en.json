@@ -18,6 +18,7 @@
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
+          "notify_microgreens": "Notify when microgreens can go into the light or are ready",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
           "shop_links": "Show seed shop links"
@@ -50,6 +51,7 @@
           "notify_water": "Notify about dry weather",
           "notify_monthly": "Monthly overview on the 1st (without weekend overview)",
           "notify_fertilize": "Notify when it is time to feed",
+          "notify_microgreens": "Notify when microgreens can go into the light or are ready",
           "notify_time": "Time for notifications",
           "sidebar": "Show Moestuin in the sidebar",
           "shop_links": "Show seed shop links",
@@ -273,6 +275,35 @@
         "herbs": "Herbs",
         "fruit": "Fruit"
       }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Garden cress",
+        "radish": "Radish",
+        "daikon": "Daikon radish",
+        "broccoli": "Broccoli",
+        "red_cabbage": "Red cabbage",
+        "kohlrabi": "Purple kohlrabi",
+        "mustard": "Mustard",
+        "rocket": "Rocket",
+        "mizuna": "Mizuna",
+        "pea": "Pea shoots",
+        "sunflower": "Sunflower",
+        "alfalfa": "Alfalfa",
+        "red_clover": "Red clover",
+        "fenugreek": "Fenugreek",
+        "lentil": "Lentils",
+        "mung_bean": "Bean sprouts (mung bean)",
+        "wheatgrass": "Wheatgrass",
+        "buckwheat": "Buckwheat",
+        "amaranth": "Red amaranth",
+        "beetroot": "Beetroot",
+        "basil": "Basil",
+        "coriander": "Coriander",
+        "shiso": "Red shiso",
+        "leek": "Leek",
+        "popcorn": "Popcorn shoots"
+      }
     }
   },
   "entity": {
@@ -309,6 +340,9 @@
       },
       "year_plan": {
         "name": "Year plan"
+      },
+      "microgreens": {
+        "name": "Microgreens"
       }
     },
     "binary_sensor": {
@@ -363,6 +397,18 @@
     },
     "plan_block_not_found": {
       "message": "This task is no longer in your year plan."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} is not in the list of microgreens."
+    },
+    "tray_not_found": {
+      "message": "This tray no longer exists."
+    },
+    "microgreens_future": {
+      "message": "Choose today or an earlier day."
+    },
+    "microgreens_too_early": {
+      "message": "You cannot harvest before sowing."
     }
   },
   "services": {
@@ -729,6 +775,48 @@
         "date": {
           "name": "Date",
           "description": "Leave empty for today."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Sow microgreens",
+      "description": "Starts a tray of microgreens. Moestuin keeps track of when it goes into the light and when you can harvest.",
+      "fields": {
+        "crop": {
+          "name": "Kind",
+          "description": "Which microgreen you sow."
+        },
+        "date": {
+          "name": "Sown on",
+          "description": "Today by default."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Harvest microgreens",
+      "description": "Records that you harvested a tray.",
+      "fields": {
+        "tray": {
+          "name": "Tray",
+          "description": "The id of the tray, or the name of the microgreen."
+        },
+        "date": {
+          "name": "Harvested on",
+          "description": "Today by default."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "In grams."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Delete a tray",
+      "description": "Removes a tray, for example when it failed.",
+      "fields": {
+        "tray": {
+          "name": "Tray",
+          "description": "The id of the tray, or the name of the microgreen."
         }
       }
     }

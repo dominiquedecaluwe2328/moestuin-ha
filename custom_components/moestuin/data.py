@@ -24,6 +24,7 @@ from .const import (
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .microgreens import Trays
 from .pests import Pests
 from .share import async_share_plant
 from .shop import Shop
@@ -45,6 +46,7 @@ class MoestuinData:
     entry: ConfigEntry
     pests: Pests
     year_plans: YearPlans
+    trays: Trays
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""

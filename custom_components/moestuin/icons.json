@@ -50,6 +50,15 @@
     },
     "complete_plan_task": {
       "service": "mdi:calendar-check"
+    },
+    "start_microgreens": {
+      "service": "mdi:grass"
+    },
+    "harvest_microgreens": {
+      "service": "mdi:content-cut"
+    },
+    "delete_microgreens": {
+      "service": "mdi:delete-outline"
     }
   }
 }
