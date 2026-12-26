@@ -7,7 +7,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
-from .climate import TEMPERATE, adapt_crop, adapt_tips, adapt_variety
+from .climate import TEMPERATE, ZONES, adapt_crop, adapt_tips, adapt_variety, load_calendars
 from .const import ACTIONS
 from .i18n import Translations, load_data, pick
 
@@ -164,6 +164,7 @@ class CropDatabase:
         """Initialize the database."""
         self._local_names = _local_names(crops, translations) if translations else {}
         self.zone = zone  # the climate zone the calendars are for
+        self._lowland: dict[str, tuple[Crop, Variety | None]] = {}  # with the calendars before they were moved
         self._crops = {crop.id: crop for crop in crops}
         self._companions = companions or {}
         self._varieties = {v.id: v for v in varieties or [] if v.crop_id in self._crops}
@@ -224,15 +225,32 @@ class CropDatabase:
         if more_file.exists():
             for crop_id, items in load_data(more_file, translations).items():
                 varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
+        load_calendars()  # read it here, so that region_months never has to
+        crop_of = {crop.id: crop for crop in crops}
+        lowland: dict[str, tuple[Crop, Variety | None]] = {crop.id: (crop, None) for crop in crops}
+        lowland.update((v.id, (crop_of[v.crop_id], v)) for v in varieties if v.crop_id in crop_of)
         if zone != TEMPERATE:
-            crop_of = {crop.id: crop for crop in crops}
             varieties = [
-                adapt_variety(replace(v, tips=adapt_tips(v.tips, zone)), crop_of[v.crop_id], zone)
+                adapt_variety(replace(v, tips=adapt_tips(v.tips, zone, v.crop_id)), crop_of[v.crop_id], zone)
                 for v in varieties
                 if v.crop_id in crop_of
             ]
-            crops = [adapt_crop(replace(crop, tips=adapt_tips(crop.tips, zone)), zone) for crop in crops]
-        return cls(crops, companions, varieties, zone, translations)
+            crops = [adapt_crop(replace(crop, tips=adapt_tips(crop.tips, zone, crop.id)), zone) for crop in crops]
+        database = cls(crops, companions, varieties, zone, translations)
+        database._lowland = lowland
+        return database
+
+    def region_months(self, plant_id: str) -> dict[str, dict[str, list[int]]]:
+        """Return the calendar of a crop or variety in every climate zone."""
+        if (known := self._lowland.get(plant_id)) is None:
+            return {}
+        crop, variety = known
+        result = {}
+        for zone in ZONES:
+            moved = adapt_crop(crop, zone)
+            own = adapt_variety(variety, crop, zone).details if variety else {}
+            result[zone] = {action: list(own.get(action, moved.months(action))) for action in ACTIONS}
+        return result
 
     @property
     def varieties(self) -> list[Variety]:

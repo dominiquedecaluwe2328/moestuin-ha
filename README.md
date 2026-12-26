@@ -14,7 +14,7 @@ Moestuin brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, 
 
 - **Startwizard**: beantwoord een paar vragen (tuin, bakken of balkon, grootte, grondsoort, zon, ervaring en wat je graag eet) en je moestuin staat klaar, met passende gewassen verdeeld over je bedden en goede buren bij elkaar. Verschijnt vanzelf zolang je moestuin leeg is.
 - **Zaai- en oogstkalender** als Home Assistant-agenda, met per maand wat je binnen of buiten zaait, uitplant en oogst.
-- **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in West- en Centraal-Europa en het Verenigd Koninkrijk. Je kunt het klimaat ook zelf kiezen.
+- **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in heel Europa, de Verenigde Staten en Canada. Je kunt de streek ook zelf kiezen, en bij elke plant de kalender in andere streken bekijken. Alle [schema's per streek](docs/planting-schedules/nl.md) staan ook als tabel klaar.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
 - **Encyclopedie**: zoek in bijna 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
@@ -104,7 +104,7 @@ Moestuin brings your vegetable garden into Home Assistant: a sowing and harvest 
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in West and Central Europe and the UK (or choose the climate yourself), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States and Canada (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Moestuin*, or `type: custom:moestuin-card`).
 
 ### Installation
 

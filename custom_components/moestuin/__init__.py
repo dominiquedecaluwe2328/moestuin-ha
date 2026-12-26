@@ -392,7 +392,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     )
     tips = await hass.async_add_executor_job(partial(Tips.load, language=language))
     shop = await hass.async_add_executor_job(Shop.load)
-    pests = await hass.async_add_executor_job(partial(Pests.load, language=language))
+    pests = await hass.async_add_executor_job(partial(Pests.load, language=language, zone=crops.zone))
     garden = Garden(hass)
     await garden.async_load(crops)
     year_plans = YearPlans(hass, await hass.async_add_executor_job(Yields.load))

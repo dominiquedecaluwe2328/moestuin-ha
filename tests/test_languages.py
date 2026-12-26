@@ -1,6 +1,7 @@
 """Tests for French and German, next to Dutch and English."""
 
 from datetime import date, datetime
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -197,3 +198,12 @@ def test_card_texts() -> None:
         assert set(by_language) == set(LANGUAGES), table
         for language, found in by_language.items():
             assert found == by_language["en"], (table, language)
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_schedules_are_up_to_date(language: str) -> None:
+    """The tables in docs follow the calendars. After a change: python3 tools/gen_schedules.py."""
+    spec = importlib.util.spec_from_file_location("gen_schedules", ROOT / "tools" / "gen_schedules.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert (ROOT / "docs" / "planting-schedules" / f"{language}.md").read_text(encoding="utf-8") == module.build(language)

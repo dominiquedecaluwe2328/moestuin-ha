@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.33.1";
+const CARD_VERSION = "0.34.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -176,7 +176,7 @@ const I18N = {
     not_setup: "Moestuin is niet gevonden. Installeer en stel de Moestuin-integratie in.",
     no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Moestuin.",
     climate: {
-      temperate: "Zeeklimaat", continental: "Landklimaat", cool: "Koel klimaat", mild: "Mediterraan klimaat",
+      temperate: "West-Europa, zeeklimaat", continental: "Midden-Europa, landklimaat", cool: "Noord-Europa, koel", nordic: "Hoge noorden, korte zomer", mild: "Zuid-Europa, mild", warm: "Uiterste zuiden, bijna geen vorst", tropical: "Zonder vorst, tropisch",
       auto: "op basis van je locatie", chosen: "zelf gekozen",
     },
     all_crops: "Alle gewassen. Voeg planten toe aan je moestuin om alleen die te zien.",
@@ -354,7 +354,7 @@ const I18N = {
     not_setup: "Moestuin was not found. Install and set up the Moestuin integration.",
     no_weather: "No weather data. Choose a weather source in the Moestuin settings.",
     climate: {
-      temperate: "Maritime climate", continental: "Continental climate", cool: "Cool climate", mild: "Mediterranean climate",
+      temperate: "West Europe, maritime", continental: "Central Europe, continental", cool: "North Europe, cool", nordic: "Far north, short summer", mild: "South Europe, mild", warm: "Far south, almost no frost", tropical: "No frost, tropical",
       auto: "from your location", chosen: "your choice",
     },
     all_crops: "All crops. Add plants to your garden to see only those.",
@@ -532,7 +532,7 @@ const I18N = {
     not_setup: "Moestuin est introuvable. Installez et configurez l'intégration Moestuin.",
     no_weather: "Pas de données météo. Choisissez une source météo dans les réglages de Moestuin.",
     climate: {
-      temperate: "Climat océanique", continental: "Climat continental", cool: "Climat frais", mild: "Climat méditerranéen",
+      temperate: "Europe de l'Ouest, océanique", continental: "Europe centrale, continental", cool: "Europe du Nord, frais", nordic: "Grand Nord, été court", mild: "Europe du Sud, doux", warm: "Extrême Sud, presque sans gel", tropical: "Sans gel, tropical",
       auto: "d'après votre emplacement", chosen: "votre choix",
     },
     all_crops: "Toutes les cultures. Ajoutez des plantes à votre potager pour ne voir que celles-ci.",
@@ -710,7 +710,7 @@ const I18N = {
     not_setup: "Moestuin wurde nicht gefunden. Installiere die Integration Moestuin und richte sie ein.",
     no_weather: "Keine Wetterdaten. Wähle in den Moestuin-Einstellungen eine Wetterquelle.",
     climate: {
-      temperate: "Seeklima", continental: "Kontinentalklima", cool: "Kühles Klima", mild: "Mittelmeerklima",
+      temperate: "Westeuropa, Seeklima", continental: "Mitteleuropa, kontinental", cool: "Nordeuropa, kühl", nordic: "Hoher Norden, kurzer Sommer", mild: "Südeuropa, mild", warm: "Tiefer Süden, fast kein Frost", tropical: "Ohne Frost, tropisch",
       auto: "nach deinem Standort", chosen: "selbst gewählt",
     },
     all_crops: "Alle Kulturen. Füge Pflanzen zu deinem Garten hinzu, um nur diese zu sehen.",

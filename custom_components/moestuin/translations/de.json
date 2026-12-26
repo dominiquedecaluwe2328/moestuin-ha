@@ -87,10 +87,13 @@
     "climate": {
       "options": {
         "auto": "Automatisch, nach deinem Standort",
-        "temperate": "Seeklima (Westdeutschland, Niederlande, Belgien, England, Wales, Irland, größter Teil Frankreichs)",
-        "continental": "Kontinental (Ost- und Süddeutschland, Österreich, Schweiz, Polen, Tschechien, Ungarn)",
-        "cool": "Kühl (Schottland, Nordirland, Nordostengland, Skandinavien, über 600 Meter)",
-        "mild": "Mediterran (Südfrankreich, Italien, spanische Küste)"
+        "temperate": "Westeuropa, Seeklima (Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs; Nordwestküste der USA)",
+        "continental": "Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec)",
+        "cool": "Nordeuropa, kühl (Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen; Ostküste Kanadas)",
+        "nordic": "Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island; kanadische Prärie, Alaska)",
+        "mild": "Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens)",
+        "warm": "Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens)",
+        "tropical": "Ohne Frost, tropisch (Südflorida, Hawaii)"
       }
     },
     "crop": {
