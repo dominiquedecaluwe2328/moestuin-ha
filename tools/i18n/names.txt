@@ -1,0 +1,505 @@
+# Plant names. English¦French¦German
+Tomato¦Tomate¦Tomate
+Cucumber¦Concombre¦Gurke
+Courgette¦Courgette¦Zucchini
+Pumpkin¦Potiron¦Kürbis
+Sweet pepper¦Poivron¦Paprika
+Chili pepper¦Piment¦Chili
+Aubergine¦Aubergine¦Aubergine
+Lettuce¦Laitue¦Salat
+Endive¦Chicorée endive¦Endivie
+Spinach¦Épinard¦Spinat
+Rocket¦Roquette¦Rucola
+Lamb's lettuce¦Mâche¦Feldsalat
+Swiss chard¦Blette¦Mangold
+Kale¦Chou frisé¦Grünkohl
+Brussels sprouts¦Chou de Bruxelles¦Rosenkohl
+Broccoli¦Brocoli¦Brokkoli
+Cauliflower¦Chou-fleur¦Blumenkohl
+Cabbage¦Chou blanc¦Weißkohl
+Kohlrabi¦Chou-rave¦Kohlrabi
+Radish¦Radis¦Radieschen
+Carrot¦Carotte¦Möhre
+Beetroot¦Betterave¦Rote Bete
+Parsnip¦Panais¦Pastinake
+Celeriac¦Céleri-rave¦Knollensellerie
+Leek¦Poireau¦Lauch
+Onion (sets)¦Oignon (bulbilles)¦Zwiebel (Steckzwiebeln)
+Shallot¦Échalote¦Schalotte
+Garlic¦Ail¦Knoblauch
+Potato¦Pomme de terre¦Kartoffel
+Pea¦Petit pois¦Erbse
+Mangetout¦Pois mangetout¦Zuckererbse
+Broad bean¦Fève¦Dicke Bohne
+French bean¦Haricot vert¦Buschbohne
+Runner bean¦Haricot à rames¦Stangenbohne
+Sweetcorn¦Maïs doux¦Zuckermais
+Strawberry¦Fraise¦Erdbeere
+Rhubarb¦Rhubarbe¦Rhabarber
+Asparagus¦Asperge¦Spargel
+Basil¦Basilic¦Basilikum
+Parsley¦Persil¦Petersilie
+Chives¦Ciboulette¦Schnittlauch
+Dill¦Aneth¦Dill
+Coriander¦Coriandre¦Koriander
+Thyme¦Thym¦Thymian
+Gherkin¦Cornichon¦Einlegegurke
+Melon¦Melon¦Melone
+Cape gooseberry¦Physalis¦Physalis
+Summer purslane¦Pourpier d'été¦Sommerportulak
+Winter purslane¦Pourpier d'hiver¦Winterportulak
+Turnip¦Navet¦Speiserübe
+Black salsify¦Scorsonère¦Schwarzwurzel
+Celery¦Céleri branche¦Stangensellerie
+Leaf celery¦Céleri à couper¦Schnittsellerie
+Garden cress¦Cresson alénois¦Gartenkresse
+Alfalfa sprouts¦Luzerne germée¦Alfalfasprossen
+Florence fennel¦Fenouil bulbeux¦Knollenfenchel
+Chicory¦Endive (chicon)¦Chicorée
+Red cabbage¦Chou rouge¦Rotkohl
+Savoy cabbage¦Chou de Milan¦Wirsing
+Chinese cabbage¦Chou chinois¦Chinakohl
+Onion (from seed)¦Oignon (semis)¦Zwiebel (aus Samen)
+Spring onion¦Oignon nouveau¦Frühlingszwiebel
+Chervil¦Cerfeuil¦Kerbel
+Oregano¦Origan¦Oregano
+Sage¦Sauge¦Salbei
+Rosemary¦Romarin¦Rosmarin
+Mint¦Menthe¦Minze
+White mustard (green manure)¦Moutarde blanche (engrais vert)¦Gelbsenf (Gründüngung)
+Phacelia (green manure)¦Phacélie (engrais vert)¦Phacelia (Gründüngung)
+Lovage¦Livèche¦Liebstöckel
+Tarragon¦Estragon¦Estragon
+Lemon balm¦Mélisse¦Zitronenmelisse
+Summer savory¦Sarriette annuelle¦Bohnenkraut
+Marjoram¦Marjolaine¦Majoran
+Bay laurel¦Laurier-sauce¦Lorbeer
+Sorrel¦Oseille¦Sauerampfer
+Borage¦Bourrache¦Borretsch
+Nasturtium¦Capucine¦Kapuzinerkresse
+Chamomile¦Camomille¦Kamille
+Lemongrass¦Citronnelle¦Zitronengras
+Lavender¦Lavande¦Lavendel
+Garlic chives¦Ciboulette chinoise¦Schnittknoblauch
+Stevia¦Stévia¦Stevia
+Pot marigold¦Souci¦Ringelblume
+Globe artichoke¦Artichaut¦Artischocke
+Jerusalem artichoke¦Topinambour¦Topinambur
+Romanesco¦Chou romanesco¦Romanesco
+Pak choi¦Pak choï¦Pak Choi
+Pointed cabbage¦Chou pointu¦Spitzkohl
+Cavolo nero¦Chou noir de Toscane¦Schwarzkohl
+Turnip greens¦Fanes de navet¦Stielmus
+Cos lettuce¦Laitue romaine¦Römersalat
+Daikon radish¦Radis daïkon¦Daikon-Rettich
+Hamburg parsley¦Persil tubéreux¦Wurzelpetersilie
+Marrowfat pea¦Pois à écosser gris¦Kapuzinererbse
+Watermelon¦Pastèque¦Wassermelone
+Mizuna¦Mizuna¦Mizuna
+Horseradish¦Raifort¦Meerrettich
+Oca¦Oca du Pérou¦Oca
+Radicchio¦Radicchio¦Radicchio
+New Zealand spinach¦Tétragone¦Neuseeländer Spinat
+Red onion¦Oignon rouge¦Rote Zwiebel
+Salad burnet¦Pimprenelle¦Pimpinelle
+Hyssop¦Hysope¦Ysop
+Watercress¦Cresson de fontaine¦Brunnenkresse
+Shiso¦Shiso¦Shiso
+Lemon verbena¦Verveine citronnelle¦Zitronenverbene
+Curry plant¦Immortelle (herbe à curry)¦Currykraut
+Wild garlic¦Ail des ours¦Bärlauch
+Iceberg lettuce¦Laitue iceberg¦Eisbergsalat
+Frisée¦Chicorée frisée¦Friséesalat
+Thai basil¦Basilic thaï¦Thai-Basilikum
+Lemon basil¦Basilic citron¦Zitronenbasilikum
+Purple basil¦Basilic pourpre¦Rotes Basilikum
+Greek basil¦Basilic grec¦Griechisches Basilikum
+Holy basil¦Basilic sacré¦Tulsi (Heiliges Basilikum)
+Cinnamon basil¦Basilic cannelle¦Zimtbasilikum
+Peppermint¦Menthe poivrée¦Pfefferminze
+Spearmint¦Menthe verte¦Krauseminze
+Moroccan mint¦Menthe marocaine¦Marokkanische Minze
+Apple mint¦Menthe pomme¦Apfelminze
+Chocolate mint¦Menthe chocolat¦Schokominze
+Strawberry mint¦Menthe fraise¦Erdbeerminze
+Lemon thyme¦Thym citron¦Zitronenthymian
+Creeping thyme¦Serpolet¦Sandthymian
+Winter savory¦Sarriette vivace¦Winterbohnenkraut
+Greek oregano¦Origan grec¦Griechischer Oregano
+Purple sage¦Sauge pourpre¦Purpursalbei
+Clary sage¦Sauge sclarée¦Muskatellersalbei
+Flat-leaf parsley¦Persil plat¦Glatte Petersilie
+Vietnamese coriander¦Coriandre vietnamienne¦Vietnamesischer Koriander
+Culantro¦Coriandre longue¦Langer Koriander
+Cumin¦Cumin¦Kreuzkümmel
+Caraway¦Carvi¦Kümmel
+Anise¦Anis¦Anis
+Fenugreek¦Fenugrec¦Bockshornklee
+Nigella¦Nigelle¦Schwarzkümmel
+Angelica¦Angélique¦Engelwurz
+Sweet cicely¦Cerfeuil musqué¦Süßdolde
+Korean mint¦Menthe coréenne¦Koreanische Minze
+Catnip¦Cataire¦Katzenminze
+Epazote¦Épazote¦Epazote
+Mexican tarragon¦Estragon du Mexique¦Mexikanischer Estragon
+Mitsuba¦Mitsuba¦Mitsuba
+Wasabi¦Wasabi¦Wasabi
+Ginger¦Gingembre¦Ingwer
+Turmeric¦Curcuma¦Kurkuma
+Curry leaf¦Feuille de curry¦Curryblatt
+Myrtle¦Myrte¦Myrte
+Juniper¦Genévrier¦Wacholder
+Mugwort¦Armoise¦Beifuß
+Stinging nettle¦Ortie¦Brennnessel
+Ground elder¦Égopode¦Giersch
+Sweet woodruff¦Aspérule odorante¦Waldmeister
+Marshmallow¦Guimauve¦Eibisch
+Meadowsweet¦Reine-des-prés¦Mädesüß
+Valerian¦Valériane¦Baldrian
+Purple coneflower¦Échinacée pourpre¦Purpur-Sonnenhut
+Lesser calamint¦Calament¦Bergminze
+Liquorice¦Réglisse¦Süßholz
+Sichuan pepper¦Poivre du Sichuan¦Szechuanpfeffer
+Garlic mustard¦Alliaire¦Knoblauchsrauke
+Chickweed¦Mouron des oiseaux¦Vogelmiere
+Cuban oregano¦Origan cubain¦Kubanischer Oregano
+Red-veined sorrel¦Oseille sanguine¦Blutampfer
+Scurvy grass¦Cranson¦Löffelkraut
+Bronze fennel¦Fenouil bronze¦Bronzefenchel
+Pansy¦Pensée¦Stiefmütterchen
+Horned violet¦Violette cornue¦Hornveilchen
+Heartsease¦Pensée sauvage¦Wildes Stiefmütterchen
+Sweet violet¦Violette odorante¦Duftveilchen
+Cornflower¦Bleuet¦Kornblume
+Signet marigold¦Tagète citron¦Gewürztagetes
+African marigold¦Rose d'Inde¦Hohe Studentenblume
+English daisy¦Pâquerette¦Gänseblümchen
+Oxeye daisy¦Marguerite¦Margerite
+Edible chrysanthemum¦Chrysanthème comestible¦Speisechrysantheme
+Shungiku¦Shungiku¦Shungiku
+Safflower¦Carthame¦Färberdistel
+Sunflower¦Tournesol¦Sonnenblume
+Dandelion¦Pissenlit¦Löwenzahn
+Cosmos¦Cosmos¦Schmuckkörbchen
+Dahlia¦Dahlia¦Dahlie
+Hollyhock¦Rose trémière¦Stockrose
+Common mallow¦Mauve sauvage¦Wilde Malve
+Musk mallow¦Mauve musquée¦Moschusmalve
+Rose of Sharon¦Hibiscus de Syrie¦Garteneibisch
+Roselle¦Roselle (bissap)¦Roselle
+Garden pink¦Œillet mignardise¦Federnelke
+Sweet William¦Œillet de poète¦Bartnelke
+Daylily¦Hémérocalle¦Taglilie
+Rugosa rose¦Rosier rugueux¦Kartoffelrose
+Damask rose¦Rose de Damas¦Damaszenerrose
+Dog rose¦Églantier¦Hundsrose
+Rose geranium¦Géranium rosat¦Rosengeranie
+Tuberous begonia¦Bégonia tubéreux¦Knollenbegonie
+Snapdragon¦Muflier¦Löwenmäulchen
+Primrose¦Primevère¦Kissenprimel
+Cowslip¦Coucou¦Schlüsselblume
+Red clover¦Trèfle violet¦Rotklee
+White clover¦Trèfle blanc¦Weißklee
+Black locust¦Robinier faux-acacia¦Robinie
+Redbud¦Arbre de Judée¦Judasbaum
+Butterfly pea¦Pois bleu¦Blaue Klitorie
+Elder¦Sureau¦Holunder
+Lilac¦Lilas¦Flieder
+Arabian jasmine¦Jasmin d'Arabie¦Arabischer Jasmin
+Apple blossom¦Fleur de pommier¦Apfelblüte
+Cherry blossom¦Fleur de cerisier¦Kirschblüte
+Hawthorn¦Aubépine¦Weißdorn
+Linden¦Tilleul¦Linde
+Bee balm¦Monarde¦Indianernessel
+Anise hyssop¦Agastache anisée¦Anis-Duftnessel
+Pineapple sage¦Sauge ananas¦Ananassalbei
+Evening primrose¦Onagre¦Nachtkerze
+Fuchsia¦Fuchsia¦Fuchsie
+Rosebay willowherb¦Épilobe en épi¦Schmalblättriges Weidenröschen
+Dame's rocket¦Julienne des dames¦Nachtviole
+Cuckooflower¦Cardamine des prés¦Wiesenschaumkraut
+Sweet alyssum¦Alysse odorante¦Duftsteinrich
+Corn poppy¦Coquelicot¦Klatschmohn
+Rampion bellflower¦Campanule raiponce¦Rapunzel-Glockenblume
+Grape hyacinth¦Muscari¦Traubenhyazinthe
+Society garlic¦Tulbaghia¦Knoblauch-Kaplilie
+Adam's needle¦Yucca¦Palmlilie
+Pineapple guava¦Feijoa¦Ananasguave
+Lemon blossom¦Fleur de citronnier¦Zitronenblüte
+Passion flower¦Passiflore¦Passionsblume
+Saffron crocus¦Crocus à safran¦Safrankrokus
+Toothache plant¦Brède mafane¦Parakresse
+Okra¦Gombo¦Okra
+Sweet potato¦Patate douce¦Süßkartoffel
+Butternut squash¦Courge butternut¦Butternutkürbis
+Red kuri squash¦Potimarron¦Hokkaidokürbis
+Spaghetti squash¦Courge spaghetti¦Spaghettikürbis
+Pattypan squash¦Pâtisson¦Patisson
+Round courgette¦Courgette ronde¦Runde Zucchini
+Cucamelon¦Mini-concombre du Mexique¦Mexikanische Minigurke
+Achocha¦Achocha¦Inkagurke
+Bitter melon¦Margose¦Bittermelone
+Loofah¦Éponge végétale (luffa)¦Schwammgurke
+Horned melon¦Kiwano¦Kiwano
+Salsify¦Salsifis¦Haferwurzel
+Skirret¦Chervis¦Zuckerwurzel
+Cardoon¦Cardon¦Kardone
+Yacon¦Yacon¦Yacon
+Chinese artichoke¦Crosne du Japon¦Knollenziest
+Mashua¦Capucine tubéreuse¦Knollige Kapuzinerkresse
+Ulluco¦Ulluque¦Ulluco
+Swede¦Rutabaga¦Steckrübe
+Tatsoi¦Tatsoi¦Tatsoi
+Komatsuna¦Komatsuna¦Komatsuna
+Choy sum¦Choy sum¦Choi Sum
+Chinese broccoli¦Brocoli chinois¦Chinesischer Brokkoli
+Purple sprouting broccoli¦Brocoli violet à jets¦Violetter Sprossenbrokkoli
+Broccolini¦Broccolini¦Broccolini
+Kalettes¦Kalettes¦Flower Sprouts
+Sea kale¦Chou marin¦Meerkohl
+Samphire¦Salicorne¦Queller
+Sea aster¦Aster maritime¦Strandaster
+Agretti¦Agretti (barbe de moine)¦Mönchsbart
+Orach¦Arroche¦Gartenmelde
+Good King Henry¦Chénopode Bon-Henri¦Guter Heinrich
+Leaf amaranth¦Amarante feuille¦Gemüseamarant
+Malabar spinach¦Épinard de Malabar¦Malabarspinat
+Ice plant¦Ficoïde glaciale¦Eiskraut
+Butterhead lettuce¦Laitue beurre¦Kopfsalat
+Oak leaf lettuce¦Laitue feuille de chêne¦Eichblattsalat
+Batavia lettuce¦Laitue batavia¦Bataviasalat
+Celtuce¦Laitue asperge¦Spargelsalat
+Sugarloaf chicory¦Chicorée pain de sucre¦Zuckerhut
+Catalogna chicory¦Chicorée catalogne¦Catalogna
+Escarole¦Scarole¦Escariol
+Sugar snap pea¦Pois croquant¦Knackerbse
+Yardlong bean¦Haricot kilomètre¦Spargelbohne
+Borlotti bean¦Haricot borlotti¦Borlottibohne
+Dry bean¦Haricot à écosser¦Trockenbohne
+Edamame¦Edamame¦Edamame
+Chickpea¦Pois chiche¦Kichererbse
+Lentil¦Lentille¦Linse
+Tomatillo¦Tomatillo¦Tomatillo
+Pepino¦Pepino¦Pepino
+Popcorn¦Maïs à pop-corn¦Popcornmais
+Quinoa¦Quinoa¦Quinoa
+Welsh onion¦Ciboule¦Winterheckenzwiebel
+Elephant garlic¦Ail éléphant¦Elefantenknoblauch
+Tree onion¦Oignon rocambole¦Etagenzwiebel
+Black radish¦Radis noir¦Schwarzer Rettich
+Chioggia beetroot¦Betterave Chioggia¦Chioggia-Bete
+Grape¦Raisin¦Weintraube
+Fig¦Figue¦Feige
+Honeyberry¦Camerise¦Haskap
+Blueberry¦Myrtille¦Kulturheidelbeere
+Raspberry¦Framboise¦Himbeere
+Blackberry¦Mûre¦Brombeere
+Loganberry¦Mûre de Logan¦Loganbeere
+Japanese wineberry¦Framboise du Japon¦Japanische Weinbeere
+Black raspberry¦Framboise noire¦Schwarze Himbeere
+Cloudberry¦Plaquebière¦Moltebeere
+Arctic bramble¦Ronce arctique¦Arktische Himbeere
+Redcurrant¦Groseille¦Rote Johannisbeere
+Blackcurrant¦Cassis¦Schwarze Johannisbeere
+Jostaberry¦Casseille¦Jostabeere
+Gooseberry¦Groseille à maquereau¦Stachelbeere
+Kiwi¦Kiwi¦Kiwi
+Kiwiberry¦Kiwaï¦Kiwibeere
+Cranberry¦Canneberge¦Cranberry
+Lingonberry¦Airelle rouge¦Preiselbeere
+Bilberry¦Myrtille sauvage¦Heidelbeere
+Black chokeberry¦Aronia¦Aronia
+Autumn olive¦Olivier d'automne¦Herbst-Ölweide
+Sea buckthorn¦Argousier¦Sanddorn
+Saskatoon¦Amélanchier à feuilles d'aulne¦Felsenbirne
+Cornelian cherry¦Cornouille¦Kornelkirsche
+Pawpaw¦Asimine¦Pawpaw
+Persimmon¦Kaki¦Kaki
+Date plum¦Plaqueminier lotier¦Lotuspflaume
+Quince¦Coing¦Quitte
+Medlar¦Nèfle¦Mispel
+Apple¦Pomme¦Apfel
+Pear¦Poire¦Birne
+Nashi pear¦Poire nashi¦Nashi-Birne
+Plum¦Prune¦Pflaume
+Blackthorn¦Prunellier¦Schlehe
+Peach¦Pêche¦Pfirsich
+Apricot¦Abricot¦Aprikose
+Almond¦Amande¦Mandel
+Sweet cherry¦Cerise douce¦Süßkirsche
+Sour cherry¦Cerise acide¦Sauerkirsche
+Nanking cherry¦Cerise de Nankin¦Japanische Mandelkirsche
+Mulberry¦Mûre de mûrier¦Maulbeere
+Hazelnut¦Noisette¦Haselnuss
+Walnut¦Noix¦Walnuss
+Sweet chestnut¦Châtaigne¦Esskastanie
+Strawberry tree¦Arbousier¦Erdbeerbaum
+Goji berry¦Baie de goji¦Gojibeere
+Schisandra¦Schisandra¦Schisandra
+Chocolate vine¦Akébie¦Akebie
+Che fruit¦Che (arbre à soie)¦Che-Frucht
+Jujube¦Jujube¦Jujube
+Loquat¦Nèfle du Japon¦Wollmispel
+Olive¦Olive¦Olive
+Pomegranate¦Grenade¦Granatapfel
+Prickly pear¦Figue de Barbarie¦Kaktusfeige
+Passion fruit¦Fruit de la passion¦Passionsfrucht
+Lemon¦Citron¦Zitrone
+Orange¦Orange¦Orange
+Mandarin¦Mandarine¦Mandarine
+Kumquat¦Kumquat¦Kumquat
+Lime¦Citron vert¦Limette
+Finger lime¦Citron caviar¦Fingerlimette
+Calamondin¦Calamondin¦Calamondin
+Bergamot orange¦Bergamote¦Bergamotte
+Buddha's hand¦Main de Bouddha¦Buddhas Hand
+Makrut lime¦Combava¦Kaffernlimette
+Trifoliate orange¦Citronnier épineux¦Dreiblättrige Orange
+Grapefruit¦Pamplemousse¦Grapefruit
+Yuzu¦Yuzu¦Yuzu
+Guava¦Goyave¦Guave
+Strawberry guava¦Goyave-fraise¦Erdbeerguave
+Tamarillo¦Tamarillo¦Tamarillo
+Naranjilla¦Naranjilla¦Lulo
+Litchi tomato¦Morelle de Balbis¦Litschitomate
+Papaya¦Papaye¦Papaya
+Dragon fruit¦Pitaya¦Drachenfrucht
+Alpine strawberry¦Fraise des bois¦Walderdbeere
+Musk strawberry¦Fraise musquée¦Moschuserdbeere
+Apricot strawberry¦Fraisier à goût d'abricot¦Aprikosen-Erdbeere
+Beach strawberry¦Fraise du Chili¦Chile-Erdbeere
+Virginia strawberry¦Fraise de Virginie¦Scharlach-Erdbeere
+Bath asparagus¦Asperge des Pyrénées¦Pyrenäen-Milchstern
+Huauzontle¦Huauzontle¦Huauzontle
+Tree spinach¦Épinard géant¦Baumspinat
+Strawberry blite¦Épinard-fraise¦Erdbeerspinat
+Chayote¦Chayote¦Chayote
+Bottle gourd¦Calebasse¦Flaschenkürbis
+Fig-leaf gourd¦Courge de Siam¦Feigenblattkürbis
+Cushaw¦Courge cushaw¦Ayote
+Winter melon¦Courge cireuse¦Wachskürbis
+Snake gourd¦Courge serpent¦Schlangengurke
+Angled luffa¦Luffa anguleuse¦Flügelgurke
+West Indian gherkin¦Concombre des Antilles¦Westindische Gurke
+Scarlet eggplant¦Aubergine écarlate¦Äthiopische Eierfrucht
+Gboma eggplant¦Aubergine gboma¦Gboma-Aubergine
+Rocoto pepper¦Piment rocoto¦Rocoto-Chili
+Habanero¦Piment habanero¦Habanero
+Aji pepper¦Piment aji¦Aji-Chili
+Tabasco and bird pepper¦Piment tabasco et oiseau¦Tabasco- und Vogelchili
+Cime di rapa¦Cima di rapa¦Cima di Rapa
+Mibuna¦Mibuna¦Mibuna
+Mustard greens¦Moutarde brune¦Blattsenf
+Ethiopian kale¦Chou d'Éthiopie¦Äthiopischer Kohl
+Wild rocket¦Roquette sauvage¦Wilde Rauke
+Turkish rocket¦Roquette turque¦Türkische Rauke
+Land cress¦Barbarée¦Winterkresse
+Rat-tail radish¦Radis serpent¦Schlangenrettich
+Maca¦Maca¦Maca
+Buck's horn plantain¦Plantain corne-de-cerf¦Hirschhornwegerich
+Oyster leaf¦Plante-huître¦Austernpflanze
+Rock samphire¦Criste-marine¦Meerfenchel
+Reflexed stonecrop¦Orpin réfléchi¦Tripmadam
+Caucasian spinach¦Épinard du Caucase¦Kaukasischer Spinat
+Okinawa spinach¦Épinard d'Okinawa¦Okinawa-Spinat
+Waterleaf¦Grassé¦Wasserblatt
+Water spinach¦Liseron d'eau¦Wasserspinat
+Molokhia¦Corète potagère¦Molokhia
+Chinese mallow¦Mauve chinoise¦Quirlmalve
+French sorrel¦Oseille ronde¦Schildampfer
+Patience dock¦Oseille-épinard¦Gartenampfer
+Alexanders¦Maceron¦Pferdeeppich
+Perfoliate alexanders¦Maceron perfolié¦Stängelumfassende Gelbdolde
+Turnip-rooted chervil¦Cerfeuil tubéreux¦Kerbelrübe
+Tuberous pea¦Gesse tubéreuse¦Knollen-Platterbse
+American groundnut¦Glycine tubéreuse¦Erdbirne (Apios)
+Peanut¦Arachide¦Erdnuss
+Grass pea¦Gesse commune¦Saat-Platterbse
+Lablab bean¦Dolique lablab¦Helmbohne
+Lima bean¦Haricot de Lima¦Limabohne
+Tepary bean¦Haricot tépary¦Teparybohne
+Cowpea¦Niébé¦Augenbohne
+Winged bean¦Haricot ailé¦Flügelbohne
+Asparagus pea¦Pois-asperge¦Spargelerbse
+Jicama¦Jicama¦Yambohne
+Taro¦Taro¦Taro
+Chinese yam¦Igname de Chine¦Lichtwurzel
+Sunroot 'Helianthi'¦Hélianthi¦Helianthi
+Iron cross oxalis¦Oxalis de Deppe¦Glücksklee
+Burdock¦Bardane¦Große Klette
+Balloon flower¦Platycodon¦Ballonblume
+Caper¦Câprier¦Kapernstrauch
+Hop¦Houblon¦Hopfen
+Moringa¦Moringa¦Moringa
+Chinese toon¦Cédrèle de Chine¦Chinesischer Surenbaum
+Altai onion¦Oignon de l'Altaï¦Altai-Zwiebel
+Sand leek¦Rocambole¦Schlangenlauch
+Few-flowered garlic¦Ail paradoxal¦Berliner Bärlauch
+Mouse garlic¦Ail anguleux¦Kantenlauch
+Wheat¦Blé¦Weizen
+Spelt¦Épeautre¦Dinkel
+Emmer¦Amidonnier¦Emmer
+Einkorn¦Petit épeautre¦Einkorn
+Khorasan wheat¦Blé de Khorasan¦Khorasan-Weizen
+Rye¦Seigle¦Roggen
+Barley¦Orge¦Gerste
+Oats¦Avoine¦Hafer
+Rice¦Riz¦Reis
+Sorghum¦Sorgho¦Sorghumhirse
+Foxtail millet¦Millet des oiseaux¦Kolbenhirse
+Pearl millet¦Mil perlé¦Perlhirse
+Job's tears¦Larme-de-Job¦Hiobsträne
+Buckwheat¦Sarrasin¦Buchweizen
+Grain amaranth¦Amarante à grains¦Körneramarant
+Chia¦Chia¦Chia
+Sesame¦Sésame¦Sesam
+Flax¦Lin¦Lein
+Breadseed poppy¦Pavot à graines¦Schlafmohn
+Camelina¦Caméline¦Leindotter
+Sugar beet¦Betterave sucrière¦Zuckerrübe
+Ginger mint¦Menthe gingembre¦Ingwerminze
+Japanese mint¦Menthe japonaise¦Japanische Minze
+Water mint¦Menthe aquatique¦Wasserminze
+Horse mint¦Menthe à longues feuilles¦Rossminze
+Corsican mint¦Menthe de Corse¦Korsische Minze
+Mexican giant hyssop¦Agastache mexicaine¦Mexikanische Duftnessel
+Southernwood¦Aurone¦Eberraute
+Wormwood¦Absinthe¦Wermut
+Roman chamomile¦Camomille romaine¦Römische Kamille
+Papalo¦Papalo¦Papalo
+Ajwain¦Ajowan¦Ajowan
+Wild bergamot¦Monarde fistuleuse¦Wilde Indianernessel
+Lemon bergamot¦Monarde citronnée¦Zitronen-Monarde
+White sage¦Sauge blanche¦Weißer Salbei
+Fruit-scented sage¦Sauge à odeur de fruits¦Fruchtsalbei
+Scented geranium¦Pélargonium odorant¦Duftgeranie
+Costmary¦Balsamite¦Balsamkraut
+Bog myrtle¦Piment royal (myrica)¦Gagelstrauch
+Galangal¦Galanga¦Galgant
+Myoga¦Myoga¦Myoga
+Cardamom¦Cardamome¦Kardamom
+Pandan¦Pandan¦Pandan
+Tea plant¦Théier¦Teestrauch
+Aztec sweet herb¦Herbe sucrée des Aztèques¦Aztekisches Süßkraut
+Wintergreen¦Gaulthérie¦Scheinbeere
+Lady's bedstraw¦Gaillet jaune¦Echtes Labkraut
+Milk thistle¦Chardon-Marie¦Mariendistel
+Elecampane¦Grande aunée¦Echter Alant
+Lady's mantle¦Alchémille¦Frauenmantel
+Selfheal¦Brunelle¦Kleine Braunelle
+Ribwort plantain¦Plantain lancéolé¦Spitzwegerich
+Crimson clover¦Trèfle incarnat¦Inkarnatklee
+Persian clover¦Trèfle de Perse¦Perserklee
+Berseem clover¦Trèfle d'Alexandrie¦Alexandrinerklee
+Black medic¦Luzerne lupuline¦Hopfenklee
+Sweet clover¦Mélilot¦Steinklee
+Common vetch¦Vesce commune¦Saatwicke
+Serradella¦Serradelle¦Serradella
+Sainfoin¦Sainfoin¦Esparsette
+Lupin (green manure)¦Lupin (engrais vert)¦Lupine (Gründüngung)
+Fodder radish¦Radis fourrager¦Ölrettich
+Rapeseed¦Colza¦Raps
+Italian ryegrass¦Ray-grass d'Italie¦Welsches Weidelgras
+Black oat¦Avoine rude¦Sandhafer
+Corn spurrey¦Spergule¦Ackerspark
+Niger¦Niger¦Ramtillkraut

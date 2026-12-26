@@ -74,7 +74,7 @@ Je hebt Home Assistant 2026.11 of nieuwer nodig, met een gekoppeld GitHub-accoun
 
    Of ga naar **Instellingen → Marketplace**, kies rechtsboven *Toevoegen via link* en plak `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Kies **Moestuin** in de lijst, installeer en herstart Home Assistant. Ga daarna naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Moestuin**.
-3. Kies je taal en controleer de locatie van je moestuin.
+3. Kies je taal (Nederlands, Engels, Frans of Duits) en controleer de locatie van je moestuin.
 
 ## Links naar zadenwinkels
 
@@ -108,7 +108,7 @@ You need Home Assistant 2026.11 or newer, with a GitHub account connected in the
 
    Or go to **Settings → Marketplace**, select *Add from link* and paste `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Select **Moestuin** in the list, install it and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → Moestuin**.
-3. Choose your language and check your garden location.
+3. Choose your language (Dutch, English, French or German) and check your garden location.
 
 ### Talk to your garden
 

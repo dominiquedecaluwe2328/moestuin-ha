@@ -27,7 +27,7 @@ from .const import (
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .locations import early_crops, place_text
-from .texts import MONTHS, text
+from .texts import day_text, text
 from .water import bed_water_status
 from .weekly import SATURDAY, cannot_wait, weekly_message
 
@@ -66,18 +66,18 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
         risky, info = frost_risk(data)
         if risky and (info["frost"] or not weekly):
             day = datetime.fromisoformat(info["date"]).date()
-            day_text = f"{day.day} {MONTHS[language][day.month - 1]}"
+            on_day = day_text(day, language)
             temp = f"{info['lowest_temperature']:g}"
             if info["plants_at_risk"]:
                 kind = "frost" if info["frost"] else "cold"
                 if info["open_ground_at_risk"]:
-                    first = text(language, f"notify.{kind}", temp=temp, day=day_text,
+                    first = text(language, f"notify.{kind}", temp=temp, day=on_day,
                                  crops=", ".join(info["open_ground_at_risk"]))
                 else:
-                    first = place_text(language, kind, temp=temp, day=day_text)
+                    first = place_text(language, kind, temp=temp, day=on_day)
                 messages.append(" ".join([first, *info["advice"]]))
             else:
-                messages.append(text(language, "notify.frost_general", temp=temp, day=day_text))
+                messages.append(text(language, "notify.frost_general", temp=temp, day=on_day))
 
     if data.option(CONF_NOTIFY_WATER, True) and data.garden.outside(now.date()):
         if data.garden.beds:

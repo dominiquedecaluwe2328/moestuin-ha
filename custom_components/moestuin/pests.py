@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -10,9 +9,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
 from .climate import DESCRIPTIONS, TEMPERATE
+from .i18n import LANGUAGE_NAMES, Translations, load_data, pick
 
 DATA_FILE = Path(__file__).parent / "data" / "pests.json"
-LANGUAGE_NAMES = {"nl": "Dutch", "en": "English"}
 
 
 class Pests:
@@ -23,10 +22,9 @@ class Pests:
         self._items = {item["id"]: item for item in items}
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE) -> Pests:
+    def load(cls, path: Path = DATA_FILE, language: str | None = None) -> Pests:
         """Load the list. Blocking: run it in the executor."""
-        with path.open(encoding="utf-8") as file:
-            return cls(json.load(file)["pests"])
+        return cls(load_data(path, Translations.load(language) if language else None)["pests"])
 
     @property
     def ids(self) -> list[str]:
@@ -39,15 +37,14 @@ class Pests:
 
     def localized(self, item: dict[str, Any], language: str) -> dict[str, Any]:
         """Return a pest with texts in one language."""
-        lang = language if language in item["name"] else "nl"
         return {
             "id": item["id"],
             "kind": item["kind"],
             "emoji": item["emoji"],
             "months": item["months"],
-            "name": item["name"][lang],
-            "symptoms": item["symptoms"][lang],
-            "remedies": item["remedies"][lang],
+            "name": pick(item["name"], language),
+            "symptoms": pick(item["symptoms"], language),
+            "remedies": pick(item["remedies"], language),
         }
 
     def active(self, month: int, crop_ids: dict[str, str], language: str) -> list[dict[str, Any]]:

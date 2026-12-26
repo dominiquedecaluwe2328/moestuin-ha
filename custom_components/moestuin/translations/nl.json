@@ -79,7 +79,9 @@
     "language": {
       "options": {
         "nl": "Nederlands",
-        "en": "English"
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch"
       }
     },
     "climate": {

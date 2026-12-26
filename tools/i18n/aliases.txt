@@ -1,0 +1,41 @@
+# Other names people use, so a plant is found by them as well. Crop id¦French¦German, separated by ;
+tomato¦Tomates¦Tomaten;Paradeiser
+cucumber¦Concombres¦Salatgurke;Schlangengurke;Gurken
+courgette¦Courgettes¦Courgette;Zucchetti
+pumpkin¦Citrouille;Courge¦Speisekürbis
+bell_pepper¦Poivrons¦Gemüsepaprika
+chili_pepper¦Piments¦Peperoni;Chilischote
+eggplant¦Aubergines¦Melanzani;Melanzane
+lettuce¦Salade;Laitues¦Blattsalat;Gartensalat
+lambs_lettuce¦Doucette¦Rapunzel;Vogerlsalat;Nüsslisalat;Ackersalat
+kale¦Kale;Chou kale¦Braunkohl;Federkohl
+brussels_sprouts¦Choux de Bruxelles¦Kohlsprossen;Sprossenkohl
+cauliflower¦Choux-fleurs¦Karfiol
+cabbage¦Chou;Chou cabus¦Weißkraut;Kabis
+radish¦Radis rose¦Radies
+carrot¦Carottes¦Möhren;Karotte;Karotten;Mohrrübe;Rüebli
+beetroot¦Betterave rouge¦Rote Rübe;Rande;Rote Beete
+celeriac¦Céleri rave¦Sellerie;Zeller
+leek¦Poireaux¦Porree
+onion¦Oignon;Oignons¦Zwiebel;Zwiebeln;Steckzwiebeln
+potato¦Pommes de terre;Patate¦Kartoffeln;Erdapfel;Erdäpfel
+pea¦Petits pois;Pois¦Erbsen
+snow_pea¦Pois gourmand;Pois gourmands¦Zuckerschote;Kefe
+broad_bean¦Fèves¦Ackerbohne;Puffbohne;Saubohne
+green_bean¦Haricot nain;Haricots verts¦Buschbohnen;Bohne;Grüne Bohne;Fisole
+runner_bean¦Haricot grimpant¦Stangenbohnen;Feuerbohne;Käferbohne
+sweet_corn¦Maïs¦Mais;Süßmais;Kukuruz
+strawberry¦Fraises;Fraisier¦Erdbeeren
+swiss_chard¦Bette;Poirée¦Krautstiel
+chicory¦Endive;Endives;Chicon;Witloof¦Chicoree
+rocket¦Rucola¦Rauke;Salatrauke
+red_cabbage¦¦Blaukraut;Rotkraut
+savoy_cabbage¦Chou frisé de Milan¦Wirz
+fennel¦Fenouil¦Fenchel
+ground_cherry¦Coqueret du Pérou¦Andenbeere;Kapstachelbeere
+parsley¦Persil frisé¦Peterli;Petersil
+winter_purslane¦Claytone de Cuba¦Postelein;Tellerkraut
+jerusalem_artichoke¦Topinambours¦Erdartischocke;Rosskartoffel
+horseradish¦¦Kren
+spring_onion¦Cébette¦Lauchzwiebel;Jungzwiebel
+savory¦Sarriette¦

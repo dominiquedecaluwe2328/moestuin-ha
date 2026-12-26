@@ -54,6 +54,8 @@ PATH_CM = {PLACE_GARDEN: 50, PLACE_RAISED: 60, PLACE_BALCONY: 20}
 BED_NAMES = {
     "nl": {PLACE_GARDEN: "Bed", PLACE_RAISED: "Bak", PLACE_BALCONY: "Pot"},
     "en": {PLACE_GARDEN: "Bed", PLACE_RAISED: "Raised bed", PLACE_BALCONY: "Pot"},
+    "fr": {PLACE_GARDEN: "Planche", PLACE_RAISED: "Bac", PLACE_BALCONY: "Pot"},
+    "de": {PLACE_GARDEN: "Beet", PLACE_RAISED: "Hochbeet", PLACE_BALCONY: "Topf"},
 }
 
 # How well a crop's favourite soil matches the soil in the garden.

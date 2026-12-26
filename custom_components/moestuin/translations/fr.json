@@ -1,0 +1,839 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Moestuin est déjà configuré."
+    },
+    "step": {
+      "user": {
+        "title": "Configurer votre potager",
+        "description": "Choisissez votre langue, l'emplacement du potager et la source météo. Les notifications et l'IA peuvent aussi être réglées plus tard.",
+        "data": {
+          "language": "Langue",
+          "location": "Emplacement du potager",
+          "climate": "Climat",
+          "weather_entity": "Source météo",
+          "ai_task_entity": "IA pour les données des plantes",
+          "notify_service": "Envoyer les notifications à",
+          "notify_weekly": "Aperçu du week-end le samedi matin",
+          "notify_frost": "Alerte en cas de gel nocturne",
+          "notify_water": "Alerte en cas de temps sec",
+          "notify_monthly": "Aperçu mensuel le 1er (sans l'aperçu du week-end)",
+          "notify_fertilize": "Prévenir quand il faut fertiliser",
+          "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
+          "notify_time": "Heure des notifications",
+          "sidebar": "Afficher Moestuin dans la barre latérale",
+          "shop_links": "Afficher les liens vers les semenciers"
+        },
+        "data_description": {
+          "language": "Langue des noms de plantes, des conseils et des notifications.",
+          "location": "Par défaut, l'emplacement de votre domicile dans Home Assistant.",
+          "climate": "Détermine quand vous pouvez semer, planter et récolter. Le mode automatique tient compte de l'emplacement et de l'altitude de votre potager.",
+          "weather_entity": "La météo chez vous, par exemple de Met.no.",
+          "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
+          "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
+          "sidebar": "Ajoute une application Moestuin au menu de Home Assistant.",
+          "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Moestuin peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
+          "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
+          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages du potager",
+        "data": {
+          "language": "Langue",
+          "climate": "Climat",
+          "weather_entity": "Source météo",
+          "ai_task_entity": "IA pour les données des plantes",
+          "notify_service": "Envoyer les notifications à",
+          "notify_weekly": "Aperçu du week-end le samedi matin",
+          "notify_frost": "Alerte en cas de gel nocturne",
+          "notify_water": "Alerte en cas de temps sec",
+          "notify_monthly": "Aperçu mensuel le 1er (sans l'aperçu du week-end)",
+          "notify_fertilize": "Prévenir quand il faut fertiliser",
+          "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
+          "notify_time": "Heure des notifications",
+          "sidebar": "Afficher Moestuin dans la barre latérale",
+          "shop_links": "Afficher les liens vers les semenciers",
+          "share_new_plants": "Partager les nouvelles plantes pour la liste"
+        },
+        "data_description": {
+          "language": "Langue des noms de plantes, des conseils et des notifications.",
+          "climate": "Détermine quand vous pouvez semer, planter et récolter. Le mode automatique tient compte de l'emplacement et de l'altitude de votre potager.",
+          "weather_entity": "La météo chez vous, par exemple de Met.no.",
+          "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
+          "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
+          "sidebar": "Ajoute une application Moestuin au menu de Home Assistant.",
+          "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Moestuin peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
+          "share_new_plants": "Envoie le nom et les données de culture complétées par l'IA des plantes absentes de la liste aux créateurs de Moestuin, pour les ajouter dans une version future. Rien sur vous ni sur votre potager n'est envoyé.",
+          "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
+          "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin."
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automatique, d'après votre emplacement",
+        "temperate": "Océanique (la plus grande partie de la France, Belgique, Pays-Bas, Angleterre, pays de Galles, Irlande, ouest de l'Allemagne)",
+        "continental": "Continental (est et sud de l'Allemagne, Autriche, Suisse, Pologne, Tchéquie, Hongrie)",
+        "cool": "Frais (Écosse, Irlande du Nord, nord-est de l'Angleterre, Scandinavie, au-dessus de 600 mètres)",
+        "mild": "Méditerranéen (sud de la France, Italie, côte espagnole)"
+      }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Tomate",
+        "cucumber": "Concombre",
+        "courgette": "Courgette",
+        "pumpkin": "Potiron",
+        "bell_pepper": "Poivron",
+        "chili_pepper": "Piment",
+        "eggplant": "Aubergine",
+        "lettuce": "Laitue",
+        "endive": "Chicorée endive",
+        "spinach": "Épinard",
+        "rocket": "Roquette",
+        "lambs_lettuce": "Mâche",
+        "swiss_chard": "Blette",
+        "kale": "Chou frisé",
+        "brussels_sprouts": "Chou de Bruxelles",
+        "broccoli": "Brocoli",
+        "cauliflower": "Chou-fleur",
+        "cabbage": "Chou blanc",
+        "kohlrabi": "Chou-rave",
+        "radish": "Radis",
+        "carrot": "Carotte",
+        "beetroot": "Betterave",
+        "parsnip": "Panais",
+        "celeriac": "Céleri-rave",
+        "leek": "Poireau",
+        "onion": "Oignon (bulbilles)",
+        "shallot": "Échalote",
+        "garlic": "Ail",
+        "potato": "Pomme de terre",
+        "pea": "Petit pois",
+        "snow_pea": "Pois mangetout",
+        "broad_bean": "Fève",
+        "green_bean": "Haricot vert",
+        "runner_bean": "Haricot à rames",
+        "sweet_corn": "Maïs doux",
+        "strawberry": "Fraise",
+        "rhubarb": "Rhubarbe",
+        "asparagus": "Asperge",
+        "basil": "Basilic",
+        "parsley": "Persil",
+        "chives": "Ciboulette",
+        "dill": "Aneth",
+        "coriander": "Coriandre",
+        "thyme": "Thym",
+        "gherkin": "Cornichon",
+        "melon": "Melon",
+        "ground_cherry": "Physalis",
+        "summer_purslane": "Pourpier d'été",
+        "winter_purslane": "Pourpier d'hiver",
+        "turnip": "Navet",
+        "salsify": "Scorsonère",
+        "celery": "Céleri branche",
+        "leaf_celery": "Céleri à couper",
+        "cress": "Cresson alénois",
+        "alfalfa": "Luzerne germée",
+        "fennel": "Fenouil bulbeux",
+        "chicory": "Endive (chicon)",
+        "red_cabbage": "Chou rouge",
+        "savoy_cabbage": "Chou de Milan",
+        "chinese_cabbage": "Chou chinois",
+        "onion_seed": "Oignon (semis)",
+        "spring_onion": "Oignon nouveau",
+        "chervil": "Cerfeuil",
+        "oregano": "Origan",
+        "sage": "Sauge",
+        "rosemary": "Romarin",
+        "mint": "Menthe",
+        "mustard": "Moutarde blanche (engrais vert)",
+        "phacelia": "Phacélie (engrais vert)",
+        "lovage": "Livèche",
+        "tarragon": "Estragon",
+        "lemon_balm": "Mélisse",
+        "savory": "Sarriette annuelle",
+        "marjoram": "Marjolaine",
+        "bay_laurel": "Laurier-sauce",
+        "sorrel": "Oseille",
+        "borage": "Bourrache",
+        "nasturtium": "Capucine",
+        "chamomile": "Camomille",
+        "lemongrass": "Citronnelle",
+        "lavender": "Lavande",
+        "garlic_chives": "Ciboulette chinoise",
+        "stevia": "Stévia",
+        "calendula": "Souci",
+        "artichoke": "Artichaut",
+        "jerusalem_artichoke": "Topinambour",
+        "romanesco": "Chou romanesco",
+        "pak_choi": "Pak choï",
+        "pointed_cabbage": "Chou pointu",
+        "cavolo_nero": "Chou noir de Toscane",
+        "turnip_greens": "Fanes de navet",
+        "romaine": "Laitue romaine",
+        "daikon": "Radis daïkon",
+        "hamburg_parsley": "Persil tubéreux",
+        "marrowfat_pea": "Pois à écosser gris",
+        "watermelon": "Pastèque",
+        "mizuna": "Mizuna",
+        "horseradish": "Raifort",
+        "oca": "Oca du Pérou",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Tétragone",
+        "red_onion": "Oignon rouge",
+        "salad_burnet": "Pimprenelle",
+        "hyssop": "Hysope",
+        "watercress": "Cresson de fontaine",
+        "shiso": "Shiso",
+        "lemon_verbena": "Verveine citronnelle",
+        "curry_plant": "Immortelle (herbe à curry)",
+        "wild_garlic": "Ail des ours"
+      }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Semé à l'intérieur",
+        "sow_outdoors": "Semé dehors",
+        "plant_out": "Repiqué dehors",
+        "set_out": "Planté",
+        "fertilize": "Fertilisé",
+        "water": "Arrosé",
+        "problem": "Problème repéré",
+        "photo": "Photo",
+        "harvest": "Récolté"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "À refaire",
+        "maybe": "Peut-être",
+        "avoid": "Plus jamais"
+      }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "grammes",
+        "pieces": "pièces",
+        "bunches": "bottes"
+      }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Pleine terre",
+        "greenhouse": "Serre",
+        "cold_frame": "Châssis froid",
+        "pot": "Pot"
+      }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Jardin",
+        "raised": "Bacs",
+        "balcony": "Balcon ou terrasse"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Petit",
+        "medium": "Moyen",
+        "large": "Grand"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Sable",
+        "clay": "Argile",
+        "loam": "Limon",
+        "peat": "Tourbe",
+        "unknown": "Je ne sais pas"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Plein soleil",
+        "partial_shade": "Mi-ombre",
+        "shade": "Ombre"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Débutant",
+        "experienced": "Expérimenté"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Salades",
+        "fruiting": "Légumes-fruits",
+        "roots": "Racines et pommes de terre",
+        "legumes": "Haricots et pois",
+        "cabbages": "Choux",
+        "leafy": "Légumes-feuilles",
+        "onions": "Oignons, poireaux et ail",
+        "herbs": "Aromatiques",
+        "fruit": "Fruits"
+      }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Cresson alénois",
+        "radish": "Radis",
+        "daikon": "Radis daïkon",
+        "broccoli": "Brocoli",
+        "red_cabbage": "Chou rouge",
+        "kohlrabi": "Chou-rave violet",
+        "mustard": "Moutarde",
+        "rocket": "Roquette",
+        "mizuna": "Mizuna",
+        "pea": "Pousses de pois",
+        "sunflower": "Tournesol",
+        "alfalfa": "Luzerne (alfalfa)",
+        "red_clover": "Trèfle violet",
+        "fenugreek": "Fenugrec",
+        "lentil": "Lentilles",
+        "mung_bean": "Germes de haricot mungo",
+        "wheatgrass": "Herbe de blé",
+        "buckwheat": "Sarrasin",
+        "amaranth": "Amarante rouge",
+        "beetroot": "Betterave",
+        "basil": "Basilic",
+        "coriander": "Coriandre",
+        "shiso": "Shiso rouge",
+        "leek": "Poireau",
+        "popcorn": "Pousses de maïs"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Base de cultures"
+      },
+      "garden": {
+        "name": "Mon potager"
+      },
+      "weather_today": {
+        "name": "Météo du jour"
+      },
+      "this_month_sow_indoors": {
+        "name": "À semer à l'intérieur ce mois-ci"
+      },
+      "this_month_sow_outdoors": {
+        "name": "À semer dehors ce mois-ci"
+      },
+      "this_month_plant_out": {
+        "name": "À planter dehors ce mois-ci"
+      },
+      "this_month_harvest": {
+        "name": "À récolter ce mois-ci"
+      },
+      "seeds": {
+        "name": "Stock de graines"
+      },
+      "pests": {
+        "name": "Ravageurs et maladies ce mois-ci"
+      },
+      "tip": {
+        "name": "Conseil du jour"
+      },
+      "year_plan": {
+        "name": "Plan annuel"
+      },
+      "microgreens": {
+        "name": "Micropousses"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Gel nocturne"
+      },
+      "water_warning": {
+        "name": "Arrosage nécessaire"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Calendrier des semis et récoltes"
+      },
+      "planting_diary": {
+        "name": "Journal du potager"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "Mon potager"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Moestuin n'est pas configuré."
+    },
+    "entry_not_found": {
+      "message": "Cette ligne n'est pas dans le journal."
+    },
+    "bed_not_found": {
+      "message": "Cette planche n'est pas sur le plan de votre potager."
+    },
+    "seed_needs_crop": {
+      "message": "Indiquez pour quelle culture sont les graines."
+    },
+    "ai_failed": {
+      "message": "L'IA n'a pas pu examiner la photo : {error}"
+    },
+    "plant_not_found": {
+      "message": "Cette plante n'est pas dans votre potager."
+    },
+    "garden_not_empty": {
+      "message": "Votre potager est déjà configuré. L'assistant ne fonctionne que pour un potager vide."
+    },
+    "plan_year_past": {
+      "message": "Choisissez cette année ou une année suivante."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} n'est pas dans la liste ou ne peut pas figurer dans un plan annuel."
+    },
+    "plan_block_not_found": {
+      "message": "Cette tâche n'est plus dans votre plan annuel."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} n'est pas dans la liste des micropousses."
+    },
+    "tray_not_found": {
+      "message": "Ce plateau n'existe plus."
+    },
+    "microgreens_future": {
+      "message": "Choisissez aujourd'hui ou un jour précédent."
+    },
+    "microgreens_too_early": {
+      "message": "Impossible de récolter avant d'avoir semé."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Ajouter une plante",
+      "description": "Ajoute une plante à votre potager. Si elle n'est pas dans la liste, l'IA complète les données.",
+      "fields": {
+        "crop": {
+          "name": "Culture",
+          "description": "Choisissez dans la liste ou saisissez un nom."
+        },
+        "planted_on": {
+          "name": "Planté ou semé le",
+          "description": "La date à laquelle vous l'avez semée ou plantée."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Par exemple la variété ou l'endroit dans le potager."
+        },
+        "action": {
+          "name": "Ce que vous avez fait",
+          "description": "Ajouté au journal à la date ci-dessus."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Ajouter au journal",
+      "description": "Note quand vous avez semé, planté, fertilisé ou récolté une plante. Les plantes absentes de votre potager sont ajoutées.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante dans votre potager, par exemple Tomate."
+        },
+        "action": {
+          "name": "Ce que vous avez fait",
+          "description": "Ajouté au journal à la date ci-dessus."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Laissez vide pour aujourd'hui."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Par exemple quel engrais ou quelle quantité."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        },
+        "amount": {
+          "name": "Quantité",
+          "description": "À la récolte : la quantité cueillie."
+        },
+        "unit": {
+          "name": "Unité",
+          "description": "Kilos, grammes, pièces ou bottes."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "Une photo des Médias (media-source://...). Devient la photo de la plante."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Supprimer du journal",
+      "description": "Supprime une ligne du journal.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante dans votre potager, par exemple Tomate."
+        },
+        "entry_id": {
+          "name": "Ligne",
+          "description": "L'identifiant de la ligne du journal."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Enregistrer une planche",
+      "description": "Ajoute une planche au plan ou la modifie. Dimensions en centimètres.",
+      "fields": {
+        "bed_id": {
+          "name": "Identifiant de la planche",
+          "description": "Laissez vide pour créer une planche."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Par exemple Planche 1 ou Serre."
+        },
+        "location": {
+          "name": "Emplacement",
+          "description": "Pleine terre, serre, châssis froid ou pot. Adapte le calendrier, l'arrosage et les alertes de gel."
+        },
+        "x": {
+          "name": "Depuis la gauche",
+          "description": "Distance depuis le côté gauche du potager en cm."
+        },
+        "y": {
+          "name": "Depuis le haut",
+          "description": "Distance depuis le haut du potager en cm."
+        },
+        "width": {
+          "name": "Largeur",
+          "description": "En centimètres."
+        },
+        "length": {
+          "name": "Longueur",
+          "description": "En centimètres."
+        },
+        "moisture_entity": {
+          "name": "Capteur d'humidité du sol",
+          "description": "Facultatif : un capteur qui mesure l'humidité de cette planche (en %)."
+        },
+        "moisture_min": {
+          "name": "Sec en dessous de",
+          "description": "En dessous de ce pourcentage, la planche a besoin d'eau (30 % par défaut)."
+        },
+        "valve_entity": {
+          "name": "Vanne connectée",
+          "description": "Facultatif : une vanne ou un interrupteur qui arrose cette planche."
+        },
+        "water_minutes": {
+          "name": "Minutes d'arrosage",
+          "description": "Durée d'ouverture de la vanne (15 minutes par défaut)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Arroser une planche",
+      "description": "Note qu'une planche a été arrosée. Si elle a une vanne connectée, celle-ci s'ouvre puis se referme après ces minutes.",
+      "fields": {
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Durée d'ouverture de la vanne. Laissez vide pour utiliser le réglage de la planche."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Laissez vide pour aujourd'hui. Avec une date, la vanne ne s'ouvre pas."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Supprimer une planche",
+      "description": "Retire une planche du plan. Ses plantes restent dans votre potager.",
+      "fields": {
+        "bed_id": {
+          "name": "Identifiant de la planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Évaluer une plante",
+      "description": "Après la saison : comment était cette plante, et la voulez-vous encore l'an prochain ?",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante dans votre potager, par exemple Tomate."
+        },
+        "rating": {
+          "name": "Étoiles",
+          "description": "1 à 5 étoiles."
+        },
+        "verdict": {
+          "name": "L'an prochain",
+          "description": "À refaire, peut-être ou plus jamais."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Qu'est-ce qui a bien ou mal marché ? Par exemple : semé trop serré."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Identifier un problème",
+      "description": "L'IA de Home Assistant examine la photo d'une plante : quel ravageur ou quelle maladie, avec des remèdes naturels.",
+      "fields": {
+        "photo": {
+          "name": "Photo",
+          "description": "Photo des Médias (media-source://...)."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante dans votre potager, par exemple Tomate."
+        },
+        "log": {
+          "name": "Ajouter au journal",
+          "description": "Ajoute le problème et la photo au journal."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Enregistrer des graines",
+      "description": "Ajoute des graines à votre stock ou les modifie.",
+      "fields": {
+        "seed_id": {
+          "name": "Identifiant des graines",
+          "description": "Laissez vide pour ajouter de nouvelles graines."
+        },
+        "crop": {
+          "name": "Culture",
+          "description": "Culture, par exemple Carotte."
+        },
+        "variety": {
+          "name": "Variété",
+          "description": "Par exemple Nantaise."
+        },
+        "year": {
+          "name": "Année",
+          "description": "Année d'achat ou de récolte."
+        },
+        "use_by": {
+          "name": "Bon jusqu'en",
+          "description": "Dernière bonne année. Laissez vide pour la calculer d'après la famille de la plante."
+        },
+        "amount": {
+          "name": "Quantité",
+          "description": "Par exemple 1 sachet ou 50 graines."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Par exemple la variété ou l'endroit dans le potager."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Supprimer des graines",
+      "description": "Retire des graines de votre stock (utilisées ou jetées).",
+      "fields": {
+        "seed_id": {
+          "name": "Identifiant des graines",
+          "description": "Identifiant des graines"
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Régler la taille du potager",
+      "description": "La taille de votre potager, en centimètres.",
+      "fields": {
+        "width": {
+          "name": "Largeur",
+          "description": "En centimètres."
+        },
+        "length": {
+          "name": "Longueur",
+          "description": "En centimètres."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Déplacer une plante",
+      "description": "Met une plante dans une planche. Laissez la planche vide pour la retirer.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom de la plante dans votre potager, par exemple Tomate."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Créer le potager",
+      "description": "Crée des planches avec des cultures adaptées à partir de quelques réponses (l'assistant). Fonctionne seulement si votre potager est encore vide.",
+      "fields": {
+        "place": {
+          "name": "Emplacement",
+          "description": "Où vous allez jardiner."
+        },
+        "size": {
+          "name": "Taille",
+          "description": "La place dont vous disposez."
+        },
+        "soil": {
+          "name": "Sol",
+          "description": "Compte seulement en pleine terre."
+        },
+        "sun": {
+          "name": "Soleil",
+          "description": "L'ensoleillement de l'endroit."
+        },
+        "experience": {
+          "name": "Expérience",
+          "description": "Les débutants reçoivent des cultures faciles."
+        },
+        "foods": {
+          "name": "Qu'aimez-vous manger ?",
+          "description": "Laissez vide pour un peu de tout."
+        },
+        "leave_out": {
+          "name": "Écarter",
+          "description": "Cultures proposées dont vous ne voulez pas."
+        },
+        "preview": {
+          "name": "Proposition seulement",
+          "description": "Affiche la proposition sans rien enregistrer."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Créer un plan annuel",
+      "description": "Calcule le nombre de plantes nécessaires et les répartit dans vos planches, avec rotation des cultures et bons voisins.",
+      "fields": {
+        "crops": {
+          "name": "Cultures",
+          "description": "Que voulez-vous manger ? Une liste de cultures, avec la quantité si vous le souhaitez : little, normal ou lots."
+        },
+        "persons": {
+          "name": "Nombre de personnes",
+          "description": "Pour combien de personnes vous cultivez."
+        },
+        "year": {
+          "name": "Année",
+          "description": "Laissez vide pour la saison à venir."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Supprimer le plan annuel",
+      "description": "Supprime le plan d'une année. Les plantes de votre potager restent.",
+      "fields": {
+        "year": {
+          "name": "Année",
+          "description": "L'année du plan."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Déplacer une culture prévue",
+      "description": "Met une culture du plan annuel dans une autre planche.",
+      "fields": {
+        "block_id": {
+          "name": "Identifiant",
+          "description": "L'identifiant de cette partie du plan."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche sur le plan."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Terminer une tâche du plan annuel",
+      "description": "Note une tâche du plan annuel dans le journal et ajoute la plante à Mon potager.",
+      "fields": {
+        "block_id": {
+          "name": "Identifiant",
+          "description": "L'identifiant de cette partie du plan."
+        },
+        "action": {
+          "name": "Qu'avez-vous fait",
+          "description": "Semis, repiquage ou plantation."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Laissez vide pour aujourd'hui."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Semer des micropousses",
+      "description": "Démarre un plateau de micropousses. Moestuin suit quand il va à la lumière et quand vous pouvez récolter.",
+      "fields": {
+        "crop": {
+          "name": "Sorte",
+          "description": "Quelle micropousse vous semez."
+        },
+        "date": {
+          "name": "Semé le",
+          "description": "Aujourd'hui par défaut."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Récolter des micropousses",
+      "description": "Note que vous avez récolté un plateau.",
+      "fields": {
+        "tray": {
+          "name": "Plateau",
+          "description": "L'identifiant du plateau, ou le nom de la micropousse."
+        },
+        "date": {
+          "name": "Récolté le",
+          "description": "Aujourd'hui par défaut."
+        },
+        "amount": {
+          "name": "Quantité",
+          "description": "En grammes."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Supprimer un plateau",
+      "description": "Supprime un plateau, par exemple s'il a échoué.",
+      "fields": {
+        "tray": {
+          "name": "Plateau",
+          "description": "L'identifiant du plateau, ou le nom de la micropousse."
+        }
+      }
+    }
+  }
+}

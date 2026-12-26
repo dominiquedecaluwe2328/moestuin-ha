@@ -86,7 +86,7 @@ class GardenPlant:
     def tips(self, language: str) -> dict[str, str]:
         """Return the growing tips (thinning, water, fertilizer, care) in a language."""
         return {
-            key: value.get(language) or value.get("nl") or ""
+            key: value.get(language) or value.get("en") or value.get("nl") or ""
             for key, value in (self.details.get("tips") or {}).items()
             if isinstance(value, dict)
         }

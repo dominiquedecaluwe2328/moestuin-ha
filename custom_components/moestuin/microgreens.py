@@ -9,7 +9,6 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, replace
 from datetime import date, timedelta
-import json
 from pathlib import Path
 from typing import Any
 import uuid
@@ -25,6 +24,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import ATTR_AMOUNT, ATTR_CROP, ATTR_DATE, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
+from .i18n import Translations, load_data, pick
 
 DATA_FILE = Path(__file__).parent / "data" / "microgreens.json"
 STORAGE_VERSION = 1
@@ -69,6 +69,22 @@ TEXTS = {
         "notify_light": "Your microgreens can go into the light today: {names}.",
         "notify_harvest": "Your microgreens are ready to harvest: {names}.",
     },
+    "fr": {
+        "sown": "Micropousses semées : {name}",
+        "light": "Mettre les micropousses à la lumière : {name}",
+        "harvest": "Récolter les micropousses : {name}",
+        "harvested": "Micropousses récoltées : {name}",
+        "notify_light": "Vos micropousses peuvent aller à la lumière aujourd'hui : {names}.",
+        "notify_harvest": "Vos micropousses sont prêtes à récolter : {names}.",
+    },
+    "de": {
+        "sown": "Microgreens gesät: {name}",
+        "light": "Microgreens ins Licht stellen: {name}",
+        "harvest": "Microgreens ernten: {name}",
+        "harvested": "Microgreens geerntet: {name}",
+        "notify_light": "Deine Microgreens können heute ins Licht: {names}.",
+        "notify_harvest": "Deine Microgreens sind erntereif: {names}.",
+    },
 }
 
 
@@ -99,8 +115,8 @@ class Microgreen:
         """Return everything the card shows, in one language."""
         return {
             **{key: getattr(self, key) for key in self.__slots__},
-            "name": self.name[language],
-            "tips": {key: value[language] for key, value in self.tips.items()},
+            "name": pick(self.name, language),
+            "tips": {key: pick(value, language) for key, value in self.tips.items()},
             "search": " ".join([*self.name.values(), *self.aliases, self.latin]).casefold(),
         }
 
@@ -113,10 +129,9 @@ class MicrogreenDatabase:
         self._items = {item.id: item for item in items}
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE) -> MicrogreenDatabase:
+    def load(cls, path: Path = DATA_FILE, language: str | None = None) -> MicrogreenDatabase:
         """Load the list from disk. Blocking: run it in the executor."""
-        with path.open(encoding="utf-8") as file:
-            raw = json.load(file)["microgreens"]
+        raw = load_data(path, Translations.load(language) if language else None)["microgreens"]
         pairs = ("soak_hours", "harvest_days", "temp_c", "aliases")
         return cls([Microgreen(**{k: tuple(v) if k in pairs and v is not None else v for k, v in item.items()}) for item in raw])
 
@@ -182,7 +197,7 @@ class Tray:
         light = self.light_on(crop)
         return {
             **asdict(self),
-            "name": crop.name[language],
+            "name": pick(crop.name, language),
             "method": crop.method,
             "stage": self.stage(crop, today),
             "day": max(0, (today - self.sown).days),
@@ -271,8 +286,8 @@ class Trays:
 
     def messages(self, today: date, language: str) -> list[str]:
         """Return what to do today: only on the day itself, so never the same message twice."""
-        light = [crop.name[language] for tray, crop in self.growing if tray.light_on(crop) == today]
-        ready = [crop.name[language] for tray, crop in self.growing if tray.ready_from(crop) == today]
+        light = [pick(crop.name, language) for tray, crop in self.growing if tray.light_on(crop) == today]
+        ready = [pick(crop.name, language) for tray, crop in self.growing if tray.ready_from(crop) == today]
         return [
             _text(language, key, names=", ".join(dict.fromkeys(names)))
             for key, names in (("notify_light", light), ("notify_harvest", ready))
@@ -290,7 +305,7 @@ class Trays:
                 if light := tray.light_on(crop):
                     days.append(("light", light))
                 days.append(("harvest", tray.ready_from(crop)))
-            found.extend((day, _text(language, key, name=crop.name[language]), f"{tray.id}-{key}") for key, day in days)
+            found.extend((day, _text(language, key, name=pick(crop.name, language)), f"{tray.id}-{key}") for key, day in days)
         return found
 
 
@@ -363,7 +378,7 @@ def ws_microgreens(hass: HomeAssistant, connection: websocket_api.ActiveConnecti
         return
     data = entry.runtime_data
     items = [
-        {**crop.describe(msg["language"]), "shop_url": data.shop_url(crop.name[msg["language"]])}
+        {**crop.describe(msg["language"]), "shop_url": data.shop_url(pick(crop.name, msg["language"]))}
         for crop in data.trays.crops.items
     ]
     connection.send_result(msg["id"], {"microgreens": items})

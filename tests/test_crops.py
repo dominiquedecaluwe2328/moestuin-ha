@@ -48,9 +48,9 @@ def test_for_month(db: CropDatabase) -> None:
         db.for_month(13)
 
 
-def test_name_falls_back_to_dutch(db: CropDatabase) -> None:
-    """An unknown language falls back to Dutch."""
-    assert db.get("tomato").name("de") == "Tomaat"
+def test_name_falls_back_to_english(db: CropDatabase) -> None:
+    """A language that is not loaded falls back to English."""
+    assert db.get("tomato").name("de") == "Tomato"
 
 
 # Crop types from the seed and seed-potato ranges of a Belgian garden centre,

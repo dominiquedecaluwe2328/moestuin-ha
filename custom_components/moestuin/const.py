@@ -25,7 +25,7 @@ CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
 
-LANGUAGES: Final = ["nl", "en"]
+LANGUAGES: Final = ["nl", "en", "fr", "de"]
 DEFAULT_LANGUAGE: Final = "nl"
 DEFAULT_NOTIFY_TIME: Final = "08:00:00"
 
