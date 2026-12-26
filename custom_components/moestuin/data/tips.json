@@ -3,35 +3,133 @@
   "1": [
    {
     "nl": "Bestel nu je zaden: de keuze is groot en je hebt tijd om je moestuin te plannen.",
-    "en": "Order your seeds now: the choice is big and you have time to plan your garden."
+    "en": "Order your seeds now: the choice is big and you have time to plan your garden.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Maak een teeltplan en wissel van plek per plantenfamilie, zo voorkom je ziektes in de grond.",
-    "en": "Make a crop plan and rotate plant families each year to prevent soil diseases."
+    "en": "Make a crop plan and rotate plant families each year to prevent soil diseases.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Oogst boerenkool, spruiten en prei gewoon door. Vorst maakt boerenkool zelfs zoeter.",
-    "en": "Keep harvesting kale, sprouts and leeks. Frost even makes kale sweeter."
+    "en": "Keep harvesting kale, sprouts and leeks. Frost even makes kale sweeter.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
+   },
+   {
+    "nl": "Zaai nu tomaten, paprika en aubergine binnen, dan kunnen ze in maart en april naar buiten.",
+    "en": "Sow tomatoes, peppers and aubergines indoors now, so they can go outside in March and April.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Poot nu aardappelen, en blijf wortels, sla en spinazie zaaien.",
+    "en": "Plant potatoes now, and keep sowing carrots, lettuce and spinach.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Dek vorstgevoelige planten af in een zeldzame koude nacht.",
+    "en": "Cover tender plants on a rare cold night.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Ga door met tomaten, paprika en bonen planten: de droge, koelere maanden zijn hier het beste seizoen.",
+    "en": "Keep planting tomatoes, peppers and beans: the dry, cooler months are the best season here.",
+    "zones": [
+     "tropical"
+    ]
    }
   ],
   "2": [
    {
     "nl": "Start paprika, chilipeper en aubergine binnen op een warme, lichte plek: ze hebben een lange groeitijd.",
-    "en": "Start peppers, chillies and aubergines indoors in a warm, bright spot: they need a long season."
+    "en": "Start peppers, chillies and aubergines indoors in a warm, bright spot: they need a long season.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Leg plantuien en sjalotten klaar en maak je gereedschap schoon en scherp.",
-    "en": "Get onion sets and shallots ready and clean and sharpen your tools."
+    "en": "Get onion sets and shallots ready and clean and sharpen your tools.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Bedek een stuk grond met plastic of vlies, dan warmt het sneller op voor de eerste zaaiingen.",
-    "en": "Cover a bed with plastic or fleece so it warms up faster for the first sowings."
+    "en": "Cover a bed with plastic or fleece so it warms up faster for the first sowings.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zaai nu tomaten, paprika en aubergine binnen, dan kunnen ze half april naar buiten.",
     "en": "Sow tomatoes, peppers and aubergines indoors now, so they can go outside in mid-April.",
     "zones": [
      "mild"
+    ]
+   },
+   {
+    "nl": "Zaai nog een keer wortels, bieten en radijs: vanaf mei wordt het te heet voor ze.",
+    "en": "Sow carrots, beetroot and radish once more: from May it gets too hot for them.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Laat jonge tomatenplanten alvast aan buiten wennen en houd vliesdoek klaar voor een late vorstnacht.",
+    "en": "Let young tomato plants get used to the outdoors and keep fleece ready for a late frost.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Zaai nu voor het laatst sla en rucola, voordat de hitte terugkomt.",
+    "en": "Sow the last lettuce and rocket now, before the heat returns.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Plant nu meloenen en komkommers, dan zijn ze rijp voor de regentijd.",
+    "en": "Plant melons and cucumbers now, so they ripen before the rainy season.",
+    "zones": [
+     "tropical"
     ]
    }
   ],
@@ -55,7 +153,14 @@
    },
    {
     "nl": "Werk compost door de bovenste laag van de grond, vooral waar zware eters komen.",
-    "en": "Work compost into the top layer of soil, especially where heavy feeders will grow."
+    "en": "Work compost into the top layer of soil, especially where heavy feeders will grow.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
@@ -64,20 +169,59 @@
    {
     "nl": "Goede buren: wortel en ui helpen elkaar tegen de wortel- en uienvlieg.",
     "en": "Good neighbours: carrots and onions help keep each other's flies away."
+   },
+   {
+    "nl": "Vanaf half maart is de kans op nachtvorst klein en kunnen tomaten, courgettes en bonen naar buiten.",
+    "en": "From mid-March the risk of frost is small and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Geef goed water: dit is de droogste tijd van het jaar.",
+    "en": "Water well: this is the driest time of the year.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Plant nu warmteminnaars die de zomer aankunnen: okra, zoete aardappel en kousenband.",
+    "en": "Plant heat lovers that can take the summer now: okra, sweet potatoes and yardlong beans.",
+    "zones": [
+     "tropical"
+    ]
    }
   ],
   "4": [
    {
     "nl": "Poot aardappelen als de grond niet meer koud aanvoelt, ongeveer 10 cm diep.",
-    "en": "Plant potatoes once the soil no longer feels cold, about 10 cm deep."
+    "en": "Plant potatoes once the soil no longer feels cold, about 10 cm deep.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
    },
    {
     "nl": "Zaai wortels in een los, steenvrij bed en meng het zaad met wat zand voor een dunne zaaiing.",
-    "en": "Sow carrots in loose, stone-free soil and mix the seed with sand to sow thinly."
+    "en": "Sow carrots in loose, stone-free soil and mix the seed with sand to sow thinly.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
    },
    {
     "nl": "Let op nachtvorst: zet jonge planten 's nachts binnen of dek ze af met vlies.",
-    "en": "Watch for night frost: bring young plants in or cover them with fleece at night."
+    "en": "Watch for night frost: bring young plants in or cover them with fleece at night.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
    },
    {
     "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
@@ -102,7 +246,8 @@
     "nl": "Zaai tomaten begin april binnen: ze kunnen pas in juni naar buiten.",
     "en": "Sow tomatoes indoors in early April: they can only go outside in June.",
     "zones": [
-     "cool"
+     "cool",
+     "nordic"
     ]
    },
    {
@@ -110,6 +255,34 @@
     "en": "Outdoors you can now sow broad beans, peas, radish and spinach.",
     "zones": [
      "cool"
+    ]
+   },
+   {
+    "nl": "Leg nu een dikke mulchlaag, dan blijft de grond koel en vochtig als de hitte komt.",
+    "en": "Put down a thick layer of mulch now, so the soil stays cool and moist when the heat comes.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Geef goed water: dit is de droogste tijd van het jaar.",
+    "en": "Water well: this is the driest time of the year.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Plant nu warmteminnaars die de zomer aankunnen: okra, zoete aardappel en kousenband.",
+    "en": "Plant heat lovers that can take the summer now: okra, sweet potatoes and yardlong beans.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Laat aardappelen een paar weken binnen in het licht kiemen: dat scheelt tijd in een korte zomer.",
+    "en": "Chit potatoes indoors in the light for a few weeks: that saves time in a short summer.",
+    "zones": [
+     "nordic"
     ]
    }
   ],
@@ -124,11 +297,25 @@
    },
    {
     "nl": "Laat binnen opgekweekte planten een week wennen: overdag buiten, 's nachts binnen.",
-    "en": "Harden off indoor-raised plants for a week: outside by day, inside at night."
+    "en": "Harden off indoor-raised plants for a week: outside by day, inside at night.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Mulch tussen de planten met gras of stro: minder onkruid en de grond blijft vochtig.",
-    "en": "Mulch between plants with grass clippings or straw: fewer weeds and moister soil."
+    "en": "Mulch between plants with grass clippings or straw: fewer weeds and moister soil.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
@@ -138,35 +325,136 @@
     "nl": "Wacht nog met tomaten, courgettes en bonen buiten: tot begin juni kan het vriezen.",
     "en": "Keep tomatoes, courgettes and beans inside for now: frost is possible until early June.",
     "zones": [
-     "cool"
+     "cool",
+     "nordic"
+    ]
+   },
+   {
+    "nl": "Leg nu een dikke mulchlaag, dan blijft de grond koel en vochtig als de hitte komt.",
+    "en": "Put down a thick layer of mulch now, so the soil stays cool and moist when the heat comes.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Oogst knoflook en uien als het blad geel wordt en omvalt.",
+    "en": "Harvest garlic and onions when the leaves turn yellow and fall over.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Hang op hete dagen een schaduwdoek boven sla en jonge planten.",
+    "en": "Hang shade cloth over lettuce and young plants on hot days.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Oogst de laatste tomaten en paprika's en ruim zieke planten op voordat de regentijd begint.",
+    "en": "Harvest the last tomatoes and peppers and clear diseased plants before the rainy season starts.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Bedek lege bedden met mulch of groenbemester, zodat zware regen de grond niet wegspoelt.",
+    "en": "Cover empty beds with mulch or a green manure, so heavy rain does not wash the soil away.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Zaai buiten zodra de grond ontdooid en droog genoeg is: tuinbonen, doperwten, wortels en spinazie.",
+    "en": "Sow outdoors as soon as the soil has thawed and is dry enough: broad beans, peas, carrots and spinach.",
+    "zones": [
+     "nordic"
     ]
    }
   ],
   "6": [
    {
     "nl": "Geef water 's ochtends vroeg of 's avonds, en liever één keer flink dan elke dag een beetje.",
-    "en": "Water early in the morning or in the evening, and rather once deeply than a little every day."
+    "en": "Water early in the morning or in the evening, and rather once deeply than a little every day.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Dief tomatenplanten: haal de scheuten uit de oksels weg, dan gaat de energie naar de vruchten.",
-    "en": "Remove tomato side shoots so the plant puts its energy into fruit."
+    "en": "Remove tomato side shoots so the plant puts its energy into fruit.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zaai sla en radijs om de twee weken opnieuw, dan oogst je de hele zomer.",
-    "en": "Sow lettuce and radish every two weeks for a harvest all summer."
+    "en": "Sow lettuce and radish every two weeks for a harvest all summer.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Vanaf begin juni is de kans op vorst klein en kunnen tomaten, courgettes en bonen naar buiten.",
     "en": "From early June the risk of frost is small and tomatoes, courgettes and beans can go outside.",
     "zones": [
-     "cool"
+     "cool",
+     "nordic"
+    ]
+   },
+   {
+    "nl": "Oogst knoflook en uien als het blad geel wordt en omvalt.",
+    "en": "Harvest garlic and onions when the leaves turn yellow and fall over.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Hang op hete dagen een schaduwdoek boven sla en jonge planten.",
+    "en": "Hang shade cloth over lettuce and young plants on hot days.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Geef vroeg in de ochtend water, en liever een keer flink dan elke dag een beetje.",
+    "en": "Water early in the morning, and rather once deeply than a little every day.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Bedek lege bedden met mulch of groenbemester, zodat zware regen de grond niet wegspoelt.",
+    "en": "Cover empty beds with mulch or a green manure, so heavy rain does not wash the soil away.",
+    "zones": [
+     "tropical"
     ]
    }
   ],
   "7": [
    {
     "nl": "Oogst courgettes jong, rond 20 cm: ze zijn lekkerder en de plant blijft produceren.",
-    "en": "Pick courgettes young, around 20 cm: they taste better and the plant keeps producing."
+    "en": "Pick courgettes young, around 20 cm: they taste better and the plant keeps producing.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zaai nu andijvie, en later in de maand winterpostelein en veldsla voor de herfst.",
@@ -179,7 +467,14 @@
    },
    {
     "nl": "Controleer koolplanten op rupsen van het koolwitje, of bescherm ze met een insectengaas.",
-    "en": "Check cabbages for cabbage white caterpillars, or protect them with insect netting."
+    "en": "Check cabbages for cabbage white caterpillars, or protect them with insect netting.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
@@ -189,7 +484,8 @@
     "nl": "Zaai nu andijvie, en eind juli de eerste veldsla en winterpostelein voor de herfst.",
     "en": "Sow endive now, and the first lamb's lettuce and winter purslane at the end of July for autumn.",
     "zones": [
-     "cool"
+     "cool",
+     "nordic"
     ]
    },
    {
@@ -198,20 +494,64 @@
     "zones": [
      "mild"
     ]
+   },
+   {
+    "nl": "Geef vroeg in de ochtend water, en liever een keer flink dan elke dag een beetje.",
+    "en": "Water early in the morning, and rather once deeply than a little every day.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Leeg bed? Leg er zes weken doorzichtig plastic strak over: de zonnewarmte doodt onkruid en ziektes.",
+    "en": "Empty bed? Cover it tightly with clear plastic for six weeks: the heat of the sun kills weeds and diseases.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Bestel nu zaden voor de herfst: dan begint hier het beste seizoen.",
+    "en": "Order seeds for autumn now: that is when the best season starts here.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
    }
   ],
   "8": [
    {
     "nl": "Oogst uien als het loof omvalt en laat ze een paar dagen drogen in de zon.",
-    "en": "Harvest onions when the leaves fall over and let them dry in the sun for a few days."
+    "en": "Harvest onions when the leaves fall over and let them dry in the sun for a few days.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zaai spinazie en veldsla voor een oogst in de herfst en winter.",
-    "en": "Sow spinach and lamb's lettuce for an autumn and winter harvest."
+    "en": "Sow spinach and lamb's lettuce for an autumn and winter harvest.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
    },
    {
     "nl": "Lege bedden? Zaai een groenbemester zoals facelia of gele mosterd.",
-    "en": "Empty beds? Sow a green manure such as phacelia or mustard."
+    "en": "Empty beds? Sow a green manure such as phacelia or mustard.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
@@ -221,18 +561,68 @@
     "nl": "Plant nieuwe aardbeienplantjes in augustus, dan wortelen ze nog goed voor de winter.",
     "en": "Plant new strawberry plants in August, so they root well before winter.",
     "zones": [
-     "cool"
+     "cool",
+     "nordic"
+    ]
+   },
+   {
+    "nl": "Zaai kool, broccoli en sla in bakjes in de schaduw, dan kun je ze vanaf oktober uitplanten.",
+    "en": "Sow cabbage, broccoli and lettuce in trays in the shade, to plant out from October.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Zaai nu nog een keer bonen voor een oogst in de herfst.",
+    "en": "Sow beans once more now for an autumn harvest.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Zaai nu tomaten, paprika en aubergine in bakjes in de schaduw, dan kunnen ze vanaf september de tuin in.",
+    "en": "Sow tomatoes, peppers and aubergines in trays in the shade now, so they can move to the garden from September.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Zaai nu pompoenen, dan oogst je in november.",
+    "en": "Sow pumpkins now for a harvest in November.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Houd vliesdoek klaar: de eerste nachtvorst kan hier al in september komen.",
+    "en": "Keep fleece ready: the first night frost can come here as early as September.",
+    "zones": [
+     "nordic"
     ]
    }
   ],
   "9": [
    {
     "nl": "Oogst pompoenen pas als de steel verhout, en laat ze nog twee weken narijpen.",
-    "en": "Harvest pumpkins when the stem turns woody, then let them cure for two weeks."
+    "en": "Harvest pumpkins when the stem turns woody, then let them cure for two weeks.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Haal groene tomaten binnen voor de eerste nachtvorst: ze rijpen na op de vensterbank.",
-    "en": "Bring green tomatoes in before the first frost: they ripen on the windowsill."
+    "en": "Bring green tomatoes in before the first frost: they ripen on the windowsill.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Plant nieuwe aardbeiplanten, dan hebben ze volgend jaar al een flinke oogst.",
@@ -246,20 +636,76 @@
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
     "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
+   },
+   {
+    "nl": "Het koele seizoen begint: zaai wortels, bieten, radijs en rucola buiten.",
+    "en": "The cool season begins: sow carrots, beetroot, radish and rocket outdoors.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Werk compost door de bovenste laag grond voordat je gaat zaaien en planten.",
+    "en": "Work compost into the top layer of soil before you sow and plant.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Het hoofdseizoen begint: tomaten, courgettes en bonen kunnen naar buiten.",
+    "en": "The main season starts: tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Houd vliesdoek klaar: de eerste nachtvorst kan hier al in september komen.",
+    "en": "Keep fleece ready: the first night frost can come here as early as September.",
+    "zones": [
+     "nordic"
+    ]
+   },
+   {
+    "nl": "Plant nu knoflook, zodat hij wortels heeft voordat de grond bevriest.",
+    "en": "Plant garlic now, so it has roots before the ground freezes.",
+    "zones": [
+     "nordic"
+    ]
    }
   ],
   "10": [
    {
     "nl": "Plant knoflook: elk teentje met de punt omhoog, ongeveer 5 cm diep.",
-    "en": "Plant garlic: each clove pointy end up, about 5 cm deep."
+    "en": "Plant garlic: each clove pointy end up, about 5 cm deep.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
    },
    {
     "nl": "Ruim zieke plantenresten op, maar laat gezonde resten liggen als voeding voor het bodemleven.",
-    "en": "Clear diseased plant remains, but leave healthy ones as food for soil life."
+    "en": "Clear diseased plant remains, but leave healthy ones as food for soil life.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Breng compost of stalmest op lege bedden: de winter doet de rest.",
-    "en": "Spread compost or manure on empty beds: winter does the rest."
+    "en": "Spread compost or manure on empty beds: winter does the rest.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Zware eters zoals kool, tomaat en pompoen houden van compost. Lichte eters zoals wortel en bonen niet.",
@@ -268,16 +714,66 @@
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
     "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
+   },
+   {
+    "nl": "Plant nu aardbeien en kool: ze groeien de hele winter door.",
+    "en": "Plant strawberries and cabbages now: they keep growing all winter.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Zaai vanaf nu doperwten, tuinbonen en spinazie buiten.",
+    "en": "From now on, sow peas, broad beans and spinach outdoors.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Zaai nu wortels, sla, bieten en radijs buiten.",
+    "en": "Sow carrots, lettuce, beetroot and radish outdoors now.",
+    "zones": [
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Plant nu knoflook, zodat hij wortels heeft voordat de grond bevriest.",
+    "en": "Plant garlic now, so it has roots before the ground freezes.",
+    "zones": [
+     "nordic"
+    ]
+   },
+   {
+    "nl": "Haal wortels, prei en pastinaak uit de grond voordat die bevriest, en bewaar ze koel in vochtig zand.",
+    "en": "Lift carrots, leeks and parsnips before the ground freezes, and store them cool in damp sand.",
+    "zones": [
+     "nordic"
+    ]
    }
   ],
   "11": [
    {
     "nl": "Dek gevoelige gewassen en lege grond af met een laag blad.",
-    "en": "Cover sensitive crops and bare soil with a layer of leaves."
+    "en": "Cover sensitive crops and bare soil with a layer of leaves.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Schrijf op wat goed en minder goed ging: handig voor het plan van volgend jaar.",
-    "en": "Write down what went well and what didn't: useful for next year's plan."
+    "en": "Write down what went well and what didn't: useful for next year's plan.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Prei, pastinaak en knolselderij kunnen gewoon blijven staan tot je ze nodig hebt.",
@@ -294,20 +790,78 @@
     "zones": [
      "continental"
     ]
+   },
+   {
+    "nl": "Plant nu uien en knoflook, dan oogst je aan het eind van de lente.",
+    "en": "Plant onions and garlic now for a harvest in late spring.",
+    "zones": [
+     "warm"
+    ]
+   },
+   {
+    "nl": "Zaai elke drie weken sla voor een oogst de hele winter.",
+    "en": "Sow lettuce every three weeks for a harvest all winter.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Poot nu aardappelen en zaai doperwten.",
+    "en": "Plant potatoes and sow peas now.",
+    "zones": [
+     "tropical"
+    ]
    }
   ],
   "12": [
    {
     "nl": "Tijd om zaadcatalogi te bekijken en je zaadvoorraad te controleren op houdbaarheid.",
-    "en": "Time to browse seed catalogues and check how old your saved seeds are."
+    "en": "Time to browse seed catalogues and check how old your saved seeds are.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Maak je gereedschap schoon en olie houten stelen in.",
-    "en": "Clean your tools and oil wooden handles."
+    "en": "Clean your tools and oil wooden handles.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ]
    },
    {
     "nl": "Oogst wintergroenten zoals boerenkool, spruitkool en veldsla op vorstvrije dagen.",
-    "en": "Harvest winter crops like kale, sprouts and lamb's lettuce on frost-free days."
+    "en": "Harvest winter crops like kale, sprouts and lamb's lettuce on frost-free days.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "mild"
+    ]
+   },
+   {
+    "nl": "Zaai elke drie weken sla voor een oogst de hele winter.",
+    "en": "Sow lettuce every three weeks for a harvest all winter.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
+   },
+   {
+    "nl": "Dek vorstgevoelige planten af in een zeldzame koude nacht.",
+    "en": "Cover tender plants on a rare cold night.",
+    "zones": [
+     "warm",
+     "tropical"
+    ]
    }
   ]
  },

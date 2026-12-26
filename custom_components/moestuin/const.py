@@ -83,8 +83,7 @@ FROST_SEASON_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
 
 # Days between feeds, by how hungry a crop is. Feeding season is April - September.
 FERTILIZE_INTERVAL_DAYS: Final = {"heavy": 14, "medium": 28, "light": 56}
-FERTILIZE_FIRST_MONTH: Final = 4
-FERTILIZE_LAST_MONTH: Final = 9
+FERTILIZE_MONTHS: Final = (4, 5, 6, 7, 8, 9)
 
 # Months to give advice on sowing and planting outside in general. Outside them (garlic in
 # October) only when a plant in the garden can go outside that month.

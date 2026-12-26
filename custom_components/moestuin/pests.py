@@ -8,7 +8,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 
-from .climate import DESCRIPTIONS, TEMPERATE
+from .climate import DESCRIPTIONS, TEMPERATE, pest_months
 from .i18n import LANGUAGE_NAMES, Translations, load_data, pick
 
 DATA_FILE = Path(__file__).parent / "data" / "pests.json"
@@ -22,9 +22,10 @@ class Pests:
         self._items = {item["id"]: item for item in items}
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE, language: str | None = None) -> Pests:
+    def load(cls, path: Path = DATA_FILE, language: str | None = None, zone: str = TEMPERATE) -> Pests:
         """Load the list. Blocking: run it in the executor."""
-        return cls(load_data(path, Translations.load(language) if language else None)["pests"])
+        items = load_data(path, Translations.load(language) if language else None)["pests"]
+        return cls([{**item, "months": pest_months(item["months"], zone)} for item in items])
 
     @property
     def ids(self) -> list[str]:

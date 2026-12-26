@@ -87,10 +87,13 @@
     "climate": {
       "options": {
         "auto": "Automatic, from your location",
-        "temperate": "Maritime (most of England, Wales, Ireland, Netherlands, Belgium, west Germany, most of France)",
-        "continental": "Continental (east and south Germany, Austria, Switzerland, Poland, Czechia, Hungary)",
-        "cool": "Cool (Scotland, Northern Ireland, north-east England, Scandinavia, above 600 metres)",
-        "mild": "Mediterranean (south of France, Italy, coast of Spain)"
+        "temperate": "West Europe, maritime (Netherlands, Belgium, England, Ireland, most of France; Pacific Northwest)",
+        "continental": "Central Europe, continental (east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec)",
+        "cool": "North Europe, cool (Scotland, Denmark, south of Norway and Sweden, high ground; Atlantic Canada)",
+        "nordic": "Far north, short summer (north of Scandinavia, Finland, Iceland; Canadian prairies, Alaska)",
+        "mild": "South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California)",
+        "warm": "Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California)",
+        "tropical": "No frost, tropical (south Florida, Hawaii)"
       }
     },
     "crop": {

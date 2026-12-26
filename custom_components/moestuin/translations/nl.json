@@ -87,10 +87,13 @@
     "climate": {
       "options": {
         "auto": "Automatisch, op basis van je locatie",
-        "temperate": "Zeeklimaat (Nederland, België, Engeland, Wales, Ierland, West-Duitsland, grootste deel van Frankrijk)",
-        "continental": "Landklimaat (Oost- en Zuid-Duitsland, Oostenrijk, Zwitserland, Polen, Tsjechië, Hongarije)",
-        "cool": "Koel (Schotland, Noord-Ierland, Noord-Engeland, Scandinavië, boven 600 meter)",
-        "mild": "Mediterraan (Zuid-Frankrijk, Italië, kust van Spanje)"
+        "temperate": "West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk; noordwestkust van de VS)",
+        "continental": "Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec)",
+        "cool": "Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden; oostkust van Canada)",
+        "nordic": "Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland; prairies van Canada, Alaska)",
+        "mild": "Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië)",
+        "warm": "Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië)",
+        "tropical": "Zonder vorst, tropisch (Zuid-Florida, Hawaï)"
       }
     },
     "crop": {

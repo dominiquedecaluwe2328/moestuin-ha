@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
+from .climate import TEMPERATE, feed_season
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -19,9 +20,8 @@ from .const import (
     ACTIONS,
     DEFAULT_OUTDOOR_MONTHS,
     DOMAIN,
-    FERTILIZE_FIRST_MONTH,
     FERTILIZE_INTERVAL_DAYS,
-    FERTILIZE_LAST_MONTH,
+    FERTILIZE_MONTHS,
     IN_GROUND_ACTIONS,
     DEFAULT_PLAN_LENGTH_CM,
     DEFAULT_PLAN_WIDTH_CM,
@@ -192,9 +192,14 @@ class GardenPlant:
         if base is None:
             return None  # not in the ground yet
         today = today or dt_util.now().date()
-        due = fertilize_season(base + timedelta(days=interval))
-        season = fertilize_season(today)
+        due = fertilize_season(base + timedelta(days=interval), self.feed_months)
+        season = fertilize_season(today, self.feed_months)
         return due if season == today else max(due, season)
+
+    @property
+    def feed_months(self) -> tuple[int, ...]:
+        """Return the feeding season in the climate of the garden."""
+        return tuple(self.details.get("feed_months") or FERTILIZE_MONTHS)
 
     def fertilize_dates(self, until: date) -> list[date]:
         """Return the planned feeding dates from the next one up to a date."""
@@ -203,7 +208,7 @@ class GardenPlant:
         dates: list[date] = []
         while upcoming is not None and interval and upcoming <= until and len(dates) < 60:
             dates.append(upcoming)
-            upcoming = fertilize_season(upcoming + timedelta(days=interval))
+            upcoming = fertilize_season(upcoming + timedelta(days=interval), self.feed_months)
         return dates
 
     def months(self, location: str = OPEN) -> dict[str, list[int]]:
@@ -357,12 +362,10 @@ def outdoor_months(sow_outdoors: list[int], plant_out: list[int], harvest: list[
     return months
 
 
-def fertilize_season(day: date) -> date:
-    """Move a feeding date into the feeding season (April - September)."""
-    if day.month < FERTILIZE_FIRST_MONTH:
-        return date(day.year, FERTILIZE_FIRST_MONTH, 1)
-    if day.month > FERTILIZE_LAST_MONTH:
-        return date(day.year + 1, FERTILIZE_FIRST_MONTH, 1)
+def fertilize_season(day: date, months: tuple[int, ...] = FERTILIZE_MONTHS) -> date:
+    """Move a feeding date into the feeding season (April - September in the lowlands)."""
+    while day.month not in months:
+        day = date(day.year + day.month // 12, day.month % 12 + 1, 1)
     return day
 
 
@@ -422,6 +425,7 @@ class Garden:
         self._beds: dict[str, Bed] = {}
         self._seeds: dict[str, Seed] = {}
         self.rain: dict[str, float] = {}
+        self.zone = TEMPERATE  # the climate, for the watering and feeding season
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
@@ -429,6 +433,7 @@ class Garden:
     async def async_load(self, crops: CropDatabase | None = None) -> None:
         """Load the plants from storage."""
         data = await self._store.async_load() or {}
+        self.zone = crops.zone if crops else TEMPERATE
         self._plants = {}
         for item in data.get("plants", []):
             plant = GardenPlant(**item)
@@ -439,13 +444,20 @@ class Garden:
                     # Keep the calendar and needs in step with the built-in list.
                     plant.details = {**plant.details, **crop_details(crop, crops.variety(plant.variety))}
             plant.ensure_log()
-            self._plants[plant.uid] = plant
+            self._keep(plant)
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
         self.rain = {str(k): float(v) for k, v in (data.get("rain") or {}).items()}
         plan = data.get("plan") or {}
         self.plan_width = int(plan.get("width", DEFAULT_PLAN_WIDTH_CM))
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
+
+    def _keep(self, plant: GardenPlant) -> None:
+        """Put a plant in the garden, with the feeding season of this climate."""
+        plant.details = {key: value for key, value in plant.details.items() if key != "feed_months"}
+        if (months := feed_season(self.zone)) != FERTILIZE_MONTHS:
+            plant.details["feed_months"] = list(months)
+        self._plants[plant.uid] = plant
 
     @property
     def plants(self) -> list[GardenPlant]:
@@ -481,12 +493,12 @@ class Garden:
 
     async def async_add(self, plant: GardenPlant) -> None:
         """Add a plant."""
-        self._plants[plant.uid] = plant
+        self._keep(plant)
         await self._async_save()
 
     async def async_update(self, plant: GardenPlant) -> None:
         """Store changes to a plant."""
-        self._plants[plant.uid] = plant
+        self._keep(plant)
         await self._async_save()
 
     async def async_remove(self, uids: list[str]) -> None:

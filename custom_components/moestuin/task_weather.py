@@ -7,16 +7,16 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 
+from .climate import TEMPERATE, feed_season, water_season
 from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     IN_GROUND_ACTIONS,
     SOW_SEASON_MONTHS,
-    WATER_SEASON_MONTHS,
 )
 from .coordinator import ForecastDay, GardenWeather
-from .garden import Garden, fertilize_season
+from .garden import Garden
 from .water import bed_water_status
 
 LOOKAHEAD_DAYS = 6  # today and the next 5 days
@@ -78,7 +78,8 @@ def _sow_days(days: list[ForecastDay], garden: Garden | None, season: tuple[int,
 
 def _feed_days(days: list[ForecastDay], garden: Garden | None, today: date) -> list[ForecastDay]:
     """Return the days in the feeding season from the first feed that is due."""
-    season = [day for day in days if fertilize_season(day.day) == day.day]
+    months = feed_season(garden.zone if garden else TEMPERATE)
+    season = [day for day in days if day.day.month in months]
     if garden is None:
         return season
     due = [upcoming for plant in garden.outside(today) if (upcoming := plant.next_fertilize(today))]
@@ -91,13 +92,14 @@ def _water(
     """Return when to water, or None when nothing needs water."""
     days = weather.days[:3]
     needs = False
+    season = water_season(garden.zone if garden else TEMPERATE)
     if garden and garden.beds:
         beds = [bed_water_status(hass, garden, bed, weather, today) for bed in garden.beds]
         needs = any(bed["needs"] for bed in beds)
-        waits = today.month in WATER_SEASON_MONTHS and any(bed["reason"] == "rain_coming" for bed in beds)
+        waits = today.month in season and any(bed["reason"] == "rain_coming" for bed in beds)
         if not needs and not waits:
             return None
-    elif today.month not in WATER_SEASON_MONTHS or (garden and not garden.outside(today)):
+    elif today.month not in season or (garden and not garden.outside(today)):
         return None
     rain_day = next((d for d in days if _rain(d) >= RAIN_SKIP_WATER_MM), None)
     if rain_day is not None and not needs:

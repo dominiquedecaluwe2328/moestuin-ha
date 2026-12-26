@@ -6,14 +6,22 @@ from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
 from homeassistant.core import HomeAssistant
 
 from custom_components.moestuin.climate import (
+    AMERICAN_PLACES,
     AUTO,
     CONF_CLIMATE,
     CONTINENTAL,
     COOL,
     MILD,
+    NORDIC,
     TEMPERATE,
+    TROPICAL,
+    TURNED_AROUND,
+    WARM,
     ZONES,
     detect_zone,
+    feed_season,
+    pest_months,
+    water_season,
     zone_for,
     zone_months,
 )
@@ -46,7 +54,21 @@ DATABASES = {zone: CropDatabase.load(zone=zone) for zone in ZONES}
         ((50.94, 6.96, 50), TEMPERATE),  # Cologne
         ((47.8, 8.0, 900), COOL),  # Black Forest
         ((50.06, 19.94, 220), CONTINENTAL),  # Krakow
-        ((40.71, -74.0, 10), TEMPERATE),  # New York: unknown, so nothing changes
+        ((55.6, 13.0, 10), COOL),  # Malmo
+        ((66.0, 24.1, 10), NORDIC),  # Haparanda
+        ((37.4, -6.1, 10), WARM),  # Seville
+        ((37.2, -3.6, 740), TEMPERATE),  # Granada, high up
+        ((40.71, -74.0, 10), CONTINENTAL),  # New York
+        ((47.6, -122.2, 30), TEMPERATE),  # Seattle
+        ((39.74, -104.99, 1600), CONTINENTAL),  # Denver, high but no higher than its surroundings
+        ((39.6, -106.0, 2770), COOL),  # the mountains above Denver
+        ((51.05, -114.07, 1045), NORDIC),  # Calgary
+        ((35.23, -80.84, 230), MILD),  # Charlotte
+        ((30.27, -97.74, 150), MILD),  # Austin
+        ((29.76, -95.37, 15), WARM),  # Houston
+        ((25.76, -80.19, None), TROPICAL),  # Miami, height unknown
+        ((21.0, -156.0, 1100), WARM),  # upcountry Maui
+        ((-33.9, 151.2, 20), TEMPERATE),  # Sydney: unknown, so nothing changes
         ((None, None, None), TEMPERATE),
     ],
 )
@@ -73,6 +95,16 @@ def test_the_lowlands_keep_their_calendar() -> None:
         (MILD, "tomato", "plant_out", (4, 5, 6)),
         (MILD, "pea", "sow_outdoors", (2, 3, 4, 5, 6)),
         (MILD, "endive", "sow_outdoors", (6, 7)),  # sown earlier it bolts
+        (MILD, "broccoli", "plant_out", (4, 5, 6, 7, 8, 9)),  # again in late summer
+        (NORDIC, "tomato", "plant_out", (6,)),
+        (NORDIC, "carrot", "sow_outdoors", (5, 6, 7)),
+        (NORDIC, "kale", "harvest", (10,)),  # before the ground freezes
+        (NORDIC, "garlic", "plant_out", (9, 10)),
+        (WARM, "tomato", "plant_out", (3, 4)),
+        (WARM, "lettuce", "harvest", (1, 2, 3, 4, 5, 11, 12)),
+        (WARM, "pea", "sow_outdoors", (1, 2, 10, 11, 12)),
+        (TROPICAL, "tomato", "plant_out", (1, 9, 10, 11, 12)),
+        (TROPICAL, "carrot", "sow_outdoors", (1, 2, 3, 9, 10, 11, 12)),
         (CONTINENTAL, "tomato", "plant_out", (5, 6)),
         (CONTINENTAL, "broad_bean", "sow_outdoors", (3, 4)),
         (CONTINENTAL, "parsnip", "harvest", (10, 11, 12)),
@@ -87,7 +119,7 @@ def test_calendar_per_zone(zone, crop, action, months) -> None:
 @pytest.mark.parametrize("zone", ZONES)
 def test_every_crop_keeps_its_actions(zone) -> None:
     """A climate never adds or takes away a way to grow a crop, and frost-tender crops stay in until it is safe."""
-    first = {COOL: 6, MILD: 4}.get(zone, 5)
+    first = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, TROPICAL: 1}.get(zone, 5)
     for crop in DATABASES[TEMPERATE].all_crops:
         moved = DATABASES[zone].get(crop.id)
         for action in ACTIONS:
@@ -119,7 +151,7 @@ def test_tips_per_zone(zone) -> None:
     tips = Tips.load()
     for month in range(1, 13):
         assert len(tips.for_month(month, "en", zone)) >= 2
-    safe = {COOL: 6, MILD: 4}.get(zone, 5)
+    safe = {COOL: 6, NORDIC: 6, MILD: 4, WARM: 3, TROPICAL: 9}.get(zone, 5)
     for month in range(1, 13):
         go = any("beans" in tip and "can go outside" in tip for tip in tips.for_month(month, "en", zone))
         assert go == (month == safe)
@@ -128,7 +160,7 @@ def test_tips_per_zone(zone) -> None:
 @pytest.mark.parametrize("language", ["nl", "en"])
 def test_growing_tips_per_zone(language) -> None:
     """The date after the last frost in the growing tips moves along."""
-    for zone in (COOL, MILD):
+    for zone in (COOL, NORDIC, MILD, WARM, TROPICAL):
         for item in [*DATABASES[zone].all_crops, *DATABASES[zone].all_varieties]:
             for tip in item.tips.values():
                 assert "half mei" not in tip[language] and "mid-May" not in tip[language], item.id
@@ -185,3 +217,73 @@ async def test_scottish_garden(hass: HomeAssistant, entry) -> None:
 def test_cool_zone_takes_the_first_month() -> None:
     """A tender crop sown from May to August starts in June, whatever the order of the months in a set."""
     assert zone_months({"sow_outdoors": [5, 6, 7, 8]}, 5, COOL)["sow_outdoors"] == (6,)
+
+
+def test_every_place_is_in_its_own_zone() -> None:
+    """No American place is closer to another one, or typed with its coordinates swapped."""
+    for name, lat, lon, zone, height in AMERICAN_PLACES:
+        assert zone_for(lat, lon, height) == zone, name
+        assert 18 <= lat <= 65 and -160 <= lon <= -52, name
+
+
+@pytest.mark.parametrize("zone", [NORDIC, WARM, TROPICAL])
+def test_harvest_can_follow_the_start(zone) -> None:
+    """Every month to sow or plant leads to a harvest within a year, and annual vegetables stay in step."""
+    for crop in DATABASES[zone].crops:
+        starts = {*crop.sow_outdoors, *crop.plant_out}
+        if not starts or not crop.days_to_harvest or crop.days_to_harvest > 200:
+            continue
+        for start in starts:
+            wait = min((month - start) % 12 for month in crop.harvest)
+            assert wait <= 8, (crop.id, start, crop.harvest)
+
+
+def test_no_summer_advice_where_winter_is_the_season() -> None:
+    """Sentences about months and seasons are left out when they are turned around."""
+    for zone in TURNED_AROUND:
+        for crop in DATABASES[zone].all_crops:
+            for key, tip in crop.tips.items():
+                assert tip["nl"] and tip["en"], (crop.id, key)
+    lowland, warm = (" ".join(tip["en"] for tip in DATABASES[z].get("chinese_cabbage").tips.values()) for z in (TEMPERATE, WARM))
+    assert "mid-June" in lowland and "June" not in warm
+
+
+def test_note_for_plants_that_do_not_fit() -> None:
+    """A plant that needs a cold winter or a long summer says so."""
+    assert DATABASES[TROPICAL].get("garlic").tips["care"]["en"].startswith("This plant needs a cold winter")
+    assert "cold winter" not in DATABASES[WARM].get("garlic").tips["care"]["en"]
+    assert DATABASES[NORDIC].get("tomato").tips["care"]["nl"].startswith("De zomer is hier kort")
+
+
+def test_seasons() -> None:
+    """Watering, feeding and pests follow the climate."""
+    assert water_season(WARM) == feed_season(TROPICAL) == tuple(range(1, 13))
+    assert feed_season(TEMPERATE) == (4, 5, 6, 7, 8, 9)
+    assert pest_months([4, 5, 9], TEMPERATE) == [4, 5, 9]
+    assert pest_months([4, 5], NORDIC) == [5]
+    assert pest_months([5], WARM) == [3, 5, 7]
+
+
+@pytest.mark.parametrize("zone", [TEMPERATE, WARM])
+def test_months_per_region(zone) -> None:
+    """The encyclopedia compares the regions, whatever the climate of the garden is."""
+    db = DATABASES[zone]
+    for plant in (db.get("tomato"), db.varieties_of("tomato")[0]):
+        regions = db.region_months(plant.id)
+        assert list(regions) == ZONES
+        assert 5 in regions[TEMPERATE]["plant_out"] and regions[TROPICAL]["plant_out"] == [1, 9, 10, 11, 12]
+    assert db.region_months("tomato")[zone]["harvest"] == list(db.get("tomato").harvest)
+    assert db.region_months("unknown") == {}
+
+
+async def test_feeding_in_florida(hass: HomeAssistant, entry) -> None:
+    """In Miami the feeding season does not stop in September."""
+    data = {**entry.data, CONF_LATITUDE: 25.76, CONF_LONGITUDE: -80.19}
+    hass.config_entries.async_update_entry(entry, data=data)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.services.async_call(
+        "todo", "add_item", {"item": "Tomaat"}, target={"entity_id": "todo.moestuin_my_garden"}, blocking=True
+    )
+    garden = entry.runtime_data.garden
+    assert garden.zone == TROPICAL
+    assert 12 in garden.plants[0].feed_months

@@ -87,10 +87,13 @@
     "climate": {
       "options": {
         "auto": "Automatique, d'après votre emplacement",
-        "temperate": "Océanique (la plus grande partie de la France, Belgique, Pays-Bas, Angleterre, pays de Galles, Irlande, ouest de l'Allemagne)",
-        "continental": "Continental (est et sud de l'Allemagne, Autriche, Suisse, Pologne, Tchéquie, Hongrie)",
-        "cool": "Frais (Écosse, Irlande du Nord, nord-est de l'Angleterre, Scandinavie, au-dessus de 600 mètres)",
-        "mild": "Méditerranéen (sud de la France, Italie, côte espagnole)"
+        "temperate": "Europe de l'Ouest, océanique (plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande ; côte nord-ouest des États-Unis)",
+        "continental": "Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec)",
+        "cool": "Europe du Nord, frais (Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude ; côte est du Canada)",
+        "nordic": "Grand Nord, été court (nord de la Scandinavie, Finlande, Islande ; Prairies canadiennes, Alaska)",
+        "mild": "Europe du Sud, doux (sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie)",
+        "warm": "Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie)",
+        "tropical": "Sans gel, tropical (sud de la Floride, Hawaï)"
       }
     },
     "crop": {
