@@ -104,6 +104,16 @@ def test_find_in_own_language() -> None:
 
 
 @pytest.mark.parametrize("language", ADDED)
+def test_guide_is_translated(language: str) -> None:
+    """Every plant and variety of the encyclopedia has its advice in the language."""
+    database = DATABASES[language]
+    for item in (*database.all_crops, *database.all_varieties):
+        for key, tip in item.tips.items():
+            if len(tip["en"]) > 60:
+                assert tip[language] != tip["en"], (item.id, key)
+
+
+@pytest.mark.parametrize("language", ADDED)
 def test_guide(language: str) -> None:
     """The encyclopedia works in every language, in alphabetical order without accents."""
     names = [item["name"] for item in guide_list(DATABASES[language], language)]
