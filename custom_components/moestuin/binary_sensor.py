@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import FROST_SEASON_MONTHS
+from .climate import frost_season
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
@@ -47,7 +47,7 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
     # Real night frost only at or below 0 °C. Above that, a warning is only about
     # tender plants for which the night is too cold (basil below 12 °C, for example).
     frost = coldest.low <= FROST_THRESHOLD_C
-    general = frost and coldest.day.month in FROST_SEASON_MONTHS
+    general = frost and coldest.day.month in frost_season(data.crops.zone)
     return general or bool(at_risk), {
         "frost": frost,
         "lowest_temperature": coldest.low,

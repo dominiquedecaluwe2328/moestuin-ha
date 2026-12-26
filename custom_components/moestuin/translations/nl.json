@@ -10,6 +10,7 @@
         "data": {
           "language": "Taal",
           "location": "Locatie van de moestuin",
+          "climate": "Klimaat",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -26,6 +27,7 @@
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
           "location": "Standaard de thuislocatie van Home Assistant.",
+          "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
@@ -43,6 +45,7 @@
         "title": "Moestuin-instellingen",
         "data": {
           "language": "Taal",
+          "climate": "Klimaat",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -59,6 +62,7 @@
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
+          "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
@@ -76,6 +80,15 @@
       "options": {
         "nl": "Nederlands",
         "en": "English"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automatisch, op basis van je locatie",
+        "temperate": "Zeeklimaat (Nederland, België, Engeland, Wales, Ierland, West-Duitsland, grootste deel van Frankrijk)",
+        "continental": "Landklimaat (Oost- en Zuid-Duitsland, Oostenrijk, Zwitserland, Polen, Tsjechië, Hongarije)",
+        "cool": "Koel (Schotland, Noord-Ierland, Noord-Engeland, Scandinavië, boven 600 meter)",
+        "mild": "Mediterraan (Zuid-Frankrijk, Italië, kust van Spanje)"
       }
     },
     "crop": {

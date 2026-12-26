@@ -19,6 +19,7 @@ from .entity import MoestuinEntity
 from .locations import COVERED, early_crops, own_early_plants, place_months
 from .microgreens_sensor import MicrogreensSensor
 from .planning import bed_suggestions
+from .climate import AUTO, CONF_CLIMATE, sow_season
 from .task_weather import best_days
 from .water import bed_water_status
 from .texts import MONTHS
@@ -67,6 +68,8 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
         """List the crops, for pickers in the dashboard."""
         language = self.data.language
         return {
+            "climate": self.data.crops.zone,
+            "climate_auto": self.data.option(CONF_CLIMATE, AUTO) == AUTO,
             "crops": sorted(
                 (
                     {
@@ -262,7 +265,9 @@ class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], 
             "precipitation": today.precipitation if today else None,
             "forecast": [day.as_dict() for day in weather.days[1:]],
             "weather_entity": self.coordinator.weather_entity,
-            "best_days": best_days(weather, self.data.garden, dt_util.now().date(), self.hass),
+            "best_days": best_days(
+                weather, self.data.garden, dt_util.now().date(), self.hass, sow_season(self.data.crops.zone)
+            ),
         }
 
 
@@ -288,12 +293,12 @@ class TipSensor(MoestuinEntity, SensorEntity):
     @property
     def native_value(self) -> str:
         """Return today's tip."""
-        return self.data.tips.of_the_day(dt_util.now().date(), self.data.language)
+        return self.data.tips.of_the_day(dt_util.now().date(), self.data.language, self.data.crops.zone)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return all tips for this month."""
-        return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language)}
+        return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language, self.data.crops.zone)}
 
 
 class SeedStockSensor(MoestuinEntity, SensorEntity):

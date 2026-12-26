@@ -25,6 +25,7 @@ from homeassistant.helpers.selector import (
     TimeSelector,
 )
 
+from .climate import AUTO, CONF_CLIMATE, ZONES
 from .const import (
     CONF_AI_TASK_ENTITY,
     CONF_LANGUAGE,
@@ -64,6 +65,14 @@ def _language_selector() -> SelectSelector:
     return SelectSelector(
         SelectSelectorConfig(
             options=LANGUAGES, translation_key=CONF_LANGUAGE, mode=SelectSelectorMode.LIST
+        )
+    )
+
+
+def _climate_selector() -> SelectSelector:
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=[AUTO, *ZONES], translation_key=CONF_CLIMATE, mode=SelectSelectorMode.DROPDOWN
         )
     )
 
@@ -153,6 +162,7 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
                         CONF_LONGITUDE: self.hass.config.longitude,
                     },
                 ): LocationSelector(),
+                vol.Required(CONF_CLIMATE, default=AUTO): _climate_selector(),
                 **_settings_schema(self.hass, {}),
             }
         )
@@ -174,6 +184,7 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                 vol.Required(
                     CONF_LANGUAGE, default=current.get(CONF_LANGUAGE, DEFAULT_LANGUAGE)
                 ): _language_selector(),
+                vol.Required(CONF_CLIMATE, default=current.get(CONF_CLIMATE, AUTO)): _climate_selector(),
                 **_settings_schema(self.hass, current),
             }
         )

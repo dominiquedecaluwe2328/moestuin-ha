@@ -62,9 +62,9 @@ def _pick(
     return {"date": best[1].day.isoformat(), "reason": best[2], "condition": best[1].condition}
 
 
-def _sow_days(days: list[ForecastDay], garden: Garden | None) -> list[ForecastDay]:
+def _sow_days(days: list[ForecastDay], garden: Garden | None, season: tuple[int, ...]) -> list[ForecastDay]:
     """Return the days on which something can be sown or planted outside."""
-    months = set(SOW_SEASON_MONTHS)
+    months = set(season)
     for plant in garden.growing if garden else []:
         done = {item["action"] for item in plant.log}
         if done & set(IN_GROUND_ACTIONS):
@@ -107,7 +107,11 @@ def _water(
 
 
 def best_days(
-    weather: GardenWeather | None, garden: Garden | None = None, today: date | None = None, hass: HomeAssistant | None = None
+    weather: GardenWeather | None,
+    garden: Garden | None = None,
+    today: date | None = None,
+    hass: HomeAssistant | None = None,
+    sow_season: tuple[int, ...] = SOW_SEASON_MONTHS,
 ) -> list[dict[str, Any]]:
     """Return the best day of the coming days and why, for each task that applies now.
 
@@ -120,7 +124,7 @@ def best_days(
     today = today or days[0].day
     nothing = {"date": None, "reason": "none", "condition": None}
     result: list[dict[str, Any]] = []
-    if sow_days := _sow_days(days, garden):
+    if sow_days := _sow_days(days, garden, sow_season):
         result.append({"task": "sow", **(_pick(days, sow_days, min_low=3, mild=(12, 24)) or nothing)})
     if feed_days := _feed_days(days, garden, today):
         result.append({"task": "fertilize", **(_pick(days, feed_days, min_low=0, mild=(8, 25)) or nothing)})

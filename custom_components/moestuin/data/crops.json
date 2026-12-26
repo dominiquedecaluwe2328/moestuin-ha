@@ -143,7 +143,7 @@
    "id": "bell_pepper",
    "name": {
     "nl": "Paprika",
-    "en": "Bell pepper"
+    "en": "Sweet pepper"
    },
    "kind": "seed",
    "family": "solanaceae",
@@ -169,7 +169,8 @@
    "spacing_cm": 50,
    "days_to_harvest": 130,
    "aliases": [
-    "Paprika's"
+    "Paprika's",
+    "Bell pepper"
    ]
   },
   {
@@ -209,7 +210,7 @@
    "id": "eggplant",
    "name": {
     "nl": "Aubergine",
-    "en": "Eggplant"
+    "en": "Aubergine"
    },
    "kind": "seed",
    "family": "solanaceae",
@@ -234,7 +235,8 @@
    "spacing_cm": 60,
    "days_to_harvest": 130,
    "aliases": [
-    "Eierplant"
+    "Eierplant",
+    "Eggplant"
    ]
   },
   {
@@ -1044,7 +1046,7 @@
    "id": "snow_pea",
    "name": {
     "nl": "Peul",
-    "en": "Snow pea"
+    "en": "Mangetout"
    },
    "kind": "seed",
    "family": "fabaceae",
@@ -1070,7 +1072,8 @@
    "days_to_harvest": 65,
    "aliases": [
     "Peulen",
-    "Peultjes"
+    "Peultjes",
+    "Snow pea"
    ]
   },
   {
@@ -1109,7 +1112,7 @@
    "id": "green_bean",
    "name": {
     "nl": "Sperzieboon",
-    "en": "Green bean"
+    "en": "French bean"
    },
    "kind": "seed",
    "family": "fabaceae",
@@ -1140,7 +1143,8 @@
    "aliases": [
     "Bonen",
     "Struikboon",
-    "Struiksnijboon"
+    "Struiksnijboon",
+    "Green bean"
    ]
   },
   {
@@ -1184,7 +1188,7 @@
    "id": "sweet_corn",
    "name": {
     "nl": "Suikermais",
-    "en": "Sweet corn"
+    "en": "Sweetcorn"
    },
    "kind": "seed",
    "family": "poaceae",
@@ -1213,7 +1217,8 @@
    "days_to_harvest": 90,
    "aliases": [
     "Mais",
-    "Maïs"
+    "Maïs",
+    "Sweet corn"
    ]
   },
   {
@@ -1584,7 +1589,7 @@
    "id": "ground_cherry",
    "name": {
     "nl": "Ananaskers",
-    "en": "Ground cherry"
+    "en": "Cape gooseberry"
    },
    "kind": "seed",
    "family": "solanaceae",
@@ -1609,7 +1614,9 @@
    "min_temp_c": 10,
    "spacing_cm": 60,
    "days_to_harvest": 100,
-   "aliases": []
+   "aliases": [
+    "Ground cherry"
+   ]
   },
   {
    "id": "summer_purslane",
@@ -1947,7 +1954,7 @@
    "id": "chicory",
    "name": {
     "nl": "Witloof",
-    "en": "Belgian endive"
+    "en": "Chicory"
    },
    "kind": "seed",
    "family": "asteraceae",
@@ -1972,7 +1979,8 @@
    "spacing_cm": 10,
    "days_to_harvest": 150,
    "aliases": [
-    "Witlof"
+    "Witlof",
+    "Belgian endive"
    ]
   },
   {
@@ -3145,7 +3153,7 @@
    "id": "romaine",
    "name": {
     "nl": "Bindsla",
-    "en": "Romaine lettuce"
+    "en": "Cos lettuce"
    },
    "kind": "seed",
    "family": "asteraceae",
@@ -3177,7 +3185,8 @@
    "spacing_cm": 30,
    "days_to_harvest": 70,
    "aliases": [
-    "Romeinse sla"
+    "Romeinse sla",
+    "Romaine lettuce"
    ]
   },
   {
