@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 
+import watercolour
 from gen_guide import lines
 from make_icons import OUT, dark, dot, ell, group, leaf, line, n, path, round_leaf, stem, wavy
 
@@ -312,7 +313,7 @@ def main() -> None:
         shape, _, colour = icon.partition(":")
         if colour:
             svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{SHAPES[shape](colour)}</svg>'
-            (OUT / f"{ident}.svg").write_text(svg + "\n", encoding="utf-8")
+            (OUT / f"{ident}.svg").write_text(watercolour.icon(svg, ident), encoding="utf-8")
             count += 1
     print(count, "icons")
 

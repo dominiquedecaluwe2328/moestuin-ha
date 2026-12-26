@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.30.0";
+const CARD_VERSION = "0.31.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -438,12 +438,6 @@ const LOG_STYLE = {
 // Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
 // Plants without a drawing of their own (for example added by AI) get the sprout icon.
 const ICON_BASE = "/moestuin_static/icons";
-// Watercolour paintings (frontend/paintings, made by tools/make_paintings.py) for the most grown crops.
-const PAINTING_BASE = "/moestuin_static/paintings";
-const CROP_PAINTINGS = new Set([
-  "tomato", "carrot", "strawberry", "courgette", "lettuce", "basil", "cucumber", "potato", "green_bean", "pea",
-  "onion", "leek", "radish", "beetroot", "spinach", "pumpkin", "bell_pepper", "parsley", "kale", "cabbage",
-]);
 const CROP_ICONS = new Set([
   "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
   "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
@@ -1000,7 +994,6 @@ class MoestuinCard extends HTMLElement {
     const near = (p, id) => growing.some((x) => x.crop_id === id && (!x.bed_id || !p.bed_id || x.bed_id === p.bed_id));
     // Only the gardener's own photos; without one the plant's drawing is shown.
     const photosOf = (p) => (p.log || []).filter((e) => e.photo).map((e) => e.photo).reverse();
-    const paintingOf = (p) => (CROP_PAINTINGS.has(p.crop_id) ? `${PAINTING_BASE}/${p.crop_id}.webp?v=${CARD_VERSION}` : null);
     const photoOf = (p) => {
       const list = photosOf(p);
       return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
@@ -1010,8 +1003,8 @@ class MoestuinCard extends HTMLElement {
       const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => near(p, id)).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
-        <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${!photoOf(p) && paintingOf(p) ? "painted" : ""}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) || paintingOf(p) ? `background-image:url('${esc(photoOf(p) || paintingOf(p))}')` : ""}">
-          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : paintingOf(p) ? "" : this._icon(p, "big-icon")}
+        <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${photoOf(p) ? "" : "painted"}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
+          ${photoOf(p) ? `<span class="photo-badge">${this._icon(p)}</span>` : this._icon(p, "big-icon")}
           ${photosOf(p).length > 1 ? `<span class="photo-count">📷 ${esc(t.photos(photosOf(p).length))}</span>` : ""}
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
@@ -2145,7 +2138,15 @@ const STYLES = `
   }
   .photo-badge .ci { width: 30px; height: 30px; }
   .photo.more { cursor: pointer; }
-  .photo.painted { background-color: #f6f0e2; background-size: cover; background-position: center 60%; height: 150px; }
+  /* Without a photo of their own every plant gets its watercolour drawing on light paper. */
+  .photo.painted {
+    height: 150px; background: radial-gradient(ellipse 34% 46% at 50% 48%, rgba(214, 226, 188, 0.85), rgba(214, 226, 188, 0) 100%), #fbf6e9;
+  }
+  .photo.painted::after {
+    content: ""; position: absolute; left: 50%; bottom: 13px; width: 120px; height: 8px; margin-left: -60px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(150, 128, 84, 0.32), rgba(150, 128, 84, 0));
+  }
+  .photo.painted .big-icon { width: 118px; height: 118px; filter: none; position: relative; z-index: 1; margin-bottom: 6px; }
   .photo-count { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.85); color: #3b3a2c; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
   .photo-pill { background: #e2e9ee; color: #3f5566; }
   .ribbon { position: absolute; top: 10px; right: 10px; background: #b8456f; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }

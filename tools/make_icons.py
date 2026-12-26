@@ -1,6 +1,7 @@
 """Draw the Moestuin crop icons.
 
-Every crop in data/crops.json gets its own hand-made SVG icon (64x64, flat, natural colours).
+Every crop in data/crops.json gets its own hand-made SVG icon (64x64, natural colours),
+drawn flat here and painted in watercolour by watercolour.py.
 Run `python3 tools/make_icons.py` after changing a drawing; the SVG files are committed.
 """
 
@@ -9,6 +10,8 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+
+import watercolour
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "custom_components" / "moestuin" / "frontend" / "icons"
@@ -1138,7 +1141,7 @@ def main() -> None:
         raise SystemExit(f"No icon for: {missing}")
     OUT.mkdir(parents=True, exist_ok=True)
     for name, draw in ICONS.items():
-        (OUT / f"{name}.svg").write_text(svg(draw()))
+        (OUT / f"{name}.svg").write_text(watercolour.icon(svg(draw()), name))
     print(f"{len(ICONS)} icons written to {OUT}")
 
 

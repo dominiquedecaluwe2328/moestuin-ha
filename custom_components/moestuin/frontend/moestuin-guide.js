@@ -430,7 +430,7 @@ const STYLES = `
   .link:hover { text-decoration: underline; }
   .head { display: flex; gap: 20px; align-items: center; margin: 8px 0 14px; flex-wrap: wrap; }
   .head > div { flex: 1; min-width: 220px; }
-  .hero { width: 128px; height: 128px; background: var(--soft); border-radius: 24px; padding: 14px; }
+  .hero { width: 128px; height: 128px; background: radial-gradient(closest-side, rgba(214, 226, 188, 0.9), rgba(214, 226, 188, 0)), #fbf6e9; border-radius: 24px; padding: 14px; }
   h2 { margin: 0 0 2px; font-size: 1.5rem; line-height: 1.2; }
   h3 { margin: 0 0 8px; font-size: 1.05rem; }
   h4 { margin: 10px 0 2px; font-size: 0.9rem; }
