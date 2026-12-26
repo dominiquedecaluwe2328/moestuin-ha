@@ -1,0 +1,839 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Moestuin ist bereits eingerichtet."
+    },
+    "step": {
+      "user": {
+        "title": "Richte deinen Gemüsegarten ein",
+        "description": "Wähle deine Sprache, den Standort deines Gartens und die Wetterquelle. Benachrichtigungen und KI kannst du auch später einrichten.",
+        "data": {
+          "language": "Sprache",
+          "location": "Standort des Gartens",
+          "climate": "Klima",
+          "weather_entity": "Wetterquelle",
+          "ai_task_entity": "KI für Pflanzendaten",
+          "notify_service": "Benachrichtigungen senden an",
+          "notify_weekly": "Wochenendübersicht am Samstagmorgen",
+          "notify_frost": "Bei Nachtfrost benachrichtigen",
+          "notify_water": "Bei Trockenheit benachrichtigen",
+          "notify_monthly": "Monatsübersicht am 1. (ohne Wochenendübersicht)",
+          "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
+          "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
+          "notify_time": "Uhrzeit der Benachrichtigungen",
+          "sidebar": "Moestuin in der Seitenleiste anzeigen",
+          "shop_links": "Links zu Saatgut-Shops anzeigen"
+        },
+        "data_description": {
+          "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
+          "location": "Standardmäßig dein Zuhause in Home Assistant.",
+          "climate": "Bestimmt, wann du säen, pflanzen und ernten kannst. Automatisch richtet sich nach Standort und Höhe deines Gartens.",
+          "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
+          "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
+          "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
+          "sidebar": "Fügt dem Menü von Home Assistant eine Moestuin-App hinzu.",
+          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
+          "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
+          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Garteneinstellungen",
+        "data": {
+          "language": "Sprache",
+          "climate": "Klima",
+          "weather_entity": "Wetterquelle",
+          "ai_task_entity": "KI für Pflanzendaten",
+          "notify_service": "Benachrichtigungen senden an",
+          "notify_weekly": "Wochenendübersicht am Samstagmorgen",
+          "notify_frost": "Bei Nachtfrost benachrichtigen",
+          "notify_water": "Bei Trockenheit benachrichtigen",
+          "notify_monthly": "Monatsübersicht am 1. (ohne Wochenendübersicht)",
+          "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
+          "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
+          "notify_time": "Uhrzeit der Benachrichtigungen",
+          "sidebar": "Moestuin in der Seitenleiste anzeigen",
+          "shop_links": "Links zu Saatgut-Shops anzeigen",
+          "share_new_plants": "Neue Pflanzen für die Liste teilen"
+        },
+        "data_description": {
+          "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
+          "climate": "Bestimmt, wann du säen, pflanzen und ernten kannst. Automatisch richtet sich nach Standort und Höhe deines Gartens.",
+          "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
+          "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
+          "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
+          "sidebar": "Fügt dem Menü von Home Assistant eine Moestuin-App hinzu.",
+          "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Moestuin eine kleine Provision erhalten, ohne Mehrkosten für dich.",
+          "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Moestuin, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
+          "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
+          "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automatisch, nach deinem Standort",
+        "temperate": "Seeklima (Westdeutschland, Niederlande, Belgien, England, Wales, Irland, größter Teil Frankreichs)",
+        "continental": "Kontinental (Ost- und Süddeutschland, Österreich, Schweiz, Polen, Tschechien, Ungarn)",
+        "cool": "Kühl (Schottland, Nordirland, Nordostengland, Skandinavien, über 600 Meter)",
+        "mild": "Mediterran (Südfrankreich, Italien, spanische Küste)"
+      }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Tomate",
+        "cucumber": "Gurke",
+        "courgette": "Zucchini",
+        "pumpkin": "Kürbis",
+        "bell_pepper": "Paprika",
+        "chili_pepper": "Chili",
+        "eggplant": "Aubergine",
+        "lettuce": "Salat",
+        "endive": "Endivie",
+        "spinach": "Spinat",
+        "rocket": "Rucola",
+        "lambs_lettuce": "Feldsalat",
+        "swiss_chard": "Mangold",
+        "kale": "Grünkohl",
+        "brussels_sprouts": "Rosenkohl",
+        "broccoli": "Brokkoli",
+        "cauliflower": "Blumenkohl",
+        "cabbage": "Weißkohl",
+        "kohlrabi": "Kohlrabi",
+        "radish": "Radieschen",
+        "carrot": "Möhre",
+        "beetroot": "Rote Bete",
+        "parsnip": "Pastinake",
+        "celeriac": "Knollensellerie",
+        "leek": "Lauch",
+        "onion": "Zwiebel (Steckzwiebeln)",
+        "shallot": "Schalotte",
+        "garlic": "Knoblauch",
+        "potato": "Kartoffel",
+        "pea": "Erbse",
+        "snow_pea": "Zuckererbse",
+        "broad_bean": "Dicke Bohne",
+        "green_bean": "Buschbohne",
+        "runner_bean": "Stangenbohne",
+        "sweet_corn": "Zuckermais",
+        "strawberry": "Erdbeere",
+        "rhubarb": "Rhabarber",
+        "asparagus": "Spargel",
+        "basil": "Basilikum",
+        "parsley": "Petersilie",
+        "chives": "Schnittlauch",
+        "dill": "Dill",
+        "coriander": "Koriander",
+        "thyme": "Thymian",
+        "gherkin": "Einlegegurke",
+        "melon": "Melone",
+        "ground_cherry": "Physalis",
+        "summer_purslane": "Sommerportulak",
+        "winter_purslane": "Winterportulak",
+        "turnip": "Speiserübe",
+        "salsify": "Schwarzwurzel",
+        "celery": "Stangensellerie",
+        "leaf_celery": "Schnittsellerie",
+        "cress": "Gartenkresse",
+        "alfalfa": "Alfalfasprossen",
+        "fennel": "Knollenfenchel",
+        "chicory": "Chicorée",
+        "red_cabbage": "Rotkohl",
+        "savoy_cabbage": "Wirsing",
+        "chinese_cabbage": "Chinakohl",
+        "onion_seed": "Zwiebel (aus Samen)",
+        "spring_onion": "Frühlingszwiebel",
+        "chervil": "Kerbel",
+        "oregano": "Oregano",
+        "sage": "Salbei",
+        "rosemary": "Rosmarin",
+        "mint": "Minze",
+        "mustard": "Gelbsenf (Gründüngung)",
+        "phacelia": "Phacelia (Gründüngung)",
+        "lovage": "Liebstöckel",
+        "tarragon": "Estragon",
+        "lemon_balm": "Zitronenmelisse",
+        "savory": "Bohnenkraut",
+        "marjoram": "Majoran",
+        "bay_laurel": "Lorbeer",
+        "sorrel": "Sauerampfer",
+        "borage": "Borretsch",
+        "nasturtium": "Kapuzinerkresse",
+        "chamomile": "Kamille",
+        "lemongrass": "Zitronengras",
+        "lavender": "Lavendel",
+        "garlic_chives": "Schnittknoblauch",
+        "stevia": "Stevia",
+        "calendula": "Ringelblume",
+        "artichoke": "Artischocke",
+        "jerusalem_artichoke": "Topinambur",
+        "romanesco": "Romanesco",
+        "pak_choi": "Pak Choi",
+        "pointed_cabbage": "Spitzkohl",
+        "cavolo_nero": "Schwarzkohl",
+        "turnip_greens": "Stielmus",
+        "romaine": "Römersalat",
+        "daikon": "Daikon-Rettich",
+        "hamburg_parsley": "Wurzelpetersilie",
+        "marrowfat_pea": "Kapuzinererbse",
+        "watermelon": "Wassermelone",
+        "mizuna": "Mizuna",
+        "horseradish": "Meerrettich",
+        "oca": "Oca",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Neuseeländer Spinat",
+        "red_onion": "Rote Zwiebel",
+        "salad_burnet": "Pimpinelle",
+        "hyssop": "Ysop",
+        "watercress": "Brunnenkresse",
+        "shiso": "Shiso",
+        "lemon_verbena": "Zitronenverbene",
+        "curry_plant": "Currykraut",
+        "wild_garlic": "Bärlauch"
+      }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Drinnen ausgesät",
+        "sow_outdoors": "Draußen ausgesät",
+        "plant_out": "Ausgepflanzt",
+        "set_out": "Gesteckt",
+        "fertilize": "Gedüngt",
+        "water": "Gegossen",
+        "problem": "Problem entdeckt",
+        "photo": "Foto",
+        "harvest": "Geerntet"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "Wieder",
+        "maybe": "Vielleicht",
+        "avoid": "Nie wieder"
+      }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "Gramm",
+        "pieces": "Stück",
+        "bunches": "Bund"
+      }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Freiland",
+        "greenhouse": "Gewächshaus",
+        "cold_frame": "Frühbeet",
+        "pot": "Topf"
+      }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Garten",
+        "raised": "Hochbeete",
+        "balcony": "Balkon oder Terrasse"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Sand",
+        "clay": "Ton",
+        "loam": "Lehm",
+        "peat": "Torf",
+        "unknown": "Weiß ich nicht"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Volle Sonne",
+        "partial_shade": "Halbschatten",
+        "shade": "Schatten"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Anfänger",
+        "experienced": "Erfahren"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Salate",
+        "fruiting": "Fruchtgemüse",
+        "roots": "Wurzelgemüse und Kartoffeln",
+        "legumes": "Bohnen und Erbsen",
+        "cabbages": "Kohl",
+        "leafy": "Blattgemüse",
+        "onions": "Zwiebeln, Lauch und Knoblauch",
+        "herbs": "Kräuter",
+        "fruit": "Obst"
+      }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Gartenkresse",
+        "radish": "Radieschen",
+        "daikon": "Daikon-Rettich",
+        "broccoli": "Brokkoli",
+        "red_cabbage": "Rotkohl",
+        "kohlrabi": "Violetter Kohlrabi",
+        "mustard": "Senf",
+        "rocket": "Rucola",
+        "mizuna": "Mizuna",
+        "pea": "Erbsensprossen",
+        "sunflower": "Sonnenblume",
+        "alfalfa": "Alfalfa",
+        "red_clover": "Rotklee",
+        "fenugreek": "Bockshornklee",
+        "lentil": "Linsen",
+        "mung_bean": "Mungbohnensprossen",
+        "wheatgrass": "Weizengras",
+        "buckwheat": "Buchweizen",
+        "amaranth": "Roter Amarant",
+        "beetroot": "Rote Bete",
+        "basil": "Basilikum",
+        "coriander": "Koriander",
+        "shiso": "Rotes Shiso",
+        "leek": "Lauch",
+        "popcorn": "Popcornsprossen"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Pflanzendatenbank"
+      },
+      "garden": {
+        "name": "Mein Garten"
+      },
+      "weather_today": {
+        "name": "Wetter heute"
+      },
+      "this_month_sow_indoors": {
+        "name": "Diesen Monat drinnen säen"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Diesen Monat draußen säen"
+      },
+      "this_month_plant_out": {
+        "name": "Diesen Monat auspflanzen"
+      },
+      "this_month_harvest": {
+        "name": "Diesen Monat ernten"
+      },
+      "seeds": {
+        "name": "Saatgutvorrat"
+      },
+      "pests": {
+        "name": "Schädlinge und Krankheiten diesen Monat"
+      },
+      "tip": {
+        "name": "Tipp des Tages"
+      },
+      "year_plan": {
+        "name": "Jahresplan"
+      },
+      "microgreens": {
+        "name": "Microgreens"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Nachtfrost"
+      },
+      "water_warning": {
+        "name": "Gießen nötig"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Aussaat- und Erntekalender"
+      },
+      "planting_diary": {
+        "name": "Gartentagebuch"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "Mein Garten"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Moestuin ist nicht eingerichtet."
+    },
+    "entry_not_found": {
+      "message": "Dieser Eintrag steht nicht im Gartentagebuch."
+    },
+    "bed_not_found": {
+      "message": "Dieses Beet steht nicht auf deinem Gartenplan."
+    },
+    "seed_needs_crop": {
+      "message": "Gib an, für welche Kultur das Saatgut ist."
+    },
+    "ai_failed": {
+      "message": "Die KI konnte das Foto nicht prüfen: {error}"
+    },
+    "plant_not_found": {
+      "message": "Diese Pflanze steht nicht in deinem Garten."
+    },
+    "garden_not_empty": {
+      "message": "Dein Garten ist bereits angelegt. Der Assistent funktioniert nur bei einem leeren Garten."
+    },
+    "plan_year_past": {
+      "message": "Wähle dieses oder ein späteres Jahr."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} steht nicht in der Liste oder passt nicht in einen Jahresplan."
+    },
+    "plan_block_not_found": {
+      "message": "Diese Aufgabe steht nicht mehr in deinem Jahresplan."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} steht nicht in der Liste der Microgreens."
+    },
+    "tray_not_found": {
+      "message": "Diese Schale gibt es nicht mehr."
+    },
+    "microgreens_future": {
+      "message": "Wähle heute oder einen früheren Tag."
+    },
+    "microgreens_too_early": {
+      "message": "Du kannst nicht vor der Aussaat ernten."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Pflanze hinzufügen",
+      "description": "Fügt eine Pflanze zu deinem Garten hinzu. Steht sie nicht in der Liste, ergänzt die KI die Daten.",
+      "fields": {
+        "crop": {
+          "name": "Kultur",
+          "description": "Wähle aus der Liste oder gib einen eigenen Namen ein."
+        },
+        "planted_on": {
+          "name": "Gepflanzt oder gesät am",
+          "description": "Das Datum, an dem du gesät oder gepflanzt hast."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Zum Beispiel die Sorte oder die Stelle im Garten."
+        },
+        "action": {
+          "name": "Was du gemacht hast",
+          "description": "Wird mit dem Datum oben ins Gartentagebuch eingetragen."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Ins Gartentagebuch eintragen",
+      "description": "Hält fest, wann du eine Pflanze gesät, gepflanzt, gesteckt, gedüngt oder geerntet hast. Pflanzen, die noch nicht in deinem Garten stehen, werden hinzugefügt.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze in deinem Garten, zum Beispiel Tomate."
+        },
+        "action": {
+          "name": "Was du gemacht hast",
+          "description": "Wird mit dem Datum oben ins Gartentagebuch eingetragen."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Für heute leer lassen."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Zum Beispiel welcher Dünger oder wie viel."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        },
+        "amount": {
+          "name": "Menge",
+          "description": "Bei der Ernte: wie viel du gepflückt hast."
+        },
+        "unit": {
+          "name": "Einheit",
+          "description": "Kilo, Gramm, Stück oder Bund."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Ein Foto aus Medien (media-source://...). Wird das Foto der Pflanze."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Aus dem Gartentagebuch entfernen",
+      "description": "Entfernt einen Eintrag aus dem Gartentagebuch.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze in deinem Garten, zum Beispiel Tomate."
+        },
+        "entry_id": {
+          "name": "Eintrag",
+          "description": "Die ID des Eintrags im Gartentagebuch."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Beet speichern",
+      "description": "Fügt ein Beet zum Gartenplan hinzu oder ändert es. Maße in Zentimetern.",
+      "fields": {
+        "bed_id": {
+          "name": "Beet-ID",
+          "description": "Leer lassen, um ein neues Beet anzulegen."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Zum Beispiel Beet 1 oder Gewächshaus."
+        },
+        "location": {
+          "name": "Standort",
+          "description": "Freiland, Gewächshaus, Frühbeet oder Topf. Passt Kalender, Gießen und Frostwarnungen an."
+        },
+        "x": {
+          "name": "Von links",
+          "description": "Abstand von der linken Seite des Gartens in cm."
+        },
+        "y": {
+          "name": "Von oben",
+          "description": "Abstand vom oberen Rand des Gartens in cm."
+        },
+        "width": {
+          "name": "Breite",
+          "description": "In Zentimetern."
+        },
+        "length": {
+          "name": "Länge",
+          "description": "In Zentimetern."
+        },
+        "moisture_entity": {
+          "name": "Bodenfeuchtesensor",
+          "description": "Optional: ein Sensor, der die Feuchte in diesem Beet misst (in %)."
+        },
+        "moisture_min": {
+          "name": "Trocken unter",
+          "description": "Unter diesem Wert braucht das Beet Wasser (Standard 30 %)."
+        },
+        "valve_entity": {
+          "name": "Smartes Ventil",
+          "description": "Optional: ein Ventil oder Schalter, der dieses Beet bewässert."
+        },
+        "water_minutes": {
+          "name": "Gießdauer in Minuten",
+          "description": "Wie lange das Ventil offen bleibt (Standard 15 Minuten)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Beet gießen",
+      "description": "Hält fest, dass ein Beet Wasser bekommen hat. Hat es ein smartes Ventil, öffnet es sich und schließt nach den Minuten wieder.",
+      "fields": {
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        },
+        "minutes": {
+          "name": "Minuten",
+          "description": "Wie lange das Ventil offen bleibt. Leer lassen, um die Einstellung des Beets zu verwenden."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Für heute leer lassen. Mit einem Datum öffnet sich das Ventil nicht."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Beet löschen",
+      "description": "Entfernt ein Beet vom Plan. Seine Pflanzen bleiben in deinem Garten.",
+      "fields": {
+        "bed_id": {
+          "name": "Beet-ID",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Pflanze bewerten",
+      "description": "Nach der Saison: Wie war diese Pflanze, und möchtest du sie nächstes Jahr wieder?",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze in deinem Garten, zum Beispiel Tomate."
+        },
+        "rating": {
+          "name": "Sterne",
+          "description": "1 bis 5 Sterne."
+        },
+        "verdict": {
+          "name": "Nächstes Jahr",
+          "description": "Wieder, vielleicht oder nie wieder."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Was lief gut, was nicht? Zum Beispiel: zu dicht gesät."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Problem erkennen",
+      "description": "Die KI von Home Assistant prüft das Foto einer Pflanze: welcher Schädling oder welche Krankheit, mit natürlichen Mitteln.",
+      "fields": {
+        "photo": {
+          "name": "Foto",
+          "description": "Foto aus Medien (media-source://...)."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze in deinem Garten, zum Beispiel Tomate."
+        },
+        "log": {
+          "name": "Ins Gartentagebuch eintragen",
+          "description": "Trägt das Problem mit dem Foto ins Gartentagebuch ein."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Saatgut speichern",
+      "description": "Fügt Saatgut zu deinem Vorrat hinzu oder ändert es.",
+      "fields": {
+        "seed_id": {
+          "name": "Saatgut-ID",
+          "description": "Leer lassen, um neues Saatgut hinzuzufügen."
+        },
+        "crop": {
+          "name": "Kultur",
+          "description": "Kultur, zum Beispiel Möhre."
+        },
+        "variety": {
+          "name": "Sorte",
+          "description": "Zum Beispiel Nantaise."
+        },
+        "year": {
+          "name": "Jahr",
+          "description": "Jahr des Kaufs oder der eigenen Ernte."
+        },
+        "use_by": {
+          "name": "Gut bis",
+          "description": "Letztes gutes Jahr. Leer lassen, um es nach der Pflanzenfamilie zu berechnen."
+        },
+        "amount": {
+          "name": "Menge",
+          "description": "Zum Beispiel 1 Tütchen oder 50 Samen."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Zum Beispiel die Sorte oder die Stelle im Garten."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Saatgut entfernen",
+      "description": "Entfernt Saatgut aus deinem Vorrat (aufgebraucht oder weggeworfen).",
+      "fields": {
+        "seed_id": {
+          "name": "Saatgut-ID",
+          "description": "Saatgut-ID"
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Gartengröße festlegen",
+      "description": "Wie groß dein Garten ist, in Zentimetern.",
+      "fields": {
+        "width": {
+          "name": "Breite",
+          "description": "In Zentimetern."
+        },
+        "length": {
+          "name": "Länge",
+          "description": "In Zentimetern."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Pflanze umsetzen",
+      "description": "Setzt eine Pflanze in ein Beet. Beet leer lassen, um sie herauszunehmen.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name der Pflanze in deinem Garten, zum Beispiel Tomate."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Garten anlegen",
+      "description": "Legt aus ein paar Antworten Beete mit passenden Kulturen an (der Assistent). Funktioniert nur, solange dein Garten leer ist.",
+      "fields": {
+        "place": {
+          "name": "Standort",
+          "description": "Wo du gärtnern möchtest."
+        },
+        "size": {
+          "name": "Größe",
+          "description": "Wie viel Platz du hast."
+        },
+        "soil": {
+          "name": "Boden",
+          "description": "Nur im Freiland wichtig."
+        },
+        "sun": {
+          "name": "Sonne",
+          "description": "Wie viel Sonne es dort gibt."
+        },
+        "experience": {
+          "name": "Erfahrung",
+          "description": "Anfänger bekommen einfache Kulturen."
+        },
+        "foods": {
+          "name": "Was isst du gern?",
+          "description": "Leer lassen für von allem etwas."
+        },
+        "leave_out": {
+          "name": "Weglassen",
+          "description": "Kulturen aus dem Vorschlag, die du nicht möchtest."
+        },
+        "preview": {
+          "name": "Nur Vorschlag",
+          "description": "Zeigt den Vorschlag, ohne etwas zu speichern."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Jahresplan erstellen",
+      "description": "Berechnet, wie viele Pflanzen du brauchst, und verteilt sie auf deine Beete, mit Fruchtfolge und guten Nachbarn.",
+      "fields": {
+        "crops": {
+          "name": "Kulturen",
+          "description": "Was möchtest du essen? Eine Liste von Kulturen, auf Wunsch mit Menge: little, normal oder lots."
+        },
+        "persons": {
+          "name": "Anzahl Personen",
+          "description": "Für wie viele Personen du anbaust."
+        },
+        "year": {
+          "name": "Jahr",
+          "description": "Leer lassen für die kommende Saison."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Jahresplan löschen",
+      "description": "Löscht den Plan eines Jahres. Pflanzen in deinem Garten bleiben.",
+      "fields": {
+        "year": {
+          "name": "Jahr",
+          "description": "Das Jahr des Plans."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Geplante Kultur verschieben",
+      "description": "Setzt eine Kultur aus dem Jahresplan in ein anderes Beet.",
+      "fields": {
+        "block_id": {
+          "name": "ID",
+          "description": "Die ID dieses Teils des Plans."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets auf deinem Gartenplan."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Aufgabe aus dem Jahresplan erledigen",
+      "description": "Trägt eine Aufgabe aus dem Jahresplan ins Gartentagebuch ein und fügt die Pflanze zu Mein Garten hinzu.",
+      "fields": {
+        "block_id": {
+          "name": "ID",
+          "description": "Die ID dieses Teils des Plans."
+        },
+        "action": {
+          "name": "Was hast du gemacht",
+          "description": "Säen, Auspflanzen oder Stecken."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Für heute leer lassen."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Microgreens säen",
+      "description": "Startet eine Schale Microgreens. Moestuin behält im Blick, wann sie ins Licht kommt und wann du ernten kannst.",
+      "fields": {
+        "crop": {
+          "name": "Art",
+          "description": "Welche Microgreens du säst."
+        },
+        "date": {
+          "name": "Ausgesät am",
+          "description": "Standardmäßig heute."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Microgreens ernten",
+      "description": "Hält fest, dass du eine Schale geerntet hast.",
+      "fields": {
+        "tray": {
+          "name": "Schale",
+          "description": "Die ID der Schale oder der Name der Microgreens."
+        },
+        "date": {
+          "name": "Geerntet am",
+          "description": "Standardmäßig heute."
+        },
+        "amount": {
+          "name": "Menge",
+          "description": "In Gramm."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Schale löschen",
+      "description": "Entfernt eine Schale, zum Beispiel wenn sie misslungen ist.",
+      "fields": {
+        "tray": {
+          "name": "Schale",
+          "description": "Die ID der Schale oder der Name der Microgreens."
+        }
+      }
+    }
+  }
+}

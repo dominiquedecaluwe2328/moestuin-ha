@@ -26,6 +26,7 @@ from .const import (
     SERVICE_REVIEW_PLANT,
     VERDICTS,
     CONF_AI_TASK_ENTITY,
+    CONF_LANGUAGE,
     LOG_PROBLEM,
     SERVICE_IDENTIFY_PROBLEM,
     ATTR_MINUTES,
@@ -59,6 +60,7 @@ from .const import (
     ATTR_PLANT,
     ATTR_PLANTED_ON,
     CONF_SIDEBAR,
+    DEFAULT_LANGUAGE,
     DOMAIN,
     LOG_ACTIONS,
     SERVICE_ADD_PLANT,
@@ -384,15 +386,18 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Set up Moestuin from a config entry."""
-    crops = await hass.async_add_executor_job(partial(CropDatabase.load, zone=garden_zone(hass, entry)))
-    tips = await hass.async_add_executor_job(Tips.load)
+    language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))
+    crops = await hass.async_add_executor_job(
+        partial(CropDatabase.load, zone=garden_zone(hass, entry), language=language)
+    )
+    tips = await hass.async_add_executor_job(partial(Tips.load, language=language))
     shop = await hass.async_add_executor_job(Shop.load)
-    pests = await hass.async_add_executor_job(Pests.load)
+    pests = await hass.async_add_executor_job(partial(Pests.load, language=language))
     garden = Garden(hass)
     await garden.async_load(crops)
     year_plans = YearPlans(hass, await hass.async_add_executor_job(Yields.load))
     await year_plans.async_load()
-    trays = Trays(hass, await hass.async_add_executor_job(MicrogreenDatabase.load))
+    trays = Trays(hass, await hass.async_add_executor_job(partial(MicrogreenDatabase.load, language=language)))
     await trays.async_load()
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(

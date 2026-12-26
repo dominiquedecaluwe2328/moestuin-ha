@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
-import json
 from pathlib import Path
 from typing import Any
 
 from .climate import TEMPERATE, adapt_crop, adapt_tips, adapt_variety
-from .const import ACTIONS, DEFAULT_LANGUAGE
+from .const import ACTIONS
+from .i18n import Translations, load_data, pick
 
 DATA_FILE = Path(__file__).parent / "data" / "crops.json"
 
@@ -49,7 +49,7 @@ class Crop:
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
-        return self.names.get(language) or self.names[DEFAULT_LANGUAGE]
+        return pick(self.names, language)
 
     def months(self, action: str) -> tuple[int, ...]:
         """Return the months in which the given action applies."""
@@ -105,11 +105,11 @@ class Variety:
 
     def name(self, language: str) -> str:
         """Return the variety name in the given language."""
-        return self.names.get(language) or self.names[DEFAULT_LANGUAGE]
+        return pick(self.names, language)
 
     def type(self, language: str) -> str:
         """Return the short description of the variety."""
-        return self.types.get(language) or self.types.get(DEFAULT_LANGUAGE, "")
+        return pick(self.types, language) if self.types else ""
 
     @property
     def short_names(self) -> list[str]:
@@ -136,6 +136,20 @@ class Variety:
         )
 
 
+def _local_names(crops: list[Crop], translations: Translations) -> dict[str, str]:
+    """Return crop ids by their names in the user's language, without capitals.
+
+    These go first: "Endive" is another plant in French than in English.
+    """
+    found: dict[str, str] = {}
+    for crop in crops:
+        found.setdefault(crop.name(translations.language).casefold(), crop.id)
+    for crop in crops:
+        for alias in translations.aliases.get(crop.id, []):
+            found.setdefault(alias.casefold(), crop.id)
+    return found
+
+
 class CropDatabase:
     """All built-in crops, with lookups by id and by month."""
 
@@ -145,8 +159,10 @@ class CropDatabase:
         companions: dict[str, dict[str, list[str]]] | None = None,
         varieties: list[Variety] | None = None,
         zone: str = TEMPERATE,
+        translations: Translations | None = None,
     ) -> None:
         """Initialize the database."""
+        self._local_names = _local_names(crops, translations) if translations else {}
         self.zone = zone  # the climate zone the calendars are for
         self._crops = {crop.id: crop for crop in crops}
         self._companions = companions or {}
@@ -154,26 +170,26 @@ class CropDatabase:
         self._variety_names: dict[str, Variety] | None = None  # filled at the first search
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE) -> CropDatabase:
-        """Load the database from disk, for a climate zone. Blocking: run it in the executor."""
-        with path.open(encoding="utf-8") as file:
-            raw = json.load(file)
+    def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE, language: str | None = None) -> CropDatabase:
+        """Load the database from disk, for a climate zone. Blocking: run it in the executor.
+
+        Dutch and English are always there; `language` adds French or German.
+        """
+        translations = Translations.load(language) if language else None
+        raw = load_data(path, translations)
         companions_file = path.with_name("companions.json")
         companions = {}
         if companions_file.exists():
-            with companions_file.open(encoding="utf-8") as file:
-                companions = json.load(file)
+            companions = load_data(companions_file)
         varieties_file = path.with_name("varieties.json")
         varieties: list[Variety] = []
         if varieties_file.exists():
-            with varieties_file.open(encoding="utf-8") as file:
-                for crop_id, items in json.load(file)["varieties"].items():
-                    varieties.extend(Variety.from_dict(crop_id, item) for item in items)
+            for crop_id, items in load_data(varieties_file, translations)["varieties"].items():
+                varieties.extend(Variety.from_dict(crop_id, item) for item in items)
         crops = [Crop.from_dict(item) for item in raw["crops"]]
         tips_file = path.with_name("crop_tips.json")
         if tips_file.exists():
-            with tips_file.open(encoding="utf-8") as file:
-                extra = json.load(file)
+            extra = load_data(tips_file, translations)
             crops = [
                 replace(
                     crop,
@@ -188,8 +204,7 @@ class CropDatabase:
             ]
         guide_file = path.with_name("guide.json")
         if guide_file.exists():
-            with guide_file.open(encoding="utf-8") as file:
-                guide = json.load(file)
+            guide = load_data(guide_file, translations)
             known = guide["existing"]
             crops = [
                 replace(
@@ -207,9 +222,8 @@ class CropDatabase:
                 varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
         more_file = path.with_name("guide_varieties.json")
         if more_file.exists():
-            with more_file.open(encoding="utf-8") as file:
-                for crop_id, items in json.load(file).items():
-                    varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
+            for crop_id, items in load_data(more_file, translations).items():
+                varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
         if zone != TEMPERATE:
             crop_of = {crop.id: crop for crop in crops}
             varieties = [
@@ -218,7 +232,7 @@ class CropDatabase:
                 if v.crop_id in crop_of
             ]
             crops = [adapt_crop(replace(crop, tips=adapt_tips(crop.tips, zone)), zone) for crop in crops]
-        return cls(crops, companions, varieties, zone)
+        return cls(crops, companions, varieties, zone, translations)
 
     @property
     def varieties(self) -> list[Variety]:
@@ -298,8 +312,11 @@ class CropDatabase:
 
     def find(self, name: str) -> Crop | None:
         """Find a crop by id, name in any language or alias (case-insensitive)."""
+        # An id as the app sends it goes before a name that somebody typed.
+        if crop := self._crops.get(name):
+            return crop
         wanted = name.strip().casefold()
-        if crop := self._crops.get(wanted):
+        if crop := self._crops.get(self._local_names.get(wanted, wanted)):
             return crop
         for crop in self._crops.values():
             if any(wanted == value.casefold() for value in crop.names.values()):

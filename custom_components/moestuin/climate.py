@@ -287,10 +287,14 @@ FROST_DATES: Final[dict[str, dict[str, tuple[str, str]]]] = {
     COOL: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf begin juni"),
         "en": (r"\b(?:only )?after mid-May\b", "from early June"),
+        "fr": (r"\baprès la mi-mai\b", "à partir du début juin"),
+        "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Anfang Juni"),
     },
     MILD: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf half april"),
         "en": (r"\b(?:only )?after mid-May\b", "from mid-April"),
+        "fr": (r"\baprès la mi-mai\b", "à partir de la mi-avril"),
+        "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Mitte April"),
     },
 }
 

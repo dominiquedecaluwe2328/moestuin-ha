@@ -7,6 +7,7 @@ large for entity attributes, which are sent to every open dashboard.
 from __future__ import annotations
 
 from typing import Any
+import unicodedata
 
 import voluptuous as vol
 
@@ -14,13 +15,13 @@ from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 
-from .const import ACTIONS, DOMAIN
+from .const import ACTIONS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
 from .crops import Crop, CropDatabase, Variety
 from .data import MoestuinData
 from .garden import crop_details
+from .i18n import pick
 
 GROUP_OF_CROP = {"tomato": "tomato", "potato": "potato"}
-LANGUAGES = ("nl", "en")
 
 
 @callback
@@ -38,7 +39,7 @@ def _loaded(hass: HomeAssistant) -> MoestuinData | None:
 
 
 def _search_names(crop: Crop, variety: Variety | None) -> str:
-    """Return the other names a plant can be found by, in both languages."""
+    """Return the other names a plant can be found by, in every language."""
     if variety:
         return " ".join([*variety.names.values(), *variety.aliases]).casefold()
     return " ".join([*crop.names.values(), *crop.aliases, crop.latin]).casefold()
@@ -70,6 +71,11 @@ def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, An
     }
 
 
+def _sort_key(name: str) -> str:
+    """Sort without accents, so that Épinard comes after Endive and not after Zucchini."""
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().casefold()
+
+
 def guide_list(crops: CropDatabase, language: str) -> list[dict[str, Any]]:
     """Return a short entry for every plant and variety, sorted by name."""
     entries = [_summary(crop, None, language) for crop in crops.all_crops]
@@ -78,7 +84,7 @@ def guide_list(crops: CropDatabase, language: str) -> list[dict[str, Any]]:
         for variety in crops.all_varieties
         if (crop := crops.get(variety.crop_id))
     )
-    return sorted(entries, key=lambda item: item["name"].casefold())
+    return sorted(entries, key=lambda item: _sort_key(item["name"]))
 
 
 def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, Any] | None:
@@ -90,7 +96,7 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
     details = crop_details(crop, variety)
     details.pop("variety_type", None)
     details.pop("icon", None)
-    tips = {key: value.get(language) or value["nl"] for key, value in details.pop("tips").items()}
+    tips = {key: pick(value, language) for key, value in details.pop("tips").items()}
 
     def names(ids: list[str]) -> list[dict[str, str]]:
         return [{"id": i, "name": other.name(language)} for i in ids if (other := crops.get(i))]
@@ -105,7 +111,7 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "moestuin/guide/list", vol.Optional("language", default="nl"): vol.In(LANGUAGES)}
+    {vol.Required("type"): "moestuin/guide/list", vol.Optional("language", default=DEFAULT_LANGUAGE): vol.In(LANGUAGES)}
 )
 @callback
 def ws_guide_list(
@@ -122,7 +128,7 @@ def ws_guide_list(
     {
         vol.Required("type"): "moestuin/guide/plant",
         vol.Required("plant_id"): str,
-        vol.Optional("language", default="nl"): vol.In(LANGUAGES),
+        vol.Optional("language", default=DEFAULT_LANGUAGE): vol.In(LANGUAGES),
     }
 )
 @callback

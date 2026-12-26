@@ -24,7 +24,7 @@ from .coordinator import ForecastDay, GardenWeather
 from .data import MoestuinData
 from .garden import GardenPlant
 from .locations import COVERED, NIGHT_WARMTH_C, OPEN, cold_advice, dry_days_for, place_months, place_text, too_cold
-from .texts import MONTHS, text
+from .texts import day_text, text
 from .water import RAIN_COMING_MM, bed_water_status
 
 SATURDAY = 5
@@ -92,6 +92,58 @@ TEXTS: dict[str, dict[str, str]] = {
         "more": "and {count} more",
         "feeding_task": "feeding",
     },
+    "fr": {
+        "weather": "Météo : {days}.",
+        "day.5": "samedi",
+        "day.6": "dimanche",
+        "rain": "{mm} mm de pluie",
+        "dry": "sec",
+        "best_day": "Meilleur jour pour jardiner : {day}.",
+        "sow_indoors": "À semer à l'intérieur : {crops}.",
+        "sow_outdoors": "À semer dehors : {crops}.",
+        "plant_out": "À planter : {crops}.",
+        "harvest": "Voyez si vous pouvez récolter : {crops}.",
+        "fertilize": "À fertiliser : {crops}.",
+        "wait.cold": "Attendez encore, il fait trop froid : {crops}.",
+        "wait.wet": "Attendez encore, c'est trop mouillé : {crops}.",
+        "wait.hot": "Attendez encore, il fait trop chaud : {crops}.",
+        "water_beds": "À arroser : {beds}.",
+        "water": "Arrosez votre potager, le temps reste sec et chaud.",
+        "no_water": "Pas besoin d'arroser, la pluie arrive.",
+        "frost_later": "Risque de gel plus tard dans la semaine ({temp} °C le {day}). Protégez : {crops}.",
+        "cold_later": "Une nuit froide arrive ({temp} °C le {day}). Protégez : {crops}.",
+        "ideas": "Vous pouvez commencer maintenant : {crops}.",
+        "quiet": "Un week-end calme, vous n'avez rien à faire.",
+        "tip": "Conseil : {tip}",
+        "more": "et {count} de plus",
+        "feeding_task": "fertiliser",
+    },
+    "de": {
+        "weather": "Wetter: {days}.",
+        "day.5": "Samstag",
+        "day.6": "Sonntag",
+        "rain": "{mm} mm Regen",
+        "dry": "trocken",
+        "best_day": "Bester Tag für die Gartenarbeit: {day}.",
+        "sow_indoors": "Drinnen säen: {crops}.",
+        "sow_outdoors": "Draußen säen: {crops}.",
+        "plant_out": "Pflanzen: {crops}.",
+        "harvest": "Schau, ob du ernten kannst: {crops}.",
+        "fertilize": "Düngen: {crops}.",
+        "wait.cold": "Warte noch, es ist zu kalt: {crops}.",
+        "wait.wet": "Warte noch, es ist zu nass: {crops}.",
+        "wait.hot": "Warte noch, es ist zu heiß: {crops}.",
+        "water_beds": "Gießen: {beds}.",
+        "water": "Gieß deinen Garten, es bleibt trocken und warm.",
+        "no_water": "Gießen ist nicht nötig, es kommt Regen.",
+        "frost_later": "Später in der Woche ist Frost möglich ({temp} °C am {day}). Schütze: {crops}.",
+        "cold_later": "Eine kalte Nacht kommt ({temp} °C am {day}). Schütze: {crops}.",
+        "ideas": "Damit kannst du jetzt beginnen: {crops}.",
+        "quiet": "Ein ruhiges Wochenende, du musst nichts tun.",
+        "tip": "Tipp: {tip}",
+        "more": "und {count} weitere",
+        "feeding_task": "düngen",
+    },
 }
 
 
@@ -110,7 +162,7 @@ def _names(names: Iterable[str], language: str) -> str:
 
 
 def _date(day: date, language: str) -> str:
-    return f"{day.day} {MONTHS[language][day.month - 1]}"
+    return day_text(day, language)
 
 
 def is_hot(weather: GardenWeather | None) -> bool:

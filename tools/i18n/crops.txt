@@ -1,0 +1,670 @@
+# Growing tips and varieties of the main list. English¦French¦German
+# {pinch} and {chit} are the repeated sentences in gen_i18n.py.
+Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning.¦Demande beaucoup d'eau : ne laissez jamais sécher, environ 25 l/m² par semaine par temps sec, au pied et de préférence le matin.¦Braucht viel Wasser: nie austrocknen lassen, etwa 25 l/m² pro Woche bei trockenem Wetter, am Fuß und am besten morgens.
+Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks.¦Plante gourmande : incorporez beaucoup de compost ou de fumier bien décomposé et donnez un engrais organique toutes les 2 à 4 semaines.¦Starkzehrer: reichlich Kompost oder gut verrotteten Mist einarbeiten und alle 2 bis 4 Wochen organisch nachdüngen.
+Pinch out side shoots weekly and tie in the plant. Keep the leaves dry against blight; a roof helps outdoors.¦Supprimez les gourmands chaque semaine et attachez la plante. Gardez les feuilles au sec contre le mildiou ; dehors, un toit aide.¦Wöchentlich ausgeizen und die Pflanze anbinden. Blätter gegen Braunfäule trocken halten; draußen hilft ein Dach.
+Sweet-sour, juicy and aromatic.¦Aigre-doux, juteux et aromatique.¦Süßsauer, saftig und aromatisch.
+Raw, grilled, roasted, stewed, in soup or sauce.¦Cru, grillé, rôti, mijoté, en soupe ou en sauce.¦Roh, gegrillt, geröstet, geschmort, in Suppe oder Soße.
+Tomato soup with meatballs, caprese, pasta sauce.¦Soupe de tomates aux boulettes, caprese, sauce pour pâtes.¦Tomatensuppe mit Klößchen, Caprese, Pastasoße.
+Train up a net or string. Very frost-tender: plant out after mid-May, ideally under glass. Pick young to keep it cropping.¦Faites grimper sur un filet ou une ficelle. Très sensible au gel : repiquez après la mi-mai, idéalement sous abri. Cueillez jeune pour prolonger la récolte.¦An Netz oder Schnur hochleiten. Sehr frostempfindlich: nach Mitte Mai auspflanzen, am besten unter Glas. Jung ernten, dann trägt sie weiter.
+Fresh, light and watery, mild.¦Frais, léger et aqueux, doux.¦Frisch, leicht und wässrig, mild.
+Raw in slices, pickled or in cold soup.¦Cru en tranches, au vinaigre ou en soupe froide.¦Roh in Scheiben, eingelegt oder in kalter Suppe.
+Tzatziki, cucumber salad with dill, gazpacho.¦Tzatziki, salade de concombre à l'aneth, gaspacho.¦Tzatziki, Gurkensalat mit Dill, Gazpacho.
+Give it room. Harvest at 15 to 20 cm or they turn into marrows. Powdery mildew late in summer is normal.¦Donnez-lui de la place. Récoltez à 15-20 cm, sinon les fruits deviennent énormes. L'oïdium en fin d'été est normal.¦Gib ihr Platz. Bei 15 bis 20 cm ernten, sonst werden sie riesig. Echter Mehltau im Spätsommer ist normal.
+Mild and slightly nutty.¦Doux, léger goût de noix.¦Mild und leicht nussig.
+Grill, fry, roast, in soup or raw in ribbons.¦Grillée, poêlée, rôtie, en soupe ou crue en rubans.¦Grillen, braten, rösten, in Suppe oder roh in Streifen.
+Ratatouille, courgette soup, stuffed courgette.¦Ratatouille, soupe de courgettes, courgettes farcies.¦Ratatouille, Zucchinisuppe, gefüllte Zucchini.
+Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base.¦Gardez le sol légèrement humide : environ 15 l/m² par semaine en période sèche, de préférence le matin au pied.¦Boden leicht feucht halten: etwa 15 l/m² pro Woche in Trockenzeiten, am besten morgens am Fuß.
+Let the vines run or train them over an arch. Put a board under the fruit. Harvest before frost once the stalk turns woody.¦Laissez courir les tiges ou guidez-les sur une arche. Glissez une planchette sous les fruits. Récoltez avant le gel, quand le pédoncule devient ligneux.¦Ranken laufen lassen oder über einen Bogen leiten. Ein Brett unter die Früchte legen. Vor dem Frost ernten, wenn der Stiel verholzt.
+Sweet, creamy and nutty.¦Sucré, crémeux, goût de noix.¦Süß, cremig und nussig.
+Roast, steam, purée, in soup or pie.¦Rôti, à la vapeur, en purée, en soupe ou en tarte.¦Rösten, dämpfen, pürieren, in Suppe oder Kuchen.
+Pumpkin soup, roast pumpkin with feta, pumpkin risotto.¦Soupe de potiron, potiron rôti à la feta, risotto au potiron.¦Kürbissuppe, gerösteter Kürbis mit Feta, Kürbisrisotto.
+Needs lots of warmth: best under glass or against a sunny wall. Support the plant when the fruits get heavy.¦Demande beaucoup de chaleur : idéalement sous abri ou contre un mur ensoleillé. Soutenez la plante quand les fruits s'alourdissent.¦Braucht viel Wärme: am besten unter Glas oder an einer sonnigen Wand. Pflanze stützen, wenn die Früchte schwer werden.
+Sweet and fresh (red and yellow sweeter than green).¦Sucré et frais (rouge et jaune plus sucrés que le vert).¦Süß und frisch (Rot und Gelb süßer als Grün).
+Raw, grilled, roasted, stuffed or stewed.¦Cru, grillé, rôti, farci ou mijoté.¦Roh, gegrillt, geröstet, gefüllt oder geschmort.
+Stuffed peppers, peperonata, pepper soup.¦Poivrons farcis, peperonata, soupe de poivrons.¦Gefüllte Paprika, Peperonata, Paprikasuppe.
+Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth.¦Moyennement gourmande : incorporez du compost et donnez éventuellement un peu d'engrais organique à mi-croissance.¦Mittelzehrer: Kompost einarbeiten und bei Bedarf zur Halbzeit etwas organischen Dünger geben.
+Germinates slowly and warm (20 to 28°C). Also grows well in a pot on a sunny patio. Less water gives hotter chillies.¦Germe lentement et au chaud (20 à 28 °C). Pousse bien aussi en pot sur une terrasse ensoleillée. Moins d'eau donne des piments plus forts.¦Keimt langsam und warm (20 bis 28 °C). Wächst auch gut im Topf auf einer sonnigen Terrasse. Weniger Wasser macht die Schoten schärfer.
+Spicy to hot, fruity.¦Piquant à très fort, fruité.¦Würzig bis scharf, fruchtig.
+Finely chopped fresh, dried, in oil or sauce.¦Frais finement haché, séché, dans l'huile ou en sauce.¦Fein gehackt frisch, getrocknet, in Öl oder Soße.
+Chilli con carne, sambal, pasta arrabbiata.¦Chili con carne, sambal, pâtes à l'arrabbiata.¦Chili con Carne, Sambal, Pasta all'arrabbiata.
+Very warmth-loving, really a greenhouse plant. Keep 5 to 6 fruits per plant for good aubergines.¦Aime beaucoup la chaleur, c'est vraiment une plante de serre. Gardez 5 à 6 fruits par plante pour de belles aubergines.¦Sehr wärmeliebend, eigentlich eine Gewächshauspflanze. 5 bis 6 Früchte pro Pflanze lassen, dann werden sie schön groß.
+Mild, creamy and slightly bitter.¦Doux, crémeux et légèrement amer.¦Mild, cremig und leicht bitter.
+Grill, roast, fry or stew.¦Grillée, rôtie, poêlée ou mijotée.¦Grillen, rösten, braten oder schmoren.
+Moussaka, baba ganoush, aubergine parmigiana.¦Moussaka, baba ganoush, aubergines à la parmigiana.¦Moussaka, Baba Ganoush, Auberginen alla parmigiana.
+Light feeder: no fresh manure. A little compost at sowing or planting is enough.¦Peu gourmande : pas de fumier frais. Un peu de compost au semis ou à la plantation suffit.¦Schwachzehrer: kein frischer Mist. Etwas Kompost bei Aussaat oder Pflanzung reicht.
+Sow a little every 3 weeks for a steady harvest. Bolts quickly in heat and drought: in summer sow in partial shade.¦Semez un peu toutes les 3 semaines pour récolter régulièrement. Monte vite en graine par chaleur et sécheresse : en été, semez à mi-ombre.¦Alle 3 Wochen etwas säen für eine stetige Ernte. Schießt schnell bei Hitze und Trockenheit: im Sommer im Halbschatten säen.
+Mild, fresh and soft.¦Doux, frais et tendre.¦Mild, frisch und zart.
+Raw in salads and on bread.¦Cru en salade et sur du pain.¦Roh im Salat und auf Brot.
+Mixed salad, lettuce with bacon and egg, lettuce wraps.¦Salade composée, salade aux lardons et à l'œuf, wraps de laitue.¦Gemischter Salat, Salat mit Speck und Ei, Salat-Wraps.
+Tie the head together a week before harvest for paler, milder leaves. Copes with light frost.¦Liez la tête une semaine avant la récolte pour des feuilles plus pâles et plus douces. Supporte un léger gel.¦Kopf eine Woche vor der Ernte zusammenbinden, dann werden die Blätter heller und milder. Verträgt leichten Frost.
+Slightly bitter and fresh.¦Légèrement amer et frais.¦Leicht bitter und frisch.
+Raw and finely cut, or briefly braised.¦Crue finement coupée, ou brièvement braisée.¦Roh und fein geschnitten oder kurz geschmort.
+Raw endive stamppot, endive with bacon, endive soup.¦Purée de pommes de terre à la chicorée crue, chicorée aux lardons, soupe de chicorée.¦Kartoffelstampf mit roher Endivie, Endivie mit Speck, Endiviensuppe.
+A cool-season crop: bolts with long days and heat. Sow in spring and late summer.¦Culture de saison fraîche : monte en graine avec les jours longs et la chaleur. Semez au printemps et en fin d'été.¦Kultur für die kühle Jahreszeit: schießt bei langen Tagen und Hitze. Im Frühjahr und Spätsommer säen.
+Soft, slightly mineral.¦Doux, légèrement minéral.¦Zart, leicht mineralisch.
+Young leaves raw, older leaves wilted or braised.¦Jeunes feuilles crues, feuilles plus âgées juste tombées ou braisées.¦Junge Blätter roh, ältere kurz zusammenfallen lassen oder schmoren.
+Spinach with egg, quiche, creamed spinach.¦Épinards à l'œuf, quiche, épinards à la crème.¦Spinat mit Ei, Quiche, Rahmspinat.
+Fast-growing and bolts in heat. Pick the outer leaves so the heart keeps growing. Flea beetles: keep the soil moist.¦Pousse vite et monte en graine à la chaleur. Cueillez les feuilles extérieures pour que le cœur continue de pousser. Altises : gardez le sol humide.¦Wächst schnell und schießt bei Hitze. Äußere Blätter pflücken, dann wächst das Herz weiter. Erdflöhe: Boden feucht halten.
+Peppery and nutty.¦Poivré, goût de noix.¦Pfeffrig und nussig.
+Raw in salads or on pizza after baking.¦Crue en salade ou sur une pizza après cuisson.¦Roh im Salat oder auf Pizza nach dem Backen.
+Rocket salad with parmesan, pizza with rocket, rocket pesto.¦Salade de roquette au parmesan, pizza à la roquette, pesto de roquette.¦Rucolasalat mit Parmesan, Pizza mit Rucola, Rucolapesto.
+Needs little water: only in long dry spells, about 10 l/m² per week. Better too dry than too wet.¦Demande peu d'eau : seulement en longue période sèche, environ 10 l/m² par semaine. Plutôt trop sec que trop mouillé.¦Braucht wenig Wasser: nur in langen Trockenzeiten, etwa 10 l/m² pro Woche. Lieber zu trocken als zu nass.
+Sow after summer on firm, weed-free soil. Hardy: harvest all winter.¦Semez après l'été dans un sol ferme et désherbé. Rustique : récolte tout l'hiver.¦Nach dem Sommer in festen, unkrautfreien Boden säen. Winterhart: den ganzen Winter ernten.
+Soft and nutty.¦Doux, goût de noisette.¦Zart und nussig.
+Raw in winter salads.¦Crue en salade d'hiver.¦Roh im Wintersalat.
+Lamb's lettuce with bacon and croutons, with pear and nuts.¦Mâche aux lardons et croûtons, mâche aux poires et noix.¦Feldsalat mit Speck und Croûtons, mit Birne und Nüssen.
+Keep picking the outer leaves and it crops for months. Often overwinters in a mild winter.¦Cueillez régulièrement les feuilles extérieures et elle produit pendant des mois. Passe souvent un hiver doux.¦Immer wieder die äußeren Blätter pflücken, dann trägt er monatelang. Übersteht oft einen milden Winter.
+Mild, slightly earthy; juicy stems.¦Doux, légèrement terreux ; côtes juteuses.¦Mild, leicht erdig; saftige Stiele.
+Braise the leaves, fry or gratin the stems.¦Braisez les feuilles, poêlez ou gratinez les côtes.¦Blätter schmoren, Stiele braten oder gratinieren.
+Chard with garlic, chard quiche, stem gratin.¦Blettes à l'ail, quiche aux blettes, gratin de côtes.¦Mangold mit Knoblauch, Mangoldquiche, Stielgratin.
+Frost makes kale sweeter: harvest from the first frost. Protect against cabbage whites with a net.¦Le gel adoucit le chou frisé : récoltez dès les premières gelées. Protégez de la piéride avec un filet.¦Frost macht Grünkohl süßer: ab dem ersten Frost ernten. Mit einem Netz vor Kohlweißlingen schützen.
+Robust and savoury, sweeter after frost.¦Corsé et savoureux, plus doux après le gel.¦Kräftig und herzhaft, nach Frost süßer.
+Boil, braise, fry or bake into crisps.¦Bouilli, braisé, poêlé ou en chips au four.¦Kochen, schmoren, braten oder zu Chips backen.
+Kale stamppot with sausage, kale crisps, soup.¦Purée au chou frisé et saucisse, chips de kale, soupe.¦Grünkohl mit Kartoffeln und Wurst, Grünkohlchips, Suppe.
+Plant firmly and earth up against wind. Pinch out the top in autumn for bigger sprouts. Net against cabbage fly and caterpillars.¦Plantez ferme et buttez contre le vent. Pincez la tête en automne pour de plus gros choux. Filet contre la mouche du chou et les chenilles.¦Fest pflanzen und gegen Wind anhäufeln. Im Herbst die Spitze kappen für größere Röschen. Netz gegen Kohlfliege und Raupen.
+Slightly bitter and nutty, sweeter after frost.¦Légèrement amer, goût de noix, plus doux après le gel.¦Leicht bitter und nussig, nach Frost süßer.
+Boil, roast or pan-fry.¦Bouillis, rôtis ou poêlés.¦Kochen, rösten oder braten.
+Roast sprouts with bacon, sprout stamppot, sprouts with chestnuts.¦Choux de Bruxelles rôtis aux lardons, en purée, aux châtaignes.¦Gerösteter Rosenkohl mit Speck, Rosenkohl-Kartoffelstampf, Rosenkohl mit Maronen.
+Cut the main head before the buds turn yellow; side shoots follow. Insect mesh against caterpillars.¦Coupez la tête principale avant que les boutons jaunissent ; des pousses latérales suivent. Filet anti-insectes contre les chenilles.¦Hauptkopf schneiden, bevor die Knospen gelb werden; Seitentriebe folgen. Insektennetz gegen Raupen.
+Mild, fresh and slightly nutty.¦Doux, frais, léger goût de noix.¦Mild, frisch und leicht nussig.
+Boil briefly, steam, stir-fry or roast.¦Bouilli brièvement, à la vapeur, sauté ou rôti.¦Kurz kochen, dämpfen, im Wok braten oder rösten.
+Broccoli soup, broccoli stir-fry, broccoli bake.¦Soupe de brocoli, brocoli sauté, gratin de brocoli.¦Brokkolisuppe, Brokkoli aus dem Wok, Brokkoliauflauf.
+Never let it dry out, or the curd stays small. Fold leaves over the curd to keep it white.¦Ne laissez jamais sécher, sinon la pomme reste petite. Repliez des feuilles dessus pour la garder blanche.¦Nie austrocknen lassen, sonst bleibt der Kopf klein. Blätter über den Kopf knicken, damit er weiß bleibt.
+Boil, roast, purée or raw.¦Bouilli, rôti, en purée ou cru.¦Kochen, rösten, pürieren oder roh.
+Cauliflower cheese, roast cauliflower, cauliflower rice.¦Gratin de chou-fleur, chou-fleur rôti, semoule de chou-fleur.¦Überbackener Blumenkohl, gerösteter Blumenkohl, Blumenkohlreis.
+Plant deep and firm. Even watering prevents splitting. Net against cabbage fly and cabbage whites.¦Plantez profond et ferme. Un arrosage régulier évite l'éclatement. Filet contre la mouche du chou et la piéride.¦Tief und fest pflanzen. Gleichmäßiges Gießen verhindert Platzen. Netz gegen Kohlfliege und Kohlweißling.
+Fresh, sweetish and crunchy.¦Frais, légèrement sucré et croquant.¦Frisch, leicht süß und knackig.
+Raw as coleslaw, braised, fermented.¦Cru en coleslaw, braisé, fermenté.¦Roh als Krautsalat, geschmort, fermentiert.
+Coleslaw, sauerkraut, braised white cabbage.¦Coleslaw, choucroute, chou blanc braisé.¦Krautsalat, Sauerkraut, geschmorter Weißkohl.
+Harvest at tennis-ball size or it turns woody. Water evenly.¦Récoltez à la taille d'une balle de tennis, sinon il devient ligneux. Arrosez régulièrement.¦In Tennisballgröße ernten, sonst wird er holzig. Gleichmäßig gießen.
+Mild, sweet and crunchy.¦Doux, sucré et croquant.¦Mild, süß und knackig.
+Raw in sticks or salad, boil or braise briefly.¦Cru en bâtonnets ou en salade, bouilli ou braisé brièvement.¦Roh in Stiften oder Salat, kurz kochen oder schmoren.
+Kohlrabi and apple salad, kohlrabi in cream sauce, oven fries.¦Salade chou-rave et pomme, chou-rave à la crème, frites au four.¦Kohlrabi-Apfel-Salat, Kohlrabi in Rahmsoße, Ofenpommes.
+Ready in 4 weeks. Harvesting late makes them pithy and hot. Sow a row every 2 weeks.¦Prêt en 4 semaines. Récolté tard, il devient creux et piquant. Semez une ligne toutes les 2 semaines.¦In 4 Wochen fertig. Spät geerntet werden sie pelzig und scharf. Alle 2 Wochen eine Reihe säen.
+Peppery, fresh and crunchy.¦Poivré, frais et croquant.¦Pfeffrig, frisch und knackig.
+Raw, pickled or briefly roasted.¦Cru, au vinaigre ou brièvement rôti.¦Roh, eingelegt oder kurz geröstet.
+Radishes with butter and salt, radish salad, pickled radish.¦Radis au beurre et au sel, salade de radis, pickles de radis.¦Radieschen mit Butter und Salz, Radieschensalat, eingelegte Radieschen.
+Sow in loose, stone-free soil without fresh manure (or the roots fork). Mesh against carrot fly.¦Semez dans un sol meuble, sans cailloux ni fumier frais (sinon les racines fourchent). Filet contre la mouche de la carotte.¦In lockeren, steinfreien Boden ohne frischen Mist säen (sonst werden sie beinig). Netz gegen die Möhrenfliege.
+Sweet and crunchy.¦Sucré et croquant.¦Süß und knackig.
+Raw, boiled, braised, roasted or in soup.¦Crue, bouillie, braisée, rôtie ou en soupe.¦Roh, gekocht, geschmort, geröstet oder in Suppe.
+Hutspot, carrot soup, honey-roasted carrots.¦Purée de carottes et oignons, soupe de carottes, carottes rôties au miel.¦Möhreneintopf, Möhrensuppe, in Honig geröstete Möhren.
+Each seed is a cluster of seedlings: thin to 1 per spot. Harvest at 5 to 8 cm.¦Chaque graine est un groupe de plantules : gardez-en 1 par emplacement. Récoltez à 5-8 cm.¦Jeder Samen ist ein Knäuel aus Keimlingen: auf 1 pro Stelle vereinzeln. Bei 5 bis 8 cm ernten.
+Sweet and earthy.¦Sucré et terreux.¦Süß und erdig.
+Boil, roast, grate raw or pickle.¦Bouillie, rôtie, râpée crue ou au vinaigre.¦Kochen, rösten, roh raspeln oder einlegen.
+Beetroot and goat's cheese salad, borscht, pickled beetroot.¦Salade de betteraves au chèvre, bortsch, betteraves au vinaigre.¦Rote-Bete-Salat mit Ziegenkäse, Borschtsch, eingelegte Rote Bete.
+Always use fresh seed, old seed germinates poorly. Germinates slowly (3 to 4 weeks). Frost makes it sweeter.¦Utilisez toujours des graines fraîches, les vieilles germent mal. Germe lentement (3 à 4 semaines). Le gel l'adoucit.¦Immer frisches Saatgut nehmen, altes keimt schlecht. Keimt langsam (3 bis 4 Wochen). Frost macht sie süßer.
+Sweet, nutty and spicy.¦Sucré, épicé, goût de noix.¦Süß, nussig und würzig.
+Roast, purée or in soup.¦Rôti, en purée ou en soupe.¦Rösten, pürieren oder in Suppe.
+Parsnip soup, roast parsnip, parsnip mash.¦Soupe de panais, panais rôti, purée de panais.¦Pastinakensuppe, geröstete Pastinaken, Pastinakenpüree.
+Needs light to germinate: don't cover the seed. In summer remove side roots and lower leaves for a smooth root.¦A besoin de lumière pour germer : ne couvrez pas la graine. En été, ôtez les racines latérales et les feuilles du bas pour une boule lisse.¦Lichtkeimer: Samen nicht bedecken. Im Sommer Seitenwurzeln und untere Blätter entfernen, dann wird die Knolle glatt.
+Spicy celery flavour, nutty.¦Goût épicé de céleri, notes de noix.¦Würziger Selleriegeschmack, nussig.
+Boil, purée, roast or grate raw.¦Bouilli, en purée, rôti ou râpé cru.¦Kochen, pürieren, rösten oder roh raspeln.
+Celeriac mash, céleri rémoulade, celeriac soup.¦Purée de céleri, céleri rémoulade, soupe de céleri-rave.¦Selleriepüree, Sellerie-Remoulade, Selleriesuppe.
+Plant in deep holes and earth up for a long white shaft. Insect mesh against leek moth.¦Plantez dans des trous profonds et buttez pour un long fût blanc. Filet anti-insectes contre la teigne du poireau.¦In tiefe Löcher pflanzen und anhäufeln für einen langen weißen Schaft. Insektennetz gegen die Lauchmotte.
+Mild onion flavour, sweetish.¦Goût d'oignon doux, légèrement sucré.¦Milder Zwiebelgeschmack, leicht süß.
+Braise, in soup, gratin or grill.¦Braisé, en soupe, en gratin ou grillé.¦Schmoren, in Suppe, gratinieren oder grillen.
+Leek soup, leek tart, leeks with ham and cheese sauce.¦Soupe aux poireaux, tarte aux poireaux, poireaux au jambon et sauce au fromage.¦Lauchsuppe, Lauchkuchen, Lauch mit Schinken und Käsesoße.
+Plant sets with the tip just showing. Stop watering when the tops fall over; dry them before storing.¦Plantez les bulbilles la pointe juste visible. Arrêtez d'arroser quand les feuilles se couchent ; faites sécher avant de stocker.¦Steckzwiebeln so setzen, dass die Spitze gerade herausschaut. Nicht mehr gießen, wenn das Laub umfällt; vor dem Lagern trocknen.
+Sharp raw, sweet when cooked.¦Piquant cru, doux une fois cuit.¦Roh scharf, gegart süß.
+Raw, fried, stewed, caramelised.¦Cru, poêlé, mijoté, caramélisé.¦Roh, gebraten, geschmort, karamellisiert.
+French onion soup, caramelised onions, onion tart.¦Soupe à l'oignon, oignons caramélisés, tarte à l'oignon.¦Französische Zwiebelsuppe, karamellisierte Zwiebeln, Zwiebelkuchen.
+Plant early, each shallot gives a cluster of 6 to 10. Dry well after harvest.¦Plantez tôt, chaque échalote donne un groupe de 6 à 10. Séchez bien après la récolte.¦Früh setzen, jede Schalotte bildet ein Nest von 6 bis 10. Nach der Ernte gut trocknen.
+Delicate and sweeter than onion.¦Fin et plus doux que l'oignon.¦Fein und süßer als Zwiebel.
+Raw in dressings, gently fried, confit.¦Crue en vinaigrette, doucement poêlée, confite.¦Roh in Dressings, sanft gebraten, confiert.
+Shallot vinaigrette, beurre blanc, confit shallots.¦Vinaigrette à l'échalote, beurre blanc, échalotes confites.¦Schalottenvinaigrette, Beurre blanc, confierte Schalotten.
+Autumn planting gives bigger bulbs: cloves 5 cm deep, tip up. Remove flower stalks in June.¦Planté en automne, il donne de plus gros bulbes : caïeux à 5 cm de profondeur, pointe en haut. Ôtez les tiges florales en juin.¦Herbstpflanzung gibt größere Knollen: Zehen 5 cm tief, Spitze nach oben. Blütenstiele im Juni entfernen.
+Sharp raw, sweet and creamy roasted.¦Piquant cru, doux et crémeux rôti.¦Roh scharf, geröstet süß und cremig.
+Raw, fried, roasted or preserved.¦Cru, poêlé, rôti ou en conserve.¦Roh, gebraten, geröstet oder eingelegt.
+Aioli, roast garlic, pasta aglio e olio.¦Aïoli, ail rôti, pasta aglio e olio.¦Aioli, gerösteter Knoblauch, Pasta aglio e olio.
+Chit first, plant 10 cm deep and earth up when foliage is 15 cm. Check for blight from June.¦Faites d'abord germer, plantez à 10 cm de profondeur et buttez quand le feuillage atteint 15 cm. Surveillez le mildiou dès juin.¦Erst vorkeimen, 10 cm tief legen und anhäufeln, wenn das Laub 15 cm hoch ist. Ab Juni auf Krautfäule achten.
+Mild and full, floury or waxy.¦Doux et plein, farineux ou ferme.¦Mild und voll, mehlig oder festkochend.
+Boil, fry, deep-fry, mash or roast.¦Bouillie, poêlée, frite, en purée ou rôtie.¦Kochen, braten, frittieren, stampfen oder rösten.
+Fries, stamppot, gratin.¦Frites, purée aux légumes, gratin.¦Pommes frites, Kartoffelstampf, Gratin.
+Legume: fixes its own nitrogen, so no fertiliser needed. A little compost is enough.¦Légumineuse : fixe son propre azote, pas besoin d'engrais. Un peu de compost suffit.¦Hülsenfrucht: bindet selbst Stickstoff, braucht also keinen Dünger. Etwas Kompost reicht.
+Give twigs or netting to climb. Pick often and young for sweet peas.¦Donnez des branchages ou un filet pour grimper. Cueillez souvent et jeune pour des pois sucrés.¦Reiser oder ein Netz zum Klettern geben. Oft und jung pflücken, dann sind sie süß.
+Sweet and fresh.¦Sucré et frais.¦Süß und frisch.
+Raw from the pod, briefly boiled, puréed.¦Crus à la cosse, bouillis brièvement, en purée.¦Roh aus der Hülse, kurz gekocht, püriert.
+Pea and mint soup, pea risotto, peas and carrots.¦Soupe de pois à la menthe, risotto aux petits pois, petits pois carottes.¦Erbsen-Minz-Suppe, Erbsenrisotto, Erbsen und Möhren.
+Likes to climb: provide netting or twigs. Pick the pods flat, before the peas swell.¦Aime grimper : prévoyez un filet ou des branchages. Cueillez les cosses plates, avant que les pois gonflent.¦Klettert gern: Netz oder Reiser geben. Hülsen flach pflücken, bevor die Erbsen dick werden.
+Raw, quickly stir-fried or blanched.¦Cru, rapidement sauté ou blanchi.¦Roh, kurz im Wok gebraten oder blanchiert.
+Mangetout stir-fry, mangetout salad, Asian noodles.¦Mangetout sautés, salade de mangetout, nouilles asiatiques.¦Zuckererbsen aus dem Wok, Zuckererbsensalat, asiatische Nudeln.
+Can go in early and copes with cold. Pinch out the tops after the first pods against blackfly.¦Se sème tôt et supporte le froid. Pincez les têtes après les premières gousses contre les pucerons noirs.¦Kann früh hinaus und verträgt Kälte. Nach den ersten Hülsen die Spitzen kappen gegen Schwarze Blattläuse.
+Creamy and nutty, slightly bitter.¦Crémeux, goût de noix, légèrement amer.¦Cremig und nussig, leicht bitter.
+Pod, boil briefly and peel; purée.¦Écossez, faites bouillir brièvement et pelez ; en purée.¦Enthülsen, kurz kochen und häuten; pürieren.
+Broad beans with bacon, broad bean purée, salad with feta.¦Fèves aux lardons, purée de fèves, salade à la feta.¦Dicke Bohnen mit Speck, Bohnenpüree, Salat mit Feta.
+Only sow when the soil is warm (after mid-May) or the beans rot. Pick every few days.¦Semez seulement quand le sol est chaud (après la mi-mai), sinon les haricots pourrissent. Cueillez tous les deux ou trois jours.¦Erst säen, wenn der Boden warm ist (nach Mitte Mai), sonst faulen die Bohnen. Alle paar Tage pflücken.
+Fresh, crunchy and mild.¦Frais, croquant et doux.¦Frisch, knackig und mild.
+Boil briefly, steam, fry or preserve.¦Bouillis brièvement, à la vapeur, poêlés ou en conserve.¦Kurz kochen, dämpfen, braten oder einmachen.
+Green beans with bacon, salade niçoise, beans in tomato sauce.¦Haricots verts aux lardons, salade niçoise, haricots à la sauce tomate.¦Grüne Bohnen mit Speck, Salade niçoise, Bohnen in Tomatensoße.
+Put up sturdy 2.5 m poles. Flowers drop in heat: watering and misting helps.¦Installez de solides tuteurs de 2,5 m. Les fleurs tombent à la chaleur : arroser et brumiser aide.¦Stabile, 2,5 m hohe Stangen aufstellen. Bei Hitze fallen Blüten ab: Gießen und Besprühen hilft.
+Firm with a full bean flavour.¦Ferme, plein goût de haricot.¦Fest, mit vollem Bohnengeschmack.
+Slice and boil, braise or preserve.¦Coupés en tranches et bouillis, braisés ou en conserve.¦In Stücke schneiden und kochen, schmoren oder einmachen.
+Runner beans with potatoes, braised runner beans, pickled beans.¦Haricots à rames aux pommes de terre, haricots braisés, haricots au vinaigre.¦Stangenbohnen mit Kartoffeln, geschmorte Stangenbohnen, eingelegte Bohnen.
+Plant in a block, not a single row, for better wind pollination. Harvest when the silks turn brown.¦Plantez en bloc et non en une seule ligne, pour une meilleure pollinisation par le vent. Récoltez quand les soies brunissent.¦Im Block pflanzen statt in einer Reihe, dann bestäubt der Wind besser. Ernten, wenn die Fäden braun werden.
+Sweet and juicy.¦Sucré et juteux.¦Süß und saftig.
+Boil, grill or roast; best fresh.¦Bouilli, grillé ou rôti ; meilleur bien frais.¦Kochen, grillen oder rösten; ganz frisch am besten.
+Grilled corn on the cob, corn soup, corn salad.¦Épis de maïs grillés, soupe de maïs, salade de maïs.¦Gegrillte Maiskolben, Maissuppe, Maissalat.
+Plant with the crown at soil level. Lay straw under the fruit. Remove runners and renew plants every 3 years.¦Plantez le collet au niveau du sol. Mettez de la paille sous les fruits. Ôtez les stolons et renouvelez les plants tous les 3 ans.¦Mit dem Herz auf Bodenhöhe pflanzen. Stroh unter die Früchte legen. Ausläufer entfernen und die Pflanzen alle 3 Jahre erneuern.
+Sweet, juicy and fragrant.¦Sucré, juteux et parfumé.¦Süß, saftig und duftend.
+Fresh, in desserts, jam or smoothies.¦Fraîche, en dessert, confiture ou smoothie.¦Frisch, in Desserts, Marmelade oder Smoothies.
+Strawberries and cream, strawberry jam, strawberry tart.¦Fraises à la crème, confiture de fraises, tarte aux fraises.¦Erdbeeren mit Sahne, Erdbeermarmelade, Erdbeerkuchen.
+Don't harvest in the first year or after June. Remove flower stalks. The leaves are poisonous.¦Ne récoltez pas la première année ni après juin. Ôtez les tiges florales. Les feuilles sont toxiques.¦Im ersten Jahr und nach Juni nicht ernten. Blütenstiele entfernen. Die Blätter sind giftig.
+Fresh and sour.¦Frais et acide.¦Frisch und sauer.
+Stew with sugar, in pie or compote; do not eat the leaves.¦En compote avec du sucre ou en tarte ; ne mangez pas les feuilles.¦Mit Zucker dünsten, in Kuchen oder Kompott; die Blätter nicht essen.
+Rhubarb compote, rhubarb crumble, rhubarb pie.¦Compote de rhubarbe, crumble à la rhubarbe, tarte à la rhubarbe.¦Rhabarberkompott, Rhabarbercrumble, Rhabarberkuchen.
+Start harvesting in year three and stop after 21 June so the plant can recover. A bed lasts 15 to 20 years.¦Commencez à récolter la troisième année et arrêtez après le 21 juin pour laisser la plante récupérer. Une planche dure 15 à 20 ans.¦Ab dem dritten Jahr ernten und nach dem 21. Juni aufhören, damit sich die Pflanze erholt. Ein Beet hält 15 bis 20 Jahre.
+Delicate, sweetish and slightly bitter.¦Fin, légèrement sucré et un peu amer.¦Fein, leicht süß und leicht bitter.
+Peel (white), boil, steam or grill.¦Pelée (blanche), bouillie, à la vapeur ou grillée.¦Schälen (weißer), kochen, dämpfen oder grillen.
+Flemish-style asparagus, asparagus soup, grilled green asparagus.¦Asperges à la flamande, soupe d'asperges, asperges vertes grillées.¦Spargel auf flämische Art, Spargelsuppe, gegrillter grüner Spargel.
+Frost-tender: outdoors after mid-May. Pinch above a leaf pair so it branches. Remove flowers.¦Sensible au gel : dehors après la mi-mai. Pincez au-dessus d'une paire de feuilles pour qu'il se ramifie. Ôtez les fleurs.¦Frostempfindlich: nach Mitte Mai nach draußen. Über einem Blattpaar abknipsen, damit es sich verzweigt. Blüten entfernen.
+Sweet, spicy, hint of anise.¦Doux, épicé, pointe d'anis.¦Süß, würzig, ein Hauch Anis.
+Add fresh at the end, pesto.¦Ajoutez frais en fin de cuisson, pesto.¦Am Ende frisch zugeben, Pesto.
+Pesto, caprese, pizza margherita.¦Pesto, caprese, pizza margherita.¦Pesto, Caprese, Pizza Margherita.
+Germinates very slowly (up to 4 weeks): soak seed overnight. Biennial; it flowers in year two.¦Germe très lentement (jusqu'à 4 semaines) : faites tremper les graines une nuit. Bisannuel ; fleurit la deuxième année.¦Keimt sehr langsam (bis zu 4 Wochen): Samen über Nacht einweichen. Zweijährig; blüht im zweiten Jahr.
+Fresh and green.¦Frais et vert.¦Frisch und grün.
+Freshly chopped, in sauces and marinades.¦Fraîchement haché, dans les sauces et marinades.¦Frisch gehackt, in Soßen und Marinaden.
+Tabbouleh, gremolata, parsley sauce.¦Taboulé, gremolata, sauce au persil.¦Taboulé, Gremolata, Petersiliensoße.
+Cut often to keep it bushy. Divide the clump every 3 years. The flowers are edible.¦Coupez souvent pour qu'elle reste touffue. Divisez la touffe tous les 3 ans. Les fleurs se mangent.¦Oft schneiden, dann bleibt er buschig. Den Horst alle 3 Jahre teilen. Die Blüten sind essbar.
+Snip fresh, do not cook.¦Ciselée fraîche, ne pas cuire.¦Frisch schneiden, nicht kochen.
+Scrambled eggs with chives, herb quark, potato salad.¦Œufs brouillés à la ciboulette, fromage blanc aux herbes, salade de pommes de terre.¦Rührei mit Schnittlauch, Kräuterquark, Kartoffelsalat.
+Hates transplanting: sow in place. Sow every 3 weeks for fresh leaves. Not next to fennel (cross-pollination).¦Déteste être repiqué : semez en place. Semez toutes les 3 semaines pour des feuilles fraîches. Pas à côté du fenouil (hybridation).¦Mag kein Umpflanzen: direkt an Ort und Stelle säen. Alle 3 Wochen säen für frisches Grün. Nicht neben Fenchel (Kreuzung).
+Fresh and anise-like.¦Frais, note anisée.¦Frisch und anisartig.
+Fresh with fish and sauces, seeds for pickling.¦Frais avec le poisson et les sauces, graines pour les conserves au vinaigre.¦Frisch zu Fisch und Soßen, Samen zum Einlegen.
+Gravlax, cucumber salad, pickled gherkins.¦Gravlax, salade de concombre, cornichons au vinaigre.¦Graved Lachs, Gurkensalat, eingelegte Gurken.
+Bolts quickly in heat: sow in partial shade, little and often. Let a few plants set seed.¦Monte vite en graine à la chaleur : semez à mi-ombre, peu et souvent. Laissez quelques plantes monter en graine.¦Schießt bei Hitze schnell: im Halbschatten säen, wenig und oft. Ein paar Pflanzen Samen bilden lassen.
+Fresh and citrusy (some taste soap).¦Frais et citronné (certains y trouvent un goût de savon).¦Frisch und zitronig (manche schmecken Seife).
+Fresh at the end, seeds ground as a spice.¦Fraîche en fin de cuisson, graines moulues comme épice.¦Frisch am Ende, Samen gemahlen als Gewürz.
+Guacamole, Thai curry, salsa.¦Guacamole, curry thaï, salsa.¦Guacamole, Thai-Curry, Salsa.
+Likes poor, dry soil. Trim lightly after flowering, not into old wood.¦Aime un sol pauvre et sec. Taillez légèrement après la floraison, pas dans le vieux bois.¦Mag mageren, trockenen Boden. Nach der Blüte leicht schneiden, nicht ins alte Holz.
+Savoury and warm.¦Aromatique et chaud.¦Würzig und warm.
+Stew and roast with it.¦Faites-le mijoter ou rôtir avec le plat.¦Mitschmoren und mitrösten.
+Stews, roast vegetables, thyme potatoes.¦Ragoûts, légumes rôtis, pommes de terre au thym.¦Schmorgerichte, Ofengemüse, Thymiankartoffeln.
+Train up a net. Pick small daily for pickling. Very frost-tender.¦Faites grimper sur un filet. Cueillez petit, chaque jour, pour les conserves. Très sensible au gel.¦An einem Netz hochleiten. Klein und täglich pflücken zum Einlegen. Sehr frostempfindlich.
+Fresh and crunchy.¦Frais et croquant.¦Frisch und knackig.
+Mainly pickled in vinegar or brine.¦Surtout au vinaigre ou en saumure.¦Vor allem in Essig oder Salzlake eingelegt.
+Pickled gherkins, piccalilli, with pâté.¦Cornichons au vinaigre, piccalilli, avec du pâté.¦Eingelegte Gurken, Piccalilli, zu Pastete.
+Really only under glass. Pinch out after 4 to 5 leaves and keep 3 to 4 fruits per plant.¦Vraiment sous abri seulement. Pincez après 4 à 5 feuilles et gardez 3 à 4 fruits par plante.¦Eigentlich nur unter Glas. Nach 4 bis 5 Blättern kappen und 3 bis 4 Früchte pro Pflanze lassen.
+Fresh, in salads or with ham.¦Frais, en salade ou avec du jambon.¦Frisch, im Salat oder mit Schinken.
+Melon with ham, fruit salad, melon sorbet.¦Melon au jambon, salade de fruits, sorbet au melon.¦Melone mit Schinken, Obstsalat, Melonensorbet.
+Grows wide and sprawling. Harvest when the husks are dry and papery; fruits often drop on their own.¦Devient large et étalé. Récoltez quand les enveloppes sont sèches comme du papier ; les fruits tombent souvent seuls.¦Wächst breit und ausladend. Ernten, wenn die Hüllen trocken und papierartig sind; Früchte fallen oft von selbst.
+Sweet-sour and tropical.¦Aigre-doux et tropical.¦Süßsauer und tropisch.
+Fresh, in desserts or jam.¦Frais, en dessert ou en confiture.¦Frisch, in Desserts oder Marmelade.
+Cape gooseberry jam, dipped in chocolate, in fruit salad.¦Confiture de physalis, enrobé de chocolat, en salade de fruits.¦Physalismarmelade, in Schokolade getaucht, im Obstsalat.
+Only when it is warm. Cut above the lowest leaves and it regrows.¦Seulement quand il fait chaud. Coupez au-dessus des feuilles du bas et il repousse.¦Nur, wenn es warm ist. Über den untersten Blättern schneiden, dann wächst er nach.
+Fresh, slightly sour and salty.¦Frais, légèrement acide et salé.¦Frisch, leicht säuerlich und salzig.
+Raw in salads or briefly braised.¦Cru en salade ou brièvement braisé.¦Roh im Salat oder kurz geschmort.
+Purslane with bacon and potatoes, Greek salad, stir-fry.¦Pourpier aux lardons et pommes de terre, salade grecque, sauté.¦Portulak mit Speck und Kartoffeln, griechischer Salat, aus dem Wok.
+Only germinates cool (below 12°C): sow after summer. Hardy, also in a cold frame.¦Ne germe qu'au frais (sous 12 °C) : semez après l'été. Rustique, aussi sous châssis froid.¦Keimt nur kühl (unter 12 °C): nach dem Sommer säen. Winterhart, auch im Frühbeet.
+Mild and fresh.¦Doux et frais.¦Mild und frisch.
+Raw in winter salads or briefly wilted.¦Cru en salade d'hiver ou juste tombé.¦Roh im Wintersalat oder kurz zusammengefallen.
+Winter purslane with bacon, salad, stamppot.¦Pourpier d'hiver aux lardons, en salade, en purée.¦Winterportulak mit Speck, Salat, Kartoffelstampf.
+Fast-growing; harvest young for tender turnips. Flea beetles: keep soil moist or use mesh.¦Pousse vite ; récoltez jeune pour des navets tendres. Altises : gardez le sol humide ou mettez un filet.¦Wächst schnell; jung ernten, dann sind die Rüben zart. Erdflöhe: Boden feucht halten oder Netz verwenden.
+Mild and slightly peppery.¦Doux et légèrement poivré.¦Mild und leicht pfeffrig.
+Boil, braise, roast or in soup.¦Bouilli, braisé, rôti ou en soupe.¦Kochen, schmoren, rösten oder in Suppe.
+Buttered turnips, turnip stamppot, vegetable soup.¦Navets au beurre, purée de navets, soupe de légumes.¦Rübchen in Butter, Rübenstampf, Gemüsesuppe.
+Needs deep, loose soil. Leave until winter and lift carefully: the roots snap easily.¦Demande un sol profond et meuble. Laissez jusqu'à l'hiver et arrachez avec soin : les racines cassent facilement.¦Braucht tiefen, lockeren Boden. Bis zum Winter stehen lassen und vorsichtig ernten: Die Wurzeln brechen leicht.
+Delicate, nutty, a bit like asparagus.¦Fin, goût de noix, un peu comme l'asperge.¦Fein, nussig, ein wenig wie Spargel.
+Peel (wear gloves), boil, fry or in sauce.¦Pelez (avec des gants), faites bouillir, poêlez ou servez en sauce.¦Schälen (mit Handschuhen), kochen, braten oder in Soße.
+Salsify in white sauce, fried salsify, gratin.¦Salsifis à la béchamel, salsifis poêlés, gratin.¦Schwarzwurzeln in weißer Soße, gebratene Schwarzwurzeln, Gratin.
+Needs light to germinate. Keep moist. Wrap or earth up the stalks for pale, tender stems.¦A besoin de lumière pour germer. Gardez humide. Emballez ou buttez les côtes pour qu'elles soient pâles et tendres.¦Lichtkeimer. Feucht halten. Stangen einwickeln oder anhäufeln, dann bleiben sie hell und zart.
+Fresh, crunchy and savoury.¦Frais, croquant et savoureux.¦Frisch, knackig und würzig.
+Raw, in soup, braised or as a sauce base.¦Cru, en soupe, braisé ou comme base de sauce.¦Roh, in Suppe, geschmort oder als Soßenbasis.
+Waldorf salad, celery soup, bolognese.¦Salade Waldorf, soupe de céleri, bolognaise.¦Waldorfsalat, Selleriesuppe, Bolognese.
+Keep cutting the outer stems. Strong flavour, a few plants are enough.¦Coupez régulièrement les tiges extérieures. Goût fort, quelques plantes suffisent.¦Immer wieder die äußeren Stiele schneiden. Kräftiger Geschmack, wenige Pflanzen genügen.
+Strong celery flavour.¦Goût prononcé de céleri.¦Kräftiger Selleriegeschmack.
+Cook a little in soups and stews.¦Un peu à cuire dans les soupes et ragoûts.¦In Suppen und Eintöpfen etwas mitkochen.
+Vegetable soup, stew, stock.¦Soupe de légumes, ragoût, bouillon.¦Gemüsesuppe, Eintopf, Brühe.
+Ready in a week, also on the windowsill on damp kitchen paper.¦Prêt en une semaine, aussi sur le rebord de la fenêtre sur du papier absorbant humide.¦In einer Woche fertig, auch auf der Fensterbank auf feuchtem Küchenpapier.
+Peppery and fresh.¦Poivré et frais.¦Pfeffrig und frisch.
+Snip raw over dishes.¦Coupez-le cru sur les plats.¦Roh über Gerichte schneiden.
+Egg salad with cress, on bread, in soup.¦Salade d'œufs au cresson, sur du pain, en soupe.¦Eiersalat mit Kresse, auf Brot, in Suppe.
+Not in the garden: grow as sprouts in a jar, 1 to 2 tablespoons of seed per jar.¦Pas au jardin : à faire germer dans un bocal, 1 à 2 cuillères à soupe de graines par bocal.¦Nicht im Garten: als Sprossen im Glas ziehen, 1 bis 2 Esslöffel Samen pro Glas.
+As sprouts: rinse twice a day in a sprouting jar and eat after 5 to 7 days. Keep everything clean.¦En germes : rincez deux fois par jour dans un germoir et mangez après 5 à 7 jours. Gardez tout propre.¦Als Sprossen: zweimal täglich im Keimglas spülen und nach 5 bis 7 Tagen essen. Alles sauber halten.
+Fresh, mild and nutty.¦Frais, doux, goût de noix.¦Frisch, mild und nussig.
+Raw as sprouts.¦Cru, en germes.¦Roh als Sprossen.
+On sandwiches, in salads, in wraps.¦Sur des sandwichs, en salade, dans des wraps.¦Auf Sandwiches, im Salat, in Wraps.
+Sow after the longest day (June-July) or it bolts. Earth up for a white bulb.¦Semez après le jour le plus long (juin-juillet), sinon il monte en graine. Buttez pour un bulbe blanc.¦Nach dem längsten Tag säen (Juni-Juli), sonst schießt er. Anhäufeln für eine weiße Knolle.
+Sweet and anise-like.¦Doux et anisé.¦Süß und anisartig.
+Raw thinly shaved, roasted, braised or grilled.¦Cru en fines lamelles, rôti, braisé ou grillé.¦Roh fein gehobelt, geröstet, geschmort oder gegrillt.
+Fennel and orange salad, fennel gratin, fish with fennel.¦Salade fenouil et orange, gratin de fenouil, poisson au fenouil.¦Fenchel-Orangen-Salat, Fenchelgratin, Fisch mit Fenchel.
+Lift the roots in November and force them in the dark for the chicons.¦Arrachez les racines en novembre et forcez-les dans le noir pour obtenir les chicons.¦Wurzeln im November ausgraben und im Dunkeln treiben, dann wachsen die Sprosse.
+Raw, braised or gratinated.¦Crue, braisée ou gratinée.¦Roh, geschmort oder gratiniert.
+Chicory with ham and cheese sauce, chicory salad, braised chicory.¦Endives au jambon et sauce au fromage, salade d'endives, endives braisées.¦Chicorée mit Schinken und Käsesoße, Chicoréesalat, geschmorter Chicorée.
+Long season: plant firmly and give enough space. Net against cabbage fly and caterpillars.¦Longue saison : plantez ferme et donnez assez d'espace. Filet contre la mouche du chou et les chenilles.¦Lange Saison: fest pflanzen und genug Platz geben. Netz gegen Kohlfliege und Raupen.
+Sweetish and firm.¦Légèrement sucré et ferme.¦Leicht süß und fest.
+Braise with apple, raw as salad.¦Braisé aux pommes, cru en salade.¦Mit Apfel schmoren, roh als Salat.
+Red cabbage with apples, red cabbage slaw, stew.¦Chou rouge aux pommes, salade de chou rouge, ragoût.¦Apfelrotkohl, Rotkohlsalat, Schmorgericht.
+Hardy, and frost makes it sweeter. Net against caterpillars.¦Rustique, et le gel l'adoucit. Filet contre les chenilles.¦Winterhart, und Frost macht ihn süßer. Netz gegen Raupen.
+Mild and sweetish, tender leaves.¦Doux, légèrement sucré, feuilles tendres.¦Mild und leicht süß, zarte Blätter.
+Braise briefly, blanch or stuff.¦Braisé brièvement, blanchi ou farci.¦Kurz schmoren, blanchieren oder füllen.
+Savoy cabbage with sausage, cabbage rolls, stamppot.¦Chou de Milan à la saucisse, chou farci, purée au chou.¦Wirsing mit Wurst, Kohlrouladen, Wirsing-Kartoffelstampf.
+Sow after mid-June or it bolts. Never let it dry out. Mesh against flea beetles.¦Semez après la mi-juin, sinon il monte en graine. Ne laissez jamais sécher. Filet contre les altises.¦Nach Mitte Juni säen, sonst schießt er. Nie austrocknen lassen. Netz gegen Erdflöhe.
+Mild, fresh and juicy.¦Doux, frais et juteux.¦Mild, frisch und saftig.
+Raw, stir-fried or fermented.¦Cru, sauté ou fermenté.¦Roh, aus dem Wok oder fermentiert.
+Kimchi, stir-fry, Chinese cabbage salad.¦Kimchi, sauté, salade de chou chinois.¦Kimchi, Wokgericht, Chinakohlsalat.
+Long season. Keep weed-free. Stop watering when the tops fall over.¦Longue saison. Gardez désherbé. Arrêtez d'arroser quand les feuilles se couchent.¦Lange Saison. Unkrautfrei halten. Nicht mehr gießen, wenn das Laub umfällt.
+Onion soup, onion rings, onion tart.¦Soupe à l'oignon, rondelles d'oignon frites, tarte à l'oignon.¦Zwiebelsuppe, Zwiebelringe, Zwiebelkuchen.
+Sow a row every 3 weeks. Harvest at pencil thickness.¦Semez une ligne toutes les 3 semaines. Récoltez à l'épaisseur d'un crayon.¦Alle 3 Wochen eine Reihe säen. In Bleistiftdicke ernten.
+Fresh, mild onion flavour.¦Goût d'oignon frais et doux.¦Frischer, milder Zwiebelgeschmack.
+Raw in rings, quickly stir-fried or grilled.¦Cru en rondelles, sauté rapidement ou grillé.¦Roh in Ringen, kurz im Wok oder gegrillt.
+Stir-fry, Asian noodles, grilled spring onions.¦Sauté, nouilles asiatiques, oignons nouveaux grillés.¦Wokgericht, asiatische Nudeln, gegrillte Frühlingszwiebeln.
+Likes cool conditions and partial shade. Bolts quickly in summer: sow little and often.¦Aime la fraîcheur et la mi-ombre. Monte vite en graine en été : semez peu et souvent.¦Mag es kühl und halbschattig. Schießt im Sommer schnell: wenig und oft säen.
+Delicate anise-parsley flavour.¦Goût fin d'anis et de persil.¦Feiner Geschmack nach Anis und Petersilie.
+Fresh at the end, do not cook.¦Frais en fin de cuisson, ne pas cuire.¦Frisch am Ende zugeben, nicht kochen.
+Chervil soup, chervil omelette, with fish.¦Soupe au cerfeuil, omelette au cerfeuil, avec du poisson.¦Kerbelsuppe, Kerbelomelett, zu Fisch.
+Needs light to germinate. Likes dry and sunny; cut back after flowering.¦A besoin de lumière pour germer. Aime le sec et le soleil ; rabattez après la floraison.¦Lichtkeimer. Mag es trocken und sonnig; nach der Blüte zurückschneiden.
+Fresh or dried, cooked with the dish.¦Frais ou séché, cuit avec le plat.¦Frisch oder getrocknet, mitkochen.
+Pizza, tomato sauce, Greek salad.¦Pizza, sauce tomate, salade grecque.¦Pizza, Tomatensoße, griechischer Salat.
+Prune back in spring to just above old wood. Wet winters are worse than frost.¦Taillez au printemps juste au-dessus du vieux bois. Un hiver humide est pire que le gel.¦Im Frühjahr bis knapp über das alte Holz zurückschneiden. Nasse Winter sind schlimmer als Frost.
+Savoury and slightly bitter.¦Aromatique et légèrement amer.¦Würzig und leicht bitter.
+Fry in butter, cook with stews.¦Poêlée au beurre, mijotée dans les ragoûts.¦In Butter braten, in Schmorgerichten mitgaren.
+Saltimbocca, pasta with sage butter, stuffed chicken.¦Saltimbocca, pâtes au beurre de sauge, poulet farci.¦Saltimbocca, Pasta mit Salbeibutter, gefülltes Huhn.
+Well-drained soil, wet feet in winter are fatal. Cover in harsh winters or bring the pot in.¦Sol bien drainé, l'humidité stagnante en hiver est fatale. Couvrez par grand froid ou rentrez le pot.¦Durchlässiger Boden, Staunässe im Winter ist tödlich. In strengen Wintern abdecken oder den Topf hereinholen.
+Strong and resinous.¦Fort et résineux.¦Kräftig und harzig.
+Roast and grill with it, remove sprigs later.¦Faites-le rôtir ou griller avec le plat, retirez les brins ensuite.¦Mitrösten und mitgrillen, Zweige danach entfernen.
+Rosemary potatoes, roast lamb, focaccia.¦Pommes de terre au romarin, agneau rôti, focaccia.¦Rosmarinkartoffeln, Lammbraten, Focaccia.
+Spreads wildly: plant in a pot or a bottomless bucket sunk in the ground. Cut often.¦S'étend beaucoup : plantez en pot ou dans un seau sans fond enterré. Coupez souvent.¦Wuchert stark: in einen Topf oder einen eingegrabenen Eimer ohne Boden pflanzen. Oft schneiden.
+Fresh and cool.¦Frais et vif.¦Frisch und kühl.
+Fresh in tea, salads and desserts.¦Fraîche en tisane, salade et dessert.¦Frisch in Tee, Salaten und Desserts.
+Mint tea, tabbouleh, pea and mint soup.¦Thé à la menthe, taboulé, soupe de pois à la menthe.¦Minztee, Taboulé, Erbsen-Minz-Suppe.
+Broadcast or sow in rows 15 cm apart; no thinning.¦Semez à la volée ou en lignes espacées de 15 cm ; pas d'éclaircissage.¦Breitwürfig oder in Reihen mit 15 cm Abstand säen; kein Vereinzeln.
+No feeding: this plant feeds the soil.¦Pas d'engrais : cette plante nourrit le sol.¦Nicht düngen: Diese Pflanze nährt den Boden.
+Green manure: mow before it sets seed and dig in. No cabbages after it (same family, clubroot).¦Engrais vert : fauchez avant la montée en graines et enfouissez. Pas de choux ensuite (même famille, hernie du chou).¦Gründüngung: vor der Samenbildung mähen und einarbeiten. Danach keinen Kohl (gleiche Familie, Kohlhernie).
+Green manure: not meant for the kitchen.¦Engrais vert : pas destiné à la cuisine.¦Gründüngung: nicht für die Küche gedacht.
+Young leaves are peppery and edible, but mainly grow it for the soil.¦Les jeunes feuilles sont poivrées et comestibles, mais cultivez-la surtout pour le sol.¦Junge Blätter sind pfeffrig und essbar, aber bau ihn vor allem für den Boden an.
+None; dig it in for better soil.¦Aucun ; enfouissez-la pour un meilleur sol.¦Keine; für besseren Boden einarbeiten.
+Bee-friendly green manure. Mow before seeding; it dies in frost and becomes mulch.¦Engrais vert mellifère. Fauchez avant la montée en graines ; elle meurt au gel et devient un paillis.¦Bienenfreundliche Gründüngung. Vor der Samenbildung mähen; sie erfriert und wird zu Mulch.
+Green manure: not edible.¦Engrais vert : non comestible.¦Gründüngung: nicht essbar.
+Not for the kitchen; the flowers are a feast for bees.¦Pas pour la cuisine ; les fleurs sont un festin pour les abeilles.¦Nicht für die Küche; die Blüten sind ein Fest für Bienen.
+None.¦Aucun.¦Keine.
+Becomes a large perennial up to 2 m. One plant is enough for a family.¦Devient une grande vivace jusqu'à 2 m. Une plante suffit pour une famille.¦Wird eine große Staude bis 2 m. Eine Pflanze reicht für eine Familie.
+Strong celery-stock flavour.¦Goût prononcé de bouillon de céleri.¦Kräftiger Geschmack nach Selleriebrühe.
+Use sparingly in soups and stews.¦À utiliser avec parcimonie dans les soupes et ragoûts.¦Sparsam in Suppen und Eintöpfen verwenden.
+Vegetable soup, stock, potato salad.¦Soupe de légumes, bouillon, salade de pommes de terre.¦Gemüsesuppe, Brühe, Kartoffelsalat.
+Choose French tarragon (from cuttings, best flavour). Cut back in autumn and mulch in winter.¦Choisissez l'estragon français (par bouture, le meilleur goût). Rabattez en automne et paillez en hiver.¦Französischen Estragon wählen (aus Stecklingen, bester Geschmack). Im Herbst zurückschneiden und im Winter mulchen.
+Delicate anise flavour, sweetish.¦Goût fin d'anis, légèrement sucré.¦Feiner Anisgeschmack, leicht süß.
+Fresh in sauces and with chicken, fish and egg.¦Frais en sauce et avec poulet, poisson et œuf.¦Frisch in Soßen und zu Huhn, Fisch und Ei.
+Béarnaise sauce, tarragon chicken, tarragon vinegar.¦Sauce béarnaise, poulet à l'estragon, vinaigre à l'estragon.¦Sauce béarnaise, Estragonhuhn, Estragonessig.
+Self-seeds easily: cut back after flowering. Also fine in partial shade.¦Se ressème facilement : rabattez après la floraison. Pousse bien aussi à mi-ombre.¦Sät sich leicht selbst aus: nach der Blüte zurückschneiden. Gedeiht auch im Halbschatten.
+Fresh lemon flavour.¦Goût frais de citron.¦Frischer Zitronengeschmack.
+Fresh in tea, desserts and salads.¦Fraîche en tisane, dessert et salade.¦Frisch in Tee, Desserts und Salaten.
+Lemon balm tea, fruit salad, lemonade.¦Tisane de mélisse, salade de fruits, limonade.¦Melissentee, Obstsalat, Limonade.
+Needs light to germinate. Plant between beans: said to deter aphids.¦A besoin de lumière pour germer. Plantez entre les haricots : elle éloignerait les pucerons.¦Lichtkeimer. Zwischen Bohnen pflanzen: soll Blattläuse fernhalten.
+Spicy and peppery.¦Épicé et poivré.¦Würzig und pfeffrig.
+Cook with beans.¦Cuisez-la avec les haricots.¦Mit Bohnen mitkochen.
+Green beans with savory, bean soup, stew.¦Haricots verts à la sarriette, soupe de haricots, ragoût.¦Grüne Bohnen mit Bohnenkraut, Bohnensuppe, Eintopf.
+Needs light to germinate and is frost-tender: outdoors after mid-May.¦A besoin de lumière pour germer et craint le gel : dehors après la mi-mai.¦Lichtkeimer und frostempfindlich: nach Mitte Mai nach draußen.
+Sweet and savoury, milder than oregano.¦Doux et aromatique, moins fort que l'origan.¦Süß und würzig, milder als Oregano.
+Fresh or dried, add at the end.¦Frais ou séché, à ajouter en fin de cuisson.¦Frisch oder getrocknet, am Ende zugeben.
+Meatballs, pea soup, tomato sauce.¦Boulettes de viande, soupe aux pois, sauce tomate.¦Fleischklößchen, Erbsensuppe, Tomatensoße.
+Not hardy in severe frost: keep in a pot and overwinter frost-free. Little water in winter.¦Ne résiste pas aux fortes gelées : gardez en pot et hivernez hors gel. Peu d'eau en hiver.¦Bei strengem Frost nicht winterhart: im Topf halten und frostfrei überwintern. Im Winter wenig gießen.
+Simmer leaves in stews and stock, then remove.¦Laissez mijoter les feuilles dans les ragoûts et bouillons, puis retirez-les.¦Blätter in Schmorgerichten und Brühe mitkochen, dann herausnehmen.
+Beef stew, stock, rice pudding.¦Bœuf mijoté, bouillon, riz au lait.¦Rindergulasch, Brühe, Milchreis.
+Perennial: remove flower stalks for more leaves. Pick young leaves, they are the most tender.¦Vivace : ôtez les tiges florales pour plus de feuilles. Cueillez les jeunes feuilles, ce sont les plus tendres.¦Mehrjährig: Blütenstiele entfernen für mehr Blätter. Junge Blätter pflücken, sie sind am zartesten.
+Fresh and sour, lemony.¦Frais et acide, citronné.¦Frisch und sauer, zitronig.
+Raw in salads, wilted into soup or sauce.¦Crue en salade, fondue dans une soupe ou une sauce.¦Roh im Salat, in Suppe oder Soße zusammengefallen.
+Sorrel soup, sorrel sauce with fish, salad.¦Soupe à l'oseille, sauce à l'oseille avec du poisson, salade.¦Sauerampfersuppe, Sauerampfersoße zu Fisch, Salat.
+A bee magnet that self-seeds. Dislikes transplanting: sow in place.¦Un aimant à abeilles qui se ressème seul. N'aime pas être repiquée : semez en place.¦Ein Bienenmagnet, der sich selbst aussät. Mag kein Umpflanzen: direkt an Ort und Stelle säen.
+Fresh, cucumber-like.¦Frais, rappelle le concombre.¦Frisch, gurkenartig.
+Young leaves and flowers raw.¦Jeunes feuilles et fleurs crues.¦Junge Blätter und Blüten roh.
+Flowers in salad, in ice cubes, in lemonade.¦Fleurs en salade, dans des glaçons, dans une limonade.¦Blüten im Salat, in Eiswürfeln, in Limonade.
+Poor soil gives more flowers, rich soil more leaves. Lures blackfly away from other plants.¦Un sol pauvre donne plus de fleurs, un sol riche plus de feuilles. Détourne les pucerons noirs des autres plantes.¦Magerer Boden gibt mehr Blüten, reicher Boden mehr Blätter. Lockt Schwarze Blattläuse von anderen Pflanzen weg.
+Peppery, like watercress.¦Poivré, comme le cresson de fontaine.¦Pfeffrig, wie Brunnenkresse.
+Leaves and flowers raw, pickle buds like capers.¦Feuilles et fleurs crues, boutons au vinaigre comme des câpres.¦Blätter und Blüten roh, Knospen wie Kapern einlegen.
+Flower salad, 'capers', herb butter.¦Salade fleurie, « câpres », beurre aux herbes.¦Blütensalat, „Kapern“, Kräuterbutter.
+Needs light to germinate: just press seed in. Pick flowers on a sunny day and dry them.¦A besoin de lumière pour germer : appuyez simplement la graine. Cueillez les fleurs un jour ensoleillé et faites-les sécher.¦Lichtkeimer: Samen nur andrücken. Blüten an einem sonnigen Tag pflücken und trocknen.
+Soft, honey-like.¦Doux, rappelle le miel.¦Sanft, honigartig.
+Dry the flowers for tea.¦Faites sécher les fleurs pour la tisane.¦Blüten für Tee trocknen.
+Chamomile tea, chamomile ice cream, syrup.¦Tisane de camomille, glace à la camomille, sirop.¦Kamillentee, Kamilleneis, Sirup.
+Tropical plant: grow in a pot and overwinter indoors at 10°C or more.¦Plante tropicale : cultivez en pot et hivernez à l'intérieur à 10 °C ou plus.¦Tropische Pflanze: im Topf ziehen und drinnen bei mindestens 10 °C überwintern.
+Fresh citrus flavour.¦Goût frais d'agrumes.¦Frischer Zitrusgeschmack.
+Bruise and simmer, or slice finely.¦Écrasez et laissez infuser, ou émincez finement.¦Anquetschen und mitkochen oder fein schneiden.
+Tom yum, Thai curry, lemongrass tea.¦Tom yam, curry thaï, thé à la citronnelle.¦Tom Yum, Thai-Curry, Zitronengrastee.
+Prune after flowering and in spring, never into bare wood. Limy, dry soil.¦Taillez après la floraison et au printemps, jamais dans le bois nu. Sol calcaire et sec.¦Nach der Blüte und im Frühjahr schneiden, nie ins kahle Holz. Kalkhaltiger, trockener Boden.
+Floral and slightly bitter.¦Floral et légèrement amer.¦Blumig und leicht bitter.
+Sparingly: flowers in desserts, syrup or tea.¦Avec parcimonie : fleurs en dessert, sirop ou tisane.¦Sparsam: Blüten in Desserts, Sirup oder Tee.
+Lavender syrup, lavender biscuits, herbes de Provence.¦Sirop de lavande, sablés à la lavande, herbes de Provence.¦Lavendelsirup, Lavendelkekse, Kräuter der Provence.
+Perennial; cut often. Remove spent flowers or it self-seeds everywhere.¦Vivace ; coupez souvent. Ôtez les fleurs fanées, sinon elle se ressème partout.¦Mehrjährig; oft schneiden. Verblühtes entfernen, sonst sät er sich überall aus.
+Mild garlic flavour.¦Goût d'ail doux.¦Milder Knoblauchgeschmack.
+Snip fresh, quick stir-fry.¦Ciselée fraîche, sautée rapidement.¦Frisch schneiden, kurz im Wok braten.
+Dumplings, scrambled eggs, noodles.¦Raviolis chinois, œufs brouillés, nouilles.¦Teigtaschen, Rührei, Nudeln.
+Not hardy: overwinter indoors in a pot. Pick leaves before flowering, when they are sweetest.¦Pas rustique : hivernez à l'intérieur en pot. Cueillez les feuilles avant la floraison, c'est là qu'elles sont les plus sucrées.¦Nicht winterhart: drinnen im Topf überwintern. Blätter vor der Blüte pflücken, dann sind sie am süßesten.
+Very sweet with a slight liquorice aftertaste.¦Très sucré, avec un léger arrière-goût de réglisse.¦Sehr süß mit leichtem Lakritz-Nachgeschmack.
+Fresh or dried leaves as a sweetener.¦Feuilles fraîches ou séchées pour sucrer.¦Frische oder getrocknete Blätter zum Süßen.
+Tea, lemonade, desserts.¦Thé, limonade, desserts.¦Tee, Limonade, Desserts.
+Flowers for long if you deadhead. Self-seeds and attracts beneficial insects.¦Fleurit longtemps si vous ôtez les fleurs fanées. Se ressème et attire les insectes utiles.¦Blüht lange, wenn du Verblühtes abzupfst. Sät sich selbst aus und lockt Nützlinge an.
+Slightly spicy and bitter.¦Légèrement épicé et amer.¦Leicht würzig und bitter.
+Petals raw for colour and garnish.¦Pétales crus pour la couleur et la décoration.¦Blütenblätter roh für Farbe und Garnitur.
+Flower salad, herb butter, calendula rice.¦Salade fleurie, beurre aux herbes, riz au souci.¦Blütensalat, Kräuterbutter, Ringelblumenreis.
+Perennial for a warm spot. Cover with straw or leaves in winter against frost.¦Vivace pour un endroit chaud. Couvrez de paille ou de feuilles en hiver contre le gel.¦Mehrjährig für einen warmen Platz. Im Winter mit Stroh oder Laub vor Frost schützen.
+Delicate, nutty and slightly bitter.¦Fin, goût de noix et légèrement amer.¦Fein, nussig und leicht bitter.
+Boil or steam and eat leaf by leaf; fry the hearts.¦Bouilli ou à la vapeur, à manger feuille par feuille ; cœurs à poêler.¦Kochen oder dämpfen und Blatt für Blatt essen; die Herzen braten.
+Artichoke with vinaigrette, stuffed artichoke, artichoke dip.¦Artichaut à la vinaigrette, artichaut farci, tartinade d'artichaut.¦Artischocke mit Vinaigrette, gefüllte Artischocke, Artischockendip.
+Spreads and grows up to 3 m: give it its own corner. Leave tubers in the ground and dig as needed.¦S'étend et atteint 3 m : donnez-lui son propre coin. Laissez les tubercules en terre et arrachez selon vos besoins.¦Breitet sich aus und wird bis 3 m hoch: gib ihm eine eigene Ecke. Knollen im Boden lassen und nach Bedarf ausgraben.
+Sweet and nutty, like artichoke.¦Sucré, goût de noix, comme l'artichaut.¦Süß und nussig, wie Artischocke.
+Boil, roast, purée or shave raw.¦Bouilli, rôti, en purée ou cru en copeaux.¦Kochen, rösten, pürieren oder roh hobeln.
+Jerusalem artichoke soup, roasted, crisps.¦Soupe de topinambours, topinambours rôtis, chips.¦Topinambursuppe, geröstet, Chips.
+Trickier than cauliflower: even water and feeding or it won't form a head.¦Plus délicat que le chou-fleur : eau et engrais réguliers, sinon pas de pomme.¦Anspruchsvoller als Blumenkohl: gleichmäßig gießen und düngen, sonst bildet er keinen Kopf.
+Mild and nutty, finer than cauliflower.¦Doux, goût de noix, plus fin que le chou-fleur.¦Mild und nussig, feiner als Blumenkohl.
+Boil briefly, steam or roast.¦Bouilli brièvement, à la vapeur ou rôti.¦Kurz kochen, dämpfen oder rösten.
+Roast romanesco, pasta with romanesco, gratin.¦Romanesco rôti, pâtes au romanesco, gratin.¦Gerösteter Romanesco, Pasta mit Romanesco, Gratin.
+Bolts with long days: sow in spring or after summer. Mesh against flea beetles.¦Monte en graine avec les jours longs : semez au printemps ou après l'été. Filet contre les altises.¦Schießt bei langen Tagen: im Frühjahr oder nach dem Sommer säen. Netz gegen Erdflöhe.
+Mild, juicy and fresh.¦Doux, juteux et frais.¦Mild, saftig und frisch.
+Stir-fry quickly, steam or grill.¦Sauté rapidement, à la vapeur ou grillé.¦Kurz im Wok braten, dämpfen oder grillen.
+Pak choi with oyster sauce, noodle soup, stir-fry.¦Pak choï à la sauce d'huître, soupe de nouilles, sauté.¦Pak Choi mit Austernsoße, Nudelsuppe, Wokgericht.
+Quick, tender cabbage. Net against cabbage fly and caterpillars.¦Chou rapide et tendre. Filet contre la mouche du chou et les chenilles.¦Schneller, zarter Kohl. Netz gegen Kohlfliege und Raupen.
+Sweet and tender.¦Sucré et tendre.¦Süß und zart.
+Raw, quickly stir-fried or braised.¦Cru, sauté rapidement ou braisé.¦Roh, kurz im Wok oder geschmort.
+Pointed cabbage with bacon, coleslaw, stir-fry.¦Chou pointu aux lardons, coleslaw, sauté.¦Spitzkohl mit Speck, Krautsalat, Wokgericht.
+Pick the lower leaves and it grows on like a little palm tree. Hardy.¦Cueillez les feuilles du bas et il continue de pousser comme un petit palmier. Rustique.¦Untere Blätter pflücken, dann wächst er wie eine kleine Palme weiter. Winterhart.
+Deep, savoury and slightly sweet.¦Profond, savoureux et légèrement sucré.¦Tief, herzhaft und leicht süß.
+Braise, in soup or as crisps.¦Braisé, en soupe ou en chips.¦Schmoren, in Suppe oder als Chips.
+Ribollita, pasta with cavolo nero, minestrone.¦Ribollita, pâtes au chou noir, minestrone.¦Ribollita, Pasta mit Schwarzkohl, Minestrone.
+Cut after 6 weeks. Broadcast or sow in rows.¦Coupez après 6 semaines. Semez à la volée ou en lignes.¦Nach 6 Wochen schneiden. Breitwürfig oder in Reihen säen.
+Fresh and slightly peppery.¦Frais et légèrement poivré.¦Frisch und leicht pfeffrig.
+Raw and finely chopped, or briefly braised.¦Crues finement hachées, ou brièvement braisées.¦Roh und fein gehackt oder kurz geschmort.
+Turnip greens stamppot, salad, soup.¦Purée aux fanes de navet, salade, soupe.¦Stielmus mit Kartoffeln, Salat, Suppe.
+Copes with heat and bolts less than butterhead. Tie together for a pale heart.¦Supporte la chaleur et monte moins vite que la laitue beurre. Liez-la pour un cœur pâle.¦Verträgt Hitze und schießt weniger als Kopfsalat. Für ein helles Herz zusammenbinden.
+Crunchy and fresh, slightly sweet.¦Croquant et frais, légèrement sucré.¦Knackig und frisch, leicht süß.
+Raw, or grilled lengthwise.¦Crue, ou grillée coupée en deux.¦Roh oder längs halbiert gegrillt.
+Caesar salad, grilled cos lettuce, wraps.¦Salade César, romaine grillée, wraps.¦Caesar Salad, gegrillter Römersalat, Wraps.
+Sow in late summer for the best roots. Deep, loose soil.¦Semez en fin d'été pour les plus belles racines. Sol profond et meuble.¦Im Spätsommer säen für die besten Wurzeln. Tiefer, lockerer Boden.
+Mildly peppery and juicy.¦Légèrement poivré et juteux.¦Mild pfeffrig und saftig.
+Grated raw, pickled or braised.¦Râpé cru, au vinaigre ou braisé.¦Roh geraspelt, eingelegt oder geschmort.
+Pickled daikon, salad, miso soup.¦Pickles de daïkon, salade, soupe miso.¦Eingelegter Daikon, Salat, Misosuppe.
+Long season; leave until winter. Hardy.¦Longue saison ; laissez jusqu'à l'hiver. Rustique.¦Lange Saison; bis zum Winter stehen lassen. Winterhart.
+Sweet, with a parsley-celery flavour.¦Sucré, goût de persil et de céleri.¦Süß, mit Petersilien-Sellerie-Geschmack.
+Boil, roast, purée or in soup.¦Bouilli, rôti, en purée ou en soupe.¦Kochen, rösten, pürieren oder in Suppe.
+Parsley root soup, roast roots, mash.¦Soupe de persil tubéreux, racines rôties, purée.¦Petersilienwurzelsuppe, geröstete Wurzeln, Püree.
+Climbs: give twigs or netting. Let the pods dry on the plant for dried peas.¦Grimpe : donnez des branchages ou un filet. Laissez sécher les cosses sur la plante pour des pois secs.¦Klettert: Reiser oder Netz geben. Für Trockenerbsen die Hülsen an der Pflanze trocknen lassen.
+Full, floury and nutty.¦Plein, farineux, goût de noix.¦Voll, mehlig und nussig.
+Dry, soak and simmer long.¦Séchez, faites tremper et mijoter longtemps.¦Trocknen, einweichen und lange köcheln.
+Marrowfat peas with bacon and pickles, soup, stew.¦Pois gris aux lardons et cornichons, soupe, ragoût.¦Kapuzinererbsen mit Speck und Essiggurken, Suppe, Eintopf.
+Only under glass or in a very warm summer. Put fruit on a board and water less as they ripen.¦Seulement sous abri ou par un été très chaud. Posez les fruits sur une planchette et arrosez moins quand ils mûrissent.¦Nur unter Glas oder in einem sehr warmen Sommer. Früchte auf ein Brett legen und bei der Reife weniger gießen.
+Very juicy, sweet and refreshing.¦Très juteux, sucré et rafraîchissant.¦Sehr saftig, süß und erfrischend.
+Fresh, in salads or as juice.¦Fraîche, en salade ou en jus.¦Frisch, im Salat oder als Saft.
+Watermelon with feta and mint, sorbet, smoothie.¦Pastèque à la feta et à la menthe, sorbet, smoothie.¦Wassermelone mit Feta und Minze, Sorbet, Smoothie.
+Cut and come again. Bolts with long days.¦Coupez, elle repousse. Monte en graine avec les jours longs.¦Schneiden und nachwachsen lassen. Schießt bei langen Tagen.
+Mildly peppery and fresh.¦Légèrement poivré et frais.¦Mild pfeffrig und frisch.
+Raw in salads or briefly wilted.¦Cru en salade ou juste tombé.¦Roh im Salat oder kurz zusammengefallen.
+Mixed salad, noodle soup, stir-fry.¦Salade composée, soupe de nouilles, sauté.¦Gemischter Salat, Nudelsuppe, Wokgericht.
+Spreads strongly: plant in a bucket or fenced corner. Harvest in winter.¦S'étend fortement : plantez dans un seau ou un coin délimité. Récoltez en hiver.¦Wuchert stark: in einen Eimer oder eine abgegrenzte Ecke pflanzen. Im Winter ernten.
+Very hot and pungent.¦Très fort et piquant.¦Sehr scharf und beißend.
+Grated raw, just before serving.¦Râpé cru, juste avant de servir.¦Roh gerieben, kurz vor dem Servieren.
+Horseradish sauce with roast beef, with smoked fish, in mayo.¦Sauce au raifort avec du rosbif, avec du poisson fumé, dans une mayonnaise.¦Meerrettichsoße zu Roastbeef, zu Räucherfisch, in Mayonnaise.
+Only forms tubers in autumn (short days): harvest after the first frost when the tops die back.¦Ne forme des tubercules qu'en automne (jours courts) : récoltez après les premières gelées, quand le feuillage meurt.¦Bildet erst im Herbst Knollen (kurze Tage): nach dem ersten Frost ernten, wenn das Laub abstirbt.
+Fresh and slightly sour, sweeter after sun-drying.¦Frais et légèrement acide, plus sucré après séchage au soleil.¦Frisch und leicht säuerlich, nach dem Trocknen in der Sonne süßer.
+Raw, boiled, roasted or fried.¦Cru, bouilli, rôti ou poêlé.¦Roh, gekocht, geröstet oder gebraten.
+Roast oca, salad, fried oca.¦Oca rôti, en salade, poêlé.¦Gerösteter Oca, Salat, gebratener Oca.
+Sow in summer; turns deep red after cold nights.¦Semez en été ; devient rouge foncé après des nuits froides.¦Im Sommer säen; wird nach kalten Nächten tiefrot.
+Bitter and crunchy.¦Amer et croquant.¦Bitter und knackig.
+Raw in salads, grilled or in risotto.¦Cru en salade, grillé ou en risotto.¦Roh im Salat, gegrillt oder im Risotto.
+Radicchio risotto, grilled radicchio, salad with pear.¦Risotto au radicchio, radicchio grillé, salade à la poire.¦Radicchio-Risotto, gegrillter Radicchio, Salat mit Birne.
+Does not bolt in heat, a good summer substitute for spinach. Keep picking the tips.¦Ne monte pas en graine à la chaleur, un bon remplaçant de l'épinard en été. Cueillez régulièrement les pointes.¦Schießt nicht bei Hitze, ein guter Sommerersatz für Spinat. Immer wieder die Spitzen pflücken.
+Mild, like spinach.¦Doux, comme l'épinard.¦Mild, wie Spinat.
+Blanch or braise briefly.¦Blanchi ou braisé brièvement.¦Kurz blanchieren oder schmoren.
+Like spinach, in quiche, soup.¦Comme l'épinard, en quiche, en soupe.¦Wie Spinat, in Quiche, Suppe.
+Like ordinary onion sets. Dry well after harvest; keeps a little less long.¦Comme les bulbilles d'oignon ordinaires. Séchez bien après la récolte ; se garde un peu moins longtemps.¦Wie gewöhnliche Steckzwiebeln. Nach der Ernte gut trocknen; hält sich etwas kürzer.
+Sweeter and milder than yellow onion.¦Plus sucré et plus doux que l'oignon jaune.¦Süßer und milder als gelbe Zwiebel.
+Raw in salads, pickled or roasted.¦Cru en salade, au vinaigre ou rôti.¦Roh im Salat, eingelegt oder geröstet.
+Pickled red onions, salsa, roast onions.¦Pickles d'oignons rouges, salsa, oignons rôtis.¦Eingelegte rote Zwiebeln, Salsa, geröstete Zwiebeln.
+Perennial, evergreen. Cut off flowers for tender leaves.¦Vivace, persistante. Coupez les fleurs pour des feuilles tendres.¦Mehrjährig, wintergrün. Blüten abschneiden für zarte Blätter.
+Fresh cucumber flavour.¦Goût frais de concombre.¦Frischer Gurkengeschmack.
+Young leaves raw.¦Jeunes feuilles crues.¦Junge Blätter roh.
+Salad, herb butter, green sauce.¦Salade, beurre aux herbes, sauce verte.¦Salat, Kräuterbutter, Grüne Soße.
+Bee plant for dry, sunny spots. Prune back in spring.¦Plante à abeilles pour un endroit sec et ensoleillé. Rabattez au printemps.¦Bienenpflanze für trockene, sonnige Plätze. Im Frühjahr zurückschneiden.
+Spicy, minty and slightly bitter.¦Épicé, mentholé et légèrement amer.¦Würzig, minzig und leicht bitter.
+Sparingly, fresh or dried.¦Avec parcimonie, frais ou séché.¦Sparsam, frisch oder getrocknet.
+Pulse stews, tea, with rich dishes.¦Plats de légumineuses, tisane, avec des plats riches.¦Eintöpfe mit Hülsenfrüchten, Tee, zu deftigen Gerichten.
+Needs constantly wet soil: in a tub of water or at a pond's edge.¦Demande un sol toujours mouillé : dans un bac d'eau ou au bord d'une mare.¦Braucht ständig nassen Boden: in einer Wanne mit Wasser oder am Teichrand.
+Peppery and pungent.¦Poivré et piquant.¦Pfeffrig und scharf.
+Raw or in soup.¦Cru ou en soupe.¦Roh oder in Suppe.
+Watercress soup, salad, on sandwiches.¦Soupe au cresson, salade, en sandwich.¦Brunnenkressesuppe, Salat, auf Sandwiches.
+Needs light and warmth to germinate. Pinch tips for a bushy plant.¦A besoin de lumière et de chaleur pour germer. Pincez les pointes pour une plante touffue.¦Braucht Licht und Wärme zum Keimen. Spitzen abknipsen, dann wird die Pflanze buschig.
+Fresh, minty and anise-like.¦Frais, mentholé et anisé.¦Frisch, minzig und anisartig.
+Fresh with sushi, salads and tempura.¦Frais avec sushi, salades et tempura.¦Frisch zu Sushi, Salaten und Tempura.
+Sushi, shiso leaf tempura, salad.¦Sushi, tempura de feuilles de shiso, salade.¦Sushi, Shisoblatt-Tempura, Salat.
+Not hardy: overwinter frost-free in a pot. Loses its leaves in winter.¦Pas rustique : hivernez hors gel en pot. Perd ses feuilles en hiver.¦Nicht winterhart: frostfrei im Topf überwintern. Verliert im Winter die Blätter.
+Intense lemon flavour.¦Goût intense de citron.¦Intensiver Zitronengeschmack.
+Fresh or dried for tea and desserts.¦Fraîche ou séchée pour tisanes et desserts.¦Frisch oder getrocknet für Tee und Desserts.
+Verbena tea, panna cotta, syrup.¦Tisane de verveine, panna cotta, sirop.¦Verbenentee, Panna cotta, Sirup.
+Ornamental with a curry scent. Dry, poor soil and a trim after flowering.¦Plante ornementale à l'odeur de curry. Sol sec et pauvre, taille après la floraison.¦Zierpflanze mit Curryduft. Trockener, magerer Boden und Schnitt nach der Blüte.
+Curry scent, but bitter: not really edible.¦Odeur de curry, mais amer : pas vraiment comestible.¦Curryduft, aber bitter: nicht wirklich zum Essen.
+At most simmer a sprig and remove it.¦Tout au plus, laissez infuser un brin et retirez-le.¦Höchstens einen Zweig mitkochen und wieder herausnehmen.
+Rice or soup with a sprig for aroma.¦Riz ou soupe avec un brin pour l'arôme.¦Reis oder Suppe mit einem Zweig fürs Aroma.
+Likes moist partial shade under trees. Seed needs a cold spell; planting bulbs is faster.¦Aime la mi-ombre humide sous les arbres. Les graines ont besoin d'une période de froid ; planter des bulbes va plus vite.¦Mag feuchten Halbschatten unter Bäumen. Samen brauchen eine Kälteperiode; Zwiebeln zu pflanzen geht schneller.
+Garlicky, fresh and mild.¦Goût d'ail, frais et doux.¦Knoblauchartig, frisch und mild.
+Fresh, do not cook long.¦Frais, ne pas cuire longtemps.¦Frisch, nicht lange kochen.
+Wild garlic pesto, wild garlic soup, herb butter.¦Pesto à l'ail des ours, soupe à l'ail des ours, beurre aux herbes.¦Bärlauchpesto, Bärlauchsuppe, Kräuterbutter.
+Keep the soil evenly moist: about 20 l/m² per week in dry spells, especially while the head forms. Water in the morning at the base, not into the head.¦Gardez le sol uniformément humide : environ 20 l/m² par semaine en période sèche, surtout quand la pomme se forme. Arrosez le matin au pied, pas dans la pomme.¦Boden gleichmäßig feucht halten: etwa 20 l/m² pro Woche in Trockenzeiten, vor allem während der Kopfbildung. Morgens am Fuß gießen, nicht in den Kopf.
+Takes longer than butterhead lettuce and dislikes heat: sow in time so heads do not form in the hottest weeks. Brown leaf edges often come from uneven watering. Harvest once the head feels firm and protect young plants from slugs.¦Demande plus de temps que la laitue beurre et n'aime pas la chaleur : semez à temps pour que les pommes ne se forment pas pendant les semaines les plus chaudes. Les bords bruns viennent souvent d'un arrosage irrégulier. Récoltez quand la pomme est ferme et protégez les jeunes plants des limaces.¦Braucht länger als Kopfsalat und mag keine Hitze: rechtzeitig säen, damit sich die Köpfe nicht in den heißesten Wochen bilden. Braune Blattränder kommen oft von ungleichmäßigem Gießen. Ernten, wenn sich der Kopf fest anfühlt, und Jungpflanzen vor Schnecken schützen.
+Very crisp, fresh and mild.¦Très croquant, frais et doux.¦Sehr knackig, frisch und mild.
+Raw and cold: shredded, in wedges or as leaves to fill.¦Crue et froide : émincée, en quartiers ou en feuilles à garnir.¦Roh und kalt: in Streifen, in Spalten oder als Blätter zum Füllen.
+Prawn cocktail, wedge salad with blue cheese, burger with iceberg lettuce.¦Cocktail de crevettes, quartiers d'iceberg au bleu, burger à la laitue iceberg.¦Krabbencocktail, Eisbergspalten mit Blauschimmelkäse, Burger mit Eisbergsalat.
+Sow 1 cm deep, indoors from May or outdoors from June. Plant out or thin to 30 cm in the row, 35 cm between rows. Not too close, or the heart rots more easily.¦Semez à 1 cm de profondeur, à l'intérieur dès mai ou dehors dès juin. Repiquez ou éclaircissez à 30 cm sur la ligne, 35 cm entre les lignes. Pas trop serré, sinon le cœur pourrit plus vite.¦1 cm tief säen, drinnen ab Mai oder draußen ab Juni. Auf 30 cm in der Reihe auspflanzen oder vereinzeln, 35 cm zwischen den Reihen. Nicht zu eng, sonst fault das Herz leichter.
+Do not sow too early: cold on young plants, drought or heat makes frisée bolt. For a yellow, tender heart, cover the dry head with a plate for about 2 weeks or tie it up loosely. Watch out for slugs and rot.¦Ne semez pas trop tôt : le froid sur les jeunes plants, la sécheresse ou la chaleur font monter la frisée en graine. Pour un cœur jaune et tendre, couvrez la tête bien sèche d'une assiette pendant environ 2 semaines ou liez-la légèrement. Attention aux limaces et à la pourriture.¦Nicht zu früh säen: Kälte bei Jungpflanzen, Trockenheit oder Hitze lässt Frisée schießen. Für ein gelbes, zartes Herz den trockenen Kopf etwa 2 Wochen mit einem Teller abdecken oder locker zusammenbinden. Auf Schnecken und Fäulnis achten.
+Slightly bitter and fresh; the yellow heart is the mildest.¦Légèrement amer et frais ; le cœur jaune est le plus doux.¦Leicht bitter und frisch; das gelbe Herz ist am mildesten.
+Raw in salads, also good with a warm dressing.¦Crue en salade, bonne aussi avec une vinaigrette tiède.¦Roh im Salat, auch gut mit warmem Dressing.
+Salade lyonnaise with bacon and poached egg, salad with goat's cheese and walnut, frisée with apple.¦Salade lyonnaise aux lardons et œuf poché, salade au chèvre et aux noix, frisée aux pommes.¦Salade lyonnaise mit Speck und pochiertem Ei, Salat mit Ziegenkäse und Walnuss, Frisée mit Apfel.
+Tomato 'Moneymaker'¦Tomate 'Moneymaker'¦Tomate 'Moneymaker'
+round truss tomato, a classic¦tomate ronde en grappe, un classique¦runde Strauchtomate, ein Klassiker
+Water regularly and evenly at the base, preferably in the morning. Never over the leaves: that invites blight.¦Arrosez régulièrement et uniformément au pied, de préférence le matin. Jamais sur les feuilles : cela attire le mildiou.¦Regelmäßig und gleichmäßig am Fuß gießen, am besten morgens. Nie über die Blätter: das fördert Braunfäule.
+Dig compost or well-rotted manure into the soil at planting. From the first fruits, feed tomato fertiliser (rich in potassium) every 2 weeks.¦Incorporez du compost ou du fumier bien décomposé à la plantation. Dès les premiers fruits, donnez un engrais pour tomates (riche en potassium) toutes les 2 semaines.¦Beim Auspflanzen Kompost oder gut verrotteten Mist einarbeiten. Ab den ersten Früchten alle 2 Wochen Tomatendünger (kaliumreich) geben.
+{pinch} Reliable outdoors and under glass, but prone to blight: give it a roof outdoors. Pinch out the top at the end of August so the last trusses still ripen.¦{pinch} Fiable dehors comme sous abri, mais sensible au mildiou : donnez-lui un toit dehors. Pincez la tête fin août pour que les dernières grappes mûrissent.¦{pinch} Zuverlässig draußen und unter Glas, aber anfällig für Braunfäule: draußen ein Dach geben. Ende August die Spitze kappen, damit die letzten Trauben noch reifen.
+Mild, fresh-sweet and juicy; a true all-rounder.¦Doux, frais et sucré, juteux ; une vraie tomate à tout faire.¦Mild, frisch-süß und saftig; ein echter Alleskönner.
+Raw, grilled, stewed or made into soup and sauce.¦Crue, grillée, mijotée ou en soupe et en sauce.¦Roh, gegrillt, geschmort oder als Suppe und Soße.
+Tomato and mozzarella, tomato soup with meatballs, tomato stuffed with shrimp.¦Tomate mozzarella, soupe de tomates aux boulettes, tomate aux crevettes.¦Tomate-Mozzarella, Tomatensuppe mit Klößchen, mit Krabben gefüllte Tomate.
+Tomato 'Marmande'¦Tomate 'Marmande'¦Tomate 'Marmande'
+ribbed beefsteak tomato¦grosse tomate côtelée¦gerippte Fleischtomate
+Semi-determinate: only remove the lower side shoots and keep 4 to 5 trusses. Support the heavy trusses. Uneven watering makes the fruit split.¦Semi-déterminée : ôtez seulement les gourmands du bas et gardez 4 à 5 grappes. Soutenez les grappes lourdes. Un arrosage irrégulier fait éclater les fruits.¦Halbhoch: nur die unteren Seitentriebe entfernen und 4 bis 5 Trauben lassen. Schwere Trauben stützen. Ungleichmäßiges Gießen lässt die Früchte platzen.
+Full and savoury, firm flesh with few seeds.¦Plein et savoureux, chair ferme et peu de graines.¦Voll und herzhaft, festes Fleisch mit wenigen Kernen.
+Sliced raw, stuffed and baked, or in sauce.¦Crue en tranches, farcie au four ou en sauce.¦Roh in Scheiben, gefüllt und gebacken oder in Soße.
+Tomates farcies, Provençal tomatoes, panzanella.¦Tomates farcies, tomates à la provençale, panzanella.¦Gefüllte Tomaten, provenzalische Tomaten, Panzanella.
+Tomato 'Oxheart' (Coeur de Boeuf)¦Tomate 'Cœur de bœuf'¦Tomate 'Ochsenherz'
+large heart-shaped beefsteak¦grosse tomate en forme de cœur¦große herzförmige Fleischtomate
+{pinch} Best in a greenhouse or against a warm wall. Keep at most 5 trusses and thin big trusses to 3 or 4 fruits.¦{pinch} Idéale en serre ou contre un mur chaud. Gardez au plus 5 grappes et éclaircissez les grosses grappes à 3 ou 4 fruits.¦{pinch} Am besten im Gewächshaus oder an einer warmen Wand. Höchstens 5 Trauben lassen und große Trauben auf 3 oder 4 Früchte ausdünnen.
+Sweet and mellow, meaty with hardly any acidity or juice.¦Sucré et doux, charnu, presque sans acidité ni jus.¦Süß und sanft, fleischig, kaum Säure oder Saft.
+Mostly raw in thick slices; also good for a quick sauce.¦Surtout crue en tranches épaisses ; bonne aussi pour une sauce rapide.¦Meist roh in dicken Scheiben; auch gut für eine schnelle Soße.
+Tomato carpaccio, caprese, bruschetta.¦Carpaccio de tomate, caprese, bruschetta.¦Tomatencarpaccio, Caprese, Bruschetta.
+Tomato 'Gardener's Delight'¦Tomate 'Gardener's Delight'¦Tomate 'Gardener's Delight'
+sweet cherry tomato¦tomate cerise sucrée¦süße Kirschtomate
+{pinch} Very productive and good outdoors too. Pick often to keep it cropping. Fruits can split after heavy rain.¦{pinch} Très productive, bonne aussi dehors. Cueillez souvent pour prolonger la récolte. Les fruits peuvent éclater après de fortes pluies.¦{pinch} Sehr ertragreich und auch draußen gut. Oft pflücken, dann trägt sie weiter. Nach starkem Regen können die Früchte platzen.
+Very sweet with a fresh tang, intense flavour.¦Très sucré avec une pointe fraîche, goût intense.¦Sehr süß mit frischer Note, intensiver Geschmack.
+Raw as a snack, in salads, or briefly roasted.¦Crue à grignoter, en salade, ou brièvement rôtie.¦Roh als Snack, im Salat oder kurz geröstet.
+Pasta with roasted cherry tomatoes, Greek salad, tomato tart.¦Pâtes aux tomates cerises rôties, salade grecque, tarte à la tomate.¦Pasta mit gerösteten Kirschtomaten, griechischer Salat, Tomatentarte.
+Tomato 'Sweet Million' F1¦Tomate 'Sweet Million' F1¦Tomate 'Sweet Million' F1
+cherry tomato with long trusses¦tomate cerise à longues grappes¦Kirschtomate mit langen Trauben
+{pinch} F1 hybrid: saving your own seed does not pay off. Grows very tall, use a cane of 2 metres or more.¦{pinch} Hybride F1 : garder ses propres graines n'a pas d'intérêt. Devient très haute, prenez un tuteur de 2 mètres ou plus.¦{pinch} F1-Hybride: eigenes Saatgut lohnt sich nicht. Wird sehr hoch, einen Stab von mindestens 2 Metern nehmen.
+Sweet and fresh with a crisp skin.¦Sucré et frais, peau croquante.¦Süß und frisch mit knackiger Haut.
+Raw as a snack or in salads, roasted or confit.¦Crue à grignoter ou en salade, rôtie ou confite.¦Roh als Snack oder im Salat, geröstet oder confiert.
+Cherry tomato confit, couscous salad, tomato focaccia.¦Tomates cerises confites, salade de couscous, focaccia à la tomate.¦Kirschtomatenconfit, Couscoussalat, Tomatenfocaccia.
+Tomato 'Roma'¦Tomate 'Roma'¦Tomate 'Roma'
+plum tomato for sauce¦tomate allongée pour la sauce¦Eiertomate für Soße
+Bush type: no pinching out, just a short cane and straw under the plant. Prone to blossom end rot: water evenly and add some lime.¦Port buissonnant : ne pas tailler, juste un petit tuteur et de la paille sous la plante. Sensible au cul noir : arrosez régulièrement et ajoutez un peu de chaux.¦Buschtomate: nicht ausgeizen, nur ein kurzer Stab und Stroh unter der Pflanze. Anfällig für Blütenendfäule: gleichmäßig gießen und etwas Kalk geben.
+Mild and meaty, little juice and few seeds.¦Doux et charnu, peu de jus et peu de graines.¦Mild und fleischig, wenig Saft und wenige Kerne.
+Ideal for cooking down, drying or puréeing.¦Idéale à réduire, à sécher ou en purée.¦Ideal zum Einkochen, Trocknen oder Pürieren.
+Tomato sauce, passata, sun-dried tomatoes in oil.¦Sauce tomate, passata, tomates séchées à l'huile.¦Tomatensoße, Passata, getrocknete Tomaten in Öl.
+Tomato 'San Marzano'¦Tomate 'San Marzano'¦Tomate 'San Marzano'
+long plum tomato, the Italian sauce classic¦longue tomate allongée, le classique italien pour la sauce¦lange Eiertomate, der italienische Soßenklassiker
+{pinch} Needs plenty of warmth, ideally a greenhouse or sheltered sunny spot. Prone to blossom end rot: water evenly.¦{pinch} Demande beaucoup de chaleur, idéalement une serre ou un endroit abrité et ensoleillé. Sensible au cul noir : arrosez régulièrement.¦{pinch} Braucht viel Wärme, am besten Gewächshaus oder ein geschützter, sonniger Platz. Anfällig für Blütenendfäule: gleichmäßig gießen.
+Sweet and deep, low in acid, meaty.¦Sucré et profond, peu acide, charnu.¦Süß und tief, wenig Säure, fleischig.
+The sauce tomato: cook down, preserve or roast.¦La tomate à sauce : à réduire, mettre en conserve ou rôtir.¦Die Soßentomate: einkochen, einmachen oder rösten.
+Pizza margherita, spaghetti al pomodoro, shakshuka.¦Pizza margherita, spaghetti al pomodoro, shakshuka.¦Pizza Margherita, Spaghetti al pomodoro, Shakshuka.
+Tomato 'Black Krim'¦Tomate 'Noire de Crimée'¦Tomate 'Schwarze Krim'
+dark red beefsteak, heirloom¦grosse tomate rouge foncé, variété ancienne¦dunkelrote Fleischtomate, alte Sorte
+{pinch} Heat-loving heirloom, best under glass. Fruits split easily: pick while the shoulders are still greenish-brown.¦{pinch} Variété ancienne qui aime la chaleur, idéale sous abri. Les fruits éclatent facilement : cueillez quand le haut est encore brun-vert.¦{pinch} Wärmeliebende alte Sorte, am besten unter Glas. Früchte platzen leicht: pflücken, solange die Schultern noch grünbraun sind.
+Rich, slightly salty and smoky.¦Riche, légèrement salé et fumé.¦Reich, leicht salzig und rauchig.
+Raw in slices, or briefly grilled.¦Crue en tranches, ou brièvement grillée.¦Roh in Scheiben oder kurz gegrillt.
+Tomato salad with red onion, BLT sandwich, gazpacho.¦Salade de tomates à l'oignon rouge, sandwich BLT, gaspacho.¦Tomatensalat mit roter Zwiebel, BLT-Sandwich, Gazpacho.
+Tomato 'Brandywine'¦Tomate 'Brandywine'¦Tomate 'Brandywine'
+pink beefsteak with top flavour¦grosse tomate rose au goût exceptionnel¦rosa Fleischtomate mit Spitzengeschmack
+{pinch} Long season and potato-leaved: sow early and give it a greenhouse. Keep 4 to 5 trusses and support the heavy fruit.¦{pinch} Longue saison et feuilles de pomme de terre : semez tôt et mettez-la en serre. Gardez 4 à 5 grappes et soutenez les fruits lourds.¦{pinch} Lange Saison und kartoffelblättrig: früh säen und ins Gewächshaus setzen. 4 bis 5 Trauben lassen und die schweren Früchte stützen.
+Very aromatic, sweet with a fine acid balance; one of the tastiest.¦Très aromatique, sucré avec une belle acidité ; l'une des meilleures.¦Sehr aromatisch, süß mit feiner Säure; eine der leckersten.
+Mainly raw, on bread or in salads; a shame to cook long.¦Surtout crue, sur du pain ou en salade ; dommage de la cuire longtemps.¦Vor allem roh, auf Brot oder im Salat; zu schade zum langen Kochen.
+Tomato sandwich with mayo, caprese, tomato tartare.¦Sandwich tomate mayonnaise, caprese, tartare de tomate.¦Tomatensandwich mit Mayo, Caprese, Tomatentatar.
+Tomato 'Green Zebra'¦Tomate 'Green Zebra'¦Tomate 'Green Zebra'
+green and yellow striped tomato¦tomate rayée vert et jaune¦grün-gelb gestreifte Tomate
+{pinch} Ripe when the green fruit turns yellowish and feels soft. Fresh, tangy flavour.¦{pinch} Mûre quand le fruit vert devient jaunâtre et souple. Goût frais et acidulé.¦{pinch} Reif, wenn die grüne Frucht gelblich wird und sich weich anfühlt. Frischer, säuerlicher Geschmack.
+Fresh and tangy, lemony.¦Frais et acidulé, citronné.¦Frisch und säuerlich, zitronig.
+Raw in salads and salsas; pretty in a colourful dish.¦Crue en salade et salsa ; jolie dans un plat coloré.¦Roh in Salaten und Salsas; hübsch in einem bunten Gericht.
+Green salsa, mixed tomato salad, fried green tomatoes.¦Salsa verte, salade de tomates mélangées, tomates vertes frites.¦Grüne Salsa, bunter Tomatensalat, gebratene grüne Tomaten.
+Tomato 'Tigerella'¦Tomate 'Tigerella'¦Tomate 'Tigerella'
+red and yellow striped tomato¦tomate rayée rouge et jaune¦rot-gelb gestreifte Tomate
+{pinch} Early and fairly cold tolerant, so a good choice outdoors too.¦{pinch} Précoce et assez résistante au froid, donc aussi un bon choix dehors.¦{pinch} Früh und recht kältetolerant, also auch draußen eine gute Wahl.
+Fresh and lively, sweet-sour.¦Frais et vif, aigre-doux.¦Frisch und lebhaft, süßsauer.
+Raw in salads and on a platter; also good roasted.¦Crue en salade et sur un plateau ; bonne aussi rôtie.¦Roh im Salat und auf einer Platte; auch geröstet gut.
+Tomato salad with basil, bruschetta, tomato quiche.¦Salade de tomates au basilic, bruschetta, quiche à la tomate.¦Tomatensalat mit Basilikum, Bruschetta, Tomatenquiche.
+Tomato 'Ailsa Craig'¦Tomate 'Ailsa Craig'¦Tomate 'Ailsa Craig'
+medium round tomato, old Scottish variety¦tomate ronde moyenne, ancienne variété écossaise¦mittelgroße runde Tomate, alte schottische Sorte
+{pinch} Tasty old variety that ripens well outdoors. Pinch out the top at the end of August so the last trusses still ripen.¦{pinch} Ancienne variété savoureuse qui mûrit bien dehors. Pincez la tête fin août pour que les dernières grappes mûrissent.¦{pinch} Leckere alte Sorte, die draußen gut reift. Ende August die Spitze kappen, damit die letzten Trauben noch reifen.
+Classic full and sweet, well balanced.¦Goût classique, plein et sucré, bien équilibré.¦Klassisch voll und süß, gut ausgewogen.
+Raw, stewed or in soup.¦Crue, mijotée ou en soupe.¦Roh, geschmort oder in Suppe.
+Tomato soup, tomato with egg and chives, ratatouille.¦Soupe de tomates, tomate à l'œuf et à la ciboulette, ratatouille.¦Tomatensuppe, Tomate mit Ei und Schnittlauch, Ratatouille.
+Tomato 'Saint-Pierre'¦Tomate 'Saint-Pierre'¦Tomate 'Saint-Pierre'
+large round French tomato¦grosse tomate ronde française¦große runde französische Tomate
+{pinch} Late, vigorous plant for a warm spot. Prone to blight, remove affected leaves straight away.¦{pinch} Plante tardive et vigoureuse pour un endroit chaud. Sensible au mildiou, enlevez aussitôt les feuilles atteintes.¦{pinch} Späte, kräftige Pflanze für einen warmen Platz. Anfällig für Braunfäule, befallene Blätter sofort entfernen.
+Sweet, mild and juicy with little acidity.¦Sucré, doux et juteux, peu acide.¦Süß, mild und saftig mit wenig Säure.
+Raw, stuffed and baked, or in sauce.¦Crue, farcie au four, ou en sauce.¦Roh, gefüllt und gebacken oder in Soße.
+Stuffed tomatoes with mince, vegetable tian, tomato sauce.¦Tomates farcies à la viande, tian de légumes, sauce tomate.¦Mit Hack gefüllte Tomaten, Gemüsetian, Tomatensoße.
+Tomato 'Matina'¦Tomate 'Matina'¦Tomate 'Matina'
+early small round tomato¦petite tomate ronde précoce¦frühe kleine runde Tomate
+{pinch} One of the earliest varieties and copes with a cool summer: ideal outdoors.¦{pinch} L'une des variétés les plus précoces, supporte un été frais : idéale dehors.¦{pinch} Eine der frühesten Sorten, verträgt einen kühlen Sommer: ideal für draußen.
+Fresh and full, sweet with a tang.¦Frais et plein, sucré avec une pointe acide.¦Frisch und voll, süß mit etwas Säure.
+Raw in salads or on bread; also good for sauce.¦Crue en salade ou sur du pain ; bonne aussi en sauce.¦Roh im Salat oder auf Brot; auch gut für Soße.
+Tomato salad, tomato omelette, quick pasta sauce.¦Salade de tomates, omelette à la tomate, sauce rapide pour pâtes.¦Tomatensalat, Tomatenomelett, schnelle Pastasoße.
+Tomato 'Sungold' F1¦Tomate 'Sungold' F1¦Tomate 'Sungold' F1
+orange cherry tomato, very sweet¦tomate cerise orange, très sucrée¦orange Kirschtomate, sehr süß
+{pinch} Splits easily after rain: pick just before fully orange. F1 hybrid.¦{pinch} Éclate facilement après la pluie : cueillez juste avant qu'elle soit tout à fait orange. Hybride F1.¦{pinch} Platzt leicht nach Regen: kurz vor dem vollen Orange pflücken. F1-Hybride.
+Exceptionally sweet and fruity, almost tropical.¦Exceptionnellement sucré et fruité, presque tropical.¦Außergewöhnlich süß und fruchtig, fast tropisch.
+Raw as a sweet snack, in salads or quickly pan-fried.¦Crue à grignoter, en salade ou vite poêlée.¦Roh als süßer Snack, im Salat oder kurz in der Pfanne.
+Burrata salad, pasta with golden tomatoes, tomato skewers.¦Salade à la burrata, pâtes aux tomates dorées, brochettes de tomates.¦Burratasalat, Pasta mit goldenen Tomaten, Tomatenspieße.
+Tomato 'Ferline' F1¦Tomate 'Ferline' F1¦Tomate 'Ferline' F1
+beefsteak, blight tolerant¦grosse tomate, tolérante au mildiou¦Fleischtomate, tolerant gegen Braunfäule
+{pinch} Bred for outdoors: copes with blight better than most varieties. Still keep the leaves dry.¦{pinch} Créée pour la pleine terre : résiste mieux au mildiou que la plupart des variétés. Gardez quand même les feuilles au sec.¦{pinch} Fürs Freiland gezüchtet: verträgt Braunfäule besser als die meisten Sorten. Die Blätter trotzdem trocken halten.
+Full and juicy, mildly sweet.¦Plein et juteux, légèrement sucré.¦Voll und saftig, mild süß.
+Raw in slices, grilled or in sauce.¦Crue en tranches, grillée ou en sauce.¦Roh in Scheiben, gegrillt oder in Soße.
+Grilled tomatoes at a barbecue, tomato soup, caprese.¦Tomates grillées au barbecue, soupe de tomates, caprese.¦Gegrillte Tomaten vom Grill, Tomatensuppe, Caprese.
+Tomato 'Crimson Crush' F1¦Tomate 'Crimson Crush' F1¦Tomate 'Crimson Crush' F1
+round tomato, strongly blight resistant¦tomate ronde, très résistante au mildiou¦runde Tomate, sehr widerstandsfähig gegen Braunfäule
+{pinch} Highly resistant to blight, the safest choice outdoors without a roof.¦{pinch} Très résistante au mildiou, le choix le plus sûr dehors sans toit.¦{pinch} Sehr widerstandsfähig gegen Braunfäule, die sicherste Wahl draußen ohne Dach.
+Sweet and juicy, pleasantly fresh.¦Sucré et juteux, agréablement frais.¦Süß und saftig, angenehm frisch.
+Raw, stewed, in soup or sauce.¦Crue, mijotée, en soupe ou en sauce.¦Roh, geschmort, in Suppe oder Soße.
+Tomato soup, lasagne, tomato and onion salad.¦Soupe de tomates, lasagnes, salade tomate et oignon.¦Tomatensuppe, Lasagne, Tomaten-Zwiebel-Salat.
+Tomato 'Yellow Pear'¦Tomate 'Yellow Pear'¦Tomate 'Gelbe Birne'
+yellow pear-shaped cherry tomato¦tomate cerise jaune en forme de poire¦gelbe birnenförmige Kirschtomate
+Grows big and wide: pinch out side shoots or train on 2 stems. Very productive, also outdoors.¦Devient grande et large : supprimez les gourmands ou conduisez sur 2 tiges. Très productive, aussi dehors.¦Wird groß und breit: ausgeizen oder mit 2 Trieben ziehen. Sehr ertragreich, auch draußen.
+Mild and sweet, low acidity.¦Doux et sucré, peu acide.¦Mild und süß, wenig Säure.
+Raw in salads, pickled or confit.¦Crue en salade, au vinaigre ou confite.¦Roh im Salat, eingelegt oder confiert.
+Colourful salad, pickled tomatoes, pasta primavera.¦Salade colorée, pickles de tomates, pâtes primavera.¦Bunter Salat, eingelegte Tomaten, Pasta Primavera.
+Tomato 'Stupice'¦Tomate 'Stupice'¦Tomate 'Stupice'
+early small tomato from the Czech Republic¦petite tomate précoce de Tchéquie¦frühe kleine Tomate aus Tschechien
+Copes with cooler nights and crops very early. Semi-determinate: only pinch out low down and give it a cane.¦Supporte les nuits plus fraîches et produit très tôt. Semi-déterminée : ôtez seulement les gourmands du bas et donnez un tuteur.¦Verträgt kühlere Nächte und trägt sehr früh. Halbhoch: nur unten ausgeizen und einen Stab geben.
+Rich and sweet-tart, surprisingly tasty for an early variety.¦Riche, sucré et acidulé, étonnamment bon pour une variété précoce.¦Reich und süßsauer, erstaunlich lecker für eine frühe Sorte.
+Raw in salads, on bread or in a quick sauce.¦Crue en salade, sur du pain ou en sauce rapide.¦Roh im Salat, auf Brot oder in einer schnellen Soße.
+Tomato on toast with olive oil, summer salad, tomato sauce.¦Pain grillé à la tomate et à l'huile d'olive, salade d'été, sauce tomate.¦Tomate auf Toast mit Olivenöl, Sommersalat, Tomatensoße.
+Tomato 'Tumbling Tom'¦Tomate 'Tumbling Tom'¦Tomate 'Tumbling Tom'
+trailing cherry tomato for pots and baskets¦tomate cerise retombante pour pots et suspensions¦hängende Kirschtomate für Töpfe und Ampeln
+Pots dry out fast: water daily on warm days, but don't leave water standing in the saucer.¦Un pot sèche vite : arrosez chaque jour par temps chaud, mais ne laissez pas d'eau dans la soucoupe.¦Töpfe trocknen schnell aus: an warmen Tagen täglich gießen, aber kein Wasser im Untersetzer stehen lassen.
+Use compost with base fertiliser and from flowering give liquid tomato feed every week.¦Prenez un terreau avec engrais de base et, dès la floraison, donnez chaque semaine un engrais liquide pour tomates.¦Erde mit Grunddüngung verwenden und ab der Blüte jede Woche flüssigen Tomatendünger geben.
+No pinching out, no tying: let it trail over the edge. Ideal for a balcony or hanging basket.¦Ni taille ni attache : laissez-la retomber. Idéale sur un balcon ou en suspension.¦Nicht ausgeizen, nicht anbinden: über den Rand hängen lassen. Ideal für Balkon oder Ampel.
+Sweet and fresh, small bite-size tomatoes.¦Sucré et frais, petites tomates à croquer.¦Süß und frisch, kleine mundgerechte Tomaten.
+Raw off the plant, in salads or roasted.¦Crue à même la plante, en salade ou rôtie.¦Roh von der Pflanze, im Salat oder geröstet.
+Cherry tomatoes with mozzarella balls, wraps, roasted tomatoes with fish.¦Tomates cerises aux billes de mozzarella, wraps, tomates rôties avec du poisson.¦Kirschtomaten mit Mozzarellakugeln, Wraps, geröstete Tomaten zu Fisch.
+Potato 'Bintje'¦Pomme de terre 'Bintje'¦Kartoffel 'Bintje'
+second early, floury, chip potato¦demi-précoce, farineuse, pour les frites¦mittelfrüh, mehlig, Pommeskartoffel
+No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes.¦Ni semis ni éclaircissage : plantez les tubercules à 10 cm de profondeur, germes vers le haut. S'il y a beaucoup de pousses par tubercule, ôtez les plus faibles pour de plus grosses pommes de terre.¦Kein Säen oder Vereinzeln: Knollen 10 cm tief legen, Keime nach oben. Bei vielen Trieben pro Knolle die schwächsten entfernen, dann werden die Kartoffeln größer.
+Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage.¦Arrosez surtout pendant la floraison, quand les tubercules se forment. Ensuite seulement en longue période sèche, et pas sur le feuillage.¦Vor allem während der Blüte gießen, wenn sich die Knollen bilden. Danach nur in langen Trockenzeiten und nicht über das Laub.
+Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers.¦Incorporez du compost ou du fumier en automne ou au début du printemps. Ajoutez éventuellement un peu d'engrais organique au buttage ; trop d'azote donne beaucoup de feuilles et peu de tubercules.¦Im Herbst oder zeitigen Frühjahr Kompost oder Mist einarbeiten. Beim Anhäufeln bei Bedarf etwas organischen Dünger geben; zu viel Stickstoff gibt viel Laub und wenige Knollen.
+{chit} Very prone to blight: check the foliage weekly from June and remove sick plants at once.¦{chit} Très sensible au mildiou : contrôlez le feuillage chaque semaine dès juin et enlevez aussitôt les plantes malades.¦{chit} Sehr anfällig für Krautfäule: ab Juni wöchentlich das Laub kontrollieren und kranke Pflanzen sofort entfernen.
+Floury with a full potato flavour.¦Farineux, plein goût de pomme de terre.¦Mehlig mit vollem Kartoffelgeschmack.
+Chips, mash, stoemp and frying; falls apart when boiled.¦Frites, purée, stoemp et poêlée ; se défait à la cuisson à l'eau.¦Pommes, Püree, Stampf und Braten; zerfällt beim Kochen.
+Belgian fries, stoemp with carrots, potato croquettes.¦Frites belges, stoemp aux carottes, croquettes.¦Belgische Pommes, Kartoffelstampf mit Möhren, Kroketten.
+Potato 'Charlotte'¦Pomme de terre 'Charlotte'¦Kartoffel 'Charlotte'
+second early, waxy, salad potato¦demi-précoce, chair ferme, pour salades¦mittelfrüh, festkochend, Salatkartoffel
+{chit} Harvest when the foliage starts to yellow. Stores well; keep the tubers in the dark so they don't turn green.¦{chit} Récoltez quand le feuillage commence à jaunir. Se conserve bien ; gardez les tubercules dans le noir pour qu'ils ne verdissent pas.¦{chit} Ernten, wenn das Laub gelb wird. Gut lagerfähig; Knollen dunkel halten, damit sie nicht grün werden.
+Delicate, slightly nutty and buttery.¦Fin, léger goût de noisette et de beurre.¦Fein, leicht nussig und buttrig.
+Boiled in the skin, steamed, salads and sautéed slices.¦Cuite en robe des champs, à la vapeur, en salade ou en rondelles sautées.¦In der Schale gekocht, gedämpft, in Salaten und als Bratkartoffeln.
+Potato salad, rosemary new potatoes, gratin dauphinois.¦Salade de pommes de terre, pommes grenailles au romarin, gratin dauphinois.¦Kartoffelsalat, neue Kartoffeln mit Rosmarin, Gratin dauphinois.
+Potato 'Nicola'¦Pomme de terre 'Nicola'¦Kartoffel 'Nicola'
+second early, waxy¦demi-précoce, chair ferme¦mittelfrüh, festkochend
+{chit} Good resistance to scab and drought. A fine keeper.¦{chit} Bonne résistance à la gale et à la sécheresse. Se conserve très bien.¦{chit} Gute Widerstandskraft gegen Schorf und Trockenheit. Sehr gut lagerfähig.
+Mild and buttery with yellow flesh.¦Doux et beurré, chair jaune.¦Mild und buttrig mit gelbem Fleisch.
+Boiling, frying, roasting and salads; holds its shape.¦Bouillie, poêlée, rôtie et en salade ; tient à la cuisson.¦Kochen, braten, rösten und Salate; bleibt in Form.
+Fried potatoes with bacon, oven bake, Spanish tortilla.¦Pommes de terre sautées aux lardons, au four, tortilla espagnole.¦Bratkartoffeln mit Speck, Auflauf, spanische Tortilla.
+Potato 'Agria'¦Pomme de terre 'Agria'¦Kartoffel 'Agria'
+maincrop, slightly floury, for chips and mash¦tardive, légèrement farineuse, pour frites et purée¦spät, leicht mehlig, für Pommes und Püree
+{chit} Big tubers and fairly blight tolerant. Leave in the ground 2 weeks after the foliage dies for a firm skin.¦{chit} Gros tubercules, assez tolérante au mildiou. Laissez en terre 2 semaines après la mort du feuillage pour une peau ferme.¦{chit} Große Knollen und recht tolerant gegen Krautfäule. Nach dem Absterben des Laubs 2 Wochen im Boden lassen, dann wird die Schale fest.
+Full and slightly sweet, golden flesh.¦Plein et légèrement sucré, chair dorée.¦Voll und leicht süß, goldgelbes Fleisch.
+Chips, mash, oven and frying; slightly floury.¦Frites, purée, four et poêle ; légèrement farineuse.¦Pommes, Püree, Ofen und Pfanne; leicht mehlig.
+Home-made fries, roast potatoes, hachis parmentier.¦Frites maison, pommes de terre au four, hachis parmentier.¦Selbst gemachte Pommes, Ofenkartoffeln, Hachis Parmentier.
+Potato 'La Ratte'¦Pomme de terre 'La Ratte'¦Kartoffel 'La Ratte'
+maincrop, waxy, nutty flavour¦tardive, chair ferme, goût de noisette¦spät, festkochend, nussiger Geschmack
+{chit} Small, elongated tubers: lift carefully with a fork. Prone to blight.¦{chit} Petits tubercules allongés : arrachez avec soin à la fourche. Sensible au mildiou.¦{chit} Kleine, längliche Knollen: vorsichtig mit der Gabel ernten. Anfällig für Krautfäule.
+Distinctly nutty and creamy, a gourmet potato.¦Net goût de noisette, crémeux, une pomme de terre de gourmet.¦Deutlich nussig und cremig, eine Feinschmeckerkartoffel.
+Boil or steam in the skin, sauté, salads.¦Cuite en robe des champs ou à la vapeur, sautée, en salade.¦In der Schale kochen oder dämpfen, sautieren, Salate.
+Warm potato salad with mustard dressing, sautéed with thyme, with fish.¦Salade tiède de pommes de terre à la moutarde, sautées au thym, avec du poisson.¦Warmer Kartoffelsalat mit Senfdressing, mit Thymian gebraten, zu Fisch.
+Potato 'Doré'¦Pomme de terre 'Doré'¦Kartoffel 'Doré'
+first early, waxy, new potato¦très précoce, chair ferme, pomme de terre nouvelle¦sehr früh, festkochend, Frühkartoffel
+{chit} Plant once the soil is about 8°C. Cover young foliage with fleece or soil when frost threatens. Eat them fresh, they don't keep long.¦{chit} Plantez quand le sol atteint environ 8 °C. Couvrez le jeune feuillage d'un voile ou de terre si le gel menace. Mangez-les fraîches, elles se gardent peu.¦{chit} Legen, sobald der Boden etwa 8 °C hat. Junges Laub bei Frostgefahr mit Vlies oder Erde abdecken. Frisch essen, sie halten sich nicht lange.
+Delicate, fresh and mild; lovely as a new potato.¦Fin, frais et doux ; délicieuse en primeur.¦Fein, frisch und mild; köstlich als neue Kartoffel.
+Boil briefly in the skin, steam or sauté.¦Cuite brièvement en robe des champs, à la vapeur ou sautée.¦Kurz in der Schale kochen, dämpfen oder sautieren.
+New potatoes with butter and parsley, with asparagus, baby potatoes.¦Pommes de terre nouvelles au beurre et persil, avec des asperges, grenailles.¦Neue Kartoffeln mit Butter und Petersilie, zu Spargel, Drillinge.
+Potato 'Frieslander'¦Pomme de terre 'Frieslander'¦Kartoffel 'Frieslander'
+first early, floury¦très précoce, farineuse¦sehr früh, mehlig
+{chit} Harvested early, it usually escapes blight. Cover young foliage against late frost.¦{chit} Récoltée tôt, elle échappe généralement au mildiou. Couvrez le jeune feuillage contre les gelées tardives.¦{chit} Früh geerntet entgeht sie meist der Krautfäule. Junges Laub vor Spätfrost schützen.
+Full and floury, flavourful.¦Plein et farineux, savoureux.¦Voll und mehlig, geschmackvoll.
+Mash, stamppot and boiling; also chips.¦Purée et cuisson à l'eau ; aussi pour les frites.¦Püree, Stampf und Kochen; auch Pommes.
+Endive stamppot, mash with gravy, early fries.¦Purée à la chicorée, purée au jus, premières frites.¦Endivien-Kartoffelstampf, Püree mit Bratensoße, frühe Pommes.
+Potato 'Eersteling'¦Pomme de terre 'Eersteling'¦Kartoffel 'Eersteling'
+first early, floury, old variety¦très précoce, farineuse, variété ancienne¦sehr früh, mehlig, alte Sorte
+{chit} One of the earliest varieties: ideal to open the season. Leaves room for a second crop afterwards.¦{chit} L'une des variétés les plus précoces : idéale pour ouvrir la saison. Laisse la place à une deuxième culture ensuite.¦{chit} Eine der frühesten Sorten: ideal zum Saisonstart. Danach bleibt Platz für eine zweite Kultur.
+Floury and soft, classic early flavour.¦Farineux et tendre, goût classique de primeur.¦Mehlig und weich, klassischer Frühkartoffelgeschmack.
+Boiling, mash and stamppot.¦Cuisson à l'eau et purée.¦Kochen, Püree und Stampf.
+New potatoes with butter, stamppot, potato soup.¦Pommes de terre nouvelles au beurre, purée aux légumes, soupe de pommes de terre.¦Neue Kartoffeln mit Butter, Kartoffelstampf, Kartoffelsuppe.
+Potato 'Désirée'¦Pomme de terre 'Désirée'¦Kartoffel 'Désirée'
+maincrop, red skin, waxy¦tardive, peau rouge, chair ferme¦spät, rotschalig, festkochend
+{chit} Copes well with drought but is prone to scab: don't lime and keep the soil moist while tubers form.¦{chit} Supporte bien la sécheresse mais sensible à la gale : ne chaulez pas et gardez le sol humide pendant la formation des tubercules.¦{chit} Verträgt Trockenheit gut, ist aber anfällig für Schorf: nicht kalken und den Boden während der Knollenbildung feucht halten.
+Full and slightly sweet, creamy yellow flesh under a red skin.¦Plein et légèrement sucré, chair jaune crémeuse sous une peau rouge.¦Voll und leicht süß, cremig-gelbes Fleisch unter roter Schale.
+Boiling, roasting, gratin and mash; versatile.¦Bouillie, rôtie, en gratin et en purée ; polyvalente.¦Kochen, rösten, Gratin und Püree; vielseitig.
+Roast potatoes, gratin, rösti.¦Pommes de terre au four, gratin, rösti.¦Ofenkartoffeln, Gratin, Rösti.
+Potato 'Kennebec'¦Pomme de terre 'Kennebec'¦Kartoffel 'Kennebec'
+maincrop, floury, Belgian chip potato¦tardive, farineuse, la pomme de terre à frites belge¦spät, mehlig, belgische Pommeskartoffel
+{chit} Large tubers and a good yield. Prone to blight: allow ample spacing and check the foliage.¦{chit} Gros tubercules et bon rendement. Sensible au mildiou : donnez beaucoup d'espace et surveillez le feuillage.¦{chit} Große Knollen und guter Ertrag. Anfällig für Krautfäule: viel Abstand geben und das Laub kontrollieren.
+Floury and full, nicely neutral.¦Farineux et plein, agréablement neutre.¦Mehlig und voll, angenehm neutral.
+Fries (double-fried), mash and oven.¦Frites (double cuisson), purée et four.¦Pommes (doppelt frittiert), Püree und Ofen.
+Belgian fries, croquettes, mashed potatoes.¦Frites belges, croquettes, purée de pommes de terre.¦Belgische Pommes, Kroketten, Kartoffelpüree.
+Pick mainly male flowers (thin stem) so fruits keep coming. Remove the centre and stuff them.¦Cueillez surtout les fleurs mâles (tige fine), pour que les fruits continuent d'arriver. Ôtez le cœur et farcissez-les.¦Vor allem männliche Blüten (dünner Stiel) pflücken, damit weiter Früchte kommen. Das Innere entfernen und füllen.
+Male flowers can be stuffed or briefly fried.¦Les fleurs mâles se farcissent ou se poêlent brièvement.¦Männliche Blüten kann man füllen oder kurz braten.
+The cream flowers are peppery and nutty.¦Les fleurs crème sont poivrées, avec un goût de noix.¦Die cremefarbenen Blüten sind pfeffrig und nussig.
+Open yellow flowers are edible too and taste mildly of broccoli.¦Les fleurs jaunes ouvertes se mangent aussi, avec un doux goût de brocoli.¦Offene gelbe Blüten sind auch essbar und schmecken mild nach Brokkoli.
+The pink-white flowers taste mildly of radish.¦Les fleurs blanc rosé ont un doux goût de radis.¦Die rosa-weißen Blüten schmecken mild nach Radieschen.
+Flowers and young shoots of garden peas taste of fresh pea. Note: ornamental sweet pea is poisonous.¦Les fleurs et jeunes pousses du petit pois ont un goût de pois frais. Attention : le pois de senteur ornemental est toxique.¦Blüten und junge Triebe der Gartenerbse schmecken nach frischen Erbsen. Achtung: Die Duftwicke (Zierpflanze) ist giftig.
+The red flowers taste lightly of beans. Leave enough for the crop and eat only a few.¦Les fleurs rouges ont un léger goût de haricot. Laissez-en assez pour la récolte et n'en mangez que quelques-unes.¦Die roten Blüten schmecken leicht nach Bohnen. Genug für die Ernte stehen lassen und nur wenige essen.
+The flowers are milder than the leaves. Allow only a few, or the plant turns woody.¦Les fleurs sont plus douces que les feuilles. N'en laissez que quelques-unes, sinon la plante devient ligneuse.¦Die Blüten sind milder als die Blätter. Nur wenige zulassen, sonst verholzt die Pflanze.
+Pull the purple globes apart and scatter over salad and eggs.¦Défaites les boules violettes et parsemez-en salades et œufs.¦Die violetten Kugeln zerzupfen und über Salat und Eier streuen.
+Flower heads are the classic for pickling gherkins.¦Les ombelles sont le classique pour les cornichons au vinaigre.¦Die Blütendolden sind der Klassiker zum Einlegen von Gurken.
+The white flowers are milder than the leaves.¦Les fleurs blanches sont plus douces que les feuilles.¦Die weißen Blüten sind milder als die Blätter.
+The flowers taste like mild thyme leaves.¦Les fleurs ont le goût de feuilles de thym, en plus doux.¦Die Blüten schmecken wie milde Thymianblätter.
+The yellow flowers taste of sweet anise; good with fish.¦Les fleurs jaunes ont un goût d'anis doux ; bonnes avec le poisson.¦Die gelben Blüten schmecken nach süßem Anis; gut zu Fisch.
+The blue petals are mildly bitter in salad.¦Les pétales bleus sont légèrement amers en salade.¦Die blauen Blütenblätter sind im Salat mild bitter.
+The delicate white flowers taste of parsley and anise.¦Les délicates fleurs blanches ont un goût de persil et d'anis.¦Die zarten weißen Blüten schmecken nach Petersilie und Anis.
+The flowers are aromatic and good over tomatoes and pizza.¦Les fleurs sont aromatiques, bonnes sur les tomates et la pizza.¦Die Blüten sind aromatisch und gut auf Tomaten und Pizza.
+The purple flowers are milder than the leaves; good in butter and salad.¦Les fleurs violettes sont plus douces que les feuilles ; bonnes dans un beurre et en salade.¦Die violetten Blüten sind milder als die Blätter; gut in Butter und Salat.
+Scatter the small flowers at the end; do not cook them.¦Parsemez les petites fleurs à la fin ; ne les cuisez pas.¦Die kleinen Blüten am Ende darüberstreuen; nicht mitkochen.
+The flower tips give drinks and desserts a gentle mint flavour.¦Les sommités fleuries donnent un doux goût de menthe aux boissons et desserts.¦Die Blütenspitzen geben Getränken und Desserts einen sanften Minzgeschmack.
+The yellow flowers are hot. Avoid with a mustard allergy.¦Les fleurs jaunes sont piquantes. À éviter en cas d'allergie à la moutarde.¦Die gelben Blüten sind scharf. Bei Senfallergie meiden.
+The yellow flowers taste mildly of celery.¦Les fleurs jaunes ont un doux goût de céleri.¦Die gelben Blüten schmecken mild nach Sellerie.
+The small white flowers are lemony, nice in tea.¦Les petites fleurs blanches sont citronnées, agréables en tisane.¦Die kleinen weißen Blüten sind zitronig, gut im Tee.
+The flowers are slightly peppery, good with beans.¦Les fleurs sont légèrement poivrées, bonnes avec les haricots.¦Die Blüten sind leicht pfeffrig, gut zu Bohnen.
+Flower buds are fragrant on pizza and in herb butter.¦Les boutons floraux parfument la pizza et le beurre aux herbes.¦Die Blütenknospen duften auf Pizza und in Kräuterbutter.
+Flowers: remove the hairy calyx and scatter the blue stars over salad or freeze them in ice cubes.¦Fleurs : ôtez le calice poilu et parsemez les étoiles bleues sur une salade, ou congelez-les dans des glaçons.¦Blüten: den haarigen Kelch entfernen und die blauen Sterne über Salat streuen oder in Eiswürfeln einfrieren.
+Flowers, leaves and buds are edible and taste peppery like watercress.¦Fleurs, feuilles et boutons sont comestibles et poivrés comme le cresson de fontaine.¦Blüten, Blätter und Knospen sind essbar und schmecken pfeffrig wie Brunnenkresse.
+Dry the flower heads for tea. Do not use if you are allergic to the daisy family.¦Séchez les capitules pour la tisane. À éviter si vous êtes allergique aux astéracées.¦Blütenköpfe für Tee trocknen. Nicht verwenden bei Allergie gegen Korbblütler.
+Use few flowers: the flavour is strong. Nice in sugar, honey and biscuits.¦Utilisez peu de fleurs : le goût est fort. Agréable dans du sucre, du miel et des biscuits.¦Wenige Blüten verwenden: Der Geschmack ist stark. Schön in Zucker, Honig und Keksen.
+The white flowers and buds taste of mild garlic.¦Les fleurs blanches et les boutons ont un goût d'ail doux.¦Die weißen Blüten und Knospen schmecken nach mildem Knoblauch.
+Use only the loose petals, fresh or dried, in soup, rice and butter.¦Utilisez seulement les pétales, frais ou séchés, en soupe, riz et beurre.¦Nur die einzelnen Blütenblätter verwenden, frisch oder getrocknet, in Suppe, Reis und Butter.
+You eat the closed flower bud; once it opens it is too tough.¦On mange le bouton floral fermé ; une fois ouvert, il est trop dur.¦Man isst die geschlossene Blütenknospe; ist sie offen, ist sie zu zäh.
+The flower heads taste faintly of cucumber.¦Les capitules ont un léger goût de concombre.¦Die Blütenköpfe schmecken leicht nach Gurke.
+The blue flowers are strong and slightly bitter: use little.¦Les fleurs bleues sont fortes et légèrement amères : utilisez-en peu.¦Die blauen Blüten sind kräftig und leicht bitter: wenig verwenden.
+The white stars taste of garlic. Be certain of the plant: the leaves resemble lily of the valley and autumn crocus, which are poisonous.¦Les étoiles blanches ont un goût d'ail. Soyez certain de la plante : les feuilles ressemblent à celles du muguet et du colchique, qui sont toxiques.¦Die weißen Sterne schmecken nach Knoblauch. Sei dir bei der Pflanze sicher: Die Blätter ähneln denen von Maiglöckchen und Herbstzeitlose, die giftig sind.

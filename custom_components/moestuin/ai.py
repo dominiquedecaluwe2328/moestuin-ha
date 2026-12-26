@@ -15,6 +15,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .climate import DESCRIPTIONS, TEMPERATE
 from .const import ACTIONS
+from .i18n import LANGUAGE_NAMES
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -67,7 +68,6 @@ STRUCTURE: dict[str, Any] = {
     },
 }
 
-LANGUAGE_NAMES = {"nl": "Dutch", "en": "English"}
 
 
 async def async_ai_details(
