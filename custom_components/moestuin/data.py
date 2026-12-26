@@ -57,11 +57,11 @@ class MoestuinData:
         """Return the configured language."""
         return str(self.option(CONF_LANGUAGE, DEFAULT_LANGUAGE))
 
-    def shop_url(self, crop_name: str, plant_id: str | None = None) -> str | None:
+    def shop_url(self, crop_name: str) -> str | None:
         """Return a 'buy seeds' link, unless the user turned shop links off."""
         if not self.option(CONF_SHOP_LINKS, True):
             return None
-        return self.shop.url(crop_name, plant_id)
+        return self.shop.url(crop_name)
 
     async def async_add_plant(
         self,

@@ -640,7 +640,7 @@ def describe_plan(
     crops: CropDatabase,
     yields: Yields,
     language: str,
-    shop_url: Callable[[str, str | None], str | None],
+    shop_url: Callable[[str], str | None],
 ) -> dict[str, Any]:
     """Return the plan for the dashboard: blocks, tasks per month and the shopping list."""
     beds: dict[str, Bed] = {bed.id: bed for bed in garden.beds}
@@ -720,7 +720,7 @@ def describe_plan(
                     "count": 0,
                     "kind": _shopping_kind(crop, block),
                     "in_stock": False,
-                    "shop_url": shop_url(name, crop.id),
+                    "shop_url": shop_url(name),
                 },
             )
             item["count"] += block.count

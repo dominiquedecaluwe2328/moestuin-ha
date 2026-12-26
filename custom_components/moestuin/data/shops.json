@@ -1,6 +1,5 @@
 {
-  "_comment": "Seed shop for 'buy seeds' links. Fill in url_template with {query} once an affiliate agreement exists; empty means no links are shown. partner_template wraps a page in the partner link with {url} or {url_encoded}.",
+  "_comment": "Seed shop for 'buy seeds' links. Fill in url_template with {query} once an affiliate agreement exists; empty means no links are shown.",
   "name": "",
-  "url_template": "",
-  "partner_template": ""
+  "url_template": ""
 }

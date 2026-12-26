@@ -80,7 +80,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                             )
                             for location in COVERED
                         },
-                        "shop_url": self.data.shop_url(crop.name(language), crop.id),
+                        "shop_url": self.data.shop_url(crop.name(language)),
                         "family": crop.family,
                         "friends": self.data.crops.friends(crop.id),
                         "enemies": self.data.crops.enemies(crop.id),

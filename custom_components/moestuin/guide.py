@@ -126,4 +126,4 @@ def ws_guide_plant(
     if data is None or plant is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown plant")
         return
-    connection.send_result(msg["id"], {**plant, "shop_url": data.shop_url(plant["name"], plant["id"])})
+    connection.send_result(msg["id"], {**plant, "shop_url": data.shop_url(plant["name"])})
