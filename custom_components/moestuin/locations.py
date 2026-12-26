@@ -82,7 +82,7 @@ def place_text(language: str, key: str, **kwargs: object) -> str:
 # ---------- calendar ----------
 
 
-def _runs(months: Iterable[int]) -> list[tuple[int, int]]:
+def month_runs(months: Iterable[int]) -> list[tuple[int, int]]:
     """Return the first and last month of each unbroken period, also across the new year."""
     wanted = set(months)
     if len(wanted) == 12:
@@ -127,7 +127,7 @@ def place_months(
     }
     for action, own in result.items():
         extra = set(own)
-        for start, end in _runs(own):
+        for start, end in month_runs(own):
             # Summer sowing gains nothing from glass, an earlier first harvest does.
             if first[action] < start <= (8 if action == ACTION_HARVEST else 6):
                 extra.add(start - 1)

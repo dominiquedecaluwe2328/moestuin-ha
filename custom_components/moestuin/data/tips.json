@@ -17,7 +17,7 @@
   "2": [
    {
     "nl": "Start paprika, chilipeper en aubergine binnen op een warme, lichte plek: ze hebben een lange groeitijd.",
-    "en": "Start peppers, chillies and eggplant indoors in a warm, bright spot: they need a long season."
+    "en": "Start peppers, chillies and aubergines indoors in a warm, bright spot: they need a long season."
    },
    {
     "nl": "Leg plantuien en sjalotten klaar en maak je gereedschap schoon en scherp.",
@@ -26,16 +26,32 @@
    {
     "nl": "Bedek een stuk grond met plastic of vlies, dan warmt het sneller op voor de eerste zaaiingen.",
     "en": "Cover a bed with plastic or fleece so it warms up faster for the first sowings."
+   },
+   {
+    "nl": "Zaai nu tomaten, paprika en aubergine binnen, dan kunnen ze half april naar buiten.",
+    "en": "Sow tomatoes, peppers and aubergines indoors now, so they can go outside in mid-April.",
+    "zones": [
+     "mild"
+    ]
    }
   ],
   "3": [
    {
     "nl": "Zaai tomaten binnen vanaf half maart. Te vroeg zaaien geeft lange, slappe planten.",
-    "en": "Sow tomatoes indoors from mid-March. Sowing too early gives tall, weak plants."
+    "en": "Sow tomatoes indoors from mid-March. Sowing too early gives tall, weak plants.",
+    "zones": [
+     "temperate",
+     "continental"
+    ]
    },
    {
     "nl": "Buiten kun je nu tuinbonen, doperwten, radijs en spinazie zaaien.",
-    "en": "Outdoors you can now sow broad beans, peas, radish and spinach."
+    "en": "Outdoors you can now sow broad beans, peas, radish and spinach.",
+    "zones": [
+     "temperate",
+     "continental",
+     "mild"
+    ]
    },
    {
     "nl": "Werk compost door de bovenste laag van de grond, vooral waar zware eters komen.",
@@ -74,12 +90,37 @@
    {
     "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
     "en": "Flowers like marigold and nasturtium attract helpful insects to your garden."
+   },
+   {
+    "nl": "Vanaf half april is de kans op nachtvorst klein en kunnen tomaten, courgettes en bonen naar buiten.",
+    "en": "From mid-April the risk of frost is small and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "mild"
+    ]
+   },
+   {
+    "nl": "Zaai tomaten begin april binnen: ze kunnen pas in juni naar buiten.",
+    "en": "Sow tomatoes indoors in early April: they can only go outside in June.",
+    "zones": [
+     "cool"
+    ]
+   },
+   {
+    "nl": "Buiten kun je nu tuinbonen, erwten, radijs en spinazie zaaien.",
+    "en": "Outdoors you can now sow broad beans, peas, radish and spinach.",
+    "zones": [
+     "cool"
+    ]
    }
   ],
   "5": [
    {
     "nl": "Na IJsheiligen (rond 15 mei) kunnen tomaten, courgettes en bonen veilig naar buiten.",
-    "en": "After mid-May the frost risk is over and tomatoes, courgettes and beans can go outside."
+    "en": "After mid-May the frost risk is over and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "temperate",
+     "continental"
+    ]
    },
    {
     "nl": "Laat binnen opgekweekte planten een week wennen: overdag buiten, 's nachts binnen.",
@@ -92,6 +133,13 @@
    {
     "nl": "Bloemen zoals goudsbloem en Oost-Indische kers lokken nuttige insecten naar je moestuin.",
     "en": "Flowers like marigold and nasturtium attract helpful insects to your garden."
+   },
+   {
+    "nl": "Wacht nog met tomaten, courgettes en bonen buiten: tot begin juni kan het vriezen.",
+    "en": "Keep tomatoes, courgettes and beans inside for now: frost is possible until early June.",
+    "zones": [
+     "cool"
+    ]
    }
   ],
   "6": [
@@ -106,6 +154,13 @@
    {
     "nl": "Zaai sla en radijs om de twee weken opnieuw, dan oogst je de hele zomer.",
     "en": "Sow lettuce and radish every two weeks for a harvest all summer."
+   },
+   {
+    "nl": "Vanaf begin juni is de kans op vorst klein en kunnen tomaten, courgettes en bonen naar buiten.",
+    "en": "From early June the risk of frost is small and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "cool"
+    ]
    }
   ],
   "7": [
@@ -115,7 +170,12 @@
    },
    {
     "nl": "Zaai nu andijvie, en later in de maand winterpostelein en veldsla voor de herfst.",
-    "en": "Sow endive now, and later this month winter purslane and lamb's lettuce for autumn."
+    "en": "Sow endive now, and later this month winter purslane and lamb's lettuce for autumn.",
+    "zones": [
+     "temperate",
+     "continental",
+     "mild"
+    ]
    },
    {
     "nl": "Controleer koolplanten op rupsen van het koolwitje, of bescherm ze met een insectengaas.",
@@ -124,6 +184,20 @@
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
     "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
+   },
+   {
+    "nl": "Zaai nu andijvie, en eind juli de eerste veldsla en winterpostelein voor de herfst.",
+    "en": "Sow endive now, and the first lamb's lettuce and winter purslane at the end of July for autumn.",
+    "zones": [
+     "cool"
+    ]
+   },
+   {
+    "nl": "Geef sla en andijvie schaduw in de middag: door hitte schieten ze snel door.",
+    "en": "Give lettuce and endive afternoon shade: heat makes them bolt quickly.",
+    "zones": [
+     "mild"
+    ]
    }
   ],
   "8": [
@@ -142,6 +216,13 @@
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
     "en": "Beans and peas fix their own nitrogen. Grow a heavy feeder there next year."
+   },
+   {
+    "nl": "Plant nieuwe aardbeienplantjes in augustus, dan wortelen ze nog goed voor de winter.",
+    "en": "Plant new strawberry plants in August, so they root well before winter.",
+    "zones": [
+     "cool"
+    ]
    }
   ],
   "9": [
@@ -155,7 +236,12 @@
    },
    {
     "nl": "Plant nieuwe aardbeiplanten, dan hebben ze volgend jaar al een flinke oogst.",
-    "en": "Plant new strawberry plants now for a good crop next year."
+    "en": "Plant new strawberry plants now for a good crop next year.",
+    "zones": [
+     "temperate",
+     "continental",
+     "mild"
+    ]
    },
    {
     "nl": "Bonen en erwten maken zelf stikstof aan. Zet er volgend jaar een zware eter op die plek.",
@@ -195,7 +281,19 @@
    },
    {
     "nl": "Prei, pastinaak en knolselderij kunnen gewoon blijven staan tot je ze nodig hebt.",
-    "en": "Leeks, parsnips and celeriac can stay in the ground until you need them."
+    "en": "Leeks, parsnips and celeriac can stay in the ground until you need them.",
+    "zones": [
+     "temperate",
+     "cool",
+     "mild"
+    ]
+   },
+   {
+    "nl": "Rooi prei, pastinaak en knolselderij voordat de grond bevriest, of dek ze af met een dikke laag stro.",
+    "en": "Lift leeks, parsnips and celeriac before the ground freezes, or cover them with a thick layer of straw.",
+    "zones": [
+     "continental"
+    ]
    }
   ],
   "12": [

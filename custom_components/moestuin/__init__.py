@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 import uuid
 
@@ -16,6 +17,7 @@ from homeassistant.helpers.event import async_call_later, async_track_time_chang
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
+from .climate import garden_zone
 from .const import (
     ATTR_ACTION,
     ATTR_LOG,
@@ -264,6 +266,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             result = await async_identify(
                 hass, data.pests, call.data[ATTR_PHOTO], name, data.language,
                 data.option(CONF_AI_TASK_ENTITY),  # type: ignore[arg-type]
+                data.crops.zone,
             )
         except HomeAssistantError as err:
             raise ServiceValidationError(
@@ -381,7 +384,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Set up Moestuin from a config entry."""
-    crops = await hass.async_add_executor_job(CropDatabase.load)
+    crops = await hass.async_add_executor_job(partial(CropDatabase.load, zone=garden_zone(hass, entry)))
     tips = await hass.async_add_executor_job(Tips.load)
     shop = await hass.async_add_executor_job(Shop.load)
     pests = await hass.async_add_executor_job(Pests.load)

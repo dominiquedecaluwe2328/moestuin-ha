@@ -175,6 +175,10 @@ const I18N = {
     nothing: "Niets deze maand",
     not_setup: "Moestuin is niet gevonden. Installeer en stel de Moestuin-integratie in.",
     no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Moestuin.",
+    climate: {
+      temperate: "Zeeklimaat", continental: "Landklimaat", cool: "Koel klimaat", mild: "Mediterraan klimaat",
+      auto: "op basis van je locatie", chosen: "zelf gekozen",
+    },
     all_crops: "Alle gewassen. Voeg planten toe aan je moestuin om alleen die te zien.",
     now: "nu",
     months: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
@@ -349,6 +353,10 @@ const I18N = {
     nothing: "Nothing this month",
     not_setup: "Moestuin was not found. Install and set up the Moestuin integration.",
     no_weather: "No weather data. Choose a weather source in the Moestuin settings.",
+    climate: {
+      temperate: "Maritime climate", continental: "Continental climate", cool: "Cool climate", mild: "Mediterranean climate",
+      auto: "from your location", chosen: "your choice",
+    },
     all_crops: "All crops. Add plants to your garden to see only those.",
     now: "now",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -1843,7 +1851,8 @@ class MoestuinCard extends HTMLElement {
   _render_calendar() {
     const t = this._t;
     const plants = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested);
-    const rows = plants.length ? plants : this._state("crop_database")?.attributes.crops || [];
+    const info = this._state("crop_database")?.attributes || {};
+    const rows = plants.length ? plants : info.crops || [];
     const now = new Date().getMonth() + 1;
     // One coloured block per action, stacked inside the month cell.
     const cell = (months, m) => {
@@ -1856,6 +1865,7 @@ class MoestuinCard extends HTMLElement {
       <div class="legend">
         ${ACTIONS.map((a) => `<span class="lg" style="--c:${ACTION_STYLE[a].color};--soft:${ACTION_STYLE[a].soft}"><i></i>${esc(t[a])}</span>`).join("")}
       </div>
+      ${t.climate[info.climate] ? `<div class="muted small hint"><ha-icon icon="mdi:map-marker-outline"></ha-icon> ${esc(t.climate[info.climate])}, ${esc(info.climate_auto ? t.climate.auto : t.climate.chosen)}</div>` : ""}
       ${plants.length ? "" : `<div class="muted small hint">${esc(t.all_crops)}</div>`}
       <div class="table-wrap"><table class="cal">
         <thead><tr><th></th>${t.months

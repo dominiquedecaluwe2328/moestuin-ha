@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .climate import TEMPERATE, adapt_crop, adapt_tips, adapt_variety
 from .const import ACTIONS, DEFAULT_LANGUAGE
 
 DATA_FILE = Path(__file__).parent / "data" / "crops.json"
@@ -143,16 +144,18 @@ class CropDatabase:
         crops: list[Crop],
         companions: dict[str, dict[str, list[str]]] | None = None,
         varieties: list[Variety] | None = None,
+        zone: str = TEMPERATE,
     ) -> None:
         """Initialize the database."""
+        self.zone = zone  # the climate zone the calendars are for
         self._crops = {crop.id: crop for crop in crops}
         self._companions = companions or {}
         self._varieties = {v.id: v for v in varieties or [] if v.crop_id in self._crops}
         self._variety_names: dict[str, Variety] | None = None  # filled at the first search
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE) -> CropDatabase:
-        """Load the database from disk. Blocking: run it in the executor."""
+    def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE) -> CropDatabase:
+        """Load the database from disk, for a climate zone. Blocking: run it in the executor."""
         with path.open(encoding="utf-8") as file:
             raw = json.load(file)
         companions_file = path.with_name("companions.json")
@@ -207,7 +210,15 @@ class CropDatabase:
             with more_file.open(encoding="utf-8") as file:
                 for crop_id, items in json.load(file).items():
                     varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
-        return cls(crops, companions, varieties)
+        if zone != TEMPERATE:
+            crop_of = {crop.id: crop for crop in crops}
+            varieties = [
+                adapt_variety(replace(v, tips=adapt_tips(v.tips, zone)), crop_of[v.crop_id], zone)
+                for v in varieties
+                if v.crop_id in crop_of
+            ]
+            crops = [adapt_crop(replace(crop, tips=adapt_tips(crop.tips, zone)), zone) for crop in crops]
+        return cls(crops, companions, varieties, zone)
 
     @property
     def varieties(self) -> list[Variety]:

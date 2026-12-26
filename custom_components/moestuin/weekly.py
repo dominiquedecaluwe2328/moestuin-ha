@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 
 from .binary_sensor import FROST_THRESHOLD_C
+from .climate import frost_season
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -16,7 +17,6 @@ from .const import (
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_WATER,
     FORECAST_DAYS,
-    FROST_SEASON_MONTHS,
     IN_GROUND_ACTIONS,
     REVIEW_MONTH,
 )
@@ -268,7 +268,7 @@ def _cold_lines(data: MoestuinData, not_outside: set[str]) -> list[str]:
     if soon and soon.low <= FROST_THRESHOLD_C:
         if plants := at_risk(soon):
             return lines(soon, plants, "notify.frost")
-        if soon.day.month in FROST_SEASON_MONTHS:
+        if soon.day.month in frost_season(data.crops.zone):
             return [text(language, "notify.frost_general", temp=f"{soon.low:g}", day=_date(soon.day, language))]
 
     coldest = weather.coldest(FORECAST_DAYS)

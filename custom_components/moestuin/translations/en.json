@@ -10,6 +10,7 @@
         "data": {
           "language": "Language",
           "location": "Garden location",
+          "climate": "Climate",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -26,6 +27,7 @@
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
           "location": "Defaults to your Home Assistant home location.",
+          "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
@@ -43,6 +45,7 @@
         "title": "Garden settings",
         "data": {
           "language": "Language",
+          "climate": "Climate",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -59,6 +62,7 @@
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
+          "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
@@ -78,15 +82,24 @@
         "en": "English"
       }
     },
+    "climate": {
+      "options": {
+        "auto": "Automatic, from your location",
+        "temperate": "Maritime (most of England, Wales, Ireland, Netherlands, Belgium, west Germany, most of France)",
+        "continental": "Continental (east and south Germany, Austria, Switzerland, Poland, Czechia, Hungary)",
+        "cool": "Cool (Scotland, Northern Ireland, north-east England, Scandinavia, above 600 metres)",
+        "mild": "Mediterranean (south of France, Italy, coast of Spain)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomato",
         "cucumber": "Cucumber",
         "courgette": "Courgette",
         "pumpkin": "Pumpkin",
-        "bell_pepper": "Bell pepper",
+        "bell_pepper": "Sweet pepper",
         "chili_pepper": "Chili pepper",
-        "eggplant": "Eggplant",
+        "eggplant": "Aubergine",
         "lettuce": "Lettuce",
         "endive": "Endive",
         "spinach": "Spinach",
@@ -110,11 +123,11 @@
         "garlic": "Garlic",
         "potato": "Potato",
         "pea": "Pea",
-        "snow_pea": "Snow pea",
+        "snow_pea": "Mangetout",
         "broad_bean": "Broad bean",
-        "green_bean": "Green bean",
+        "green_bean": "French bean",
         "runner_bean": "Runner bean",
-        "sweet_corn": "Sweet corn",
+        "sweet_corn": "Sweetcorn",
         "strawberry": "Strawberry",
         "rhubarb": "Rhubarb",
         "asparagus": "Asparagus",
@@ -126,7 +139,7 @@
         "thyme": "Thyme",
         "gherkin": "Gherkin",
         "melon": "Melon",
-        "ground_cherry": "Ground cherry",
+        "ground_cherry": "Cape gooseberry",
         "summer_purslane": "Summer purslane",
         "winter_purslane": "Winter purslane",
         "turnip": "Turnip",
@@ -136,7 +149,7 @@
         "cress": "Garden cress",
         "alfalfa": "Alfalfa sprouts",
         "fennel": "Florence fennel",
-        "chicory": "Belgian endive",
+        "chicory": "Chicory",
         "red_cabbage": "Red cabbage",
         "savoy_cabbage": "Savoy cabbage",
         "chinese_cabbage": "Chinese cabbage",
@@ -171,7 +184,7 @@
         "pointed_cabbage": "Pointed cabbage",
         "cavolo_nero": "Cavolo nero",
         "turnip_greens": "Turnip greens",
-        "romaine": "Romaine lettuce",
+        "romaine": "Cos lettuce",
         "daikon": "Daikon radish",
         "hamburg_parsley": "Hamburg parsley",
         "marrowfat_pea": "Marrowfat pea",

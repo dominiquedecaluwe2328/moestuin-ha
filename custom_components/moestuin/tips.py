@@ -6,6 +6,8 @@ from datetime import date
 import json
 from pathlib import Path
 
+from .climate import TEMPERATE, ZONES
+
 TIPS_FILE = Path(__file__).parent / "data" / "tips.json"
 
 
@@ -24,12 +26,12 @@ class Tips:
             raw = json.load(file)
         return cls({int(m): tips for m, tips in raw["monthly"].items()}, raw["general"])
 
-    def for_month(self, month: int, language: str) -> list[str]:
-        """Return this month's tips followed by the general tips."""
+    def for_month(self, month: int, language: str, zone: str = TEMPERATE) -> list[str]:
+        """Return this month's tips for a climate zone, followed by the general tips."""
         tips = self._monthly.get(month, []) + self._general
-        return [tip.get(language) or tip["nl"] for tip in tips]
+        return [tip.get(language) or tip["nl"] for tip in tips if zone in tip.get("zones", ZONES)]
 
-    def of_the_day(self, day: date, language: str) -> str:
+    def of_the_day(self, day: date, language: str, zone: str = TEMPERATE) -> str:
         """Return one tip that changes every day."""
-        tips = self.for_month(day.month, language)
+        tips = self.for_month(day.month, language, zone)
         return tips[day.toordinal() % len(tips)]

@@ -1078,7 +1078,7 @@
    },
    "dishes": {
     "nl": "Roerbak met peultjes, peultjessalade, Aziatische noedels.",
-    "en": "Snow pea stir-fry, snow pea salad, Asian noodles."
+    "en": "Mangetout stir-fry, mangetout salad, Asian noodles."
    }
   },
   "germination_min_c": 5,
@@ -1638,7 +1638,7 @@
    },
    "dishes": {
     "nl": "Ananaskersjam, in chocolade gedoopt, in fruitsalade.",
-    "en": "Ground cherry jam, dipped in chocolate, in fruit salad."
+    "en": "Cape gooseberry jam, dipped in chocolate, in fruit salad."
    }
   },
   "germination_min_c": 18,
@@ -3213,7 +3213,7 @@
    },
    "dishes": {
     "nl": "Caesarsalade, gegrilde bindsla, wraps.",
-    "en": "Caesar salad, grilled romaine, wraps."
+    "en": "Caesar salad, grilled cos lettuce, wraps."
    }
   },
   "germination_min_c": 5,

@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .climate import DESCRIPTIONS, TEMPERATE
 from .const import ACTIONS
 
 _LOGGER = logging.getLogger(__name__)
@@ -53,7 +54,7 @@ STRUCTURE: dict[str, Any] = {
     },
     **{
         action: {
-            "description": f"Months (1-12) to {action.replace('_', ' ')} in the Netherlands/Belgium, empty if not applicable",
+            "description": f"Months (1-12) to {action.replace('_', ' ')} at the location of this garden, empty if not applicable",
             "required": False,
             "selector": {"select": {"options": MONTH_OPTIONS, "multiple": True}},
         }
@@ -70,7 +71,7 @@ LANGUAGE_NAMES = {"nl": "Dutch", "en": "English"}
 
 
 async def async_ai_details(
-    hass: HomeAssistant, plant_name: str, language: str, entity_id: str | None
+    hass: HomeAssistant, plant_name: str, language: str, entity_id: str | None, zone: str = TEMPERATE
 ) -> dict[str, Any]:
     """Ask the configured AI for growing details of a plant.
 
@@ -79,10 +80,10 @@ async def async_ai_details(
     if not hass.services.has_service("ai_task", "generate_data"):
         raise HomeAssistantError("No AI Task integration is set up in Home Assistant")
     instructions = (
-        f"You are an expert vegetable gardener in the Netherlands and Belgium. "
+        f"You are an expert vegetable gardener in {DESCRIPTIONS[zone]}. "
         f"Give the growing requirements for the garden plant '{plant_name}'. "
         f"Answer in {LANGUAGE_NAMES.get(language, 'Dutch')}. "
-        "Use realistic values for a temperate Western European vegetable garden."
+        "Use realistic values for a vegetable garden in that climate."
     )
     service_data: dict[str, Any] = {
         "task_name": "moestuin plant details",
