@@ -1,5 +1,12 @@
 """Tests for the tip of the day and the dashboard card."""
 
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+import pytest
+
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
@@ -116,3 +123,37 @@ def test_microgreen_pictures_exist() -> None:
     base = Path(__file__).parent.parent / "custom_components" / "moestuin"
     for item in json.loads((base / "data" / "microgreens.json").read_text())["microgreens"]:
         assert (base / "frontend" / "microgreens" / f"{item['id']}.webp").is_file(), item["id"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")
+@pytest.mark.parametrize(
+    ("language", "names"),
+    [
+        ("nl", ["Mijn tuin", "Kiemgroenten", "Encyclopedie"]),
+        ("en-GB", ["My garden", "Microgreens", "Plant guide"]),
+        ("fr", ["Mon potager", "Micropousses", "Encyclopédie"]),
+        ("de", ["Mein Garten", "Microgreens", "Lexikon"]),
+        ("es", ["My garden", "Microgreens", "Plant guide"]),
+    ],
+)
+def test_panel_buttons_have_names(language: str, names: list[str]) -> None:
+    """The buttons of the wide layout are named in every language."""
+    panel = Path(__file__).parent.parent / "custom_components/moestuin/frontend/moestuin-panel.js"
+    script = """
+      let html = "";
+      const node = { set innerHTML(value) { html = value; }, getElementById: () => ({ appendChild() {} }), querySelectorAll: () => [] };
+      globalThis.HTMLElement = class { attachShadow() { this.shadowRoot = node; } toggleAttribute() {} };
+      globalThis.customElements = { get: () => undefined, define: (name, cls) => { globalThis.Panel = cls; } };
+      globalThis.document = { createElement: () => ({ setConfig() {} }) };
+      await import(process.argv[1]);
+      const panel = new Panel();
+      panel._hass = { locale: { language: process.argv[2] } };
+      panel._wireViews = () => {};
+      panel._build(true);
+      console.log(JSON.stringify([...html.matchAll(/data-view="[a-z]+">([^<]*)</g)].map((m) => m[1])));
+    """
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", script, panel.as_uri(), language],
+        capture_output=True, text=True, check=True, timeout=30,
+    )
+    assert json.loads(result.stdout) == names
