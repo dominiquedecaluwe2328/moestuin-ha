@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.33.0";
+const PANEL_VERSION = "0.33.1";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["microgreens", "guide"];
@@ -99,12 +99,13 @@ class MoestuinPanel extends HTMLElement {
   _build(wide) {
     const title = this._panel?.title || "Moestuin";
     const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
-    const words = {
+    const names = {
       nl: { garden: "Mijn tuin", microgreens: "Kiemgroenten", guide: "Encyclopedie" },
       en: { garden: "My garden", microgreens: "Microgreens", guide: "Plant guide" },
       fr: { garden: "Mon potager", microgreens: "Micropousses", guide: "Encyclopédie" },
       de: { garden: "Mein Garten", microgreens: "Microgreens", guide: "Lexikon" },
     };
+    const words = names[lang] || names.en;
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; height: 100%; background: #f3eedf; overflow-y: auto; }
