@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.28.0";
+const CARD_VERSION = "0.29.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -44,7 +44,7 @@ const I18N = {
     water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
+    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
     kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
@@ -218,7 +218,7 @@ const I18N = {
     water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
+    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
     kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
@@ -1017,7 +1017,7 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
-          ${this._tipBlock(p.tips, ["thinning", "water", "fertilizer", "care"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care"], t.tips_title)}
           ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}

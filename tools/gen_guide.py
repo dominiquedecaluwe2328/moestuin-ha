@@ -11,6 +11,8 @@ herbs.txt, flowers.txt and vegetables.txt hold one block per plant:
   taste nl|taste en|cooking nl|cooking en
   dishes nl|dishes en
   !caution nl|caution en        (optional)
+more_plants.txt has one line per plant, explained in that file. varieties.txt goes to
+data/guide_varieties.json, see gen_varieties.py.
 An icon is "=other_crop", or "shape:#colour" for a drawing by tools/make_guide_icons.py.
 """
 
@@ -21,11 +23,13 @@ from pathlib import Path
 import re
 import unicodedata
 
+import gen_varieties
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "guide"
 DATA = HERE.parent / "custom_components" / "moestuin" / "data"
 
-GROUPS = {"k": "herb", "f": "flower", "g": "vegetable", "t": "tomato", "a": "potato"}
+GROUPS = {"k": "herb", "f": "flower", "g": "vegetable", "t": "tomato", "a": "potato", "o": "fruit", "x": "field"}
 SUN = {"z": "full_sun", "p": "partial_shade", "h": "partial_shade", "s": "shade"}
 LEVEL = {"l": "low", "m": "medium", "h": "high"}
 FEEDING = {"l": "light", "m": "medium", "h": "heavy"}
@@ -84,6 +88,9 @@ def thinning(kind: str, indoors: list[int], outdoors: list[int], sp: int, row: i
             nl += f" Buiten zaaien kan ook: dun dan uit tot {sp} cm."
             en += f" You can also sow outdoors: then thin to {sp} cm."
         return both(nl, en)
+    if kind == "green_manure":
+        return both(f"Strooi het zaad breed uit en hark het licht in, of zaai in rijen van {row} cm. Uitdunnen is niet nodig.",
+                    f"Scatter the seed and rake it in lightly, or sow in rows {row} cm apart. No thinning needed.")
     if outdoors and kind == "seed":
         return both(f"Zaai buiten dun in rijen van {row} cm uit elkaar. Dun uit tot {sp} cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
                     f"Sow thinly outdoors in rows {row} cm apart. Thin to {sp} cm in the row once seedlings have 2 to 3 true leaves.")
@@ -127,6 +134,82 @@ def plants(name: str, own_group: str) -> list[dict]:
             "germination_min_c": number(germ),
             "water_l_m2_week": LITRES[water],
             "aliases": [a for a in aliases.split(";") if a], "tips": tips,
+        })
+    return out
+
+
+# ---------------------------------------------------------------- fruit, grains and more
+CLASS_GROUP = {"s": "o", "c": "o", "n": "o", "b": "o", "g": "x", "m": "x", "h": "k", "w": "k"}  # the rest: vegetable
+CLASS_COOKING = {
+    "s": ("Vers eten, of verwerken tot jam, sap en gebak.", "Eat fresh, or turn into jam, juice and baking."),
+    "c": ("Vers, in desserts, sauzen en drankjes.", "Fresh, in desserts, sauces and drinks."),
+    "n": ("Drogen en kraken; rauw, geroosterd of in gebak.", "Dry and crack; raw, roasted or in baking."),
+    "b": ("Vers van de plant, in desserts of als jam.", "Fresh from the plant, in desserts or as jam."),
+    "v": ("Jong blad rauw, ouder blad kort stoven of roerbakken.", "Young leaves raw, older leaves briefly braised or stir-fried."),
+    "r": ("Goed schoonmaken en gaar koken, stoven of roosteren.", "Clean well and cook through: boil, braise or roast."),
+    "u": ("Stoven, roerbakken of in soep.", "Stew, stir-fry or use in soup."),
+    "l": ("Fijngesneden, rauw of kort meegebakken.", "Finely chopped, raw or briefly fried."),
+    "p": ("Altijd gaar koken; gedroogde bonen eerst een nacht weken.", "Always cook through; soak dried beans overnight first."),
+    "g": ("Dorsen en schonen, dan koken of malen.", "Thresh and clean, then cook or grind."),
+    "h": ("Vers of gedroogd, met mate gebruiken.", "Fresh or dried, use sparingly."),
+    "w": ("Vers of gedroogd als smaakmaker.", "Fresh or dried as a flavouring."),
+    "m": ("Bedoeld voor de bodem, niet voor de keuken.", "Meant for the soil, not for the kitchen."),
+}
+HOT_COOKING = ("Fijngesneden meebakken, in saus of gedroogd. Begin met een klein beetje.", "Fry finely chopped, in sauce or dried. Start with a little.")
+OWN_COOKING = {
+    "rocoto": HOT_COOKING, "habanero": HOT_COOKING, "aji": HOT_COOKING, "tabasco_pepper": HOT_COOKING,
+    "olive": ("Niet rauw te eten: eerst weken in pekel tot de bitterheid weg is.", "Not edible raw: cure in brine until the bitterness is gone."),
+    "quince": ("Altijd koken: rauw zijn ze hard en wrang.", "Always cook: raw quinces are hard and astringent."),
+    "medlar": ("Laat ze na de vorst zacht en bruin worden en lepel ze dan uit.", "Let them turn soft and brown after frost, then spoon out."),
+    "blackthorn": ("Na de vorst plukken en verwerken; rauw zijn ze erg wrang.", "Pick after frost and process; raw they are very astringent."),
+    "aronia": ("Liefst verwerken tot sap of jam, of drogen.", "Best turned into juice or jam, or dried."),
+    "sea_buckthorn": ("Persen tot sap en zoeten.", "Press for juice and sweeten."),
+    "trifoliate_orange": ("Alleen verwerkt, met veel suiker.", "Only processed, with plenty of sugar."),
+    "makrut_lime": ("Blad meekoken en eruit halen; schil raspen.", "Simmer the leaves and remove; grate the zest."),
+    "hop": ("Jonge scheuten kort bakken; bellen drogen.", "Fry young shoots briefly; dry the cones."),
+    "caper": ("Bloemknoppen inleggen in zout of azijn.", "Preserve the flower buds in salt or vinegar."),
+    "taro": ("Knol en blad altijd goed gaar koken, nooit rauw eten.", "Always cook corms and leaves thoroughly, never eat raw."),
+    "jicama": ("Schillen en rauw eten of kort roerbakken.", "Peel and eat raw or stir-fry briefly."),
+    "sugar_beet": ("Raspen of inkoken tot stroop.", "Grate or boil down to syrup."),
+    "tea": ("Jonge blaadjes drogen en trekken in heet water.", "Dry the young leaves and steep in hot water."),
+    "bottle_gourd": ("Jonge vruchten koken of roerbakken; rijpe vruchten drogen als kalebas.", "Cook or stir-fry young fruits; dry ripe ones as a calabash."),
+    "peanut": ("Drogen en roosteren, of koken in de dop.", "Dry and roast, or boil in the shell."),
+    "litchi_tomato": ("Rauw als ze helemaal rood zijn, of als saus.", "Raw once fully red, or as a sauce."),
+    "asparagus_pea": ("Heel jong plukken en kort stomen.", "Pick very young and steam briefly."),
+    "rat_tail_radish": ("Rauw als snack, ingelegd of kort roergebakken.", "Raw as a snack, pickled or briefly stir-fried."),
+}
+
+
+def more_plants() -> list[dict]:
+    out = []
+    for line in lines("more_plants.txt"):
+        (ident, nl, en, latin, family, cls, si, so, po, harvest, needs, low, sp, row, days, germ, icon,
+         care_nl, care_en, taste_nl, taste_en, dishes_nl, dishes_en, *caution) = line.split("|")
+        indoors, outdoors = months(si), months(so)
+        sown = bool(indoors or outdoors)
+        if cls == "m":
+            kind = "green_manure"
+        elif cls in "scnwb":
+            kind = "plant"
+        else:
+            kind = "seed" if sown else {"r": "tuber", "l": "bulb"}.get(cls, "plant")
+        sun, water, feed, soil = needs
+        water, feed = LEVEL[water], FEEDING[feed]
+        tips = {
+            "thinning": thinning(kind, indoors, outdoors, int(sp), int(row)),
+            "water": both(*WATER[water]), "fertilizer": both(*FERTILIZER[feed]), "care": both(care_nl, care_en),
+            "taste": both(taste_nl, taste_en), "cooking": both(*OWN_COOKING.get(ident, CLASS_COOKING[cls])),
+            "dishes": both(dishes_nl, dishes_en),
+        }
+        if caution:
+            tips["caution"] = both(*caution)
+        out.append({
+            "id": ident, "name": both(nl, en), "latin": latin, "kind": kind, "family": family,
+            "groups": [GROUPS[CLASS_GROUP.get(cls, "g")]], "icon": icon[1:] if icon.startswith("=") else ident,
+            "sow_indoors": indoors, "sow_outdoors": outdoors, "plant_out": months(po), "harvest": months(harvest),
+            "sun": SUN[sun], "water": water, "feeding": feed, "soil": SOIL[soil],
+            "min_temp_c": int(low), "spacing_cm": int(sp), "row_spacing_cm": int(row), "days_to_harvest": number(days),
+            "germination_min_c": number(germ), "water_l_m2_week": LITRES[water], "aliases": [], "tips": tips,
         })
     return out
 
@@ -287,7 +370,7 @@ def existing() -> dict[str, dict]:
 
 
 def main() -> None:
-    crops = plants("herbs.txt", "k") + plants("flowers.txt", "f") + plants("vegetables.txt", "g")
+    crops = plants("herbs.txt", "k") + plants("flowers.txt", "f") + plants("vegetables.txt", "g") + more_plants()
     # An icon may borrow from a plant that itself borrows an icon.
     icons = {crop["id"]: crop["icon"] for crop in crops}
     for crop in crops:
@@ -303,6 +386,18 @@ def main() -> None:
     ])
     (DATA / "guide.json").write_text("{\n" + body + "}\n", encoding="utf-8")
     print(len(crops), "plants,", {k: len(v) for k, v in guide["varieties"].items()})
+
+    # The varieties from varieties.txt, except the ones described by hand.
+    base = json.loads((DATA / "crops.json").read_text(encoding="utf-8"))["crops"]
+    first = json.loads((DATA / "varieties.json").read_text(encoding="utf-8"))["varieties"]
+    taken: dict[str, set[str]] = {}
+    for source in (first, guide["varieties"]):
+        for crop_id, items in source.items():
+            names = (text.split("'", 1)[1] for item in items for text in item["name"].values() if "'" in text)
+            taken.setdefault(crop_id, set()).update(slug(name) for name in names)
+    more = gen_varieties.varieties(lines("varieties.txt"), {crop["id"]: crop for crop in [*base, *crops]}, taken)
+    gen_varieties.write(DATA / "guide_varieties.json", more)
+    print(sum(map(len, more.values())), "varieties of", len(more), "plants")
 
 
 if __name__ == "__main__":
