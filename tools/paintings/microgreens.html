@@ -34,6 +34,14 @@ const PLANTS = {
   coriander: oval({ L: .12, W: .014, n: 380, h: .32, leaf: D, extra: 'coriander', extraN: .55 }),
   shiso: { shape: 'heart', L: .055, W: .055, n: 420, h: .22, leaf: ['#a0567f', '#6d2a5c', '#53204c'], stem: ['#dfa9c4', '#9c4577'], notch: .08, extra: 'shiso', rib: '#c07aa5' },
   leek: { shape: 'leek', n: 560, h: .44, leaf: ['#e6f0cc', '#6fae4e', '#4d9440'] },
+  chia: heart({ L: .062, W: .05, n: 480, h: .24, leaf: D, stem: ['#f3efe6', '#d6d8b4'], notch: .14 }),
+  linseed: oval({ L: .075, W: .021, n: 560, h: .27, blunt: true, thick: .75 }),
+  adzuki: { shape: 'mung', n: 560, sprouter: true, bean: ['#b8404a', '#7a1f2b'] },
+  chickpea: { shape: 'mung', n: 300, sprouter: true, bean: ['#e6c98e', '#c79f5c'], beanSize: 2.5, len: .45 },
+  garlic: { shape: 'grass', n: 330, h: .5, W: .014, leaf: ['#eef3d3', '#63a545', '#3f8a35'], tip: .25 },
+  carrot: oval({ L: .1, W: .0085, n: 470, h: .28, extra: 'coriander', extraN: .4, stem: ['#f3e3dc', '#c9d79a'], thick: .75 }),
+  anise: oval({ L: .085, W: .014, n: 430, h: .29, leaf: G, extra: 'coriander', extraN: .5, thick: .8 }),
+  borage: oval({ L: .12, W: .056, n: 240, h: .28, leaf: ['#a8c98e', '#5f9a54', '#4a8545'], stem: ['#f6f3ea', '#dfe6c8'], thick: 1.7, blunt: true }),
   popcorn: { shape: 'grass', n: 250, h: .5, W: .024, leaf: ['#fbf6d2', '#f3de6a', '#e9cb45'], tip: .5, rolled: true },
 };
 const id = new URLSearchParams(location.search).get('id');
@@ -130,11 +138,11 @@ function seedling() {
 }
 // Mung beans are grown in the dark: thick white sprouts with a yellow bean, lying in a heap.
 function mung() {
-  const l = .2 + rnd() * .1, b = (rnd() - .5) * .16;
+  const l = (.2 + rnd() * .1) * (P.len || 1), size = P.beanSize || 1, bean = P.bean || ['#f0dc7a', '#cfc452'], b = (rnd() - .5) * .16;
   const s = stalk([[0, 0, -l / 2], [b * .6, .01, -l * .1], [b, 0, l * .3], [b * .4, .012, l / 2]], .004, .0145, ['#f1ead2', '#fffef6']);
   const parts = [s];
-  for (const q of [-1, 1]) { const e = new THREE.SphereGeometry(1, 10, 8); const n = e.attributes.position.count, col = []; for (let i = 0; i < n; i++) { const cc = mix('#f0dc7a', '#cfc452', e.attributes.position.getY(i) * .5 + .5); col.push(cc.r, cc.g, cc.b); }
-    const g = geometry([...e.attributes.position.array], col, [...e.index.array]); g.scale(.012, .014, .026); parts.push(at(g, s.tip.x + q * .009, s.tip.y, s.tip.z + .016, q * .25)); }
+  for (const q of [-1, 1]) { const e = new THREE.SphereGeometry(1, 10, 8); const n = e.attributes.position.count, col = []; for (let i = 0; i < n; i++) { const cc = mix(bean[0], bean[1], e.attributes.position.getY(i) * .5 + .5); col.push(cc.r, cc.g, cc.b); }
+    const g = geometry([...e.attributes.position.array], col, [...e.index.array]); g.scale(.012 * size, .014 * size, (size > 1 ? .017 : .026) * size); parts.push(at(g, s.tip.x + q * .009 * size, s.tip.y, s.tip.z + .016, q * .25)); }
   return mergeGeometries(parts);
 }
 

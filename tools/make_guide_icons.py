@@ -209,23 +209,111 @@ def berry(c):
     return out + "".join(ell(x, y, 5.4, 5.4, c) + dot(x, y, 1.9, "#2b2222") for x, y in ((22, 22), (32, 14), (42, 22), (27, 31), (38, 31)))
 
 
+def grapes(c):
+    out = line("M32 6 L32 18 M32 10 Q42 6 48 10", "#7a5a40", 2.8) + round_leaf(32, 14, 21, 9, 165, LEAF_A)
+    for row, count in enumerate((4, 5, 4, 3, 2, 1)):
+        for i in range(count):
+            x, y = 32 + (i - (count - 1) / 2) * 8.6, 22 + row * 7.2
+            out += ell(x, y, 5, 5, c, edge(c), 1) + dot(x - 1.6, y - 1.7, 1.4, light(c, 0.65))
+    return out
+
+
+def fruit(c):
+    out = line("M32 20 Q32 12 37 6", "#7a5a40", 3) + round_leaf(34, 13, 18, 6.5, -12, LEAF_A)
+    out += path("M32 20 Q42 12 51 21 Q59 33 50 47 Q42 60 32 56 Q22 60 14 47 Q5 33 13 21 Q22 12 32 20Z", c, edge(c), 1.5)
+    return out + ell(20, 29, 4, 7, light(c, 0.5), "none", rot=22)
+
+
+def cherry(c):
+    out = line("M20 40 Q24 20 40 9 M44 42 Q46 24 40 9", STEM, 2.6) + round_leaf(40, 11, 21, 8, 165, LEAF_A)
+    return out + "".join(ell(x, y, 11.5, 11, c, edge(c), 1.5) + ell(x - 4, y - 3, 2.2, 3.6, light(c, 0.55), "none", rot=25) for x, y in ((20, 47), (45, 49)))
+
+
+def bramble(c):
+    out = line("M32 5 L32 18", STEM, 3)
+    for row, count in enumerate((3, 4, 5, 4, 3, 2)):
+        for i in range(count):
+            x, y = 32 + (i - (count - 1) / 2) * 8, 24 + row * 6.6
+            out += ell(x, y, 5, 4.8, c, edge(c), 1) + dot(x - 1.4, y - 1.5, 1.3, light(c, 0.55))
+    return out + "".join(leaf(32, 18, 17, 4.5, a, t) for a, t in ((-190, LEAF_A), (10, LEAF_A), (145, LEAF_B), (35, LEAF_B), (90, LEAF_A)))
+
+
+def nut(c):
+    out = round_leaf(32, 20, 25, 10, -155, LEAF_A) + round_leaf(32, 20, 25, 10, -25, LEAF_B)
+    out += path("M32 13 Q53 21 51 41 Q48 57 32 61 Q16 57 13 41 Q11 21 32 13Z", c, edge(c), 1.5)
+    out += line("M32 15 Q29 38 32 59 M23 23 Q17 38 24 53 M41 23 Q47 38 40 53", dark(c, 0.72), 1.5)
+    return out + ell(23, 31, 2.6, 6, light(c, 0.45), "none", rot=14)
+
+
+def citrus(c):
+    out = round_leaf(24, 15, 22, 8, -35, LEAF_A) + ell(26, 36, 19, 19, c, edge(c), 1.5) + ell(19, 28, 4, 6, light(c, 0.55), "none", rot=30)
+    out += ell(44, 45, 15, 15, c, edge(c), 1.5) + ell(44, 45, 12.4, 12.4, light(c, 0.8), "none")
+    for i in range(8):
+        a = math.radians(45 * i + 22)
+        out += group(path("M2 0 L10.5 -3.4 Q12.4 0 10.5 3.4Z", light(c, 0.15), "none", 0), f"translate(44 45) rotate({n(math.degrees(a))})")
+    return out
+
+
+def gourd(c):
+    out = line("M34 14 Q32 7 40 5", STEM, 3.6) + round_leaf(34, 12, 20, 9, 172, LEAF_A)
+    out += path("M34 12 Q43 14 41 25 Q41 31 48 36 Q58 48 46 57 Q32 64 18 57 Q6 48 16 36 Q25 30 26 23 Q26 13 34 12Z", c, edge(c), 1.5)
+    out += line("M32 16 Q30 40 32 60 M25 34 Q18 46 24 58 M40 33 Q47 46 41 58", dark(c, 0.78), 1.3)
+    return out + ell(20, 45, 2.8, 6.5, light(c, 0.5), "none", rot=18)
+
+
+def leafy(c):
+    out = ""
+    for angle, size, tint in ((-160, 25, 0), (-20, 25, 0), (-135, 29, 0.1), (-45, 29, 0.1), (-108, 33, 0.2), (-72, 33, 0.2), (-90, 38, 0.3)):
+        out += round_leaf(32, 57, size * 1.3, size * 0.33, angle, light(c, tint))
+    return out + ell(32, 57, 6, 3.6, light(c, 0.7), edge(c), 1)
+
+
+def pod(c):
+    out = line("M10 8 Q34 12 54 30", STEM, 2.8) + round_leaf(18, 10, 18, 7, -35, LEAF_A) + round_leaf(40, 19, 17, 7, -45, LEAF_B)
+    for x, y, turn in ((20, 12, 78), (34, 17, 62), (48, 25, 74)):
+        body = path("M0 0 Q18 -10 36 0 Q40 3 43 1 Q38 9 30 7 Q14 9 0 0Z", c, edge(c), 1.4)
+        body += "".join(ell(9 + i * 8, 0.5, 3, 2.9, light(c, 0.4), "none") for i in range(4))
+        out += group(body, f"translate({x} {y}) rotate({turn})")
+    return out
+
+
+def grain(c):
+    out = ""
+    for x, lean, top in ((18, -9, 20), (46, 9, 20), (32, 0, 9)):
+        out += line(f"M32 62 Q{x} 48 {x} {top + 18}", dark(c, 0.8), 2.2)
+        for i in range(5):
+            y = top + 20 - i * 4.6
+            for side in (-1, 1):
+                out += group(ell(0, 0, 5, 2.4, c, edge(c), 0.9), f"translate({n(x + side * 3.4 + lean * i * 0.12)} {n(y)}) rotate({-55 if side > 0 else -125})")
+        out += line(f"M{x} {top} l{n(lean * .3 - 4)} -7 M{x} {top} l{n(lean * .3)} -8 M{x} {top} l{n(lean * .3 + 4)} -7", dark(c, 0.8), 1)
+    return out
+
+
+def grass(c):
+    out = ""
+    for x, y, bend in ((8, 26, 18), (56, 26, 46), (16, 12, 24), (48, 12, 40), (27, 6, 29), (39, 8, 36)):
+        out += path(f"M30 61 Q{bend} 38 {x} {y} Q{bend + 5} 40 34 61Z", light(c, 0.1 + (x % 5) * 0.07), edge(c), 1)
+    return out
+
+
 SHAPES = {f.__name__: f for f in (daisy, pansy, mallow, pink, lily, rose, poppy, blossom, star, cross, bell, globe,
-                                  thistle, raceme, umbel, spike, crocus, rhizome, tuber, root, conifer, berry)}
+                                  thistle, raceme, umbel, spike, crocus, rhizome, tuber, root, conifer, berry, herb,
+                                  grapes, fruit, cherry, bramble, nut, citrus, gourd, leafy, pod, grain, grass)}
 SHAPES["basil"] = SHAPES["sage"] = herb
 
 
 def main() -> None:
     count = 0
+    wanted = []  # (plant id, "shape:#colour")
     for name in ("herbs.txt", "flowers.txt", "vegetables.txt"):
-        for row in lines(name):
-            if not row.startswith("@"):
-                continue
-            parts = row[1:].split("|")
-            shape, _, colour = parts[8].partition(":")
-            if colour:
-                svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{SHAPES[shape](colour)}</svg>'
-                (OUT / f"{parts[0]}.svg").write_text(svg + "\n", encoding="utf-8")
-                count += 1
+        wanted += [(p[0], p[8]) for p in (row[1:].split("|") for row in lines(name) if row.startswith("@"))]
+    wanted += [(p[0], p[16]) for p in (row.split("|") for row in lines("more_plants.txt"))]
+    for ident, icon in wanted:
+        shape, _, colour = icon.partition(":")
+        if colour:
+            svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{SHAPES[shape](colour)}</svg>'
+            (OUT / f"{ident}.svg").write_text(svg + "\n", encoding="utf-8")
+            count += 1
     print(count, "icons")
 
 

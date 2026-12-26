@@ -40,7 +40,7 @@ class Crop:
     row_spacing_cm: int | None = None
     # For the encyclopedia, from guide.json.
     latin: str = ""
-    groups: tuple[str, ...] = ()  # herb, flower, vegetable, tomato, potato
+    groups: tuple[str, ...] = ()  # herb, flower, vegetable, tomato, potato, fruit, field
     icon: str | None = None
     # Only in the encyclopedia: can be looked up and added to the garden, but is left
     # out of "this month", the calendar and suggestions, which would become endless.
@@ -115,8 +115,9 @@ class Variety:
         """Return the bare variety names, e.g. Moneymaker (without 'Tomato')."""
         names = []
         for value in self.names.values():
-            if "'" in value:
-                names.append(value.split("'")[1])
+            # Up to the last quote: some names have an apostrophe, such as 'Hild's Neckarruhm'.
+            if short := value.partition("'")[2].rpartition("'")[0]:
+                names.append(short)
         return names
 
     @classmethod
@@ -147,6 +148,7 @@ class CropDatabase:
         self._crops = {crop.id: crop for crop in crops}
         self._companions = companions or {}
         self._varieties = {v.id: v for v in varieties or [] if v.crop_id in self._crops}
+        self._variety_names: dict[str, Variety] | None = None  # filled at the first search
 
     @classmethod
     def load(cls, path: Path = DATA_FILE) -> CropDatabase:
@@ -200,6 +202,11 @@ class CropDatabase:
             crops.extend(replace(Crop.from_dict(item), extended=True) for item in guide["crops"])
             for crop_id, items in guide["varieties"].items():
                 varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
+        more_file = path.with_name("guide_varieties.json")
+        if more_file.exists():
+            with more_file.open(encoding="utf-8") as file:
+                for crop_id, items in json.load(file).items():
+                    varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
         return cls(crops, companions, varieties)
 
     @property
@@ -227,16 +234,30 @@ class CropDatabase:
             return variety
         if self.find(wanted):
             return None  # a crop, not a variety: "Rocket" is also a potato
-        plain = wanted.replace("'", "")
+        if self._variety_names is None:
+            self._variety_names = self._index_varieties()
+        return self._variety_names.get(wanted) or self._variety_names.get(wanted.replace("'", ""))
+
+    def _index_varieties(self) -> dict[str, Variety]:
+        """Return every way to write a variety name, without capitals.
+
+        A bare name that several crops use, such as Perfection, goes to the main list or the
+        first crop; the full name always finds the right one.
+        """
+        full: dict[str, Variety] = {}
+        bare: dict[str, Variety] = {}
         for variety in self._varieties.values():
             crop = self._crops[variety.crop_id]
-            options = {n.casefold() for n in variety.names.values()}
+            for name in variety.names.values():
+                full.setdefault(name.casefold(), variety)
             for short in [*variety.short_names, *variety.aliases]:
-                options.add(short.casefold())
-                options.update(f"{c.casefold()} {short.casefold()}" for c in crop.names.values())
-            if wanted in options or plain in {o.replace("'", "") for o in options}:
-                return variety
-        return None
+                bare.setdefault(short.casefold(), variety)
+                for name in crop.names.values():
+                    full.setdefault(f"{name} {short}".casefold(), variety)
+        index = {**bare, **full}
+        for name, variety in list(index.items()):
+            index.setdefault(name.replace("'", ""), variety)
+        return index
 
     def friends(self, crop_id: str) -> list[str]:
         """Return the ids of crops that grow well next to this one."""

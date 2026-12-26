@@ -1,4 +1,4 @@
-# crop id|latin name|groups: k herb, g vegetable (flowers come from flowers_existing.txt)
+# crop id|latin name|groups: k herb, g vegetable, o fruit, x grains and green manure (flowers come from flowers_existing.txt)
 tomato|Solanum lycopersicum|t
 cucumber|Cucumis sativus|g
 courgette|Cucurbita pepo|g
@@ -34,7 +34,7 @@ broad_bean|Vicia faba|g
 green_bean|Phaseolus vulgaris|g
 runner_bean|Phaseolus coccineus|g
 sweet_corn|Zea mays convar. saccharata|g
-strawberry|Fragaria × ananassa|g
+strawberry|Fragaria × ananassa|og
 rhubarb|Rheum rhabarbarum|g
 asparagus|Asparagus officinalis|g
 basil|Ocimum basilicum|k
@@ -44,8 +44,8 @@ dill|Anethum graveolens|k
 coriander|Coriandrum sativum|k
 thyme|Thymus vulgaris|k
 gherkin|Cucumis sativus|g
-melon|Cucumis melo|g
-ground_cherry|Physalis peruviana|g
+melon|Cucumis melo|og
+ground_cherry|Physalis peruviana|og
 summer_purslane|Portulaca oleracea|g
 winter_purslane|Claytonia perfoliata|g
 turnip|Brassica rapa subsp. rapa|g
@@ -66,8 +66,8 @@ oregano|Origanum vulgare|k
 sage|Salvia officinalis|k
 rosemary|Salvia rosmarinus|k
 mint|Mentha|k
-mustard|Sinapis alba|kg
-phacelia|Phacelia tanacetifolia|
+mustard|Sinapis alba|kgx
+phacelia|Phacelia tanacetifolia|x
 lovage|Levisticum officinale|k
 tarragon|Artemisia dracunculus|k
 lemon_balm|Melissa officinalis|k
@@ -94,7 +94,7 @@ romaine|Lactuca sativa var. longifolia|g
 daikon|Raphanus sativus var. longipinnatus|g
 hamburg_parsley|Petroselinum crispum var. tuberosum|g
 marrowfat_pea|Pisum sativum|g
-watermelon|Citrullus lanatus|g
+watermelon|Citrullus lanatus|og
 mizuna|Brassica rapa var. nipposinica|g
 horseradish|Armoracia rusticana|kg
 oca|Oxalis tuberosa|g

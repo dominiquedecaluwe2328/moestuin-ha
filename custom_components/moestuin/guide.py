@@ -44,6 +44,15 @@ def _search_names(crop: Crop, variety: Variety | None) -> str:
     return " ".join([*crop.names.values(), *crop.aliases, crop.latin]).casefold()
 
 
+def _groups(crop: Crop, variety: Variety | None) -> list[str]:
+    if not variety:
+        return list(crop.groups)
+    if crop.id in GROUP_OF_CROP:
+        return [GROUP_OF_CROP[crop.id]]
+    # The flowers of a pumpkin are edible, but 150 pumpkins would hide the real flowers.
+    return [group for group in crop.groups if group != "flower"] or list(crop.groups)
+
+
 def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, Any]:
     details = variety.details if variety else {}
     return {
@@ -52,7 +61,7 @@ def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, An
         "name": (variety or crop).name(language),
         "latin": crop.latin,
         "type": variety.type(language) if variety else None,
-        "groups": [GROUP_OF_CROP[crop.id]] if variety else list(crop.groups),
+        "groups": _groups(crop, variety),
         "icon": crop.icon or crop.id,
         "sun": details.get("sun", crop.sun),
         "months": {action: list(details.get(action, crop.months(action))) for action in ACTIONS},

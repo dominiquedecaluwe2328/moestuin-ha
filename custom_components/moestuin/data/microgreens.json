@@ -1068,6 +1068,359 @@
      "en": "On a dessert, in a salad with prawns, as a snack."
     }
    }
+  },
+  {
+   "id": "chia",
+   "name": {
+    "nl": "Chia",
+    "en": "Chia"
+   },
+   "latin": "Salvia hispanica",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    14
+   ],
+   "seed_g": 5,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Chiazaad",
+    "Chia seeds"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Strooi heel dun en week niet: natte chiazaden vormen een laagje gel. Vernevel twee keer per dag in plaats van te gieten.",
+     "en": "Scatter very thinly and do not soak: wet chia seeds form a layer of gel. Mist twice a day instead of pouring."
+    },
+    "taste": {
+     "nl": "Fris en licht muntachtig.",
+     "en": "Fresh and slightly minty."
+    },
+    "dishes": {
+     "nl": "Op een smoothie, in een salade, op avocadotoast.",
+     "en": "On a smoothie, in a salad, on avocado toast."
+    }
+   }
+  },
+  {
+   "id": "linseed",
+   "name": {
+    "nl": "Lijnzaad",
+    "en": "Linseed"
+   },
+   "latin": "Linum usitatissimum",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    8,
+    12
+   ],
+   "seed_g": 10,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Vlas",
+    "Vlaskiem",
+    "Flax",
+    "Flaxseed"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Niet weken, want het zaad wordt slijmerig. Zaai in één laag op een vochtig matje en vernevel vaak.",
+     "en": "Do not soak, as the seed turns slimy. Sow in a single layer on a moist mat and mist often."
+    },
+    "taste": {
+     "nl": "Zacht, licht nootachtig en iets kruidig.",
+     "en": "Mild, slightly nutty and a little spicy."
+    },
+    "dishes": {
+     "nl": "Op brood met kaas, door kwark, in een salade.",
+     "en": "On bread with cheese, in quark, in a salad."
+    },
+    "caution": {
+     "nl": "Eet kleine beetjes: in grote hoeveelheden bevat vlas stoffen die blauwzuur kunnen vormen.",
+     "en": "Eat small amounts: in large quantities flax contains substances that can form cyanide."
+    }
+   }
+  },
+  {
+   "id": "adzuki",
+   "name": {
+    "nl": "Adukiboon",
+    "en": "Adzuki bean"
+   },
+   "latin": "Vigna angularis",
+   "level": "easy",
+   "method": "sprouter",
+   "soak_hours": [
+    8,
+    12
+   ],
+   "dark_days": 2,
+   "harvest_days": [
+    4,
+    6
+   ],
+   "seed_g": 60,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Azukiboon",
+    "Azukibonen",
+    "Aduki"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Spoel twee tot drie keer per dag en laat goed uitlekken. Oogst als de kiem 1 tot 2 cm lang is.",
+     "en": "Rinse two to three times a day and drain well. Harvest when the sprout is 1 to 2 cm long."
+    },
+    "taste": {
+     "nl": "Zoet en nootachtig, steviger dan taugé.",
+     "en": "Sweet and nutty, firmer than mung bean sprouts."
+    },
+    "dishes": {
+     "nl": "In een roerbak, noedelsoep, lauwwarme rijstsalade.",
+     "en": "In a stir-fry, noodle soup, lukewarm rice salad."
+    },
+    "caution": {
+     "nl": "Kook of roerbak ze een paar minuten: rauwe peulvruchten zijn slecht verteerbaar.",
+     "en": "Cook or stir-fry them for a few minutes: raw pulses are hard to digest."
+    }
+   }
+  },
+  {
+   "id": "chickpea",
+   "name": {
+    "nl": "Kikkererwt",
+    "en": "Chickpea"
+   },
+   "latin": "Cicer arietinum",
+   "level": "easy",
+   "method": "sprouter",
+   "soak_hours": [
+    10,
+    12
+   ],
+   "dark_days": 2,
+   "harvest_days": [
+    3,
+    5
+   ],
+   "seed_g": 80,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Kikkererwten",
+    "Garbanzo"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De zaden worden ruim twee keer zo groot: vul de pot niet te vol. Oogst al bij een kort kiempje, dan zijn ze op hun best.",
+     "en": "The seeds more than double in size: do not overfill the jar. Harvest with a short sprout, when they are at their best."
+    },
+    "taste": {
+     "nl": "Nootachtig en vol.",
+     "en": "Nutty and full."
+    },
+    "dishes": {
+     "nl": "Hummus van gekiemde kikkererwten, curry, geroosterd als snack.",
+     "en": "Hummus from sprouted chickpeas, curry, roasted as a snack."
+    },
+    "caution": {
+     "nl": "Kook of roerbak ze een paar minuten: rauwe peulvruchten zijn slecht verteerbaar.",
+     "en": "Cook or stir-fry them for a few minutes: raw pulses are hard to digest."
+    }
+   }
+  },
+  {
+   "id": "garlic",
+   "name": {
+    "nl": "Knoflookscheuten",
+    "en": "Garlic shoots"
+   },
+   "latin": "Allium sativum",
+   "level": "easy",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 3,
+   "harvest_days": [
+    10,
+    16
+   ],
+   "seed_g": 150,
+   "temp_c": [
+    15,
+    22
+   ],
+   "special": true,
+   "regrow": true,
+   "aliases": [
+    "Knoflookkiem",
+    "Garlic greens"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Zet losse teentjes met de punt omhoog dicht tegen elkaar en druk ze half in. Knip de scheuten bij 15 cm; ze groeien nog een keer aan.",
+     "en": "Place single cloves close together, tip up, and press them in halfway. Cut the shoots at 15 cm; they grow back once."
+    },
+    "taste": {
+     "nl": "Zachte knoflook, met iets van bieslook.",
+     "en": "Mild garlic, with a hint of chives."
+    },
+    "dishes": {
+     "nl": "Door roerei, op soep, in kruidenboter.",
+     "en": "In scrambled eggs, on soup, in herb butter."
+    }
+   }
+  },
+  {
+   "id": "carrot",
+   "name": {
+    "nl": "Wortelkers",
+    "en": "Carrot greens"
+   },
+   "latin": "Daucus carota",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 5,
+   "harvest_days": [
+    18,
+    25
+   ],
+   "seed_g": 6,
+   "temp_c": [
+    16,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Carrot cress",
+    "Wortel"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Kiemt traag: houd de schaal de eerste week afgedekt en steeds vochtig. Knip als het eerste veerblaadje er is.",
+     "en": "Slow to germinate: keep the tray covered and moist for the first week. Cut once the first feathery leaf shows."
+    },
+    "taste": {
+     "nl": "Als wortel en peterselie samen.",
+     "en": "Like carrot and parsley together."
+    },
+    "dishes": {
+     "nl": "Op wortelsoep, bij vis, op hummus.",
+     "en": "On carrot soup, with fish, on hummus."
+    }
+   }
+  },
+  {
+   "id": "anise",
+   "name": {
+    "nl": "Anijs",
+    "en": "Anise"
+   },
+   "latin": "Pimpinella anisum",
+   "level": "hard",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 6,
+   "harvest_days": [
+    18,
+    25
+   ],
+   "seed_g": 6,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Anijskiem",
+    "Anijskers"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "Zaai dun en houd het warm en vochtig; anijs kiemt ongelijk. Knip als de steeltjes 5 cm zijn.",
+     "en": "Sow thinly and keep warm and moist; anise germinates unevenly. Cut when the stems are 5 cm."
+    },
+    "taste": {
+     "nl": "Zoet, als anijs en drop.",
+     "en": "Sweet, like aniseed and liquorice."
+    },
+    "dishes": {
+     "nl": "Bij vis, op een fruitsalade, door yoghurt.",
+     "en": "With fish, on a fruit salad, in yoghurt."
+    }
+   }
+  },
+  {
+   "id": "borage",
+   "name": {
+    "nl": "Komkommerkruid",
+    "en": "Borage"
+   },
+   "latin": "Borago officinalis",
+   "level": "medium",
+   "method": "tray",
+   "soak_hours": null,
+   "dark_days": 5,
+   "harvest_days": [
+    12,
+    18
+   ],
+   "seed_g": 15,
+   "temp_c": [
+    18,
+    22
+   ],
+   "special": true,
+   "regrow": false,
+   "aliases": [
+    "Boragekers",
+    "Bernagie"
+   ],
+   "tips": {
+    "grow": {
+     "nl": "De zaden zijn groot en willen donker kiemen: strooi er een dun laagje aarde over. Knip in het stadium van de kiemblaadjes, later worden ze harig.",
+     "en": "The seeds are large and like to germinate in the dark: cover them with a thin layer of soil. Cut at the seed-leaf stage; later they turn hairy."
+    },
+    "taste": {
+     "nl": "Fris en sappig, als komkommer.",
+     "en": "Fresh and juicy, like cucumber."
+    },
+    "dishes": {
+     "nl": "Op zalm, in een komkommersalade, op een koude soep.",
+     "en": "On salmon, in a cucumber salad, on a cold soup."
+    },
+    "caution": {
+     "nl": "Eet het af en toe en met mate, en niet tijdens een zwangerschap: komkommerkruid bevat stoffen die in grote hoeveelheden slecht zijn voor de lever.",
+     "en": "Eat it occasionally and in moderation, and not during pregnancy: borage contains substances that harm the liver in large amounts."
+    }
+   }
   }
  ]
 }

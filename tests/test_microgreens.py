@@ -27,7 +27,7 @@ def at(day: int) -> datetime:
 
 def test_list_is_complete() -> None:
     """Every microgreen has a schedule that adds up, texts in both languages and a picture."""
-    assert len(DB.items) == 25
+    assert len(DB.items) == 33
     for crop in DB.items:
         first, last = crop.harvest_days
         assert 0 < first < last, crop.id
@@ -138,7 +138,7 @@ async def test_websocket(hass: HomeAssistant, hass_ws_client, entry) -> None:
     client = await hass_ws_client(hass)
     await client.send_json_auto_id({"type": "moestuin/microgreens/list", "language": "en"})
     items = {m["id"]: m for m in (await client.receive_json())["result"]["microgreens"]}
-    assert len(items) == 25
+    assert len(items) == 33
     assert items["pea"]["name"] == "Pea shoots" and items["pea"]["tips"]["taste"].startswith("Sweet")
 
 

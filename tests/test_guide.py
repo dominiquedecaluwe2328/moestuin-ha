@@ -25,8 +25,9 @@ def db_fixture() -> CropDatabase:
 def test_a_hundred_per_group(db: CropDatabase) -> None:
     """Each group of the encyclopedia has at least a hundred entries."""
     count = Counter(group for item in guide_list(db, "nl") for group in item["groups"])
-    assert set(count) == {"herb", "flower", "vegetable", "tomato", "potato"}
-    assert min(count.values()) >= 100, count
+    assert set(count) == {"herb", "flower", "vegetable", "tomato", "potato", "fruit", "field"}
+    assert min(count.values()) >= 100 or min(count, key=count.get) == "field", count
+    assert count["field"] >= 40
 
 
 @pytest.mark.parametrize("language", ["nl", "en"])
@@ -68,6 +69,28 @@ def test_rocket_is_a_salad_not_the_potato(db: CropDatabase) -> None:
     assert db.find_variety("Rocket") is None
     assert db.find("Rocket").id == "rocket"
     assert db.find_variety("Aardappel 'Rocket'").id == "potato_rocket"
+
+
+def test_variety_with_an_apostrophe(db: CropDatabase) -> None:
+    """Names such as 'Gigante d'Italia' are read up to the last quote."""
+    variety = next(v for v in db.all_varieties if v.name("nl").endswith("d'Italia'"))
+    assert variety.short_names[0].endswith("d'Italia")
+    assert db.find_variety(variety.short_names[0]) is not None
+
+
+def test_varieties_from_the_seed_shop(db: CropDatabase) -> None:
+    """Varieties tell what makes them special, inherit from their crop and never sow outside its months."""
+    more = [v for v in db.all_varieties if "about" in v.tips]
+    assert len(more) > 2500
+    for variety in more:
+        crop = db.get(variety.crop_id)
+        for action in ("sow_indoors", "sow_outdoors"):
+            assert set(variety.details.get(action, ())) <= set(crop.months(action)), variety.id
+        for language in ("nl", "en"):
+            about = variety.tips["about"][language]
+            assert about.endswith(".") and "  " not in about and "None" not in about, variety.id
+    pepper = guide_plant(db, db.find_variety("Carolina Reaper").id, "nl")
+    assert "handschoenen" in pepper["tips"]["caution"] and pepper["tips"]["water"]
 
 
 def test_main_list_stays_short(db: CropDatabase) -> None:

@@ -1,0 +1,2846 @@
+# One line per variety, see tools/gen_varieties.py. Facts only: no text of others.
+aji|Aji Ayuyo|||1,2,3,4|7,8,9,10|col=red;shu=25000-25000;use=sauce+salad;prod=1
+aji|Aji Benito|||1,2,3,4,5|7,8,9,10,11|len=8-8;shu=3000-30000;land=bo;cold=1;out=1
+aji|Aji Blanco Cristal|||1,2,3,4,5|7,8,9,10,11|len=9-9;shu=22000-50000;taste=citrus;use=sauce+salad+soup;land=cl;time=early
+aji|Aji Camba|||1,2,3,4|7,8,9,10|col=yellow;len=7-7;shu=50000-80000;taste=sweet+fruity+aromatic;ease=3
+aji|Aji Cereo|||1,2,3,4|7,8,9,10|col=red;shu=15000-15000;ease=1
+aji|Aji Challuaruro|||1,2,3,4,12|7,8,9,10|len=4-12;shu=20000-50000;use=sauce+dry;ease=1
+aji|Aji Chicotillo|||1,2,3,4,12|7,8,9,10|len=20-20;shu=2500-5000;taste=fruity;use=sauce+dry;ease=1
+aji|Aji Colorado|||1,2,3,4|7,8,9,10|len=7-10;shu=4000-6000;land=pe
+aji|Aji Golden|||1,2,3,4,5|7,8,9,10,11|col=golden yellow;shu=5000-30000;taste=fruity;prod=1
+aji|Aji Huanuca|||1,2,3,4|8,9,10,11|col=red;shu=2500-15000;taste=fruity+aromatic;use=dry
+aji|Aji Little Finger|||1,2,3,4,5|7,8,9,10,11|len=5-5;shu=5000-5000;ease=1
+aji|Aji Magyar|||1,2,3,4|7,8,9,10|col=red;shu=100000-100000
+aji|Aji Omnocolor|||1,2,3,4,5|8,9,10,11|col=red;shu=30000-50000;taste=fruity+citrus;land=pe
+aji|Aji Orchid|||1,2,3,4|7,8,9,10|shu=1000-5000;taste=sweet;land=pe
+aji|Aji Peanut|||1,2,3,4,12|7,8,9,10|col=red;len=5-7.5;shu=30000-40000;taste=tangy+fruity+citrus;use=grill+sauce+dry;ease=1
+aji|Aji Picante de Juana|||1,2,3,4|7,8,9,10|col=red;len=2-3;shu=100000-150000;ease=3
+aji|Aji Pineapple|||1,2,3,4|7,8,9,10|col=yellow;len=4-7;shu=20000-20000;taste=aromatic;prod=1
+aji|Aji Strawberry Long|||1,2,3,4,12|7,8,9,10|len=3-5;shu=30000-50000;taste=fruity;use=sauce+salad;land=pe;ease=1
+aji|Aji Verde|||1,2,3,4|7,8,9,10,11|col=green;len=6-10;shu=1000-8000;use=sauce+salad
+aji|Aji White Fantasy|||1,2,3,4,5|7,8,9,10,11|shu=1000-10000;land=fi
+aji|Apple Crisp|||1,2,3,4,12|7,8,9,10|col=orange;shu=400-1000;taste=sweet+juicy;prod=1;ease=1
+aji|Barra Do Ribeiro|||1,2,3,4,5|7,8,9,10,11|shu=5000-15000;land=br
+aji|Bishop's Crown|||1,2,3,4|7,8,9,10|col=red;shu=5000-15000;taste=fruity
+aji|Brazilian Red Olive|||1,2,3,4|7,8,9,10|col=red;shu=10000-15000;taste=sweet+aromatic+juicy;use=salad
+aji|Brazilian Starfish|||1,2,3,4|7,8,9,10|shu=10000-30000;use=deco;land=pe
+aji|Bulgarian Teardrop|||1,2,3,4|7,8,9,10|col=orange-red;shu=30000-30000;taste=sweet+aromatic;land=bg
+aji|Cap 455|||1,2,3,4|7,8,9,10|len=10-10;shu=1000-2500;taste=sweet+aromatic
+aji|Claw of The Devil|||1,2,3,4|7,8,9,10|col=yellow;shu=50000-100000;prod=1
+aji|Cochabamba|Aji Cochabamba||1,2,3,4,5|8,9,10,11|col=red;shu=5000-15000;use=stuff+deco;gh=1;ease=3
+aji|Dedo de Moça Yellow|||1,2,3,4,5|7,8,9,10,11|col=yellow;shu=30000-30000;taste=fruity;use=sauce+dry;land=br
+aji|Dong Xuan Market|||1,2,3,4,5|8,9,10,11|col=red;taste=fruity
+aji|Dong Xuan Market Peach|||1,2,3,4,5|8,9,10,11|shu=30000-50000
+aji|Dong Xuan Market White|||1,2,3,4|7,8,9,10,11|col=white;shu=30000-50000;taste=fruity
+aji|Dong Xuan Market Yellow|||1,2,3,4|7,8,9,10,11|col=yellow;heat=4
+aji|El Oro de Ecuador|||1,2,3,4,5|7,8,9,10,11|heat=2;taste=sweet+fruity+aromatic
+aji|Frog|||1,2,3,4|7,8,9,10|col=red;taste=sweet;use=stuff
+aji|Guyana Hot|||1,2,3,4,5|7,8,9,10|col=yellow;len=12-18;taste=citrus;use=sauce+dry+salad;prod=1
+aji|Imbabura|Aji Imbabura||1,2,3,4|7,8,9,10|prod=1
+aji|Inca Red Drop|||1,2,3,4,5|7,8,9,10,11|col=red;len=2-3;shu=10000-20000;taste=aromatic;land=pe
+aji|Lemon Drop|||1,2,3,4|8,9,10|col=yellow;len=7.5-10;time=early
+aji|Madre Vieja|||1,2,3,4|7,8,9,10|col=yellow;taste=aromatic;prod=1
+aji|Malawi Peppadew|||1,2,3,4|7,8,9,10|shu=1200-1200;taste=sweet+aromatic;use=stuff
+aji|Massimo's Erotico|||1,2,3,4|7,8,9,10|taste=fruity+citrus;land=it
+aji|Moranguinho|||1,2,3,4|7,8,9,10|col=red;shu=5000-5000
+aji|Orange Glow|||1,2,3,4|7,8,9,10|col=orange;shu=10000-10000;use=soup+salad
+aji|Panambi|||1,2,3,4|7,8,9,10|ease=1
+aji|Peppapeach Stripey|||1,2,3,4,5|7,8,9,10|taste=sweet+fruity;use=sauce+salad;prod=1
+aji|Pi 260560|||1,2,3,4|7,8,9,10|col=red
+aji|Piriz|||1,2,3,4|7,8,9,10|taste=sweet+fruity;use=salad
+aji|Piura Aji|||1,2,3,4,5|7,8,9,10,11|col=red;len=3-4;heat=2
+aji|Polombo PI 439411|||1,2,3,4|7,8,9,10,11|heat=2;cold=1
+aji|Pumpkin Chili|||1,2,3,4|8,9,10,11|heat=2;taste=sweet+fruity;use=deco;ease=1
+aji|Rain Forest|||1,2,3,4|8,9,10|taste=aromatic;land=br
+aji|Rain Forest Yellow|||1,2,3,4|8,9,10|col=yellow;taste=aromatic;land=br;ease=3
+aji|Sugar Rush Cream|||1,2,3,4|7,8,9,10|col=cream;taste=fruity+citrus
+aji|Sugar Rush Orange|||1,2,3,4,5|7,8,9,10,11|col=orange
+aji|Sugar Rush Peach|||1,2,3,4|7,8,9,10|shu=100000-150000
+aji|Sugar Rush Red|||1,2,3,4|7,8,9,10|col=red;heat=3;taste=fruity+sweet;ease=3
+aji|Ubatuba Cambuci|||1,2,3,4|7,8,9,10,11|shu=500-1000;taste=aromatic;land=br;prod=1
+aji|Umbillicatum|||1,2,3,4|8,9,10,11|col=red;heat=2
+aji|Volcan de Tenegua|||1,2,3,4,5|7,8,9,10,11|heat=2
+aji|Yellow Bouquet|||1,2,3,4,5|7,8,9,10,11|col=yellow;taste=sweet+fruity+citrus;use=dry;prod=1
+alfalfa|Plato MS+RH|||4,5,6,7|4,5,6,7,8,9|ease=1
+almond|Robijn|||||use=dry+salad;keep=1;cold=1
+alpine_strawberry|Alba|||||col=cream;taste=aromatic
+alpine_strawberry|Ali-Baba|||3,4,5|7,8,9|taste=aromatic;ease=1
+alpine_strawberry|Alpine Red & White|||4,5,6,7|6,7,8|col=red;taste=aromatic;ease=1
+alpine_strawberry|Baron Von Solemacher|||4,5,6,7|7,8,9|ease=1
+alpine_strawberry|Majaufe|||||col=red;taste=aromatic
+alpine_strawberry|Multiplex|||||ease=1
+alpine_strawberry|Noorse Bos|||||ease=1
+alpine_strawberry|Rosa Perle|||||col=pink;time=early;ease=1
+alpine_strawberry|Rügen|||||taste=sweet+aromatic;ease=1
+alpine_strawberry|Schwarze Hubertus|||||col=black;taste=sweet+aromatic;ease=1
+alpine_strawberry|Yellow Wonder|||4,5,6,7|6,7,8|col=yellow;ease=1
+angled_luffa|Early Moon|||3,4,5|7,8,9|f1=1
+angled_luffa|Special Long|||3,4,5|7,8,9|use=deco;f1=1
+apple|Braeburn|||||
+apple|Gala|||||taste=sweet;ease=1
+apple|Jonagold|||||col=yellow+red;taste=tangy+juicy;keep=1;prod=1
+apricot|Patio|||||taste=sweet+aromatic+juicy;use=jam;pot=1;prod=1
+apricot_strawberry|Baihonoge|||||
+apricot_strawberry|Lord Bahi|||||
+apricot_strawberry|Mount Omei|||||
+apricot_strawberry|Nilgiri|||||cold=1;ease=1
+arctic_bramble|Sof|||||taste=sweet
+artichoke|Green Globe|||2,3|7,8|col=green
+artichoke|Imperial Star|||2,3|7,8|cold=1
+artichoke|Romanesco|||2,3|7,8|
+artichoke|Romano|||2,3|7,8|f1=1;prod=1
+artichoke|Tavor|||2,3|7,8|taste=sweet
+artichoke|Verdiano|||2,3|7,8|f1=1;prod=1
+artichoke|Violet de Provence|||2,3|7,8|col=purple
+asparagus|Argenteuil|||4,5,6,7|4,5,6,7,8|ease=3
+asparagus|Cygnus|||||
+asparagus|Erasmus|||||col=purple
+asparagus|Gijnlim|||||time=early;prod=1
+asparagus|Grolim|||||
+asparagus|Mary Washington|||4,5,6,7|4,5,6|ease=3
+asparagus|Millennium|||4,5,6,7|4,5,6|f1=1;prod=1
+asparagus|Purple Passion|||4,5,6,7|4,5,6|col=purple;taste=aromatic;use=salad;ease=3
+asparagus|U.C.157|||4,5,6,7|4,5,6|
+asparagus|Vitalim|||||time=early;prod=1
+barley|Laser|||4,5|7,8,9|ease=1
+basil|Ararat|||3,4,5,6,7|6,7,8,9,10|col=green+purple;taste=sweet+citrus;use=salad;ease=1
+basil|Chang|||3,4,5,6,7|6,7,8,9,10|col=red;taste=sweet;use=stuff;land=th
+basil|Gecofure|||3,4,5,6,7|6,7,8,9,10|taste=aromatic;land=it;ease=1
+basil|Genovese|||3,4,5,6,7|6,7,8,9,10|taste=aromatic;land=it;ease=1
+basil|Green Ruffles|||3,4,5,6,7|6,7,8,9,10|col=green;taste=citrus;ease=1
+basil|Grove|||3,4,5,6,7|6,7,8,9,10|taste=aromatic+tangy;land=it;ease=1
+basil|Magic Mountain|||||col=blue;taste=aromatic;ease=1
+basil|Mammoth|||3,4,5,6,7|6,7,8,9,10|taste=aromatic;use=salad;ease=1
+basil|Nufar|||3,4,5,6,7|6,7,8,9,10|f1=1;ease=1
+basil|Opal|Dark Opal||3,4,5,6,7|6,7,8,9,10|col=red;taste=tangy+aromatic;use=salad;ease=1
+basil|Purple Ruffles|||3,4,5,6,7|6,7,8,9,10|taste=aromatic;ease=1
+basil|Red Lettuce-Leaved|||3,4,5,6,7|6,7,8,9,10|col=red;taste=aromatic;use=salad;ease=1
+basil|Red Rubin Improved|||3,4,5,6,7|6,7,8,9,10|col=red;ease=1
+basil|Red Shiraz|||3,4,5,6,7|6,7,8,9,10|ease=1
+basil|Rosso|||3,4,5,6,7|6,7,8,9,10|col=red;taste=sweet;ease=1
+basil|Serrata|||3,4,5,6,7|6,7,8,9,10|taste=aromatic+citrus;ease=1
+basil|Siam Queen|||3,4,5,6,7|6,7,8,9,10|taste=citrus;land=th;ease=1
+basil|White Mountain|||||col=white;taste=aromatic
+batavia|Apache RZ|||3,4,5,6|6,7,8,9|col=red;prod=1;ease=1
+batavia|Blonde de Paris|||3,4,5,6|6,7,8,9|ease=1
+batavia|Maravilla de Verano|||3,4,5,6|6,7,8,9|col=green;taste=sweet;ease=1
+batavia|Red Batavia Improved|||3,4,5,6|6,7,8,9|col=red;ease=1
+batavia|Reine des Glaces|||3,4,5,6|6,7,8,9|col=dark green;land=fr;ease=1
+batavia|Rouge Grenobloise|||3,4,5,6|6,7,8,9|col=red+brown;ease=1
+beach_strawberry|Chaval|||||ease=1
+beach_strawberry|Chileense|||||ease=1
+beach_strawberry|Lucida Perfecta|||||taste=sweet+fruity+aromatic;land=cl;year=1756
+beetroot|Albina Vereduna|||2,3,4,5,6|4,5,6,7,8|col=white;taste=sweet;ease=1
+beetroot|Alto||long_beet|2,3,4,5,6|4,5,6,7,8|col=red;f1=1;prod=1;ease=1
+beetroot|Avalanche|||2,3,4,5,6|4,5,6,7,8|col=white;taste=sweet;use=salad;ease=1
+beetroot|Boldor|||2,3,4,5,6|4,5,6,7,8|col=golden yellow;taste=sweet+aromatic;ease=1
+beetroot|Boltardy|||2,3,4,5,6|4,5,6,7,8|col=red;ease=1
+beetroot|Boro|||2,3,4,5,6|4,5,6,7,8|col=red;taste=sweet+juicy;f1=1;time=early;keep=1;ease=1
+beetroot|Bull's Blood|||2,3,4,5,6|4,5,6,7,8|use=salad;ease=1
+beetroot|Burpee's Golden|||2,3,4,5,6|4,5,6,7,8|col=golden yellow;taste=sweet;ease=1
+beetroot|Chioggia|||2,3,4,5,6|4,5,6,7,8|col=white+pink;taste=sweet;use=salad;land=it;ease=1
+beetroot|Chioggia Guardsmark|||2,3,4,5,6|4,5,6,7,8|col=white+pink;taste=sweet;use=salad;land=it;ease=1
+beetroot|Cylindra||long_beet|2,3,4,5,6|4,5,6,7,8|col=red;prod=1;ease=1
+beetroot|Deventer Zwartblad||long_beet|2,3,4,5,6|4,5,6,7,8,9|col=red;taste=sweet+aromatic+tangy;prod=1;ease=1
+beetroot|Early Crosby's Egyptian||round_beet|2,3,4,5,6|4,5,6,7,8|col=red;land=de;ease=1
+beetroot|Egyptische Platronde||round_beet|2,3,4,5,6|4,5,6,7,8|col=red;time=early;ease=1
+beetroot|Forono||long_beet|2,3,4,5,6|4,5,6,7,8|col=red;res=bolting;ease=1
+beetroot|Golden Detroit|||2,3,4,5,6|4,5,6,7,8|col=golden yellow;taste=aromatic+sweet;use=salad;ease=1
+beetroot|Kogel 2|||2,3,4,5,6|4,5,6,7,8,9,10,11|col=red;ease=1
+beetroot|Lutz Green Leaf|||2,3,4,5,6|3,4,5,6,7,8|col=green;use=salad;ease=1
+beetroot|Macgregor's Favourite||long_beet|2,3,4,5,6|4,5,6,7,8|col=red;taste=sweet+aromatic;use=salad;land=gb;ease=1
+beetroot|Moneta|||2,3,4,5,6|4,5,6,7,8|col=red;time=early;ease=1
+beetroot|Red Crapaudine||long_beet|2,3,4,5,6|4,5,6,7,8|col=red;year=1650;ease=1
+beetroot|Solist|||2,3,4,5,6|4,5,6,7,8|time=early;ease=1
+bell_pepper|Atris|||1,2,3,4|7,8,9,10|col=red;len=20-20;taste=sweet
+bell_pepper|Bianca|||1,2,3,4|7,8,9,10|f1=1
+bell_pepper|Black Knight|||1,2,3,4|7,8,9,10|use=salad;pot=1
+bell_pepper|Brilliant Star||tomato_pepper|1,2,3,4|5,6,7,8,9|col=yellow;g=170-170;f1=1;prod=1
+bell_pepper|Choco Miniature Bell|||1,2,3,4,5|7,8,9,10|col=brown
+bell_pepper|Cockatoo|||1,2,3,4|7,8,9,10|col=dark red;taste=sweet
+bell_pepper|Coctail Red|||1,2,3,4|7,8,9,10|col=red;f1=1
+bell_pepper|Confetti|||1,2,3,4|7,8,9,10|g=50-60;use=deco;f1=1
+bell_pepper|Corno di Toro Giallo|||1,2,3,4|7,8,9,10|col=yellow;taste=sweet
+bell_pepper|Corno di Toro Rosso|||1,2,3,4|7,8,9,10|col=red;taste=sweet
+bell_pepper|Crispy|||1,2,3,4|5,6,7,8,9|col=red;g=250-250;f1=1;prod=1
+bell_pepper|Dolma Kandil|||1,2,3,4|7,8,9|taste=tangy+juicy;use=stuff;land=at;out=1
+bell_pepper|Dulce de Espaa|||1,2,3,4|7,8,9,10|len=15-20;taste=sweet;year=1859;prod=1;ease=1
+bell_pepper|Etiuda|||1,2,3,4|7,8,9|
+bell_pepper|Golden California Wonder|||1,2,3,4|7,8,9,10|taste=sweet;year=1920
+bell_pepper|Hungarian Sweet Wax|||1,2,3,4,5|7,8,9,10|col=red;use=stuff+salad
+bell_pepper|Hytower|||1,2,3,4|7,8,9,10|col=red;g=350-350;taste=sweet+aromatic+juicy;f1=1;out=1
+bell_pepper|Jimmy Nardello's'|||1,2,3,4|7,8,9,10|len=25-25;use=salad+fry+dry;prod=1
+bell_pepper|Kolobok|||1,2,3,4,5|7,8,9,10|col=dark red;g=50-90;taste=sweet+aromatic+juicy;use=dry+stuff+salad;pot=1;prod=1
+bell_pepper|Lesya Yellow|||1,2,3,4|6,7,8,9,10|col=yellow;g=100-150;taste=juicy+sweet+fruity;use=stuff+salad+grill
+bell_pepper|Lombardo|||1,2,3,4|7,8,9,10|col=red;len=15-15
+bell_pepper|Lucky Fruits|||||taste=sweet+aromatic;prod=1;out=1
+bell_pepper|Marconi Rosso|||1,2,3,4|7,8,9,10|col=red;len=25-25;taste=sweet+aromatic
+bell_pepper|North Star|||1,2,3,4|7,8,9|col=red;f1=1;time=early
+bell_pepper|Polaris|||1,2,3,4|7,8,9,10|col=yellow;f1=1;time=early
+bell_pepper|Poseidon|||1,2,3,4|7,8,9,10|col=red;f1=1
+bell_pepper|Purple Bell|||1,2,3,4|6,7,8,9|col=purple;time=early
+bell_pepper|Redskin|||1,2,3,4|7,8,9,10|col=red;taste=sweet+aromatic;f1=1
+bell_pepper|Saturn||tomato_pepper|1,2,3,4|6,7,8,9|col=dark red;g=160-160;f1=1;prod=1
+bell_pepper|Soroksari|||1,2,3,4|7,8,9,10|col=light yellow;taste=sweet+aromatic;out=1
+bell_pepper|Super Sweet Banana|||1,2,3,4|7,8,9,10|col=red;taste=spicy;f1=1
+bell_pepper|Sweet Banana|||1,2,3,4|7,8,9,10|col=light yellow;out=1
+bell_pepper|Sweet Boneta|||1,2,3,4|7,8,9,10|col=red;g=50-75;time=early;out=1
+bell_pepper|Sweet Cascadura|||1,2,3,4,5|7,8,9,10|col=red;len=7-12;taste=sweet+mild;use=dry+sauce+stuff;pot=1;prod=1
+bell_pepper|Sweet Chocolate|||1,2,3,4|7,8,9,10|col=brown;out=1
+bell_pepper|Sweet Snack|||1,2,3,4,5|6,7,8,9,10|len=5-5;taste=sweet+aromatic;use=stuff+salad;f1=1;keep=1
+bell_pepper|Tequila|||1,2,3,4|7,8,9,10|col=purple;taste=sweet+juicy;f1=1
+bell_pepper|Topepo Rosso||tomato_pepper|1,2,3,4|7,8,9,10|col=red;taste=sweet
+bell_pepper|Yolo Wonder|||1,2,3,4|7,8,9,10|col=red
+bell_pepper|Zulu|||1,2,3,4|7,8,9,10|g=140-160;prod=1;ease=1
+bitter_melon|Big Top|||2,3,4|6,7,8,9|len=14-14;f1=1;prod=1
+bitter_melon|Emerald Star|||2,3,4|6,7,8,9|f1=1
+bitter_melon|High Moon|||2,3,4|6,7,8,9|f1=1;ease=3
+bitter_melon|Long Green|||2,3,4,5|6,7,8,9|col=green
+bitter_melon|Palee|||2,3,4|6,7,8,9|f1=1
+bitter_melon|Ravana|||2,3,4|6,7,8,9|f1=1
+bitter_melon|Torapi|||2,3,4|6,7,8,9|f1=1
+bitter_melon|Valmiki|||2,3,4|6,7,8,9|f1=1
+black_medic|Ekola|||4,5,6,7,8|6,7,8,9|ease=1
+black_oat|Exito|||4,5,6,7,8,9|7,8,9,10,11|ease=1
+black_raspberry|Bristol|||||col=purple;taste=sweet+aromatic;use=pickle+freeze;year=1934;cold=1;ease=1
+black_raspberry|Glen Coe|||||col=purple;taste=sweet+aromatic+juicy;year=1989;prod=1
+blackberry|Black Satin||thornless|||col=black;taste=sweet+aromatic;res=mildew;time=early;prod=1;ease=1
+blackberry|Himalaya|||||taste=aromatic+juicy;year=1890;cold=1;ease=1
+blackberry|Loch Ness||thornless|||taste=sweet+aromatic;res=mildew;time=early;prod=1;ease=1
+blackberry|Thornfree||thornless|||cold=1;ease=1
+blackberry|Thornless Evergreen||thornless|||taste=sweet;prod=1;cold=1
+blackberry|Triple Crown||thornless|||taste=sweet;prod=1;cold=1;ease=1
+blackcurrant|Titania|||||col=black;use=juice+jam;land=se;ease=1
+blackcurrant|Wellington XXX|||||col=black;use=juice+jam
+blueberry|Berkeley|||||col=blue;year=1938
+blueberry|Bluecrop|||||col=blue;year=1941;prod=1;ease=1
+blueberry|Chandler|||||col=blue;taste=sweet
+blueberry|Duke|||||col=blue;time=early;keep=1;ease=1
+blueberry|Elliot|||||col=blue
+blueberry|Flamingo|||||col=blue;prod=1
+blueberry|Goldtraube|||||col=blue;year=1958;cold=1;ease=1
+blueberry|Hortbleu Petite|||||col=blue;pot=1
+blueberry|Jersey|||||col=blue;taste=sweet
+blueberry|Late Blue|||||col=blue
+blueberry|Mini Pinki|||||col=blue;time=early;pot=1;ease=1
+blueberry|Northland|||||col=blue;taste=sweet+tangy
+blueberry|Pink Lemonade|||||col=blue;taste=sweet
+blueberry|Razz|||||col=blue;prod=1;ease=1
+blueberry|Spartan|||||col=blue;time=early
+borage|Bianca|||4,5,6,7,8|7,8,9,10|col=white;ease=1
+borage|Gewone Blauwe|||4,5,6,7,8|6,7,8,9,10|taste=tangy;use=salad+sauce;ease=1
+borage|Mixed|||4,5,6,7,8|7,8,9,10|ease=1
+bottle_gourd|African Warty|||3,4,5|8,9,10|col=light green
+bottle_gourd|Apple|||3,4,5|8,9,10|
+bottle_gourd|Bianca|||3,4,5|8,9,10|col=white
+bottle_gourd|Birdhouse|||3,4,5|8,9,10|len=20-30
+bottle_gourd|Canteen|||3,4,5|8,9,10|dia=20-20;use=dry
+bottle_gourd|Dipper|||3,4,5|8,9,10|dia=10-10
+bottle_gourd|Dolphin Maranka|||3,4,5|8,9,10|use=deco
+bottle_gourd|Ever Happines|||3,4,5|7,8,9,10|res=mildew;f1=1
+bottle_gourd|Giant Bottle|||3,4,5|8,9,10|
+bottle_gourd|Giant Bushel|||3,4,5|8,9,10|col=light green;dia=60-70
+bottle_gourd|Hercules|||3,4,5|7,8,9,10|len=40-40;use=dry
+bottle_gourd|Kikinda Competition|||3,4,5|7,8,9,10|col=light green;gh=1
+bottle_gourd|Maranka Large Darkgreen|||3,4,5|8,9,10|col=dark green;use=deco
+bottle_gourd|Mayo Warty Bule|||3,4,5|8,9,10|use=deco
+bottle_gourd|Microcarpa|||3,4,5|8,9,10|
+bottle_gourd|Miniature Bottle|||3,4,5|8,9,10|
+bottle_gourd|Mixed|||3,4,5|8,9,10|
+bottle_gourd|Penis Shield|||3,4,5|8,9,10|use=dry
+bottle_gourd|PermaRoma|||3,4,5|7,8,9,10|f1=1
+bottle_gourd|Snake|||3,4,5|9,10|col=light green;len=30-30;use=dry
+bottle_gourd|Sonde|||3,4,5|8,9,10|col=light green;use=dry
+bottle_gourd|Speckled Swan|||3,4,5|8,9,10|
+bottle_gourd|Tohono O'Odham|||3,4,5|8,9,10|dia=15-15;use=deco
+bottle_gourd|Warted Australian|||3,4,5|8,9,10|col=light green;use=deco
+breadseed_poppy|Onyx|||4,5|7,8|land=cz;ease=1
+broad_bean|Aguadulce|||1,2,3,6,10,11|5,6,7,8|time=early;prod=1;ease=1
+broad_bean|Aguadulce Supersimonia|||1,2,3,6,10,11|5,6,7,8|
+broad_bean|Corretje de Kikker|||1,2,3,4,6,7|4,5,6,7,8,9|use=freeze;keep=1
+broad_bean|Double Red|||1,2,3,4,6,7|5,6,7,8,9|col=red
+broad_bean|Driemaal Wit|||1,2,3,4,6,7|4,5,6,7,8,9|use=pickle+salad;land=nl;ease=1
+broad_bean|Duet|||1,2,3,10,11|4,5,6,7,8|taste=sweet;ease=1
+broad_bean|Eleonora|||1,2,3,4,6,7|4,5,7,8,9|ease=1
+broad_bean|Karmazyn|||1,2,3,4,6,7|5,6,7,8,9|
+broad_bean|Lange- of Leidse Hangers|||1,2,3,4,6|6,7,8,9|len=30-30;use=freeze
+broad_bean|Listra|||1,2,3,4,5,6|5,6,7,8,9|use=freeze;prod=1;ease=1
+broad_bean|Manita|||1,2,3,4,6,10,11|4,5,6,7,8|time=early;prod=1;cold=1;ease=1
+broad_bean|Maris Bead|||1,2,3,4,10,11,12|4,5,6,7,8|taste=aromatic;use=dry;ease=1
+broad_bean|Masterpiece Green Longpod|||1,2,3,4,6,7|4,5,6,8,9|col=green;ease=1
+broad_bean|Morado Gitana|||1,2,3,4,6,7|4,5,6,8,9|use=dry;land=es;ease=1
+broad_bean|Red Epicure|||1,2,3,6|4,5,7,8|col=red;taste=nutty;ease=1
+broad_bean|Solberga|||1,2,3,4,6|5,6,7,8,9|year=1742;prod=1
+broad_bean|The Sutton|||1,2,3,4|5,6,7,8|time=early;pot=1;ease=1
+broad_bean|Toendra|||1,2,3,4,10,11,12|4,5,6,7|use=dry;cold=1;ease=1
+broad_bean|Vroege Brede Witkiem|||2,3,4,5,6|6,7,8|time=early;ease=1
+broad_bean|Witkiem Major|||2,3,4,5,6|6,7,8|ease=1
+broccoli|Groene Calabrese|||3,4,5,6|6,7,8,9,10,11|
+broccoli|Monclano|||3,4,5,6|6,7,8,9,10,11|res=mildew;f1=1
+broccoli|Monflor|||3,4,5,6|6,7,8,9,10,11|f1=1
+broccoli|Olympia|||3,4,5,6|6,7,8,9,10,11|f1=1;ease=1
+broccoli|Waltham|||3,4,5,6|6,7,8,9,10,11|ease=1
+brussels_sprouts|Brest|||3,4,5|1,10,11,12|col=green;land=gb;f1=1;prod=1
+brussels_sprouts|Brodie|||3,4,5|1,2,3,12|col=green;taste=sweet;f1=1;ease=1
+brussels_sprouts|Churchill|||3,4,5|8,9,10,11|col=green;taste=sweet;f1=1;time=early;prod=1;ease=1
+brussels_sprouts|Cryptus|||3,4,5|9,10,11,12|col=green;taste=sweet+aromatic;f1=1;time=early;keep=1;prod=1
+brussels_sprouts|Groninger Stiekema|||3,4,5|1,12|col=green;ease=1
+brussels_sprouts|Hilds Ideal|||3,4,5|10,11,12|col=green;prod=1
+brussels_sprouts|Long Island Improved|||3,4,5|10,11,12|col=green;taste=aromatic+nutty;land=us
+brussels_sprouts|Red Ball|Red Bull||3,4,5|9,10,11|col=red
+brussels_sprouts|Roodnerf|||3,4,5|1,2,3|col=green;taste=peppery
+brussels_sprouts|Ruby Crunch|||3,4,5|9,10,11|col=red;taste=aromatic;f1=1;prod=1
+brussels_sprouts|Thor|||3,4,5|1,2,3|col=green;taste=sweet;f1=1
+buckwheat|Lileja|||5,6,7,8|8,9,10|ease=1
+butterhead|Appia|||2,3,4,8,9,10|4,5,6,9,10,11|ease=1
+butterhead|Arctic King|||3,4,8,9|6,7,10,11|cold=1
+butterhead|Brune d'Hiver|||3,4,8,9|6,7,10,11|col=red;year=1855;ease=1
+butterhead|Dynamite|||3,4,5,6,7|6,7,8,9|res=mildew;ease=1
+butterhead|Gele Gotte|||3,4,5,6,7|6,7,8,9,10|ease=1
+butterhead|Gustav's Salad|||3,4,5,6,7,8|6,7,8,9,10|land=nl;ease=1
+butterhead|Kagraner Summer|||3,4,5,6,7,8|6,7,8,9,10|res=bolting;land=at;ease=1
+butterhead|Meikoningin|||3,4,7,8|5,6,9,10|taste=mild;ease=1
+butterhead|Rachel|||1,2,8,9,11,12|3,4,9,10|res=mildew;ease=1
+butterhead|Seven Wonders|||3,4,7,8|6,7,9,10|taste=sweet+mild;ease=1
+butterhead|Suzan|||3,4,5,6,7,8|6,7,8,9,10|res=bolting;ease=1
+butterhead|Tennis Ball|||3,4,7,8|5,6,9,10|year=1809;ease=1
+butterhead|Twellose Gele|||3,4,7,8|5,6,9,10|ease=1
+butterhead|Wonder van Vier Jaargetijden|||3,4,5,8,9|6,7,8,9,10,11|col=red;ease=1
+butterhead|Zomerdiamant|||3,4,5,6,7|5,6,7,8,9|res=bolting;ease=1
+butterhead|Zwart Duits|||3,4,8,9|6,7,9,10|ease=1
+butternut|Alligator|||3,4,5|9,10|col=brown;taste=sweet+fruity;keep=1
+butternut|Asterix|||3,4,5|8,9,10|col=green;dia=15-20;keep=1;ease=1
+butternut|Autumn Crown|||3,4,5|9,10|g=1000-1500;land=gb;keep=1;ease=1
+butternut|Bizen Chirimen|||3,4,5|8,9,10|taste=sweet+aromatic
+butternut|Butterbush|||3,4,5|8,9,10|f1=1;time=early;pot=1;ease=1
+butternut|Butternut|||3,4,5|9,10|taste=creamy;keep=1
+butternut|Butternut Mix|||3,4,5|9,10|taste=nutty
+butternut|Canacin|||3,4,5|8,9,10|taste=sweet;use=dry
+butternut|Dickinson|||3,4,5|9,10|g=5000-15000;taste=sweet+aromatic;year=1835
+butternut|Early Price|||3,4,5|8,9,10|g=1000-2000;ease=1
+butternut|Fairy|||3,4,5|8,9,10|col=yellow+dark green;g=2000-5000;res=mildew;f1=1
+butternut|Futsu Black Rinded|||3,4,5|9,10|col=black;g=1000-1000
+butternut|Guatemalan Green Ayote|||3,4,5|9,10|col=green;taste=sweet;use=freeze+salad
+butternut|Hidemi|||3,4,5|9,10|g=1000-1000;dia=10-15;keep=1
+butternut|Honeynut|||3,4,5|8,9,10|g=250-400;taste=sweet;use=stuff;ease=1
+butternut|Kikuza|||3,4,5|9,10|dia=10-15;taste=sweet+aromatic+nutty;keep=1
+butternut|La Estrella|||3,4,5|9,10|g=3000-5000;land=us;f1=1
+butternut|Long Island Cheese|||3,4,5|9,10|col=yellow;g=3000-6000
+butternut|Marvinna|||3,4,5|8,9,10|g=3000-3000;use=deco;f1=1
+butternut|Musquee de Provence|||3,4,5|9,10|col=dark green;dia=30-50;taste=sweet+aromatic
+butternut|Musquee Du Maroc|||3,4,5|8,9,10|col=brown;g=1000-3000;taste=sweet+aromatic;use=soup+deco
+butternut|Orange Butternut|||3,4,5|8,9,10|col=orange;g=900-900;land=hu;prod=1
+butternut|Oringo|||3,4,5|8,9,10|col=dark green;g=4000-4000;dia=30-30;use=deco;f1=1
+butternut|Phoenix|||3,4,5|8,9,10|taste=sweet;f1=1;time=early
+butternut|Plein de Naples|||3,4,5|8,9,10|taste=sweet
+butternut|Success|||3,4,5|8,9,10|g=1500-1500;f1=1
+butternut|Sucrine Du Berry|||3,4,5|8,9,10|taste=sweet+aromatic;ease=1
+butternut|Tahiti Melon|||3,4,5|8,9,10|
+butternut|Torsten|||3,4,5|9,10|f1=1;time=early
+butternut|Trombolino d'Albenga|||3,4,5|8,9,10|col=cream;use=grill
+butternut|Violina|||3,4,5|9,10|
+butternut|Waldo PMR|||3,4,5|9,10|g=1500-2000;res=mildew;f1=1
+butternut|Waltham Butternut|||3,4,5|8,9,10|g=1500-3000;time=early
+butternut|Yokohama|||3,4,5|8,9|taste=aromatic+citrus;res=mildew
+butternut|Yuxijiangbinggua|||3,4,5|8,9,10|taste=sweet+aromatic;keep=1;ease=1
+cabbage|Brunswijker|||2,3,4,5|9,10|col=white;g=5000-8000;ease=1
+cabbage|Delikatess Weisser|||2,3,4,5,6,7|6,7,8,9|col=white;ease=1
+cabbage|Langedijker Bewaar|||2,3,4|8,9,10|col=white;land=nl
+cabbage|Lanro|||2,3,4,5,6,7|4,5,6,7,8,9|col=white;ease=1
+cabbage|Matsumo|||2,3,4,5|7,8,9,10|col=white;taste=sweet;f1=1;time=early;prod=1;ease=1
+cabbage|Report|||2,3,4,5|7,8,9,10,11|col=white;f1=1;ease=1
+cabbage|Roem van Enkhuizen|||2,3,4,5|7,8,9,10|col=white;pot=1;ease=1
+cardoon|Gigante d'Ingegnoli|||3,4,5|9,10,11|
+cardoon|Gobbo di Nizza|||3,4,5|9,10,11|prod=1
+cardoon|Porto Spineless|||2,3,4,5|7,8,9|use=deco
+carrot|Amini||summer_carrot|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+carrot|Amsterdam 2||summer_carrot|2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=red;ease=1
+carrot|Atlas||summer_carrot|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+carrot|Atomic Red||winter_carrot|3,4,5|8,9,10,11|col=red;taste=aromatic;ease=1
+carrot|Berlikumer 2||winter_carrot|3,4,5|8,9,10,11,12|keep=1;ease=1
+carrot|Berlikumer Winter||winter_carrot|3,4,5|8,9,10,11,12|keep=1;ease=1
+carrot|Black Nebula||summer_carrot|2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=black;f1=1;ease=1
+carrot|Burpees Short'N'sweet||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|taste=sweet;use=fry;land=gb;pot=1;ease=1
+carrot|Chantenay||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=red;year=1830;ease=1
+carrot|Danvers|Danvers Half Long|summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|land=us;ease=1
+carrot|Flakkeese Flacoro||winter_carrot|3,4,5|8,9,10,11|ease=1
+carrot|Flakkeese Stomppunt||winter_carrot|3,4,5|8,9,10,11,12|keep=1;ease=1
+carrot|Flyaway||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|f1=1;ease=1
+carrot|Gele Stompe van Doubs||winter_carrot|3,4,5|8,9,10,11|taste=sweet;year=1850;ease=1
+carrot|Harlequin||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|use=salad;f1=1;ease=1
+carrot|Kuroda||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=orange;len=15-20;taste=sweet+mild;ease=1
+carrot|Limburgse Gele van Mollenstaart||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=yellow
+carrot|Lobbericher Gele||winter_carrot|3,4,5|8,9,10,11,12|col=yellow;keep=1;ease=1
+carrot|Lunar White||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|taste=mild;time=early;ease=1
+carrot|Malbec||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|f1=1;ease=1
+carrot|Muscade||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|len=10-10;taste=sweet+juicy;ease=1
+carrot|Nantes 2||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|ease=1
+carrot|Oxheart||winter_carrot|3,4,5|8,9,10|len=12-15;taste=sweet+mild;land=fr;keep=1;ease=1
+carrot|Parijse Markt 4||summer_carrot|2,3,4,5,6,7,8|4,5,6,7,8,9,10|taste=sweet;time=early;ease=1
+carrot|Purple Dragon||winter_carrot|3,4,5|8,9,10,11,12|col=purple;len=15-20;taste=sweet+spicy;use=salad;ease=1
+carrot|Purple Haze||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=purple;use=salad;f1=1;ease=1
+carrot|Purple Sun||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=purple;f1=1;ease=1
+carrot|Rainbow||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|use=salad;f1=1;ease=1
+carrot|Red Samurai||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=red;f1=1;ease=1
+carrot|Redsun||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=red;f1=1;ease=1
+carrot|Solar Yellow||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=yellow;len=15-15;taste=juicy;use=salad;ease=1
+carrot|St. Valéry||winter_carrot|3,4,5|8,9,10,11|
+carrot|Sugarsnax 54||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|f1=1;ease=1
+carrot|Touchon||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=orange;land=fr;year=1910;ease=1
+carrot|White Belgian||winter_carrot|3,4,5|8,9,10,11|col=white
+carrot|White Satin||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=white;len=20-20;taste=sweet;f1=1;ease=1
+carrot|Yellowstone||summer_carrot|2,3,4,5,6,7|5,6,7,8,9,10|col=yellow;taste=sweet;use=salad;f1=1;prod=1;ease=1
+catalogna|Catalogna A Foglia Frastagliata|||5,6,7|6,7,8,9|taste=nutty;use=salad;ease=1
+catalogna|Catalogna Puntarelle Brindisina|||4,5,6,7,8|7,8,9,10|use=salad
+catalogna|Selvatica Da Campo|||4,5,6,7|6,7,8,9,10|taste=aromatic+peppery+bitter;use=salad;ease=1
+cauliflower|Alcala|||3,4,5,6,7|6,7,8,9,10|f1=1
+cauliflower|All The Year Round|||1,2,3,4,5,6,9,10,11|4,5,6,7,10,11,12|
+cauliflower|Alpha 6|||1,2,3,4,6,9,10,11|4,5,7,8,10,11,12|
+cauliflower|Alverda|||1,2,3,4,5,6,9,10,11|4,5,6,7,8,9,10,11|taste=tangy;f1=1
+cauliflower|Balak||winter_cauliflower|6,7,8|3,4,5|f1=1;cold=1
+cauliflower|Blumini|||3,4,5,6,7|5,6,7,8,9|taste=nutty;f1=1
+cauliflower|Cheddar|||1,2,3,4,5,6,9,10,11|4,5,6,7,8,10,11,12|use=salad;f1=1
+cauliflower|Clarina|||5,6|8,9,10|f1=1;ease=1
+cauliflower|Early Jesi|||1,2,3,4,6,9,10,11|4,5,7,8,10,11,12|taste=aromatic;use=soup
+cauliflower|Eva||winter_cauliflower|8,9,10|1,2,3,4,5,12|out=1
+cauliflower|Herfstreuzen||autumn_cauliflower|5,6|9,10,11|
+cauliflower|Igloo|||3,4,5,6|7,8,9|taste=sweet+aromatic;use=salad
+cauliflower|Macerata Green|||3,4,5,6|7,8,9|col=green;taste=aromatic;use=salad;land=it
+cauliflower|Multi-Head|||3,4,5,6|7,8,9,10|f1=1
+cauliflower|Newlyn||autumn_cauliflower|5,6|1,11,12|f1=1
+cauliflower|Romanesco|||5,6,7|9,10,11|taste=peppery;use=deco
+cauliflower|Roscoff Winter||winter_cauliflower|6,7,8|3|
+cauliflower|Snowball|||1,2,3,4,5,6,9,10,11|4,5,6,7,8,9,10,11|time=early
+cauliflower|Violet Queen|||3,4,5,6|6,7,8,9|col=purple;f1=1
+cauliflower|Violetto di Sicilia|||3,4,5,6|8,9,10|
+cauliflower|Walcheren Winter 5||winter_cauliflower|6,7,8|3,4,5|out=1
+cavolo_nero|Dazzling Blue|||3,4,5,6,7|9,10,11,12|col=blue;taste=peppery;cold=1;ease=1
+cavolo_nero|Yurok|||3,4,5,6,7|9,10,11,12|use=deco;res=mildew;f1=1;cold=1
+cavolo_nero|Zwarte van Toscana|||3,4,5,6,7|6,7,8,9,10,11|col=blue-green;use=deco;cold=1;ease=1
+celeriac|Alpha|||2,3,4|7,8,9,10,11|keep=1
+celeriac|Balena|||2,3,4|7,8,9,10,11|f1=1;ease=1
+celeriac|Monarch|||2,3,4|7,8,9,10,11|year=1978;keep=1
+celeriac|Roem van Zwijndrecht|||2,3,4|7,8,9,10,11|ease=3
+celery|Clayworth Prize Pink|||3,4,5,6,7,8||col=red
+celery|Gimli|||2,3,4|6,7,8,9|taste=aromatic;use=soup;f1=1;pot=1;ease=3
+celery|Golden Spartan|||2,3,4|7,8,9|col=golden yellow;use=salad;ease=3
+celery|Green Pascal|||2,3,4|7,8,9|col=green;use=salad+soup;ease=3
+celery|Hadrian|||2,3,4|7,8,9|f1=1;ease=3
+celery|Tall Utah 52-70|||2,3,4|7,8,9|taste=aromatic;use=salad+soup;ease=3
+celtuce|Celtuce|||3,4,5,6,7|6,7,8,9|ease=1
+chayote|Pricky|||2,3,4,5|7,8,9,10,11|taste=juicy+citrus;use=salad+fry;prod=1;ease=3
+chayote|Smoothy|||2,3,4,5|6,7,8,9,10|taste=juicy+citrus;use=salad+fry;prod=1;ease=3
+chervil|Brusselse Winter|||3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|cold=1;ease=1
+chervil|Commun|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=soup+dry;ease=1
+chervil|Fijne Krul|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=soup+dry;ease=1
+chia|Blackseeded|||||use=salad+soup;land=mx;ease=1
+chickpea|Ceci Neri|||5,6|9,10|use=soup+salad
+chickpea|Principe|||5,6|8,9|use=salad
+chickpea|Sultano|||5,6|9,10|use=salad
+chicory|Festive|||3,4,5,6|9,10,11|use=deco;f1=1
+chicory|Hollandse Middelvroeg|||3,4,5,6|9,10|
+chicory|Mechelse Middelvroege|||3,4,5,6|9,10,11|
+chicory|Videna|||3,4,5,6|9,10,11|
+chicory|Zoom|||3,4,5,6|7,8,9,10|f1=1
+chili_pepper|Aci Kil Menderes|||1,2,3,4,5|7,8,9,10|len=15-20;shu=500000-1000000;use=deco+freeze;land=tr;time=early;pot=1
+chili_pepper|Aci Sivri|||1,2,3,4|7,8,9,10,11|len=15-18;shu=5000-50000;land=tr
+chili_pepper|Aji Monagre|||1,2,3,4,5|7,8,9,10,11|col=red;len=10-10;shu=6000-15000;taste=aromatic
+chili_pepper|Anaheim|Sonora Anaheim||1,2,3,4,5|8,9,10|col=red;len=15-20;shu=1000-1000
+chili_pepper|Ancho|||1,2,3,4,5|7,8,9,10,11|col=red;shu=1500-1500;use=dry
+chili_pepper|Antep Aci Dolma|||1,2,3,4,5|7,8,9,10|shu=1000-5000;taste=sweet+aromatic;use=stuff+sauce+salad;prod=1
+chili_pepper|Atomic Heart|||1,2,3,4|7,8,9,10|shu=5000-5000
+chili_pepper|Balls of Fire|||1,2,3,4|7,8,9,10|col=red;shu=20000-50000
+chili_pepper|Besler's Cherry|||1,2,3,4,5|7,8,9,10,11|shu=15000-30000;taste=sweet;use=stuff+salad;land=br;prod=1
+chili_pepper|Black Cluster Dark Leaf|||1,2,3,4|7,8,9,10|col=black;shu=5000-10000
+chili_pepper|Black Coban|||1,2,3,4|7,8,9,10,11|shu=30000-50000
+chili_pepper|Black Pearl|||1,2,3,4|8,9,10,11|col=black;shu=20000-30000
+chili_pepper|Black Scorpion Tongue|||1,2,3,4|7,8,9,10|len=4-4;shu=50000-100000;gh=1
+chili_pepper|Blue Christmas|||1,2,3,4|8,9,10,11|col=blue;shu=20000-40000
+chili_pepper|Bolsa de Dulce|||1,2,3,4,5,12|7,8,9,10|shu=500-1500;taste=tangy+fruity+citrus;use=salad+sauce+dry;prod=1
+chili_pepper|Cacho de Cabra|Aji Cacho de Cabra||1,2,3,4,5|7,8,9,10,11|shu=1500-5000;use=dry
+chili_pepper|Cacho Purple|||1,2,3,4|7,8,9,10|col=purple;shu=5000-10000;taste=smoky
+chili_pepper|Calatenango|Aji Chalatenango||1,2,3,4|7,8,9,10|shu=5000-15000;taste=sweet;out=1
+chili_pepper|Candlelight Dark|||1,2,3,4|7,8,9,10|col=red;shu=2000-5000
+chili_pepper|Çarliston Mild|||1,2,3,4|7,8,9,10|len=20-20;shu=500-500;use=salad+stuff
+chili_pepper|Catcher of Dreams|||1,2,3,4|7,8,9,10|col=red;shu=15000-30000;taste=fruity;use=sauce+deco
+chili_pepper|Cayenne Gold|||1,2,3,4|7,8,9,10|col=yellow;shu=30000-50000
+chili_pepper|Cayenne Large Red Thick|||1,2,3,4|7,8,9,10|col=red;shu=30000-40000;taste=aromatic
+chili_pepper|Cayenne Piccantina Red|||1,2,3,4|7,8,9,10|col=red;shu=30000-50000;prod=1
+chili_pepper|Cedrino|||1,2,3,4|7,8,9,10|col=yellow;len=12-12;shu=20000-30000;taste=sweet+fruity;use=deco;land=it;pot=1
+chili_pepper|Cereza Orange Aji|||1,2,3,4|7,8,9,10,11|col=orange;shu=70000-80000
+chili_pepper|Cgn 16941|||1,2,3,4|7,8,9,10|shu=5000-30000
+chili_pepper|Chupper|||1,2,3,4|7,8,9,10|
+chili_pepper|Ciliegia Piccante|||1,2,3,4|7,8,9,10|shu=12000-20000
+chili_pepper|Claw of The Devil Yellow|||1,2,3,4|8,9,10,11|col=yellow
+chili_pepper|Coban|||1,2,3,4,5|7,8,9,10|col=green;shu=30000-50000;use=dry
+chili_pepper|Dracula|Count Dracula||1,2,3,4|7,8,9,10|col=red;f1=1;pot=1
+chili_pepper|Dundicut|||1,2,3,4|7,8,9,10|heat=3;use=dry
+chili_pepper|Fairly Lights|||1,2,3,4,5|7,8,9,10,11|col=yellow;shu=45000-45000;use=deco;pot=1;ease=1
+chili_pepper|Fresno|||1,2,3,4|7,8,9,10|col=red;use=sauce
+chili_pepper|Goat's Weed|||1,2,3,4,5|8,9,10,11|col=red;len=7-7;shu=30000-30000
+chili_pepper|Goat's Weed Yellow|||1,2,3,4|8,9,10|col=yellow;len=7-7;shu=30000-30000
+chili_pepper|Guam Boonies|Guam Boonie||1,2,3,4|8,9,10,11|col=red;len=2.5-3;heat=3;use=sauce+dry+salad;gh=1
+chili_pepper|Guindilla Verde|||1,2,3,4,5|7,8,9,10,11|col=green;use=salad;out=1
+chili_pepper|Gundu Ramnath Pur|||1,2,3,4|6,7,8,9,10|heat=3;use=dry+stuff
+chili_pepper|Hungarian Black|||1,2,3,4|8,9,10|taste=aromatic
+chili_pepper|Hungarian Yellow Wax|||||col=yellow;len=17-17;shu=3500-8000
+chili_pepper|Inca Lost|||1,2,3,4|7,8,9,10|len=3-4;land=pe
+chili_pepper|Jalapeño Apache|||1,2,3,4|7,8,9,10|col=red;shu=70000-80000;pot=1;prod=1;ease=1
+chili_pepper|Jalapeño Dieghito|||1,2,3,4,5|7,8,9,10|col=red;shu=2500-7000;use=grill;land=it
+chili_pepper|Jalapeño Dulce|||1,2,3,4|7,8,9,10|shu=100-100
+chili_pepper|Jalapeño Early Hot|||1,2,3,4|7,8,9,10|col=red;heat=2;use=sauce+dry
+chili_pepper|Jalapeño Gigantia|||1,2,3,4,5|7,8,9,10|col=red;use=sauce
+chili_pepper|Jalapeño Ruben|||1,2,3,4|7,8,9,10|col=red;heat=2
+chili_pepper|Jalapeño TAM Mild|||1,2,3,4|7,8,9,10|shu=1000-1500
+chili_pepper|Joe's Long Cayenne|||1,2,3,4,5|8,9,10,11|use=dry;year=1996
+chili_pepper|Kampanaki|||1,2,3,4,5|7,8,9,10,11|heat=1;use=stuff
+chili_pepper|Kardoula|||1,2,3,4|7,8,9,10,11|col=red;heat=1;taste=sweet;use=sauce+stuff;time=early
+chili_pepper|Kashmiri Mirch|||1,2,3,4|8,9,10|col=red;len=10-10
+chili_pepper|Kecksesarv|||1,2,3,4,5|7,8,9,10|heat=1;out=1
+chili_pepper|Kenya Serenade|||1,2,3,4,5|7,8,9,10,11|
+chili_pepper|Korean Maraca|||1,2,3,4|7,8,9,10|len=5-5;shu=20000-30000;taste=fruity+aromatic;out=1
+chili_pepper|Large Orange Thai|||1,2,3,4|7,8,9,10|col=orange;shu=10000-10000;taste=fruity
+chili_pepper|Legion|||1,2,3,4|7,8,9,10|g=38-38;heat=2;f1=1;prod=1
+chili_pepper|Little Devil Calabrese|||1,2,3,4|7,8,9,10|col=red;taste=aromatic;pot=1;ease=1
+chili_pepper|Little Elf|||1,2,3,4|7,8,9,10|land=hu
+chili_pepper|Lunga Sigaretta Biondo|||1,2,3,4|7,8,9,10|col=red;taste=sweet;use=salad+fry
+chili_pepper|Marbles|||1,2,3,4|7,8,9,10,11|
+chili_pepper|Medusa Orange|||1,2,3,4|7,8,9,10|col=orange;len=5-5;heat=1;taste=sweet
+chili_pepper|Mild Gorinitsch|Gorinitsch||1,2,3,4|7,8,9,10|col=red;heat=1;use=stuff
+chili_pepper|Monkey Face Yellow|||1,2,3,4|7,8,9,10|col=yellow;prod=1
+chili_pepper|Mustafa|||1,2,3,4|7,8,9,10|heat=2;use=stuff;out=1
+chili_pepper|My Hot Choice|||1,2,3,4|7,8,9,10|
+chili_pepper|Naso di Cane|||1,2,3,4,5|7,8,9,10,11|land=it
+chili_pepper|Nepali Orange|||1,2,3,4,5|7,8,9,10|col=orange;ease=1
+chili_pepper|Nora|||1,2,3,4,5|7,8,9,10,11|heat=1;use=dry+sauce
+chili_pepper|Orange Pepperoncini|||1,2,3,4,5|7,8,9,10,11|col=orange;len=6-9;heat=2;taste=fruity+aromatic;use=stuff+salad
+chili_pepper|Orange Thai|||1,2,3,4|7,8,9,10,11|col=orange;heat=3;taste=fruity;pot=1
+chili_pepper|Padron|Pimientos de Padron||1,2,3,4,5|7,8,9,10|len=5-5;heat=1;use=stuff
+chili_pepper|Padron Yellow|||1,2,3,4,5|7,8,9,10|col=yellow;heat=1;use=stuff;land=es
+chili_pepper|Peperoncino Etna|||1,2,3,4|7,8,9,10|col=red;land=it;time=early
+chili_pepper|Peperone de Eusebio|||1,2,3,4|7,8,9,10|len=9-9;heat=2;out=1
+chili_pepper|Peperone Friariello|||1,2,3,4|7,8,9,10|len=5-5;heat=2;taste=sweet;use=fry+salad
+chili_pepper|Pequin Yellow|||1,2,3,4,12|7,8,9,10|col=yellow;len=1-2;taste=fruity+aromatic;use=dry+sauce;land=mx
+chili_pepper|Pimienta Picona|Pimenta Picona||1,2,3,4,5|7,8,9,10,11|col=red;len=12-12;heat=2;taste=sweet+aromatic;use=stuff
+chili_pepper|Pimiento de Piquillo|||1,2,3,4,5|9,10,11|len=7-7;taste=sweet;use=stuff+sauce+soup;pot=1
+chili_pepper|Pipi de Mono|||1,2,3,4|7,8,9,10|col=red;heat=4;taste=sweet
+chili_pepper|Pisbas Harari|||1,2,3,4|7,8,9,10|col=orange;heat=2;use=sauce+soup+fry
+chili_pepper|Poinsettia Dark|||1,2,3,4|7,8,9,10|prod=1
+chili_pepper|Prairie Fire|||1,2,3,4|7,8,9,10|taste=fruity
+chili_pepper|Purple Flash X Trifetti|||1,2,3,4|7,8,9,10,11|
+chili_pepper|Purple Ufo|||1,2,3,4|7,8,9,10|heat=2;taste=fruity+aromatic
+chili_pepper|Rat's Tail|||1,2,3,4,5|8,9,10,11|col=red;len=10-10;heat=2;use=dry;ease=3
+chili_pepper|Red Bouquet|||1,2,3,4|7,8,9,10,11|col=red;land=fr
+chili_pepper|Rouge de la Bresse|||1,2,3,4,5|7,8,9,10|col=red;heat=2;use=dry;land=fr
+chili_pepper|Royal Black|||1,2,3,4|7,8,9,10|
+chili_pepper|Serbian Devil|||1,2,3,4|7,8,9,10|col=red;heat=2;use=fry;pot=1;out=1
+chili_pepper|Serrano|||1,2,3,4|7,8,9,10|col=red;len=6-6;use=sauce+salad
+chili_pepper|Serrano Del Sol|||1,2,3,4,5|7,8,9,10,11|col=red;len=8-8;taste=aromatic;use=sauce
+chili_pepper|Serrano Purple|||1,2,3,4|8,9,10|col=dark purple;land=mx
+chili_pepper|Shata Baladi|||1,2,3,4|7,8,9,10|len=4-4;taste=fruity;land=eg;pot=1
+chili_pepper|Sin Biber|||1,2,3,4|7,8,9,10,11|
+chili_pepper|Spaanse Rode|||1,2,3,4|7,8,9,10|col=red;len=10-10
+chili_pepper|Sparkler X Garda Fireworks|||1,2,3,4|7,8,9,10,11|heat=3
+chili_pepper|Starburst|||1,2,3,4|7,8,9,10,11|col=yellow;taste=aromatic+smoky
+chili_pepper|Sweet Cayenne|||1,2,3,4|7,8,9,10|taste=sweet;use=dry
+chili_pepper|Sweet Italian Pepper|||1,2,3,4,5|7,8,9,10|heat=1;taste=sweet+bitter;use=salad
+chili_pepper|Tepin X Lemon Drop|||1,2,3,4,5|7,8,9,10,11|taste=aromatic
+chili_pepper|Tequila Sunrise|||1,2,3,4|7,8,9,10|len=10-15;shu=1000-5000
+chili_pepper|Thai Hot Red|||1,2,3,4|7,8,9,10,11|col=red
+chili_pepper|Thai Hot Yellow|||1,2,3,4|7,8,9,10,11|col=yellow;heat=3;taste=aromatic
+chili_pepper|Thunder Mountain Longhorn|||1,2,3,4|7,8,9,10|len=40-40;taste=sweet;land=cn;pot=1
+chili_pepper|Trifetti|||1,2,3,4|7,8,9,10|heat=3
+chili_pepper|Troll|||1,2,3,4|7,8,9,10|
+chili_pepper|Troll Long Phen|||1,2,3,4|7,8,9,10,11|
+chili_pepper|Urfa Biber|||1,2,3,4,5|7,8,9,10|shu=5000-10000;taste=smoky+sweet;use=dry
+chili_pepper|Vuurtongen|||1,2,3,4|7,8,9,10|heat=3;prod=1
+chili_pepper|White Rawit|||1,2,3,4|7,8,9,10,11|col=white;len=5-5;heat=3
+chinese_cabbage|Granaat|||6,7,8|9,10,11|taste=sweet+mild;ease=1
+chinese_cabbage|Michihli|||6,7,8|9,10,11|use=fry;prod=1;ease=1
+chinese_cabbage|Miss Hong|||6,7,8|9,10,11|use=salad;f1=1;ease=1
+chinese_cabbage|Scarvita|||6,7,8|9,10,11|use=salad;f1=1;ease=1
+chinese_cabbage|Yuki|||6,7,8|9,10,11|f1=1;ease=1
+chives|Fijne|||1,2,3,4,5,6,7,8,9,10,11,12||cold=1;ease=1
+chives|Middelfijne|||1,2,3,4,5,6,7,8,9,10,11,12||cold=1;ease=1
+cime_di_rapa|Sessantina|||4,5,6|6,7,8|prod=1;ease=1
+cinnamon_basil|Cinamonette|||3,4,5,6,7|6,7,8,9,10|land=mx
+cloudberry|Nyby|||||taste=sweet;use=jam;cold=1;ease=3
+coriander|Delfino|||1,2,4,5,6,7,10,11,12|4,5,6,7,8,9|taste=aromatic;ease=1
+coriander|Hacor|||1,2,4,5,6,7,10,11,12|4,5,6,7,8|taste=peppery;use=salad+dry;ease=1
+coriander|Lemon|||1,2,3,4,5,6,7,10,11,12|4,5,6,7,8,9|taste=citrus;pot=1;ease=1
+coriander|Pot Luck|||1,2,4,5,6,7,10,11,12|4,5,6,7,8,9|ease=1
+coriander|Slowbolt|||1,2,4,5,6,7,10,11,12|4,5,6,7,8,9|taste=sweet+tangy+nutty;use=salad+dry+soup;ease=1
+cornelian_cherry|Aurea|||||use=deco;ease=1
+cornelian_cherry|Dublany|||||
+cornelian_cherry|Florianka|||||col=red;use=jam;land=pl;cold=1;ease=1
+cornelian_cherry|Jantarnyj|||||col=yellow;taste=tangy;use=juice+jam;ease=1
+cornelian_cherry|Pioneer|||||col=dark red;taste=sweet+aromatic+juicy;ease=1
+cornelian_cherry|Schönbrunner Gourmet|||||col=red;taste=sweet;ease=1
+cornelian_cherry|Szafer|||||col=red;taste=sweet;ease=1
+courgette|All Colours & Forms|||4,5|7,8,9|col=yellow+white;taste=sweet+mild;ease=1
+courgette|Arte|||4,5|7,8,9|col=green;f1=1;prod=1;ease=1
+courgette|Babymax|||4,5|7,8,9|f1=1;ease=1
+courgette|Ball Rondini Mix|||4,5|7,8,9|f1=1;ease=1
+courgette|Black Beauty|||4,5|7,8,9|col=black;ease=1
+courgette|Blanco Medio Largo|||4,5|7,8,9|col=white;ease=1
+courgette|Bush Baby|||4,5|7,8,9|col=green+light green;f1=1;ease=1
+courgette|Costata Romanesco|||4,5|7,8,9|col=green+orange-yellow;land=it;ease=1
+courgette|Cute Fancy|||4,5|7,8,9|f1=1;ease=1
+courgette|Diamant|||4,5|7,8,9|col=dark green;f1=1;prod=1;ease=1
+courgette|Dunja|||4,5|7,8,9|col=dark green;res=mildew;f1=1;ease=1
+courgette|Early Summer Crookneck|||4,5|6,7,8,9|use=deco;ease=1
+courgette|Eight Ball|||4,5|7,8,9|col=dark green;f1=1;ease=1
+courgette|Golden Glory|||4,5|7,8,9|col=yellow;f1=1;prod=1;ease=1
+courgette|Green Diversity|||4,5|7,8,9|col=green;taste=juicy;ease=1
+courgette|Kortjakje|||4,5|7,8,9|use=stuff;ease=1
+courgette|Lemon|||4,5|7,8,9|taste=citrus+sweet;use=salad;prod=1;ease=1
+courgette|Long Green Trailing|||4,5|7,8,9,10,11|col=dark green+light green;use=deco;ease=1
+courgette|Long White Sicily|||4,5|7,8,9|habit=d;ease=1
+courgette|Lotan|||4,5|6,7,8,9|habit=d;f1=1;keep=1;ease=1
+courgette|Lusthof Mix|||4,5|7,8,9|use=deco;land=be;habit=d;out=1;ease=1
+courgette|One Ball|||4,5|7,8,9|col=yellow;habit=d;f1=1;ease=1
+courgette|Partenon|||4,5|7,8,9|col=dark green;f1=1;gh=1;ease=1
+courgette|Raven|||4,5|7,8,9|f1=1;ease=1
+courgette|Royal Flush|||4,5|7,8,9|f1=1;pot=1;ease=1
+courgette|Saffron Prolific|||4,5|6,7,8,9|col=yellow;f1=1;ease=1
+courgette|Shooting Star|||4,5|7,8,9|col=yellow;use=deco;f1=1;ease=1
+courgette|Striato d'Italia|||4,5|7,8,9|use=deco;ease=1
+courgette|Sunbeam|||4,5|6,7,8,9|col=yellow;f1=1;ease=1
+courgette|Tondo Chiaro di Nizza|||4,5|7,8,9|col=dark green;ease=1
+courgette|Tondo di Piacenza|||4,5|7,8,9|col=dark green;habit=d;ease=1
+courgette|Tromboncino d'Albenga|||3,4,5|7,8,9,10|col=light green;len=10-20;use=deco
+courgette|Vertes des Maraîchers|||4,5|7,8,9|time=early;ease=1
+courgette|Western Sunrise|||4,5|7,8,9|col=yellow;f1=1;ease=1
+courgette|Zahra|||4,5|7,8,9|col=light green;f1=1;ease=1
+courgette|Zephyr|||4,5|7,8,9|taste=sweet+nutty;f1=1;ease=1
+courgette|Zucchini|||4,5|7,8,9|col=dark green;time=early;ease=1
+cowpea|Italia Dell|||5,6|8,9,10|
+cowpea|Red Ripper|||5,6|8,9,10|col=red;keep=1
+cranberry|Early Black|||||col=black;time=early
+cranberry|Howes|||||use=jam
+cranberry|Langlois|||||
+cranberry|Pilgrim|||||
+cranberry|Stevens|||||
+cress|Gewone Groene|||||use=salad;ease=1
+cress|Greek Cress|||||taste=nutty+peppery;ease=1
+cress|Grootbladige|||||ease=1
+cress|Wrinkled Crinkled|||||taste=aromatic+peppery;use=salad;ease=1
+crimson_clover|Pier|||4,5,6,7|7,8,9,10|pot=1;ease=1
+cucumber|Beth Alpha|||3,4,5|6,7,8,9|ease=1
+cucumber|Bumper Green|||3,4,5|6,7,8,9|col=green;taste=sweet+tangy;res=mildew;f1=1;ease=1
+cucumber|Burpees Prolific|||3,4,5|6,7,8,9|col=green;f1=1;keep=1;ease=1
+cucumber|Crystal Apple|||3,4,5|7,8,9|year=1920;ease=1
+cucumber|Delikatess|||3,4,5|6,7,8,9|col=green+white;len=30-30;land=de;prod=1;out=1;ease=1
+cucumber|Delistar|||3,4,5|6,7,8,9|col=light green;taste=sweet+aromatic;f1=1
+cucumber|Dragon's Egg|||3,4,5|6,7,8,9|col=cream;taste=mild;prod=1;out=1;ease=1
+cucumber|Gele Tros|||3,4,5|6,7,8,9|col=yellow;taste=tangy+bitter;ease=1
+cucumber|Golden Sister|||3,4,5|7,8,9|col=golden yellow;len=23-23;f1=1;prod=1
+cucumber|Hoffmanns Johanna|||3,4,5|7,8,9|len=40-40;time=early;prod=1;ease=1
+cucumber|Homemade Pickles|||3,4,5|7,8,9|prod=1;out=1;ease=1
+cucumber|Honey Plus||snack|3,4,5|6,7,8,9|f1=1;ease=1
+cucumber|Itachi|||3,4,5|7,8,9|col=white;taste=sweet;f1=1;prod=1;out=1;ease=1
+cucumber|Iznik||snack|3,4,5|6,7,8,9|f1=1;ease=1
+cucumber|Kaban||snack|3,4,5|6,7,8,9|out=1;ease=1
+cucumber|Keizer Alexander|||3,4,5|7,8,9|len=10-20
+cucumber|Kiros|||3,4,5|6,7,8,9|f1=1;out=1;ease=1
+cucumber|Lange Chinese Slangen|||3,4,5|7,8,9|taste=sweet+peppery+juicy
+cucumber|Marketmore|||3,4,5|6,7,8,9|len=20-20;ease=1
+cucumber|Mideast Peace||snack|3,4,5|6,7,8,9|taste=sweet+aromatic+mild;use=salad;land=us;keep=1;prod=1;ease=1
+cucumber|Panda|||3,4,5|7,8,9|col=dark green+light green;out=1;ease=1
+cucumber|Pot Luck|||3,4,5|6,7,8,9|taste=aromatic+juicy;f1=1;pot=1;out=1;ease=1
+cucumber|Salt and Pepper|||3,4,5|6,7,8,9|len=7-13;ease=1
+cucumber|Sashimi|||3,4,5|6,7,8,9|col=green;len=30-30;res=mildew;f1=1;out=1;ease=1
+cucumber|Snacker Kiss||snack|3,4,5|6,7,8,9|f1=1;ease=1
+cucumber|Tanja|||3,4,5|6,7,8,9|ease=1
+cucumber|Telegraph Improved|||3,4,5|6,7,8,9|len=30-30;taste=mild;out=1;ease=1
+cucumber|Vantage|||3,4,5|6,7,8,9|col=green;taste=sweet+tangy;res=mildew;f1=1
+cucumber|White Skin|||3,4,5|6,7,8,9|col=white;taste=tangy;f1=1;out=1;ease=1
+cucumber|White Wonder|||3,4,5|6,7,8,9|len=50-50;taste=mild;ease=1
+cushaw|Cushaw Tricolor|||3,4,5|9,10|f1=1
+cushaw|Cushaw White|||3,4,5|9,10|col=white
+cushaw|Pepita|Veracruz Pepita||3,4,5|8,9,10|use=deco
+daikon|April Cross|||4,5,6,7,8|6,7,8,9,10|col=white;f1=1;ease=1
+daikon|Black & Blue|||6,7,8|9,10,11|col=black;ease=1
+daikon|Green Luobo|||6,7,8|9,10,11|col=green;keep=1;ease=1
+daikon|Hild's Blauer Herbst und Winter|||6,7,8|9,10,11,12|taste=peppery;keep=1;ease=1
+daikon|Lange Zwarte Winter|||6,7,8|9,10,11|use=salad;ease=1
+daikon|Mino Early|||4,5,6,7,8|7,8,9,10,11|col=white;taste=sweet+peppery;use=salad;ease=1
+daikon|Münchner Bier|||6,7,8|8,9,10|taste=peppery;use=stuff;ease=1
+daikon|Ostergruss Rosa 2|||6,7,8|9,10|col=pink;ease=1
+daikon|Ronde Zwarte Winter|||6,7,8|9,10,11|use=salad;ease=1
+daikon|Sakurajima|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|out=1
+date_plum|Man|||||
+date_plum|Vrouw|||||taste=sweet;use=freeze+dry;cold=1
+dill|Bouquet|||3,4,5,6,7,8|6,7,8,9|use=deco;ease=1
+dill|Elephant|||||ease=1
+dill|Fernleaf||||6,7,8,9|ease=1
+dill|Tetradill||||6,7,8,9|taste=aromatic;ease=1
+dill|Vierling|||1,2,3,4,5,6,7,8|4,5,6,7,8,9|taste=aromatic;ease=1
+dry_bean|Alubias NeGras de Tolosa||bush_dry|5,6|9,10|habit=d
+dry_bean|Anellino Giallo||pole_dry|5,6|9,10|col=yellow;land=it;habit=i
+dry_bean|Asturische Kirschkernbohne||pole_dry|5,6|9,10|len=11-12;habit=i
+dry_bean|Barangeon Nierbonen||bush_dry|5,6|9,10|use=salad+soup;habit=d;year=1940
+dry_bean|Blaue Bamberger||bush_dry|5,6|8,9,10|habit=d;ease=1
+dry_bean|Bomba||bush_dry|5,6|9,10|habit=d;prod=1;ease=1
+dry_bean|Borlotto Lingua di Fuoco||bush_dry|5,6|9,10|use=deco;habit=d
+dry_bean|Bruine Noordhollandse||bush_dry|5,6|9,10|use=soup;habit=d;ease=1
+dry_bean|Buckskin||bush_dry|5,6|9,10|use=soup;habit=d;time=early;prod=1;ease=1
+dry_bean|Candy||pole_dry|5,6,7|8,9,10|habit=i;ease=1
+dry_bean|Cannellino O Lingot||bush_dry|5,6|8,9,10|taste=nutty+creamy;habit=d;ease=1
+dry_bean|Cherokee Trail of Tears||pole_dry|5,6|8,9,10|habit=i
+dry_bean|Coco Bicolor de Papa||pole_dry|5,6|8,9,10|taste=mild;use=sauce;habit=i;ease=1
+dry_bean|Coco Noir||bush_dry|5,6|8,9,10|col=black;habit=d;ease=1
+dry_bean|Coco Sophie||pole_dry|5,6|7,8,9|habit=i;ease=1
+dry_bean|Cu-Bube||bush_dry|5,6|9,10|use=salad;habit=d;ease=1
+dry_bean|Dalmatiner Rote||bush_dry|5,6|8,9|habit=d;prod=1;ease=1
+dry_bean|Fabada de Asturias||pole_dry|5,6|9,10|len=2.5-2.5;land=es;habit=i
+dry_bean|Flageolet||bush_dry|5,6|8,9|taste=aromatic;habit=d
+dry_bean|Friese Gele Woud||bush_dry|5,6|9,10|taste=creamy;use=soup;habit=d
+dry_bean|Friese Gele Woud Sietske||pole_dry|5,6|8,9,10|taste=creamy;use=soup;habit=i
+dry_bean|Gele Citroen||bush_dry|5,6|8,9,10|use=soup;habit=d;ease=1
+dry_bean|Hemelvaartboontje||pole_dry|5,6|8|use=dry;habit=i;ease=1
+dry_bean|Kenearly Yellow Eye||bush_dry|5,6|8,9|col=yellow;use=soup;land=ca;habit=d;prod=1;ease=1
+dry_bean|Kievitsbonen||bush_dry|5,6|9,10|use=dry;habit=d
+dry_bean|Lina Cisco's Bird Egg||bush_dry|5,6|9,10|habit=d
+dry_bean|Mocca With Cherry||pole_dry|5,6|9,10|habit=i
+dry_bean|Monstrans||pole_dry|5,6|8,9,10|len=12-14;taste=nutty;use=salad;habit=i;ease=1
+dry_bean|Oldambster Witte||pole_dry|5,6|9,10|use=dry;habit=i;year=1970;ease=1
+dry_bean|Prim||bush_dry|5,6|9,10|habit=d
+dry_bean|Purple Kingsessing||pole_dry|5,6|9,10|col=purple;habit=i;ease=1
+dry_bean|Reade Krobben||bush_dry|5,6|9,10|taste=peppery;use=stuff;habit=d;ease=1
+dry_bean|Red Kidney||bush_dry|5,6|9,10|col=red;use=salad;habit=d;ease=1
+dry_bean|Sacre Bleu||pole_dry|5,6|9,10|land=nl;habit=i;keep=1
+dry_bean|Schneebohne||pole_dry|5,6|9,10|habit=i;ease=1
+dry_bean|Soissons Gros Blanc A Rames||pole_dry|5,6|9,10|col=white;land=fr;habit=i
+dry_bean|Spaanse Witte||pole_dry|5,6|8,9|habit=i
+dry_bean|Spatzeneier||pole_dry|5,6,7|9,10|use=dry+stuff;habit=i;ease=1
+dry_bean|Spread Eagle||bush_dry|5,6|9,10|len=16-16;taste=nutty;use=salad;habit=d
+dry_bean|Tarbais||pole_dry|5,6|9,10|land=fr;habit=i;year=1986
+dry_bean|Wieringer|Wirringer|pole_dry|5,6|8,9|habit=i;prod=1;ease=1
+dry_bean|Witte Eiboon||bush_dry|5,6|9,10|habit=d;year=1810;prod=1;ease=1
+dry_bean|Witte Krombek||bush_dry|5,6|9,10|habit=d;ease=1
+dry_bean|World Coloured Collection||pole_dry|5,6|8,9,10|habit=i
+dry_bean|Yin Yang|||5,6|9,10|ease=1
+dry_bean|Zolfino||bush_dry|5,6|9,10|taste=creamy;land=it;habit=d;year=1990
+durum_wheat|Kamut|||3,4,5|7,8,9|
+durum_wheat|Khorasan|||||
+edamame|Envy|||5,6|9,10|
+edamame|Fiskeby V|||5,6|9,10|prod=1
+edamame|Giallo Sano|||5,6|9,10|col=yellow;ease=1
+edamame|Green Shell|||5,6|9,10|col=green;ease=1
+eggplant|Applegreen|||1,2,3,4|7,8,9,10|col=light green;g=300-300;year=1964;prod=1
+eggplant|Baby Belle|||1,2,3,4|7,8,9,10|pot=1
+eggplant|Black Beauty|||1,2,3,4|7,8,9,10|taste=juicy;out=1
+eggplant|Black Long|||1,2,3,4|7,8,9,10|taste=juicy;out=1
+eggplant|Bride|||1,2,3,4|7,8,9,10|col=purple;f1=1;pot=1
+eggplant|Calliope|||1,2,3,4|7,8,9,10|f1=1;prod=1
+eggplant|Dancer|||1,2,3,4|7,8,9,10|taste=mild;f1=1;prod=1
+eggplant|Early Long Purple|||1,2,3,4|7,8,9,10|col=purple;len=15-15;taste=mild;land=it;prod=1
+eggplant|Farmers Long|||1,2,3,4|7,8,9,10|col=purple
+eggplant|Golden Eggs|||1,2,3,4|7,8,9,10|col=golden yellow;pot=1
+eggplant|Green Knight|||1,2,3,4|7,8,9,10|col=green;f1=1
+eggplant|Gretel|||1,2,3,4|7,8,9|col=white;len=8-10;f1=1;out=1
+eggplant|Halflange Violette|||1,2,3,4|7,8,9,10|
+eggplant|Jewel Emerald|||1,2,3,4|7,8,9,10|g=50-80;len=10-10;f1=1;pot=1
+eggplant|Jewel Marble|||1,2,3,4|7,8,9,10|g=80-100;len=10-10;taste=nutty+mild;use=grill;f1=1
+eggplant|Jewel Neon|||1,2,3,4|9,10|g=50-80;len=10-10;f1=1;pot=1
+eggplant|Jewel Opal|||1,2,3,4|9,10|col=yellow;g=50-80;len=10-10;f1=1;pot=1
+eggplant|Josefine|||1,2,3,4|7,8,9,10|col=purple+cream;f1=1;pot=1
+eggplant|Kermit|||1,2,3,4|7,8,9,10|f1=1
+eggplant|Meatball|||1,2,3,4|7,8,9,10|f1=1
+eggplant|Mini White|||1,2,3,4|7,8,9,10|col=white;g=25-30;use=salad;f1=1;prod=1
+eggplant|Morden Midget|||1,2,3,4|7,8,9,10|col=dark purple;year=1958
+eggplant|Patio Baby|||1,2,3,4|7,8,9|col=dark purple;g=50-80;len=10-10;f1=1;pot=1;out=1
+eggplant|Rotonda Bianca Sfumata di Rosa|||1,2,3,4|7,8,9,10|col=white;land=it;gh=1
+eggplant|Tiffany|||1,2,3,4|7,8,9,10|col=purple;f1=1;ease=3
+eggplant|Tsakoniki|||1,2,3,4|7,8,9,10|len=20-20;taste=sweet;out=1
+eggplant|Violet Knight|||1,2,3,4,5|7,8,9,10|col=purple;len=15-20;use=grill;f1=1
+eggplant|Violetta di Firenze|||1,2,3,4|8,9,10|col=purple
+egyptian_clover|Axi|||4,5,6,7,8|7,8,9,10|ease=1
+elaeagnus|Big Red|||||col=red;ease=1
+elaeagnus|Brilliant Rose|||||col=pink;ease=1
+elaeagnus|Garnet|||||time=early;ease=1
+elaeagnus|Sweet Milan|||||taste=sweet;prod=1;ease=1
+emmer|Bruinkaf Zomer Emmer|||3,4,5,10,11|8|taste=aromatic+nutty
+emmer|Utrechtse Blauwe|||4,5|8,9|
+endive|Breedblad Volhart Winter|||6,7|9,10,11,12|ease=1
+endive|Cornet de Bordeaux|||2,4,5,6,7,8|6,7,8,9,10,11|col=yellow;taste=juicy;use=mash;ease=1
+endive|Eros|||2,3,4,5,6|5,6,7,8,9,10|use=stuff;res=bolting;ease=1
+endive|Gele Volhart|||2,4,6,7,8|8,9,10,11|
+endive|Nummer Vijf 2|||2,4,5,6,7,8|6,7,8,9,10|ease=1
+endive|Romanesca Da Taglio|||4,5,6,7|6,7,8,9,10|use=salad+mash;ease=1
+ethiopian_kale|Texsel Greens|Texel Greens||1,2,3,4,7,8,9|4,5,6,8,9,10|taste=sweet+peppery;use=salad;ease=1
+fennel|Dragon|||3,4,5,6,7|6,7,8,9|f1=1
+fennel|Perfection|||3,4,5,6,7|7,8,9,10|taste=tangy
+fennel|Zefa Fino|||3,4,5,6,7|7,8,9,10|taste=tangy
+fig|Angélique|||||taste=sweet+juicy;pot=1
+fig|Bayernfeige Violetta|||||col=purple;cold=1
+fig|Bornholm's Diamant|||||taste=sweet+aromatic
+fig|Brogiotto Bianco|||||taste=sweet;use=deco;cold=1
+fig|Brown Turkey|||||col=brown;taste=sweet;cold=1
+fig|Brunswick|||||
+fig|Chelsea|||||taste=sweet;prod=1;cold=1
+fig|Desert King|||||
+fig|Dottato|Dottato Bianco||||taste=sweet
+fig|Goutte d'Or|||||taste=juicy;land=fr;year=1667;gh=1
+fig|Gustis Twotimer|||||col=green+brown;taste=sweet;prod=1;cold=1
+fig|Ice Crystal|||||col=dark green
+fig|Panachée|||||taste=sweet;use=jam
+fig|Précoce de Dalmatie|||||taste=sweet;pot=1;cold=1
+fig|Ronde de Bordeaux|||||col=dark red;taste=sweet
+fig|Signora|||||taste=aromatic;use=dry
+fig|Sultane|||||cold=1
+fig|Violette Du Bordeaux|||||
+fig|Violette Normande|||||
+fig|White Marseille|||||col=white;taste=sweet
+flat_parsley|Gewone Snij|||2,3,4,5,6,7|4,5,6,7,8,9,10|taste=aromatic
+flat_parsley|Gigante d'Italia|||2,3,4,5,6,7|5,6,7,8,9,10|taste=aromatic
+flat_parsley|Peione|||2,3,4,5,6,7|5,6,7,8,9,10|taste=aromatic;use=salad
+flax|Astella|||6|9,10|use=salad;ease=1
+fodder_radish|Doublemax|||4,5,6,7,8,9|6,7,8,9,10|ease=1
+fodder_radish|Mino Early|||4,5,6,7,8|7,8,9,10,11|taste=sweet+peppery;use=salad;ease=1
+foxtail_millet|Lowlander|||4,5,6|8,9,10|ease=1
+foxtail_millet|Red Jewel|||4,5,6|8,9,10|col=red;use=deco;ease=1
+frisee|Gloire de L'Exposition|||3,4,5,6,7|6,7,8,9|ease=1
+frisee|Goldheart|||3,4,5,6,7|6,7,8,9,10|ease=1
+frisee|Salad King|||3,4,5,6,7|6,7,8,9,10|taste=aromatic+bitter;use=salad;land=it;year=1957;cold=1;ease=1
+fruit_sage|Honey Melon|||||taste=sweet;scent=melon
+fruit_sage|Lemon|||||taste=sweet+aromatic;use=salad;ease=1;scent=citrus
+fruit_sage|Scarlet Tangerine|||||taste=sweet+aromatic;use=salad;ease=1;scent=mandarin
+garlic|1622||hardneck|||prod=1;ease=1
+garlic|Amish||hardneck|||taste=aromatic;year=1860;ease=1
+garlic|Anton|||||prod=1;ease=1
+garlic|Arkus||hardneck|||land=pl;time=early;prod=1
+garlic|Bai Pi Suan||hardneck|||ease=1
+garlic|Bavarian Purple||hardneck|||col=purple;use=salad;cold=1
+garlic|Belarus||hardneck|||taste=aromatic;ease=1
+garlic|Belgische Rode|||||taste=mild;use=salad;ease=1
+garlic|Bogatyr||hardneck|||taste=mild;prod=1;ease=1
+garlic|Brown Rose||hardneck|||col=brown;taste=aromatic;use=stuff+salad;keep=1;ease=1
+garlic|Bzenec Blue||hardneck|||taste=aromatic;use=salad;land=cz
+garlic|Chesnok Red||hardneck|||col=red;taste=mild;use=fry;ease=1
+garlic|Choparski||hardneck|||taste=aromatic;use=salad+fry;land=ru;ease=1
+garlic|Cledor|||||land=fr;keep=1;ease=1
+garlic|Cristo|||||taste=mild;prod=1
+garlic|Dambul||hardneck|||taste=peppery;land=cz;ease=1
+garlic|Dauvage||hardneck|||ease=1
+garlic|Duganski||hardneck|||use=salad;cold=1;ease=1
+garlic|Dx 134||hardneck|||ease=1
+garlic|Estonian Red||hardneck|||col=red;taste=peppery;ease=1
+garlic|Flavor|||||land=it;ease=1
+garlic|Floha||hardneck|||ease=1
+garlic|Fokhagyma|||||taste=sweet+peppery;land=hu;keep=1;ease=1
+garlic|Galicjan||hardneck|||taste=aromatic;cold=1;ease=1
+garlic|German Stiffneck||hardneck|||land=de;ease=1
+garlic|Gribousky||hardneck|||year=1985;ease=1
+garlic|Guatemalan Ikeda|||||taste=peppery;time=early;ease=1
+garlic|Harnas||hardneck|||use=fry;land=pl;keep=1;ease=1
+garlic|Hnat||hardneck|||taste=sweet+mild+peppery;cold=1;ease=1
+garlic|Humpgrid|||||prod=1;ease=1
+garlic|Inchelium Red|||||col=red;ease=1
+garlic|Kaskio||hardneck|||taste=aromatic;prod=1;ease=1
+garlic|Kees||hardneck|||prod=1;ease=1
+garlic|Killarney Red||hardneck|||col=red;taste=sweet;prod=1
+garlic|Korean Red|||||col=red;ease=1
+garlic|Krasnodar White||hardneck|||col=white;prod=1
+garlic|Kroke|||||land=ru;ease=1
+garlic|Lotus|||||ease=1
+garlic|Marron d'Aura||hardneck|||taste=aromatic;land=fr;ease=1
+garlic|Maxatawny||hardneck|||taste=mild;ease=1
+garlic|Messidor|||||taste=mild;use=salad+fry;prod=1;ease=1
+garlic|Messidrome|||||taste=sweet+mild;use=salad+fry;prod=1;ease=1
+garlic|Morado de Pedronera||hardneck|||land=es;prod=1;ease=1
+garlic|Moroccan|||||keep=1;prod=1;ease=1
+garlic|Music||hardneck|||keep=1;ease=1
+garlic|Ontario Purple Trillium||hardneck|||col=purple;time=early;ease=1
+garlic|Oosterdel||hardneck|||
+garlic|Ophio||hardneck|||prod=1;ease=1
+garlic|Ornak||hardneck|||land=pl;ease=1
+garlic|Pennsylvania Dutch||hardneck|||ease=1
+garlic|Polish White|||||col=white;prod=1;ease=1
+garlic|Precosem||hardneck|||time=early;ease=1
+garlic|Pskem||hardneck|||prod=1
+garlic|Purple Colorado||hardneck|||col=purple;taste=sweet
+garlic|Purple Glazer||hardneck|||col=purple;taste=peppery+mild;use=salad;ease=1
+garlic|Purple Haze||hardneck|||col=purple;ease=1
+garlic|Red Grain||hardneck|||col=red;year=1985;ease=1
+garlic|Rose De Lautrec||hardneck|||col=pink;taste=aromatic
+garlic|Rose Gayant|||||col=pink;taste=aromatic+mild;keep=1;ease=1
+garlic|Rosso Di Sulmona|||||col=red;taste=aromatic+tangy;use=sauce+pickle;keep=1;prod=1;ease=1
+garlic|Rustisem|||||taste=aromatic+mild;prod=1;ease=1
+garlic|Sabagold|||||time=early;keep=1;ease=1
+garlic|Sameroc||hardneck|||ease=1
+garlic|Shatili||hardneck|||use=salad+mash;ease=1
+garlic|Siberian||hardneck|||keep=1;ease=1
+garlic|Siberian Red||hardneck|||col=red;taste=aromatic;cold=1;ease=1
+garlic|Simonetti|||||taste=aromatic+mild;ease=1
+garlic|Slovenian||hardneck|||taste=smoky;prod=1;ease=1
+garlic|Spas||hardneck|||keep=1;prod=1;ease=1
+garlic|Sprint||hardneck|||time=early;ease=1
+garlic|Susan Delafield||hardneck|||taste=peppery;land=ca
+garlic|Sweet Haven|||||ease=1
+garlic|Taiwan|||||taste=aromatic;use=dry;keep=1;ease=1
+garlic|Tehan||hardneck|||prod=1;ease=1
+garlic|Thai Fire|||||ease=1
+garlic|The Glory of Sandberg||hardneck|||land=fi;ease=1
+garlic|Therador|||||taste=mild;use=salad+fry;prod=1;ease=1
+garlic|Thermidrome|||||taste=mild;use=salad+fry;prod=1;ease=1
+garlic|Torchido||hardneck|||ease=1
+garlic|Tourbillon du Nord||hardneck|||ease=1
+garlic|Transylvanian|||||taste=mild;use=salad;land=ro;ease=1
+garlic|Uzbek Turban|||||taste=aromatic+peppery;time=early;ease=1
+garlic|Vallelado|||||use=salad;ease=1
+garlic|Vayo||hardneck|||time=early;keep=1;ease=1
+garlic|Vekak|Vekan|hardneck|||use=fry;prod=1;ease=1
+garlic|Violet de Cadours|||||col=purple;ease=1
+garlic|Wildfire|Wild Fire|hardneck|||ease=1
+garlic|Wonha|||||taste=nutty;ease=1
+garlic|Yugoslavian||hardneck|||taste=aromatic;ease=1
+garlic_chives|Ky Broad Leaf|||3,4,5,6,7|6,7,8,9,10|taste=juicy;cold=1;ease=1
+gboma|Sika|||1,2,3,4|6,7,8,9|use=fry
+gherkin|Bohemia|||3,4,5|7,8,9|res=mildew;f1=1;ease=1
+gherkin|Calimbo|||3,4,5|6,7,8,9|f1=1;ease=1
+gherkin|H-19 Little Leaf|||3,4,5|6,7,8,9|res=mildew;ease=1
+gherkin|Hokus|||3,4,5|7,8,9|time=early;prod=1;out=1;ease=1
+gherkin|Vert Petit de Paris|||3,4,5|6,7,8,9|col=green;use=pickle;year=1880;time=early
+ginger_mint|Ginger Variegata|||||use=salad;ease=1;scent=ginger
+ginger_mint|Variegata|||||ease=1
+goji|Amber Sweet|||||col=yellow;taste=mild
+goji|Duo Chan De|||||
+goji|Sweet Goji|||||taste=tangy;use=soup+fry+juice;cold=1;ease=1
+gooseberry|Captivator|||||col=red
+gooseberry|Hinnonmacki Grön|||||col=green;res=mildew;land=fi;prod=1;cold=1;ease=1
+gooseberry|Invicta|||||col=green;time=early;prod=1;ease=1
+grain_amaranth|Amour Rejeté|||3,4|8,9,10|
+grain_amaranth|Cecilia|||3,4|8,9|prod=1;ease=1
+grain_amaranth|Green Virirdis|||3,4,5,6,7,8|7,8,9,10|col=green;use=deco;ease=1
+grain_amaranth|Katia|||3,4|8,9,10|prod=1;ease=1
+grain_amaranth|Maria|||3,4|8,9,10|prod=1;ease=1
+grape|Acolon||outdoor_grape|||col=blue;use=wine;land=de;year=1971;time=early;prod=1
+grape|Agria||outdoor_grape|||col=blue;use=wine;land=hu;prod=1;ease=1
+grape|Anja||seedless|||col=red;taste=sweet+fruity+mild
+grape|Atlantis||outdoor_grape|||col=white;use=wine;time=early
+grape|Aurore||outdoor_grape|||col=white;taste=sweet+mild;use=wine;res=mildew;land=fr;year=1940;time=early
+grape|Bianca||outdoor_grape|||col=white;taste=sweet;use=wine;time=early
+grape|Birstaler Muskat||outdoor_grape|||col=white;taste=sweet+spicy;use=wine
+grape|Black Alicante||glass_grape|||col=blue;keep=1;ease=3
+grape|Bolero||outdoor_grape|||col=blue;use=wine;year=1982
+grape|Bonanza||seedless|||col=blue
+grape|Buffalo||outdoor_grape|||col=blue;use=juice+wine;land=us;prod=1
+grape|Cabernet Cubin||outdoor_grape|||col=blue;use=wine;prod=1;cold=1
+grape|Cabernet Dorsa||outdoor_grape|||col=blue;taste=aromatic;use=wine;res=mildew;land=fr
+grape|Canadice NY 45625||seedless|||col=red
+grape|Centennial||seedless|||col=white;taste=sweet;land=us;year=1966;time=early
+grape|Chambourcin||outdoor_grape|||col=blue;use=wine;land=fr
+grape|Chardonnay||outdoor_grape|||col=white;use=wine;ease=3
+grape|Dirju Early Campbell||outdoor_grape|||col=blue;time=early;cold=1
+grape|Dornfelder||outdoor_grape|||col=blue;use=wine;land=de;prod=1
+grape|Eddy's Blue Wonder||seedless|||col=blue;taste=sweet;land=nl
+grape|Evita||seedless|||col=white;taste=sweet;use=wine
+grape|Fanny||outdoor_grape|||col=yellow;taste=spicy
+grape|Frankenthaler||glass_grape|||col=blue;taste=sweet;ease=3
+grape|Früh Burgunder||outdoor_grape|||col=blue
+grape|Glenora||seedless|||col=blue;taste=sweet+spicy;time=early;ease=1
+grape|Golden Champion||glass_grape|||col=white;taste=sweet;ease=3
+grape|Guna||outdoor_grape|||col=red;land=lv;year=1968
+grape|Hegel||outdoor_grape|||col=red;taste=fruity;use=wine;land=de;prod=1
+grape|Heike||seedless|||col=red
+grape|Hera||seedless|||col=white;time=early
+grape|Himrod||seedless|||col=white;taste=sweet+juicy
+grape|Horizon||outdoor_grape|||col=white;use=juice+wine;land=us;prod=1
+grape|Isabella||outdoor_grape|||col=blue;land=it
+grape|Kalina||outdoor_grape|||col=red;use=wine;land=ch
+grape|Katharina||outdoor_grape|||col=red;taste=sweet+fruity
+grape|Königliche Esther||seedless|||col=blue;land=hu;time=early;prod=1
+grape|Lakemont||seedless|||col=white;taste=sweet;land=us
+grape|Léon Millot||outdoor_grape|||col=blue;use=wine;land=fr;prod=1
+grape|Marechal Foch||outdoor_grape|||col=blue;use=juice+wine;land=fr;prod=1
+grape|Merkur||seedless|||col=red
+grape|Mika||outdoor_grape|||col=blue;taste=sweet;time=early;cold=1
+grape|Muscaat van Alexandrië||glass_grape|||col=white;taste=sweet;ease=3
+grape|Muscaris||outdoor_grape|||col=white;taste=tangy;res=mildew
+grape|Muscat Blue||outdoor_grape|||col=blue;taste=sweet;use=wine;land=fr
+grape|Nero||outdoor_grape|||col=blue;use=wine;prod=1
+grape|Oberlin Noir||outdoor_grape|||col=blue;use=wine;land=de;year=1860;prod=1
+grape|Palatina||outdoor_grape|||col=white;use=wine;land=hu;prod=1
+grape|Pinot Noir||outdoor_grape|||col=blue;use=wine;time=early
+grape|Pinotin||outdoor_grape|||col=blue;use=wine
+grape|Pollux||glass_grape|||col=white;use=wine;land=de;year=1944;out=1
+grape|Primavera||outdoor_grape|||col=white;taste=sweet
+grape|Purpurea||outdoor_grape|||col=blue;use=juice;land=fr
+grape|Ramtes|Ramdes|seedless|||col=white;taste=sweet
+grape|Red Flame||seedless|||col=red;ease=3
+grape|Regent||outdoor_grape|||col=blue;use=wine;land=de
+grape|Riesling||outdoor_grape|||col=white;taste=sweet;use=wine
+grape|Rondo||outdoor_grape|||col=blue;use=wine;land=de;prod=1
+grape|Rs 11||seedless|||col=white
+grape|Schuyler||outdoor_grape|||col=blue;taste=sweet+aromatic;use=wine;year=1947;cold=1
+grape|Selma Pete||seedless|||col=white;taste=sweet;use=dry;land=us;time=early
+grape|Seyval Blanc||outdoor_grape|||col=white;use=wine;land=fr;prod=1
+grape|Spetchley Red||outdoor_grape|||col=blue;use=deco+juice+wine;res=mildew
+grape|Spulga||outdoor_grape|||col=red;year=1968;time=early;cold=1
+grape|Stefanie|Stephanie|seedless|||col=white;taste=sweet+juicy
+grape|Suffolk Red||seedless|||col=red;taste=sweet
+grape|Sukribe||outdoor_grape|||col=white;land=lv;year=1968;cold=1
+grape|Summer Sweet||outdoor_grape|||col=blue;taste=sweet;res=mildew;year=1985
+grape|Triomph d'Alsace||outdoor_grape|||col=blue;taste=sweet;use=wine;land=de;year=1911;prod=1
+grape|Vanessa||seedless|||col=red;taste=sweet;land=us
+grape|Venus||seedless|||col=blue;taste=sweet+spicy;land=us
+grape|Zilga||outdoor_grape|||col=blue;use=wine;year=1968;cold=1
+grass_pea|Bunte Aus Karlsruhe|||2,3,4,5,6|7,8,9,10|ease=1
+greek_basil|Greco A Palla|||3,4,5,6,7|6,7,8,9,10|
+greek_basil|Minette|||3,4,5,6,7|6,7,8,9,10|ease=1
+green_bean|Admires||bush_flat|5,6|7,8,9|habit=d;time=early;prod=1;ease=1
+green_bean|Albenghino||pole_flat|5,6|7,8,9|land=it;habit=i;ease=1
+green_bean|Algarve||pole_flat|5,6|7,8,9|len=25-25;habit=i;time=early;prod=1;ease=1
+green_bean|Anellino di Trento||bush_bean|5,6|7,8,9|habit=d;ease=1
+green_bean|Arcobaleno||pole_bean|5,6|7,8,9|habit=i;ease=1
+green_bean|Auntie Wilder||pole_bean|5,6|9,10|len=18-18;taste=sweet+juicy;use=dry;habit=i;ease=1
+green_bean|Berner Landfrauen||pole_romano|5,6|8,9|habit=i
+green_bean|Blauhilde||pole_romano|5,6|7,8,9|taste=aromatic;habit=i
+green_bean|Blue Lake White Seeded||pole_romano|5,6|7,8,9|col=white;len=15-15;taste=sweet;habit=i;ease=1
+green_bean|Bobis d'Albenga||bush_bean|5,6|7,8,9|use=deco;land=it;habit=d
+green_bean|Butter & Grass & Red & Purple||pole_bean|5,6|7,8,9|col=red;habit=i;prod=1;ease=1
+green_bean|Cobra||pole_bean|5,6|7,8,9|len=18-20;use=stuff;habit=i;ease=1
+green_bean|Coco Blanc||bush_bean|5,6|7,8,9|col=white;habit=d;year=1810;prod=1;ease=1
+green_bean|Compass||fine_bean|5,6|7,8,9|habit=d;ease=1
+green_bean|Convares||bush_bean|5,6|7,8,9|habit=d;prod=1;ease=1
+green_bean|Dubbele Witte Zonder Draad||bush_bean|5,6|7,8,9|use=stuff;habit=d;ease=1
+green_bean|Faraday||bush_bean|5,6|7,8,9|use=freeze;habit=d;ease=1
+green_bean|Festival RZ||pole_flat|5,6|7,8,9|habit=i;prod=1;ease=1
+green_bean|Gazella Round Wax||pole_romano|5,6|7,8|habit=i;time=early;ease=1
+green_bean|Goldfield||pole_flat|5,6|7,8,9|habit=i;time=early;ease=1
+green_bean|Helda||pole_flat|5,6|7,8,9|habit=i;ease=1
+green_bean|Hinrichs Riesen||bush_bean|5,6|7,8,9|len=13-13;use=dry;habit=d;time=early;ease=1
+green_bean|Judia Enrame Buenos Aires Rojas Sel. Condor||pole_flat|5,6|7,8,9|len=18-18;habit=i
+green_bean|Kew Blue||pole_romano|4,5,6|7,8,9|use=deco;habit=i;time=early;prod=1
+green_bean|Koning der Belgen||bush_bean|5,6,7|7,8,9|habit=d;year=1839;time=early;ease=1
+green_bean|Mantra RZ||pole_flat|5,6|7,8,9|habit=i;prod=1;ease=1
+green_bean|Masterpiece||bush_bean|5,6|7,8,9|habit=d;year=1907;ease=1
+green_bean|Maxi||bush_bean|5,6,7|7,8,9|len=18-20;habit=d;time=early;ease=1
+green_bean|Maxidor||bush_bean|5,6|7,8,9|col=yellow;len=16-18;habit=d;ease=1
+green_bean|Mechelse Tros||pole_bean|5,6|7,8,9|land=be;habit=i;year=1930;ease=1
+green_bean|Merveille de Piemonte||bush_flat|5,6|7,8,9|len=18-18;habit=d;ease=1
+green_bean|Miracle||bush_bean|5,6|7,8,9|use=pickle+freeze;habit=d;ease=1
+green_bean|Montano||bush_bean|5,6|7,8,9|habit=d;ease=1
+green_bean|Nassau||bush_flat|5,6|7,8,9|habit=d;time=early;prod=1;ease=1
+green_bean|Nautica||fine_bean|5,6|7,8,9|habit=d;time=early;ease=1
+green_bean|Neckargold||pole_romano|5,6|7,8,9|habit=i;ease=1
+green_bean|Neckarkönigin||pole_romano|5,6|7,8,9|habit=i;ease=1
+green_bean|Non Plus Ultra||pole_bean|5,6|7,8,9|habit=i;ease=1
+green_bean|Overvloed||pole_bean|5,6|7,8,9|taste=sweet+mild;habit=i;ease=1
+green_bean|Pencil Pod Wax||bush_bean|5,6|7,8,9|col=yellow;habit=d;ease=1
+green_bean|Prelude||bush_bean|5,6,7|7,8,9|use=freeze;habit=d;prod=1;ease=1
+green_bean|Purple Queen||bush_bean|5,6|7,8,9|col=purple;use=freeze;habit=d;ease=1
+green_bean|Raadsheer||pole_flat|5,6|7,8,9|habit=i
+green_bean|Rakker||pole_bean|5,6|7,8,9|use=freeze;habit=i;ease=1
+green_bean|Red Swan||bush_bean|5,6|7,8,9|col=red;len=10-12;habit=d;time=early;ease=1
+green_bean|Romano Gold||bush_flat|5,6|7,8,9|col=golden yellow;len=10-14;habit=d;ease=1
+green_bean|S Wonder||pole_flat|5,6|7,8,9|habit=i;ease=1
+green_bean|Schöne Von Richigen||pole_bean|5,6|7,8|taste=aromatic;habit=i;ease=1
+green_bean|Schwarze Witwe||pole_bean|5,6|7,8,9|habit=i;ease=1
+green_bean|Slenderette||bush_bean|5,6,7|7,8,9|habit=d;prod=1;ease=1
+green_bean|Sunshine||pole_bean|5,6|7,8,9|col=yellow;habit=i;ease=1
+green_bean|Terli||pole_romano|5,6|7,8,9|len=25-25;habit=i;prod=1;ease=1
+green_bean|Tobago||fine_bean|5,6|7,8,9|habit=d;ease=1
+green_bean|Triomphe de Farcy||fine_bean|5,6|7,8,9|habit=d;time=early
+green_bean|Trionfo Violetto||pole_flat|5,6|7,8,9|len=22-25;habit=i
+green_bean|Türkische Erbse||pole_bean|5,6|7,8,9|len=10-12;taste=mild;habit=i;ease=1
+green_bean|Vesperal||pole_bean|5,6|7,8,9|len=16-18;habit=i;ease=1
+green_bean|Vittoria||bush_bean|5,6,7|7,8,9|habit=d;ease=1
+green_bean|Wonder van Venetie||pole_flat|5,6|7,8,9|habit=i
+green_bean|Zebra||pole_romano|5,6|8,9|len=12-15;use=dry;habit=i;year=1860;ease=1
+ground_cherry|Coztomatl|||||taste=sweet+aromatic+bitter
+habanero|7 Pot Infinity Yellow|||1,2,3,4|7,8,9,10|col=yellow;shu=1000000-1200000;ease=3
+habanero|Aji Cajamarca|||1,2,3,4|7,8,9,10|col=dark red;shu=10000-30000;taste=aromatic;land=pe
+habanero|Antillais|||1,2,3,4|6,7,8,9,10,11|shu=250000-350000;ease=3
+habanero|Aribibi Gusano|||1,2,3,4|8,9,10,11|shu=200000-200000;taste=citrus;land=bo
+habanero|Aribibi Gusano King Size Yellow|||1,2,3,4|7,8,9,10|col=light yellow;shu=150000-150000;taste=sweet;land=bo
+habanero|ARoma Mixture||adjuma|1,2,3,4|7,8,9,10,11|heat=3;prod=1
+habanero|Ata Big||adjuma|1,2,3,4|7,8,9,10,11|heat=3;taste=fruity;use=juice+sauce+dry
+habanero|BB Habenero CGN 24360|||1,2,3,4,12|7,8,9,10|len=2.5-5;shu=50000-50000;taste=aromatic;use=sauce+dry;prod=1
+habanero|Bhut Jolokia|||1,2,3,4|8,9,10,11|shu=2005-2005;ease=3
+habanero|Bhut Jolokia Yellow|||1,2,3,4|8,9,10,11|col=yellow;shu=2005-2005;taste=fruity;ease=3
+habanero|Bhutlah|||1,2,3,4|7,8,9,10|shu=1750000-1750000;ease=3
+habanero|Bido Tacana|||1,2,3,4,5|7,8,9,10,11|col=yellow;shu=100000-300000;taste=aromatic;prod=1
+habanero|Big Jamaican|||1,2,3,4|7,8,9,10|shu=30000-100000;taste=aromatic
+habanero|Biquinho Amarela|||1,2,3,4|7,8,9,10|shu=500-1000;taste=smoky+tangy;use=sauce+pickle+grill
+habanero|Biquinho Roxo|||1,2,3,4|7,8,9,10|col=red;shu=10000-10000;use=deco
+habanero|Black Fatallii|||1,2,3,4,5|8,9,10,11|shu=125000-325000;taste=sweet+aromatic+citrus;use=dry;ease=3
+habanero|Black Phantom Red/Black|||1,2,3,4,12|7,8,9,10|shu=850000-1000000;use=sauce
+habanero|Bode Roxa|||1,2,3,4|7,8,9,10,11|prod=1
+habanero|Bolivian Bumpy Orange|||1,2,3,4|7,8,9,10,11|col=orange;shu=80000-150000;taste=fruity;pot=1
+habanero|Bumpy White||adjuma|1,2,3,4|8,9,10,11|col=white;taste=fruity
+habanero|Carolina Reaper|||||heat=4;ease=3
+habanero|Chocolate||adjuma|1,2,3,4|7,8,9,10|col=brown;len=5-5;shu=250000-425000;taste=fruity+aromatic
+habanero|Chupetinho|||1,2,3,4|7,8,9,10|shu=50000-65000;taste=aromatic;land=br
+habanero|Chupetinho Peach|||1,2,3,4|7,8,9,10|shu=50000-65000;taste=aromatic;land=br;ease=3
+habanero|Chupetinho Pink + White + Yellow|||1,2,3,4|8,9,10,11|col=pink;shu=50000-65000;taste=aromatic;land=br
+habanero|Chupetinho White|||1,2,3,4,5|7,8,9,10,11|shu=50000-65000;taste=fruity+aromatic;prod=1
+habanero|Coyote Zan White|||1,2,3,4|7,8,9,10|col=white;shu=60000-100000;use=sauce;pot=1;ease=1
+habanero|Cumari do Para|||1,2,3,4,5|7,8,9,10,11|col=yellow;len=3-3;shu=30000-50000;taste=tangy+fruity+aromatic;use=sauce
+habanero|Diomar Pimenta|||1,2,3,4|7,8,9,10,11|col=red;shu=100000-200000;land=br;ease=3
+habanero|Fatalii Gourmet Jigsaw|||1,2,3,4|8,9,10,11|heat=4;land=fi;ease=3
+habanero|Fatalii Peach|||1,2,3,4,5|7,8,9,10,11|taste=fruity
+habanero|Fidalga Roxa|||1,2,3,4|7,8,9,10|col=salmon;heat=3;taste=aromatic
+habanero|Gasoline|||1,2,3,4|7,8,9,10|heat=4;prod=1;ease=3
+habanero|Gator Jigsaw|||1,2,3,4|8,9,10,11|shu=1500000-1500000;taste=fruity+smoky;use=sauce;ease=3
+habanero|Georgia Black|||1,2,3,4|8,9,10,11|taste=fruity+smoky
+habanero|Goro|Goro Orange||1,2,3,4|7,8,9,10|heat=3
+habanero|Habanero Red||adjuma|1,2,3,4|7,8,9,10|col=red;len=5-5;heat=3;taste=fruity+aromatic;f1=1;ease=3
+habanero|Hot Agata's Tongue|||1,2,3,4|7,8,9,10|heat=3;taste=aromatic;prod=1;ease=3
+habanero|Huacho Red|||1,2,3,4|7,8,9,10|col=red;taste=aromatic;prod=1
+habanero|Jafsh Black|||1,2,3,4|7,8,9,10|col=black;heat=4;ease=3
+habanero|Jamaican Arancio|||1,2,3,4|7,8,9,10|col=orange;taste=aromatic;ease=3
+habanero|Jigsaw Orange|||1,2,3,4|7,8,9,10|col=orange-red;len=4-8;heat=4;taste=smoky;ease=3
+habanero|Jigsaw Yellow|||1,2,3,4|7,8,9,10|col=yellow;heat=4;land=fi;ease=3
+habanero|Komodo Dragon|||1,2,3,4|7,8,9,10|heat=4;taste=fruity;land=gb;gh=1;ease=3
+habanero|Leviathan Gnarly Scorpion|||1,2,3,4|8,9,10,11|col=brown;heat=4;ease=3
+habanero|Limòn|||1,2,3,4|7,8,9,10|col=yellow;heat=3;taste=aromatic+citrus
+habanero|Limòn Colormix|||1,2,3,4|7,8,9,10|heat=3;taste=citrus
+habanero|MA Daisy Cutter Yellow|||1,2,3,4|7,8,9,10|col=orange-yellow;heat=4;taste=fruity+citrus
+habanero|MA Wartryx|||1,2,3,4|7,8,9,10,11|col=red;heat=4;taste=sweet+fruity;use=grill;ease=3
+habanero|Machu Pichu|||1,2,3,4|7,8,9,10|taste=aromatic+smoky;land=pe;pot=1;ease=1
+habanero|Madame Jeanette|||1,2,3,4,5|7,8,9,10,11|col=yellow;shu=100000-350000;taste=aromatic
+habanero|Madballz 7|||1,2,3,4|7,8,9,10|col=red-brown;ease=3
+habanero|Maraba|||1,2,3,4|7,8,9,10|col=yellow;heat=3;taste=fruity+juicy;land=br;prod=1
+habanero|Murupi Peach|||1,2,3,4|7,8,9,10|shu=100000-100000
+habanero|Naga Morich|||1,2,3,4|7,8,9,10|shu=1000000-1500000;taste=sweet+smoky;use=salad;ease=3
+habanero|Olho de Mutum|||1,2,3,4,12|7,8,9,10|col=dark green+purple;taste=aromatic;land=br
+habanero|Olho de Peixe Red|||1,2,3,4|8,9,10,11|col=red;use=sauce+dry;land=br
+habanero|Orange|Habanero Orange|adjuma|1,2,3,4,5|7,8,9,10,11|col=orange;shu=100000-300000;ease=3
+habanero|Paper Lantern||adjuma|1,2,3,4|8,9,10|col=red;len=7-8;taste=aromatic
+habanero|Peru Scarlet Lantern|||1,2,3,4|7,8,9,10|col=red;taste=citrus;pot=1;out=1;ease=3
+habanero|Pi 224412|||1,2,3,4|7,8,9,10|heat=3
+habanero|PicKersgill's Orange|||1,2,3,4|7,8,9,10|col=orange;heat=3;ease=3
+habanero|Pimenta de Cheiro|||1,2,3,4|8,9,10,11|col=red;heat=3;taste=aromatic;ease=3
+habanero|Pimenta Elizabeth|||1,2,3,4,12|7,8,9,10,11|col=brown;heat=3
+habanero|Pimenta La Macarena|||1,2,3,4|7,8,9,10|heat=3;taste=aromatic
+habanero|Pimenta Lisa|||1,2,3,4|7,8,9,10,11|heat=3;time=early;pot=1
+habanero|Pineapple Ghost|||1,2,3,4|8,9,10,11|col=yellow;heat=4;taste=fruity;ease=3
+habanero|Predator|Florida Predator||1,2,3,4|8,9,10,11|col=red;taste=aromatic;ease=3
+habanero|Puertorican Red|||1,2,3,4,5|7,8,9,10,11|col=red;len=3-4;heat=3;taste=aromatic+citrus;ease=3
+habanero|Red||adjuma|1,2,3,4|7,8,9,10|col=red;len=5-5;heat=3;taste=fruity+aromatic;ease=3
+habanero|Red Coyote Zan|||1,2,3,4|7,8,9,10,11|col=red;use=sauce;pot=1;ease=1
+habanero|Red Savina|Habanero Red Savina|adjuma|1,2,3,4|7,8,9,10|col=red;shu=577000-577000
+habanero|Rocotillo|||1,2,3,4|7,8,9,10,11|heat=2;taste=sweet
+habanero|Royal Gold|||1,2,3,4|7,8,9,10,11|col=golden yellow;heat=3;taste=sweet+aromatic
+habanero|Salmon||adjuma|1,2,3,4|7,8,9,10,11|len=5-5;taste=aromatic
+habanero|Shira|||1,2,3,4,5|7,8,9,10,11|shu=1000000-1500000;taste=aromatic;ease=3
+habanero|Tasmanian Red|||1,2,3,4|7,8,9,10|col=red;taste=aromatic;ease=3
+habanero|Trinidad Pi 281317|||1,2,3,4,5|7,8,9,10,11|col=red;len=2.5-2.5;heat=3;taste=fruity+aromatic;use=sauce+deco;ease=3
+habanero|Trinidad Scorpion Moruga Blend|||1,2,3,4|7,8,9,10|shu=600000-2000000;taste=fruity;land=tt;ease=3
+habanero|Trinidad Scorpion Orange|||1,2,3,4|8,9,10,11|shu=800000-1000000;taste=fruity;land=tt;ease=3
+habanero|White Bullet||adjuma|1,2,3,4|7,8,9,10,11|col=white;ease=3
+habanero|White Tobago Treasures|||1,2,3,4|7,8,9,10|
+habanero|Wraith|||1,2,3,4|7,8,9,10|col=yellow;heat=3;time=early
+habanero|Yellow||adjuma|1,2,3,4|7,8,9,10|col=yellow;len=5-5;shu=100000-200000;taste=fruity+aromatic
+hamburg_parsley|Bardowicker Lange Wortel|||4,5,6|7,8,9,10|taste=aromatic;use=soup
+hamburg_parsley|Berliner Halflange Wortel|||4,5,6|7,8,9,10|taste=aromatic;use=soup
+hamburg_parsley|Eagle|||4,5,6|7,8,9,10|taste=aromatic;use=soup;ease=1
+hazelnut|Cosford|||||
+hazelnut|Garibaldi|||||prod=1
+hazelnut|Gustav's Zellernuss|||||land=it
+hazelnut|Halle'Sche Riesen|||||prod=1
+hazelnut|Rote Zellernuss|||||taste=sweet;use=deco
+hazelnut|Tonda di Giffoni|||||land=it;prod=1
+hazelnut|Webb's Prize Cob|||||prod=1
+holy_basil|Nicobar|||3,4,5,6,7|6,7,8,9,10|
+holy_basil|Samui|||3,4,5,6,7|6,7,8,9,10|
+honeyberry|Aurora|||||col=blue;ease=1
+honeyberry|Blue Banana|||||col=blue;land=jp;ease=1
+honeyberry|Blue Treasure|||||col=blue;taste=sweet+tangy;use=juice+jam;prod=1;cold=1;ease=1
+honeyberry|Blue Velvet|||||col=blue;land=jp
+honeyberry|Boreal Beast|||||col=blue;taste=sweet;land=ca;prod=1;cold=1;ease=1
+honeyberry|Boreal Beauty|||||col=blue;ease=1
+honeyberry|Boreal Blizzard|||||col=blue;taste=sweet+tangy;use=juice+jam;land=ca;prod=1;cold=1;ease=1
+honeyberry|Docz Velikana|||||col=blue;taste=sweet;use=freeze;land=ru
+honeyberry|Duet|||||col=blue;ease=1
+honeyberry|Giant's Heart|||||col=blue;taste=sweet;land=jp
+honeyberry|Gordost Bakczara|||||col=blue;ease=1
+honeyberry|Honeybee|||||col=blue;ease=1
+honeyberry|Kamtschatica|||||col=blue;ease=1
+honeyberry|Morena|||||col=blue;ease=1
+honeyberry|Sinoglaska|||||col=blue;ease=1
+honeyberry|Strawberry Sensation|||||col=blue;land=jp;ease=1
+honeyberry|Wojtek|||||col=blue;ease=1
+honeyberry|Zojka|||||col=blue;ease=1
+hop|Berlaarse Bitter|||||
+hop|Cascade|||||
+hop|Comet|||||
+hop|Elsasser|||||
+hop|Fuggle|||||
+hop|Magnum|||||
+hop|Merkur|||||
+hop|Northern Brewer|||||
+hop|Perle|||||
+hop|Precoce de Bourgogne|||||
+hop|Record|||||
+hop|Saphir|||||
+hop|Spalter Select|||||
+hop|Tettnanger|||||
+hop|Westbrau|||||
+horsemint|Silver Form|||||pot=1;cold=1;ease=1
+hyssop|Pink|||3,4,5,6,7||col=pink;use=deco;ease=1
+hyssop|White|||3,4,5,6,7|7,8,9|col=white;use=deco;ease=1
+iceberg_lettuce|Crunchita|||3,4,5,6,7,8,9|6,7,8,9,10|ease=1
+iceberg_lettuce|Fortunas|||3,4,5,6,7|6,7,8,9,10|ease=1
+iceberg_lettuce|Grazer Krauthäuptel 2|||3,4,5,6,7|6,7,8,9|ease=1
+iceberg_lettuce|Great Lakes 118|||3,4,5,6,7|6,7,8,9|res=mildew+bolting;ease=1
+iceberg_lettuce|Posavka|||3,4,5,6|6,7,8,9|ease=1
+iceberg_lettuce|Red Iceberg|||3,4,5,6,7|6,7,8,9,10|col=red;res=mildew+bolting;ease=1
+iceberg_lettuce|Saladin|||3,4,5,6,7|6,7,8,9,10|ease=1
+japanese_mint|Banana|||||taste=sweet;use=salad;ease=1;scent=banana
+japanese_mint|Thai|||||taste=aromatic;cold=1;ease=1
+jerusalem_artichoke|Arancha|||||ease=1
+jerusalem_artichoke|Buttede Berta|||||land=dk;prod=1;ease=1
+jerusalem_artichoke|Chipolata|||||ease=1
+jerusalem_artichoke|Drago|||||ease=1
+jerusalem_artichoke|Fleuron d'Anjou|||||prod=1;ease=1
+jerusalem_artichoke|Gföler Rote|||||col=red;ease=1
+jerusalem_artichoke|Gigant|||||ease=1
+jerusalem_artichoke|Götlansk Lilafleckig|||||ease=1
+jerusalem_artichoke|Grosse Weisse Schweizer|||||land=ch;prod=1;ease=1
+jerusalem_artichoke|Korte Vlaamse Rode|||||ease=1
+jerusalem_artichoke|Patate|||||col=red;taste=aromatic;ease=1
+jerusalem_artichoke|Rode|||4,5|10,11|prod=1;ease=1
+jerusalem_artichoke|Rote Keule|||||col=red;prod=1;ease=1
+jerusalem_artichoke|Topstar|||||ease=1
+jerusalem_artichoke|Weisse Truffel|||||ease=1
+jerusalem_artichoke|Witte|||||prod=1;ease=1
+jerusalem_artichoke|Witte Super Gigant|||||prod=1;ease=1
+kailan|All-In|||3,7,8,9|6,9,10,11|taste=sweet+peppery;f1=1;ease=1
+kailan|Dara|||2,3,4,5,6,7,8|6,7,8,9,10|use=salad;prod=1;ease=1
+kailan|Happy Rich|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|use=salad;f1=1;prod=1;ease=1
+kailan|Hon Tsai Tai|||3,7,8,9|6,8,9,10,11|col=red;taste=sweet+peppery;use=salad;ease=1
+kailan|KY Late|||3,4,7,8,9|5,6,9,10,11|taste=sweet+peppery
+kailan|Minestra Nera|||3,4,5,6,7|6,7,8,9,10,11|col=black;taste=sweet;use=salad+mash+deco;ease=1
+kailan|Show Jean|||3,4,7,8,9|6,7,8,9,10|taste=sweet+peppery;f1=1;ease=1
+kale|Curly Scarlet|||5,6,7|1,2,10,11,12|col=red;ease=1
+kale|Emerald Ice|||4,5,6|1,2,10,11,12|use=salad+mash;cold=1;ease=1
+kale|Greens & Reds|||5,6,7|10,11,12|col=red+green;ease=1
+kale|Halfhoge Moskrul|||5,6,7|10,11,12|ease=1
+kale|Japanese Collection|||4,5,6,7,8|8,9,10,11,12|taste=mild;ease=1
+kale|Lerchenzungen|||5,6,7|9,10,11,12|use=deco;ease=1
+kale|Lippischer Braunkohl|||5,6,7|10,11,12|taste=mild;year=1990;cold=1;ease=1
+kale|Midnight Sun|||5,6,7|1,2,10,11,12|col=red;cold=1;ease=1
+kale|Ostfreeske Groenkohl|||5,6,7|1,2,3,10,11,12|ease=1
+kale|Pentland Brig|||5,6,7|1,2,3,10,11,12|taste=aromatic;land=gb;ease=1
+kale|Red Russian|||3,4,5,6,7,8||col=red;ease=1
+kale|Redbor|||5,6,7|10,11,12|col=red;f1=1;ease=1
+kale|Reflex|||5,6,7|10,11,12|f1=1;ease=1
+kale|Rote Palme|||5,6,7|10,11,12|col=red;taste=mild;year=1990;cold=1;ease=1
+kale|Russian Mix|||3,4,5,6,7,8||use=fry;cold=1;ease=1
+kale|Siberian|||3,4,5,6,7,8||col=blue-green+white;ease=1
+kale|Sutherland Kale|||3,4,5,6,7,8||use=mash;cold=1;ease=1
+kale|Thousand Head|||5,6,7|9,10,11,12|col=dark green;ease=1
+kale|Top Bunch|||3,4,5,6,7,8||f1=1;time=early;prod=1;ease=1
+kale|Westlandse Herfst|||5,6,7|1,2,10,11,12|cold=1;ease=1
+kale|Westlandse Herfst of Winter|||5,6,7|1,2,3,10,11,12|cold=1;ease=1
+kalettes|Petit Posy|||3,4,5,6|1,2,10,11,12|land=gb
+kiwi|Atlas|||||ease=3;sex=m
+kiwi|Goldy|||||col=yellow;taste=sweet;ease=3;sex=f
+kiwi|Hayward|||||col=green;keep=1;ease=3;sex=f
+kiwi|Jenny|||||cold=1;sex=s
+kiwiberry|Daddy Weiki|||||cold=1;sex=m
+kiwiberry|Issai|||||land=jp;cold=1;sex=s
+kiwiberry|Jumbo|||||land=it;cold=1;sex=f
+kiwiberry|Ken's Red|||||col=red;sex=f
+kiwiberry|Mammy Weiki|||||sex=f
+kohlrabi|Delikatess Blauer|||2,3,4,5,6,7|6,7,8,9|col=blue;ease=1
+kohlrabi|Superschmelz|||2,3,4,5,6,7|6,7,8,9|col=white;dia=20-20;ease=1
+komatsuna|Green Boy|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=green;use=salad;ease=1
+kumquat|Nagami|||||taste=sweet
+lablab|Purple|||4,5,6|8,9,10|col=purple;use=salad
+lablab|Witte Sim|||4,5,6|8,9,10|use=salad
+lambs_lettuce|Elan|||1,2,3,8,9,10,11,12|1,2,3,4,9,10,11,12|res=mildew;ease=1
+lambs_lettuce|Grote Noord-Hollandse|||1,2,3,4,5,6,7,8,9,10,11,12||land=nl;ease=1
+lambs_lettuce|Kölner Palm|||3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|res=bolting;ease=1
+lambs_lettuce|Lisbeths Rapünzelchen|||3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|res=bolting;land=de;ease=1
+lambs_lettuce|Lusthof's Lieveling|||1,2,3,8,9,10,11,12|1,2,3,4,9,10,11,12|land=be;ease=1
+lambs_lettuce|Ronde Maraîchère|||1,2,3,8,9,10,11,12|1,2,3,4,9,10,11,12|cold=1;ease=1
+lambs_lettuce|Verte de Cambrai|||1,2,3,8,9,10,11,12|1,2,3,4,9,10,11,12|use=salad;res=mildew;year=1810;ease=1
+lambs_lettuce|Vit|||1,2,3,4,5,6,7,8,9,10,11,12||cold=1;ease=1
+lambs_lettuce|Volhart 2|||1,2,3,8,9,10,11,12|1,2,3,4,9,10,11,12|cold=1;ease=1
+lavender|Platinum Blonde|||||taste=aromatic;use=deco;cold=1;ease=1
+leaf_celery|Amsterdamse Donkergroene|||3,4,5,6,7,8,9|6,7,8,9,10,11|ease=3
+leaf_celery|Gewone Snij|||3,4,5,6,7,8,9||taste=aromatic+spicy;use=soup;ease=3
+leaf_celery|Lusthof Mix|||3,4,5,6,7,8,9||ease=3
+leaf_celery|Prager Reuzen|||3,4,5,6,7,8,9||taste=aromatic;ease=3
+leaf_celery|Summer|||3,4,5,6,7,8,9||keep=1;ease=3
+leaf_celery|Zwolsche Krul|Zwolse Krul||3,4,5,6,7,8,9||use=salad+soup;ease=3
+leek|Bernaerts Winter|||4,5|1,2,3,4,5|prod=1
+leek|Blauwgroene Winter Sel. Farinto|||4,5|1,2,3,4,5|ease=1
+leek|Blauwgroene Winter Sel. Forrest|||4,5,6,7|1,2,3,4,5|ease=1
+leek|Bulgaarse Reuzen|||2,3,4,5,6|3,4,5|
+leek|Bulgaarse Reuzen Lincoln|||1,2,3,4,5|9,10,11,12|time=early;ease=1
+leek|Carentan 2|||1,2,3,4,5|9,10,11,12|ease=1
+leek|King Richard|||1,2,3,4,5|6,7,8,9,10|ease=1
+leek|Mammoth Blanch|||1,2,3,4,5|9,10,11,12|taste=sweet;ease=1
+leek|Mammoth Pot Leek|||1,2,3,4,5|9,10,11,12|taste=sweet+juicy;ease=1
+leek|Saint Victor|||4,5|1,2,3,4,5|
+leek|Siegfried Frost|||4,5|1,2,3,4,5|taste=mild;cold=1
+leek|Stamford|||1,2,3,4,5|9,10,11,12|f1=1;ease=1
+lemon|Lipo|||||taste=citrus;ease=3
+lemon|Rosso|||||col=red;taste=sweet;ease=1
+lemon|Toscane|||||taste=sweet
+lemon_basil|Blue Spice|||3,4,5,6,7|6,7,8,9,10|taste=aromatic
+lemon_basil|Citrodorum|||3,4,5,6,7|6,7,8,9,10|taste=citrus;use=salad;ease=1
+lemon_basil|Mrs. Burns|||3,4,5,6,7|6,7,8,9,10|taste=citrus;ease=1
+lemon_basil|Sweet Thai|||3,4,5,6,7|6,7,8,9,10|taste=citrus;land=th;ease=1
+lemon_thyme|Doone Valley|||||taste=citrus;ease=1
+lemon_thyme|Lemonade|||||taste=citrus;ease=1
+lemon_thyme|Silver Queen|||||taste=tangy+citrus;ease=1
+lentil|Brown Spanish Pardina|||5,6|9,10|col=brown;taste=nutty;use=salad+soup;land=es;ease=1
+lentil|Dupuis|||6|9|col=green;use=salad;ease=1
+lentil|Red|||6|9,10|col=red;use=soup+salad;ease=1
+lentil|Val di Nièvole|||5,6|9,10|land=it;ease=1
+lettuce|Abby Red||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=green+red;use=salad;res=mildew;ease=1
+lettuce|Amerikaanse Roodrand||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=green;taste=sweet+juicy;ease=1
+lettuce|Babel||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|ease=1
+lettuce|Barlach RZ||loose_leaf|3,4,5,6,7,8|4,5,6,7,8,9|col=brown+red;taste=creamy;ease=1
+lettuce|Bionda Foglia di Quercia||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=stuff;time=early;ease=1
+lettuce|Biscia Rossa||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=red;ease=1
+lettuce|Black Seeded Simpson||curly|3,4,5,6,7,8|4,5,6,7,8,9|col=black;ease=1
+lettuce|Bloembaksalades||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||taste=peppery;use=salad;ease=1
+lettuce|Blonde Curled||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=salad+stuff;time=early;cold=1;ease=1
+lettuce|Catalogna O Cerbiatta||loose_leaf|3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=dark green;ease=1
+lettuce|Ciucca||curly|3,4,5,6,7,8|4,5,6,7,8,9|ease=1
+lettuce|Contrasts||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||col=red;taste=mild+peppery;ease=1
+lettuce|Fancy Frills||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||taste=nutty+mild+peppery;use=salad+deco;cold=1;ease=1
+lettuce|Lollo Biondo|Lollo Bionda|curly|3,4,5,6,7,8|4,5,6,7,8,9|col=yellow-green;taste=sweet;ease=1
+lettuce|Lollo Rosso|Lollo Rossa|curly|3,4,5,6,7,8|4,5,6,7,8,9|col=red;ease=1
+lettuce|Misticanza||leaf_mix|3,4,5,6,7,8|4,5,6,7,8,9|use=salad;ease=1
+lettuce|Mixed Salad||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||ease=1
+lettuce|Red Sails||curly|3,4,5,6,7,8|4,5,6,7,8,9|col=red;taste=mild;ease=1
+lettuce|Rossa di Trento Dolomiti||curly|3,4,5,6,7,8|4,5,6,7,8,9|col=red;ease=1
+lettuce|Salad Leaves||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||use=salad;ease=1
+lettuce|Skilton||curly|3,4,5,6,7,8|4,5,6,7,8,9|use=deco;keep=1;ease=1
+lettuce|Spectrum||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||col=red;taste=sweet+peppery;use=salad;cold=1;ease=1
+lettuce|Thaise Sla||curly|3,4,5,6,7,8|4,5,6,7,8,9|res=bolting;ease=1
+lettuce|The Oriental Salad||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||use=fry
+lettuce|Tralex||curly|3,4,5,6,7,8|4,5,6,7,8,9|ease=1
+lettuce|Vicinity||curly|3,4,5,6,7,8|4,5,6,7,8,9|ease=1
+lettuce|Vreeken Mix||leaf_mix|1,2,3,4,5,6,7,8,9,10,11,12||ease=1
+lettuce|Witte Dunsel|||||col=light green;ease=1
+lima_bean|Giant Christmas|||5,6|8,9,10|taste=creamy+nutty
+loganberry|Thornless Boysenberry|||||
+loganberry|Thornless Loganberry|||||use=jam
+loofah|Cylinder|||3,4,5|8,9,10|
+loofah|Seven Star|||3,4,5|8,9,10|f1=1
+lupin|Azuro|||||col=blue
+lupin|Frieda|||3,4,5,6,7|7,8,9|col=white
+lupin|Mister|||3,4,5,6|5,6,7,8|col=yellow;ease=1
+lupin|Nelly|||3,4,5,6,7|7,8,9,10|col=white
+lupin|Rumba|||||col=blue
+malabar_spinach|Green|||3,4,5,6,7|6,7,8,9,10|col=green
+malabar_spinach|Nigra|||3,4,5,6,7|6,7,8,9,10|
+malabar_spinach|Rubra|||3,4,5,6,7|6,7,8,9,10|
+mandarin|Keraji|||||taste=sweet;land=jp;year=1948
+mandarin|Satsuma|Satsuma Okitsu||||cold=1
+marrowfat_pea|Amsterdamse Zoete Solido|||1,2,3,4,5|6,7,8|taste=sweet;time=early;cold=1;ease=1
+marrowfat_pea|Desiree|||2,3,4,5|6,7,8|taste=aromatic;ease=1
+marrowfat_pea|Ezetha|||1,2,3,4,5|6,7,8|use=dry;ease=1
+marrowfat_pea|Grote Grauwe Stam|||2,3,4,5|6,7,8|ease=1
+marrowfat_pea|Tiberius|||3,4,5|6,7,8|col=yellow;taste=tangy;use=dry;ease=1
+mashua|Lima|||||use=salad;cold=1
+mashua|Orange|||||col=orange;use=salad;cold=1
+mashua|Purple Striped|||||col=purple;use=salad;cold=1
+mashua|White|||||col=white;use=salad;cold=1
+medlar|Bredase Reus|||||taste=sweet;use=freeze;prod=1
+medlar|Seedling Mix|||||taste=sweet;use=freeze
+medlar|Westerveld|||||taste=sweet;use=freeze
+melon|Aka Vine Peach|||1,2,3,4,5|7,8,9|col=yellow;use=salad;prod=1
+melon|Armenian Giant|||1,2,3,4,5|7,8,9|col=yellow;taste=sweet;land=am
+melon|Banana||cantaloupe|1,2,3,4,5|6,7,8,9|g=2000-2000
+melon|Banana di Lentigione|||1,2,3,4,5|7,8,9|g=1000-2000;taste=aromatic+juicy;land=it
+melon|Bateekh Samara|||1,2,3,4,5|6,7,8,9|taste=sweet+tangy+citrus;ease=3
+melon|Charentais||cantaloupe|1,2,3,4,5|6,7,8,9|taste=sweet;ease=3
+melon|Délices de la Table||cantaloupe|1,2,3,4,5|7,8,9|
+melon|Early Black Rock||cantaloupe|1,2,3,4,5|6,7,8,9|col=black;land=fr
+melon|Emir||cantaloupe|1,2,3,4,5|7,8,9|taste=sweet;f1=1;out=1
+melon|Farnorth||cantaloupe|1,2,3,4,5|6,7,8,9|taste=sweet;out=1
+melon|Giallo Da Inverno|||1,2,3,4,5|7,8,9,10|col=yellow;taste=sweet;keep=1;gh=1
+melon|Gods Head|||1,2,3,4,5|7,8,9|g=4000-5000;taste=sweet;land=tr;gh=1
+melon|Green Climbing||cantaloupe|1,2,3,4,5|7,8,9|col=green;taste=sweet+juicy;keep=1
+melon|Green Nutmeg||cantaloupe|1,2,3,4,5|6,7,8,9|col=green;g=1000-1000;taste=sweet+aromatic;prod=1
+melon|Groene Ananas||cantaloupe|1,2,3,4,5|7,8,9|
+melon|Ha-On||cantaloupe|1,2,3,4,5|6,7,8,9|taste=sweet+juicy;f1=1
+melon|Honey Bun||cantaloupe|1,2,3,4,5|6,7,8,9|taste=sweet;f1=1;pot=1
+melon|Kirkman||winter_melon|1,2,3,4,5|7,8,9,10|taste=sweet+juicy;keep=1
+melon|Kroumir||cantaloupe|1,2,3,4,5|7,8,9,10|dia=10-10;ease=3
+melon|Large African||cantaloupe|1,2,3,4,5|7,8,9|taste=sweet
+melon|Luna||winter_melon|1,2,3,4,5|7,8,9,10|g=1500-2000;taste=sweet;f1=1;keep=1;ease=3
+melon|Melon de Lunéville||cantaloupe|1,2,3,4,5|7,8,9|out=1
+melon|Miscuglio di Milano|||1,2,3,4,5|6,7,8,9|taste=aromatic
+melon|Ogen||cantaloupe|1,2,3,4,5|6,7,8,9|taste=juicy
+melon|Oranje Ananas||cantaloupe|1,2,3,4,5|7,8,9|dia=10-15;taste=sweet
+melon|Orlinabel||cantaloupe|1,2,3,4,5|6,7,8,9|taste=sweet+aromatic;land=fr;year=1973;prod=1;gh=1
+melon|Petit Gris de Rennes||cantaloupe|1,2,3,4,5|7,8,9|year=1600
+melon|Piel de Sapo||winter_melon|1,2,3,4,5|7,8,9,10,11,12|taste=sweet;keep=1
+melon|Prescott Fond Blanc||cantaloupe|1,2,3,4,5|7,8,9|col=white;g=3000-4000;ease=3
+melon|Scarlet Lady||winter_melon|1,2,3,4,5|7,8,9|g=1500-1500;taste=sweet;f1=1;keep=1
+melon|Snow Leopard||winter_melon|1,2,3,4,5|7,8,9|g=1000-1000;taste=sweet;f1=1
+melon|Sucrin de Tours||cantaloupe|1,2,3,4,5|7,8,9|taste=sweet+aromatic;land=fr;gh=1;ease=1
+melon|Sweetheart|||1,2,3,4,5|6,7,8,9|f1=1;prod=1
+melon|Tarpeta||cantaloupe|1,2,3,4,5|7,8,9|ease=3
+melon|Timon||winter_melon|1,2,3,4,5|7,8,9,10|g=1500-2000;taste=sweet;f1=1;keep=1
+melon|Valverde||winter_melon|1,2,3,4,5|7,8,9|taste=sweet+juicy;f1=1;time=early;keep=1
+melon|Witte Suiker||winter_melon|1,2,3,4,5|7,8,9|col=yellow;g=1500-2500;ease=3
+melon|Yuki Lady||winter_melon|1,2,3,4,5|7,8,9|g=1500-2500;taste=sweet;f1=1;keep=1
+melon|Zapotillo||winter_melon|1,2,3,4,5|7,8,9,10|col=yellow;g=5000-5000;use=salad+juice;land=ec;ease=3
+melon|ZoetZat|||4,5|7,8,9,10,11,12|taste=sweet;keep=1
+mexican_hyssop|Lavender Spikes|||1,2,4,5,6,7,10,11,12|6,7,8,9|col=blue;taste=tangy+aromatic+citrus;ease=1
+mexican_hyssop|White Spikes|||1,2,4,5,6,7,10,11,12|6,7,8,9|col=white;taste=tangy+aromatic+citrus
+mibuna|Early|||1,2,3,4,5,6,7,8,9,10,11,12||taste=mild+peppery;use=salad+deco+mash;cold=1;ease=1
+mint|Hillary's Sweet Lemon|||||taste=sweet+tangy+fruity;ease=1;scent=apple
+mint|Strawberry|||||use=salad;ease=1;scent=strawberry
+mint|Variegata|||||ease=1;scent=pineapple
+mizuna|Green Leaved|||3,4,5,6,7,8,9,10,11,12||col=green;taste=mild;cold=1;ease=1
+mizuna|Red Fineleaved|||3,4,5,6,7,8,9,10,11,12||col=red;ease=1
+mizuna|Red Knight|||3,4,5,6,7,8,9,10,11,12||col=red;taste=nutty+peppery;f1=1;cold=1;ease=1
+mizuna|Red Ruble|||3,4,5,6,7,8,9,10,11,12||col=red;ease=1
+mulberry|Gerardi Dwarf||dwarf_tree|||col=white+red;taste=sweet;pot=1;cold=1;ease=1
+mulberry|Matsunaga||dwarf_tree|||pot=1
+mulberry|Pure Zoetewei|||||col=black;use=jam;cold=1;ease=3
+musk_strawberry|Askungen|||||
+musk_strawberry|Eva Liebermeister|||||taste=aromatic;prod=1;ease=1
+musk_strawberry|Marie Charlotte|||||taste=aromatic;land=fr
+musk_strawberry|Profumata di Tortona|||||taste=sweet+aromatic+spicy
+musk_strawberry|Royal Red|||||col=red
+mustard|Ludique|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=yellow;taste=tangy+peppery;ease=1
+mustard|Sirene|||3,4,5,6,7,8,9|6,7,8,9,10|col=yellow;taste=tangy+peppery;ease=1
+mustard_greens|Bao Sin|Bau-Sin||5,6,7|8,9,10|
+mustard_greens|Chirimen Hakarashi|||3,4,5,6,7,8,9|10,11|col=light green;taste=peppery;use=fry;cold=1;ease=1
+mustard_greens|Fringed Leaved Red|||3,4,5,6,7,8,9|6,7,8,9,10|col=red;use=fry;ease=1
+mustard_greens|Golden Frills|||3,4,5,6,7,8,9,10||col=golden yellow;taste=tangy+peppery;cold=1;ease=1
+mustard_greens|Green Giant|||3,4,5,6,7,8,9|6,7,8,9,10,11|col=green;cold=1;ease=1
+mustard_greens|Hoshi|||3,4,5,6,7,8,9,10|6,7,8,9,10,11|col=green;res=bolting;f1=1;cold=1;ease=1
+mustard_greens|King Mustard|||3,4,5,6,7,8,9|6,7,8,9,10|use=fry
+mustard_greens|Osaka Purple|||3,4,5,6,7,8,9|6,7,8,9,10|ease=1
+mustard_greens|Purple Frills|||3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|col=purple;taste=peppery;cold=1;ease=1
+mustard_greens|Red Giant|||3,4,5,6,7,8,9|6,7,8,9,10|col=red;ease=1
+mustard_greens|Savanna|||||f1=1
+mustard_greens|Sueh-Li-Hung|||2,3,4,5,6,7,8,9|6,7,8,9,10,11|ease=1
+mustard_greens|Viva Mix|||3,4,5,6,7,8,9|7,8,9,10|ease=1
+naranjilla|Naranjilla|||||use=juice;ease=3
+naranjilla|Zoetewei|||||use=juice
+nashi|Hayatama|||||taste=sweet+aromatic
+nashi|Niitaka|||||taste=sweet+aromatic;year=1927
+oak_leaf|Deer Tongue Blush|||3,4,5,6|6,7,8,9|col=green+red;ease=1
+oak_leaf|Green Salad Bowl|||3,4,5,6|6,7,8,9|col=green;ease=1
+oak_leaf|Navara|||3,4,5,6|6,7,8,9|col=green;ease=1
+oak_leaf|Red Salad Bowl|||3,4,5,6|5,6,7,8,9|ease=1
+oak_leaf|Smile|||3,4,5,6|6,7,8,9|ease=1
+oat|Black Beauty|||4,5|8,9|col=black;ease=1
+oat|Donna|||4,5,6|7,8,9|use=deco+dry;ease=1
+oat|Oude Zeeuwse|||4,5|8,9|taste=aromatic;ease=1
+oat|Streaker Hulless|||4,5|8,9|ease=1
+oca|Abundant Mimic White|Mimic White||||col=white;use=salad;land=be;prod=1
+oca|Adorable Red Cardinal|Red Cardinal||||col=red;taste=sweet;use=salad
+oca|Albino|||||taste=sweet;use=salad
+oca|Amarillo|||||use=salad
+oca|Bubble Gum|||||taste=sweet;use=salad
+oca|Collection|||||taste=sweet;use=salad
+oca|Crimson & Gold|||||col=red+yellow;use=salad;prod=1
+oca|Fourteen|||||col=yellow;use=salad
+oca|Mexican Red|||||col=red;taste=sweet;use=salad
+oca|New Zealand|||||col=red+white;taste=sweet;use=salad
+oca|Orange Admirable|||||col=orange;taste=sweet;use=salad
+oca|Orange Beauty|||||col=orange;taste=sweet;use=salad
+oca|Pink Perfection|||||col=pink;taste=sweet;use=salad
+oca|Twenty-Three|||||use=salad
+oca|White Wonder|||||col=white;use=salad
+oca|Yellow Pink Flame|||||col=yellow;use=salad
+oca|Zoetewei|||||col=light yellow;taste=sweet;use=salad
+oca|Zoetewei Pink|||||col=pink;taste=sweet;use=salad
+okra|Baby Budha|||3,4,5|7,8,9,10|len=7-9;f1=1;time=early
+okra|Bhut Bhindi|||3,4,5|7,8,9|f1=1
+okra|Carmine Splendor|||3,4,5|7,8,9,10|col=red;f1=1;prod=1
+okra|Clemson Spineless|||3,4,5|7,8,9,10|len=15-15
+okra|Cowhorn 22|||3,4,5|7,8,9,10|col=green;len=15-15
+okra|Emerald Green Velvet|||3,4,5|7,8,9,10|col=green;year=1950;prod=1
+okra|Hill Country Red|||3,4,5|7,8,9,10|col=red;use=fry
+okra|Jade|||3,4,5|7,8,9|col=green;time=early
+okra|Perkins Long Pod|||3,4,5|7,8,9,10|year=1899
+okra|Red Burgundy|||3,4,5|7,8,9,10|col=red
+okra|Silver Queen|||3,4,5|7,8,9,10|len=15-18
+okra|Super Bhindi|||3,4,5|7,8,9|
+onion|Birnformige|||||col=yellow;taste=sweet;use=salad;land=fr;ease=1
+onion|Centurion|||||col=yellow;keep=1;prod=1;ease=1
+onion|Forum|||||col=yellow;ease=1
+onion|Hoekse Gele|||||col=yellow;keep=1;ease=1
+onion|Jaune Paille des Vertus|||||col=yellow;land=fr;prod=1;ease=1
+onion|Shakespeare||overwinter|||col=yellow;taste=mild;time=early;keep=1;cold=1;ease=1
+onion|Snowball|||||col=white;taste=mild;ease=1
+onion|Sturon|||||col=yellow;ease=1
+onion|Troy||overwinter|||col=yellow;time=early;cold=1;ease=1
+onion_seed|Bedfordshire Champion||large_onion|1,2,3,4,5,6|6,7,8|keep=1
+onion_seed|Borettana|||4,5,6,7|8,9,10|col=yellow;dia=7.5-10;taste=sweet+aromatic;use=pickle+salad+grill;keep=1
+onion_seed|Early Yellow Texas||large_onion|1,2,3,12|6,7,8|col=yellow
+onion_seed|Mammoth Improved||large_onion|1,2,3,4,5,6|6,7,8|taste=sweet+juicy
+onion_seed|Paris Silver Skin|||4,5,6,7|7,8,9|time=early;ease=1
+onion_seed|Radar||large_onion|3,4,5,8,9|6,7,8,9|time=early
+onion_seed|Rijnsburger||large_onion|3,4|7,8,9|taste=mild+peppery;ease=1
+onion_seed|Rouge Pale de Niort||large_onion|3,4|8,9|col=red;taste=sweet+peppery;use=salad;land=fr;ease=1
+onion_seed|Sint Jans|||||taste=peppery;use=salad;ease=1
+onion_seed|Stuttgarter Riesen||large_onion|3,4,5|7,8,9|ease=1
+onion_seed|The Kelsae||large_onion|1,2,3,4,5,6|6,7,8|
+onion_seed|The Queen||large_onion|1,2,3,4,5,6|6,7,8,9,10|use=salad;f1=1;time=early;keep=1
+onion_seed|Walla Walla Sweet||large_onion|3,4,5|7,8,9|taste=sweet+aromatic+mild;use=salad+freeze+fry;ease=1
+onion_seed|White Utah Jumbo||large_onion|3,4,5,6,8|7,8,9,10|col=white;taste=sweet+mild;use=dry+grill;keep=1;ease=1
+orach|Best Colours|||3,4,5,6,7,8,9|6,7,8,9,10,11|use=fry+deco
+orach|Blonde Belle Dame|||3,4,5,6,7,8,9|6,7,8,9,10,11|
+orach|Green Plume|||3,4,5,6,7,8,9|6,7,8,9,10,11|col=green
+orach|Red Striped|||3,4,5,6,7,8,9|6,7,8,9,10|col=red;use=deco+salad;ease=1
+orach|Rode|||3,4,5,6,7,8,9|6,7,8,9,10|col=red-brown;use=deco+salad;ease=1
+orange|Orangin|||||taste=sweet;ease=3
+orange|Red Orange|||||col=red;ease=3
+oregano|Hot & Spicy|||||taste=spicy+peppery;cold=1;ease=1
+pak_choi|Bopak|||5,6,7,8|7,8,9,10|f1=1;ease=1
+pak_choi|Dwarf Green Stem||mini|6,7,8|7,8,9|col=green;time=early;ease=1
+pak_choi|Dwarf White Stem||mini|1,2,3,4,5,6,7,8|3,4,5,6,7,8,9,10|col=white;use=salad;f1=1;ease=1
+pak_choi|Green Stem Shanghai|||6,7,8|8,9,10|col=light green;ease=1
+pak_choi|Hok Du||mini|6,7,8|8,9,10|res=bolting;ease=1
+pak_choi|Joi Choi|||6,7,8|8,9,10|col=white;f1=1;ease=1
+pak_choi|Mei Qing Choi|||6,7,8|8,9,10|col=light green;res=bolting;f1=1;ease=1
+pak_choi|Red Choi|||6,7,8|8,9,10|col=red;use=salad+fry;f1=1;ease=1
+pak_choi|White Stem|||3,4,5,6,7,8|6,7,8,9,10|col=white;use=fry;ease=1
+papaya|Lamaiya|||||taste=sweet;use=fry;f1=1;ease=3
+papaya|Sinta|||||taste=sweet;use=fry;f1=1;ease=3
+papaya|Sunrise|||||taste=sweet;use=fry;f1=1;ease=3
+papaya|Vega|||||taste=sweet;use=fry;ease=3
+parsley|Gekrulde Donkergroene Moskrul|||2,3,4,5,6,7|5,6,7,8,9,10|use=deco;ease=1
+parsley|Menuette|||||
+parsley|Moskrul 2|||2,3,4,5,6,7|6,7,8,9,10|
+parsnip|Gladiator|||3,4,5|1,2,3,10,11,12|f1=1;time=early;prod=1;ease=1
+parsnip|Harris Model|||3,4,5|1,2,3,10,11,12|ease=1
+parsnip|Lange Witte Holkruin|||3,4,5|1,2,3,10,11,12|taste=sweet;cold=1;ease=1
+parsnip|Tender and True|||3,4,5|1,2,3,10,11,12|
+parsnip|The Guernsey|||3,4,5|1,2,3,10,11,12|col=white;taste=sweet;cold=1;ease=1
+parsnip|The Student|||3,4,5|1,2,3,10,11,12|land=us;ease=1
+parsnip|White Gem|||3,4,5|1,2,3,10,11,12|col=white;taste=sweet;year=1970;prod=1;ease=1
+passion_fruit|Purple Giant|||||col=purple;taste=sweet+bitter;ease=3
+pattypan|Custard White|||3,4,5|6,7,8,9|col=white;ease=1
+pattypan|Flying Saucer|||3,4,5|6,7,8,9|use=deco;f1=1;ease=1
+pattypan|Golden Marbre|||3,4,5|6,7,8,9|ease=1
+pattypan|Mac n Cheese|||3,4,5|7,8,9|col=yellow+orange;dia=18-20;res=mildew;f1=1;ease=1
+pattypan|Panaché|||3,4,5|6,7,8,9|col=yellow+green;ease=1
+pattypan|Panaché Jaune-Vert|||3,4,5|6,7,8,9|col=yellow;use=deco;ease=1
+pattypan|Panaché Vert-Blanc|||3,4,5|6,7,8,9|col=green;ease=1
+pattypan|Patty Green Tint|||3,4,5|6,7,8,9|col=light green;f1=1;ease=1
+pattypan|Starship|||3,4,5|6,7,8,9|col=dark green;dia=15-15;use=deco;f1=1;ease=1
+pattypan|Sunburst|||3,4,5|6,7,8,9|col=yellow;f1=1;ease=1
+pawpaw|Aidfievate|||||ease=3
+pawpaw|Convis|||||g=400-400;taste=aromatic;ease=3
+pawpaw|Davis|||||cold=1;ease=3
+pawpaw|Levfiv|||||taste=sweet;ease=3
+pawpaw|Prima 1216|||||cold=1
+pawpaw|S.a.a. Zimmerman|||||year=1982
+pawpaw|Select Seed|||3,4,5|9,10|cold=1;ease=3
+pawpaw|Sibley|||||g=400-400;cold=1;ease=3
+pawpaw|Sunflower|||||g=200-200
+pawpaw|Wansevwan|||||taste=mild;cold=1;ease=3
+pawpaw|Zaailing|||||
+pawpaw|Zoetewei No.5|||||g=300-300;land=be;ease=3
+pea|Alderman||tall_pea|1,2,3,4,5|6,7,8|taste=sweet;ease=1
+pea|Ambassador||bush_pea|1,2,3,4,5,6|5,6,7,8,9|taste=sweet;habit=d;time=early;ease=1
+pea|Anika||tall_pea|1,2,3,4,5|6,7,8|taste=sweet;ease=1
+pea|Champion of England||tall_pea|1,2,3,4,5|6,7,8|year=1846;prod=1;ease=1
+pea|Dik Trom||bush_pea|1,2,3,4,5|6,7,8|taste=sweet;habit=d;ease=1
+pea|Early Onward||bush_pea|1,2,3,4,5,6,10,11,12|6,7,8,9,10|taste=sweet;habit=d;time=early;cold=1;ease=1
+pea|Eerste Vroege Mei||tall_pea|1,2,3,4,5|5,6,7|ease=1
+pea|Eminent||bush_pea|1,2,3,4,5,6,9,10,11,12||taste=sweet;use=salad;habit=d;time=early;cold=1;ease=1
+pea|Express À Longue Cosse||tall_pea|1,2,3,4,5|4,5,6,7|cold=1;ease=1
+pea|Extra Early Pedigree||bush_pea|1,2,3,4,5,6|4,5,6,7,8|habit=d;year=1893;time=early;prod=1;ease=1
+pea|Feisty||bush_pea|1,2,3,4,5,6|6,7,8,9|taste=sweet;habit=d;ease=1
+pea|Glory of Devon||bush_pea|1,2,3,4,5,6|5,6,7,8,9|taste=sweet;habit=d;year=1899;ease=1
+pea|Graärt Anika Lettland||bush_pea|1,2,3,4,5,6|5,6,7,8,9|taste=sweet;habit=d;ease=1
+pea|Half Pint||bush_pea|1,2,3,4,5,6,9,10|4,5,6,7,10,11|taste=sweet;habit=d;pot=1;prod=1;ease=1
+pea|Hurst Green Shaft||bush_pea|1,2,3,4,5,6|4,5,6,7,8,9|col=green;habit=d;prod=1;ease=1
+pea|Kelvedon Wonder||bush_pea|1,2,3,4,5,6|5,6,7,8|taste=sweet;use=stuff;habit=d;ease=1
+pea|Kleine Rheinländerin||bush_pea|1,2,3,4,5,6|5,6,7,8,9|taste=sweet;habit=d;ease=1
+pea|Laxton's Progress No.9||bush_pea|1,2,3,4,5,6|5,6,7,8,9|taste=sweet;use=salad+fry;habit=d;time=early;pot=1;prod=1;ease=1
+pea|Mechelse- of Edelkrombek||tall_pea|1,2,3,4,5|6,7,8|ease=1
+pea|Rondo||bush_pea|1,2,3,4,5,6|6,7,8,9|habit=d;prod=1;ease=1
+pea|Senator||tall_pea|1,2,3,4,5,6|6,7,8,9|taste=sweet;ease=1
+pea|Vitara||bush_pea|1,2,3,4,5,6,7|4,5,6,7,8,9,10|taste=sweet;habit=d;ease=1
+pea|Voorlopers||bush_pea|1,2,3,4,5,6,10,11,12|6,7,8,9,10|habit=d;ease=1
+peach|Dwarf||dwarf_tree|||taste=sweet+aromatic+tangy;use=salad+jam;pot=1;cold=1
+peach|Patio|||||taste=sweet+aromatic+juicy;land=cn
+peach|Saturn|||||cold=1
+pear|Conference|||||taste=sweet;prod=1
+peppermint|Basil|||||use=salad;ease=1;scent=basil
+peppermint|Berries & Cream|||||col=cream;taste=tangy+fruity+aromatic;ease=1;scent=berries
+peppermint|Black Mitcham|||||col=black;taste=aromatic;ease=1
+peppermint|Eau de Cologne|||||ease=1
+peppermint|Lime|||||taste=tangy;ease=1;scent=lime
+peppermint|Mandarin|||||taste=sweet+citrus;ease=1;scent=mandarin
+peppermint|Mitcham|||||taste=aromatic;ease=1
+peppermint|Nigra|||||col=black;ease=1
+peppermint|Swiss|||||taste=aromatic;ease=1
+persian_clover|Lightning|||4,5,6|7,8,9|ease=1
+persimmon|Fuyu|||||cold=1
+persimmon|Hana Fuyu|||||taste=sweet+aromatic+juicy
+persimmon|Jiro|||||col=orange-red;taste=sweet+aromatic+juicy;prod=1;cold=1
+persimmon|O'Gosho|||||taste=sweet;land=jp;year=1800
+phacelia|Natra|||4,5,6,7,8|7,8,9,10|ease=1
+pineapple_sage|Golden Delicious|||||col=golden yellow;taste=sweet+aromatic;use=salad;ease=1
+pineapple_sage|Scarlet Pineapple|||||taste=sweet+aromatic;use=salad;ease=1
+plum|Haferschlehe|||||taste=aromatic;use=juice+jam;ease=1
+plum|Victoria|||||year=1840;prod=1
+pointed_cabbage|Bacalan de Rennes|||3,4,5,6|7,8,9,10|ease=1
+pointed_cabbage|Cape Horn|||1,2,3,4,5,6,7,9|4,5,6,7,8,9,10,11|f1=1;ease=1
+pointed_cabbage|Cœur de Bœuf des Vertus|||3,4,5,6|9,10,11|taste=mild;cold=1;ease=1
+pointed_cabbage|Duncan|||3,4,5,6|9,10,11|f1=1;cold=1;ease=1
+pointed_cabbage|Eersteling|||3,4,5,6|6,7,8,9|ease=1
+pointed_cabbage|Filderkraut|||1,2,3,4,5,6,7,9|4,5,6,7,8,9,10,11|g=4000-5000;ease=1
+pomegranate|Dente di Cavello|||||use=juice;ease=3
+pomegranate|Nana||dwarf_tree|||
+popcorn|Little Miss Muffet|||4,5,6|7,8,9|use=deco+dry
+popcorn|Mini Mix|||4,5,6|7,8,9|use=deco+dry;ease=1
+popcorn|Negro Cine|||4,5,6|7,8,9|len=20-20;use=dry;f1=1
+popcorn|Robust|||4,5,6|7,8,9|use=dry;f1=1;time=early
+popcorn|Strawberry Red|||4,5,6|7,8,9|col=red;use=deco+dry
+potato|Abby|||||skin=red;cook=w;time=mid
+potato|Acoustic|||||cook=a;time=mid;use=fry;res=blight;prod=1;ease=1
+potato|Aga|||||flesh=yellow;cook=a;time=main;year=1960
+potato|Agria|||||cook=w;time=mid;use=mash;res=blight;land=de;year=1985;ease=1
+potato|Alouette|||||flesh=yellow;cook=a;time=main;taste=tangy;use=fry;res=blight;prod=1
+potato|Alpha|||||flesh=yellow;cook=a;time=main;year=1925;prod=1
+potato|Altesse|||||cook=w;time=mid;year=1999;prod=1;ease=1
+potato|Amandine|||||cook=w;time=mid;use=salad;land=fr;year=1994;ease=1
+potato|Annabelle|||||cook=w;time=mid;use=salad;ease=1
+potato|Anoé|||||cook=w;time=mid;land=fr
+potato|Atlas|||||flesh=light yellow;cook=a;time=main;use=fry;land=at;prod=1
+potato|Aztec Gold|||||cook=a;time=main;res=blight
+potato|B.F.15|||||cook=w;time=mid;use=salad;year=1947;ease=1
+potato|Belle de Fontenay|||||cook=w;time=mid;use=salad;year=1885
+potato|Bergerac|||||
+potato|Big Rossa|||||flesh=light yellow;cook=a;time=early;year=2015
+potato|Bildtstar|||||skin=red;flesh=yellow;cook=a;time=mid;year=1981
+potato|Bintje|||||time=mid;use=fry;year=1910;prod=1
+potato|Blaue Anneliese|||||flesh=dark purple;cook=f;prod=1
+potato|Blaue Bristen|||2,3,4,5|7,8,9|land=ch;time=early
+potato|Blaue Neuseelander|||||cook=f
+potato|Blaue Von Carola Nitsch|||||
+potato|Blaue Von Cordula|||||cook=a;taste=tangy
+potato|Bleue de la Manche|||||flesh=purple;use=fry;year=1900
+potato|Bleuet|||||cook=w;use=fry;res=blight;year=2019;time=early
+potato|Blue Belle|||||flesh=yellow;time=mid;land=fr;year=2007;keep=1;prod=1
+potato|Blue Berry|||2,3,4,5|8,9,10|time=mid
+potato|Blue Eyes|||||time=main;year=2016
+potato|Blue Gold|||||cook=a
+potato|Blue Star|||||cook=a;prod=1
+potato|Blumenau Brazil|||||cook=a;time=mid;taste=sweet;use=fry;prod=1
+potato|Bonita Ojo de Perdiz|||||taste=aromatic+nutty
+potato|Burkys Rote|||||flesh=cream;cook=a;time=mid;use=fry
+potato|Cammeo|||||time=main;use=fry;res=blight;year=2016;keep=1
+potato|Carolus|||||flesh=yellow;cook=f;time=mid;use=fry;res=blight;year=2012;keep=1
+potato|Celebration|||||cook=w;time=mid;taste=aromatic;res=blight;prod=1
+potato|Charlotte|||||cook=w;time=mid;use=salad;year=1981;keep=1;prod=1;ease=1
+potato|Cherie|||||cook=w;time=mid;year=1997
+potato|Connect|||||cook=a;time=main;use=fry;res=blight;prod=1
+potato|Dalida|||||cook=a;time=mid;use=salad+fry;land=fr;year=2007;prod=1
+potato|Darling|||||cook=w;time=mid;use=fry;res=blight;prod=1;ease=1
+potato|Désirée|||||cook=w;time=mid;land=nl
+potato|Donald|||||time=early;taste=sweet;year=1996;ease=1
+potato|Doré|||||time=early;res=blight;year=1947;ease=1
+potato|Double Fun|||||cook=a;taste=creamy;land=pe
+potato|Dunastar|||||flesh=yellow;cook=a;time=main;res=blight;prod=1
+potato|Eersteling|||||cook=f;time=early;year=1891
+potato|Eigenheimer|||||cook=f;time=mid;year=1893;prod=1
+potato|Europa|||||cook=a;time=mid;use=salad+fry;land=fr;year=1989;prod=1
+potato|Exquisa|||||time=mid;res=blight;year=1992
+potato|Forelle|||||cook=a;time=early;year=1979;ease=1
+potato|Freeka|||2,3,4,5|9,10|flesh=yellow;cook=f;res=blight;keep=1;prod=1
+potato|Frieslander|||||time=early;res=blight;year=1990;prod=1;ease=1
+potato|Gelbblühender Stamm|||||flesh=cream;cook=f;time=main;taste=sweet;prod=1
+potato|Gervioline|||||flesh=yellow;cook=w;time=mid;taste=aromatic;year=2010
+potato|Gloria|||||time=early;year=1975
+potato|Glorietta|||||cook=a;res=blight;time=early;prod=1;ease=1
+potato|Goldmarie|||||flesh=golden yellow;cook=w;time=mid;taste=mild;res=blight
+potato|Gourmandine|||||cook=w;time=mid;use=fry
+potato|Gourmatessa|||||flesh=yellow;cook=w;time=mid;year=2010
+potato|Hamlet|||||cook=w;time=early;year=1996;ease=1
+potato|Hansa|||||cook=w;time=mid;taste=sweet+aromatic;use=dry;year=1957;keep=1
+potato|Heiderot|||||cook=a;time=mid;taste=aromatic+creamy;year=1977
+potato|Institut de Beauvais|||||cook=f;time=mid;land=fr
+potato|Irene|||||cook=f;time=main;res=blight;year=1953
+potato|Jazzy|||||cook=a;time=mid;year=2012
+potato|Jelly|||||cook=a;time=main;use=fry;res=blight
+potato|Jutlandia|||||cook=w;time=mid;res=blight;year=1998;keep=1
+potato|Kalber Rotstange|||||flesh=yellow;cook=w;time=mid;taste=aromatic+nutty
+potato|Kefermarkter Zuchtstamm|||||cook=a;time=mid;use=fry+mash;land=at
+potato|Keizerinnen|Kaiserinnen||||cook=a;time=early
+potato|Kerpondy|||||flesh=yellow;cook=a;time=main;res=blight;year=1949;prod=1
+potato|La Bonnotte|||||time=early;year=1990
+potato|La Ratte d'Ardeche|||||cook=w;time=mid;use=salad;year=1872
+potato|Lady Christl|||||cook=w;land=nl;time=early;prod=1
+potato|Lekkerlander|||||cook=f;time=early;year=1965
+potato|Lerche|||||cook=a;time=main;land=de;year=1950;prod=1
+potato|Les Blondes|||||flesh=yellow;cook=a;time=mid;prod=1
+potato|Lily Rose|||||cook=w;time=main;use=salad+fry;res=blight
+potato|Linzer Delikatess|||||cook=w;time=mid;year=1975;prod=1;ease=1
+potato|Lucera|||||cook=w;time=mid;keep=1;prod=1
+potato|Lugowskoy|||||flesh=yellow;cook=a;time=main;taste=sweet;res=blight;year=1987;keep=1
+potato|Mandel|Mandelpotatis||||cook=f;time=mid
+potato|Maori Blau|||||cook=f;taste=aromatic;use=freeze
+potato|Marabel|||||flesh=yellow;cook=a;time=mid;taste=sweet;year=1993;prod=1
+potato|Mark Warschawsky Quebel|||||flesh=cream;cook=a;time=main;use=fry;keep=1
+potato|Mayan Gold|||||flesh=yellow;time=main;taste=nutty;use=fry;year=2001
+potato|Mayan Twilight|||||time=main;taste=sweet;use=fry;year=2008
+potato|Melody|||||time=mid;use=fry;keep=1;prod=1
+potato|Miss Blush|||||cook=w;time=mid;use=salad
+potato|Miss Mignonne|||||cook=w;time=mid
+potato|Monalisa|||||cook=a;time=mid;land=nl;keep=1
+potato|Mondeo|||||cook=f;time=main;use=fry+dry;res=blight;keep=1;prod=1
+potato|Monte Carlo|||||cook=a;time=mid;res=blight;year=2009;ease=1
+potato|Montreal|||||flesh=yellow;cook=w;time=mid;res=blight;year=2010;keep=1;prod=1;ease=1
+potato|Mozart|||||skin=red;cook=a;time=main;taste=sweet;land=nl;year=2000;keep=1
+potato|Mulln|||||flesh=light yellow;cook=w;time=mid;taste=sweet+aromatic;land=de
+potato|Muru|||||flesh=yellow;cook=a;time=main;taste=aromatic;land=pe;year=1987
+potato|Nemo|||||skin=red;flesh=golden yellow;time=mid;use=salad;res=blight;land=pe
+potato|Nicola|||||cook=f;time=main;use=salad;res=blight;year=1973;prod=1
+potato|Obama|||||cook=a;time=early;use=salad+fry;year=2010;ease=1
+potato|Ojo Azul IPK Peru|||||cook=f;time=main;land=pe
+potato|Opperdoezer Ronde|||||cook=w;use=fry;time=early
+potato|Oscar|||||cook=f;time=mid;prod=1
+potato|Paarsput|Paarspit||||time=early
+potato|Papa Cacho|||||cook=f;time=main;res=blight;land=pe;prod=1
+potato|Papa Negra|||||cook=a;taste=sweet+creamy;ease=3
+potato|Parel|||||cook=f;time=mid;year=1952
+potato|Phureja Dreams|||||flesh=yellow;cook=f;res=blight;keep=1
+potato|Picasso|||||cook=f;time=main;res=blight;year=1992;prod=1
+potato|Premiere|||||cook=a;time=early;res=blight;year=1979;ease=1
+potato|Purple Rain|||4,5|7,8,9|cook=a;time=mid;use=salad+fry;res=blight;keep=1
+potato|Quitisch Puca|||||skin=purple;cook=f;prod=1
+potato|Red Cardinal|||||flesh=red;cook=f;time=mid;land=gb
+potato|Red Duke of York|||||skin=red;cook=f;time=early;year=1942;ease=1
+potato|Red Eyes|||2,3,4,5|9,10|cook=a;taste=aromatic+nutty;res=blight
+potato|Red Glenn|||||flesh=cream;cook=a;time=main;use=fry;keep=1
+potato|Red Salomon|||||cook=f;time=main;taste=sweet+aromatic;use=fry;keep=1;prod=1
+potato|Red Scarlett|||||skin=red;cook=a;time=early;prod=1;ease=1
+potato|Red You Know|||||flesh=cream;cook=a;time=mid;use=fry;res=blight;keep=1;prod=1
+potato|Resi|||||flesh=yellow;cook=f;res=blight;keep=1
+potato|Rhoderich|Roderich||||flesh=cream;cook=w;time=mid;taste=aromatic;use=freeze
+potato|Riva|||4,5|8,9|time=mid;taste=aromatic;use=fry;prod=1
+potato|Roodkapje|||||cook=a;time=mid;use=freeze;land=de;year=2015
+potato|Rosaroter Panther|||||flesh=yellow;cook=w;time=mid;land=de
+potato|Röseler|Roeseler||||flesh=light yellow;cook=a;time=mid;prod=1
+potato|Rosemarie|||||flesh=red;cook=a;time=mid;taste=creamy;use=salad;year=2004
+potato|Roseval|||||cook=w;time=mid;land=fr;year=1950
+potato|Rote Hörner|||||cook=w;time=mid;keep=1
+potato|Round Blue Andean|||||cook=w;prod=1;ease=1
+potato|Royal Andes|||||cook=a;time=early
+potato|Rozine|||||flesh=yellow;cook=w;time=mid;keep=1
+potato|Rumänische Rote|||||flesh=yellow;cook=a;time=main;prod=1
+potato|Santé|||||flesh=yellow;cook=a;time=mid;taste=sweet+mild;res=blight;year=1971;prod=1
+potato|Sao Vicente|||||cook=f;keep=1
+potato|Sarpo Axona Child Rot|||||cook=f;time=main;res=blight
+potato|Sarpo Axona Peau|||||cook=f;time=main;taste=sweet;res=blight;prod=1
+potato|Sarpo Mira|||||cook=a;time=main;use=salad+fry;res=blight;land=hu
+potato|Sarpo Surprise|||2,3,4,5|9,10|cook=f;prod=1;ease=3
+potato|Sarpo Una|||||flesh=cream;cook=w;time=mid;use=fry;res=blight;keep=1;ease=1
+potato|Sedafin|||||flesh=cream;cook=w;time=mid;use=salad
+potato|Sevilla|||||cook=a;time=main;res=blight;prod=1;ease=1
+potato|Siena|||||cook=w;time=mid;ease=1
+potato|Sineglazka|||||cook=f;time=mid;taste=mild;use=salad+fry+mash;year=1940;prod=1
+potato|Sirtema|||||flesh=yellow;cook=a;time=early;taste=sweet;res=blight;year=1949;prod=1;ease=1
+potato|Skagit Valley Gold|||||ease=1
+potato|Solhy 019|||2,3,4|7,8|flesh=golden yellow;cook=a;time=early;prod=1
+potato|Spunta|||||cook=w;time=mid;land=nl;year=1967;keep=1
+potato|Stefan's Moon Prince|||||cook=f;use=fry;keep=1;prod=1
+potato|Sylvia|||||flesh=yellow;cook=a;time=mid;taste=sweet;year=1984
+potato|Szignál|||||flesh=yellow;cook=f;time=mid;use=fry;res=blight;land=hu;year=1980;prod=1
+potato|Terra Rossa|Terra Rosa||||cook=f;time=mid;taste=sweet+aromatic+creamy;use=fry;keep=1
+potato|Teufelshörnchen|||||skin=red;flesh=white;cook=a;time=main
+potato|Texla|||||time=main;year=1992
+potato|Tiamo|||||flesh=yellow;cook=f;time=early;taste=aromatic;res=blight;keep=1;prod=1;ease=1
+potato|Toronto|||||cook=f;time=mid;use=fry;prod=1
+potato|TPS Field Mix|||2,3,4,5|9,10|ease=3
+potato|Twinner|||3,4|6,7|flesh=yellow;res=blight;year=2016;time=early;ease=1
+potato|Twister|||||cook=a;time=mid;use=fry;prod=1;ease=1
+potato|Uach 918|||||cook=a;time=mid;taste=aromatic;land=cl;prod=1
+potato|Up-To-Date|||||time=main;use=fry;land=gb;year=1894
+potato|Valfi|||||flesh=purple;cook=f;land=cz;year=2005;prod=1;ease=1
+potato|Van Iwaarden|||2,3,4,5|9,10|cook=a;time=mid;use=salad+fry
+potato|Vicenta|||||cook=w;time=mid;prod=1
+potato|Victoria|||||flesh=yellow;cook=f;time=mid;use=fry;year=1967;keep=1
+potato|Violetta|||||flesh=purple;cook=a;year=2004
+potato|Vitabella|||||cook=w;time=early;use=fry;res=blight;year=2011;ease=1
+potato|Vitanoire|||||skin=purple;use=fry;res=blight;ease=1
+potato|Vitelotte Noir|||||year=1900
+potato|Wyländeri|||||time=mid;keep=1
+pumpkin|Abóbora Porqueira|||3,4,5|8,9,10|use=soup;land=pt;ease=1
+pumpkin|Amber Cup|||3,4,5|9,10|dia=15-20;f1=1;ease=1
+pumpkin|Apogee|||3,4,5|9,10|g=15000-30000;use=carve;res=mildew;f1=1
+pumpkin|Atlantic Giant|||3,4,5|9,10|
+pumpkin|Atlantic Giant Super Selectie|||3,4,5|9,10|
+pumpkin|Australian Butter|||3,4,5|8,9,10|dia=20-40;land=au
+pumpkin|Baby Boo|||3,4,5|8,9,10,11,12|ease=1
+pumpkin|Baby Delica|||3,4,5|8,9,10|taste=nutty;land=jp;f1=1
+pumpkin|Baby Orange|||3,4,5|8,9,10|col=orange;g=200-300;keep=1;ease=1
+pumpkin|Baby Pam|||3,4,5|8,9,10|col=orange;dia=15-20;taste=sweet;ease=1
+pumpkin|Banana Blue Sel.guatemalan|||3,4,5|9,10|g=2000-3000;year=1887
+pumpkin|Banana Pink Jumbo|||3,4,5|9,10,11|keep=1
+pumpkin|Batwing Mix|||3,4,5|8,9,10|col=orange;g=100-100;dia=8-8;ease=1
+pumpkin|Berrettina Piacentina|||3,4,5|9,10,11|taste=nutty;land=it;ease=1
+pumpkin|Big Max|||3,4,5|9,10|col=orange;g=50000-50000;use=carve
+pumpkin|Black Forest|||3,4,5|9,10|col=black;g=2000-3000;taste=sweet;keep=1;ease=1
+pumpkin|Blaze|||3,4,5|8,9,10|g=1000-1500;use=deco;res=mildew;f1=1;ease=1
+pumpkin|Blue Ballet|||3,4,5|9,10|g=1000-2000;taste=nutty;time=early;keep=1;ease=1
+pumpkin|Blue Delight|||3,4,5|9,10|g=10000-15000;taste=sweet;land=au;f1=1
+pumpkin|Blue Hungarian|||3,4,5|9,10|col=blue-grey;g=7000-9000;taste=sweet+nutty;land=hu
+pumpkin|Blue Kuri|||3,4,5|9,10|col=blue+grey;dia=20-30;keep=1
+pumpkin|Boliviana|||3,4,5|8,9,10|col=orange;g=1000-1000;taste=nutty;keep=1;ease=1
+pumpkin|Brodée Galeux d|||3,4,5|9,10|col=pink;g=5000-15000;dia=25-40;taste=sweet
+pumpkin|Buen Gusto|Buen Gusto de Horno||3,4,5|9,10|
+pumpkin|Bunch O Warts|||3,4,5|8,9,10|g=10000-15000;use=carve;res=mildew;f1=1
+pumpkin|Bush Delicata|||3,4,5|8,9,10|res=mildew;f1=1;keep=1;ease=1
+pumpkin|Buttercup|||3,4,5|9,10|col=dark green+light green;dia=13-20;taste=sweet
+pumpkin|Calico Belle|||3,4,5|9,10|g=10000-15000;taste=sweet;res=mildew;land=au;f1=1;keep=1;ease=1
+pumpkin|Capital|||3,4,5|8,9,10|use=carve;res=mildew;f1=1;ease=1
+pumpkin|Carnival|||3,4,5|8,9,10|col=yellow;g=200-400;use=deco;f1=1
+pumpkin|Casperita|||3,4,5|8,9,10|g=300-400;use=stuff;f1=1;ease=1
+pumpkin|Celebration|||3,4,5|8,9,10|f1=1;ease=1
+pumpkin|Citrouille de Touraine|||3,4,5|9,10|g=50000-50000;dia=30-50;use=soup
+pumpkin|Connecticut Field|||3,4,5|9,10|col=orange;use=carve;ease=1
+pumpkin|Crunchkin|||3,4,5|8,9,10|g=300-400;dia=10-10;f1=1;ease=1
+pumpkin|Daybreak|||3,4,5|8,9,10|col=red;f1=1;keep=1;prod=1;ease=1
+pumpkin|Delicata|||3,4,5|8,9,10|taste=sweet;keep=1;ease=1
+pumpkin|Dollop Mix|||3,4,5|8,9,10|g=500-1000;taste=sweet;ease=1
+pumpkin|Dragonfire|||3,4,5|9,10|g=8000-8000;dia=30-30;res=mildew;f1=1;prod=1
+pumpkin|Dutch Godiva||hull_less|3,4,5|8,9,10|col=yellow+green;g=2000-4000;dia=30-30;use=soup;keep=1;ease=1
+pumpkin|Funnel Cake|||3,4,5|8,9,10|f1=1;keep=1;prod=1;ease=1
+pumpkin|Garbo|||3,4,5|9,10|g=2000-6000;use=soup
+pumpkin|Gele Centenaar|||3,4,5|9,10,11|col=yellow;g=50000-50000;keep=1
+pumpkin|Georgia Candy Roaster|||3,4,5|9,10|col=salmon;g=25000-25000;taste=sweet;ease=1
+pumpkin|Gleisdorfer Ölkürbis||hull_less|3,4,5|9,10|col=orange;use=salad;ease=1
+pumpkin|Gold Dust|||3,4,5|8,9,10|f1=1;ease=1
+pumpkin|Gold Nugget|Golden Nugget||3,4,5|8,9,10|use=deco
+pumpkin|Golden Delicious|||3,4,5|9,10|col=golden yellow;dia=20-20;ease=1
+pumpkin|Golden Hubbard|||3,4,5|9,10|col=golden yellow;dia=15-25
+pumpkin|Guicoy|||3,4,5|8,9,10|taste=sweet+tangy;ease=1
+pumpkin|Heart of Gold|||3,4,5|8,9,10|col=golden yellow;f1=1
+pumpkin|Hokkaido Mix|||3,4,5|8,9,10|taste=sweet+nutty;prod=1;ease=1
+pumpkin|Howden|||3,4,5|9,10|col=orange;g=10000-15000
+pumpkin|Hundredweight|||3,4,5|9,10|
+pumpkin|Iran|||3,4,5|8,9,10|g=10000-15000;use=soup
+pumpkin|Ivory Belle|||3,4,5|8,9,10|col=cream;f1=1;prod=1;ease=1
+pumpkin|Jack be Little|||3,4,5|8,9,10|ease=1
+pumpkin|Jack O Lantern|||3,4,5|9,10|col=orange;g=5000-5000;use=carve
+pumpkin|Jarrahdale|||3,4,5|9,10|col=blue-grey;taste=sweet
+pumpkin|Kakai||hull_less|3,4,5|8,9,10|col=yellow+green;g=2000-4000;dia=30-30;use=soup;keep=1;ease=1
+pumpkin|Kestane Kabagi|Kestane Kaba±||3,4,5|9,10|col=grey;g=15000-40000;dia=30-50
+pumpkin|Knuckle Head|||3,4,5|9,10|g=5000-10000;use=carve;f1=1
+pumpkin|Kumi-Kumi|||3,4,5|8,9,10|col=orange;dia=8-10;ease=1
+pumpkin|Lakota|||3,4,5|9,10|dia=20-20;use=deco
+pumpkin|Lower Salmon River|||3,4,5|9,10,11|col=salmon;g=1000-4000;dia=30-40;taste=mild;land=us;ease=1
+pumpkin|Lunar Blush|||3,4,5|9,10,11|col=salmon;g=18000-20000;dia=40-40;taste=aromatic;f1=1;keep=1;prod=1;ease=1
+pumpkin|Lunar Shadow|||3,4,5|9,10,11|g=10000-12000;taste=tangy;f1=1;keep=1;prod=1;ease=1
+pumpkin|Mantovana Cappello Del Prete|||3,4,5|9,10|g=2000-4000;taste=aromatic;keep=1;ease=1
+pumpkin|Marina di Chioggia|||3,4,5|9,10|keep=1
+pumpkin|Melonette Jaspée de Vendée|||3,4,5|8,9,10|col=orange+yellow;g=2000-2000;use=salad;ease=1
+pumpkin|Milestone|||3,4,5|8,9,10|res=mildew;f1=1;prod=1;ease=1
+pumpkin|Millionaire|||3,4,5|8,9,10|col=yellow;g=3000-5000;res=mildew;f1=1
+pumpkin|Mini Green Hubbard|||3,4,5|8,9,10|col=green
+pumpkin|Misty Mountain|||3,4,5|9,10|res=mildew;f1=1;keep=1;ease=1
+pumpkin|Mogango Sul Mineiro|||3,4,5|8,9,10|g=2000-3000;land=pt
+pumpkin|Mongogo de Guatemala|||3,4,5|8,9,10|g=2000-4000;dia=15-20;keep=1
+pumpkin|Moon Light|||3,4,5|8,9,10|g=8000-9000;res=mildew;f1=1
+pumpkin|Moon Whisper|||3,4,5|9,10|g=5000-7000;taste=aromatic;f1=1;keep=1;ease=1
+pumpkin|Moranga de Mesa|||3,4,5|8,9,10|g=2000-4000;dia=30-40
+pumpkin|Naked Bear||hull_less|3,4,5|8,9,10|g=1000-2000;use=salad+soup;f1=1;prod=1
+pumpkin|New England Blue Hubbard|||3,4,5|9,10,11|col=blue-grey;g=5000-10000;use=deco
+pumpkin|New England Pie|||3,4,5|9,10|col=orange;g=1000-3000
+pumpkin|Newton|||3,4,5|9,10|g=10000-15000;res=mildew;f1=1;keep=1
+pumpkin|Nicaise|||3,4,5|9,10|col=red;g=8000-15000;use=soup;land=fr
+pumpkin|Olive Verte|||3,4,5|9,10|g=3000-8000
+pumpkin|One Too Many|||3,4,5|9,10|col=red;g=10000-10000;dia=30-40;res=mildew
+pumpkin|Pacific Giant|||3,4,5|9,10|
+pumpkin|Pink Hearts|||3,4,5|9,10|col=pink;g=6000-7000;dia=18-18;f1=1;keep=1
+pumpkin|Plat Wit Boer|||3,4,5|9,10|keep=1
+pumpkin|Plat Wit Boer Mini|||3,4,5|8,9,10|habit=d;f1=1;keep=1;ease=1
+pumpkin|Pomme d'Or|||3,4,5|8,9,10|dia=10-10;use=deco;land=fr;keep=1;ease=1
+pumpkin|Porcelain Doll|||3,4,5|9,10,11|g=7000-10000;taste=sweet+aromatic+nutty;f1=1
+pumpkin|Potimarron Français|||3,4,5|9,10|taste=sweet+nutty;land=fr
+pumpkin|Potiron d|||3,4,5|9,10|col=orange;g=3000-5000;taste=aromatic+nutty;land=fr
+pumpkin|Prism|||3,4,5|8,9,10|taste=sweet+nutty;res=mildew;f1=1
+pumpkin|Prizewinner|||3,4,5|8,9,10|col=orange;g=25000-100000;use=carve;f1=1
+pumpkin|Pro Gold 510|||3,4,5|8,9,10|use=carve;land=us;f1=1
+pumpkin|Queensland Blue|||3,4,5|8,9,10|col=dark green+blue;dia=25-25;use=deco;land=au;keep=1
+pumpkin|Racer|||3,4,5|8,9,10|col=orange;g=5000-6000;dia=30-30;use=carve;f1=1;ease=1
+pumpkin|Rascal|||3,4,5|9,10|g=10000-10000;f1=1;keep=1;ease=1
+pumpkin|Red Kuri|||3,4,5|9,10|col=orange-red;g=2000-3500;taste=nutty;ease=1
+pumpkin|Red Warty Thing|||3,4,5|9,10|col=red
+pumpkin|Rembrandt|||3,4,5|9,10|f1=1;keep=1
+pumpkin|Rolet|||3,4,5|8,9,10|dia=10-10;use=deco;keep=1;ease=1
+pumpkin|Rouge Vif D'Étampes|||3,4,5|9,10|g=8000-20000;land=fr
+pumpkin|Royal Blue|||3,4,5|8,9,10|g=5000-7000;taste=sweet;res=mildew;land=au;f1=1;keep=1;ease=1
+pumpkin|Show King|||3,4,5|9,10|
+pumpkin|Show Winner|||3,4,5|9,10|
+pumpkin|Small Wonder|||3,4,5|8,9,10|g=1000-1000;dia=10-15;use=deco;f1=1;time=early;keep=1
+pumpkin|Spaghetti|Vegetable Spaghetti||3,4,5|8,9,10|use=salad;prod=1
+pumpkin|Speckled Hound|||3,4,5|9,10|g=2000-3000;dia=30-30;f1=1
+pumpkin|Star 7001|||3,4,5|9,10|g=7000-11000;f1=1;keep=1;prod=1
+pumpkin|Star 7022|||3,4,5|8,9,10|col=grey;g=3000-6000;f1=1
+pumpkin|Star 8001|||||col=dark green;g=230-230;f1=1
+pumpkin|Starburst|||3,4,5|9,10|g=6000-7000;dia=20-25;f1=1
+pumpkin|Starry Night|||3,4,5|8,9,10|col=dark green+yellow;taste=sweet;res=mildew;habit=d;f1=1;ease=1
+pumpkin|Stripetti|||3,4,5|8,9,10|use=deco;f1=1
+pumpkin|Sugar Cup|||3,4,5|9,10|g=3000-4000;f1=1;keep=1;ease=1
+pumpkin|Sunshine|||3,4,5|8,9,10|habit=d;f1=1
+pumpkin|Sweet Dumpling|||3,4,5|8,9,10|g=200-400;use=deco;ease=1
+pumpkin|Sweet Lightning|||3,4,5|8,9,10|col=white;f1=1
+pumpkin|Sweet Mama|||3,4,5|8,9,10|land=jp;f1=1
+pumpkin|Table Gold|||3,4,5|8,9,10|dia=11-11;habit=d;ease=1
+pumpkin|Table Queen|||3,4,5|8,9,10|taste=sweet+nutty;time=early;keep=1;ease=1
+pumpkin|Thelma Sanders Sweet Potato|||3,4,5|9,10|taste=sweet;habit=d
+pumpkin|Tivoli|||3,4,5|8,9,10|g=1500-1500;use=salad;f1=1;prod=1
+pumpkin|Tom Fox|||3,4,5|8,9,10|col=orange;g=8000-8000;use=deco;land=us;f1=1
+pumpkin|Tonda Padana|||3,4,5|8,9,10|g=3000-4000;dia=20-20;keep=1;ease=1
+pumpkin|Treasure|||3,4,5|8,9,10|g=500-500;f1=1;ease=1
+pumpkin|Triamble|||3,4,5|9,10,11|land=au
+pumpkin|Tycoon|||3,4,5|8,9,10|g=4000-7000;taste=sweet+aromatic+nutty;use=stuff;f1=1;time=early;ease=1
+pumpkin|Valenciano|||3,4,5|9,10|dia=25-35
+pumpkin|Warted Hubbard|||3,4,5|9,10|col=dark green;g=4000-5000;use=fry;year=1790;keep=1
+pumpkin|Warts Galore|||3,4,5|8,9,10|g=3000-5000;f1=1;ease=1
+pumpkin|Warts Plethora|||3,4,5|9,10|g=4000-7000;res=mildew;f1=1;keep=1;ease=1
+pumpkin|Warty Sunset|||3,4,5|9,10,11|g=10000-10000;use=deco;f1=1
+pumpkin|Wee-B-Little|Weeblittle||3,4,5|8,9,10|col=dark green;use=carve;habit=d;ease=1
+pumpkin|White Cloud|||3,4,5|8,9,10|col=white;g=1000-1000;f1=1;prod=1;ease=1
+pumpkin|White Delight|||3,4,5|8,9,10|col=white;g=5000-7000;use=stuff;res=mildew;f1=1
+pumpkin|Winter Luxury|||3,4,5|9,10|g=3000-4000;taste=sweet+aromatic+nutty;keep=1
+pumpkin|Winter Sweet|||3,4,5|9,10,11|g=2000-2000;f1=1;keep=1
+pumpkin|Wolf|||3,4,5|9,10|col=orange;g=10000-10000;use=carve
+pumpkin|World of Color Giants|||3,4,5|9,10|g=30000-50000
+pumpkin|Yugoslavian Finger Fruit Greenskinned|||3,4,5|8,9,10|use=deco;keep=1;ease=1
+pumpkin|Yugoslavian Finger Fruit Whiteskinned|||3,4,5|8,9,10|use=deco;keep=1;ease=1
+pumpkin|Zapallo Plomo|||3,4,5|8,9,10|use=deco
+quince|Bereczki|||||taste=aromatic;land=hu
+quince|Champion|||||taste=aromatic;use=jam;prod=1;cold=1;ease=1
+quince|Leskovacz|||||taste=aromatic;use=jam;prod=1;cold=1
+quince|Miagkoplodnaja|||||land=ru;cold=1
+quince|Muskatnaja|||||
+quince|Vranja|||||
+quinoa|Puno|||3,4,5|8,9,10|ease=1
+quinoa|Sandoval Mix|||3,4,5|8,9,10|
+quinoa|Vikinga|||3,4,5|8,9,10|use=dry;time=early;ease=1
+radicchio|Indigo|||5,6,7|8,9,10,11|taste=peppery;use=salad;ease=1
+radicchio|Radicchio Mix|||6,7,8|9,10,11|col=red;ease=1
+radicchio|Red Palla Rossa|||6,7,8|8,9,10|col=red;ease=1
+radicchio|Rossa di Treviso|||6,7,8|9,10,11|col=red
+radicchio|Rossa di Treviso Tardiva|||6,7,8|9,10,11|col=red
+radicchio|Variegata Precoce Romea|||6,7,8|9,10,11|col=green+red
+radish|Bacchus||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|use=salad;f1=1;ease=1
+radish|Big Ben|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=red;taste=mild;use=salad+fry;ease=1
+radish|Candela di Fuoco|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=pink+red;len=20-30;use=soup;ease=1
+radish|Cherry Belle||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9|col=red;ease=1
+radish|Diana||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9|ease=1
+radish|Felicia||long_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+radish|French Breakfast 3||long_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=red;prod=1;ease=1
+radish|Ijskegel||long_radish|2,3,4,5,6,7,8|4,5,6,7,8,9|col=white;ease=1
+radish|Kn-Bravo||long_radish|2,3,4,5,6,7,8|4,5,6,7,8,9|taste=sweet+peppery;f1=1;ease=1
+radish|Knacker||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+radish|Magnet|||2,3,4,5,6,7,8|4,5,6,7,8,9|dia=10-10;taste=peppery+juicy;use=salad;f1=1;ease=1
+radish|Mixed||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+radish|Pink Beauty||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=pink;taste=mild;ease=1
+radish|Red Impression|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=red;use=salad;f1=1;ease=1
+radish|Ronde Rode Witpunt||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=red;out=1;ease=1
+radish|Ronde Witte||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9|col=cream;ease=1
+radish|Royal Purple||round_radish|||col=purple;taste=sweet+mild
+radish|Saxa||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|ease=1
+radish|Sparkler 2||round_radish|2,3,4,5,6,7,8|4,5,6,7,8,9,10|taste=peppery;ease=1
+radish|Zeeuwse Gele Zeempjes|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|col=yellow;ease=1
+rapeseed|Helga|||3,4,5|7,8,9,10|ease=1
+rapeseed|Lenox|||3,4,5,6,7,8,9,10|6,7,8,9,10,11|ease=1
+raspberry|Autumn Bliss||autumn_raspberry|||col=red;ease=1
+raspberry|Fallgold||autumn_raspberry|||col=yellow;ease=1
+raspberry|Glen Ample||summer_raspberry|||col=red;taste=sweet+tangy+juicy;land=gb;prod=1;cold=1;ease=1
+raspberry|Himbo Top||autumn_raspberry|||col=red;taste=aromatic+juicy+sweet;land=ch;pot=1;prod=1;cold=1;ease=1
+raspberry|Jochems Roem||summer_raspberry|||col=red
+raspberry|Malling Promise||summer_raspberry|||col=red;taste=aromatic;time=early
+raspberry|Purple Mix||||6,7,8|col=purple
+raspberry|Ruby Beauty||summer_raspberry|||col=red;pot=1;ease=1
+raspberry|Schönemann||summer_raspberry|||col=red;taste=tangy+aromatic
+raspberry|Tulamagic®||summer_raspberry|||col=red;taste=sweet+tangy;time=early;prod=1;ease=1
+raspberry|Two Timer® Sugana Red|||||col=red;taste=aromatic+juicy+sweet;use=jam+freeze;cold=1;ease=1
+raspberry|Two Timer® Sugana Yellow|||||col=golden yellow;taste=sweet+aromatic+juicy;prod=1;ease=1
+rat_tail_radish|Rat's Tail|||2,3,4,5,6,7,8|4,5,6,7,8,9,10|use=salad;ease=1
+red_amaranth|Purple|||3,4,5,6,7,8|6,7,8,9,10|ease=1
+red_amaranth|Red Rib|||3,4,5,6,7,8|6,7,8,9,10|col=red;ease=1
+red_amaranth|White Leaf|||3,4,5,6,7,8|5,6,7,8,9,10|use=salad;ease=1
+red_cabbage|Kalibos|||3,4,5,6|9,10,11|col=red;use=salad;ease=1
+red_cabbage|Klimaro|||3,4,5|9,10,11|col=red;f1=1;keep=1
+red_cabbage|Langedijker Bewaar|||3,4,5|9,10,11|col=red
+red_cabbage|Langedijker Vroege|||3,4,5|6,7,8|col=red;time=early;ease=1
+red_cabbage|Lodero|||3,4,5|6,7,8,9,10|col=red;f1=1;keep=1
+red_cabbage|Redruth|||3,4,5,6|6,7,8,9|col=red;use=salad;f1=1;ease=1
+red_cabbage|Rodeo|||3,4,5,9,10||col=red;f1=1;ease=1
+red_cabbage|Rodima|||3,4,5|7,8,9,10,11|col=red;f1=1;ease=1
+red_cabbage|Roodkop|||3,4,5|7,8,9,10|col=red;keep=1;ease=1
+red_cabbage|Rovite|||3,4,5,9,10|8,9,10,11|col=red;g=1500-1500;taste=mild;f1=1;ease=1
+red_clover|Arimaiciai|||3,4,5,6,7,8|6,7,8,9,10|col=red;ease=1
+red_onion|Creole Red|||1,2,3,12|6,7,8,9|col=red
+red_onion|Dulce Lunga di Tropea|||3,4|7,8,9|col=red;taste=sweet;use=salad
+red_onion|Dulce Tonda di Tropea Record|||3,4|7,8,9|col=red;taste=sweet;use=salad;ease=1
+red_onion|Flat of Bergamo|||4,5,6,7|8,9,10|col=pink;use=salad
+red_onion|Keravel|||||col=pink;taste=fruity+sweet+aromatic;land=pt;keep=1
+red_onion|Mammoth Red|||1,2,3,4,5,6|6,7,8|col=red;keep=1
+red_onion|Noordhollandse BloedRode|||3,4|8,9|col=red;taste=peppery;keep=1;ease=1
+red_onion|Red Baron|||||col=red;ease=1
+red_onion|Red Radiant||overwinter|||col=red;taste=mild;time=early;keep=1;cold=1;ease=1
+red_onion|Rosanna|||||col=pink;taste=mild;ease=1
+red_onion|Rossa Lunga di Firenze|||3,4|7,8|col=red;taste=peppery+sweet
+red_onion|Rossa Savonese|||3,4|7,8,9|col=red;taste=sweet+aromatic+mild;use=salad;ease=1
+redcurrant|Gloire de Sablons|||||year=1854;prod=1;ease=1
+redcurrant|Jonkheer van Tets|||||year=1931;time=early;ease=1
+redcurrant|Rovada|||||year=1968;prod=1;ease=1
+redcurrant|Witte Parel|||||col=white;year=1850;ease=1
+rhubarb|Diamar|||||
+rhubarb|Frambozen Rood|||||ease=1
+rhubarb|Glaskins Perpetual|||4,5,6,7|6,7,8,9,10|
+rhubarb|Holsteiner Blut|||||
+rhubarb|Näsåker|||4,5,6,7|5,6,7,8|taste=tangy+aromatic;time=early
+rhubarb|Poncho|||||taste=aromatic+mild;ease=1
+rhubarb|Red Champagne|||||col=red;ease=1
+rhubarb|Ruby Jack|||||land=nl
+rhubarb|Stockbridge Arrow|||||land=gb;gh=1
+rhubarb|Timperley Early|||||time=early;prod=1;ease=1
+rhubarb|Valentine|||||prod=1
+rhubarb|Victoria|||4,5,6,7|4,5,6,7|
+rice|Black Madras|||5,6,7|9,10,11|col=black;ease=1
+rice|Ceredek Merah|||4,5,6|8,9,10|col=red;ease=3
+rice|Vialone Nano|||4,5,6|9,10|ease=3
+rocket|Coltivata Esmee|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=salad;ease=1
+rocket|Frastagliata|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=salad;ease=1
+rocket|Pronto|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|use=salad;ease=1
+rocoto|Mixture|||1,2,3,4|9,10|shu=50000-250000;cold=1;ease=3
+romaine|Bionda Lenta a Montare|||3,4,5,6,7,8,9|5,6,7,8,9,10,11|taste=sweet+bitter;res=bolting;ease=1
+romaine|Deer Tongue Green|||3,4,5,6,7,8,9|6,7,8,9,10,11|col=green;cold=1;ease=1
+romaine|Forellenschluss|||3,4,5,6,7,8,9|6,7,8,9,10|col=green;ease=1
+romaine|Green Cos|||3,4,5,6,7,8,9|6,7,8,9,10|col=green;ease=1
+romaine|Little Gem||mini|3,4,5,6,7,8,9|6,7,8,9,10,11|taste=sweet;ease=1
+romaine|Little Leprechaun||mini|3,4,5,6,7,8,9|6,7,8,9,10,11|col=red-brown;ease=1
+romaine|Parris Island Cos|||3,4,5,6,7,8,9|6,7,8,9,10|year=1949;ease=1
+romaine|Red Romaine Cos|||3,4,5,6,7,8,9|6,7,8,9,10,11|col=red;ease=1
+romaine|Super Red Romaine|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=red;ease=1
+romaine|Winter Density|||3,4,5,6,7,8,9|4,5,6,7,8,9,10,11|cold=1;ease=1
+romaine|Xanadu||mini|3,4,5,6,7,8,9|6,7,8,9,10|taste=aromatic+bitter+sweet;res=mildew;ease=1
+romaine|XaRoma||mini|3,4,5,6,7,8,9|6,7,8,9,10,11|res=bolting;ease=1
+romanesco|Veronica|||5,6,7|9,10,11|use=deco;f1=1
+root_chervil|Altan|||2,3,4|9,10,11|taste=nutty;land=fr;ease=3
+rosemary|Blue Rain|||||taste=sweet;use=salad+sauce+dry;ease=1
+rosemary|Rosy|||||taste=sweet;use=salad+sauce+dry;ease=3
+runner_bean|Black Knight||pole_runner|4,5,6|7,8,9|col=black;habit=i
+runner_bean|Celebration||pole_runner|4,5,6|7,8,9|habit=i
+runner_bean|Color Mix||pole_runner|||habit=i
+runner_bean|Emergo||pole_runner|4,5,6,7|8,9,10|habit=i
+runner_bean|Enorma||pole_runner|4,5,6|7,8,9|habit=i;prod=1
+runner_bean|Golden Sunshine||pole_runner|4,5,6|7,8,9|col=golden yellow;habit=i
+runner_bean|Grootzadige Boerentenen||pole_runner|4,5,6|7,8,9|habit=i
+runner_bean|Guiness Record||pole_runner|4,5,6|7,8,9|habit=i
+runner_bean|Hestia||bush_runner|4,5,6,7|7,8,9|habit=d;pot=1;prod=1;ease=1
+runner_bean|Jackpot Queen of Hearts||bush_runner|4,5,6,7|7,8,9|habit=d;pot=1;ease=1
+runner_bean|Jackpot Solitaire||bush_runner|4,5,6,7|7,8,9|habit=d;pot=1;ease=1
+runner_bean|Jackpot Sweepstake||bush_runner|4,5,6,7|7,8,9|habit=d;pot=1;ease=1
+runner_bean|Lady Di||bush_runner|4,5,6,7|7,8,9|habit=d;ease=1
+runner_bean|Mergoles||pole_runner|4,5,6|7,8,9|habit=i
+runner_bean|Mountain Runner||pole_runner|4,5,6|7,8,9|habit=i
+runner_bean|Painted Lady||pole_runner|4,5,6|7,8,9|habit=i;prod=1
+runner_bean|Prijswinner||pole_runner|4,5,6|7,8,9|habit=i;time=early
+rye|Antoninski|||9,10,11|6,7|ease=1
+rye|Vergil|||4,5,6|8,9,10|ease=1
+rye|Waldstauden|||4,5,6,9,10|7,8,9|taste=sweet+aromatic;cold=1
+salsify|Duplex|||4,5|10,11|
+salsify|Meres|||4,5|9,10,11|res=mildew
+salsify|Verbeterde Reuzen Nietschieters|||4,5|10,11|
+sand_leek|Art|||||
+saskatoon|Krasnojarskaja|||||use=juice+jam;land=us;time=early;cold=1
+saskatoon|Martin|||||use=juice+jam;cold=1
+saskatoon|Northline|||||use=juice+jam;time=early;cold=1
+saskatoon|Rainbow Pillar|||||taste=aromatic+juicy;use=juice+jam;land=us;time=early;cold=1
+saskatoon|Smoky|||||use=juice+jam;year=1928;time=early;cold=1
+savory|Midget|||1,2,3,4,5,6,7,8,9,10,11,12||ease=1
+savoy_cabbage|Aubervilliers|||3,4,5|10,11,12|taste=sweet;ease=1
+savoy_cabbage|Barbosa|||3,4,5,6|7,8,9,10|col=dark green;f1=1;cold=1;ease=1
+savoy_cabbage|Bloemendaalse Gele|||3,4,5|9,10,11|col=golden yellow;taste=mild;cold=1
+savoy_cabbage|Cordesa|||3,4,5,6|9,10,11,12|col=green;f1=1
+savoy_cabbage|Darsa|||4,5,6,7|1,2,3,10,11,12|f1=1
+savoy_cabbage|Donkergroene Putjes|||3,4,5,6|7,8,9,10,11|ease=1
+savoy_cabbage|January King 3|||3,4,5|9,10,11|col=green+blue;ease=1
+savoy_cabbage|Vertus 2|||3,4,5,6|9,10|ease=1
+savoy_cabbage|Verza di Verona|||3,4,5,6|7,8,9,10|col=blue+red
+savoy_cabbage|Vroege Groene Spitse|||3,4,5,6|6,7,8|col=green;time=early;ease=1
+savoy_cabbage|Winterkoning 2|||4,5,6,7,8|10,11,12|col=dark green;ease=1
+scarlet_eggplant|African N'Goyo|||1,2,3,4|9,10,11,12|taste=mild
+scarlet_eggplant|African Sweet|||1,2,3,4,5|7,8,9,10|col=light green;taste=sweet+aromatic+mild;f1=1
+scarlet_eggplant|Striped Togo|Striped Toga||1,2,3,4,5|7,8,9,10|taste=bitter;keep=1
+scarlet_eggplant|Turkish Orange|||1,2,3,4|7,8,9,10|col=orange;land=tr
+scented_geranium|Attar of Roses|||||taste=sweet;use=dry;ease=1;scent=rose
+scented_geranium|Concolor Lace|||||taste=aromatic+nutty;ease=1;scent=hazelnut
+scented_geranium|Lady Plymouth|||||ease=1;scent=rose
+scented_geranium|Mosquitoschoker|||||taste=aromatic;ease=1
+scented_geranium|Orange Fizz|||||col=orange;ease=1;scent=apple
+scented_geranium|Sweet Mimosa|||||taste=sweet;ease=1;scent=carrot
+scented_geranium|Torento|||||scent=ginger
+sea_buckthorn|Hikul|||||use=deco;land=dk;sex=m
+sea_buckthorn|Leikora|||||use=juice+jam;ease=1;sex=f
+sea_buckthorn|Pollmix|||||use=juice+jam;sex=m
+sea_kale|Jacobs Blue|||||cold=1
+sea_kale|Lily White|||3,4,5,6|1,2,3|col=white;cold=1;ease=3
+shallot|Ardente|||||use=salad
+shallot|Conservor|||1,2,3,4|7,8,9|ease=1
+shallot|Golden Gourmet|||||col=golden yellow;taste=mild;keep=1;ease=1
+shallot|Grise Excellent|||||col=grey;use=freeze
+shallot|Griselle|||||col=grey;use=freeze
+shallot|Grisor|||||col=yellow;ease=1
+shallot|Hermine|||||col=white;taste=mild;land=fr;time=early;ease=1
+shallot|Jermor|||||ease=1
+shallot|Longor|||||ease=1
+shallot|Melkior|||||res=mildew;ease=1
+shallot|Mikor|||||taste=peppery
+shallot|Red Sun|||||col=red;ease=1
+shark_fin_squash|Courge de Siam|||3,4,5|9,10|use=deco
+shiso|Britton|||5,6,7|7,8,9,10|taste=peppery;use=salad;ease=1
+shiso|Dark Night|||5,6,7|6,7,8,9,10|taste=peppery+nutty;use=salad;ease=1
+shiso|Green Day|||5,6,7|6,7,8,9,10|col=green;taste=peppery;use=salad;ease=1
+shiso|Mixed|||5,6,7|6,7,8,9,10|taste=peppery;use=salad;ease=1
+snow_pea|Carouby de Maussane|||1,2,3,4,5,6|4,5,6,7,8|taste=aromatic;ease=1
+snow_pea|Golden Sweet|||1,2,3,4,5|6,7,8|col=golden yellow;taste=sweet;ease=1
+snow_pea|Lage Grijze Roodbloeiende|||1,2,3,4,5,6|4,5,6,7,8|use=deco;ease=1
+snow_pea|Lokförare Bergfälts Jätteärt|||1,2,3,4,5,6|6,7,8,9|len=15-20;taste=sweet;year=1940;ease=1
+snow_pea|Magnolia Blossom|||1,2,3,4,5|6,7,8|prod=1;ease=1
+snow_pea|Oregon Giant|||1,2,3,4,5,6|4,5,6,7,8|len=10-10;ease=1
+snow_pea|Oregon Sugar Pod|||1,2,3,4,5,6|4,5,6,7,8|ease=1
+snow_pea|Record|||1,2,3,4,5|5,6,7,8|time=early;prod=1;ease=1
+snow_pea|Shiraz|||1,2,3,4,5|6,7,8,9|use=salad+deco;ease=1
+snow_pea|Spring Blush|||1,2,3,4,5|5,6,7,8|ease=1
+snow_pea|Stam de Grace|||1,2,3,4,5,6|4,5,6,7,8|time=early;ease=1
+snow_pea|Sugar Dwarf Sweet Green|||1,2,3,4,5,6|4,5,6,7,8|col=green;taste=sweet;time=early;ease=1
+snow_pea|Zweedse Lage Vroege|||1,2,3,4,5,6|4,5,6,7,8|taste=sweet;pot=1;prod=1;ease=1
+sour_cherry|Carmine Jewel|||||use=salad+jam;year=1999;prod=1;cold=1
+spearmint|Crispata|||3,4,5,6,7||ease=1
+spearmint|Curly|||||ease=1
+spelt|Sammy|||4,5,9|8,9|ease=1
+spinach|Amsterdams Reuzenblad|||1,2,3,4,9,10,11|3,4,5,10,11,12|cold=1;ease=1
+spinach|Bazaroet|||3,4,5,6,7,8|6,7,8,9,10|ease=1
+spinach|Bloomsdale|||3,4,5,6,7,8|4,5,6,7,8,9,10,11|ease=1
+spinach|Colusa|||1,2,3,4,9,10,11|3,4,5,10,11,12|use=salad;res=mildew;f1=1;time=early;cold=1;ease=1
+spinach|Lorelay|||||col=dark green
+spinach|Melody|||3,4,5,6,7,8,9||use=salad;f1=1;cold=1;ease=1
+spinach|Merlo Nero|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|col=black;land=it;ease=1
+spinach|Nobel Giant|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|ease=1
+spinach|Red Kitten|||3,4,5,6,7|5,6,7,8,9|col=red;f1=1;ease=1
+spinach|Renegade|||2,3,4,5,9,10|4,5,6,10,11|use=salad;res=mildew;f1=1;ease=1
+spinach|Resistoflay Securo|||1,2,3,4,9,10,11|4,5,10,11,12|time=early;ease=1
+spinach|Vroeg Reuzenblad|||1,2,3,4,9,10,11|3,4,5,6,10,11,12|cold=1;ease=1
+spinach|Winterreuzen Viroflex|||||
+spring_onion|Purplette|||4,5,6,7|7,8,9|ease=1
+spring_onion|Rossa Lunga di Firenze|||3,4|6,7,8|col=red;taste=peppery+sweet;ease=1
+spring_onion|Vaugirard|||1,2,3,4,5,6,7,8,9||col=white;cold=1;ease=1
+spring_onion|White Lisbon|||4,5,6,7|7,8,9|col=white;ease=1
+spring_onion|White Lisbon-Winter Hardy|||4,5,6,7,8,9||col=white;taste=tangy;use=salad;cold=1;ease=1
+sprouting_broccoli|All Season Collection|||3,4,5,6|1,2,3,4,5,11,12|prod=1
+sprouting_broccoli|Burgundy|||2,3,4,5,6|1,8,9,10,11,12|f1=1;time=early
+sprouting_broccoli|Creamy Broccy|||3,4,5,6,7|6,7,8,9,10|taste=creamy;f1=1;ease=1
+sprouting_broccoli|Early Purple Sprouting|||10,11,12|2,3,4|col=purple
+sprouting_broccoli|Extra Early Rudolph|||4,5,6|1,2,3,4,11,12|prod=1
+sprouting_broccoli|Nine-Star Perennial|||5,6,7,8||cold=1
+sprouting_broccoli|Red Admiral|||5,6,8,9|9,10,11,12|col=red;use=salad;f1=1
+sprouting_broccoli|Red Fire|||3,4,5,6,7|1,2,3|col=red;f1=1;prod=1;cold=1;ease=3
+sprouting_broccoli|White Sprouting Burbank|||3,4,5,6|2,3,4|col=white;f1=1
+strawberry|Ananas||pine|||ease=1
+strawberry|Annelie||strawberry|||land=se
+strawberry|Anthonie||june|||taste=tangy+aromatic;ease=1
+strawberry|Armando||ever|||ease=1
+strawberry|Banana||strawberry|||col=red;taste=creamy;land=it;ease=1
+strawberry|Berneck 3||june|||taste=sweet+aromatic;land=ch;prod=1;ease=1
+strawberry|Berneck 4||june|||col=red;taste=aromatic;land=ch;time=late;ease=1
+strawberry|Bruno's traum||strawberry|||taste=aromatic;ease=1
+strawberry|Buissant des Amories||strawberry|||
+strawberry|Cambridge Favourite||strawberry|||col=red;taste=sweet+juicy;ease=1
+strawberry|Cupido||june|||taste=aromatic+sweet;time=early;ease=1
+strawberry|Darselect||june|||taste=sweet;land=fr;time=early;ease=1
+strawberry|Delizzimo||ever|1,2,3,4,5,6,7||f1=1;out=1
+strawberry|Deutsch Evern||june|||taste=aromatic;year=1902;time=early
+strawberry|Deutsche Gewürzererdbeere||strawberry|||taste=sweet+aromatic;year=1925;ease=1
+strawberry|Dresdner Dufterdbeere||strawberry|||ease=1
+strawberry|Dukat||june|||col=red;taste=sweet+aromatic;use=jam;year=1983;prod=1;ease=1
+strawberry|Elan||ever|1,2,3,4,5,6,7|6,7,8,9,10|col=red;f1=1;ease=3
+strawberry|Elianny||june|||year=1998;ease=1
+strawberry|Elsanta||june|||taste=aromatic+juicy;keep=1;prod=1;ease=1
+strawberry|Elvira||june|||taste=aromatic;time=early;prod=1;ease=1
+strawberry|Erdbeere Aus Dreistetten||june|||col=red;taste=aromatic;land=at;time=late;ease=1
+strawberry|Estavana||ever|1,2,3,4,5,6,7|6,7,8,9,10|f1=1;out=1;ease=1
+strawberry|Eves Delight||ever|||
+strawberry|Evie 2||ever|||taste=sweet+aromatic;prod=1;ease=1
+strawberry|Figaro||june|||year=2001;ease=1
+strawberry|Florian||strawberry|1,2,3,4,5,6,7|6,7,8,9|use=deco;f1=1
+strawberry|Florika||strawberry|||land=de;year=1986;ease=1
+strawberry|Framberry||strawberry|||taste=mild
+strawberry|Frau Mieze Schindler||june|||col=red;taste=mild;year=1919;ease=3
+strawberry|Gariguette||june|||col=red;taste=sweet+juicy;year=1930;time=early;ease=1
+strawberry|Généreuse des Combrailles||june|||g=26-26;taste=aromatic;land=fr;year=2004;ease=1
+strawberry|Georg Soltwedel||strawberry|||taste=sweet+aromatic;land=de;year=1941;time=early;ease=1
+strawberry|George's Pink||strawberry|||col=pink;ease=1
+strawberry|Gigantella Maxim||strawberry|||g=100-100
+strawberry|Hansa||strawberry|||col=black;taste=sweet;use=juice;year=1905;ease=1
+strawberry|Havelland||strawberry|||taste=aromatic;ease=1
+strawberry|Herzbergs Triumph||ever|||taste=sweet+tangy+aromatic;year=1949;ease=1
+strawberry|Honeoye||june|||col=dark red;taste=sweet+aromatic;year=1970;time=early;ease=1
+strawberry|Huxley||strawberry|||col=red;taste=sweet;land=us;year=1900;cold=1;ease=1
+strawberry|Induka||june|||taste=aromatic;time=late;out=1
+strawberry|Jive||june|||year=2012;ease=1
+strawberry|Jucunda||june|||taste=aromatic;use=jam;land=be;year=1852;ease=1
+strawberry|Kent||june|||col=red;taste=sweet;land=ca;year=1982;prod=1;ease=1
+strawberry|König Albert Von Sachsen||strawberry|||taste=aromatic;land=de;year=1878
+strawberry|Königin Louise||strawberry|||taste=sweet;land=de;year=1905;cold=1;ease=1
+strawberry|Korbinskaya Rannyaya||june|||taste=sweet+aromatic;time=early;ease=1
+strawberry|Korona||june|||taste=sweet+aromatic+juicy;year=1978;prod=1;ease=1
+strawberry|Lambada||june|||taste=aromatic;year=1982;time=early;ease=1
+strawberry|Liebliche Von Frau Ladikova||strawberry|||taste=sweet+juicy;ease=1
+strawberry|Limalexia||june|||year=2019;time=early;ease=1
+strawberry|Loran||strawberry|1,2,3,4,5,6,7|6,7,8,9|taste=aromatic;f1=1;ease=1
+strawberry|Louis Gauthier||strawberry|||taste=sweet+juicy;year=1896;ease=1
+strawberry|Mara des Bois||ever|||taste=aromatic;year=1992;ease=1
+strawberry|Marie France||strawberry|||taste=aromatic;land=fr;year=1955;ease=1
+strawberry|Mr. Mes||june|||taste=sweet+aromatic;ease=1
+strawberry|Mrak||strawberry|||taste=sweet+aromatic+juicy;ease=1
+strawberry|Oberschlesien||strawberry|||col=red;taste=aromatic;year=1919;prod=1;ease=1
+strawberry|Ostara||ever|||taste=juicy;ease=1
+strawberry|Panther||strawberry|||taste=sweet+aromatic;land=de;year=1914;ease=1
+strawberry|Pizunda||june|||taste=aromatic;time=late;ease=1
+strawberry|Polka||june|||use=jam;ease=1
+strawberry|Prook||strawberry|||taste=aromatic;land=de
+strawberry|Red Gauntlet||ever|||col=red;taste=sweet+aromatic;ease=1
+strawberry|Riesenerdbeere||strawberry|||time=early;ease=1
+strawberry|Roman||ever|1,2,3,4,5,6,7|6,7,8,9|taste=aromatic;f1=1
+strawberry|Royal Sovereign||june|||taste=aromatic;land=gb;year=1892;time=early
+strawberry|Ruby Ann||strawberry|1,2,3,4,5,6,7|6,7,8,9|taste=sweet;f1=1
+strawberry|Rumänische Riesenerdbeere||strawberry|||land=ro;pot=1
+strawberry|Rumba||june|||taste=sweet;time=early;ease=1
+strawberry|Saint-Lambert||june|||taste=sweet+aromatic+juicy;year=1852;time=early;ease=1
+strawberry|Sarian||strawberry|1,2,3,4,5,6,7|6,7,8,9|taste=sweet;f1=1;prod=1
+strawberry|Schwarzer Peter||strawberry|||col=black;taste=aromatic;ease=3
+strawberry|Senga Sengana||june|||taste=aromatic;use=jam;land=de;time=early;ease=1
+strawberry|Simida||june|||taste=aromatic;land=de;time=late
+strawberry|Sonata||june|||taste=sweet+juicy;pot=1;cold=1;ease=1
+strawberry|Soraya||ever|1,2,3,4,5,6,7|6,7,8,9,10,11,12|f1=1;ease=1
+strawberry|Souvenir de Charles Machiroux||strawberry|||taste=sweet+aromatic;year=1942;prod=1;ease=1
+strawberry|Summer Breeze Rose||strawberry|1,2,3,4,5,6,7|6,7,8,9|col=pink;taste=sweet;f1=1
+strawberry|Summer Breeze Snow||strawberry|1,2,3,4,5,6,7|6,7,8,9|taste=sweet;f1=1
+strawberry|Sweet Eve||ever|||taste=sweet;year=2008;ease=1
+strawberry|Tago||june|||col=red;taste=aromatic;time=late;ease=1
+strawberry|Talisman||ever|||col=red
+strawberry|Tenira||june|||taste=aromatic+juicy;ease=1
+strawberry|Toscana||strawberry|1,2,3,4,5,6,7|6,7,8,9|f1=1
+strawberry|Tschechische Riesenerdbeere Gigantus||strawberry|||taste=juicy
+strawberry|Vicomtesse Héricart de Thury||june|||ease=1
+strawberry|Vier Jaargetijden||june|||taste=sweet+tangy;ease=1
+strawberry|Vima Xima||june|||col=dark red;time=late;prod=1;ease=1
+strawberry|Wädenswill 6||strawberry|||col=dark red;taste=sweet+aromatic;land=ch
+strawberry|Weisse Ananas||pine|||col=white;taste=sweet+aromatic;cold=1;ease=1
+strawberry|White Carolina||pine|||col=white;taste=sweet
+strawberry|White Temptation||pine|||col=white;taste=sweet+aromatic;time=early
+strawberry|Wunder Von Köthen||strawberry|||use=jam;year=1870
+strawberry|Wunder Von Peenemünde||strawberry|||taste=sweet+aromatic
+strawberry|Zemklunika Kupchikha||strawberry|||taste=sweet+aromatic;year=1980
+sugar_beet|Sweet & Big|||4,5|8,9,10|
+sugar_snap|Delikett|||2,3,4,5|5,6,7,8|taste=sweet;ease=1
+sugar_snap|Nairobi|||2,3,4,5|5,6,7|taste=sweet;use=salad;res=mildew;time=early;ease=1
+sugar_snap|Opal Creek|||3,4,5|6,7,8|taste=sweet+tangy;use=salad;ease=1
+sugar_snap|Royal Snap|||2,3,4,5|6,7,8|len=5-6;ease=1
+sugar_snap|Snak Hero|||2,3,4,5|5,6,7|taste=sweet;use=salad;prod=1;ease=1
+sugar_snap|Sugar Snap|||3,4,5|6,7,8|prod=1;ease=1
+sugar_snap|Super Sugar Snap|||3,4,5|6,7,8|res=mildew;prod=1;ease=1
+sugarloaf|Ball Winter White|||6,7,8,9|1,2,10,11,12|col=white
+sugarloaf|Biondissima di Trieste|||4,5,6,7,8|5,6,7,8,9|use=salad;ease=1
+sugarloaf|Grumolo Rosso|||3,4,5,6,7,8|1,2,9,10,11,12|col=red;use=mash
+sugarloaf|Grumolo Verde|||3,4,5,6,7,8|1,2,9,10,11,12|col=green;taste=bitter;use=mash;ease=1
+sugarloaf|Pan di Zucchero|||6,7,8|9,10,11|use=salad;ease=1
+sugarloaf|Sauvage Blonde Améliorée|||3,4,5,6,7,8|9,10,11,12|use=mash
+sugarloaf|Spadona Da Taglio|||4,5,6,7,8,9||taste=peppery;use=salad+mash;cold=1;ease=1
+sunflower|Peredovick|||5,6|9,10|ease=1
+swede|Best of All|||4,5,6|10,11,12|ease=1
+swede|Friese Gele|||4,5,6|10,11,12|
+sweet_cherry|Stella Patio|||||taste=sweet+juicy;use=jam;pot=1;prod=1;cold=1
+sweet_cherry|Sunburst Patio|||||taste=sweet+juicy;land=ca;pot=1;prod=1;cold=1
+sweet_chestnut|Glabra|||||use=freeze
+sweet_corn|Bloody Butcher|||5,6|8,9|col=red;taste=sweet;use=deco
+sweet_corn|Bronze Orange|||5,6|8,9|col=orange;taste=sweet;year=1987
+sweet_corn|Double Red|||5,6|8,9|col=purple-red;taste=sweet;use=grill+dry
+sweet_corn|Double Standard|||5,6|8,9|col=yellow+white;taste=sweet;time=early
+sweet_corn|Early Extra Sweet|||5,6|7,8,9|col=golden yellow;taste=sweet;f1=1;prod=1;ease=1
+sweet_corn|Golden Bantam|||5,6|8,9|col=golden yellow;year=1902
+sweet_corn|Jade Green|||5,6|7,8,9|col=green;use=deco;time=early;pot=1
+sweet_corn|Luther Hill|||5,6|8,9|taste=sweet;year=1902
+sweet_corn|Minipop||mini|4,5,6|7,8,9|len=13-13;use=salad;f1=1;time=early;ease=1
+sweet_corn|Purple Sweet|||5,6|8,9|len=17-19;taste=sweet;f1=1
+sweet_corn|Rainbow Inca|||5,6|8,9,10|use=dry+deco
+sweet_corn|Silver Thunder|||5,6|8,9|col=cream;taste=sweet;f1=1
+sweet_corn|Zoete Jan|||4,5,6|7,8,9|taste=sweet
+sweet_potato|Beauregard Improved|||||out=1
+sweet_potato|Belle|||||taste=sweet+nutty+creamy
+sweet_potato|Bonita|||||col=white;prod=1
+sweet_potato|Burgundy|||||
+sweet_potato|Carolina Ruby|||||col=orange;use=fry;keep=1;out=1
+sweet_potato|Erato White|||||col=white;prod=1
+sweet_potato|Garnet|||||
+sweet_potato|Georgia Jet|||||gh=1
+sweet_potato|Golden Eye|||||col=golden yellow;taste=nutty;use=fry;land=be;prod=1
+sweet_potato|Hektor|||||taste=sweet;prod=1
+sweet_potato|Indosweet|||||
+sweet_potato|Marjoke|||||ease=1
+sweet_potato|Murasaki|||||col=cream
+sweet_potato|Okinawan Purple|||||col=purple
+sweet_potato|Orleans|||||taste=nutty;prod=1
+sweet_potato|Purple 2|||||col=purple;taste=sweet;prod=1
+sweet_potato|Radiosa|||||prod=1;out=1
+sweet_potato|S17-001|||||out=1
+sweet_potato|S17-003|||||land=be;prod=1
+sweet_potato|Seppe|||||prod=1;out=1
+sweet_potato|Taining 65|Tainung 65||||out=1
+sweet_potato|Witte van De Ecohoeve|||||out=1
+swiss_chard|Bright Lights|||4,5,6,7|6,7,8,9|ease=1
+swiss_chard|Bright Yellow|||4,5,6|6,7,8,9|col=yellow;ease=1
+swiss_chard|Gewone Groene|||4,5,6,7|6,7,8,9|use=salad;ease=1
+swiss_chard|Lucullus|Lukullus||4,5,6,7|6,7,8,9|col=golden yellow;ease=1
+swiss_chard|Orange Glory|||4,5,6,7|6,7,8,9,10|col=orange;use=salad;ease=1
+swiss_chard|PepperMint|||4,5,6|6,7,8,9|use=salad;ease=1
+swiss_chard|Perpetual Spinach|||4,5,6,7|6,7,8,9,10|ease=1
+swiss_chard|Pink Passion|||4,5,6,7|6,7,8,9,10|col=pink;ease=1
+swiss_chard|Rhubarb Chard|||4,5,6,7|6,7,8,9,10|col=red;ease=1
+swiss_chard|Virgo|||4,5,6,7|6,7,8,9|col=dark green;prod=1;ease=1
+tabasco_pepper|Aji Charapita|||1,2,3,4|7,8,9,10,11|col=yellow;shu=30000-100000;taste=citrus
+tabasco_pepper|Aji Charapita Peach|||1,2,3,4|7,8,9,10,11|col=salmon;shu=100000-350000;taste=citrus
+tabasco_pepper|Aji Picante de Eusebio|||1,2,3,4|7,8,9,10,11|shu=10000-10000;taste=fruity+aromatic
+tabasco_pepper|Bahian Sauce|||1,2,3,4|7,8,9,10,11|shu=60000-100000
+tabasco_pepper|Bolivian Rainbow|||1,2,3,4|8,9,10,11|col=red;shu=10000-30000
+tabasco_pepper|Cabai|||1,2,3,4|7,8,9,10,11|col=red;shu=60000-60000;taste=aromatic
+tabasco_pepper|Gusto Green|||1,2,3,4|6,7,8,9,10|shu=39000-39000;taste=fruity+aromatic;f1=1;time=early
+tabasco_pepper|Hot Demon Red|||1,2,3,4|7,8,9,10|col=red;shu=170000-170000
+tabasco_pepper|Italiano Adorno|||1,2,3,4|8,9,10,11|shu=20000-20000
+tabasco_pepper|Picante A Mazzetti|||1,2,3,4|7,8,9,10,11|col=red;len=2-2;use=dry;land=it;prod=1
+tabasco_pepper|Pikito|||1,2,3,4|6,7,8,9,10|col=red;shu=20000-20000;taste=fruity+aromatic;time=early
+tabasco_pepper|Rawit|||1,2,3,4|7,8,9,10,11|len=5-5
+tabasco_pepper|Süs Akagi Bakan|||1,2,3,4,5|7,8,9,10,11|
+tabasco_pepper|Tabasco Red|||1,2,3,4,5|7,8,9,10,11|col=red;heat=2;taste=sweet+aromatic;use=sauce;prod=1
+tabasco_pepper|Tabasco Short Yellow|||1,2,3,4|7,8,9,10|col=orange-yellow;pot=1
+tabasco_pepper|Zimbabwe Black Variegata|||1,2,3,4|7,8,9,10,11|col=black;len=2.5-2.5;heat=3;taste=fruity
+tamarillo|Red|||3|9,10,11|col=red;taste=aromatic;use=salad
+tamarillo|Wild Mixture|||3|9,10,11|taste=aromatic;use=salad;ease=1
+tamarillo|Yellow|||3|9,10,11|col=yellow;taste=aromatic;use=salad
+taro|Black Magic|||||col=black
+taro|Green Leaved|||||col=green
+taro|Pharao's Mask|||||
+tepary_bean|Black Mitla|||4,5,6|7,8,9|col=black;ease=1
+thai_basil|Queenette|||3,4,5,6,7|6,7,8,9,10|taste=aromatic+citrus;land=th;ease=1
+thyme|Duitse Winter|||5,6,7|7,8,9,10|ease=1
+thyme|Summer|||5,6,7|7,8,9,10|ease=1
+thyme|Winter|||5,6,7|7,8,9,10|ease=1
+tomatillo|Amarylla|||3,4,5|9,10,11|taste=sweet;use=salad;land=pl;ease=1
+tomatillo|Apfelgeschmack|||3,4,5|9,10,11|col=green;g=80-80;use=salad;prod=1;ease=1
+tomatillo|Diinii|||3,4,5|9,10,11|ease=1
+tomatillo|Grosse Gelbe Suesse|||3,4,5|9,10,11|col=yellow;g=50-50;taste=tangy+fruity;prod=1;ease=1
+tomatillo|Lady Ayreen|||3,4,5|9,10,11|dia=5-5;taste=citrus;use=sauce+grill;prod=1;ease=1
+tomatillo|Manzano|||3,4,5|9,10,11|col=yellow;taste=sweet+aromatic;ease=1
+tomatillo|Mexican Musk|||3,4,5|9,10,11|taste=sweet;use=salad;prod=1;ease=1
+tomatillo|Mramorrii|||3,4,5|9,10,11|g=20-20;taste=fruity+mild+juicy;use=salad;pot=1;ease=1
+tomatillo|Purple Coban|||3,4,5|9,10,11|col=purple;ease=1
+tomatillo|Purple de Milpa|||3,5|9,10,11|col=purple;land=mx;ease=1
+tomatillo|Queen of Malinalco|||3,4,5|9,10,11|col=yellow;use=sauce+grill;land=mx;ease=1
+tomatillo|Toma Verde|||3,4,5|9,10,11|col=green;dia=5-5;taste=citrus;use=sauce+grill;prod=1;ease=1
+tomato|0-33||beef|3,4,5|6,7,8,9|taste=sweet+aromatic;habit=d;time=early;prod=1;out=1
+tomato|1884 Strawberry Wedge||beef|3,4,5|7,8,9,10|g=200-400;habit=i
+tomato|42 Days||small|3,4,5|6,7,8,9|g=30-30;taste=sweet;habit=d;ease=1
+tomato|ABC Potato-Leaf||cherry|3,4,5|7,8,9,10,11|col=red;taste=sweet;habit=d;pot=1
+tomato|Absinthe||beef|3,4,5|7,8,9|g=300-350;taste=creamy;habit=i
+tomato|Accordeon Bicolor||beef|3,4,5|7,8,9,10|g=400-500;habit=i
+tomato|Ace 55 VF||round|3,4,5|7,8,9|g=350-350;land=nl;habit=d;keep=1
+tomato|Adelaide Festival||beef|3,4,5|7,8,9|g=180-300;taste=juicy;habit=d;time=early
+tomato|Alaska||small|3,4,5|7,8,9|g=50-50;habit=d;prod=1
+tomato|Alesha Popovich||beef|3,4,5|7,8,9,10|taste=aromatic;habit=i
+tomato|Almond Bliss||baby_plum|3,4,5|6,7,8,9,10,11|col=golden yellow;g=30-30;use=salad;habit=i;f1=1;prod=1;gh=1
+tomato|Amazing Grace||beef|3,4,5|7,8,9,10|taste=sweet+fruity+juicy;habit=i
+tomato|Amber|Amber Coloured|round|3,4,5|6,7,8,9|col=yellow;taste=juicy;habit=d;time=early;ease=1
+tomato|Ananas||beef|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i
+tomato|Ananas Blue||round|3,4,5|7,8,9,10|taste=sweet+fruity+mild;habit=i;prod=1;gh=1
+tomato|Angora Super Sweet||small|3,4,5|7,8,9,10|taste=sweet+aromatic+juicy;habit=d;prod=1
+tomato|Antho Striped Dwarf||round|3,4,5|7,8,9|g=80-150;taste=sweet+juicy;habit=d
+tomato|Antho Weiss||cherry|3,4,5|7,8,9,10|col=blue;habit=i
+tomato|Appleberry Orange||baby_plum|3,4,5|7,8,9,10|col=orange;g=20-20;taste=sweet+tangy;use=stuff;res=blight;land=kr;habit=d;f1=1
+tomato|Appleberry Red||baby_plum|3,4,5|7,8,9,10|col=red;g=20-20;taste=sweet+tangy;use=stuff;res=blight;land=kr;habit=d;f1=1
+tomato|Appleberry Yellow||baby_plum|3,4,5|7,8,9,10|col=yellow;g=20-20;taste=sweet+tangy;use=stuff;res=blight;land=kr;habit=d;f1=1
+tomato|Aunt Ginny's Purple||beef|3,4,5|7,8,9|taste=sweet;habit=i;prod=1
+tomato|Aunt Ruby's German Green||beef|3,4,5|7,8,9|col=green+yellow;g=400-500;taste=sweet+spicy;habit=i
+tomato|Auntie Madge||baby_plum|3,4,5|7,8,9,10|taste=sweet;habit=i
+tomato|Aurantiacum||wild_tomato|3,4,5|7,8,9,10|col=yellow;dia=2-2;res=blight;habit=i
+tomato|Auriga||round|3,4,5|7,8,9,10,11|taste=aromatic+peppery;habit=d;keep=1;ease=1
+tomato|Aurora||round|3,4,5|7,8,9|g=100-200;taste=aromatic;habit=d;time=early;ease=1
+tomato|Azoychka||beef|3,4,5|7,8,9,10|g=180-250;taste=sweet+aromatic+citrus;habit=i
+tomato|Bali||beef|3,4,5|7,8,9,10|taste=sweet+aromatic+peppery;habit=i
+tomato|Balkonstar||round|3,4,5|7,8,9|habit=d;pot=1;ease=1
+tomato|Banana Legs||round|3,4,5|7,8,9,10|col=yellow;len=7-9;use=sauce;habit=i;prod=1
+tomato|Barry's Crazy Cherry||cherry|3,4,5|7,8,9,10|col=orange;g=10-12;habit=i;prod=1
+tomato|Basinga||beef|3,4,5|7,8,9,10|taste=sweet+mild;habit=i
+tomato|Beauty King||beef|3,4,5|7,8,9,10|col=red+golden yellow;g=400-500;taste=sweet+fruity;habit=i
+tomato|Beefsteak of Marsha's Starfighter||beef|3,4,5|7,8,9|g=200-300;taste=fruity+aromatic;habit=i
+tomato|Behemoth King||beef|3,4,5|7,8,9,10|col=red;g=1500-1500;use=stuff;habit=i
+tomato|Belle Du College||beef|3,4,5|7,8,9,10|g=150-300;taste=spicy;habit=i
+tomato|Belly Red||beef|3,4,5|7,8,9,10|col=red;taste=sweet+aromatic;habit=i
+tomato|Besser||cherry|3,4,5|7,8,9,10|taste=sweet;habit=i
+tomato|Big Daddy||beef|3,4,5|7,8,9,10|taste=sweet;habit=i;f1=1;out=1
+tomato|Big Dwarf|New Big Dwarf|beef|3,4,5|7,8,9|g=400-400;habit=d;time=early;ease=1
+tomato|Big Mama||plum|3,4,5|7,8,9,10|g=150-150;use=sauce+soup+salad;habit=i;f1=1;prod=1
+tomato|Big Pink||beef|3,4,5|7,8,9|col=pink;g=250-250;use=salad;habit=i;f1=1
+tomato|Big Rainbow||beef|3,4,5|7,8,9|g=300-500;taste=sweet+fruity;habit=i;out=1
+tomato|Big Yellow Zebra||beef|3,4,5|7,8,9|col=yellow;g=200-300;habit=i;out=1
+tomato|Big Zebra||beef|3,4,5|7,8,9,10|g=250-300;taste=sweet+mild;habit=i
+tomato|Black||beef|3,4,5|7,8,9|col=black;habit=i;gh=1
+tomato|Black Aisberg||beef|3,4,5|7,8,9|col=black;g=150-350;habit=i
+tomato|Black Cherry||cherry|3,4,5|7,8,9,10|col=black;taste=sweet;habit=i
+tomato|Black Ethiopian||round|3,4,5|7,8,9,10|g=250-250;land=ua;habit=i
+tomato|Black From Tula||beef|3,4,5|7,8,9|col=black;taste=sweet+aromatic;habit=i
+tomato|Black Pear||round|3,4,5|7,8,9|g=80-150;taste=sweet;use=deco;habit=i
+tomato|Black Prince||round|3,4,5|7,8,9|land=ru;habit=i
+tomato|Black Seaman||beef|3,4,5|7,8,9|col=black;g=300-500;habit=i;time=early
+tomato|Black Zebra||round|3,4,5|7,8,9|col=black;taste=sweet+juicy;habit=i
+tomato|Bloody Butcher||round|3,4,5|7,8,9,10|g=100-100;taste=sweet+aromatic;habit=i;time=early
+tomato|Blue Berries||cherry|3,4,5|7,8,9,10|taste=juicy;habit=i
+tomato|Blue Fruit||beef|3,4,5|7,8,9,10|col=red;g=250-300;dia=5-7;habit=i
+tomato|Blue Green||round|3,4,5|7,8,9,10|dia=7-8;habit=i;prod=1
+tomato|Blue Pitts||cherry|3,4,5|7,8,9,10|col=red;res=blight;habit=i;keep=1
+tomato|Blue Streak||round|3,4,5|7,8,9|col=blue;g=60-150;habit=i
+tomato|Blush Tiger||baby_plum|3,4,5|7,8,9,10|col=yellow+red;taste=sweet;habit=i
+tomato|Bombonera||cherry|3,4,5|7,8,9,10|col=brown;g=40-50;taste=sweet+aromatic;habit=i;f1=1
+tomato|Boomer Baby||cherry|3,4,5|7,8,9,10|taste=sweet;habit=d;f1=1
+tomato|Borsalina||beef|3,4,5|7,8,9,10|land=it;habit=i;f1=1
+tomato|Bosque Bleu||round|3,4,5|7,8,9|col=blue;g=50-90;taste=sweet;habit=i
+tomato|Bountiful||beef|3,4,5|7,8,9,10|g=250-250;habit=i;f1=1;gh=1
+tomato|Boyarsky|Boyarski|beef|3,4,5|7,8,9|g=700-700;land=ru;habit=i
+tomato|Brad's Atomic Grape||plum|3,4,5|7,8,9|taste=sweet;habit=i;prod=1
+tomato|Brandy Boy||beef|3,4,5|7,8,9|taste=sweet+aromatic;habit=i;f1=1
+tomato|Brandywine Black||beef|3,4,5|7,8,9|col=black;taste=sweet;habit=i
+tomato|Brandywine Prudens Purple||beef|3,4,5|7,8,9|col=purple;g=300-500;taste=sweet+aromatic+juicy;habit=i;time=early
+tomato|Brandywine Yellow||beef|3,4,5|7,8,9|col=yellow;g=350-450;habit=i;year=1885
+tomato|Brazilian Beauty||beef|3,4,5|7,8,9,10|g=300-300;habit=i
+tomato|Brown Dansk Export||round|3,4,5|6,7,8,9|g=40-50;habit=d;time=early
+tomato|Brown Derby Mix||stuffing|3,4,5|7,8,9,10|col=red-brown;use=stuff;habit=i
+tomato|Brown Egg Cherry||baby_plum|3,4,5|7,8,9,10|g=30-50;habit=i
+tomato|Bumble Bee Pink||cherry|3,4,5|7,8,9,10|col=pink;g=20-25;taste=sweet;habit=i
+tomato|Bumble Bee Purple||cherry|3,4,5|7,8,9,10|col=purple;g=20-25;taste=sweet;habit=i
+tomato|Burpees Long Keeper||round|3,4,5|7,8,9,10,11,12|habit=i;year=1979
+tomato|Bursztyn||round|3,4,5|7,8,9|col=yellow;g=50-100;taste=sweet+aromatic;habit=i
+tomato|Bushy Chabarowski||small|3,4,5|7,8,9,10|col=red;taste=sweet+aromatic+juicy;habit=d;prod=1
+tomato|Bychij Lob|Bicij Lob|beef|3,4,5|7,8,9,10|land=ru;habit=i;time=early
+tomato|Canabec Super||round|3,4,5|7,8,9|g=150-170;dia=7-7;taste=sweet+aromatic;use=fry;habit=d;year=1975;pot=1
+tomato|Carabetta||small|3,4,5|7,8,9,10|col=orange;g=30-50;taste=sweet;use=freeze;habit=i;prod=1
+tomato|Cardinal Mazarini|Mazarini|beef|3,4,5|7,8,9,10|col=red;g=300-600;taste=sweet+aromatic;land=ru;habit=i;gh=1
+tomato|Carnica||plum|3,4,5|7,8,9,10|len=5-8;use=sauce+dry;habit=i
+tomato|Caspian Pink||beef|3,4,5|7,8,9|col=pink;g=400-500;taste=sweet+aromatic;land=ru;habit=i;cold=1
+tomato|Cerise Gelb||cherry|3,4,5|7,8,9,10|col=yellow;taste=sweet+aromatic+juicy;res=blight;habit=i
+tomato|Cerise Jaune Abel||cherry|3,4,5|7,8,9,10|col=yellow;g=5-15;taste=sweet+juicy;habit=i
+tomato|Chadwick's Cherry||cherry|3,4,5|7,8,9,10|g=25-25;taste=sweet+juicy;habit=i
+tomato|Cherokee Chocolate||beef|3,4,5|7,8,9|col=brown;taste=sweet;habit=i
+tomato|Cherokee Green Pear||round|3,4,5|7,8,9|taste=sweet+juicy;habit=i;prod=1
+tomato|Cherokee Purple||beef|3,4,5|7,8,9,10|col=purple;habit=i
+tomato|Cherokee Tiger Red Large||beef|3,4,5|7,8,9,10|col=red;g=120-300;habit=d
+tomato|Cherry Baby||cherry|3,4,5|7,8,9,10|g=20-20;habit=i;f1=1;prod=1
+tomato|Cherry Falls||cherry|3,4,5|7,8,9,10|g=15-20;use=juice;habit=d
+tomato|Cherry Ghost||round|3,4,5|7,8,9,10|g=100-100;dia=4-4;taste=sweet+juicy+creamy;habit=i;prod=1;out=1
+tomato|Cherry Party||cherry|3,4,5|7,8,9,10|land=be;habit=d;out=1
+tomato|Clear Pink Early||round|3,4,5|7,8,9|g=90-180;taste=sweet;use=juice;habit=d;time=early;ease=1
+tomato|Coastal Pride Orange||round|3,4,5|7,8,9|col=orange;taste=sweet;use=salad;habit=d;prod=1;out=1;ease=1
+tomato|Coeur de Boeuf Bicolor||beef|3,4,5|7,8,9,10|g=150-300;taste=sweet+aromatic;habit=i
+tomato|Coeur de Boeuf Blanc||beef|3,4,5|7,8,9|taste=sweet+fruity+aromatic;habit=i
+tomato|Columbianum Wildform||cherry|3,4,5|7,8,9,10|taste=sweet;habit=i;prod=1
+tomato|Comasagua|Comasaqua|round|3,4,5|7,8,9,10|habit=i;prod=1
+tomato|Cookie Select||baby_plum|3,4,5|6,7,8,9|g=15-25;taste=sweet+aromatic;use=juice;habit=i
+tomato|Costoluto Fiorentino||beef|3,4,5|7,8,9|g=150-150;taste=juicy;land=it;habit=d
+tomato|Costoluto Genovese||beef|3,4,5|7,8,9|g=150-150;taste=juicy;land=it;habit=d
+tomato|Crastibi||round|3,4,5|7,8,9,10|land=be;habit=i;prod=1
+tomato|Cream Sausage||plum|3,4,5|7,8,9,10|col=cream;taste=mild;use=sauce;habit=i
+tomato|Crushed Heart||beef|3,4,5|7,8,9|g=100-300;taste=sweet+aromatic;habit=i
+tomato|Cuban Yellow Grape||baby_plum|3,4,5|7,8,9,10|col=yellow;taste=sweet;habit=i
+tomato|Dana's Dusky Rose||beef|3,4,5|7,8,9|col=pink;habit=i
+tomato|Dansk Export||round|3,4,5|7,8,9|taste=sweet+juicy;habit=i;time=early
+tomato|Datterini||baby_plum|3,4,5|7,8,9,10|taste=sweet+tangy+aromatic;habit=i;out=1
+tomato|De Barrao||plum|3,4,5|7,8,9,10|col=red;res=blight;habit=i;prod=1
+tomato|Delicious||beef|3,4,5|7,8,9|g=500-1000;habit=i
+tomato|Des Andes||round|3,4,5|7,8,9,10|col=red;g=80-150;len=10-15;dia=4-5;habit=i
+tomato|Dinnye||round|3,4,5|7,8,9|taste=sweet+juicy;land=hu;habit=i
+tomato|Diplom||round|3,4,5|7,8,9|col=red;habit=i
+tomato|Dolka Dalnevostochnaja||round|3,4,5|7,8,9|col=red;land=ru;habit=i;prod=1
+tomato|Dorada||small|3,4,5|7,8,9,10|col=yellow;g=25-40;taste=sweet+mild;res=blight;habit=i
+tomato|Druzba||beef|3,4,5|7,8,9|g=150-500;habit=i
+tomato|Durmitor||small|3,4,5|7,8,9,10|col=red;g=15-50;habit=i;out=1
+tomato|Dusk Orange Muscat||cherry|3,4,5|7,8,9,10|col=orange;taste=sweet+fruity;habit=i;prod=1
+tomato|Dutch Oldie||beef|3,4,5|7,8,9|g=150-250;taste=sweet+aromatic;land=nl;habit=i;prod=1
+tomato|Dwarf Canadian||beef|3,4,5|7,8,9|taste=sweet+tangy+juicy;habit=d
+tomato|Early Chatham||round|3,4,5|7,8,9|dia=5-5;taste=sweet;habit=i;year=1940;time=early
+tomato|Early Yellow Striped||round|3,4,5|7,8,9|col=yellow;use=stuff;habit=i;prod=1
+tomato|Egg Yolk||round|3,4,5|7,8,9|col=yellow;taste=fruity;habit=i
+tomato|Emerald Apple||beef|3,4,5|7,8,9|g=100-300;habit=i
+tomato|Erika d'Australie||beef|3,4,5|7,8,9|g=250-450;taste=sweet;habit=i
+tomato|Evan's Purple Pear||round|3,4,5|7,8,9,10|col=purple;g=75-75;habit=i
+tomato|Fantome Du Laos||beef|3,4,5|7,8,9,10|g=150-250;habit=i;prod=1;gh=1
+tomato|First Mate||beef|3,4,5|7,8,9|g=200-350;taste=sweet+fruity;habit=i
+tomato|Flammé||round|3,4,5|7,8,9|col=orange+yellow;dia=4-4;habit=i
+tomato|Forma di Pera||beef|3,4,5|7,8,9|g=500-500;land=it;habit=i
+tomato|Fuzzy Wuzzy||cherry|3,4,5|7,8,9,10|taste=sweet+mild;habit=d;pot=1;ease=1
+tomato|Garden Peach||round|3,4,5|7,8,9|taste=sweet+juicy;habit=i
+tomato|Garden Pearl||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;habit=d
+tomato|Gardenberry||baby_plum|3,4,5|7,8,9,10|col=red;taste=sweet+juicy;use=salad+deco;habit=i;f1=1
+tomato|Gardener's Delight||small|3,4,5|7,8,9|habit=i;prod=1
+tomato|Géante d||beef|3,4,5|7,8,9|col=red;g=300-1200;land=ru;habit=i
+tomato|Gelbe Dattelweintomate||cherry|3,4,5|7,8,9,10|col=yellow;taste=sweet+aromatic+mild;land=de;habit=i
+tomato|Gele Tros||small|3,4,5|7,8,9,10|taste=sweet;habit=i
+tomato|Giallo de Thun||small|3,4,5|7,8,9,10|col=yellow;taste=mild;land=ch;habit=d
+tomato|Giant Fiolet||beef|3,4,5|7,8,9,10|habit=i
+tomato|Gigante Pomodoro XXL||beef|3,4,5|7,8,9|land=it;habit=i
+tomato|Gigantomo||beef|3,4,5|7,8,9,10|g=500-1500;dia=25-25;habit=i;f1=1
+tomato|Giraffe||round|3,4,5|7,8,9,10,11|col=yellow;g=50-100;land=ru;habit=i;keep=1
+tomato|Gold Dust||round|3,4,5|7,8,9|col=orange-yellow;g=90-180;taste=sweet+juicy;habit=d;out=1
+tomato|Gold Rush||cherry|3,4,5|7,8,9,10|col=yellow;dia=1-1;taste=sweet;habit=d;ease=1
+tomato|Golden Current||wild_tomato|3,4,5|7,8,9,10|col=yellow;g=6-6;dia=2-2;habit=i;time=early
+tomato|Golden Dwarf Champion||round|3,4,5|7,8,9,10|col=golden yellow;g=60-140;taste=citrus;habit=d;year=1898
+tomato|Golden Grape||baby_plum|3,4,5|7,8,9,10|col=yellow;g=12-12;taste=sweet+aromatic;habit=i;out=1
+tomato|Golden Mikado||beef|3,4,5|7,8,9,10|col=golden yellow;g=220-400;taste=sweet+mild;habit=i
+tomato|Golden Queen||round|3,4,5|7,8,9|col=golden yellow;habit=d
+tomato|Golden Rave||plum|||col=golden yellow;g=50-50;taste=sweet;habit=i;time=early;prod=1
+tomato|Golden Sunrise||round|3,4,5|7,8,9|col=golden yellow;g=70-90;taste=sweet+fruity;habit=i;prod=1
+tomato|Goldita||cherry|3,4,5|7,8,9,10|col=orange;g=9-9;taste=sweet+tangy+aromatic;habit=i;time=early
+tomato|Goldmarie||cherry|3,4,5|7,8,9,10|g=20-20;taste=sweet+juicy;res=blight;habit=i
+tomato|Goldnuss||round|3,4,5|7,8,9|g=60-100;habit=i
+tomato|Grandpa Cox||beef|3,4,5|7,8,9|g=150-300;taste=sweet+aromatic+mild;res=blight;habit=d;year=1995;time=early;prod=1;ease=1
+tomato|Great White||beef|3,4,5|7,8,9|col=white;g=500-500;taste=fruity+juicy+creamy;habit=i
+tomato|Green Copia||beef|3,4,5|7,8,9|col=green;g=400-400;habit=i
+tomato|Green Envy||baby_plum|3,4,5|7,8,9,10|col=green;len=2-2;taste=sweet+aromatic+juicy;use=salad+grill+sauce;habit=i
+tomato|Green Giant||beef|3,4,5|7,8,9,10|col=green;g=1000-1000;taste=sweet+fruity+spicy;habit=i
+tomato|Green Grape||cherry|3,4,5|7,8,9,10|col=yellow-green;taste=sweet;habit=i
+tomato|Green Lantern's Lights'||round|3,4,5|7,8,9,10|col=green;habit=i
+tomato|Green Sausage||round|3,4,5|7,8,9,10|col=yellow+green;habit=d
+tomato|Green Zebra||round|3,4,5|7,8,9|col=green;use=salad;habit=i
+tomato|Groseille Microtomate||cherry|3,4,5|7,8,9,10|col=red;habit=i
+tomato|Guernsey Island||small|3,4,5|7,8,9|taste=fruity+aromatic+peppery;use=sauce;habit=i;time=early
+tomato|Guinell Yellow||baby_plum|3,4,5|7,8,9,10|len=4-6;taste=sweet+citrus;habit=d
+tomato|Gypsy||round|3,4,5|7,8,9|g=100-180;habit=i
+tomato|Hahm's Gelbene||cherry|3,4,5|7,8,9,10|habit=i
+tomato|Harbinger||round|3,4,5|7,8,9,10|taste=sweet+aromatic;habit=i;year=1910;gh=1
+tomato|Hastings Redfield Beauty||beef|3,4,5|7,8,9|col=red;g=175-350;taste=sweet+mild;habit=i;time=early
+tomato|Haubners Vollendung||round|3,4,5|7,8,9|col=red;taste=sweet+juicy;habit=i
+tomato|Heart of Orange||beef|3,4,5|7,8,9,10|col=orange;g=100-400;use=salad;habit=i
+tomato|Heart of The Bull||beef|3,4,5|7,8,9|taste=aromatic;land=it;habit=i
+tomato|Heart's Delight Black||beef|3,4,5|7,8,9,10|dia=6-9;taste=juicy;use=soup;habit=d
+tomato|Helsing Junction Blue||cherry|3,4,5|7,8,9,10|col=blue;taste=sweet+aromatic;habit=i;prod=1
+tomato|Henderson's Pink ponderosa||beef|3,4,5|7,8,9,10|g=1000-1000;habit=i
+tomato|Holy Purple||cherry|3,4,5|7,8,9,10|col=purple;taste=sweet;habit=i
+tomato|Honey Delight||small|3,4,5|7,8,9,10|col=yellow;g=40-40;taste=tangy;use=salad;habit=i;f1=1;prod=1
+tomato|Honeycomb||cherry|3,4,5|7,8,9,10|col=orange;g=15-15;taste=sweet+aromatic;habit=i;f1=1;out=1
+tomato|Huang Se Chick Moon||round|3,4,5|7,8,9,10|g=80-150;dia=6-9;land=cn;habit=i;year=1931
+tomato|Ildi||cherry|3,4,5|7,8,9,10|col=light yellow;habit=d;ease=1
+tomato|Indian Moon||cherry|3,4,5|7,8,9|col=yellow;taste=sweet+aromatic;habit=d;prod=1
+tomato|Indigo Blue Beauty||beef|3,4,5|7,8,9,10|col=red+blue;g=150-200;habit=i
+tomato|Indigo Pear Drops||cherry|3,4,5|7,8,9,10|g=15-20;habit=i
+tomato|Indigo Rose||round|3,4,5|7,8,9,10|col=pink;g=40-60;taste=sweet;habit=i
+tomato|Iris||plum|3,4,5|7,8,9,10|habit=d
+tomato|Ispolin||beef|3,4,5|7,8,9|col=red;dia=10-10;taste=sweet+aromatic;habit=i
+tomato|Iva's Red Berry||cherry|3,4,5|7,8,9,10|col=red;g=3-5;taste=sweet;habit=i;prod=1
+tomato|Ivory Egg||baby_plum|3,4,5|7,8,9,10|g=40-40;taste=sweet+aromatic;habit=i;out=1
+tomato|Jack Johnson||round|3,4,5|7,8,9|col=red;g=100-200;land=ca;habit=i
+tomato|Japanese Early||round|3,4,5|7,8,9|habit=d;time=early
+tomato|Jaune Flammée||small|3,4,5|7,8,9,10|col=yellow;g=60-120;taste=fruity;use=dry;habit=d
+tomato|Jolie Coeur||baby_plum|3,4,5|7,8,9,10|g=50-100;taste=juicy;land=us;habit=i
+tomato|Kanaan||cherry|3,4,5|7,8,9,10|dia=2.5-2.5;res=blight;habit=i
+tomato|Kang Bing||plum|3,4,5|7,8,9|col=yellow;taste=sweet;use=sauce+dry;habit=i
+tomato|Kellogg's Breakfast||beef|3,4,5|7,8,9,10|taste=aromatic+juicy;habit=i
+tomato|King Blue||beef|3,4,5|7,8,9,10|g=100-200;taste=fruity;habit=i
+tomato|King Humbert||plum|3,4,5|7,8,9,10|col=red;use=dry+salad+juice;habit=i;keep=1;out=1
+tomato|Kiwi||beef|3,4,5|7,8,9|col=green;g=200-400;taste=citrus;habit=i
+tomato|Knockout||beef|3,4,5|7,8,9,10|g=1000-1500;use=juice;habit=i;f1=1
+tomato|Kootenai||small|3,4,5|7,8,9|taste=sweet;habit=d;time=early;ease=1
+tomato|Koralik||cherry|3,4,5|7,8,9,10|dia=2-2;taste=sweet+aromatic;habit=i;time=early;prod=1
+tomato|Kosovo||beef|3,4,5|7,8,9,10|col=red;g=300-500;taste=sweet+aromatic;habit=i;year=1990
+tomato|Krainiy Sever||small|3,4,5|6,7,8,9|g=30-80;taste=sweet;habit=d;time=early;ease=1
+tomato|Krasnodar Titans||beef|3,4,5|7,8,9,10|g=200-500;taste=sweet;habit=i;prod=1
+tomato|Kumquat||baby_plum|3,4,5|7,8,9|g=15-25;taste=sweet+tangy;habit=d;f1=1;prod=1;ease=1
+tomato|Lachsrote Magie||beef|3,4,5|7,8,9|g=500-900;land=bg;habit=i;prod=1
+tomato|Lady Fingers||round|3,4,5|7,8,9|use=juice;habit=i;out=1
+tomato|Ladybird|Lady Bird|cherry|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i
+tomato|Lambada||round|3,4,5|6,7,8,9|taste=sweet+aromatic+mild;habit=d;time=early;keep=1;ease=1
+tomato|Lida Ukrainian||round|3,4,5|7,8,9|col=red;g=80-250;taste=sweet+aromatic;habit=i
+tomato|Lillians Yellow Heirloom||beef|3,4,5|7,8,9|col=yellow;taste=aromatic+citrus;habit=d
+tomato|Little Oak||round|3,4,5|7,8,9|g=90-130;taste=sweet;habit=d;pot=1;ease=1
+tomato|Lotus||round|3,4,5|7,8,9|col=white;g=120-180;taste=sweet+fruity+aromatic;habit=i
+tomato|Lylia||cherry|3,4,5|7,8,9,10|col=red;g=4-5;dia=2-2;res=blight;habit=i;prod=1;ease=1
+tomato|Manitoba||round|3,4,5|7,8,9|g=170-170;taste=aromatic;land=ca;habit=d;year=1950;ease=1
+tomato|Marion||round|3,4,5|7,8,9,10,11,12|col=red;taste=juicy;land=cz;prod=1
+tomato|Marmande||beef|3,4,5|7,8,9|use=soup;land=fr;habit=i;out=1
+tomato|Marvel Striped|Marvel|beef|3,4,5|7,8,9|g=1000-1000;dia=10-10;taste=sweet+aromatic+mild;habit=d
+tomato|Matina||round|3,4,5|7,8,9|col=red;land=de;habit=i;time=early;prod=1
+tomato|Me Tarzan||small|3,4,5|7,8,9,10|habit=i
+tomato|Michael Pollan||round|3,4,5|7,8,9,10|col=yellow+green;len=6-10;taste=sweet;habit=i
+tomato|Miel Du Mexique||cherry|3,4,5|7,8,9,10|g=15-20;taste=sweet;habit=d;prod=1;gh=1
+tomato|Mini Kumato||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i
+tomato|Mini Oxheart||plum|3,4,5|7,8,9,10|col=red;use=sauce+soup;habit=i;gh=1
+tomato|Minibel||cherry|3,4,5|7,8,9,10|taste=sweet;habit=d;pot=1;prod=1;ease=1
+tomato|Minigold||cherry|3,4,5|7,8,9,10|col=yellow;taste=sweet;use=fry+salad;habit=d;time=early;pot=1;ease=1
+tomato|Mirabelle Blanche||cherry|3,4,5|7,8,9,10|col=yellow;taste=peppery;use=pickle+salad;habit=i
+tomato|Mix||wild_tomato|3,4,5|7,8,9,10|col=red+yellow;taste=sweet;habit=i
+tomato|Moneymaker||round|3,4,5|7,8,9|habit=i
+tomato|Montalban||beef|3,4,5|7,8,9,10|g=250-350;land=it;habit=i;f1=1;keep=1
+tomato|Moonglow||round|3,4,5|7,8,9,10|col=orange;g=180-250;taste=sweet+aromatic;habit=i
+tomato|Morettino||cherry|3,4,5|7,8,9,10|taste=sweet+aromatic;land=it;habit=i;f1=1
+tomato|Mountain Magic||round|3,4,5|7,8,9|g=50-80;taste=sweet+aromatic;res=blight;habit=i;f1=1
+tomato|Mrs. Maxwell's Big Italian||beef|3,4,5|7,8,9|g=500-1000;dia=8-12;habit=i;prod=1
+tomato|Myrto||beef|3,4,5|7,8,9,10|g=180-200;taste=sweet;habit=i;f1=1
+tomato|Napoli Fiaschetto||small|3,4,5|7,8,9,10|taste=sweet+fruity;use=sauce+dry;habit=d;prod=1;out=1;ease=1
+tomato|Napoli Paste||plum|3,4,5|7,8,9|taste=aromatic;use=sauce+juice;habit=i;prod=1
+tomato|Native Sun||beef|3,4,5|7,8,9|col=yellow;g=150-200;habit=d;time=early
+tomato|Negro Azteca||small|3,4,5|7,8,9,10|taste=sweet+juicy;habit=i
+tomato|Negro de Yeste||baby_plum|3,4,5|7,8,9,10|g=50-50;taste=sweet;habit=i
+tomato|New Yorker||round|3,4,5|7,8,9,10|g=150-150;habit=d;time=early
+tomato|Noire Charbonneuse||beef|3,4,5|7,8,9,10|taste=sweet;land=fr;habit=i;prod=1
+tomato|Not Purple Strawberry||beef|3,4,5|7,8,9|col=purple;taste=sweet+aromatic;habit=i
+tomato|Nyagous|Nyagus|round|3,4,5|7,8,9|col=dark green;taste=fruity+aromatic+juicy;habit=i
+tomato|Oh Happy Day||round|3,4,5|7,8,9,10|col=red;taste=sweet+juicy;use=salad;habit=i;f1=1
+tomato|Olga's Biggest||beef|3,4,5|7,8,9|g=1500-1500;land=ru;habit=i
+tomato|Omar's Lebanese||beef|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i
+tomato|Ozyris||round|3,4,5|7,8,9|col=dark red;g=90-150;land=ru;habit=i
+tomato|Pallini||cherry|3,4,5|6,7,8,9|g=25-25;habit=d;f1=1;ease=1
+tomato|Pansy AP||round|3,4,5|7,8,9|taste=tangy;habit=i;gh=1
+tomato|Pantano||beef|3,4,5|7,8,9,10|taste=aromatic;land=it;habit=i
+tomato|Patio Plum||baby_plum|3,4,5|7,8,9|col=dark green;taste=juicy;habit=d;f1=1;pot=1;ease=1
+tomato|Pêche Rouge||round|3,4,5|7,8,9|col=red;g=45-45;taste=juicy;habit=i
+tomato|Pedro||round|3,4,5|7,8,9,10|g=100-150;taste=sweet+aromatic+juicy;habit=i;keep=1;out=1
+tomato|Pendolino||cherry|3,4,5|7,8,9,10|g=20-30;use=sauce+soup;habit=i;f1=1
+tomato|Pendulina Red||cherry|3,4,5|7,8,9,10|col=red;habit=d;pot=1;out=1
+tomato|Pendulina Yellow||cherry|3,4,5|7,8,9,10|col=yellow;habit=d;pot=1;out=1
+tomato|Perfect Purple||beef|3,4,5|7,8,9,10|col=purple;g=200-350;taste=sweet;habit=i
+tomato|Persimmon||beef|3,4,5|7,8,9,10|g=400-500;habit=i;prod=1
+tomato|Petite Forida||cherry|3,4,5|7,8,9|col=red;taste=tangy;habit=d;ease=1
+tomato|Phyra||cherry|3,4,5|7,8,9,10|taste=sweet+mild;habit=d;ease=1
+tomato|Picolino||cherry|3,4,5|7,8,9,10|habit=d;f1=1;keep=1
+tomato|Pink Bouncy||wild_tomato|3,4,5|7,8,9,10,11|taste=sweet;habit=i
+tomato|Pink Sweet||beef|3,4,5|7,8,9,10|col=pink;g=100-400;taste=aromatic+juicy;habit=i
+tomato|Pozzano||plum|3,4,5|7,8,9,10|g=140-140;use=sauce+salad+fry;habit=i;f1=1;prod=1
+tomato|President Garfield||beef|3,4,5|7,8,9|habit=i
+tomato|Primabella||small|3,4,5|7,8,9,10|col=red;g=30-30;taste=sweet+aromatic+juicy;res=blight;habit=i
+tomato|Principe Borghese||plum|3,4,5|7,8,9,10|taste=aromatic+juicy;habit=d
+tomato|Probini||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;res=blight;habit=i;f1=1
+tomato|Profolera||cherry|3,4,5|7,8,9,10|col=yellow;res=blight;habit=i;f1=1;prod=1
+tomato|Promito||beef|3,4,5|7,8,9,10|g=115-115;taste=aromatic+juicy;res=blight;habit=i;f1=1
+tomato|Promyk||round|3,4,5|7,8,9|g=40-80;dia=5-6;taste=sweet+juicy;land=pl;habit=d;time=early;pot=1;ease=1
+tomato|Propullus||cherry|3,4,5|7,8,9,10|col=red;g=30-30;taste=sweet;res=blight;habit=i;f1=1
+tomato|Provegeto||small|3,4,5|7,8,9,10|g=50-50;taste=sweet+aromatic;res=blight;habit=i;f1=1
+tomato|Provella||round|3,4,5|7,8,9,10|g=75-100;taste=sweet+aromatic;res=blight;habit=i;f1=1
+tomato|Providor||round|3,4,5|7,8,9,10|taste=sweet+aromatic;res=blight;habit=i;f1=1
+tomato|Prune Noire||round|3,4,5|7,8,9,10|taste=sweet+juicy;habit=i
+tomato|Purple Calabash||beef|3,4,5|7,8,9|col=purple;g=90-200;habit=i
+tomato|Purple Russian Plum||plum|3,4,5|7,8,9|habit=d;pot=1
+tomato|Pyjama Party||plum|3,4,5|7,8,9,10|g=50-50;taste=sweet+juicy;habit=d;prod=1;ease=1
+tomato|Quedlinburger Früher Liebe||small|3,4,5|7,8,9|col=red;g=30-60;habit=d;time=early;out=1
+tomato|Queen of Hearts||beef|3,4,5|7,8,9,10|habit=i
+tomato|Rajce Tygrovane||small|3,4,5|7,8,9,10|g=30-60;dia=4-5;habit=i;prod=1
+tomato|Rambling Red Stripe||small|3,4,5|7,8,9,10|col=red;g=30-45;use=fry;habit=d;ease=1
+tomato|Ranja||small|3,4,5|7,8,9|col=orange;land=be;habit=d;time=early;out=1;ease=1
+tomato|Red Alert||round|3,4,5|7,8,9|col=red;habit=d;time=early
+tomato|Red Cherry||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i;prod=1
+tomato|Red Pearshaped||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;use=salad;habit=i
+tomato|Red Shapovka|Red Shapochka|cherry|3,4,5|7,8,9,10|col=red;land=ru;habit=d;pot=1;ease=1
+tomato|Red Sweeties||wild_tomato|3,4,5|7,8,9,10|col=red;habit=i;ease=3
+tomato|Reine des Hâtives||round|3,4,5|7,8,9|col=red;g=60-110;dia=5-8;taste=aromatic;habit=d;time=early;prod=1
+tomato|Ribesoides|Ribesiodes|small|3,4,5|7,8,9|col=red;taste=aromatic;habit=i
+tomato|Roem van Mechelen||beef|3,4,5|7,8,9,10|land=be;habit=i;year=1935
+tomato|Roma||plum|3,4,5|7,8,9,10|col=red;use=sauce+dry+salad;habit=i
+tomato|Romanita||baby_plum|3,4,5|7,8,9,10|g=20-25;taste=sweet;habit=d;f1=1;ease=1
+tomato|Rosa Maglia||baby_plum|3,4,5|7,8,9,10|col=pink;g=25-25;taste=fruity;habit=d
+tomato|Rosii Marunte||cherry|3,4,5|7,8,9,10|dia=2-2;taste=sweet+aromatic;res=blight;habit=i;gh=1
+tomato|Rossano||plum|3,4,5|7,8,9,10|g=120-120;len=8-8;habit=i;f1=1;prod=1;out=1
+tomato|Rote Herztomate||beef|3,4,5|7,8,9|taste=sweet;habit=i;out=1
+tomato|Rote Murmel||cherry|3,4,5|7,8,9,10|col=red;res=blight;habit=i
+tomato|Rouge d'Iraq|Rouge d'Irak|beef|3,4,5|7,8,9|col=red;g=100-200;taste=sweet;habit=d;keep=1;prod=1
+tomato|Roze Quartz Orange||small|3,4,5|7,8,9,10|col=orange;dia=3-5;taste=aromatic+juicy;use=salad;habit=i
+tomato|Rubylicious||cherry|3,4,5|6,7,8,9,10|g=15-20;taste=aromatic;use=grill;habit=i;f1=1
+tomato|Rugby||round|3,4,5|7,8,9|col=red;g=180-220;land=bg;habit=i;f1=1
+tomato|Saboyskaja Scudo||round|3,4,5|7,8,9,10|
+tomato|Saharnaya Sliva Malinovaya||round|3,4,5|7,8,9|habit=i
+tomato|Salisaw Café||small|3,4,5|7,8,9|g=100-100;habit=i;time=early
+tomato|San Francisco Fog||round|3,4,5|7,8,9|col=red;dia=5-7;habit=i
+tomato|San Marzano||plum|3,4,5|7,8,9,10|col=red;use=sauce+mash;habit=i
+tomato|San Marzano Nano||plum|3,4,5|7,8,9|col=red;taste=sweet;use=sauce+soup+salad;habit=d;pot=1
+tomato|Sanka||round|3,4,5|6,7,8,9|g=80-90;habit=d;time=early;ease=1
+tomato|Saraev M-22||round|3,4,5|7,8,9,10|g=50-80;taste=sweet+aromatic+juicy;land=ru;habit=d;time=early;prod=1;cold=1;out=1;ease=1
+tomato|Sasha's Altai||round|3,4,5|7,8,9|taste=juicy;land=ru;habit=d
+tomato|Schwarze Tanne||beef|3,4,5|7,8,9,10|g=200-200;land=ru;habit=i
+tomato|Scoresby Dwarf||beef|3,4,5|7,8,9|dia=6-8;taste=sweet;land=au;habit=d
+tomato|Secret Saucer||plum|3,4,5|7,8,9,10|g=100-150;taste=sweet+aromatic;use=sauce+salad+soup;habit=d
+tomato|Seker||cherry|3,4,5|7,8,9,10|taste=sweet+aromatic;habit=i
+tomato|Severnaya Malutka||small|3,4,5|6,7,8,9|g=20-60;res=blight;land=ru;habit=d;time=early;cold=1;ease=1
+tomato|Sheng Huang Cherry||cherry|3,4,5|7,8,9,10|col=red;g=17-20;taste=aromatic+juicy;habit=i
+tomato|Shimmer||baby_plum|3,4,5|7,8,9,10|col=red-brown+green;g=40-50;taste=aromatic+juicy;habit=i;f1=1
+tomato|Shorty||small|3,4,5|7,8,9|g=70-70;taste=sweet+aromatic;habit=d;ease=1
+tomato|Siberian||round|3,4,5|7,8,9|g=150-150;land=ru;habit=i;time=early
+tomato|Siberian Golden Pear||round|3,4,5|7,8,9|col=orange-yellow;taste=mild;habit=d;time=early;keep=1
+tomato|Sibirsky Skorospeliy||round|3,4,5|7,8,9|col=red;g=60-120;taste=sweet+juicy;habit=d;time=early;ease=1
+tomato|Silvery Fir Tree|||3,4,5|7,8,9|land=ru;habit=d
+tomato|Sinister Minister||baby_plum|3,4,5|7,8,9,10,11|taste=sweet;habit=i
+tomato|Sirenevo Ozero||beef|3,4,5|7,8,9,10|g=300-300;habit=i
+tomato|Sleeping Lady||beef|3,4,5|7,8,9,10|dia=10-15;habit=d;prod=1
+tomato|Snowberry||cherry|3,4,5|7,8,9,10|g=40-60;taste=sweet+tangy;habit=i;prod=1
+tomato|Sophie's Choice||beef|3,4,5|7,8,9|g=200-300;land=ca;habit=d
+tomato|Speckled Roman||plum|3,4,5|7,8,9,10|col=red+orange;use=sauce+salad;habit=i
+tomato|Splash of Cream||round|3,4,5|7,8,9|col=cream;g=40-50;taste=aromatic+juicy;habit=i
+tomato|Streak Lightning||plum|3,4,5|7,8,9|col=red+yellow;taste=aromatic;use=juice;habit=i
+tomato|Striped Cavern||stuffing|3,4,5|7,8,9|col=yellow+red;taste=sweet;habit=i
+tomato|Striped German||beef|3,4,5|7,8,9,10|g=300-300;taste=fruity+aromatic;use=salad+grill;habit=i
+tomato|Stuffing Red||stuffing|3,4,5|7,8,9|col=red;use=stuff;habit=i
+tomato|Stupicke Polni Rane||small|3,4,5|7,8,9|g=40-70;taste=juicy;res=blight;land=cz;habit=d;year=1946;time=early;pot=1;out=1
+tomato|Sub Arctic Plenty||round|3,4,5|7,8,9|col=red;dia=5-8;taste=sweet+aromatic;habit=d;time=early
+tomato|Summer Frolic||round|3,4,5|6,7,8,9|g=100-100;taste=sweet;habit=i;year=1998;f1=1;time=early
+tomato|Sun Gold||cherry|3,4,5|7,8,9,10|habit=i
+tomato|Sunchocola||cherry|3,4,5|7,8,9,10|col=red;g=30-30;dia=2-3;taste=sweet+aromatic+smoky;habit=i;f1=1
+tomato|Sungella||round|3,4,5|7,8,9|taste=sweet+juicy;habit=i
+tomato|Sunset Red Horizon||beef|3,4,5|7,8,9,10,11|col=red;dia=10-14;habit=i;year=1999;time=early
+tomato|Sunshine||small|3,4,5|7,8,9,10|col=yellow;taste=sweet+fruity;habit=i;prod=1
+tomato|Super Mama||plum|3,4,5|7,8,9,10|col=red;taste=sweet+aromatic;use=sauce+salad+soup;habit=i;f1=1
+tomato|Supersauce||plum|3,4,5|7,8,9|g=1000-1000;len=15-15;dia=12-12;use=sauce+salad;habit=i;f1=1
+tomato|Sweet Baby||cherry|3,4,5|7,8,9,10|g=8-10;taste=sweet;habit=i
+tomato|Sweet Beverley||baby_plum|3,4,5|7,8,9|col=orange-yellow;habit=i;year=1998;ease=1
+tomato|Sweet Bronze||baby_plum|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i;prod=1
+tomato|Sweet-Million||cherry|3,4,5|7,8,9,10|col=red;taste=sweet;habit=i;prod=1;ease=1
+tomato|Tangella||round|3,4,5|7,8,9,10|col=orange;dia=4-4;taste=sweet;habit=d;keep=1;prod=1
+tomato|Tatiana's Muddy mamba||beef|3,4,5|7,8,9|g=150-350;taste=sweet+aromatic+juicy;habit=i
+tomato|Taxi||round|3,4,5|7,8,9|col=yellow;g=120-180;taste=sweet+aromatic;use=sauce+salad;habit=d;time=early;ease=1
+tomato|Tegucigalpa||round|3,4,5|7,8,9,10|col=red;g=100-150;taste=sweet+mild;habit=d
+tomato|Téton de Vénus||round|3,4,5|7,8,9|g=120-180;use=sauce+soup;habit=i
+tomato|Thai Pink Egg||baby_plum|3,4,5|7,8,9,10|col=pink;g=30-30;len=2-3;taste=sweet;habit=i
+tomato|The Early Cherry||cherry|3,4,5|7,8,9,10|col=red;habit=d;time=early;ease=1
+tomato|Tibet Apple|Tibet Appel|beef|3,4,5|7,8,9|col=red;g=120-280;taste=sweet+juicy;habit=d;prod=1
+tomato|Tiger|Tiger Striped|round|3,4,5|7,8,9|dia=5-5;taste=aromatic+juicy;land=ru;habit=d
+tomato|Tigerella||round|3,4,5|7,8,9|habit=i
+tomato|Tigerette||baby_plum|3,4,5|7,8,9|g=20-50;taste=sweet+juicy;habit=d
+tomato|Tigerette Yellow||small|3,4,5|7,8,9|col=yellow;dia=3-4;taste=sweet;habit=d
+tomato|Tobolsk Giant||beef|3,4,5|7,8,9|taste=sweet+aromatic;habit=i
+tomato|Tomadose des Comores||cherry|3,4,5|7,8,9,10|col=red;habit=d
+tomato|Tomatito de Jalapa||cherry|3,4,5|7,8,9,10|col=red;taste=sweet+tangy+aromatic;habit=d
+tomato|Trèfle Du Togo||beef|3,4,5|7,8,9|taste=aromatic;habit=i
+tomato|Tropfenförmige Von Linosa||plum|3,4,5|7,8,9,10|taste=aromatic;habit=i
+tomato|Tumbling Tiger||cherry|3,4,5|7,8,9,10|col=red;g=20-30;habit=d;pot=1;ease=1
+tomato|Turks Muts||beef|3,4,5|7,8,9|habit=i
+tomato|Valencia||cherry|3,4,5|7,8,9,10|use=deco+salad;habit=d;f1=1;ease=1
+tomato|Velvet Night||small|3,4,5|7,8,9|col=red+purple;g=50-50;taste=sweet+aromatic;habit=d;pot=1;prod=1;ease=1
+tomato|Veni Vidi Vici||round|3,4,5|7,8,9,10|g=350-350;dia=4-5;taste=sweet+aromatic;habit=i;prod=1
+tomato|Vernisazh Chernyi||small|3,4,5|7,8,9,10|g=50-50;taste=sweet+tangy+juicy;habit=i
+tomato|Vicenza||cherry|3,4,5|6,7,8,9,10|col=red;g=8-8;taste=sweet;use=fry;habit=d;f1=1;pot=1
+tomato|Villach||cherry|3,4,5|6,7,8,9|col=yellow;g=8-8;use=fry;habit=d;f1=1;pot=1;ease=1
+tomato|Violet Jasper||small|3,4,5|7,8,9,10|col=purple;use=salad;land=cn;habit=i
+tomato|Vitella||round|3,4,5|7,8,9,10|res=blight;habit=i;f1=1
+tomato|Volovie Ukho||beef|3,4,5|7,8,9,10|g=250-500;taste=aromatic;habit=i
+tomato|Voyage||beef|3,4,5|7,8,9|taste=sweet+aromatic;habit=i
+tomato|Wessel's Purple Pride||plum|3,4,5|7,8,9,10|g=120-200;taste=sweet;use=sauce;habit=i
+tomato|Whippersnapper||cherry|3,4,5|7,8,9,10|dia=2-4;taste=sweet;habit=d;pot=1;ease=1
+tomato|White Bush||round|3,4,5|7,8,9|g=90-120;dia=5-5;taste=sweet+aromatic;habit=d
+tomato|White Cherry||cherry|3,4,5|7,8,9,10|col=white;habit=d;ease=1
+tomato|White Currant||cherry|3,4,5|7,8,9,10|g=15-15;dia=1-1;taste=sweet+fruity+aromatic;habit=i
+tomato|White Princess||beef|3,4,5|7,8,9|col=white;g=500-500;taste=sweet+juicy;habit=i
+tomato|White Tomesol||beef|3,4,5|7,8,9,10|col=white;g=200-200;habit=i
+tomato|White Wonder||beef|3,4,5|7,8,9|col=white;g=200-400;taste=sweet;habit=i
+tomato|Wonderlight||round|3,4,5|7,8,9,10|col=yellow;g=50-60;taste=juicy;habit=i;prod=1
+tomato|World's Smallest||cherry|3,4,5|7,8,9,10|taste=sweet;habit=i
+tomato|Yagodka|Jagodka|baby_plum|3,4,5|7,8,9|col=red;taste=sweet;land=ru;habit=d;time=early;ease=1
+tomato|Yellow Chello||cherry|3,4,5|7,8,9,10|col=golden yellow;g=20-30;taste=sweet;habit=d;ease=1
+tomato|Yellow Out Red In||round|3,4,5|7,8,9,10|col=yellow;g=200-200;taste=mild;habit=i
+tomato|Yellow Oxheart||beef|3,4,5|7,8,9|col=yellow;g=250-1500;habit=i;year=1915;prod=1
+tomato|Yellow Pearshaped||baby_plum|3,4,5|7,8,9,10|col=yellow;taste=sweet+aromatic;habit=i
+tomato|Yellow Vernissage||small|3,4,5|7,8,9,10|col=yellow+light green;g=50-50;taste=sweet+juicy;habit=i;prod=1
+tomato|You Jane||cherry|3,4,5|7,8,9,10|habit=i
+tomato|Yubileyny Tarasenko||round|3,4,5|7,8,9,10|g=100-150;habit=i;year=1987
+tomato|Zakopane||beef|3,4,5|7,8,9,10|g=200-200;habit=i
+tomato|Zebrino||cherry|3,4,5|7,8,9,10|taste=sweet;habit=i;f1=1
+tomato|Zloty Ozarowski||round|3,4,5|7,8,9|col=orange;habit=i
+tomato|Zolotoy Klik||plum|3,4,5|7,8,9,10|col=orange;taste=fruity+aromatic;habit=i
+tomato|Zwarte Krim||beef|3,4,5|7,8,9,10|col=dark red;taste=aromatic;habit=i
+tree_spinach|Magentaspreen|||3,4,5|7,8,9,10|use=deco+salad
+turnip|De Nancy|||3,4,6,7,8|6,7,8,9,10|col=red;use=soup+sauce;ease=1
+turnip|Goudbal|||3,4,6,7,8|6,7,8,9,10|ease=1
+turnip|Hakurei|||3,4,6,7,8|5,6,8,9,10|col=white;taste=sweet+fruity;use=salad;f1=1;ease=1
+turnip|Lusthof Mix|||3,4,6,7,8|6,7,8,9,10|use=soup+fry+sauce;ease=1
+turnip|Marteau|||3,4,6,7,8|6,7,8,9,10|taste=sweet;year=1858;ease=1
+turnip|Platte Witte Mei|||3,4,6,7,8|5,6,9,10|time=early;ease=1
+turnip|Purple Top Milan|||3,4,5,6,7,8|6,7,8,9,10|ease=1
+turnip|Scarlet Queen Red Stems|||3,8|6,9,10|col=red;use=salad;f1=1;ease=1
+turnip|Sneeuwbal|||4,8|6,9,10|col=white;ease=1
+turnip_greens|Avalon|||4,5,6,7,8,9,10|5,6,7,8,9,10,11|cold=1;ease=1
+turnip_greens|Blauwe Groninger|||3,4,5,6,7,8,9,10,11,12||ease=1
+turnip_greens|Gele|||1,2,3,4,5,6,7,8,9,10,11,12||taste=peppery;ease=1
+turnip_greens|Gewone Groene|||1,2,3,4,5,6,7,8,9,10,11,12||taste=peppery;ease=1
+turnip_greens|Misome|||3,4,5,6,7,8,9,10,11,12||use=fry;ease=1
+turnip_greens|Namenia|||3,4,5,6,7,8,9,10,11,12||use=salad+mash;ease=1
+turnip_greens|Scarlet Red|||3,4,5,6,7,8,9,10,11,12||col=red;use=fry;ease=1
+ulluco|Beet Red|||||col=red;taste=sweet;use=fry;pot=1;ease=3
+ulluco|Long Yellow|||||col=yellow;taste=sweet;use=fry;pot=1
+ulluco|Ravelo Lisa|||||taste=sweet;use=fry;time=early;pot=1;prod=1;ease=3
+vetch|Ebena|||||
+virginia_strawberry|Domkapitel Wurzen|||||taste=sweet+aromatic;year=1900;ease=1
+virginia_strawberry|Little Scarlet|||||taste=sweet+aromatic;use=jam
+virginia_strawberry|May Queen|||||taste=aromatic;land=gb;year=1857;time=early
+virginia_strawberry|Scarlet|||||taste=juicy;land=us;year=1950;time=early;ease=1
+virginia_strawberry|Virginia|||||taste=sweet;use=jam;land=cl;ease=1
+virginia_strawberry|Weiße Lößnitzer|||||
+walnut|Broadview|||||prod=1
+walnut|Buccaneer|||||land=nl
+walnut|Coenen|||||land=nl
+walnut|Menen|||||prod=1
+walnut|Moselaner Nr. 120|||||
+walnut|Weinheimer Nr. 139|||||
+water_mint|Orange|||||col=orange;ease=1;scent=apple
+water_spinach|Bamboo-Leaved|||4,5,6,7|6,7,8,9|ease=1
+water_spinach|Yangtze|||3,4,5|6,7,8,9|ease=1
+watermelon|Babylon's Brood|||1,2,3,4,5|7,8,9|g=30000-30000;taste=citrus;use=jam;keep=1;prod=1;ease=3
+watermelon|Charleston Gray|||1,2,3,4,5|6,7,8,9|g=10000-15000;taste=sweet
+watermelon|Clay County Yellow Meat|||1,2,3,4,5|7,8,9|col=yellow;g=20000-20000;taste=sweet+tangy
+watermelon|Cool Baby|||1,2,3,4,5|7,8,9|g=4000-5000;taste=sweet+juicy;out=1;ease=3
+watermelon|Crimson Sweet|||1,2,3,4,5|7,8,9|col=green+light green;g=12000-12000;keep=1;gh=1
+watermelon|Desert King|||1,2,3,4,5|7,8,9|col=light green;g=5000-9000;taste=sweet;keep=1
+watermelon|Early Moonbeam|||1,2,3,4,5|8,9,10|g=1500-2000;taste=sweet
+watermelon|Faerie|||1,2,3,4,5|7,8,9|g=2000-4000;taste=sweet+juicy;f1=1
+watermelon|Golden Midget|||1,2,3,4,5|7,8,9|col=golden yellow;g=1000-1500;use=salad;year=1959;pot=1;out=1
+watermelon|Klondike Striped Blue Ribbon|||1,2,3,4,5|7,8,9|g=5000-10000;taste=sweet;land=us
+watermelon|Mountain Sweet Yellow|||1,2,3,4,5|7,8,9|col=yellow;g=10000-15000;taste=sweet;ease=3
+watermelon|Peace|||1,2,3,4,5|7,8,9|g=3000-4000;taste=sweet+juicy;f1=1
+watermelon|Petite Yellow|||1,2,3,4,5|7,8,9|col=yellow;taste=sweet;f1=1
+watermelon|Sugar Baby|||1,2,3,4,5|7,8,9|g=3000-5000;ease=3
+watermelon|Sweet Siberian|||1,2,3,4,5|7,8,9|g=4000-4000;taste=sweet+juicy;out=1
+watermelon|Yamato Silver|||1,2,3,4,5|7,8,9|g=3000-5000;taste=sweet+creamy+citrus;time=early
+welsh_onion|Grove Snij|||1,2,3,4,5,6,7,8,9,10,11,12||ease=1
+welsh_onion|Ishikura|||3,4,5,6,7|6,7,8,9,10|use=salad;time=early;ease=1
+welsh_onion|Red Toga|||3,4,5,6|7,8,9,10|col=red;ease=1
+welsh_onion|Welsh Green|||1,2,3,4,5,6,7,8,9,10,11,12||col=green;ease=1
+west_indian_gherkin|West Indian Burr Gherkin|||3,4,5|7,8,9|use=soup;prod=1
+wheat|Goplana|||3,4,5|7,8,9|use=dry;ease=1
+wheat|Jantarka|||1,9,10,11,12|6,7|use=fry;ease=1
+wheat|KWS Extase|||||use=fry
+wheat|Red Turkey Wheat|||||col=red
+wheat|Tataros|||1,9,10,11,12|6,7|use=fry;ease=1
+white_clover|Euromic|||4,5,6,7,8,9|6,7,8,9,10|ease=1
+white_clover|Jura|||3,4,5,6,7,8|5,6,7,8,9,10|col=white;ease=1
+white_salsify|Giant|||3,4,5|1,2,10,11,12|cold=1
+wild_rocket|A Foglia d'Ulivo|||3,4,5,6,7,8,9|4,5,6,7,8,9,10|taste=aromatic;land=it;ease=1
+wild_rocket|Dragons Tongue|||3,4,5,6,7|6,7,8,9|taste=nutty;use=salad;ease=1
+wild_rocket|Sylvetta||||3,4,5,6,7,8,9,10|use=salad;ease=1
+winged_bean|Princess|||4,5,6|9,10|taste=sweet+aromatic+nutty;use=fry;gh=1
+winter_melon|Bounty|||2,3,4,5|7,8,9,10|use=soup;f1=1;keep=1
+winter_melon|Grade 1|||2,3,4,5|7,8,9,10|use=soup;f1=1;keep=1
+winter_savory|Citriodora|||||taste=aromatic+citrus+peppery;use=salad;ease=1
+woodland_sunflower|Aurora Rubin|||||use=salad
+woodland_sunflower|Chinese|||||use=salad
+woodland_sunflower|Herman|||||use=salad;ease=1
+woodland_sunflower|Rood|||||use=salad
+yardlong_bean|Envi||pole|4,5|7,8,9|
+yardlong_bean|KY Bush||bush|4,5,6|7,8,9|len=30-30;ease=1
+yardlong_bean|Metro Black||pole|4,5|7,8,9|col=black;use=fry
+yardlong_bean|Metro Rouge||pole|4,5|7,8,9|col=red;use=fry
+yardlong_bean|Purple Mart No.2|||5,6|7,8,9|col=purple
