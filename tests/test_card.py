@@ -50,6 +50,17 @@ async def test_shop_links(hass: HomeAssistant, entry) -> None:
     assert data.shop_url("Rode biet") is None
 
 
+def test_shop_product_page_and_partner_link() -> None:
+    """A plant with its own product page links there, wrapped in the partner link."""
+    from custom_components.moestuin.shop import Shop
+
+    shop = Shop("Zaadwinkel", "https://shop.example/zoek?q={query}", products={"beetroot": "https://shop.example/biet"})
+    assert shop.url("Rode biet", "beetroot") == "https://shop.example/biet"
+    assert shop.url("Wortel", "carrot") == "https://shop.example/zoek?q=Wortel"
+    partner = Shop(shop.name, shop.url_template, "https://partner.example/?to={url_encoded}", shop.products)
+    assert partner.url("Rode biet", "beetroot") == "https://partner.example/?to=https%3A%2F%2Fshop.example%2Fbiet"
+
+
 async def test_sidebar_app(hass: HomeAssistant, entry) -> None:
     """Moestuin is added to the sidebar, and removed again on unload."""
     from homeassistant.components.frontend import DATA_PANELS
