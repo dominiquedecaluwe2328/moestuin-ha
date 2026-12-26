@@ -13,6 +13,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
+from .climate import season_start, season_year
 from .const import ATTR_ACTION, ATTR_BED, ATTR_DATE, ATTR_YEAR, DOMAIN
 from .data import MoestuinData
 from .year_plan import (
@@ -74,8 +75,9 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
     async def make_year_plan(call: ServiceCall) -> ServiceResponse:
         data = loaded()
         today = dt_util.now().date()
-        year = call.data.get(ATTR_YEAR) or default_year(today)
-        if year < today.year:
+        start = season_start(data.crops.zone)
+        year = call.data.get(ATTR_YEAR) or default_year(today, start)
+        if year < season_year(today, start):
             raise _error("plan_year_past")
         wishes: dict[str, dict[str, str]] = {}
         for wish in call.data[ATTR_CROPS]:
@@ -113,7 +115,7 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
         crop = data.crops.get(block.crop_id)
         if crop is None or (info := data.year_plans.yields.get(crop)) is None:
             raise _error("plan_block_not_found")
-        move_block(block, bed, data.garden, crop, info)
+        move_block(block, bed, data.garden, crop, info, plan.start)
         if block.plant_uid and data.garden.get(block.plant_uid):
             await data.async_move_plant(block.plant_uid, bed.id)
         await data.year_plans.async_save(plan)

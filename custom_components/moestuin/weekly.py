@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 
 from .binary_sensor import FROST_THRESHOLD_C
-from .climate import frost_season
+from .climate import frost_season, review_months
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -18,7 +18,6 @@ from .const import (
     CONF_NOTIFY_WATER,
     FORECAST_DAYS,
     IN_GROUND_ACTIONS,
-    REVIEW_MONTH,
 )
 from .coordinator import ForecastDay, GardenWeather
 from .data import MoestuinData
@@ -391,7 +390,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         # In open ground when that is possible, otherwise under glass if there is any.
         for location in places:
             hold = _hold(weather, weekend, crop.min_temp_c, location)
-            months = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location)
+            months = place_months({a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location, data.crops.zone)
             options = [a for a in (ACTION_SOW_OUTDOORS, ACTION_SOW_INDOORS) if month in months[a]]
             if options:
                 action = options[-1] if hold else options[0]
@@ -427,8 +426,8 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
     for reason, names in waiting.items():
         if names:
             tasks.append(_t(language, f"wait.{reason}", crops=_names(names, language)))
-    if today.day <= 7 and month in (REVIEW_MONTH, REVIEW_MONTH + 1):
-        reviews = [p.name for p in garden.plants if p.season_year == today.year and not p.review]
+    if today.day <= 7 and month in review_months(garden.zone):
+        reviews = [p.name for p in garden.to_review(today)]
         if reviews:
             tasks.append(text(language, "notify.review", crops=_names(reviews, language)))
 
@@ -440,5 +439,5 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
     if not any(start.values()) and (ideas := _ideas(data, today, weekend)):
         lines.append(_t(language, "ideas", crops=", ".join(ideas)))
     if not tasks:
-        lines.append(_t(language, "tip", tip=data.tips.of_the_day(today, language)))
+        lines.append(_t(language, "tip", tip=data.tips.of_the_day(today, language, data.crops.zone)))
     return "\n".join(lines)

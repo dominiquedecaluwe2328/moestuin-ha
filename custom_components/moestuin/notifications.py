@@ -11,6 +11,7 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
 from .binary_sensor import frost_risk
+from .climate import review_months
 from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
@@ -23,7 +24,6 @@ from .const import (
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
     DEFAULT_NOTIFY_TIME,
-    REVIEW_MONTH,
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .locations import early_crops, place_text
@@ -118,14 +118,8 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
         if in_stock:
             messages.append(text(language, "notify.seeds", crops=", ".join(in_stock)))
 
-    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1 and now.month in (REVIEW_MONTH, REVIEW_MONTH + 1):
-        open_reviews = sorted(
-            {
-                plant.name
-                for plant in data.garden.plants
-                if plant.season_year == now.year and not plant.review
-            }
-        )
+    if data.option(CONF_NOTIFY_MONTHLY, True) and now.day == 1 and now.month in review_months(data.garden.zone):
+        open_reviews = sorted({plant.name for plant in data.garden.to_review(now.date())})
         if open_reviews:
             messages.append(text(language, "notify.review", crops=", ".join(open_reviews)))
 

@@ -76,8 +76,6 @@ IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
 # A plant counts as outside for this many days after it was sown outdoors or planted out,
 # even when that is earlier than its calendar says.
 RECENT_START_DAYS: Final = 60
-# Plants without a calendar (added by hand) are taken to be outside in these months.
-DEFAULT_OUTDOOR_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
 # Months in which a frost warning without specific plants is still useful (late and early frost).
 FROST_SEASON_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)
 
@@ -147,4 +145,16 @@ SERVICE_REVIEW_PLANT: Final = "review_plant"
 ATTR_RATING: Final = "rating"
 ATTR_VERDICT: Final = "verdict"
 VERDICTS: Final = ["repeat", "maybe", "avoid"]
-REVIEW_MONTH: Final = 10  # remind on 1 October and 1 November
+REVIEW_MONTH: Final = 10  # remind on 1 October and 1 November, see climate.review_months
+
+# Climate zones, see climate.py.
+TEMPERATE: Final = "temperate"  # North Sea and Atlantic lowlands: the calendars as they are
+MILD: Final = "mild"  # around the Mediterranean, the inland south-east of the USA
+WARM: Final = "warm"  # hardly any frost, hot summers: the far south of Europe, Gulf coast, California
+TROPICAL: Final = "tropical"  # no frost at all: south Florida, Hawaii
+CONTINENTAL: Final = "continental"  # Central Europe: cold winters, warm summers
+COOL: Final = "cool"  # Scotland, southern Scandinavia, Atlantic Canada and high ground
+NORDIC: Final = "nordic"  # a short summer: the far north, the Canadian prairies, Alaska
+ZONES: Final = [TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL]
+# Here the cool season is the growing season; the months are in data/calendars.json.
+TURNED_AROUND: Final = (WARM, TROPICAL)

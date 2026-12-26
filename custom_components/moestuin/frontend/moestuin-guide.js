@@ -57,17 +57,10 @@ const TEXTS = {
     clear: "Filter weghalen",
     variety_of: (name) => `Ras van ${name}`,
     flower_note: "Eet alleen bloemen die je zeker herkent en die niet bespoten zijn, dus niet uit de bloemist of het tuincentrum. Begin met een klein beetje, zeker bij een pollenallergie.",
-    regions_title: "Kalender in andere streken",
-    regions_hint: "Je eigen streek is vetgedrukt.",
-    // The climate zones of climate.py: name, and where that is.
+    region_own: "Voor jouw streek",
+    // The climate zones of climate.py.
     regions: {
-      temperate: ["West-Europa", "Nederland, België, Engeland, Ierland, grootste deel van Frankrijk; noordwestkust van de VS"],
-      continental: ["Midden-Europa", "Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec"],
-      cool: ["Noord-Europa", "Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden; oostkust van Canada"],
-      nordic: ["Hoge noorden", "noorden van Scandinavië, Finland, IJsland; prairies van Canada, Alaska"],
-      mild: ["Zuid-Europa", "Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië"],
-      warm: ["Uiterste zuiden", "Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië"],
-      tropical: ["Zonder vorst", "Zuid-Florida, Hawaï"],
+      temperate: "West-Europa, zeeklimaat", continental: "Midden-Europa, landklimaat", cool: "Noord-Europa, koel", nordic: "Hoge noorden, korte zomer", mild: "Zuid-Europa, mild", warm: "Uiterste zuiden, bijna geen vorst", tropical: "Zonder vorst, tropisch",
     },
     friends: "Goede buren",
     enemies: "Liever niet naast",
@@ -116,17 +109,10 @@ const TEXTS = {
     clear: "Remove filter",
     variety_of: (name) => `Variety of ${name}`,
     flower_note: "Only eat flowers you can identify with certainty and that have not been sprayed, so none from a florist or garden centre. Start with a little, especially with a pollen allergy.",
-    regions_title: "Calendar in other regions",
-    regions_hint: "Your own region is in bold.",
-    // The climate zones of climate.py: name, and where that is.
+    region_own: "For your region",
+    // The climate zones of climate.py.
     regions: {
-      temperate: ["West Europe", "Netherlands, Belgium, England, Ireland, most of France; Pacific Northwest"],
-      continental: ["Central Europe", "east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec"],
-      cool: ["North Europe", "Scotland, Denmark, south of Norway and Sweden, high ground; Atlantic Canada"],
-      nordic: ["Far north", "north of Scandinavia, Finland, Iceland; Canadian prairies, Alaska"],
-      mild: ["South Europe", "south of France, Italy, coast of Spain; inland south-east of the USA, central California"],
-      warm: ["Far south", "Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California"],
-      tropical: ["No frost", "south Florida, Hawaii"],
+      temperate: "West Europe, maritime", continental: "Central Europe, continental", cool: "North Europe, cool", nordic: "Far north, short summer", mild: "South Europe, mild", warm: "Far south, almost no frost", tropical: "No frost, tropical",
     },
     friends: "Good neighbours",
     enemies: "Better not next to",
@@ -175,17 +161,10 @@ const TEXTS = {
     clear: "Retirer le filtre",
     variety_of: (name) => `Variété de : ${name}`,
     flower_note: "Ne mangez que des fleurs que vous reconnaissez avec certitude et qui n'ont pas été traitées, donc pas celles d'un fleuriste ou d'une jardinerie. Commencez par une petite quantité, surtout en cas d'allergie au pollen.",
-    regions_title: "Calendrier dans d'autres régions",
-    regions_hint: "Votre région est en gras.",
-    // The climate zones of climate.py: name, and where that is.
+    region_own: "Pour votre région",
+    // The climate zones of climate.py.
     regions: {
-      temperate: ["Europe de l'Ouest", "plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande ; côte nord-ouest des États-Unis"],
-      continental: ["Europe centrale", "est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec"],
-      cool: ["Europe du Nord", "Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude ; côte est du Canada"],
-      nordic: ["Grand Nord", "nord de la Scandinavie, Finlande, Islande ; Prairies canadiennes, Alaska"],
-      mild: ["Europe du Sud", "sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie"],
-      warm: ["Extrême Sud", "Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie"],
-      tropical: ["Sans gel", "sud de la Floride, Hawaï"],
+      temperate: "Europe de l'Ouest, océanique", continental: "Europe centrale, continental", cool: "Europe du Nord, frais", nordic: "Grand Nord, été court", mild: "Europe du Sud, doux", warm: "Extrême Sud, presque sans gel", tropical: "Sans gel, tropical",
     },
     friends: "Bons voisins",
     enemies: "Plutôt pas à côté de",
@@ -234,17 +213,10 @@ const TEXTS = {
     clear: "Filter entfernen",
     variety_of: (name) => `Sorte von: ${name}`,
     flower_note: "Iss nur Blüten, die du sicher erkennst und die nicht gespritzt sind, also keine vom Floristen oder aus dem Gartencenter. Fang mit wenig an, besonders bei einer Pollenallergie.",
-    regions_title: "Kalender in anderen Regionen",
-    regions_hint: "Deine Region ist fett gedruckt.",
-    // The climate zones of climate.py: name, and where that is.
+    region_own: "Für deine Region",
+    // The climate zones of climate.py.
     regions: {
-      temperate: ["Westeuropa", "Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs; Nordwestküste der USA"],
-      continental: ["Mitteleuropa", "Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec"],
-      cool: ["Nordeuropa", "Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen; Ostküste Kanadas"],
-      nordic: ["Hoher Norden", "Norden Skandinaviens, Finnland, Island; kanadische Prärie, Alaska"],
-      mild: ["Südeuropa", "Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens"],
-      warm: ["Tiefer Süden", "Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens"],
-      tropical: ["Ohne Frost", "Südflorida, Hawaii"],
+      temperate: "Westeuropa, Seeklima", continental: "Mitteleuropa, kontinental", cool: "Nordeuropa, kühl", nordic: "Hoher Norden, kurzer Sommer", mild: "Südeuropa, mild", warm: "Tiefer Süden, fast kein Frost", tropical: "Ohne Frost, tropisch",
     },
     friends: "Gute Nachbarn",
     enemies: "Lieber nicht neben",
@@ -493,8 +465,8 @@ class MoestuinGuide extends HTMLElement {
             .map((_, i) => `<td class="${i + 1 === now ? "now" : ""}">${p[a].includes(i + 1) ? `<i style="background:${ACTIONS[a].color}" title="${esc(t.actions[a])}: ${esc(t.months_long[i])}"></i>` : ""}</td>`)
             .join("")}</tr>`)
           .join("")}</tbody></table>
+        ${t.regions[p.region] ? `<div class="muted small region">${esc(t.region_own)}: ${esc(t.regions[p.region])}</div>` : ""}
       </section>
-      ${this._regions(p)}
       <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
       <div class="two">
         <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care"])}</section>
@@ -510,26 +482,6 @@ class MoestuinGuide extends HTMLElement {
     root.querySelectorAll("[data-plant]").forEach((btn) => btn.addEventListener("click", () => this._open(btn.dataset.plant)));
     root.querySelector("h2").focus({ preventScroll: true });
     this.scrollIntoView({ block: "start" });
-  }
-
-  // The months of this plant in every climate zone, closed until someone wants to compare.
-  _regions(p) {
-    const t = this._t;
-    const zones = Object.keys(t.regions).filter((zone) => p.regions?.[zone]);
-    const actions = Object.keys(ACTIONS).filter((a) => p[a]?.length);
-    if (!zones.length || (!p.sow_outdoors.length && !p.plant_out.length)) return "";
-    const cell = (months, i) => {
-      const active = actions.filter((a) => months[a]?.includes(i + 1));
-      const label = active.map((a) => t.actions[a]).join(", ");
-      return `<td${label ? ` title="${esc(`${t.months_long[i]}: ${label}`)}"` : ""}>${active.map((a) => `<i style="background:${ACTIONS[a].color}"></i>`).join("")}</td>`;
-    };
-    return `<section class="regions"><details><summary>${esc(t.regions_title)}</summary>
-      <div class="legend">${actions.map((a) => `<span><i style="background:${ACTIONS[a].color}"></i>${esc(t.actions[a])}</span>`).join("")}</div>
-      <div class="muted small">${esc(t.regions_hint)}</div>
-      ${zones.map((zone) => `<div class="region ${zone === p.region ? "own" : ""}"><div><span class="name">${esc(t.regions[zone][0])}</span><span class="muted small"> · ${esc(t.regions[zone][1])}</span></div>
-        <table><thead><tr>${t.months.map((m, i) => `<th title="${esc(t.months_long[i])}">${m}</th>`).join("")}</tr></thead>
-        <tbody><tr>${t.months.map((_, i) => cell(p.regions[zone], i)).join("")}</tr></tbody></table></div>`).join("")}
-    </details></section>`;
   }
 
   async _add(button) {
@@ -569,13 +521,7 @@ const STYLES = `
   .selects { display: flex; flex-wrap: wrap; gap: 12px; }
   .selects label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
   select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-  .regions summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-  .regions thead th:first-child { width: auto; text-align: center; font-weight: 700; }
-  .regions td { height: 24px; vertical-align: top; }
-  .regions td i { height: 7px; border-radius: 3px; margin: 1px 0 0; }
-  .region { margin-top: 12px; }
-  .region .small, .regions .small { font-size: 0.85rem; }
-  .region.own .name { font-weight: 700; }
+  .region { margin-top: 8px; font-size: 0.85rem; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; font-size: 0.82rem; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
   .legend i { width: 11px; height: 11px; border-radius: 3px; }

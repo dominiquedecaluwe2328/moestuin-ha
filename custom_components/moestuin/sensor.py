@@ -79,7 +79,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         # The calendar under glass, for beds in a greenhouse or cold frame.
                         "place_months": {
                             location: place_months(
-                                {a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location
+                                {a: crop.months(a) for a in ACTIONS}, crop.min_temp_c, location, self.data.crops.zone
                             )
                             for location in COVERED
                         },
