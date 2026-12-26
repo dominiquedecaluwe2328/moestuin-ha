@@ -7,6 +7,7 @@ All numbers are cautious rules of thumb for *unheated* greenhouses and frames.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from typing import Any, Final
 
 from .const import (
@@ -16,6 +17,10 @@ from .const import (
     ACTION_SOW_OUTDOORS,
     ACTIONS,
     DEFAULT_LANGUAGE,
+    MILD,
+    NORDIC,
+    TEMPERATE,
+    TURNED_AROUND,
 )
 
 ATTR_LOCATION: Final = "location"
@@ -130,32 +135,52 @@ def month_runs(months: Iterable[int]) -> list[tuple[int, int]]:
     return runs
 
 
+@dataclass(frozen=True, slots=True)
+class _Glass:
+    """How far glass can stretch the season in a climate, for tender and for hardy crops."""
+
+    sow_indoors: int  # the first months
+    outside: tuple[int, int]
+    harvest: int
+    last_sowing: int  # the last months
+    last_harvest: tuple[int, int]
+
+
+GLASS: Final = _Glass(1, (4, 2), 4, 10, (10, 11))
+GLASS_PER_ZONE: Final[dict[str, _Glass]] = {
+    NORDIC: _Glass(2, (5, 3), 5, 9, (9, 10)),
+    MILD: _Glass(1, (3, 2), 3, 11, (11, 12)),
+}
+
+
 def place_months(
-    months: Mapping[str, Iterable[int]], min_temp_c: float | None, location: str
+    months: Mapping[str, Iterable[int]], min_temp_c: float | None, location: str, zone: str = TEMPERATE
 ) -> dict[str, list[int]]:
     """Return the calendar of a crop for a place.
 
     Under glass the season starts a month earlier in spring and lasts a month longer in
-    autumn. Tender crops never go into a greenhouse before April, and a cold frame
-    does not protect them enough to change their calendar.
+    autumn. How early depends on the climate: around the North Sea tender crops never go
+    into a greenhouse before April. A cold frame does not protect them enough to change
+    their calendar. Where winter is the growing season, glass only makes it too hot.
     """
     result = {action: sorted({int(m) for m in months.get(action) or []}) for action in ACTIONS}
     tender = min_temp_c is None or min_temp_c > 0
-    if location not in COVERED or (location == COLD_FRAME and tender):
+    if location not in COVERED or (location == COLD_FRAME and tender) or zone in TURNED_AROUND:
         return result
     if not result[ACTION_SOW_OUTDOORS] and not result[ACTION_PLANT_OUT]:
         return result  # grown indoors (sprouts)
 
     # The first month in which each action may start, and the last month it may be stretched to.
+    glass = GLASS_PER_ZONE.get(zone, GLASS)
     first = {
-        ACTION_SOW_INDOORS: 1,
-        ACTION_SOW_OUTDOORS: 4 if tender else 2,
-        ACTION_PLANT_OUT: 4 if tender else 2,
-        ACTION_HARVEST: 4,
+        ACTION_SOW_INDOORS: glass.sow_indoors,
+        ACTION_SOW_OUTDOORS: glass.outside[0 if tender else 1],
+        ACTION_PLANT_OUT: glass.outside[0 if tender else 1],
+        ACTION_HARVEST: glass.harvest,
     }
     last = {
-        ACTION_SOW_OUTDOORS: 0 if tender else 10,
-        ACTION_HARVEST: 10 if tender else 11,
+        ACTION_SOW_OUTDOORS: 0 if tender else glass.last_sowing,
+        ACTION_HARVEST: glass.last_harvest[0 if tender else 1],
     }
     for action, own in result.items():
         extra = set(own)
@@ -232,7 +257,7 @@ def early_crops(data: Any, month: int, actions: Iterable[str]) -> dict[str, list
             if crop.kind == "green_manure":
                 continue
             months = {action: crop.months(action) for action in ACTIONS}
-            inside = place_months(months, crop.min_temp_c, location)
+            inside = place_months(months, crop.min_temp_c, location, data.crops.zone)
             if any(month in inside[a] and month not in months[a] for a in actions):
                 names.add(crop.name(data.language))
         if names:

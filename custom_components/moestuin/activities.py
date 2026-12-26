@@ -21,7 +21,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
-from .climate import feed_season, water_season
+from .climate import feed_season, season_start, water_season
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
@@ -29,7 +29,6 @@ from .const import (
     ACTION_SOW_OUTDOORS,
     ACTIONS,
     DEFAULT_LANGUAGE,
-    DEFAULT_OUTDOOR_MONTHS,
     DOMAIN,
     IN_GROUND_ACTIONS,
     LANGUAGES,
@@ -183,14 +182,14 @@ class ActivityCalendar:
             and (grown_inside or any(0 < start - i <= MAX_RAISING_MONTHS for start in out))
         ]
 
-    @staticmethod
-    def _keep_one_season(subject: _Subject) -> None:
+    def _keep_one_season(self, subject: _Subject) -> None:
         """Leave out next year's chance: what is planted this summer is not sown again in spring."""
+        first = season_start(self._zone) - 1  # the garden year begins in this month, counted from 0
         previous = None
         for index in sorted(subject.starts):
             if previous is None:
-                year = index // 12
-            elif index // 12 != year and index != previous + 1:
+                year = (index - first) // 12
+            elif (index - first) // 12 != year and index != previous + 1:
                 del subject.starts[index]
                 continue
             previous = index
@@ -201,6 +200,7 @@ class ActivityCalendar:
         if plan is None:
             return
         garden = self._data.garden
+        begin = plan.year * 12 + plan.start - 1  # months in the plan are counted from here
         # A plant on the list that is not started yet is used for the plan, so don't show it twice.
         waiting = {plant.crop_id for plant in garden.growing if not plant.log}
         for block in plan.blocks:
@@ -210,6 +210,7 @@ class ActivityCalendar:
             bed = garden.find_bed(block.bed_id)
             plant = GardenPlant.from_crop(crop, self._data.language)
             plant.uid = f"plan-{block.id}"
+            plant.details["climate"] = self._zone
             plant.details["feed_months"] = list(feed_season(self._zone))
             subject = _Subject(
                 plant=plant,
@@ -219,12 +220,12 @@ class ActivityCalendar:
                 harvest_after=block.harvest_after,
                 block_id=block.id,
             )
-            start = plan.year * 12 + block.ground_month - 1
+            start = begin + block.ground_month - 1
             if start < self._now:
                 continue  # this one was skipped
             subject.starts = {start: block.ground_action}
             if block.sow_action and block.sow_month:
-                sow = plan.year * 12 + block.sow_month - 1
+                sow = begin + block.sow_month - 1
                 if block.sow_action == ACTION_SOW_INDOORS:
                     subject.sow_indoors = [sow]
                 else:
@@ -239,10 +240,11 @@ class ActivityCalendar:
             return range(start, self._horizon.stop)
         harvest = subject.plant.months(subject.location)[ACTION_HARVEST]
         if not harvest:  # no calendar known: until the end of the usual season
-            end = start
-            while _month(end + 1) in DEFAULT_OUTDOOR_MONTHS:
+            season = water_season(self._zone)
+            end = start + 1
+            while _month(end) in season and end < start + MAX_LIFE_MONTHS:
                 end += 1
-            return range(start, end + 1)
+            return range(start, end)
         for index in range(max(start, ready), start + MAX_LIFE_MONTHS):
             if _month(index) in harvest and _month(index + 1) not in harvest:
                 if subject.plant.crop_id in self._jobs.quick:

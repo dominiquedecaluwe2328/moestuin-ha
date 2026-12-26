@@ -12,14 +12,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .climate import TEMPERATE, feed_season
+from .climate import TEMPERATE, feed_season, season_start, season_year, water_season
 from .const import (
     ACTION_HARVEST,
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
     CARE_ACTIONS,
-    DEFAULT_OUTDOOR_MONTHS,
     DOMAIN,
     FERTILIZE_INTERVAL_DAYS,
     FERTILIZE_MONTHS,
@@ -95,8 +94,12 @@ class GardenPlant:
     @property
     def season_year(self) -> int | None:
         """Return the year this plant was in the ground (first diary entry)."""
+        return self.season()
+
+    def season(self, start: int = 1) -> int | None:
+        """Return in which garden year this plant was started, for a year that begins in month start."""
         days = [item["date"] for item in self.log] or ([self.planted_on] if self.planted_on else [])
-        return int(min(days)[:4]) if days else None
+        return season_year(date.fromisoformat(min(days)), start) if days else None
 
     # ---------- planting diary ----------
 
@@ -201,6 +204,11 @@ class GardenPlant:
         return due if season == today else max(due, season)
 
     @property
+    def climate(self) -> str:
+        """Return the climate of the garden."""
+        return self.details.get("climate") or TEMPERATE
+
+    @property
     def feed_months(self) -> tuple[int, ...]:
         """Return the feeding season in the climate of the garden."""
         return tuple(self.details.get("feed_months") or FERTILIZE_MONTHS)
@@ -217,7 +225,7 @@ class GardenPlant:
 
     def months(self, location: str = OPEN) -> dict[str, list[int]]:
         """Return the calendar of this plant, adjusted to where it stands."""
-        return place_months(self.details, self.min_temp_c, location)
+        return place_months(self.details, self.min_temp_c, location, self.climate)
 
     def outdoor_months(self, location: str = OPEN) -> set[int]:
         """Return the months in which this plant is normally outside in the garden.
@@ -249,7 +257,7 @@ class GardenPlant:
             return True
         if not any(self.details.get(action) for action in ACTIONS):
             # No calendar known (added by hand): assume the usual growing season.
-            return day.month in DEFAULT_OUTDOOR_MONTHS
+            return day.month in water_season(self.climate)
         return day.month in self.outdoor_months(location)
 
     @property
@@ -324,6 +332,7 @@ class GardenPlant:
             "fertilize_every_days": self.fertilize_interval,
             "last_fertilized": _iso(self.last_fertilized),
             "next_fertilize": _iso(self.next_fertilize()),
+            "feed_months": list(self.feed_months),
             "log": [dict(item) for item in self.log],
             "family": self.family,
             "bed_id": self.bed_id,
@@ -457,8 +466,10 @@ class Garden:
         self.plan_length = int(plan.get("length", DEFAULT_PLAN_LENGTH_CM))
 
     def _keep(self, plant: GardenPlant) -> None:
-        """Put a plant in the garden, with the feeding season of this climate."""
-        plant.details = {key: value for key, value in plant.details.items() if key != "feed_months"}
+        """Put a plant in the garden, with this climate and its feeding season."""
+        plant.details = {k: value for k, value in plant.details.items() if k not in ("climate", "feed_months")}
+        if self.zone != TEMPERATE:
+            plant.details["climate"] = self.zone
         if (months := feed_season(self.zone)) != FERTILIZE_MONTHS:
             plant.details["feed_months"] = list(months)
         self._plants[plant.uid] = plant
@@ -476,6 +487,12 @@ class Garden:
     def outside(self, day: date) -> list[GardenPlant]:
         """Return the plants that are outside in the garden on this day (in season)."""
         return [plant for plant in self._plants.values() if plant.in_season(day, self.location_of(plant))]
+
+    def to_review(self, day: date) -> list[GardenPlant]:
+        """Return the plants of the season of this day that have no review yet."""
+        start = season_start(self.zone)
+        season = season_year(day, start)
+        return [plant for plant in self._plants.values() if plant.season(start) == season and not plant.review]
 
     def location_of(self, plant: GardenPlant) -> str:
         """Return where a plant stands: the place of its bed, or open ground without a bed."""
@@ -593,16 +610,19 @@ class Garden:
         await self.async_set_plan(width, length)
 
     def rotation_conflicts(
-        self, bed_id: str | None, family: str | None, year: int, exclude: str | None = None
+        self, bed_id: str | None, family: str | None, year: int, exclude: str | None = None, start: int = 1
     ) -> list[GardenPlant]:
-        """Return earlier plants of the same family in this bed within the rotation period."""
+        """Return earlier plants of the same family in this bed within the rotation period.
+
+        start is the month in which the (garden) year begins.
+        """
         if not bed_id or family not in ROTATION_FAMILIES:
             return []
         conflicts = []
         for plant in self._plants.values():
             if plant.uid == exclude or plant.bed_id != bed_id or plant.family != family:
                 continue
-            plant_year = plant.season_year
+            plant_year = plant.season(start)
             if plant_year is not None and year - ROTATION_YEARS <= plant_year < year:
                 conflicts.append(plant)
         return conflicts

@@ -731,6 +731,7 @@ const PLACE_TEXT = {
     title: "Plek",
     sow_here: "Hier zaaien",
     name: { open: "Open grond", greenhouse: "Kas", cold_frame: "Koude bak", pot: "Pot" },
+    hot_glass: "In jouw klimaat is de winter het groeiseizoen. Glas maakt het dan snel te heet: zet de boel open en hang een schaduwdoek op. Regen telt niet mee, dus geef zelf water.",
     hint: {
       greenhouse: "In de kas begint het seizoen ongeveer een maand eerder en duurt het langer. Regen telt niet mee, dus geef zelf water. Vorstmeldingen houden rekening met 3 graden extra warmte.",
       cold_frame: "In de koude bak kunnen winterharde gewassen ongeveer een maand eerder. Vorstgevoelige planten wachten tot het buiten kan. Regen telt niet mee, dus geef zelf water.",
@@ -746,6 +747,7 @@ const PLACE_TEXT = {
     title: "Place",
     sow_here: "Sow here",
     name: { open: "Open ground", greenhouse: "Greenhouse", cold_frame: "Cold frame", pot: "Pot" },
+    hot_glass: "In your climate winter is the growing season. Glass soon makes it too hot: keep it open and hang up a shade cloth. Rain does not count, so water it yourself.",
     hint: {
       greenhouse: "In the greenhouse the season starts about a month earlier and lasts longer. Rain does not count, so water it yourself. Frost warnings allow for 3 degrees of extra warmth.",
       cold_frame: "In a cold frame hardy crops can start about a month earlier. Tender plants wait until they can go outside. Rain does not count, so water it yourself.",
@@ -761,6 +763,7 @@ const PLACE_TEXT = {
     title: "Emplacement",
     sow_here: "Semer ici",
     name: { open: "Pleine terre", greenhouse: "Serre", cold_frame: "Châssis froid", pot: "Pot" },
+    hot_glass: "Dans votre climat, l'hiver est la saison de culture. Sous verre, il fait vite trop chaud : aérez bien et installez un voile d'ombrage. La pluie ne compte pas : arrosez vous-même.",
     hint: {
       greenhouse: "Sous serre, la saison commence environ un mois plus tôt et dure plus longtemps. La pluie ne compte pas : arrosez vous-même. Les alertes de gel tiennent compte de 3 degrés de plus.",
       cold_frame: "Sous châssis froid, les cultures rustiques peuvent commencer environ un mois plus tôt. Les plantes frileuses attendent de pouvoir aller dehors. La pluie ne compte pas : arrosez vous-même.",
@@ -776,6 +779,7 @@ const PLACE_TEXT = {
     title: "Standort",
     sow_here: "Hier säen",
     name: { open: "Freiland", greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
+    hot_glass: "In deinem Klima ist der Winter die Anbauzeit. Unter Glas wird es schnell zu heiß: Lüfte gut und spanne ein Schattiernetz. Regen zählt nicht, gieße also selbst.",
     hint: {
       greenhouse: "Im Gewächshaus beginnt die Saison etwa einen Monat früher und dauert länger. Regen zählt nicht, gieße also selbst. Frostwarnungen rechnen mit 3 Grad mehr Wärme.",
       cold_frame: "Im Frühbeet können winterharte Kulturen etwa einen Monat früher starten. Frostempfindliche Pflanzen warten, bis sie nach draußen können. Regen zählt nicht, gieße also selbst.",
@@ -1062,6 +1066,14 @@ class MoestuinCard extends HTMLElement {
       ${crop.friends?.length ? `<div class="nb-line"><span class="nb-label">🤝 ${esc(t.friends)}</span>${crop.friends.map((id) => chip(id, "friend")).join("")}</div>` : ""}
       ${crop.enemies?.length ? `<div class="nb-line"><span class="nb-label">🚫 ${esc(t.enemies)}</span>${crop.enemies.map((id) => chip(id, "enemy")).join("")}</div>` : ""}
     </div>`;
+  }
+
+  // What a place means for the garden. Where winter is the growing season, glass is no head start.
+  _placeHint(place) {
+    const texts = PLACE_TEXT[this._lang];
+    const covered = place === "greenhouse" || place === "cold_frame";
+    const climate = this._state("crop_database")?.attributes.climate;
+    return covered && ["warm", "tropical"].includes(climate) ? texts.hot_glass : texts.hint[place];
   }
 
   // Your latest season review of a crop (by crop id, or by name for own plants).
@@ -1508,7 +1520,7 @@ class MoestuinCard extends HTMLElement {
       const out = [];
       let d = new Date(p.next_fertilize + "T12:00:00");
       while (d.getFullYear() <= year && out.length < 26) {
-        if (d.getFullYear() === year && d.getMonth() >= 3 && d.getMonth() <= 8) out.push(d.toISOString().slice(0, 10));
+        if (d.getFullYear() === year && (p.feed_months || [4, 5, 6, 7, 8, 9]).includes(d.getMonth() + 1)) out.push(d.toISOString().slice(0, 10));
         d = new Date(d.getTime() + p.fertilize_every_days * 86400000);
       }
       return out;
@@ -1868,7 +1880,7 @@ class MoestuinCard extends HTMLElement {
           <b>${esc(PLACE_TEXT[this._lang].title)}</b>
           ${PLACES.map((p) => `<button class="pill place-btn ${p === selPlace ? "on" : ""}" data-place="${p}" aria-pressed="${p === selPlace}"><ha-icon icon="${PLACE_ICONS[p]}"></ha-icon>${esc(PLACE_TEXT[this._lang].name[p])}</button>`).join("")}
         </div>
-        ${PLACE_TEXT[this._lang].hint[selPlace] ? `<div class="muted small">${esc(PLACE_TEXT[this._lang].hint[selPlace])}</div>` : ""}
+        ${this._placeHint(selPlace) ? `<div class="muted small">${esc(this._placeHint(selPlace))}</div>` : ""}
         ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
         ${sel.water ? `<div class="water-row ${sel.water.needs ? "needs" : ""}">
           <span class="w-drop">💧</span>

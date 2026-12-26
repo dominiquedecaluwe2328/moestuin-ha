@@ -197,6 +197,31 @@ async def test_year_plan(hass: HomeAssistant, december, entry) -> None:
             assert len(job["plants"]) <= 1
 
 
+async def test_year_plan_in_the_far_south(hass: HomeAssistant, fixed_today, entry) -> None:
+    """Where the garden year begins in August, the jobs are still in the months of the plan."""
+    fixed_today.move_to(datetime(2027, 8, 5, 12, tzinfo=UTC))
+    hass.config_entries.async_update_entry(entry, options={**entry.options, "climate": "warm"})
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    await hass.services.async_call(DOMAIN, "make_year_plan", {"crops": ["Wortel"], "year": 2027}, blocking=True)
+    data = entry.runtime_data
+    found = when(hass, entry, "Wortel", date(2027, 8, 5))
+    assert found["sow_outdoors"]
+    assert set(found["sow_outdoors"]) <= set(data.crops.get("carrot").sow_outdoors)
+    assert set(found["harvest"]) <= set(data.crops.get("carrot").harvest)
+
+
+async def test_own_plant_without_calendar(hass: HomeAssistant, entry) -> None:
+    """A plant Moestuin knows nothing about still needs water in the growing season."""
+    garden = entry.runtime_data.garden
+    plant = GardenPlant(uid="x", name="Yacon van oma", source="manual")
+    plant.add_log("plant_out", date(2027, 5, 1))
+    await garden.async_add(plant)
+    assert when(hass, entry, "Yacon van oma")["water"] == [5, 6, 7, 8, 9, 10]
+    garden.zone = entry.runtime_data.crops.zone = "tropical"
+    assert len(when(hass, entry, "Yacon van oma")["water"]) == 12
+
+
 @pytest.mark.parametrize("zone", ZONES)
 @pytest.mark.parametrize("today", [date(2026, 12, 25), date(2027, 2, 10), date(2027, 8, 1)])
 async def test_every_plant_in_every_climate(hass: HomeAssistant, zone: str, today: date, freezer) -> None:
