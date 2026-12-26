@@ -15,6 +15,7 @@ from custom_components.moestuin.climate import (
     ZONES,
     detect_zone,
     zone_for,
+    zone_months,
 )
 from custom_components.moestuin.const import ACTIONS
 from custom_components.moestuin.coordinator import parse_forecast
@@ -179,3 +180,8 @@ async def test_scottish_garden(hass: HomeAssistant, entry) -> None:
     await hass.async_block_till_done()
     plant = hass.states.get("sensor.moestuin_my_garden").attributes["plants"][0]
     assert plant["months"]["plant_out"] == [6]
+
+
+def test_cool_zone_takes_the_first_month() -> None:
+    """A tender crop sown from May to August starts in June, whatever the order of the months in a set."""
+    assert zone_months({"sow_outdoors": [5, 6, 7, 8]}, 5, COOL)["sow_outdoors"] == (6,)

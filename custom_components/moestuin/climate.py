@@ -191,7 +191,7 @@ def _cool(action: str, months: set[int], tender: bool) -> set[int]:
     """A later spring and an earlier autumn."""
     result = set(months)
     for start, end in month_runs(months):
-        run = [m for m in months if start <= m <= end]  # empty when it runs across the new year
+        run = [m for m in sorted(months) if start <= m <= end]  # empty when it runs across the new year
         if len(run) == 0:
             continue
         if action == ACTION_HARVEST:
