@@ -25,6 +25,7 @@ from .const import (
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .garden import Garden, GardenPlant
+from .jobs import Jobs
 from .microgreens import Trays
 from .pests import Pests
 from .share import async_share_plant
@@ -48,6 +49,7 @@ class MoestuinData:
     pests: Pests
     year_plans: YearPlans
     trays: Trays
+    jobs: Jobs
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""
@@ -148,6 +150,7 @@ class MoestuinData:
         amount: float | None = None,
         unit: str | None = None,
         photo: str | None = None,
+        job: str | None = None,
     ) -> tuple[GardenPlant, dict[str, object]]:
         """Record an action in the planting diary. Unknown plants are added first."""
         plant = self.garden.find(plant_ref)
@@ -155,7 +158,7 @@ class MoestuinData:
             plant = await self.async_add_plant(hass, plant_ref, bed=bed)
         elif bed:
             plant.bed_id = self._bed_id(bed)
-        entry = plant.add_log(action, day, note, amount, unit, photo)
+        entry = plant.add_log(action, day, note, amount, unit, photo, job)
         if action == LOG_WATER and (bed := self.garden.find_bed(plant.bed_id)):
             if not bed.last_watered or bed.last_watered < day.isoformat():
                 bed.last_watered = day.isoformat()

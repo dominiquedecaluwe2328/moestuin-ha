@@ -169,6 +169,10 @@ log_action:
             - "water"
             - "problem"
             - "photo"
+            - "prick_out"
+            - "thin"
+            - "cuttings"
+            - "care"
             - "harvest"
     date:
       required: false
@@ -207,6 +211,12 @@ log_action:
       example: "media-source://media_source/local/moestuin/tomaat.jpg"
       selector:
         text:
+    job:
+      required: false
+      example: "earth_up"
+      selector:
+        text:
+
 remove_log_entry:
   fields:
     plant:

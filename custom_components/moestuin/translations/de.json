@@ -219,6 +219,10 @@
         "water": "Gegossen",
         "problem": "Problem entdeckt",
         "photo": "Foto",
+        "prick_out": "Pikiert",
+        "thin": "Ausgedünnt",
+        "cuttings": "Stecklinge geschnitten",
+        "care": "Gepflegt",
         "harvest": "Geerntet"
       }
     },
@@ -377,6 +381,9 @@
       },
       "planting_diary": {
         "name": "Gartentagebuch"
+      },
+      "activities": {
+        "name": "Aktivitätenkalender"
       }
     },
     "todo": {
@@ -491,6 +498,10 @@
         "photo": {
           "name": "Foto",
           "description": "Ein Foto aus Medien (media-source://...). Wird das Foto der Pflanze."
+        },
+        "job": {
+          "name": "Aufgabe",
+          "description": "Welche Aufgabe es war, zum Beispiel earth_up. Der Aktivitätenkalender füllt das selbst aus."
         }
       }
     },

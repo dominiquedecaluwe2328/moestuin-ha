@@ -219,6 +219,10 @@
         "water": "Watered",
         "problem": "Problem spotted",
         "photo": "Photo",
+        "prick_out": "Pricked out",
+        "thin": "Thinned",
+        "cuttings": "Cuttings taken",
+        "care": "Cared for",
         "harvest": "Harvested"
       }
     },
@@ -377,6 +381,9 @@
       },
       "planting_diary": {
         "name": "Planting diary"
+      },
+      "activities": {
+        "name": "Activity calendar"
       }
     },
     "todo": {
@@ -491,6 +498,10 @@
         "photo": {
           "name": "Photo",
           "description": "A photo from Media (media-source://...). Becomes the plant's photo."
+        },
+        "job": {
+          "name": "Job",
+          "description": "Which job it was, for example earth_up. The activity calendar fills this in."
         }
       }
     },

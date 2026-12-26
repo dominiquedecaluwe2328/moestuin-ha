@@ -219,6 +219,10 @@
         "water": "Water gegeven",
         "problem": "Probleem gezien",
         "photo": "Foto",
+        "prick_out": "Verspeend",
+        "thin": "Uitgedund",
+        "cuttings": "Gestekt",
+        "care": "Verzorgd",
         "harvest": "Geoogst"
       }
     },
@@ -377,6 +381,9 @@
       },
       "planting_diary": {
         "name": "Plantagenda"
+      },
+      "activities": {
+        "name": "Activiteitenkalender"
       }
     },
     "todo": {
@@ -491,6 +498,10 @@
         "photo": {
           "name": "Foto",
           "description": "Een foto uit Media (media-source://...). Wordt de foto van de plant."
+        },
+        "job": {
+          "name": "Klus",
+          "description": "Welke klus het was, bijvoorbeeld earth_up. De activiteitenkalender vult dit zelf in."
         }
       }
     },

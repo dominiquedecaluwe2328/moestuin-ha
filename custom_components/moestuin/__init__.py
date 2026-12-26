@@ -17,9 +17,11 @@ from homeassistant.helpers.event import async_call_later, async_track_time_chang
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
+from .activities import async_register_activities
 from .climate import garden_zone
 from .const import (
     ATTR_ACTION,
+    ATTR_JOB,
     ATTR_LOG,
     ATTR_RATING,
     ATTR_VERDICT,
@@ -82,6 +84,7 @@ from .data import MoestuinConfigEntry, MoestuinData
 from .frontend import async_register_app_panel, async_register_card, async_remove_app_panel
 from .garden import Garden
 from .guide import async_register_guide
+from .jobs import Jobs
 from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
 from .shop import Shop
 from .tips import Tips
@@ -119,6 +122,7 @@ LOG_ACTION_SCHEMA = vol.Schema(
         vol.Optional(ATTR_AMOUNT): vol.All(vol.Coerce(float), vol.Range(min=0)),
         vol.Optional(ATTR_UNIT): vol.In(HARVEST_UNITS),
         vol.Optional(ATTR_PHOTO): vol.All(cv.string, vol.Match(r"^media-source://")),
+        vol.Optional(ATTR_JOB): cv.string,
     }
 )
 
@@ -186,6 +190,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the Moestuin actions and the dashboard card."""
     await async_register_card(hass)
     async_register_guide(hass)
+    async_register_activities(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -219,6 +224,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_AMOUNT),
             call.data.get(ATTR_UNIT),
             call.data.get(ATTR_PHOTO),
+            call.data.get(ATTR_JOB),
         )
         return {"plant": plant.as_attributes(data.language, data.garden.location_of(plant)), "entry": entry}
 
@@ -399,10 +405,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     await year_plans.async_load()
     trays = Trays(hass, await hass.async_add_executor_job(partial(MicrogreenDatabase.load, language=language)))
     await trays.async_load()
+    jobs = await hass.async_add_executor_job(Jobs.load)
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
         crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests,
-        year_plans=year_plans, trays=trays,
+        year_plans=year_plans, trays=trays, jobs=jobs,
     )
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())

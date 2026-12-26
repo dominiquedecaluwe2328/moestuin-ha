@@ -18,6 +18,7 @@ from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    CARE_ACTIONS,
     DOMAIN,
     FERTILIZE_INTERVAL_DAYS,
     FERTILIZE_MONTHS,
@@ -110,6 +111,7 @@ class GardenPlant:
         amount: float | None = None,
         unit: str | None = None,
         photo: str | None = None,
+        job: str | None = None,
     ) -> dict[str, Any]:
         """Record something done with this plant."""
         entry: dict[str, Any] = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
@@ -118,9 +120,11 @@ class GardenPlant:
             entry["unit"] = unit or "kg"
         if photo:
             entry["photo"] = photo
+        if job:
+            entry["job"] = job
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
-        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, ACTION_HARVEST) and (self.planted_on is None or day.isoformat() < self.planted_on):
+        if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, ACTION_HARVEST, *CARE_ACTIONS) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
 
