@@ -6,7 +6,8 @@ does not touch the data itself.
 Run after changing data or translations: python3 tools/gen_i18n.py
 
 tools/i18n/*.txt has one text per line: English¦French¦German. aliases.txt has other names
-to find a plant by. Texts that are made from a pattern are translated below.
+to find a plant by. Texts that are made from a pattern are translated below and, for the
+varieties, in i18n_varieties.py.
 Without a translation, a text is shown in English; the script lists what is missing.
 """
 
@@ -19,13 +20,13 @@ import re
 import sys
 from typing import Any
 
+import i18n_varieties
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "i18n"
 DATA = HERE.parent / "custom_components" / "moestuin" / "data"
 LANGUAGES = ("fr", "de")
-# The files of the main list must be complete, the encyclopedia may still have English texts.
-MAIN_FILES = ("crops", "crop_tips", "varieties", "tips", "pests", "microgreens")
-GUIDE_FILES = ("guide", "guide_varieties")
+FILES = ("crops", "crop_tips", "varieties", "tips", "pests", "microgreens", "guide", "guide_varieties")
 
 # Sentences that many texts in crops.txt start with.
 SHARED = {
@@ -150,29 +151,35 @@ def translate(text: str, known: dict[str, tuple[str, str]]) -> tuple[str, str] |
     crop, quote, variety = text.partition(" '")
     if quote and (label := SHORT_NAMES.get(crop) or known.get(crop)):
         return tuple(f"{name} '{variety}" for name in label)
+    return i18n_varieties.translate(text) or joined(text, known)
+
+
+def joined(text: str, known: dict[str, tuple[str, str]]) -> tuple[str, str] | None:
+    """Translate a text of several sentences, of which some are the same for many plants."""
+    if text in known:
+        return known[text]
+    # The longest known beginning first.
+    for end in reversed([match.start() for match in re.finditer(r"(?<=\.) (?=[A-Z])", text)]):
+        if (first := known.get(text[:end])) and (rest := joined(text[end + 1 :], known)):
+            return tuple(f"{one} {two}" for one, two in zip(first, rest, strict=True))
     return None
 
 
 def main() -> int:
     known = table()
     out: dict[str, dict[str, Any]] = {language: {"texts": {}, "aliases": {}} for language in LANGUAGES}
-    incomplete = 0
-    for names in (MAIN_FILES, GUIDE_FILES):
-        texts = dict.fromkeys(
-            text for name in names for text in english(json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))) if text
-        )
-        missing = []
-        for text in texts:
-            if (found := translate(text, known)) is None:
-                missing.append(text)
-                continue
-            for language, value in zip(LANGUAGES, found, strict=True):
-                if value != text:  # the same in both languages: nothing to look up
-                    out[language]["texts"][text] = value
-        print(f"{', '.join(names)}: {len(texts)} texts, {len(missing)} still in English")
-        if names is MAIN_FILES:
-            incomplete = len(missing)
-            print(*missing[:20], sep="\n")
+    texts = dict.fromkeys(
+        text for name in FILES for text in english(json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))) if text
+    )
+    missing = []
+    for text in texts:
+        if (found := translate(text, known)) is None:
+            missing.append(text)
+            continue
+        for language, value in zip(LANGUAGES, found, strict=True):
+            if value != text:  # the same in both languages: nothing to look up
+                out[language]["texts"][text] = value
+    print(f"{len(texts)} texts, {len(missing)} without a translation", *missing[:20], sep="\n")
     for crop_id, *aliases in lines("aliases"):
         for language, value in zip(LANGUAGES, aliases, strict=True):
             if value:
@@ -181,7 +188,7 @@ def main() -> int:
         path = DATA / "i18n" / f"{language}.json"
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    return 1 if incomplete else 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
