@@ -97,15 +97,22 @@ async def test_icons_are_served(hass: HomeAssistant, hass_client, fake_frontend,
     assert "<svg" in await resp.text()
 
 
-def test_paintings_exist() -> None:
-    """Every crop the card lists as painted has its picture."""
-    import re
+def test_one_picture_style() -> None:
+    """Every plant uses its watercolour icon; the old separate paintings are gone."""
     from pathlib import Path
 
     base = Path(__file__).parent.parent / "custom_components" / "moestuin" / "frontend"
-    card = (base / "moestuin-card.js").read_text()
-    start = card.index("const CROP_PAINTINGS")
-    painted = re.findall(r'"([a-z_]+)"', card[start : card.index("]);", start)])
-    assert len(painted) >= 20
-    for crop in painted:
-        assert (base / "paintings" / f"{crop}.webp").is_file(), crop
+    assert not (base / "paintings").exists()
+    assert "paintings" not in (base / "moestuin-card.js").read_text()
+    for icon in (base / "icons").glob("*.svg"):
+        assert 'filter="url(#wash)"' in icon.read_text(), icon.name
+
+
+def test_microgreen_pictures_exist() -> None:
+    """Every microgreen has its tray picture."""
+    import json
+    from pathlib import Path
+
+    base = Path(__file__).parent.parent / "custom_components" / "moestuin"
+    for item in json.loads((base / "data" / "microgreens.json").read_text())["microgreens"]:
+        assert (base / "frontend" / "microgreens" / f"{item['id']}.webp").is_file(), item["id"]
