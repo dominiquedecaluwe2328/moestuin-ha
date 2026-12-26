@@ -1,0 +1,1555 @@
+{
+ "seasons": {
+  "winter": {
+   "temperate": [
+    12,
+    1
+   ],
+   "continental": [
+    1,
+    2
+   ],
+   "cool": [
+    1,
+    2
+   ],
+   "nordic": [
+    2,
+    3
+   ],
+   "mild": [
+    1
+   ],
+   "warm": [
+    1
+   ],
+   "tropical": [
+    1
+   ]
+  },
+  "late_winter": {
+   "temperate": [
+    2,
+    3
+   ],
+   "continental": [
+    2,
+    3
+   ],
+   "cool": [
+    2,
+    3
+   ],
+   "nordic": [
+    3,
+    4
+   ],
+   "mild": [
+    1,
+    2
+   ],
+   "warm": [
+    1
+   ],
+   "tropical": [
+    1
+   ]
+  },
+  "early_spring": {
+   "temperate": [
+    3
+   ],
+   "continental": [
+    4
+   ],
+   "cool": [
+    4
+   ],
+   "nordic": [
+    5
+   ],
+   "mild": [
+    2,
+    3
+   ],
+   "warm": [
+    2
+   ],
+   "tropical": [
+    2
+   ]
+  },
+  "spring": {
+   "temperate": [
+    4,
+    5
+   ],
+   "continental": [
+    4,
+    5
+   ],
+   "cool": [
+    5
+   ],
+   "nordic": [
+    5
+   ],
+   "mild": [
+    3,
+    4
+   ],
+   "warm": [
+    2,
+    3
+   ],
+   "tropical": [
+    2,
+    3
+   ]
+  },
+  "early_summer": {
+   "temperate": [
+    6
+   ],
+   "continental": [
+    6
+   ],
+   "cool": [
+    6,
+    7
+   ],
+   "nordic": [
+    6,
+    7
+   ],
+   "mild": [
+    5,
+    6
+   ],
+   "warm": [
+    4,
+    5
+   ],
+   "tropical": [
+    4,
+    5
+   ]
+  },
+  "summer": {
+   "temperate": [
+    7,
+    8
+   ],
+   "continental": [
+    7,
+    8
+   ],
+   "cool": [
+    7,
+    8
+   ],
+   "nordic": [
+    7,
+    8
+   ],
+   "mild": [
+    6,
+    7,
+    8
+   ],
+   "warm": [
+    5,
+    6
+   ],
+   "tropical": [
+    5,
+    6
+   ]
+  },
+  "late_summer": {
+   "temperate": [
+    8,
+    9
+   ],
+   "continental": [
+    8
+   ],
+   "cool": [
+    8
+   ],
+   "nordic": [
+    8
+   ],
+   "mild": [
+    8,
+    9
+   ],
+   "warm": [
+    9,
+    10
+   ],
+   "tropical": [
+    9,
+    10
+   ]
+  },
+  "autumn": {
+   "temperate": [
+    10,
+    11
+   ],
+   "continental": [
+    10,
+    11
+   ],
+   "cool": [
+    9,
+    10
+   ],
+   "nordic": [
+    9
+   ],
+   "mild": [
+    10,
+    11
+   ],
+   "warm": [
+    11
+   ],
+   "tropical": [
+    11
+   ]
+  },
+  "before_frost": {
+   "temperate": [
+    10,
+    11
+   ],
+   "continental": [
+    10
+   ],
+   "cool": [
+    9,
+    10
+   ],
+   "nordic": [
+    9
+   ],
+   "mild": [],
+   "warm": [],
+   "tropical": []
+  },
+  "order_seeds": {
+   "temperate": [
+    1
+   ],
+   "continental": [
+    1
+   ],
+   "cool": [
+    1
+   ],
+   "nordic": [
+    2
+   ],
+   "mild": [
+    1
+   ],
+   "warm": [
+    7
+   ],
+   "tropical": [
+    7
+   ]
+  },
+  "prepare_beds": {
+   "temperate": [
+    3
+   ],
+   "continental": [
+    4
+   ],
+   "cool": [
+    4
+   ],
+   "nordic": [
+    5
+   ],
+   "mild": [
+    2
+   ],
+   "warm": [
+    9
+   ],
+   "tropical": [
+    9
+   ]
+  },
+  "weeding": {
+   "temperate": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "continental": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cool": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "nordic": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "mild": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "warm": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tropical": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "mulching": {
+   "temperate": [
+    6
+   ],
+   "continental": [
+    6
+   ],
+   "cool": [
+    6,
+    7
+   ],
+   "nordic": [
+    7
+   ],
+   "mild": [
+    5
+   ],
+   "warm": [
+    4
+   ],
+   "tropical": [
+    4
+   ]
+  }
+ },
+ "quick": [
+  "radish",
+  "lettuce",
+  "butterhead",
+  "oak_leaf",
+  "batavia",
+  "romaine",
+  "iceberg_lettuce",
+  "frisee",
+  "spinach",
+  "rocket",
+  "turnip",
+  "kohlrabi",
+  "coriander",
+  "dill",
+  "chervil",
+  "pak_choi",
+  "mizuna",
+  "tatsoi",
+  "komatsuna",
+  "choy_sum",
+  "cress",
+  "turnip_greens",
+  "spring_onion"
+ ],
+ "no_thinning": [
+  "cress",
+  "alfalfa",
+  "mustard",
+  "phacelia"
+ ],
+ "no_pricking_out": [
+  "cucumber",
+  "gherkin",
+  "courgette",
+  "round_courgette",
+  "pattypan",
+  "pumpkin",
+  "butternut",
+  "hokkaido",
+  "spaghetti_squash",
+  "melon",
+  "watermelon",
+  "cucamelon",
+  "achocha",
+  "bitter_melon",
+  "loofah",
+  "kiwano",
+  "sweet_corn",
+  "popcorn",
+  "green_bean",
+  "runner_bean",
+  "yardlong_bean",
+  "borlotti",
+  "edamame",
+  "chickpea",
+  "sugar_snap",
+  "pea",
+  "nasturtium",
+  "sunflower",
+  "okra"
+ ],
+ "jobs": {
+  "sow_indoors": {
+   "category": "sow",
+   "title": {
+    "nl": "Binnen zaaien",
+    "en": "Sow indoors",
+    "fr": "Semer à l'intérieur",
+    "de": "Drinnen säen"
+   },
+   "tip": {
+    "nl": "Zaai in een bakje of potje op een lichte, warme plek.",
+    "en": "Sow in a tray or pot in a light, warm spot.",
+    "fr": "Semez en terrine ou en pot, dans un endroit clair et chaud.",
+    "de": "In eine Schale oder einen Topf säen, hell und warm stellen."
+   }
+  },
+  "sow_outdoors": {
+   "category": "sow",
+   "title": {
+    "nl": "Buiten zaaien",
+    "en": "Sow outdoors",
+    "fr": "Semer dehors",
+    "de": "Draußen säen"
+   },
+   "tip": {
+    "nl": "Zaai dun in rijen en houd de grond vochtig tot alles op is.",
+    "en": "Sow thinly in rows and keep the soil moist until the seedlings are up.",
+    "fr": "Semez clair en lignes et gardez la terre humide jusqu'à la levée.",
+    "de": "Dünn in Reihen säen und die Erde feucht halten, bis alles aufgegangen ist."
+   }
+  },
+  "plant_out": {
+   "category": "plant",
+   "title": {
+    "nl": "Uitplanten",
+    "en": "Plant out",
+    "fr": "Planter dehors",
+    "de": "Auspflanzen"
+   },
+   "tip": {
+    "nl": "Laat jonge planten eerst een week wennen aan buiten en geef na het planten water.",
+    "en": "Let young plants get used to the outdoors for a week first, and water them after planting.",
+    "fr": "Habituez d'abord les jeunes plants à l'extérieur pendant une semaine, puis arrosez après la plantation.",
+    "de": "Jungpflanzen erst eine Woche an draußen gewöhnen und nach dem Pflanzen angießen."
+   }
+  },
+  "set_out": {
+   "category": "plant",
+   "title": {
+    "nl": "Poten",
+    "en": "Set out bulbs and tubers",
+    "fr": "Planter bulbes et tubercules",
+    "de": "Stecken und legen"
+   },
+   "tip": {
+    "nl": "Poot in losse grond, met de punt of de ogen naar boven.",
+    "en": "Plant in loose soil, with the tip or the eyes facing up.",
+    "fr": "Plantez en terre meuble, la pointe ou les germes vers le haut.",
+    "de": "In lockere Erde setzen, Spitze oder Augen nach oben."
+   }
+  },
+  "chit": {
+   "category": "plant",
+   "title": {
+    "nl": "Voorkiemen",
+    "en": "Chit potatoes",
+    "fr": "Faire germer",
+    "de": "Vorkeimen"
+   },
+   "tip": {
+    "nl": "Leg de pootaardappelen met de ogen omhoog in een eierdoos, licht en koel, tot er korte stevige scheuten op zitten.",
+    "en": "Put seed potatoes in an egg box with the eyes up, light and cool, until they have short, sturdy shoots.",
+    "fr": "Posez les plants dans une boîte à œufs, germes vers le haut, au frais et à la lumière, jusqu'à avoir des germes courts et trapus.",
+    "de": "Pflanzkartoffeln mit den Augen nach oben in einen Eierkarton legen, hell und kühl, bis kurze, kräftige Triebe da sind."
+   },
+   "rules": [
+    {
+     "crops": [
+      "potato"
+     ],
+     "before": [
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  "prick_out": {
+   "category": "thin",
+   "title": {
+    "nl": "Verspenen",
+    "en": "Prick out",
+    "fr": "Repiquer en godets",
+    "de": "Pikieren"
+   },
+   "tip": {
+    "nl": "Zet zaailingen bij het eerste echte blad elk in een eigen potje.",
+    "en": "Move seedlings to a pot of their own at the first true leaf.",
+    "fr": "À la première vraie feuille, installez chaque semis dans son propre godet.",
+    "de": "Sämlinge beim ersten echten Blatt einzeln in Töpfchen setzen."
+   }
+  },
+  "thin": {
+   "category": "thin",
+   "title": {
+    "nl": "Uitdunnen",
+    "en": "Thin out",
+    "fr": "Éclaircir",
+    "de": "Ausdünnen"
+   },
+   "tip": {
+    "nl": "Trek de zwakste plantjes weg zodra ze 2 à 3 echte blaadjes hebben, liefst als de grond vochtig is.",
+    "en": "Pull out the weakest seedlings once they have 2 to 3 true leaves, preferably when the soil is moist.",
+    "fr": "Arrachez les plants les plus faibles dès qu'ils ont 2 à 3 vraies feuilles, de préférence en terre humide.",
+    "de": "Die schwächsten Pflänzchen ziehen, sobald sie 2 bis 3 echte Blätter haben, am besten bei feuchter Erde."
+   }
+  },
+  "cuttings_soft": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Stekken",
+    "en": "Take cuttings",
+    "fr": "Bouturer",
+    "de": "Stecklinge schneiden"
+   },
+   "tip": {
+    "nl": "Knip een jonge top van ongeveer 10 cm af, haal de onderste blaadjes weg en zet hem in water of vochtige stekgrond.",
+    "en": "Cut a young tip of about 10 cm, remove the lower leaves and put it in water or moist cutting compost.",
+    "fr": "Coupez une jeune tige d'environ 10 cm, retirez les feuilles du bas et placez-la dans l'eau ou un terreau à boutures humide.",
+    "de": "Eine junge Spitze von etwa 10 cm abschneiden, untere Blätter entfernen und in Wasser oder feuchte Anzuchterde stellen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "mint",
+      "peppermint",
+      "spearmint",
+      "moroccan_mint",
+      "apple_mint",
+      "chocolate_mint",
+      "strawberry_mint",
+      "ginger_mint",
+      "japanese_mint",
+      "water_mint",
+      "lemon_balm",
+      "lemon_verbena",
+      "oregano",
+      "greek_oregano",
+      "tarragon",
+      "hyssop",
+      "stevia",
+      "vietnamese_coriander",
+      "pineapple_sage",
+      "fuchsia",
+      "bergamot",
+      "blueberry",
+      "kiwi",
+      "kiwiberry",
+      "nepitella"
+     ],
+     "season": "early_summer",
+     "min_age": 1
+    },
+    {
+     "crops": [
+      "basil",
+      "thai_basil",
+      "lemon_basil",
+      "purple_basil",
+      "greek_basil",
+      "holy_basil",
+      "cinnamon_basil"
+     ],
+     "after": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "cuttings_semi": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Zomerstekken nemen",
+    "en": "Take summer cuttings",
+    "fr": "Boutures d'été",
+    "de": "Sommerstecklinge schneiden"
+   },
+   "tip": {
+    "nl": "Neem scheuten van dit jaar die onderaan al wat stevig worden, ongeveer 10 cm. Zet ze in zanderige grond, uit de zon.",
+    "en": "Take this year's shoots that are starting to firm up at the base, about 10 cm. Put them in sandy compost, out of the sun.",
+    "fr": "Prélevez des pousses de l'année qui durcissent à la base, d'environ 10 cm. Installez-les dans un mélange sableux, à l'abri du soleil.",
+    "de": "Diesjährige Triebe nehmen, die unten schon fest werden, etwa 10 cm. In sandige Erde stecken, nicht in die Sonne."
+   },
+   "rules": [
+    {
+     "crops": [
+      "thyme",
+      "lemon_thyme",
+      "creeping_thyme",
+      "rosemary",
+      "sage",
+      "purple_sage",
+      "lavender",
+      "bay_laurel",
+      "curry_plant",
+      "winter_savory",
+      "myrtle",
+      "elaeagnus",
+      "pelargonium_rose",
+      "scented_geranium",
+      "southernwood",
+      "fruit_sage"
+     ],
+     "season": "late_summer",
+     "min_age": 3
+    }
+   ]
+  },
+  "cuttings_hard": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Winterstekken nemen",
+    "en": "Take hardwood cuttings",
+    "fr": "Boutures de bois sec",
+    "de": "Steckhölzer schneiden"
+   },
+   "tip": {
+    "nl": "Knip na de bladval kale takken van dit jaar in stukken van 20 à 25 cm en steek ze voor twee derde in de grond.",
+    "en": "After leaf fall, cut bare shoots of this year into pieces of 20 to 25 cm and push them two thirds into the soil.",
+    "fr": "Après la chute des feuilles, coupez des rameaux nus de l'année en tronçons de 20 à 25 cm et enfoncez-les aux deux tiers en terre.",
+    "de": "Nach dem Laubfall kahle diesjährige Triebe in 20 bis 25 cm lange Stücke schneiden und zu zwei Dritteln in die Erde stecken."
+   },
+   "rules": [
+    {
+     "crops": [
+      "redcurrant",
+      "blackcurrant",
+      "jostaberry",
+      "gooseberry",
+      "grape",
+      "fig",
+      "elder",
+      "honeyberry",
+      "goji",
+      "mulberry"
+     ],
+     "season": "autumn",
+     "min_age": 12
+    }
+   ]
+  },
+  "runners": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Uitlopers oppotten of weghalen",
+    "en": "Pot up or remove runners",
+    "fr": "Repiquer ou retirer les stolons",
+    "de": "Ausläufer eintopfen oder entfernen"
+   },
+   "tip": {
+    "nl": "Zet de eerste plantjes aan de uitlopers in een potje voor nieuwe planten. Knip de rest weg.",
+    "en": "Root the first plantlets on the runners in a pot for new plants. Cut off the rest.",
+    "fr": "Mettez en godet les premières plantules des stolons pour obtenir de nouveaux plants. Coupez le reste.",
+    "de": "Die ersten Pflänzchen an den Ausläufern für neue Pflanzen in Töpfe setzen. Den Rest abschneiden."
+   },
+   "rules": [
+    {
+     "crops": [
+      "strawberry",
+      "musk_strawberry",
+      "virginia_strawberry",
+      "beach_strawberry",
+      "apricot_strawberry"
+     ],
+     "season": "summer",
+     "min_age": 2
+    }
+   ]
+  },
+  "layer": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Toppen afleggen",
+    "en": "Tip layer",
+    "fr": "Marcotter les extrémités",
+    "de": "Triebspitzen absenken"
+   },
+   "tip": {
+    "nl": "Buig een lange scheut naar de grond en bedek de top met aarde. In het voorjaar is het een nieuwe plant.",
+    "en": "Bend a long shoot to the ground and cover the tip with soil. By spring it is a new plant.",
+    "fr": "Courbez une longue tige jusqu'au sol et couvrez l'extrémité de terre. Au printemps, c'est un nouveau plant.",
+    "de": "Einen langen Trieb zum Boden biegen und die Spitze mit Erde bedecken. Im Frühjahr ist es eine neue Pflanze."
+   },
+   "rules": [
+    {
+     "crops": [
+      "blackberry",
+      "loganberry",
+      "wineberry",
+      "black_raspberry"
+     ],
+     "season": "late_summer",
+     "min_age": 10
+    }
+   ]
+  },
+  "divide": {
+   "category": "cuttings",
+   "title": {
+    "nl": "Scheuren",
+    "en": "Divide",
+    "fr": "Diviser",
+    "de": "Teilen"
+   },
+   "tip": {
+    "nl": "Schep een oude pol uit de grond, steek hem in stukken en plant die apart terug. Eens per 3 jaar is genoeg.",
+    "en": "Lift an old clump, split it and replant the pieces. Once every 3 years is enough.",
+    "fr": "Déterrez une vieille touffe, divisez-la et replantez les morceaux. Une fois tous les 3 ans suffit.",
+    "de": "Einen alten Horst ausgraben, teilen und die Stücke einzeln einpflanzen. Alle 3 Jahre reicht."
+   },
+   "rules": [
+    {
+     "crops": [
+      "mint",
+      "peppermint",
+      "spearmint",
+      "moroccan_mint",
+      "apple_mint",
+      "chocolate_mint",
+      "strawberry_mint",
+      "ginger_mint",
+      "japanese_mint",
+      "water_mint",
+      "chives",
+      "garlic_chives",
+      "rhubarb",
+      "lovage",
+      "sorrel",
+      "oregano",
+      "greek_oregano",
+      "tarragon",
+      "lemon_balm",
+      "artichoke",
+      "hemerocallis",
+      "sweet_woodruff",
+      "welsh_onion",
+      "society_garlic",
+      "costmary"
+     ],
+     "season": "early_spring",
+     "min_age": 24
+    }
+   ]
+  },
+  "water": {
+   "category": "water",
+   "title": {
+    "nl": "Water geven",
+    "en": "Water",
+    "fr": "Arroser",
+    "de": "Gießen"
+   },
+   "tip": {
+    "nl": "Geef liever één of twee keer per week veel dan elke dag een beetje, 's ochtends en aan de voet. Regen telt mee.",
+    "en": "Rather water well once or twice a week than a little every day, in the morning and at the base. Rain counts.",
+    "fr": "Mieux vaut arroser copieusement une ou deux fois par semaine qu'un peu chaque jour, le matin et au pied. La pluie compte.",
+    "de": "Lieber ein- oder zweimal pro Woche kräftig gießen als täglich ein bisschen, morgens und am Boden. Regen zählt mit."
+   }
+  },
+  "fertilize": {
+   "category": "feed",
+   "title": {
+    "nl": "Bemesten",
+    "en": "Feed",
+    "fr": "Fertiliser",
+    "de": "Düngen"
+   },
+   "tip": {
+    "nl": "Geef organische mest of compost op vochtige grond en hark het licht in.",
+    "en": "Give organic fertiliser or compost on moist soil and rake it in lightly.",
+    "fr": "Apportez un engrais organique ou du compost sur sol humide et griffez légèrement.",
+    "de": "Organischen Dünger oder Kompost auf feuchte Erde geben und leicht einharken."
+   }
+  },
+  "support": {
+   "category": "care",
+   "title": {
+    "nl": "Steun geven en opbinden",
+    "en": "Support and tie in",
+    "fr": "Tuteurer et attacher",
+    "de": "Stützen und anbinden"
+   },
+   "tip": {
+    "nl": "Zet stokken, gaas of een net en leid de planten erlangs.",
+    "en": "Put up canes, mesh or a net and guide the plants along it.",
+    "fr": "Installez des tuteurs, un grillage ou un filet et guidez les plantes.",
+    "de": "Stäbe, Gitter oder ein Netz aufstellen und die Pflanzen daran leiten."
+   },
+   "rules": [
+    {
+     "crops": [
+      "tomato",
+      "cucumber",
+      "gherkin",
+      "melon",
+      "cucamelon",
+      "achocha",
+      "bitter_melon",
+      "loofah",
+      "kiwano",
+      "malabar_spinach"
+     ],
+     "after": [
+      0,
+      2
+     ]
+    },
+    {
+     "crops": [
+      "pea",
+      "snow_pea",
+      "marrowfat_pea",
+      "sugar_snap",
+      "runner_bean",
+      "yardlong_bean"
+     ],
+     "after": [
+      0,
+      1
+     ]
+    },
+    {
+     "crops": [
+      "bell_pepper",
+      "chili_pepper",
+      "eggplant",
+      "tomatillo",
+      "dahlia"
+     ],
+     "after": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "side_shoots": {
+   "category": "care",
+   "title": {
+    "nl": "Dieven",
+    "en": "Pinch out side shoots",
+    "fr": "Pincer les gourmands",
+    "de": "Ausgeizen"
+   },
+   "tip": {
+    "nl": "Breek elke week de scheuten weg die tussen stengel en blad groeien. Bij struiktomaten hoeft het niet.",
+    "en": "Every week, snap off the shoots between stem and leaf. Bush tomatoes don't need it.",
+    "fr": "Chaque semaine, cassez les pousses entre la tige et les feuilles. Inutile pour les tomates buissonnantes.",
+    "de": "Jede Woche die Triebe zwischen Stängel und Blatt ausbrechen. Bei Buschtomaten ist das nicht nötig."
+   },
+   "rules": [
+    {
+     "crops": [
+      "tomato"
+     ],
+     "after": [
+      1,
+      3
+     ]
+    }
+   ],
+   "repeat": true
+  },
+  "top": {
+   "category": "care",
+   "title": {
+    "nl": "Toppen",
+    "en": "Pinch out the tops",
+    "fr": "Pincer les têtes",
+    "de": "Entspitzen"
+   },
+   "tip": {
+    "nl": "Knijp de groeitop eruit. De plant steekt zijn kracht dan in vruchten, spruiten of zijscheuten.",
+    "en": "Pinch out the growing tip, so the plant puts its energy into fruit, sprouts or side shoots.",
+    "fr": "Pincez l'extrémité : la plante met alors son énergie dans les fruits, les choux ou les pousses latérales.",
+    "de": "Die Triebspitze auskneifen, dann steckt die Pflanze ihre Kraft in Früchte, Röschen oder Seitentriebe."
+   },
+   "rules": [
+    {
+     "crops": [
+      "broad_bean"
+     ],
+     "after": [
+      3,
+      3
+     ]
+    },
+    {
+     "crops": [
+      "brussels_sprouts"
+     ],
+     "after": [
+      4,
+      4
+     ]
+    },
+    {
+     "crops": [
+      "melon",
+      "watermelon"
+     ],
+     "after": [
+      1,
+      1
+     ]
+    },
+    {
+     "crops": [
+      "basil",
+      "thai_basil",
+      "lemon_basil",
+      "purple_basil",
+      "holy_basil",
+      "cinnamon_basil"
+     ],
+     "after": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  "earth_up": {
+   "category": "care",
+   "title": {
+    "nl": "Aanaarden",
+    "en": "Earth up",
+    "fr": "Butter",
+    "de": "Anhäufeln"
+   },
+   "tip": {
+    "nl": "Trek losse aarde tegen de stengels omhoog.",
+    "en": "Draw loose soil up around the stems.",
+    "fr": "Ramenez de la terre meuble autour des tiges.",
+    "de": "Lockere Erde an die Stängel ziehen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "potato"
+     ],
+     "after": [
+      1,
+      2
+     ]
+    },
+    {
+     "crops": [
+      "leek"
+     ],
+     "after": [
+      1,
+      3
+     ]
+    },
+    {
+     "crops": [
+      "fennel",
+      "celery"
+     ],
+     "after": [
+      2,
+      2
+     ]
+    },
+    {
+     "crops": [
+      "brussels_sprouts"
+     ],
+     "after": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "blanch": {
+   "category": "care",
+   "title": {
+    "nl": "Bleken",
+    "en": "Blanch",
+    "fr": "Blanchir",
+    "de": "Bleichen"
+   },
+   "tip": {
+    "nl": "Bind de bladeren samen of vouw een blad over het hart, dan blijft het licht en mild. Doe dit bij droog weer.",
+    "en": "Tie the leaves together or fold a leaf over the heart to keep it pale and mild. Do this in dry weather.",
+    "fr": "Liez les feuilles ou repliez-en une sur le cœur pour le garder pâle et doux. À faire par temps sec.",
+    "de": "Blätter zusammenbinden oder ein Blatt über das Herz falten, dann bleibt es hell und mild. Bei trockenem Wetter machen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "endive",
+      "escarole",
+      "frisee"
+     ],
+     "after": [
+      2,
+      2
+     ]
+    },
+    {
+     "crops": [
+      "cauliflower"
+     ],
+     "after": [
+      2,
+      2
+     ]
+    },
+    {
+     "crops": [
+      "cardoon"
+     ],
+     "after": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "net": {
+   "category": "care",
+   "title": {
+    "nl": "Insectengaas erover",
+    "en": "Cover with insect mesh",
+    "fr": "Poser un filet anti-insectes",
+    "de": "Insektennetz auflegen"
+   },
+   "tip": {
+    "nl": "Leg meteen na het zaaien of planten fijn gaas over het bed en maak de randen dicht.",
+    "en": "Put fine mesh over the bed right after sowing or planting and close the edges.",
+    "fr": "Posez un filet fin sur la planche juste après le semis ou la plantation et fermez bien les bords.",
+    "de": "Gleich nach dem Säen oder Pflanzen ein feines Netz über das Beet legen und die Ränder schließen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "broccoli",
+      "cauliflower",
+      "cabbage",
+      "red_cabbage",
+      "savoy_cabbage",
+      "pointed_cabbage",
+      "chinese_cabbage",
+      "romanesco",
+      "kale",
+      "cavolo_nero",
+      "brussels_sprouts",
+      "kohlrabi",
+      "pak_choi",
+      "turnip",
+      "mizuna",
+      "swede",
+      "kailan",
+      "sprouting_broccoli",
+      "broccolini",
+      "kalettes",
+      "carrot",
+      "leek"
+     ],
+     "after": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "straw": {
+   "category": "care",
+   "title": {
+    "nl": "Stro onder de vruchten",
+    "en": "Straw under the fruit",
+    "fr": "Pailler sous les fruits",
+    "de": "Stroh unterlegen"
+   },
+   "tip": {
+    "nl": "Leg stro rond de planten, dan blijven de aardbeien schoon en droog.",
+    "en": "Lay straw around the plants to keep the strawberries clean and dry.",
+    "fr": "Étalez de la paille autour des plants pour garder les fraises propres et sèches.",
+    "de": "Stroh um die Pflanzen legen, dann bleiben die Erdbeeren sauber und trocken."
+   },
+   "rules": [
+    {
+     "crops": [
+      "strawberry",
+      "musk_strawberry",
+      "virginia_strawberry",
+      "apricot_strawberry"
+     ],
+     "season": "spring",
+     "min_age": 1
+    }
+   ]
+  },
+  "flower_stalks": {
+   "category": "care",
+   "title": {
+    "nl": "Bloemstengels weghalen",
+    "en": "Remove flower stalks",
+    "fr": "Retirer les hampes florales",
+    "de": "Blütenstängel entfernen"
+   },
+   "tip": {
+    "nl": "Haal bloemstengels weg zodra je ze ziet, dan gaat de kracht naar blad, stengel of bol.",
+    "en": "Remove flower stalks as soon as you see them, so the energy goes to the leaves, stems or bulb.",
+    "fr": "Retirez les hampes dès qu'elles apparaissent : l'énergie va alors aux feuilles, aux tiges ou au bulbe.",
+    "de": "Blütenstängel entfernen, sobald sie erscheinen, dann geht die Kraft in Blätter, Stiele oder Zwiebel."
+   },
+   "rules": [
+    {
+     "crops": [
+      "rhubarb"
+     ],
+     "season": "spring",
+     "min_age": 1
+    },
+    {
+     "crops": [
+      "garlic",
+      "elephant_garlic",
+      "sorrel"
+     ],
+     "season": "early_summer",
+     "min_age": 1
+    }
+   ]
+  },
+  "prune_winter": {
+   "category": "care",
+   "title": {
+    "nl": "Snoeien",
+    "en": "Prune",
+    "fr": "Tailler",
+    "de": "Schneiden"
+   },
+   "tip": {
+    "nl": "Haal dode, kruisende en te dichte takken weg op een droge, vorstvrije dag.",
+    "en": "Remove dead, crossing and crowded branches on a dry day without frost.",
+    "fr": "Retirez le bois mort et les branches qui se croisent ou sont trop serrées, par temps sec et sans gel.",
+    "de": "Tote, kreuzende und zu dichte Äste an einem trockenen, frostfreien Tag entfernen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "apple",
+      "pear",
+      "nashi",
+      "quince",
+      "medlar",
+      "redcurrant",
+      "blackcurrant",
+      "jostaberry",
+      "gooseberry",
+      "blueberry",
+      "aronia",
+      "elder",
+      "goji",
+      "rose_rugosa",
+      "rose_damask",
+      "hibiscus_syriacus"
+     ],
+     "season": "late_winter",
+     "min_age": 10
+    },
+    {
+     "crops": [
+      "grape",
+      "kiwi",
+      "kiwiberry"
+     ],
+     "season": "winter",
+     "min_age": 10
+    }
+   ]
+  },
+  "prune_summer": {
+   "category": "care",
+   "title": {
+    "nl": "Zomersnoei",
+    "en": "Summer pruning",
+    "fr": "Taille d'été",
+    "de": "Sommerschnitt"
+   },
+   "tip": {
+    "nl": "Snoei steenvruchten na de oogst bij droog weer. In de winter is de kans op ziektes groter.",
+    "en": "Prune stone fruit after the harvest in dry weather. In winter there is more risk of disease.",
+    "fr": "Taillez les arbres à noyau après la récolte, par temps sec. En hiver, le risque de maladie est plus grand.",
+    "de": "Steinobst nach der Ernte bei trockenem Wetter schneiden. Im Winter ist das Krankheitsrisiko größer."
+   },
+   "rules": [
+    {
+     "crops": [
+      "plum",
+      "peach",
+      "apricot",
+      "sweet_cherry",
+      "sour_cherry",
+      "nanking_cherry"
+     ],
+     "season": "summer",
+     "min_age": 10
+    }
+   ]
+  },
+  "old_canes": {
+   "category": "care",
+   "title": {
+    "nl": "Oude takken wegknippen",
+    "en": "Cut out old canes",
+    "fr": "Couper les vieilles cannes",
+    "de": "Alte Ruten entfernen"
+   },
+   "tip": {
+    "nl": "Knip takken die vrucht gaven bij de grond af en bind de nieuwe aan. Bij herfstframbozen knip je pas laat in de winter alles af.",
+    "en": "Cut canes that have fruited down to the ground and tie in the new ones. Autumn raspberries are cut down completely in late winter.",
+    "fr": "Coupez au ras du sol les cannes qui ont fructifié et attachez les nouvelles. Les framboisiers remontants se rabattent entièrement à la fin de l'hiver.",
+    "de": "Abgetragene Ruten am Boden abschneiden und die neuen anbinden. Herbsthimbeeren erst im Spätwinter ganz abschneiden."
+   },
+   "rules": [
+    {
+     "crops": [
+      "raspberry",
+      "blackberry",
+      "loganberry",
+      "wineberry",
+      "black_raspberry"
+     ],
+     "season": "autumn",
+     "min_age": 10
+    }
+   ]
+  },
+  "trim": {
+   "category": "care",
+   "title": {
+    "nl": "Terugknippen na de bloei",
+    "en": "Trim after flowering",
+    "fr": "Rabattre après la floraison",
+    "de": "Nach der Blüte zurückschneiden"
+   },
+   "tip": {
+    "nl": "Knip uitgebloeide stengels en een klein stukje groen weg. Knip niet in het kale, oude hout.",
+    "en": "Cut off faded flowers and a little green growth. Don't cut into bare, old wood.",
+    "fr": "Coupez les fleurs fanées et un peu de vert. Ne taillez pas dans le vieux bois nu.",
+    "de": "Verblühtes und ein kleines Stück Grün abschneiden. Nicht ins kahle, alte Holz schneiden."
+   },
+   "rules": [
+    {
+     "crops": [
+      "thyme",
+      "lemon_thyme",
+      "creeping_thyme",
+      "oregano",
+      "greek_oregano",
+      "lavender",
+      "hyssop",
+      "winter_savory",
+      "lemon_balm",
+      "curry_plant"
+     ],
+     "season": "late_summer",
+     "min_age": 3
+    }
+   ]
+  },
+  "prune_spring": {
+   "category": "care",
+   "title": {
+    "nl": "Voorjaarssnoei",
+    "en": "Spring trim",
+    "fr": "Taille de printemps",
+    "de": "Frühjahrsschnitt"
+   },
+   "tip": {
+    "nl": "Knip de plant terug tot net boven het oude hout, zodra er nieuwe blaadjes komen.",
+    "en": "Cut the plant back to just above the old wood as soon as new leaves appear.",
+    "fr": "Rabattez la plante juste au-dessus du vieux bois dès l'apparition des nouvelles feuilles.",
+    "de": "Die Pflanze bis knapp über das alte Holz zurückschneiden, sobald neue Blätter kommen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "sage",
+      "purple_sage",
+      "southernwood",
+      "lemon_verbena"
+     ],
+     "season": "spring",
+     "min_age": 8
+    }
+   ]
+  },
+  "cut_back": {
+   "category": "care",
+   "title": {
+    "nl": "Afgestorven loof afknippen",
+    "en": "Cut back dead foliage",
+    "fr": "Couper le feuillage fané",
+    "de": "Abgestorbenes Laub abschneiden"
+   },
+   "tip": {
+    "nl": "Wacht tot het loof geel of bruin is en knip het dan vlak boven de grond af.",
+    "en": "Wait until the foliage is yellow or brown, then cut it just above the ground.",
+    "fr": "Attendez que le feuillage soit jaune ou brun, puis coupez-le au ras du sol.",
+    "de": "Warten, bis das Laub gelb oder braun ist, dann knapp über dem Boden abschneiden."
+   },
+   "rules": [
+    {
+     "crops": [
+      "mint",
+      "peppermint",
+      "spearmint",
+      "moroccan_mint",
+      "apple_mint",
+      "chocolate_mint",
+      "strawberry_mint",
+      "ginger_mint",
+      "japanese_mint",
+      "water_mint",
+      "asparagus",
+      "tarragon",
+      "lovage",
+      "jerusalem_artichoke"
+     ],
+     "season": "autumn",
+     "min_age": 3
+    }
+   ]
+  },
+  "force_roots": {
+   "category": "care",
+   "title": {
+    "nl": "Wortels rooien voor witlof",
+    "en": "Lift roots for forcing",
+    "fr": "Arracher les racines à forcer",
+    "de": "Wurzeln zum Treiben ausgraben"
+   },
+   "tip": {
+    "nl": "Rooi de wortels, knip het blad op 3 cm af en zet ze rechtop in een emmer aarde in het donker.",
+    "en": "Lift the roots, trim the leaves to 3 cm and stand them upright in a bucket of soil in the dark.",
+    "fr": "Arrachez les racines, coupez les feuilles à 3 cm et placez-les debout dans un seau de terre, à l'obscurité.",
+    "de": "Wurzeln ausgraben, Blätter auf 3 cm kürzen und aufrecht in einem Eimer Erde dunkel stellen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "chicory"
+     ],
+     "after": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  "winter_protect": {
+   "category": "care",
+   "title": {
+    "nl": "Beschermen tegen de winter",
+    "en": "Protect for winter",
+    "fr": "Protéger pour l'hiver",
+    "de": "Winterschutz"
+   },
+   "tip": {
+    "nl": "Dek de voet af met blad of stro. Zet planten in pot vorstvrij en licht weg.",
+    "en": "Cover the base with leaves or straw. Move potted plants to a light, frost-free place.",
+    "fr": "Couvrez le pied de feuilles ou de paille. Rentrez les plantes en pot dans un endroit clair et hors gel.",
+    "de": "Den Fuß mit Laub oder Stroh abdecken. Topfpflanzen hell und frostfrei stellen."
+   },
+   "rules": [
+    {
+     "crops": [
+      "rosemary",
+      "bay_laurel",
+      "artichoke",
+      "lemon_verbena",
+      "tarragon",
+      "lemongrass",
+      "fig",
+      "olive",
+      "lemon",
+      "orange",
+      "mandarin",
+      "kumquat",
+      "lime",
+      "myrtle",
+      "pomegranate",
+      "passionflower",
+      "fuchsia",
+      "scented_geranium",
+      "pelargonium_rose",
+      "pineapple_sage",
+      "stevia",
+      "curry_plant"
+     ],
+     "season": "before_frost",
+     "min_age": 2
+    }
+   ]
+  },
+  "order_seeds": {
+   "category": "care",
+   "title": {
+    "nl": "Zaden nakijken en bestellen",
+    "en": "Check and order seeds",
+    "fr": "Vérifier et commander les graines",
+    "de": "Saatgut prüfen und bestellen"
+   },
+   "tip": {
+    "nl": "Kijk wat je nog hebt en of het nog kiemt, en bestel wat ontbreekt.",
+    "en": "See what you still have and whether it still germinates, and order what is missing.",
+    "fr": "Regardez ce qu'il vous reste et si les graines germent encore, puis commandez ce qui manque.",
+    "de": "Nachsehen, was noch da ist und ob es noch keimt, und Fehlendes bestellen."
+   },
+   "general": "order_seeds"
+  },
+  "prepare_beds": {
+   "category": "care",
+   "title": {
+    "nl": "Bedden klaarmaken",
+    "en": "Prepare the beds",
+    "fr": "Préparer les planches",
+    "de": "Beete vorbereiten"
+   },
+   "tip": {
+    "nl": "Haal onkruid weg, maak de grond los zonder hem te keren en verdeel een laagje compost.",
+    "en": "Remove weeds, loosen the soil without turning it and spread a layer of compost.",
+    "fr": "Désherbez, ameublissez la terre sans la retourner et étalez une couche de compost.",
+    "de": "Unkraut entfernen, den Boden lockern, ohne ihn umzugraben, und eine Schicht Kompost verteilen."
+   },
+   "general": "prepare_beds"
+  },
+  "weed": {
+   "category": "care",
+   "title": {
+    "nl": "Wieden en schoffelen",
+    "en": "Weed and hoe",
+    "fr": "Désherber et biner",
+    "de": "Jäten und hacken"
+   },
+   "tip": {
+    "nl": "Schoffel elke week even op een droge dag, dan blijft het onkruid klein.",
+    "en": "Hoe briefly every week on a dry day to keep weeds small.",
+    "fr": "Binez un peu chaque semaine par temps sec pour garder les mauvaises herbes petites.",
+    "de": "Jede Woche kurz an einem trockenen Tag hacken, dann bleibt das Unkraut klein."
+   },
+   "general": "weeding",
+   "repeat": true
+  },
+  "mulch": {
+   "category": "care",
+   "title": {
+    "nl": "Mulchen",
+    "en": "Mulch",
+    "fr": "Pailler",
+    "de": "Mulchen"
+   },
+   "tip": {
+    "nl": "Leg een laag gemaaid gras of stro tussen de planten. De grond blijft vochtig en er komt minder onkruid.",
+    "en": "Spread grass clippings or straw between the plants. The soil stays moist and there are fewer weeds.",
+    "fr": "Étalez de la tonte ou de la paille entre les plantes. Le sol reste humide et il y a moins de mauvaises herbes.",
+    "de": "Rasenschnitt oder Stroh zwischen den Pflanzen verteilen. Der Boden bleibt feucht und es wächst weniger Unkraut."
+   },
+   "general": "mulching"
+  },
+  "winter_ready": {
+   "category": "care",
+   "title": {
+    "nl": "Tuin winterklaar maken",
+    "en": "Get the garden ready for winter",
+    "fr": "Préparer le jardin pour l'hiver",
+    "de": "Garten winterfest machen"
+   },
+   "tip": {
+    "nl": "Dek lege bedden af met blad of compost en tap de buitenkraan af voor het gaat vriezen.",
+    "en": "Cover empty beds with leaves or compost and drain the outdoor tap before it freezes.",
+    "fr": "Couvrez les planches vides de feuilles ou de compost et vidangez le robinet extérieur avant le gel.",
+    "de": "Leere Beete mit Laub oder Kompost abdecken und den Außenhahn vor dem Frost entleeren."
+   },
+   "general": "before_frost"
+  },
+  "harvest": {
+   "category": "harvest",
+   "title": {
+    "nl": "Oogsten",
+    "en": "Harvest",
+    "fr": "Récolter",
+    "de": "Ernten"
+   },
+   "tip": {
+    "nl": "Kijk of het rijp is. Vaak plukken houdt veel planten aan de groei.",
+    "en": "Check if it is ready. Picking often keeps many plants producing.",
+    "fr": "Vérifiez si c'est mûr. Cueillir souvent stimule beaucoup de plantes.",
+    "de": "Schau, ob es reif ist. Häufiges Ernten hält viele Pflanzen in Schwung."
+   }
+  },
+  "dig_in": {
+   "category": "care",
+   "title": {
+    "nl": "Groenbemester maaien",
+    "en": "Mow green manure",
+    "fr": "Faucher l'engrais vert",
+    "de": "Gründüngung mähen"
+   },
+   "tip": {
+    "nl": "Maai voor er zaad komt, laat het een paar dagen liggen en werk het licht door de grond.",
+    "en": "Mow before it sets seed, leave it for a few days and work it lightly into the soil.",
+    "fr": "Fauchez avant la montée en graines, laissez sécher quelques jours et incorporez légèrement au sol.",
+    "de": "Vor der Samenbildung mähen, ein paar Tage liegen lassen und leicht einarbeiten."
+   }
+  }
+ }
+}

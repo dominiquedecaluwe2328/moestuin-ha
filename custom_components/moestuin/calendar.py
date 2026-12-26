@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from .activities import activities
 from .const import ACTIONS, LOG_FERTILIZE
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
@@ -22,7 +23,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the calendar."""
-    async_add_entities([GardenCalendar(entry), PlantingDiaryCalendar(entry)])
+    async_add_entities([GardenCalendar(entry), PlantingDiaryCalendar(entry), ActivitiesCalendar(entry)])
 
 
 def _month_start(year: int, month: int) -> date:
@@ -155,3 +156,63 @@ class PlantingDiaryCalendar(MoestuinEntity, CalendarEntity):
     ) -> list[CalendarEvent]:
         """Return the diary events between two dates."""
         return diary_events(self.data, start_date.date(), end_date.date() + timedelta(days=1))
+
+
+def activity_events(hass: HomeAssistant, data: MoestuinData, today: date) -> list[CalendarEvent]:
+    """Return one event per job and month, for the own plants, and one per day for feeding."""
+    result = activities(hass, data, today, data.language)
+    events: list[CalendarEvent] = []
+    for month in result["months"]:
+        start = _month_start(month["year"], month["month"])
+        end = _month_start(month["year"], month["month"] + 1)
+        for item in month["jobs"]:
+            job = result["jobs"][item["job"]]
+            uid = f"{item['job']}-{start.isoformat()}"
+            open_plants = [plant for plant in item["plants"] if not plant["done"]]
+            if item["plants"] and not open_plants:
+                continue  # all done
+            by_day: dict[date | None, list[str]] = {}
+            for plant in open_plants:
+                for day in [date.fromisoformat(day) for day in plant["dates"]] or [None]:
+                    by_day.setdefault(day, []).append(plant["name"])
+            for day, names in (by_day or {None: []}).items():
+                unique = sorted(set(names), key=str.casefold)
+                events.append(
+                    CalendarEvent(
+                        start=day or start,
+                        end=day + timedelta(days=1) if day else end,
+                        summary=f"{job['title']}: {', '.join(unique)}" if unique else job["title"],
+                        description=job["tip"],
+                        uid=f"{uid}-{day.isoformat()}" if day else uid,
+                    )
+                )
+    events.sort(key=lambda event: event.start)
+    return events
+
+
+class ActivitiesCalendar(MoestuinEntity, CalendarEntity):
+    """Everything to do in the own garden in the coming twelve months."""
+
+    _attr_icon = "mdi:calendar-check"
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the calendar."""
+        super().__init__(entry, "activities")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden or the year plan changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+        self.async_on_remove(self.data.year_plans.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def event(self) -> CalendarEvent | None:
+        """Return the first activity that is not over."""
+        events = activity_events(self.hass, self.data, dt_util.now().date())
+        return events[0] if events else None
+
+    async def async_get_events(
+        self, hass: HomeAssistant, start_date: datetime, end_date: datetime
+    ) -> list[CalendarEvent]:
+        """Return the activities between two dates."""
+        events = activity_events(hass, self.data, dt_util.now().date())
+        return [event for event in events if event.end > start_date.date() and event.start <= end_date.date()]

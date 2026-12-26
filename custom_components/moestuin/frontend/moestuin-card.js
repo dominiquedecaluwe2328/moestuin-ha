@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Moestuin integration.
  */
 
-const CARD_VERSION = "0.34.0";
+const CARD_VERSION = "0.36.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,8 +11,8 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Moestuin",
-    tabs: { today: "Vandaag", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten" },
-    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", harvest: "Geoogst" },
+    tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten" },
+    log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto",
     add_photo_title: "Eigen foto toevoegen",
     photos: (n) => `${n} foto's`,
@@ -189,8 +189,8 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens" },
-    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", harvest: "Harvested" },
+    tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens" },
+    log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo",
     add_photo_title: "Add your own photo",
     photos: (n) => `${n} photos`,
@@ -367,8 +367,8 @@ const I18N = {
   },
   fr: {
     title: "Potager",
-    tabs: { today: "Aujourd'hui", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses" },
-    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", harvest: "Récolté" },
+    tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses" },
+    log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo",
     add_photo_title: "Ajouter votre propre photo",
     photos: (n) => `${n} photos`,
@@ -545,8 +545,8 @@ const I18N = {
   },
   de: {
     title: "Gemüsegarten",
-    tabs: { today: "Heute", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens" },
-    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", harvest: "Geerntet" },
+    tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens" },
+    log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto",
     add_photo_title: "Eigenes Foto hinzufügen",
     photos: (n) => `${n} Fotos`,
@@ -791,6 +791,7 @@ const PLACE_TEXT = {
 
 const TAB_ICONS = {
   today: "mdi:white-balance-sunny",
+  activities: "mdi:calendar-check",
   month: "mdi:calendar-star",
   garden: "mdi:sprout",
   agenda: "mdi:notebook-edit",
@@ -819,6 +820,10 @@ const LOG_STYLE = {
   water: { icon: "mdi:watering-can", color: "#3d8bd4", soft: "#dcecf8" },
   problem: { icon: "mdi:bug-outline", color: "#c0503a", soft: "#f9d9d2" },
   photo: { icon: "mdi:camera", color: "#6a7f8f", soft: "#e2e9ee" },
+  prick_out: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
+  thin: { icon: "mdi:content-cut", color: "#d9713a", soft: "#fbe3d5" },
+  cuttings: { icon: "mdi:source-branch", color: "#7a5fb5", soft: "#e8e1f5" },
+  care: { icon: "mdi:tools", color: "#8a5a3c", soft: "#efe1d5" },
 };
 
 // Every crop has its own drawn icon in frontend/icons (made by tools/make_icons.py).
@@ -946,7 +951,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "month", "garden", "microgreens", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "activities", "month", "garden", "microgreens", "guide", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -1125,6 +1130,11 @@ class MoestuinCard extends HTMLElement {
       this._updateMicrogreens();
       return;
     }
+    // And for the activity calendar, which loads itself again when the garden changes.
+    if (this._tab === "activities" && this._activities?.isConnected && this.shadowRoot.activeElement === this._activities) {
+      this._updateActivities();
+      return;
+    }
     const t = this._t;
     const dark = Boolean(this._hass.themes?.darkMode);
     const found = this._state("garden") || this._state("crop_database");
@@ -1152,6 +1162,7 @@ class MoestuinCard extends HTMLElement {
       </ha-card>`;
     this._mountGuide();
     this._mountMicrogreens();
+    this._mountActivities();
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -2312,6 +2323,36 @@ class MoestuinCard extends HTMLElement {
   _updateMicrogreens() {
     this._microgreens.context = {
       hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, state: this._state("microgreens"),
+    };
+  }
+
+  // ---------- activity calendar (moestuin-activities.js) ----------
+
+  _render_activities() {
+    return `<div id="activities-slot"></div>`;
+  }
+
+  _mountActivities() {
+    const slot = this.shadowRoot.querySelector("#activities-slot");
+    if (!slot) return;
+    if (!this._activities) {
+      this._activities = document.createElement("moestuin-activities");
+      if (!customElements.get("moestuin-activities")) {
+        import(new URL(`./moestuin-activities.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Moestuin: could not load the activity calendar", err)
+        );
+      }
+    }
+    slot.replaceWith(this._activities);
+    this._updateActivities();
+  }
+
+  _updateActivities() {
+    this._activities.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION,
+      // The calendar changes with the garden, the year plan, the climate and dry beds.
+      states: ["garden", "year_plan", "crop_database", "water_warning"].map((key) => this._state(key)),
+      icon: (item) => this._icon(item),
     };
   }
 

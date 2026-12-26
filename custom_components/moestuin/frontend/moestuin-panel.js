@@ -3,10 +3,10 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.34.0";
+const PANEL_VERSION = "0.36.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
-const FULL_VIEWS = ["microgreens", "guide"];
+const FULL_VIEWS = ["activities", "microgreens", "guide"];
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -90,7 +90,7 @@ class MoestuinPanel extends HTMLElement {
       this._wizard.hass = this._hass;
       if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
     }
-    // The microgreens and the encyclopedia also work while the garden is still empty.
+    // The activities, microgreens and encyclopedia also work while the garden is still empty.
     const full = this._layout === "wide" && FULL_VIEWS.includes(this._view);
     slot.hidden = !show || full;
     this.shadowRoot.querySelector(".grid").hidden = show || full;
@@ -100,10 +100,10 @@ class MoestuinPanel extends HTMLElement {
     const title = this._panel?.title || "Moestuin";
     const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
     const names = {
-      nl: { garden: "Mijn tuin", microgreens: "Kiemgroenten", guide: "Encyclopedie" },
-      en: { garden: "My garden", microgreens: "Microgreens", guide: "Plant guide" },
-      fr: { garden: "Mon potager", microgreens: "Micropousses", guide: "Encyclopédie" },
-      de: { garden: "Mein Garten", microgreens: "Microgreens", guide: "Lexikon" },
+      nl: { garden: "Mijn tuin", activities: "Activiteiten", microgreens: "Kiemgroenten", guide: "Encyclopedie" },
+      en: { garden: "My garden", activities: "Activities", microgreens: "Microgreens", guide: "Plant guide" },
+      fr: { garden: "Mon potager", activities: "Activités", microgreens: "Micropousses", guide: "Encyclopédie" },
+      de: { garden: "Mein Garten", activities: "Aktivitäten", microgreens: "Microgreens", guide: "Lexikon" },
     };
     const words = names[lang] || names.en;
     this.shadowRoot.innerHTML = `
@@ -131,6 +131,7 @@ class MoestuinPanel extends HTMLElement {
       <div class="toolbar"><ha-menu-button></ha-menu-button><span>${title}</span>
         ${wide ? `<div class="views" role="tablist">
           <button role="tab" data-view="garden">${words.garden}</button>
+          <button role="tab" data-view="activities">${words.activities}</button>
           <button role="tab" data-view="microgreens">${words.microgreens}</button>
           <button role="tab" data-view="guide">${words.guide}</button>
         </div>` : ""}

@@ -219,6 +219,10 @@
         "water": "Arrosé",
         "problem": "Problème repéré",
         "photo": "Photo",
+        "prick_out": "Repiqué en godets",
+        "thin": "Éclairci",
+        "cuttings": "Bouturé",
+        "care": "Entretenu",
         "harvest": "Récolté"
       }
     },
@@ -377,6 +381,9 @@
       },
       "planting_diary": {
         "name": "Journal du potager"
+      },
+      "activities": {
+        "name": "Calendrier des activités"
       }
     },
     "todo": {
@@ -491,6 +498,10 @@
         "photo": {
           "name": "Photo",
           "description": "Une photo des Médias (media-source://...). Devient la photo de la plante."
+        },
+        "job": {
+          "name": "Tâche",
+          "description": "De quelle tâche il s'agit, par exemple earth_up. Le calendrier des activités le remplit."
         }
       }
     },
