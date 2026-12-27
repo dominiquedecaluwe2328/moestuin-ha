@@ -117,7 +117,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | février - avril | juillet - août |
 | Épinard |  | mars - avril, août - septembre |  | avril - juin, septembre - novembre |
 
-## Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec)
+## Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec ; hautes terres du sud de la Jordanie)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | mai | août - septembre |
 | Épinard |  | mai, août |  | mai - juin, septembre - octobre |
 
-## Europe du Sud, doux (sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie)
+## Europe du Sud, doux (sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie ; hauts plateaux de Jordanie)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -577,7 +577,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | février - avril | juin - août |
 | Épinard |  | février - avril, août - octobre |  | avril - juin, septembre - novembre |
 
-## Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie)
+## Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie ; vallée du Jourdain et Aqaba)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|

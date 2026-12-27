@@ -117,7 +117,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | mei - juli |  | juni - september |
 | Zuring |  | maart - mei, augustus |  | april - oktober |
 
-## Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec)
+## Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec; hoge zuiden van Jordanië)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | juni |  | juli - september |
 | Zuring |  | mei, augustus |  | mei - oktober |
 
-## Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië)
+## Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië; hoogland van Jordanië)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -577,7 +577,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | april - juli |  | mei - oktober |
 | Zuring |  | februari - mei, augustus - september |  | april - november |
 
-## Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië)
+## Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië; Jordaanvallei en Aqaba)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|

@@ -11,7 +11,8 @@ Mediterranean, May along the Atlantic coast and in the north, June above 600 m).
 The far north follows the Norwegian Horticultural Society and the planting dates of the
 universities of Minnesota and Vermont. Where winter hardly freezes, the seasons are turned
 around: those calendars are in data/calendars.json, see tools/gen_calendars.py.
-Zones of North American places follow from the average last frost there.
+Zones of North American places follow from the average last frost there. Jordan has three zones: the valley
+below sea level, the highlands and the high south.
 The southern hemisphere follows the same rules half a year later, see south.py.
 """
 
@@ -234,6 +235,24 @@ AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Honolulu", 21.3, -157.9, TROPICAL, 5), ("Hilo", 19.7, -155.1, TROPICAL, 10),
     ("San Juan", 18.5, -66.1, TROPICAL, 5),
 )
+# In Jordan the frost-free valley and the cool highlands are a short drive apart, so height counts too.
+# Heights and winter temperatures: climatestotravel.com; which zone fits is an estimate.
+JORDANIAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
+    # The Jordan Valley, the Dead Sea and Aqaba: hardly any frost, vegetables grow in winter
+    ("North Shuna", 32.6, 35.6, WARM, -200), ("Deir Alla", 32.2, 35.6, WARM, -220),
+    ("Sweimeh", 31.8, 35.6, WARM, -390), ("Ghor es-Safi", 31.0, 35.5, WARM, -350),
+    ("Aqaba", 29.5, 35.0, WARM, 50),
+    # The highlands and the northern desert: cool winters with some frost
+    ("Irbid", 32.6, 35.9, MILD, 620), ("Ajloun", 32.3, 35.8, MILD, 800), ("Jerash", 32.3, 35.9, MILD, 600),
+    ("Amman", 32.0, 35.9, MILD, 800), ("Madaba", 31.7, 35.8, MILD, 780), ("Karak", 31.2, 35.7, MILD, 930),
+    ("Petra", 30.3, 35.5, MILD, 900), ("Mafraq", 32.3, 36.2, MILD, 690), ("Azraq", 31.8, 36.8, MILD, 520),
+    # The high south and the eastern desert: winter nights around freezing and a later spring
+    ("Tafilah", 30.8, 35.6, CONTINENTAL, 1050), ("Shoubak", 30.5, 35.6, CONTINENTAL, 1350),
+    ("Ma'an", 30.2, 35.7, CONTINENTAL, 1100), ("Ruwaished", 32.5, 38.2, CONTINENTAL, 700),
+)
+MAX_DISTANCE_JORDAN_KM: Final = 150
+# So many metres higher or lower count as one kilometre away.
+METRES_PER_KM: Final = 10
 # Farther than this from every place in the list, nothing is known: use the calendars as they are.
 MAX_DISTANCE_KM: Final = 500
 MAX_DISTANCE_AMERICA_KM: Final = 800
@@ -260,6 +279,8 @@ def zone_for(latitude: float | None, longitude: float | None, elevation: float |
         return _southern_zone(latitude, longitude, elevation)
     if longitude < -45:
         return _american_zone(latitude, longitude, elevation)
+    if (zone := _jordanian_zone(latitude, longitude, elevation)) is not None:
+        return zone
     distance, zone = min(
         (_distance_km(latitude, longitude, lat, lon), zone) for _name, lat, lon, zone in PLACES
     )
@@ -284,6 +305,21 @@ def _american_zone(latitude: float, longitude: float, elevation: float | None) -
     if distance > MAX_DISTANCE_AMERICA_KM:
         return TEMPERATE
     return HIGHER[zone] if elevation is not None and elevation >= height + CLIMB_M else zone
+
+
+def _jordanian_zone(latitude: float, longitude: float, elevation: float | None) -> str | None:
+    """Return the climate zone of a place in or near Jordan, or None elsewhere."""
+    places = [
+        (_distance_km(latitude, longitude, lat, lon), zone, height)
+        for _name, lat, lon, zone, height in JORDANIAN_PLACES
+    ]
+    if min(places)[0] > MAX_DISTANCE_JORDAN_KM:
+        return None
+    # A height of exactly 0 usually means that nobody filled it in.
+    return min(
+        (distance + (abs(elevation - height) / METRES_PER_KM if elevation else 0), zone)
+        for distance, zone, height in places
+    )[1]
 
 
 def _southern_zone(latitude: float, longitude: float, elevation: float | None) -> str:
@@ -332,14 +368,14 @@ def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | 
 # How the AI is told where the garden is.
 DESCRIPTIONS: Final[dict[str, str]] = {
     TEMPERATE: "the maritime lowlands of north-west Europe, with the last frost around mid-May",
-    CONTINENTAL: "Central Europe or the north-east and Midwest of North America, with cold winters, warm summers and the last frost around mid-May",
+    CONTINENTAL: "Central Europe, the north-east and Midwest of North America or the high south of Jordan, with cold winters, warm summers and the last frost around mid-May",
     COOL: "a cool part of Europe (the north or high ground), with the last frost around early June and a short season",
     NORDIC: "the far north (northern Scandinavia, the Canadian prairies, Alaska), with frozen ground in winter,"
     " the last frost around early June, the first frost in September and a very short season",
-    MILD: "a mild climate (the Mediterranean or the inland south-east of the USA), with hot summers"
+    MILD: "a mild climate (the Mediterranean, the highlands of Jordan or the inland south-east of the USA), with hot summers"
     " and the last frost before mid-April",
-    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Gulf coast,"
-    " Florida, southern California), where cool-season vegetables are grown in winter",
+    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Jordan Valley,"
+    " the Gulf coast, Florida, southern California), where cool-season vegetables are grown in winter",
     TROPICAL: "a frost-free tropical climate (south Florida, Hawaii), where vegetables are grown from September to April",
     f"{COOL}{SOUTH}": "a high, cold part of Australia or southern Africa (the Snowy Mountains, the Roggeveld, Lesotho),"
     " with the last frost around early December and a short season",

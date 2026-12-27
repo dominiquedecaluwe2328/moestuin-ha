@@ -117,7 +117,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | März - April | April | August - September |
 | Zwiebel (Steckzwiebeln) |  |  | März - April | Juli - August |
 
-## Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec)
+## Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec; hoher Süden Jordaniens)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Mai | Mai | September - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Mai | August - September |
 
-## Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens)
+## Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens; Hochland Jordaniens)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -577,7 +577,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Februar - April | März - April | August - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Februar - April | Juni - August |
 
-## Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens)
+## Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens; Jordantal und Akaba)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|

@@ -117,7 +117,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | August - September |  | October - March |
 
-## Central Europe, continental (east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec)
+## Central Europe, continental (east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec; high south of Jordan)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -462,7 +462,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September | May |
 | Winter purslane |  | August |  | October |
 
-## South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California)
+## South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California; highlands of Jordan)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -577,7 +577,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | August - October |  | October - March |
 
-## Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California)
+## Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California; Jordan Valley and Aqaba)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
