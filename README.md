@@ -88,7 +88,7 @@ Je hebt Home Assistant 2026.11 of nieuwer nodig, met een gekoppeld GitHub-accoun
 
 Harvestino kan bij gewassen een link "Zaden kopen" tonen. Via sommige van die links kan de maker van Harvestino een kleine vergoeding krijgen, zonder extra kosten voor jou. Harvestino stuurt geen gegevens over jou of je tuin naar een winkel. Je zet de links uit via **Instellingen → Apparaten & diensten → Harvestino → Configureren**.
 
-Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) stuurt Harvestino de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou, je huis of je tuin verstuurd. Zie [docs/plant-inbox.md](docs/plant-inbox.md).
+Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) stuurt Harvestino de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou, je huis of je tuin verstuurd.
 
 ## Privacy
 
@@ -97,6 +97,10 @@ Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plan
 ## Bronnen
 
 De extra tips bij acht gewassen zijn in eigen woorden geschreven, op basis van artikelen in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) en [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/).
+
+## Over deze repository
+
+Hier staat de uitgebrachte app, klaar om te installeren. De ontwikkeling gebeurt op een andere plek. Vragen, fouten en wensen zijn welkom bij [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues).
 
 ## Licentie
 
@@ -145,6 +149,10 @@ Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino ma
 ### Sources
 
 The extra tips for eight crops are written in our own words, based on articles in [Libelle Lekker](https://www.libelle-lekker.be/artikelen/212659/de-moestuintips-van-wim-lybaert) and [Stadstuinieren](https://stadstuinieren.nl/artikel/de-moestuin-volgens-wim-lybaert/) (both in Dutch).
+
+### About this repository
+
+This repository holds the released app, ready to install. Development happens elsewhere. Questions, bugs and wishes are welcome under [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues).
 
 ### License
 
