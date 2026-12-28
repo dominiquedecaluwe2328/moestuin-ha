@@ -457,7 +457,7 @@
       "message": "Cette plante n'est pas dans votre potager."
     },
     "garden_not_empty": {
-      "message": "Votre potager est déjà configuré. L'assistant ne fonctionne que pour un potager vide."
+      "message": "Votre potager est déjà configuré. L'assistant ne fonctionne que pour un potager sans plantes."
     },
     "example_not_found": {
       "message": "Ce potager modèle n'existe pas."
@@ -779,7 +779,7 @@
     },
     "setup_garden": {
       "name": "Créer le potager",
-      "description": "Crée des planches avec des cultures adaptées à partir de quelques réponses (l'assistant). Fonctionne seulement si votre potager est encore vide.",
+      "description": "Crée des planches avec des cultures adaptées à partir de quelques réponses (l'assistant). Remplit les planches que vous avez déjà. Fonctionne seulement si votre potager n'a pas encore de plantes.",
       "fields": {
         "place": {
           "name": "Emplacement",

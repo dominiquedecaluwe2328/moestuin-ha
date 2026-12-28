@@ -457,7 +457,7 @@
       "message": "This plant is not in your garden."
     },
     "garden_not_empty": {
-      "message": "Your garden is already set up. The setup wizard only works in an empty garden."
+      "message": "Your garden is already set up. The setup wizard only works in a garden without plants."
     },
     "example_not_found": {
       "message": "This example garden does not exist."
@@ -779,7 +779,7 @@
     },
     "setup_garden": {
       "name": "Set up garden",
-      "description": "Creates beds with fitting crops from a few answers (the setup wizard). Only works while your garden is still empty.",
+      "description": "Creates beds with fitting crops from a few answers (the setup wizard). Fills the beds you already have. Only works while your garden has no plants.",
       "fields": {
         "place": {
           "name": "Place",

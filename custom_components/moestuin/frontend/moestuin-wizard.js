@@ -312,12 +312,16 @@ class MoestuinWizard extends HTMLElement {
     super();
     this.attachShadow({ mode: "open" });
     this._later = Boolean(storage.get());
+    this._ownBeds = ""; // "beds" or "pots" when the garden has beds but no plants yet
+    this._asked = false;
     this._reset();
   }
 
+  // Beds the user already made are filled, so only the questions about the spot itself remain.
   _reset() {
     this._answers = { foods: [] };
-    this._step = "place";
+    if (this._ownBeds) this._answers.place = this._ownBeds === "pots" ? "balcony" : "garden";
+    this._step = this._steps[0];
     this._proposal = null;
     this._leaveOut = new Set();
     this._message = "";
@@ -345,12 +349,22 @@ class MoestuinWizard extends HTMLElement {
   visible(garden) {
     if (["saving", "done", "examples"].includes(this._step)) return true;
     const a = garden?.attributes;
-    return !this._later && Array.isArray(a?.plants) && Array.isArray(a?.beds) && !a.plants.length && !a.beds.length;
+    if (this._later || !Array.isArray(a?.plants) || !Array.isArray(a?.beds) || a.plants.length) return false;
+    // With beds but no plants the wizard only comes when asked for.
+    if (a.beds.length && !this._asked) return false;
+    const own = a.beds.length ? (a.beds.every((bed) => bed.location === "pot") ? "pots" : "beds") : "";
+    if (own !== this._ownBeds) {
+      this._ownBeds = own;
+      this._reset();
+      if (this._hass) this._render();
+    }
+    return true;
   }
 
   // Start (again) after "later".
   open() {
     this._later = false;
+    this._asked = true;
     storage.set(false);
     this._reset();
     if (this._hass) this._render();
@@ -361,6 +375,7 @@ class MoestuinWizard extends HTMLElement {
       this._later = true;
       storage.set(true);
     }
+    this._asked = false;
     this._reset();
     this._render();
     this.dispatchEvent(new CustomEvent("moestuin-wizard-closed", { detail: { finished } }));
@@ -369,7 +384,7 @@ class MoestuinWizard extends HTMLElement {
   get _steps() {
     // Pots and raised beds are filled with potting soil, so the ground does not matter there.
     const garden = !this._answers.place || this._answers.place === "garden";
-    return ["place", "size", ...(garden ? ["soil"] : []), "sun", "experience", "foods"];
+    return [...(this._ownBeds ? [] : ["place", "size"]), ...(garden ? ["soil"] : []), "sun", "experience", "foods"];
   }
 
   _go(offset) {
@@ -438,7 +453,7 @@ class MoestuinWizard extends HTMLElement {
   }
 
   _updateExamples() {
-    this._examples.context = { hass: this._hass, language: this._lang, dark: this.hasAttribute("dark"), hasBeds: false };
+    this._examples.context = { hass: this._hass, language: this._lang, dark: this.hasAttribute("dark"), hasBeds: Boolean(this._ownBeds) };
   }
 
   // ---------- rendering ----------
@@ -570,7 +585,7 @@ class MoestuinWizard extends HTMLElement {
       this._render();
     });
     on("#questions", () => {
-      this._step = "place";
+      this._step = this._steps[0];
       this._render(true);
     });
     on("#later", () => this._close(false));

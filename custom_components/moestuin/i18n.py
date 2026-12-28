@@ -43,6 +43,10 @@ class Translations:
         with path.open(encoding="utf-8") as file:
             return cls(language, **json.load(file))
 
+    def text(self, english: str) -> str:
+        """Return the translation of an English text, or the text itself."""
+        return self._texts.get(english, english)
+
     def add_to(self, data: Any) -> None:
         """Add the language to everything in data that has an English text."""
         if isinstance(data, list):
@@ -53,9 +57,9 @@ class Translations:
                 for item in data.values():
                     self.add_to(item)
             elif isinstance(data["en"], list):
-                data[self.language] = [self._texts.get(text, text) for text in data["en"]]
+                data[self.language] = [self.text(text) for text in data["en"]]
             else:
-                data[self.language] = self._texts.get(data["en"], data["en"])
+                data[self.language] = self.text(data["en"])
 
 
 def load_data(path: Path, translations: Translations | None = None) -> Any:

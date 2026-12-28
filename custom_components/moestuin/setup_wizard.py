@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
@@ -89,6 +89,8 @@ class ProposedBed:
     width: int
     length: int
     crops: list[Crop] = field(default_factory=list)
+    location: str = OPEN
+    own: str | None = None  # id, when the user made this bed before
 
 
 @dataclass(slots=True)
@@ -146,9 +148,9 @@ def _score(choice: Choice, rank: int, answers: dict[str, Any], month: int, zone:
 
 def _unsuitable(choice: Choice, answers: dict[str, Any], bed: ProposedBed) -> str | None:
     """Return why a crop can't be grown here at all."""
-    if answers["place"] == PLACE_BALCONY and not choice.pot:
+    if bed.location == POT and not choice.pot:
         return "pots"
-    if answers["place"] != PLACE_BALCONY and choice.crop.spacing_cm > min(bed.width, bed.length):
+    if bed.location != POT and choice.crop.spacing_cm > min(bed.width, bed.length):
         return "space"
     if answers["sun"] == "shade" and choice.crop.sun == "full_sun":
         return "shade"
@@ -161,7 +163,7 @@ def _best_bed(crop: Crop, beds: list[ProposedBed], room: int, crops: CropDatabas
     """Return the bed with room and the best company, never next to a bad neighbour."""
     best: tuple[float, ProposedBed] | None = None
     for bed in beds:
-        if len(bed.crops) >= room:
+        if len(bed.crops) >= (1 if bed.location == POT else room):
             continue
         if any(o.id in crops.enemies(crop.id) or crop.id in crops.enemies(o.id) for o in bed.crops):
             continue
@@ -177,9 +179,17 @@ def _best_bed(crop: Crop, beds: list[ProposedBed], room: int, crops: CropDatabas
 
 
 def propose(
-    crops: CropDatabase, choices: dict[str, list[Choice]], answers: dict[str, Any], month: int, language: str
+    crops: CropDatabase,
+    choices: dict[str, list[Choice]],
+    answers: dict[str, Any],
+    month: int,
+    language: str,
+    own_beds: Sequence[Bed] = (),
 ) -> Proposal:
-    """Turn the answers into beds with crops. The same answers always give the same garden."""
+    """Turn the answers into beds with crops. The same answers always give the same garden.
+
+    Beds the user already made are filled; new ones are only made when there are none.
+    """
     place = answers["place"]
     columns, rows, width, length = LAYOUTS[place, answers["size"]]
     path = PATH_CM[place]
@@ -191,19 +201,30 @@ def propose(
             y=path + row * (length + path),
             width=width,
             length=length,
+            location=POT if place == PLACE_BALCONY else OPEN,
         )
         for row in range(rows)
         for column in range(columns)
     ]
+    if own_beds:
+        beds = [
+            ProposedBed(
+                name=bed.name, x=bed.x, y=bed.y, width=bed.width, length=bed.length, location=bed.location, own=bed.id
+            )
+            for bed in own_beds
+        ]
     room = 3 if place == PLACE_GARDEN and answers["experience"] == "experienced" else 2
-    if place == PLACE_BALCONY:
-        room = 1
 
     foods = [food for food in FOODS if food in answers["foods"]] or FOODS
     queues: dict[str, list[Crop]] = {}
     missing: dict[str, str] = {}
+    fits: dict[str, list[ProposedBed]] = {}  # crop -> the beds it can grow in
     for food in foods:
-        reasons = [_unsuitable(choice, answers, beds[0]) for choice in choices[food]]
+        reasons: list[str | None] = []
+        for choice in choices[food]:
+            against = [_unsuitable(choice, answers, bed) for bed in beds]
+            fits[choice.crop.id] = [bed for bed, reason in zip(beds, against, strict=True) if reason is None]
+            reasons.append(None if fits[choice.crop.id] else against[0])
         fitting = [
             (_score(choice, rank, answers, month, crops.zone), choice.crop)
             for rank, (choice, reason) in enumerate(zip(choices[food], reasons, strict=True))
@@ -222,14 +243,14 @@ def propose(
                 if crop.id in chosen:
                     missing.pop(food, None)
                     continue
-                if (bed := _best_bed(crop, beds, room, crops)) is not None:
+                if (bed := _best_bed(crop, fits[crop.id], room, crops)) is not None:
                     bed.crops.append(crop)
                     chosen[crop.id] = food
                     missing.pop(food, None)
                     break
     if not chosen and answers["foods"]:
         # None of the wishes can grow here: show what does, and why the wishes don't.
-        proposal = propose(crops, choices, {**answers, "foods": []}, month, language)
+        proposal = propose(crops, choices, {**answers, "foods": []}, month, language, own_beds)
         proposal.missing = missing
         return proposal
     return Proposal(
@@ -279,31 +300,35 @@ def async_register_setup_garden(hass: HomeAssistant, loaded: Callable[[], Moestu
         data = loaded()
         choices = await hass.async_add_executor_job(load_choices, data.crops)
         month = dt_util.now().month
-        proposal = propose(data.crops, choices, dict(call.data), month, data.language)
+        garden = data.garden
+        # Beds without plants are filled; a garden with plants is never touched.
+        proposal = propose(data.crops, choices, dict(call.data), month, data.language, garden.beds)
         for bed in proposal.beds:
             bed.crops = [crop for crop in bed.crops if crop.id not in call.data["leave_out"]]
         response = _as_response(proposal, month, data.language)
         if call.data["preview"]:
             return response
 
-        garden = data.garden
-        # Never touch a garden that is already in use.
-        if garden.plants or garden.beds:
+        if garden.plants:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="garden_not_empty")
         beds: list[Bed] = []
         plants: list[GardenPlant] = []
         for item in proposal.beds:
-            bed = Bed(
-                id=uuid.uuid4().hex[:12], name=item.name, x=item.x, y=item.y, width=item.width, length=item.length,
-                location=POT if call.data["place"] == PLACE_BALCONY else OPEN,
-            )
-            beds.append(bed)
+            bed_id = item.own or uuid.uuid4().hex[:12]
+            if not item.own:
+                beds.append(
+                    Bed(
+                        id=bed_id, name=item.name, x=item.x, y=item.y, width=item.width, length=item.length,
+                        location=item.location,
+                    )
+                )
             for crop in item.crops:
                 # No date yet: these are plans, the diary starts when the user sows.
                 plant = GardenPlant.from_crop(crop, data.language)
-                plant.bed_id = bed.id
+                plant.bed_id = bed_id
                 plants.append(plant)
-        await garden.async_setup(beds, plants, proposal.plan_width, proposal.plan_length)
+        size = (proposal.plan_width, proposal.plan_length) if beds else (garden.plan_width, garden.plan_length)
+        await garden.async_setup(beds, plants, *size)
         return response
 
     hass.services.async_register(
