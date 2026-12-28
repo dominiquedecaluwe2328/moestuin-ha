@@ -20,7 +20,9 @@ from .climate import feed_season
 from .const import ACTION_PLANT_OUT, ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, DOMAIN, LOG_SET_OUT
 from .crops import Crop, CropDatabase
 from .garden import Bed, GardenPlant
-from .locations import OPEN, POT
+from .locations import OPEN, POT, RAISED
+from .plans import FREE_PLANTS, TEXTS, fit_crops
+from .soils import GOOD, OK, POOR, POTTING, SOILS, UNKNOWN
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -34,7 +36,6 @@ PLACE_RAISED = "raised"
 PLACE_BALCONY = "balcony"
 PLACES = [PLACE_GARDEN, PLACE_RAISED, PLACE_BALCONY]
 SIZES = ["small", "medium", "large"]
-SOILS = ["sand", "clay", "loam", "peat", "unknown"]
 SUNS = ["full_sun", "partial_shade", "shade"]
 EXPERIENCES = ["beginner", "experienced"]
 FOODS = ["salad", "fruiting", "roots", "legumes", "cabbages", "leafy", "onions", "herbs", "fruit"]
@@ -59,13 +60,8 @@ BED_NAMES = {
     "de": {PLACE_GARDEN: "Beet", PLACE_RAISED: "Hochbeet", PLACE_BALCONY: "Topf"},
 }
 
-# How well a crop's favourite soil matches the soil in the garden.
-SOIL_FIT: dict[str, dict[str, float]] = {
-    "sand": {"loose": 1, "well_drained": 1, "rich": -0.5},
-    "clay": {"rich": 0.5, "loose": -1, "well_drained": -0.5},
-    "loam": {"rich": 0.5, "loose": 0.5, "well_drained": 0.5},
-    "peat": {"rich": 0.5, "loose": 0.5, "well_drained": -0.5},
-}
+# How much a soil that suits a crop counts.
+SOIL_SCORE = {GOOD: 0.5, OK: 0.0, POOR: -2.0}
 # During the growing season, crops that can start within this many months go first.
 SOON_MONTHS = 2
 
@@ -138,7 +134,8 @@ def _score(choice: Choice, rank: int, answers: dict[str, Any], month: int, zone:
         score -= 2 * (choice.level - 1)
     if answers["place"] == PLACE_GARDEN:
         # Raised beds and pots are filled with potting soil, so the ground does not matter there.
-        score += SOIL_FIT.get(answers["soil"], {}).get(crop.soil, 0)
+        if (soil := crop.soils.get(answers["soil"])) is not None:
+            score += SOIL_SCORE[soil.fit]
     if answers["sun"] == "partial_shade":
         score += 2 if crop.sun == "partial_shade" else -1
     if month in feed_season(zone) and (next_start(crop, month)[1] - month) % 12 <= SOON_MONTHS:
@@ -201,7 +198,7 @@ def propose(
             y=path + row * (length + path),
             width=width,
             length=length,
-            location=POT if place == PLACE_BALCONY else OPEN,
+            location={PLACE_BALCONY: POT, PLACE_RAISED: RAISED}.get(place, OPEN),
         )
         for row in range(rows)
         for column in range(columns)
@@ -283,7 +280,7 @@ SETUP_GARDEN_SCHEMA = vol.Schema(
     {
         vol.Required("place"): vol.In(PLACES),
         vol.Optional("size", default="medium"): vol.In(SIZES),
-        vol.Optional("soil", default="unknown"): vol.In(SOILS),
+        vol.Optional("soil", default=UNKNOWN): vol.In([*SOILS, UNKNOWN]),
         vol.Optional("sun", default="full_sun"): vol.In(SUNS),
         vol.Optional("experience", default="beginner"): vol.In(EXPERIENCES),
         vol.Optional("foods", default=list): vol.All(cv.ensure_list, [vol.In(FOODS)]),
@@ -303,9 +300,18 @@ def async_register_setup_garden(hass: HomeAssistant, loaded: Callable[[], Moestu
         garden = data.garden
         # Beds without plants are filled; a garden with plants is never touched.
         proposal = propose(data.crops, choices, dict(call.data), month, data.language, garden.beds)
+        left_out: list[Crop] = []
+        if data.account.limited:
+            # The same choice in the preview and afterwards, so nobody gets a crop they did not see.
+            kept, left_out = fit_crops([bed.crops for bed in proposal.beds], FREE_PLANTS)
+            for bed, crops in zip(proposal.beds, kept, strict=True):
+                bed.crops = crops
         for bed in proposal.beds:
             bed.crops = [crop for crop in bed.crops if crop.id not in call.data["leave_out"]]
         response = _as_response(proposal, month, data.language)
+        if left_out:
+            names = ", ".join(crop.name(data.language) for crop in left_out)
+            response["left_out"] = TEXTS[data.language]["left_out"].format(limit=FREE_PLANTS, crops=names)
         if call.data["preview"]:
             return response
 
@@ -320,6 +326,7 @@ def async_register_setup_garden(hass: HomeAssistant, loaded: Callable[[], Moestu
                     Bed(
                         id=bed_id, name=item.name, x=item.x, y=item.y, width=item.width, length=item.length,
                         location=item.location,
+                        soil=POTTING if item.location == RAISED else None,
                     )
                 )
             for crop in item.crops:
@@ -327,6 +334,8 @@ def async_register_setup_garden(hass: HomeAssistant, loaded: Callable[[], Moestu
                 plant = GardenPlant.from_crop(crop, data.language)
                 plant.bed_id = bed_id
                 plants.append(plant)
+        if call.data["place"] == PLACE_GARDEN and call.data["soil"] != UNKNOWN:
+            garden.soil = call.data["soil"]
         size = (proposal.plan_width, proposal.plan_length) if beds else (garden.plan_width, garden.plan_length)
         await garden.async_setup(beds, plants, *size)
         return response

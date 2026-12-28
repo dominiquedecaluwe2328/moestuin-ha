@@ -493,7 +493,7 @@ class MoestuinMicrogreens extends HTMLElement {
       [t.facts.harvest, t.days(m.harvest_days)],
       [t.facts.level, t.levels[m.level]],
       [t.facts.seed, `±${m.seed_g} g`],
-      [t.facts.temp, `${m.temp_c[0]}-${m.temp_c[1]} °C`],
+      [t.facts.temp, `${m.temp_c.map((c) => Math.round(this._context.units.degrees(c))).join("-")} ${this._context.units.sign}`],
       ...(m.regrow ? [[t.facts.regrow, t.once]] : []),
     ];
     this._frame(`

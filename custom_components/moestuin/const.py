@@ -10,6 +10,9 @@ OLD_NAME: Final = "Moestuin"
 
 CONF_LANGUAGE: Final = "language"
 CONF_LOCATION: Final = "location"
+CONF_PLACE_NAME: Final = "place_name"
+CONF_TEMPERATURE_UNIT: Final = "temperature_unit"
+CONF_RAIN_UNIT: Final = "rain_unit"
 CONF_WEATHER_ENTITY: Final = "weather_entity"
 CONF_AI_TASK_ENTITY: Final = "ai_task_entity"
 CONF_NOTIFY_SERVICE: Final = "notify_service"
@@ -24,6 +27,11 @@ CONF_SHARE_PLANTS: Final = "share_new_plants"
 # Where shared new plants go (see docs/plant-inbox.md). Empty until the inbox is online;
 # the option to share is only shown when this is set.
 SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
+
+# Server for Harvestino Plus accounts, see plans.py. Empty until it is public: then the free version
+# gets its limits and the settings show how to link an account.
+PLUS_URL: Final = ""
+CONF_PLUS: Final = "plus_account"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_NOTIFY_FERTILIZE: Final = "notify_fertilize"
 CONF_NOTIFY_MICROGREENS: Final = "notify_microgreens"
@@ -32,6 +40,16 @@ CONF_NOTIFY_CHECKUPS: Final = "notify_checkups"
 LANGUAGES: Final = ["nl", "en", "fr", "de"]
 DEFAULT_LANGUAGE: Final = "nl"
 DEFAULT_NOTIFY_TIME: Final = "08:00:00"
+
+# How temperatures and rain are shown, see units.py. "auto" follows Home Assistant.
+AUTO_UNIT: Final = "auto"
+FAHRENHEIT: Final = "fahrenheit"
+INCH: Final = "inch"
+TEMPERATURE_UNITS: Final = [AUTO_UNIT, "celsius", FAHRENHEIT]
+RAIN_UNITS: Final = [AUTO_UNIT, "mm", INCH]
+
+# In hass.data while the preferences are saved: the sidebar app stays where it is.
+KEEP_PANEL: Final = f"{DOMAIN}_keep_panel"
 
 WEATHER_UPDATE_INTERVAL: Final = timedelta(minutes=30)
 FORECAST_DAYS: Final = 6  # today + 5 days
@@ -87,6 +105,10 @@ IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
 
 # A plant counts as outside for this many days after it was sown outdoors or planted out,
 # even when that is earlier than its calendar says.
+INDOOR_START_DAYS: Final = 42  # head start of a plant that was bought or raised as a seedling
+QUESTION_STANDING: Final = "standing"  # asked after the harvest: is this plant still there?
+PICK_PAUSE_DAYS: Final = 7  # after a harvest: this long no advice to harvest again
+QUICK_HARVEST_DAYS: Final = 21  # a plant that is ready late can still be harvested this long
 RECENT_START_DAYS: Final = 60
 # Months in which a frost warning without specific plants is still useful (late and early frost).
 FROST_SEASON_MONTHS: Final = (4, 5, 6, 7, 8, 9, 10)

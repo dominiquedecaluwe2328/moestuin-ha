@@ -13,7 +13,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.event import async_call_later, async_track_time_change
+from homeassistant.helpers.event import async_call_later, async_track_time_change, async_track_time_interval
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
@@ -28,6 +28,7 @@ from .const import (
     ATTR_VERDICT,
     NAME,
     OLD_NAME,
+    PLUS_URL,
     SERVICE_REVIEW_PLANT,
     VERDICTS,
     CONF_AI_TASK_ENTITY,
@@ -67,6 +68,7 @@ from .const import (
     ATTR_PLANTS,
     ATTR_PLANTED_ON,
     CONF_SIDEBAR,
+    KEEP_PANEL,
     DEFAULT_LANGUAGE,
     DOMAIN,
     LOG_ACTIONS,
@@ -83,8 +85,12 @@ from .example_gardens import async_register_example_gardens
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
 from .pests import Pests, async_identify, async_register_pests
+from .plans import REFRESH_INTERVAL, Account, async_register_plans
+from .preferences import async_register_preferences
+from .units import garden_units
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
+from .soils import ATTR_SOIL, BED_SOILS, SERVICE_SET_SOIL, SOILS, UNKNOWN, async_register_soils
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
@@ -145,6 +151,7 @@ SAVE_BED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_WIDTH): SIZE,
         vol.Optional(ATTR_LENGTH): SIZE,
         vol.Optional(ATTR_LOCATION): vol.In(LOCATIONS),
+        vol.Optional(ATTR_SOIL): vol.Any(vol.In(BED_SOILS), None, ""),  # empty: the soil of the garden
         vol.Optional(ATTR_MOISTURE_ENTITY): vol.Any(cv.entity_id, None, ""),
         vol.Optional(ATTR_MOISTURE_MIN): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=0, max=100)), None),
         vol.Optional(ATTR_VALVE_ENTITY): vol.Any(cv.entity_domain(["valve", "switch"]), None, ""),
@@ -165,6 +172,7 @@ IDENTIFY_SCHEMA = vol.Schema(
         vol.Optional(ATTR_LOG, default=False): cv.boolean,
     }
 )
+SET_SOIL_SCHEMA = vol.Schema({vol.Required(ATTR_SOIL): vol.In([*SOILS, UNKNOWN])})
 DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
 SET_PLAN_SCHEMA = vol.Schema({vol.Required(ATTR_WIDTH): SIZE, vol.Required(ATTR_LENGTH): SIZE})
 YEAR = vol.All(vol.Coerce(int), vol.Range(min=1990, max=2100))
@@ -216,7 +224,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_guide(hass)
     async_register_activities(hass)
     async_register_history(hass)
+    async_register_preferences(hass)
     async_register_pests(hass)
+    async_register_plans(hass)
+    async_register_soils(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -269,7 +280,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 same = sum(b.location == location for b in garden.beds)
                 bed.name = place_text(data.language, f"name.{location}") + (f" {same + 1}" if same else "")
         for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH, ATTR_MOISTURE_ENTITY,
-                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION):
+                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION, ATTR_SOIL):
             if key in call.data:
                 setattr(bed, key, call.data[key] if call.data[key] != "" else None)
         await garden.async_save_bed(bed)
@@ -307,7 +318,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 translation_domain=DOMAIN, translation_key="ai_failed", translation_placeholders={"error": str(err)}
             ) from err
         if call.data[ATTR_LOG] and plant is not None and result["match"] != "healthy":
-            plant.add_log(LOG_PROBLEM, dt_util.now().date(), result["problem"], photo=call.data[ATTR_PHOTO])
+            # Photos in the diary come with Plus; the problem itself is always recorded.
+            photo = None if data.account.limited else call.data[ATTR_PHOTO]
+            plant.add_log(LOG_PROBLEM, dt_util.now().date(), result["problem"], photo=photo)
             await data.garden.async_update(plant)
         return result
 
@@ -346,6 +359,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     async def set_plan(call: ServiceCall) -> None:
         await loaded().garden.async_set_plan(call.data[ATTR_WIDTH], call.data[ATTR_LENGTH])
+
+    async def set_soil(call: ServiceCall) -> None:
+        soil = call.data[ATTR_SOIL]
+        await loaded().garden.async_set_soil(None if soil == UNKNOWN else soil)
 
     async def move_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
@@ -404,6 +421,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_setup_garden(hass, loaded)
     async_register_example_gardens(hass, loaded)
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
+    hass.services.async_register(DOMAIN, SERVICE_SET_SOIL, set_soil, schema=SET_SOIL_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_REVIEW_PLANT, review_plant, schema=REVIEW_PLANT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
@@ -431,7 +449,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
         hass.config_entries.async_update_entry(entry, title=NAME)
     language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))
     crops = await hass.async_add_executor_job(
-        partial(CropDatabase.load, zone=garden_zone(hass, entry), language=language)
+        partial(CropDatabase.load, zone=garden_zone(hass, entry), language=language, units=garden_units(hass, entry))
     )
     tips = await hass.async_add_executor_job(partial(Tips.load, language=language))
     shop = await hass.async_add_executor_job(Shop.load)
@@ -443,11 +461,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     trays = Trays(hass, await hass.async_add_executor_job(partial(MicrogreenDatabase.load, language=language)))
     await trays.async_load()
     jobs = await hass.async_add_executor_job(Jobs.load)
+    account = Account(hass)
+    await account.async_load()
     weather = WeatherCoordinator(hass, entry)
     entry.runtime_data = MoestuinData(
         crops=crops, garden=garden, weather=weather, tips=tips, shop=shop, entry=entry, pests=pests,
         year_plans=year_plans, trays=trays, jobs=jobs,
-        history=WeatherHistory(hass, *garden_location(hass, entry)),
+        history=WeatherHistory(hass, *garden_location(hass, entry)), account=account,
     )
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())
@@ -468,14 +488,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     entry.async_create_background_task(
         hass, entry.runtime_data.async_fill_missing_photos(hass), "moestuin_fill_photos"
     )
-    if entry.runtime_data.option(CONF_SIDEBAR, True):
+    if PLUS_URL:
+        entry.async_create_background_task(hass, account.async_refresh(), "moestuin_account")
+        entry.async_on_unload(async_track_time_interval(hass, account.async_refresh, REFRESH_INTERVAL))
+    if entry.runtime_data.option(CONF_SIDEBAR, True) and not hass.data.get(KEEP_PANEL):
         await async_register_app_panel(hass, NAME)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> bool:
     """Unload a config entry."""
-    async_remove_app_panel(hass)
+    if not hass.data.get(KEEP_PANEL):
+        async_remove_app_panel(hass)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 

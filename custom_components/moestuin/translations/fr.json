@@ -11,6 +11,8 @@
           "language": "Langue",
           "location": "Emplacement du potager",
           "climate": "Climat",
+          "temperature_unit": "Température en",
+          "rain_unit": "Pluie en",
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
@@ -29,6 +31,7 @@
           "language": "Langue des noms de plantes, des conseils et des notifications.",
           "location": "Par défaut, l'emplacement de votre domicile dans Home Assistant.",
           "climate": "Détermine quand vous pouvez semer, planter et récolter. Le mode automatique tient compte de l'emplacement et de l'altitude de votre potager.",
+          "temperature_unit": "Automatique reprend le réglage de Home Assistant.",
           "weather_entity": "La météo chez vous, par exemple de Met.no.",
           "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
           "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
@@ -49,6 +52,8 @@
           "language": "Langue",
           "location": "Emplacement du potager",
           "climate": "Climat",
+          "temperature_unit": "Température en",
+          "rain_unit": "Pluie en",
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
@@ -62,12 +67,14 @@
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Harvestino dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers",
-          "share_new_plants": "Partager les nouvelles plantes pour la liste"
+          "share_new_plants": "Partager les nouvelles plantes pour la liste",
+          "plus_account": "Harvestino Plus : associer mon compte"
         },
         "data_description": {
           "language": "Langue des noms de plantes, des conseils et des notifications.",
           "location": "Sert à déterminer votre climat et à afficher l'historique météo.",
           "climate": "Détermine quand vous pouvez semer, planter et récolter. Le mode automatique tient compte de l'emplacement et de l'altitude de votre potager.",
+          "temperature_unit": "Automatique reprend le réglage de Home Assistant.",
           "weather_entity": "La météo chez vous, par exemple de Met.no.",
           "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
           "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
@@ -76,9 +83,34 @@
           "share_new_plants": "Envoie le nom et les données de culture complétées par l'IA des plantes absentes de la liste aux créateurs de Harvestino, pour les ajouter dans une version future. Rien sur vous ni sur votre potager n'est envoyé.",
           "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
           "notify_time": "Sert aussi pour l'aperçu du week-end le samedi. Choisissez une heure le matin.",
-          "notify_checkups": "Des questions le samedi sur la levée, la reprise et la croissance. Après de fortes pluies, une tempête, de la grêle, une forte chaleur ou du gel, Harvestino demande le lendemain matin s'il y a des dégâts."
+          "notify_checkups": "Des questions le samedi sur la levée, la reprise et la croissance. Après de fortes pluies, une tempête, de la grêle, une forte chaleur ou du gel, Harvestino demande le lendemain matin s'il y a des dégâts.",
+          "plus_account": "Sans compte, vous utilisez la version gratuite : 10 plantes et toutes les fonctions de base. Désactivez pour dissocier le compte ; votre potager reste tel quel."
+        }
+      },
+      "account": {
+        "title": "Votre compte Harvestino",
+        "description": "Indiquez l'adresse e-mail de votre compte Harvestino. Vous recevrez un code par e-mail.",
+        "data": {
+          "email": "Adresse e-mail"
+        }
+      },
+      "code": {
+        "title": "Saisir le code",
+        "description": "Saisissez le code envoyé à {email}.",
+        "data": {
+          "code": "Code"
         }
       }
+    },
+    "error": {
+      "too_many": "Trop de tentatives. Attendez un instant et réessayez.",
+      "not_invited": "Cette adresse e-mail ne peut pas encore utiliser de compte ici.",
+      "mail_unavailable": "Le code n'a pas pu être envoyé. Réessayez plus tard.",
+      "wrong_code": "Ce code n'est pas correct.",
+      "code_expired": "Ce code n'est plus valable. Recommencez pour en recevoir un nouveau.",
+      "cannot_connect": "Harvestino est injoignable pour le moment. Réessayez plus tard.",
+      "terms_required": "Il n'existe pas encore de compte avec cette adresse e-mail. Créez-en d'abord un sur le site de Harvestino.",
+      "blocked": "Ce compte est bloqué. Veuillez contacter Harvestino."
     }
   },
   "selector": {
@@ -106,6 +138,20 @@
         "warm_south": "Hémisphère sud, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs ; Le Cap, Gqeberha)",
         "subtropical_south": "Hémisphère sud, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud ; Durban, Lowveld)",
         "tropical_south": "Hémisphère sud, tropical (Darwin, Cairns, Broome)"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automatique, comme Home Assistant",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automatique, comme Home Assistant",
+        "mm": "Millimètres (mm)",
+        "inch": "Pouces"
       }
     },
     "crop": {
@@ -256,6 +302,7 @@
     "bed_location": {
       "options": {
         "open": "Pleine terre",
+        "raised": "Bac surélevé",
         "greenhouse": "Serre",
         "cold_frame": "Châssis froid",
         "pot": "Pot"
@@ -360,6 +407,7 @@
         "sprouted": "Est-ce que ça lève ?",
         "settled": "La reprise est-elle bonne ?",
         "growing": "Comment ça pousse ?",
+        "standing": "Est-ce encore dans le potager ?",
         "recovered": "Est-ce rétabli ?",
         "weather": "Dégâts dus à la météo"
       }
@@ -370,6 +418,15 @@
         "partly": "Moyen",
         "bad": "Mauvais",
         "later": "Demander plus tard"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Sable",
+        "loam": "Limon",
+        "clay": "Argile",
+        "peat": "Tourbe",
+        "potting": "Terreau"
       }
     }
   },
@@ -587,7 +644,11 @@
         },
         "location": {
           "name": "Emplacement",
-          "description": "Pleine terre, serre, châssis froid ou pot. Adapte le calendrier, l'arrosage et les alertes de gel."
+          "description": "Pleine terre, bac surélevé, serre, châssis froid ou pot. Adapte le calendrier, l'arrosage et les alertes de gel."
+        },
+        "soil": {
+          "name": "Type de sol",
+          "description": "Seulement si le sol est différent ici du reste du potager."
         },
         "x": {
           "name": "Depuis la gauche",
@@ -962,6 +1023,16 @@
         "photo": {
           "name": "Photo",
           "description": "Une photo de la médiathèque de Home Assistant."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Définir le sol du potager",
+      "description": "Adapte l'arrosage et la fertilisation, et montre quelles cultures poussent bien ici.",
+      "fields": {
+        "soil": {
+          "name": "Type de sol",
+          "description": "Sable, limon, argile, tourbe ou inconnu."
         }
       }
     }

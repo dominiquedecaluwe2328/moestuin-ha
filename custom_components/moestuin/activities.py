@@ -31,6 +31,7 @@ from .const import (
     DEFAULT_LANGUAGE,
     DOMAIN,
     IN_GROUND_ACTIONS,
+    INDOOR_START_DAYS,
     LANGUAGES,
     LOG_CARE,
     LOG_CUTTINGS,
@@ -45,12 +46,12 @@ from .garden import Bed, GardenPlant, fertilize_season
 from .i18n import pick
 from .jobs import Jobs
 from .locations import COVERED, OPEN
+from .soils import bed_soil
 from .water import bed_water_status
 
 MONTHS_AHEAD = 12
 CATEGORIES = ("sow", "plant", "thin", "cuttings", "water", "feed", "care", "harvest")
 
-INDOOR_START_DAYS = 42  # head start of a plant that was bought or raised as a seedling
 MAX_RAISING_MONTHS = 5  # longest time between sowing indoors and planting out
 MAX_LIFE_MONTHS = 14  # an annual never stands longer than this
 PRICK_OUT_DAYS = (14, 35)  # after sowing indoors
@@ -212,6 +213,7 @@ class ActivityCalendar:
             plant.uid = f"plan-{block.id}"
             plant.details["climate"] = self._zone
             plant.details["feed_months"] = list(feed_season(self._zone))
+            plant.details["ground"] = bed_soil(bed, garden.soil)
             subject = _Subject(
                 plant=plant,
                 location=bed.location if bed else OPEN,
@@ -287,7 +289,10 @@ class ActivityCalendar:
             ready = self._ready(subject, subject.planted, action)
             life = self._life(subject, _index(subject.planted), ready)
             lives.update(life)
-            harvest.update(range(ready, life.stop))
+            if plant.picked:  # all harvested: nothing left to look after
+                lives &= set(range(self._now))
+            else:
+                harvest.update(range(ready, life.stop))
             if action == ACTION_SOW_OUTDOORS and self._thins(plant):
                 self._add_thin(_span(subject.planted, *THIN_DAYS), subject)
         elif subject.starts:
@@ -309,7 +314,7 @@ class ActivityCalendar:
         self._add_feeds(subject, lives)
         months = plant.months(subject.location)[ACTION_HARVEST]
         job = "dig_in" if plant.kind == "green_manure" else ACTION_HARVEST
-        for index in harvest & lives:
+        for index in () if plant.pick else harvest & lives:
             if _month(index) in months:
                 self._add(index, job, subject)
 

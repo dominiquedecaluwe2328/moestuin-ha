@@ -18,6 +18,9 @@
     "set_plan": {
       "service": "mdi:ruler-square"
     },
+    "set_soil": {
+      "service": "mdi:layers-outline"
+    },
     "arrange_bed": {
       "service": "mdi:view-grid-plus-outline"
     },

@@ -39,6 +39,7 @@ from .data import MoestuinConfigEntry, MoestuinData
 from .garden import GardenPlant
 from .texts import MONTHS
 from .voice_parser import FERTILIZE, HARVEST, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
+from .plans import PlusNeeded
 from .who import async_acting_as
 
 _LOGGER = logging.getLogger(__name__)
@@ -317,6 +318,8 @@ class GardenVoice:
         """Do what a sentence says and return the answer to speak."""
         try:
             return await self._async_handle(sentence, language)
+        except PlusNeeded as err:
+            return str(err)
         except HomeAssistantError as err:
             _LOGGER.warning("Could not handle '%s': %s", sentence, err)
             return _say(language, "failed")

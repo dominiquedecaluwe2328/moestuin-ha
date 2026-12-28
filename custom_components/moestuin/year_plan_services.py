@@ -16,6 +16,7 @@ from homeassistant.util import dt as dt_util
 from .climate import season_start, season_year
 from .const import ATTR_ACTION, ATTR_BED, ATTR_DATE, ATTR_YEAR, DOMAIN
 from .data import MoestuinData
+from .plans import YEAR_PLAN
 from .year_plan import (
     AMOUNTS,
     GROUND_ACTIONS,
@@ -75,6 +76,7 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
 
     async def make_year_plan(call: ServiceCall) -> ServiceResponse:
         data = loaded()
+        data.account.require(YEAR_PLAN, data.language)
         today = dt_util.now().date()
         start = season_start(data.crops.zone)
         year = call.data.get(ATTR_YEAR) or default_year(today, start)

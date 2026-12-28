@@ -15,10 +15,11 @@ from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 
-from .const import ACTIONS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
+from .const import ACTION_HARVEST, ACTIONS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
 from .crops import Crop, CropDatabase, Variety
 from .data import MoestuinData
 from .garden import crop_details
+from .soils import crop_soils
 from .i18n import pick
 
 GROUP_OF_CROP = {"tomato": "tomato", "potato": "potato"}
@@ -64,8 +65,14 @@ def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, An
         "type": variety.type(language) if variety else None,
         "groups": _groups(crop, variety),
         "icon": crop.icon or crop.id,
+        "main": not (variety or crop).extended,
+        "season": details.get("season"),  # early, mid, late or ever: only potatoes and strawberries
         "sun": details.get("sun", crop.sun),
-        "months": {action: list(details.get(action, crop.months(action))) for action in ACTIONS},
+        "months": {
+            action: [] if action == ACTION_HARVEST and crop.pick else list(details.get(action, crop.months(action)))
+            for action in ACTIONS
+        },
+        "pick": crop.pick,
         "caution": "caution" in crop.tips,
         "search": _search_names(crop, variety),
     }
@@ -96,6 +103,9 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
     details = crop_details(crop, variety)
     details.pop("variety_type", None)
     details.pop("icon", None)
+    details.pop("after")
+    if crop.pick:  # herbs that stay for years have no harvest period
+        details[ACTION_HARVEST] = []
     tips = {key: pick(value, language) for key, value in details.pop("tips").items()}
 
     def names(ids: list[str]) -> list[dict[str, str]]:
@@ -105,6 +115,7 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
         **_summary(crop, variety, language),
         **details,
         "tips": tips,
+        "soils": crop_soils(crop, language),
         "expert_source": crop.expert_source,
         "region": crops.zone,
         "friends": names(crops.friends(crop.id)),
@@ -143,4 +154,4 @@ def ws_guide_plant(
     if data is None or plant is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown plant")
         return
-    connection.send_result(msg["id"], {**plant, "shop_url": data.shop_url(plant["name"])})
+    connection.send_result(msg["id"], {**plant, "garden_soil": data.garden.soil, "shop_url": data.shop_url(plant["name"])})

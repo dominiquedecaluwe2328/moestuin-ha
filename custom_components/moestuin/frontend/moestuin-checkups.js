@@ -61,6 +61,8 @@ const WEATHER_STYLE = {
   hail: "mdi:weather-hail", storm: "mdi:weather-windy", rain: "mdi:weather-pouring", heat: "mdi:thermometer-high", frost: "mdi:snowflake",
 };
 const ANSWER_ICONS = { good: "mdi:emoticon-happy-outline", partly: "mdi:emoticon-neutral-outline", bad: "mdi:emoticon-sad-outline" };
+// "Is it still there?" has no good or bad answer.
+const STANDING_ICONS = { good: "mdi:sprout", partly: "mdi:basket", bad: "mdi:close" };
 const SHOWN = 3; // questions at a time
 
 const esc = (value) =>
@@ -139,7 +141,7 @@ class MoestuinCheckups extends HTMLElement {
         <button class="quiet" data-answer="later" data-index="${index}" ${this._off} aria-label="${esc(`${t.later}: ${item.text}`)}">${esc(t.later)}</button></div>
       ${photo ? `<figure><img src="${esc(photo)}" alt=""><figcaption class="muted">${esc(t.previous(date))}</figcaption></figure>` : ""}
       <div class="answers">${Object.entries(item.answers).map(([key, label]) =>
-        `<button class="${key}" data-answer="${key}" data-index="${index}" ${this._off}><ha-icon icon="${ANSWER_ICONS[key]}"></ha-icon><span>${esc(label)}</span></button>`).join("")}</div>
+        `<button class="${key}" data-answer="${key}" data-index="${index}" ${this._off}><ha-icon icon="${(item.question === "standing" ? STANDING_ICONS : ANSWER_ICONS)[key]}"></ha-icon><span>${esc(label)}</span></button>`).join("")}</div>
     </section>`;
   }
 
@@ -257,7 +259,7 @@ class MoestuinCheckups extends HTMLElement {
     const t = TEXTS[this._lang];
     return this._send(
       { question: item.question, answer, plant: item.uid },
-      answer === "later" ? null : { title: item.name, good: t.great, plants: [item], bad: answer === "bad" && item.question !== "sprouted" }
+      answer === "later" ? null : { title: item.name, good: t.great, plants: [item], bad: answer === "bad" && !["sprouted", "standing"].includes(item.question) }
     );
   }
 
@@ -273,7 +275,7 @@ class MoestuinCheckups extends HTMLElement {
     } catch (err) {
       console.error("Harvestino: could not add the photo", err);
       delete result.photos[uid];
-      this._error = TEXTS[this._lang].photo_failed;
+      this._error = err?.code === "plus_needed" ? err.message : TEXTS[this._lang].photo_failed;
     }
     this._render();
   }

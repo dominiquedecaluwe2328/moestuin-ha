@@ -4,6 +4,14 @@
  */
 
 const PAGE = 60;
+
+// Shows on which soils a plant grows; the version of the card is in the address of this file.
+if (!customElements.get("moestuin-soil-fit")) {
+  import(new URL(`./moestuin-soil.js${new URL(import.meta.url).search}`, import.meta.url).href).catch((err) =>
+    console.error("Harvestino: could not load the kinds of soil", err)
+  );
+}
+
 const ACTIONS = {
   sow_indoors: { color: "#e07a3f", soft: "#fde6d6" },
   sow_outdoors: { color: "#e8a317", soft: "#fdf0c8" },
@@ -13,6 +21,9 @@ const ACTIONS = {
 const GROUPS = {
   herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato", fruit: "grape", field: "wheat",
 };
+
+// How early a potato or strawberry is ready; other plants have no such type.
+const SEASONS = ["early", "mid", "late", "ever"];
 
 const TEXTS = {
   nl: {
@@ -25,6 +36,9 @@ const TEXTS = {
     now: { sow: "Nu zaaien", plant_out: "Nu planten", harvest: "Nu oogsten" },
     sun: "Standplaats",
     any_sun: "Elke plek",
+    season: "Soort ras",
+    any_season: "Alle soorten",
+    seasons: { early: "Vroeg", mid: "Middelvroeg", late: "Laat", ever: "Doordragend" },
     suns: { full_sun: "Volle zon", partial_shade: "Halfschaduw", shade: "Schaduw" },
     count: (n) => (n === 1 ? "1 plant gevonden" : `${n} planten gevonden`),
     none: "Niets gevonden. Probeer een andere naam of haal een filter weg.",
@@ -38,6 +52,7 @@ const TEXTS = {
     retry: "Opnieuw proberen",
     loading: "Encyclopedie laden…",
     buy: "Zaden kopen",
+    pick_any_time: "Pluk wat je nodig hebt. Er is geen vaste oogstperiode.",
     actions: { sow_indoors: "Binnen zaaien", sow_outdoors: "Buiten zaaien", plant_out: "Uitplanten of poten", harvest: "Oogsten" },
     calendar: "Kalender",
     needs: "In het kort",
@@ -49,7 +64,7 @@ const TEXTS = {
     grow: "Teeltinfo",
     kitchen: "In de keuken",
     source: "Bron",
-    tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
+    tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", bolting: "Bloeien en doorschieten", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
     caution: "Let op",
     about: "Over dit ras",
     varieties: "Rassen",
@@ -79,6 +94,9 @@ const TEXTS = {
     now: { sow: "Sow now", plant_out: "Plant now", harvest: "Harvest now" },
     sun: "Position",
     any_sun: "Any position",
+    season: "Type of variety",
+    any_season: "All types",
+    seasons: { early: "Early", mid: "Second early", late: "Late", ever: "Everbearing" },
     suns: { full_sun: "Full sun", partial_shade: "Partial shade", shade: "Shade" },
     count: (n) => (n === 1 ? "1 plant found" : `${n} plants found`),
     none: "Nothing found. Try another name or remove a filter.",
@@ -92,6 +110,7 @@ const TEXTS = {
     retry: "Try again",
     loading: "Loading the plant guide…",
     buy: "Buy seeds",
+    pick_any_time: "Pick what you need. There is no fixed harvest period.",
     actions: { sow_indoors: "Sow indoors", sow_outdoors: "Sow outdoors", plant_out: "Plant out", harvest: "Harvest" },
     calendar: "Calendar",
     needs: "At a glance",
@@ -103,7 +122,7 @@ const TEXTS = {
     grow: "Growing info",
     kitchen: "In the kitchen",
     source: "Source",
-    tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
+    tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", bolting: "Flowering and bolting", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
     caution: "Caution",
     about: "About this variety",
     varieties: "Varieties",
@@ -133,6 +152,9 @@ const TEXTS = {
     now: { sow: "À semer maintenant", plant_out: "À planter maintenant", harvest: "À récolter maintenant" },
     sun: "Exposition",
     any_sun: "Toute exposition",
+    season: "Type de variété",
+    any_season: "Tous les types",
+    seasons: { early: "Précoce", mid: "Demi-précoce", late: "Tardive", ever: "Remontante" },
     suns: { full_sun: "Plein soleil", partial_shade: "Mi-ombre", shade: "Ombre" },
     count: (n) => (n === 1 ? "1 plante trouvée" : `${n} plantes trouvées`),
     none: "Rien trouvé. Essayez un autre nom ou retirez un filtre.",
@@ -146,6 +168,7 @@ const TEXTS = {
     retry: "Réessayer",
     loading: "Chargement de l'encyclopédie…",
     buy: "Acheter des graines",
+    pick_any_time: "Cueillez selon vos besoins. Il n'y a pas de période de récolte fixe.",
     actions: { sow_indoors: "Semer à l'intérieur", sow_outdoors: "Semer dehors", plant_out: "Planter dehors", harvest: "Récolter" },
     calendar: "Calendrier",
     needs: "En un coup d'œil",
@@ -157,7 +180,7 @@ const TEXTS = {
     grow: "Conseils de culture",
     kitchen: "En cuisine",
     source: "Source",
-    tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
+    tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", bolting: "Floraison et montée en graines", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
     caution: "Attention",
     about: "À propos de cette variété",
     varieties: "Variétés",
@@ -187,6 +210,9 @@ const TEXTS = {
     now: { sow: "Jetzt säen", plant_out: "Jetzt pflanzen", harvest: "Jetzt ernten" },
     sun: "Standort",
     any_sun: "Jeder Standort",
+    season: "Art der Sorte",
+    any_season: "Alle Arten",
+    seasons: { early: "Früh", mid: "Mittelfrüh", late: "Spät", ever: "Immertragend" },
     suns: { full_sun: "Volle Sonne", partial_shade: "Halbschatten", shade: "Schatten" },
     count: (n) => (n === 1 ? "1 Pflanze gefunden" : `${n} Pflanzen gefunden`),
     none: "Nichts gefunden. Versuche einen anderen Namen oder entferne einen Filter.",
@@ -200,6 +226,7 @@ const TEXTS = {
     retry: "Noch einmal versuchen",
     loading: "Pflanzenlexikon wird geladen…",
     buy: "Saatgut kaufen",
+    pick_any_time: "Ernte, was du brauchst. Es gibt keine feste Erntezeit.",
     actions: { sow_indoors: "Drinnen säen", sow_outdoors: "Draußen säen", plant_out: "Auspflanzen", harvest: "Ernten" },
     calendar: "Kalender",
     needs: "Auf einen Blick",
@@ -211,7 +238,7 @@ const TEXTS = {
     grow: "Anbautipps",
     kitchen: "In der Küche",
     source: "Quelle",
-    tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
+    tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", bolting: "Blüte und Schießen", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
     caution: "Vorsicht",
     about: "Über diese Sorte",
     varieties: "Sorten",
@@ -242,7 +269,7 @@ class MoestuinGuide extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._filter = { query: "", group: "", when: "", sun: "", crop: "" };
+    this._filter = { query: "", group: "", when: "", sun: "", season: "", crop: "" };
     this._shown = PAGE;
     // Set before the element was defined? Then run it through the setter now.
     for (const key of ["context", "plant"]) {
@@ -255,7 +282,7 @@ class MoestuinGuide extends HTMLElement {
 
   set context(context) {
     const first = !this._context;
-    const changed = !first && context.language !== this._context.language;
+    const changed = !first && (context.language !== this._context.language || context.units.key !== this._context.units.key);
     this._context = context;
     this.toggleAttribute("dark", context.dark);
     if (first || changed) this._load();
@@ -281,6 +308,11 @@ class MoestuinGuide extends HTMLElement {
 
   get _t() {
     return TEXTS[this._context.language] || TEXTS.en;
+  }
+
+  _degrees(celsius) {
+    const { degrees, sign } = this._context.units;
+    return `${Math.round(degrees(celsius))} ${sign}`;
   }
 
   _call(message) {
@@ -315,13 +347,14 @@ class MoestuinGuide extends HTMLElement {
   // ---------- list ----------
 
   _matches() {
-    const { query, group, when, sun, crop } = this._filter;
+    const { query, group, when, sun, season, crop } = this._filter;
     const month = new Date().getMonth() + 1;
     const words = plain(query).split(/\s+/).filter(Boolean);
     const found = this._plants.filter((p) => {
       if (crop && (p.crop_id !== crop || p.id === crop)) return false;
       if (group && !p.groups.includes(group)) return false;
       if (sun && p.sun !== sun) return false;
+      if (season && p.season !== season) return false;
       if (when === "sow" && ![...p.months.sow_indoors, ...p.months.sow_outdoors].includes(month)) return false;
       if ((when === "plant_out" || when === "harvest") && !p.months[when].includes(month)) return false;
       return words.every((word) => p.find.includes(word));
@@ -355,6 +388,7 @@ class MoestuinGuide extends HTMLElement {
       <div class="selects">
         <label>${esc(t.when)}<select id="when">${option("", t.any, f.when)}${Object.entries(t.now).map(([k, v]) => option(k, v, f.when)).join("")}</select></label>
         <label>${esc(t.sun)}<select id="sun">${option("", t.any_sun, f.sun)}${Object.entries(t.suns).map(([k, v]) => option(k, v, f.sun)).join("")}</select></label>
+        <label id="season-label" hidden>${esc(t.season)}<select id="season"></select></label>
       </div>
       ${f.crop ? `<p class="only"><b>${esc(t.varieties_of(this._cropName(f.crop)))}</b> <button class="chip" id="clear">${esc(t.clear)} ✕</button></p>` : ""}
       <div class="legend">${Object.keys(ACTIONS).map((a) => `<span><i style="background:${ACTIONS[a].color}"></i>${esc(t.actions[a])}</span>`).join("")}</div>
@@ -368,6 +402,7 @@ class MoestuinGuide extends HTMLElement {
     root.querySelector("#query").addEventListener("input", (ev) => change("query", ev.target.value));
     root.querySelector("#when").addEventListener("change", (ev) => change("when", ev.target.value));
     root.querySelector("#sun").addEventListener("change", (ev) => change("sun", ev.target.value));
+    root.querySelector("#season").addEventListener("change", (ev) => change("season", ev.target.value));
     root.querySelector("#clear")?.addEventListener("click", () => {
       this._filter.crop = "";
       this._shown = PAGE;
@@ -386,10 +421,23 @@ class MoestuinGuide extends HTMLElement {
     return this._plants.find((p) => p.id === id)?.name || id;
   }
 
-  _showVarieties(crop) {
+  /** Offer early, mid and late only where it means something: with the potatoes, or the varieties of one crop. */
+  _renderSeasons() {
+    const t = this._t;
+    const { group, crop } = this._filter;
+    const scope = crop ? this._plants.filter((p) => p.crop_id === crop) : group === "potato" ? this._plants.filter((p) => p.groups.includes(group)) : [];
+    const seasons = SEASONS.filter((s) => scope.some((p) => p.season === s));
+    if (!seasons.includes(this._filter.season)) this._filter.season = "";
+    this.shadowRoot.querySelector("#season-label").hidden = !seasons.length;
+    this.shadowRoot.querySelector("#season").innerHTML = ["", ...seasons]
+      .map((s) => `<option value="${s}" ${s === this._filter.season ? "selected" : ""}>${esc(s ? t.seasons[s] : t.any_season)}</option>`)
+      .join("");
+  }
+
+  _showVarieties(crop, season = "") {
     this._plant = null;
     this._fromOutside = false;
-    this._filter = { query: "", group: "", when: "", sun: "", crop };
+    this._filter = { query: "", group: "", when: "", sun: "", season, crop };
     this._shown = PAGE;
     this._renderList();
     this.scrollIntoView({ block: "start" });
@@ -397,6 +445,7 @@ class MoestuinGuide extends HTMLElement {
 
   _renderResults() {
     const t = this._t;
+    this._renderSeasons();
     const found = this._matches();
     const results = this.shadowRoot.querySelector("#results");
     results.innerHTML = found.length
@@ -454,8 +503,8 @@ class MoestuinGuide extends HTMLElement {
       [t.facts.water, `${t.levels[p.water]}, ±${p.water_l_m2_week} ${t.week}`],
       [t.facts.feeding, t.levels[p.feeding]],
       [t.facts.soil, t.soils[p.soil]],
-      [tuber ? t.facts.soil_temp : t.facts.germ, p.germination_min_c === null || p.germination_min_c === undefined ? null : `${p.germination_min_c} °C`],
-      [t.facts.min, `${p.min_temp_c} °C`],
+      [tuber ? t.facts.soil_temp : t.facts.germ, p.germination_min_c === null || p.germination_min_c === undefined ? null : this._degrees(p.germination_min_c)],
+      [t.facts.min, this._degrees(p.min_temp_c)],
       [t.facts.row, `${p.spacing_cm} cm`],
       [t.facts.rows, p.row_spacing_cm ? `${p.row_spacing_cm} cm` : null],
       [t.facts.days, p.days_to_harvest ? t.days(p.days_to_harvest) : null],
@@ -467,8 +516,11 @@ class MoestuinGuide extends HTMLElement {
     const neighbours = (list, label, cls) =>
       list.length ? `<div class="nb"><h4>${esc(label)}</h4>${list.map((o) => `<button class="chip ${cls}" data-plant="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>` : "";
     const variety = p.id !== p.crop_id;
-    const kinds = variety ? [] : this._plants.filter((o) => o.crop_id === p.id && o.id !== p.id);
+    // The well-known varieties of the main list first.
+    const kinds = variety ? [] : this._plants.filter((o) => o.crop_id === p.id && o.id !== p.id).sort((a, b) => b.main - a.main);
     const short = (o) => o.name.match(/'(.+)'/)?.[1] || o.name;
+    const chips = (list) => list.slice(0, 12).map((o) => `<button class="chip" data-plant="${esc(o.id)}">${esc(short(o))}</button>`).join("");
+    const bySeason = SEASONS.map((s) => [s, kinds.filter((o) => o.season === s)]).filter(([, list]) => list.length);
     this._frame(`
       <button class="link" id="back">‹ ${esc(this._fromOutside ? t.back_short : t.back)}</button>
       <div class="head">
@@ -478,7 +530,7 @@ class MoestuinGuide extends HTMLElement {
           ${p.type ? `<div>${esc(p.type)}</div>` : ""}
           <div class="latin muted">${esc(p.latin)}</div>
           ${variety ? `<button class="link" data-plant="${esc(p.crop_id)}">${esc(t.variety_of(this._cropName(p.crop_id)))}</button>` : ""}
-          <div class="tags">${p.groups.map((g) => `<span>${esc(t.groups[g])}</span>`).join("")}</div>
+          <div class="tags">${p.groups.map((g) => `<span>${esc(t.groups[g])}</span>`).join("")}${p.season ? `<span>${esc(t.seasons[p.season])}</span>` : ""}</div>
           <div class="act">
             <button class="primary" id="add">${esc(t.add)}</button>
             ${p.shop_url ? `<a class="link" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored">${esc(t.buy)}</a>` : ""}
@@ -496,19 +548,24 @@ class MoestuinGuide extends HTMLElement {
             .map((_, i) => `<td class="${i + 1 === now ? "now" : ""}">${p[a].includes(i + 1) ? `<i style="background:${ACTIONS[a].color}" title="${esc(t.actions[a])}: ${esc(t.months_long[i])}"></i>` : ""}</td>`)
             .join("")}</tr>`)
           .join("")}</tbody></table>
+        ${p.pick ? `<p>${esc(t.pick_any_time)}</p>` : ""}
         ${t.regions[p.region] ? `<div class="muted small region">${esc(t.region_own)}: ${esc(t.regions[p.region])}</div>` : ""}
       </section>
-      <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${p.soils ? `<div class="soil"><moestuin-soil-fit language="${esc(this._context.language)}" help="all" own="${esc(p.garden_soil || "")}" soils="${esc(JSON.stringify(p.soils))}"></moestuin-soil-fit></div>` : ""}</section>
       <div class="two">
-        <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "expert"])}</section>
+        <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "bolting", "expert"])}</section>
         <section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>
       </div>
-      ${kinds.length ? `<section class="nb"><h3>${esc(t.varieties)}</h3>${kinds.slice(0, 12).map((o) => `<button class="chip" data-plant="${esc(o.id)}">${esc(short(o))}</button>`).join("")}
+      ${kinds.length ? `<section class="nb"><h3>${esc(t.varieties)}</h3>${bySeason.length
+          ? bySeason.map(([s, list]) => `<h4>${esc(t.seasons[s])}</h4>${chips(list)}${list.length > 12 ? `<button class="link" data-season="${s}">${esc(t.all_varieties(list.length))}</button>` : ""}`).join("")
+          : chips(kinds)}
         ${kinds.length > 12 ? `<div><button class="link" id="kinds">${esc(t.all_varieties(kinds.length))}</button></div>` : ""}</section>` : ""}
       ${p.friends.length || p.enemies.length ? `<section>${neighbours(p.friends, t.friends, "friend")}${neighbours(p.enemies, t.enemies, "enemy")}</section>` : ""}`);
     const root = this.shadowRoot;
     root.querySelector("#back").addEventListener("click", () => this._close());
     root.querySelector("#kinds")?.addEventListener("click", () => this._showVarieties(p.id));
+    root.querySelectorAll("[data-season]").forEach((btn) => btn.addEventListener("click", () => this._showVarieties(p.id, btn.dataset.season)));
     root.querySelector("#add").addEventListener("click", (ev) => this._add(ev.currentTarget));
     root.querySelectorAll("[data-plant]").forEach((btn) => btn.addEventListener("click", () => this._open(btn.dataset.plant)));
     root.querySelector("h2").focus({ preventScroll: true });
@@ -550,7 +607,7 @@ const STYLES = `
   .group[aria-pressed="true"] { background: var(--soft); border-color: var(--green); color: var(--green-dark); }
   .gi { width: 22px; height: 22px; }
   .selects { display: flex; flex-wrap: wrap; gap: 12px; }
-  .selects label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+  .selects label:not([hidden]) { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
   select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
   .region { margin-top: 8px; font-size: 0.85rem; }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; font-size: 0.82rem; color: var(--muted); }
@@ -598,6 +655,7 @@ const STYLES = `
   thead th.now { color: var(--green-dark); text-decoration: underline; }
   td { height: 20px; padding: 0; border-radius: 5px; background: rgba(120,130,100,0.13); }
   td i { display: block; height: 20px; border-radius: 5px; }
+  .soil { margin-top: 14px; }
   dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px 14px; margin: 0; }
   dt { font-size: 0.8rem; color: var(--muted); }
   dd { margin: 0; font-weight: 700; }

@@ -28,7 +28,7 @@ from pathlib import Path
 import re
 from typing import TYPE_CHECKING, Any, Final
 
-from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
+from homeassistant.const import CONF_ELEVATION, CONF_LATITUDE, CONF_LONGITUDE
 
 from .const import (
     ACTION_HARVEST,
@@ -339,7 +339,12 @@ def _southern_zone(latitude: float, longitude: float, elevation: float | None) -
 def garden_zone(hass: HomeAssistant, entry: ConfigEntry) -> str:
     """Return the climate zone of the garden: the user's choice, or else from its location."""
     chosen = entry.options.get(CONF_CLIMATE, entry.data.get(CONF_CLIMATE, AUTO))
-    return chosen if chosen in ZONES else detect_zone(hass, *garden_location(hass, entry))
+    if chosen in ZONES:
+        return chosen
+    # A town that was looked up by name comes with its height.
+    if (elevation := entry.options.get(CONF_ELEVATION)) is not None:
+        return zone_for(*garden_location(hass, entry), elevation)
+    return detect_zone(hass, *garden_location(hass, entry))
 
 
 def garden_location(hass: HomeAssistant, entry: ConfigEntry) -> tuple[float, float]:
