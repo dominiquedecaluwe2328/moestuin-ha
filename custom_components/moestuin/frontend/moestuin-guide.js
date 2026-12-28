@@ -29,7 +29,7 @@ const TEXTS = {
     count: (n) => (n === 1 ? "1 plant gevonden" : `${n} planten gevonden`),
     none: "Niets gevonden. Probeer een andere naam of haal een filter weg.",
     more: "Meer tonen",
-    back: "Terug naar de lijst",
+    back: "Terug naar de lijst", back_short: "Terug",
     add: "Voeg toe aan mijn moestuin",
     adding: "Bezig…",
     added: "Toegevoegd aan je moestuin.",
@@ -83,7 +83,7 @@ const TEXTS = {
     count: (n) => (n === 1 ? "1 plant found" : `${n} plants found`),
     none: "Nothing found. Try another name or remove a filter.",
     more: "Show more",
-    back: "Back to the list",
+    back: "Back to the list", back_short: "Back",
     add: "Add to my garden",
     adding: "Adding…",
     added: "Added to your garden.",
@@ -137,7 +137,7 @@ const TEXTS = {
     count: (n) => (n === 1 ? "1 plante trouvée" : `${n} plantes trouvées`),
     none: "Rien trouvé. Essayez un autre nom ou retirez un filtre.",
     more: "Afficher plus",
-    back: "Retour à la liste",
+    back: "Retour à la liste", back_short: "Retour",
     add: "Ajouter à mon potager",
     adding: "Ajout…",
     added: "Ajouté à votre potager.",
@@ -191,7 +191,7 @@ const TEXTS = {
     count: (n) => (n === 1 ? "1 Pflanze gefunden" : `${n} Pflanzen gefunden`),
     none: "Nichts gefunden. Versuche einen anderen Namen oder entferne einen Filter.",
     more: "Mehr anzeigen",
-    back: "Zurück zur Liste",
+    back: "Zurück zur Liste", back_short: "Zurück",
     add: "In meinen Garten",
     adding: "Wird hinzugefügt…",
     added: "Zu deinem Garten hinzugefügt.",
@@ -245,10 +245,11 @@ class MoestuinGuide extends HTMLElement {
     this._filter = { query: "", group: "", when: "", sun: "", crop: "" };
     this._shown = PAGE;
     // Set before the element was defined? Then run it through the setter now.
-    if (Object.prototype.hasOwnProperty.call(this, "context")) {
-      const context = this.context;
-      delete this.context;
-      this.context = context;
+    for (const key of ["context", "plant"]) {
+      if (!Object.prototype.hasOwnProperty.call(this, key)) continue;
+      const value = this[key];
+      delete this[key];
+      this[key] = value;
     }
   }
 
@@ -258,6 +259,20 @@ class MoestuinGuide extends HTMLElement {
     this._context = context;
     this.toggleAttribute("dark", context.dark);
     if (first || changed) this._load();
+  }
+
+  // Open the page of a plant from elsewhere in the app; "back" then returns there.
+  set plant(id) {
+    this._wanted = id;
+    if (this._plants) this._openWanted();
+  }
+
+  _openWanted() {
+    const id = this._wanted;
+    this._wanted = null;
+    this._plant = null;
+    this._fromOutside = true;
+    this._open(id);
   }
 
   get context() {
@@ -281,7 +296,7 @@ class MoestuinGuide extends HTMLElement {
       this._plants = plants
         .map((p) => ({ ...p, find: plain(`${p.name} ${p.search} ${p.type || ""}`) }))
         .sort((a, b) => (a.id !== a.crop_id) - (b.id !== b.crop_id));
-      this._renderList();
+      this._wanted ? this._openWanted() : this._renderList();
     } catch (err) {
       console.error("Harvestino: could not load the encyclopedia", err);
       this._frame(`<p>${esc(this._t.failed)}</p><button class="primary" id="retry">${esc(this._t.retry)}</button>`);
@@ -373,6 +388,7 @@ class MoestuinGuide extends HTMLElement {
 
   _showVarieties(crop) {
     this._plant = null;
+    this._fromOutside = false;
     this._filter = { query: "", group: "", when: "", sun: "", crop };
     this._shown = PAGE;
     this._renderList();
@@ -418,6 +434,11 @@ class MoestuinGuide extends HTMLElement {
   _close() {
     this._plant = null;
     this._renderList();
+    if (this._fromOutside) {
+      this._fromOutside = false;
+      this.dispatchEvent(new CustomEvent("moestuin-guide-back", { bubbles: true, composed: true }));
+      return;
+    }
     const button = [...this.shadowRoot.querySelectorAll("[data-plant]")].find((b) => b.dataset.plant === this._from);
     button?.focus({ preventScroll: true });
     button?.scrollIntoView({ block: "center" });
@@ -449,7 +470,7 @@ class MoestuinGuide extends HTMLElement {
     const kinds = variety ? [] : this._plants.filter((o) => o.crop_id === p.id && o.id !== p.id);
     const short = (o) => o.name.match(/'(.+)'/)?.[1] || o.name;
     this._frame(`
-      <button class="link" id="back">‹ ${esc(t.back)}</button>
+      <button class="link" id="back">‹ ${esc(this._fromOutside ? t.back_short : t.back)}</button>
       <div class="head">
         ${this._icon(p.icon, "hero")}
         <div>

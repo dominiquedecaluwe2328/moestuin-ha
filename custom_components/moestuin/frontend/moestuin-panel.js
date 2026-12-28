@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.51.0";
+const PANEL_VERSION = "0.52.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["activities", "examples", "microgreens", "guide", "weather"];
@@ -78,9 +78,11 @@ class MoestuinPanel extends HTMLElement {
         if (ev.detail.finished && this._layout === "narrow") this._cards[0].showTab("garden");
         this._update();
       });
-      this.shadowRoot.addEventListener("moestuin-wizard-open", () => {
+      this.shadowRoot.addEventListener("moestuin-wizard-open", (ev) => {
+        ev.preventDefault(); // the card does not need to show the wizard itself
         this._wizard.open();
         this._update();
+        this._wizard.scrollIntoView({ block: "center" });
       });
     }
     const id = Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden")?.entity_id;
@@ -165,11 +167,22 @@ class MoestuinPanel extends HTMLElement {
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
   }
 
+  // A plant that was tapped in one of the cards opens on the encyclopedia page.
+  _openPlant(ev, show) {
+    ev.preventDefault();
+    const back = { view: this._view, id: ev.detail.id, card: ev.composedPath().find((el) => el.localName === "moestuin-card") };
+    show("guide");
+    this._updateWizard();
+    this.shadowRoot.getElementById("guide").firstChild.showPlant(back.id);
+    this._back = back;
+  }
+
   // Wide screens: switch between the garden and the parts that get the full width.
   _wireViews(make) {
     const buttons = [...this.shadowRoot.querySelectorAll("[data-view]")];
     const show = (view) => {
       this._view = view;
+      this._back = null;
       const page = FULL_VIEWS.includes(view) && this.shadowRoot.getElementById(view);
       if (page && !page.firstChild) {
         const card = make({ tabs: [view], wizard: false });
@@ -189,6 +202,15 @@ class MoestuinPanel extends HTMLElement {
     this.shadowRoot.getElementById("examples").addEventListener("moestuin-examples-finished", () => {
       show("garden");
       this._updateWizard();
+    });
+    const content = this.shadowRoot.querySelector(".content");
+    content.addEventListener("moestuin-plant-open", (ev) => this._openPlant(ev, show));
+    content.addEventListener("moestuin-guide-back", () => {
+      const back = this._back;
+      if (!back) return;
+      show(back.view);
+      this._updateWizard();
+      back.card.focusPlant(back.id);
     });
     show(this._view || "garden");
   }

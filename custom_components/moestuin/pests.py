@@ -127,14 +127,17 @@ def helpers(
     return result
 
 
-def _standing(data: MoestuinData, today: date, index: int) -> list[tuple[str | None, str]]:
+def _standing(data: MoestuinData, today: date, index: int, language: str) -> list[tuple[str | None, str]]:
     """Return the plants that stand in the garden in a month: what is there and what the year plan adds.
 
     The month is counted as year * 12 + month - 1.
     """
     now = today.year * 12 + today.month - 1
     day = today if index == now else date(index // 12, index % 12 + 1, 15)
-    plants = [(plant.crop_id, plant.name) for plant in data.garden.outside(day)]
+    plants = [
+        (plant.crop_id, data.crops.name_in(language, plant.name, plant.crop_id, plant.variety))
+        for plant in data.garden.outside(day)
+    ]
     if plan := data.year_plans.current(today):
         begin = plan.year * 12 + plan.start - 2  # months in the plan are counted from here
         for block in plan.blocks:
@@ -142,7 +145,7 @@ def _standing(data: MoestuinData, today: date, index: int) -> list[tuple[str | N
             crop = data.crops.get(block.crop_id)
             # What should have been planted before this month was skipped.
             if crop and not block.plant_uid and now <= start <= index <= begin + block.end_month:
-                plants.append((crop.id, crop.name(data.language)))
+                plants.append((crop.id, crop.name(language)))
     return plants
 
 
@@ -157,7 +160,7 @@ def pest_calendar(data: MoestuinData, today: date, language: str) -> dict[str, A
     first = today.year * 12 + today.month - 1
     used: dict[str, dict[str, Any]] = {}
     hits = {
-        index: pests.hits(index % 12 + 1, _standing(data, today, index))
+        index: pests.hits(index % 12 + 1, _standing(data, today, index, language))
         for index in range(first, first + MONTHS_AHEAD + 1)
     }
 

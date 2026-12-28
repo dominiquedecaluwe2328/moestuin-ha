@@ -447,6 +447,7 @@ class Garden:
 
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the garden."""
+        self._hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._plants: dict[str, GardenPlant] = {}
         self._beds: dict[str, Bed] = {}
@@ -460,8 +461,8 @@ class Garden:
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
         self._listeners: list[Callable[[], None]] = []
 
-    async def async_load(self, crops: CropDatabase | None = None) -> None:
-        """Load the plants from storage."""
+    async def async_load(self, crops: CropDatabase | None = None, language: str | None = None) -> None:
+        """Load the plants from storage, with the names from the list in the given language."""
         data = await self._store.async_load() or {}
         self.zone = crops.zone if crops else TEMPERATE
         self._plants = {}
@@ -477,6 +478,9 @@ class Garden:
             self._keep(plant)
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
+        if crops and language:
+            named = [*(p for p in self._plants.values() if p.source == "database"), *self._seeds.values()]
+            await self._hass.async_add_executor_job(crops.translate_names, named, language)
         self.rain = {str(k): float(v) for k, v in (data.get("rain") or {}).items()}
         self.weather_events = [dict(item) for item in data.get("weather_events", [])]
         self.snoozed = dict(data.get("snoozed") or {})

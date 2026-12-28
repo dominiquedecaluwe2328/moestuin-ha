@@ -457,7 +457,7 @@
       "message": "Deze plant staat niet in je moestuin."
     },
     "garden_not_empty": {
-      "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een lege moestuin."
+      "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een moestuin zonder planten."
     },
     "example_not_found": {
       "message": "Deze voorbeeldtuin bestaat niet."
@@ -779,7 +779,7 @@
     },
     "setup_garden": {
       "name": "Moestuin klaarzetten",
-      "description": "Maakt bedden met passende gewassen op basis van een paar antwoorden (de startwizard). Werkt alleen als je moestuin nog leeg is.",
+      "description": "Maakt bedden met passende gewassen op basis van een paar antwoorden (de startwizard). Vult de bedden die je al hebt. Werkt alleen als je moestuin nog geen planten heeft.",
       "fields": {
         "place": {
           "name": "Plek",

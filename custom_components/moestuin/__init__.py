@@ -437,7 +437,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     shop = await hass.async_add_executor_job(Shop.load)
     pests = await hass.async_add_executor_job(partial(Pests.load, language=language, zone=crops.zone))
     garden = Garden(hass)
-    await garden.async_load(crops)
+    await garden.async_load(crops, language)
     year_plans = YearPlans(hass, await hass.async_add_executor_job(Yields.load))
     await year_plans.async_load()
     trays = Trays(hass, await hass.async_add_executor_job(partial(MicrogreenDatabase.load, language=language)))

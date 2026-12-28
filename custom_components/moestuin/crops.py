@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .climate import TEMPERATE, ZONES, adapt_crop, adapt_tips, adapt_variety, load_calendars
-from .const import ACTIONS
+from .const import ACTIONS, LANGUAGES
 from .i18n import Translations, load_data, pick
 
 DATA_FILE = Path(__file__).parent / "data" / "crops.json"
@@ -358,6 +358,33 @@ class CropDatabase:
             if any(wanted == alias.casefold() for alias in crop.aliases):
                 return crop
         return None
+
+    def name_in(self, language: str, name: str, crop_id: str | None, variety_id: str | None = None) -> str:
+        """Return a name from the list in another language. A name the user made up stays as it is."""
+        known = self.variety(variety_id) or (self.get(crop_id) if crop_id else None)
+        return known.name(language) if known and name in known.names.values() else name
+
+    def translate_names(self, items: Iterable[Any], language: str) -> None:
+        """Give plants and seeds that still have a name from the list the name in this language.
+
+        Blocking: names in a language that is not loaded are looked up in its file.
+        """
+        rest = []
+        for item in items:
+            # Seeds keep the bare name of a variety, not its id.
+            known = self.variety(item.variety) or (self.get(item.crop_id) if item.crop_id else None)
+            if known is None or item.name == known.name(language):
+                continue
+            if item.name in known.names.values():
+                item.name = known.name(language)
+            else:
+                rest.append((item, known))
+        for other in LANGUAGES if rest else ():
+            if other == language or (translations := Translations.load(other)) is None:
+                continue
+            for item, known in rest:
+                if item.name == translations.text(known.name("en")):
+                    item.name = known.name(language)
 
     def for_month(self, month: int, include: Iterable[str | None] = ()) -> dict[str, list[Crop]]:
         """Return, per garden action, the crops that fit the given month.

@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.51.0";
+const CARD_VERSION = "0.52.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -1098,7 +1098,7 @@ class MoestuinCard extends HTMLElement {
 
   // Show the wizard instead of the card while the garden is empty. Returns whether it did.
   _showWizard() {
-    if (this._config.wizard === false || !this._config.tabs.includes("garden")) return false;
+    if (!this._wizardAsked && (this._config.wizard === false || !this._config.tabs.includes("garden"))) return false;
     if (!customElements.get("moestuin-wizard")) {
       loadWizard().then(() => this._render(), (err) => console.error("Harvestino: wizard not loaded", err));
       return false;
@@ -1106,9 +1106,14 @@ class MoestuinCard extends HTMLElement {
     if (!this._wizard) {
       this._wizard = document.createElement("moestuin-wizard");
       this._wizard.addEventListener("moestuin-wizard-closed", (ev) => {
+        this._wizardAsked = false;
         if (ev.detail.finished) this._tab = "garden";
         this._render();
       });
+    }
+    if (this._wizardAsked === "open") {
+      this._wizardAsked = true;
+      this._wizard.open();
     }
     if (!this._wizard.visible(this._state("garden"))) return false;
     this._wizard.language = this._config.language;
@@ -1207,6 +1212,7 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("button.tab").forEach((btn) =>
       btn.addEventListener("click", () => {
         this._tab = btn.dataset.tab;
+        this._guideFrom = null;
         this._render();
       })
     );
@@ -1216,6 +1222,7 @@ class MoestuinCard extends HTMLElement {
         this._render();
       })
     );
+    this.shadowRoot.querySelectorAll("[data-page]").forEach((btn) => btn.addEventListener("click", () => this._openPlant(btn.dataset.page)));
     const newInput = this.shadowRoot.querySelector("#plant-input");
     if (newInput) {
       newInput.value = typed;
@@ -1244,10 +1251,11 @@ class MoestuinCard extends HTMLElement {
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
     this.shadowRoot.querySelector("#wizard-open")?.addEventListener("click", () => {
-      if (this._wizard) {
-        this._wizard.open();
-        this._render();
-      } else this.dispatchEvent(new CustomEvent("moestuin-wizard-open", { bubbles: true, composed: true }));
+      // The sidebar app has one wizard for the whole page, and says so by cancelling the event.
+      const event = new CustomEvent("moestuin-wizard-open", { bubbles: true, composed: true, cancelable: true });
+      if (this._config.wizard === false && !this.dispatchEvent(event)) return;
+      this._wizardAsked = "open";
+      this._render();
     });
     this._wireAgenda();
     this._wirePlan();
@@ -1392,14 +1400,10 @@ class MoestuinCard extends HTMLElement {
       // Own plants first.
       const ordered = [...names.filter((n) => mine.has(n)), ...names.filter((n) => !mine.has(n))];
       const chip = (name) => {
-        const url = action.startsWith("sow") ? crops[name]?.shop_url : null;
         const verdict = this._reviewFor(crops[name]?.id, name)?.verdict;
         const mark = verdict === "repeat" || verdict === "avoid" ? ` <span class="vmark" title="${esc(t.verdicts[verdict])}">${t.verdict_icons[verdict]}</span>` : "";
         const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
-        const cls = `chip ${mine.has(name) ? "mine" : ""}`;
-        return url
-          ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored" title="${esc(t.buy)}">${inner}</a>`
-          : `<span class="${cls}">${inner}</span>`;
+        return this._plantLink(this._pageOf(crops[name] || name), inner, `chip ${mine.has(name) ? "mine" : ""}`);
       };
       return `<section class="tile" style="--c:${style.color};--soft:${style.soft}">
         <div class="tile-head">
@@ -1419,7 +1423,10 @@ class MoestuinCard extends HTMLElement {
     const own = state?.attributes.my_plants_under_glass || [];
     const rows = Object.entries(state?.attributes.under_glass || {}).map(([place, names]) =>
       `<details class="glass"><summary><ha-icon icon="${PLACE_ICONS[place]}"></ha-icon>${esc(p.under_glass[place])} (${names.length})</summary><div class="chips">${names.map(chip).join("")}</div></details>`);
-    if (own.length) rows.unshift(`<div class="chips">${own.map((n) => `<span class="chip mine">${this._icon(n.replace(/ \(.*\)$/, ""))}${esc(n)} <span class="star">★</span></span>`).join("")}</div>`);
+    if (own.length) rows.unshift(`<div class="chips">${own.map((n) => {
+      const name = n.replace(/ \([^(]*\)$/, "");
+      return this._plantLink(this._pageOf(name), `${this._icon(name)}${esc(n)} <span class="star">★</span>`, "chip mine");
+    }).join("")}</div>`);
     return rows.length ? `<div class="glass-box">${rows.join("")}</div>` : "";
   }
 
@@ -1458,7 +1465,7 @@ class MoestuinCard extends HTMLElement {
           ${p.harvested ? `<span class="ribbon">${esc(t.harvested)}</span>` : ""}
         </div>
         <div class="info">
-          <div class="name">${esc(p.name)}</div>
+          <div class="name">${this._plantLink(this._pageOf(p), esc(p.name))}</div>
           ${p.variety_type ? `<div class="muted small variety-type">${esc(p.variety_type)}</div>` : ""}
           <div class="facts">
             ${p.sun ? `<span class="fact sun">☀️ ${esc(p.sun)}</span>` : ""}
@@ -1987,9 +1994,10 @@ class MoestuinCard extends HTMLElement {
     const root = this.shadowRoot;
     if (!root.querySelector("[data-garden-view]")) return;
     this._mountGardenView();
-    const call = (service, data) => this._hass.callService("moestuin", service, data, undefined, true, true);
+    // Home Assistant refuses to return an answer for actions that have none, so only ask for it where it is used.
+    const call = (service, data, answer = false) => this._hass.callService("moestuin", service, data, undefined, true, answer);
     const newBed = async (data) => {
-      const res = await call("save_bed", data);
+      const res = await call("save_bed", data, true);
       this._bedSel = res?.response?.id || this._bedSel;
       this._lastKey = null;
       this._render();
@@ -2229,9 +2237,52 @@ class MoestuinCard extends HTMLElement {
           .map((m, i) => `<th class="${i + 1 === now ? "now" : ""}">${i + 1 === now ? `<span class="now-flag">${esc(m)}</span>` : esc(m)}</th>`)
           .join("")}</tr></thead>
         <tbody>${rows
-          .map((r) => `<tr><th>${this._icon(r)}${esc(r.name)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
+          .map((r) => `<tr><th>${this._plantLink(this._pageOf(r), `${this._icon(r)}${esc(r.name)}`)}</th>${t.months.map((_, i) => cell(r.months, i + 1)).join("")}</tr>`)
           .join("")}</tbody>
       </table></div>`;
+  }
+
+  // The page of a crop or a plant in the encyclopedia. Plants the user made up have none.
+  _pageOf(item) {
+    const plant = typeof item === "object" ? item
+      : this._cropsByName()[item] || (this._state("garden")?.attributes.plants || []).find((p) => p.name === item);
+    if (!plant) return null;
+    return "uid" in plant ? plant.variety || plant.crop_id : plant.id;
+  }
+
+  _plantLink(id, inner, cls = "") {
+    return id ? `<button class="${cls} plant-link" data-page="${esc(id)}">${inner}</button>` : cls ? `<span class="${cls}">${inner}</span>` : inner;
+  }
+
+  // Open a plant in the encyclopedia. On a wide screen the sidebar app does that on its own page.
+  _openPlant(id) {
+    const event = new CustomEvent("moestuin-plant-open", { detail: { id }, bubbles: true, composed: true, cancelable: true });
+    if (!this.dispatchEvent(event)) return;
+    this._guideFrom = { tab: this._tab, id };
+    this.showPlant(id);
+  }
+
+  showPlant(id) {
+    this._tab = "guide";
+    this._render();
+    this._guide.plant = id;
+  }
+
+  // Back from a plant to where it was opened.
+  _leaveGuide() {
+    const from = this._guideFrom;
+    if (!from) return;
+    this._guideFrom = null;
+    this._tab = from.tab;
+    this._render();
+    this.focusPlant(from.id);
+  }
+
+  focusPlant(id) {
+    const link = [...this.shadowRoot.querySelectorAll("[data-page]")].find((el) => el.dataset.page === id);
+    link?.focus({ preventScroll: true });
+    link?.scrollIntoView({ block: "center" });
+    return Boolean(link);
   }
 
   // The encyclopedia is an element of its own (moestuin-guide.js), loaded when first opened.
@@ -2245,6 +2296,7 @@ class MoestuinCard extends HTMLElement {
     if (!slot) return;
     if (!this._guide) {
       this._guide = document.createElement("moestuin-guide");
+      this._guide.addEventListener("moestuin-guide-back", () => this._leaveGuide());
       if (!customElements.get("moestuin-guide")) {
         import(new URL(`./moestuin-guide.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
           console.error("Harvestino: could not load the encyclopedia", err)
@@ -2676,7 +2728,13 @@ const STYLES = `
   .chip .ci { width: 22px; height: 22px; margin: -2px 0; }
   .chip.mine { background: var(--c); color: #fff; font-weight: 700; }
   .chip .star { color: #fff3b0; }
-  a.chip:hover { filter: brightness(0.95); }
+  .plant-link { border: none; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+  .plant-link:hover { text-decoration: underline; }
+  .plant-link:focus-visible { outline: 3px solid var(--mt-green); outline-offset: 2px; }
+  .chip.plant-link { background: var(--soft); color: #2b2a20; padding: 3px 10px 3px 6px; font-size: 0.86rem; }
+  .dark .chip.plant-link { background: rgba(255,255,255,0.08); color: var(--mt-text); }
+  .chip.mine.plant-link { background: var(--c); color: #fff; font-weight: 700; }
+  .chip.plant-link:hover { filter: brightness(0.95); text-decoration: none; }
 
   /* My garden */
   .add {

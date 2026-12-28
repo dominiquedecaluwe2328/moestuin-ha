@@ -457,7 +457,7 @@
       "message": "Diese Pflanze steht nicht in deinem Garten."
     },
     "garden_not_empty": {
-      "message": "Dein Garten ist bereits angelegt. Der Assistent funktioniert nur bei einem leeren Garten."
+      "message": "Dein Garten ist bereits angelegt. Der Assistent funktioniert nur bei einem Garten ohne Pflanzen."
     },
     "example_not_found": {
       "message": "Diesen Beispielgarten gibt es nicht."
@@ -779,7 +779,7 @@
     },
     "setup_garden": {
       "name": "Garten anlegen",
-      "description": "Legt aus ein paar Antworten Beete mit passenden Kulturen an (der Assistent). Funktioniert nur, solange dein Garten leer ist.",
+      "description": "Legt aus ein paar Antworten Beete mit passenden Kulturen an (der Assistent). Hat dein Garten schon Beete, werden diese gefüllt. Funktioniert nur, solange dein Garten keine Pflanzen hat.",
       "fields": {
         "place": {
           "name": "Standort",
