@@ -31,6 +31,12 @@
      "continental",
      "cool",
      "mild"
+    ],
+    "crops": [
+     "kale",
+     "cavolo_nero",
+     "brussels_sprouts",
+     "leek"
     ]
    },
    {
@@ -284,6 +290,40 @@
     "zones": [
      "nordic"
     ]
+   },
+   {
+    "nl": "Komen er bloemstengels in je munt, bieslook of andere kruiden? Knip ze terug en geef water, dan komt er nieuw, mals blad.",
+    "en": "Flower stems in your mint, chives or other herbs? Cut them back and water, and fresh, tender leaves will follow.",
+    "zones": [
+     "warm",
+     "tropical"
+    ],
+    "crops": [
+     "mint",
+     "peppermint",
+     "spearmint",
+     "moroccan_mint",
+     "apple_mint",
+     "chocolate_mint",
+     "strawberry_mint",
+     "ginger_mint",
+     "japanese_mint",
+     "water_mint",
+     "horsemint",
+     "lemon_balm",
+     "catnip",
+     "korean_mint",
+     "anise_hyssop",
+     "bergamot",
+     "wild_bergamot",
+     "lemon_bergamot",
+     "lemon_verbena",
+     "oregano",
+     "greek_oregano",
+     "lovage",
+     "sorrel",
+     "chives"
+    ]
    }
   ],
   "5": [
@@ -341,6 +381,13 @@
     "en": "Harvest garlic and onions when the leaves turn yellow and fall over.",
     "zones": [
      "warm"
+    ],
+    "crops": [
+     "onion",
+     "red_onion",
+     "onion_seed",
+     "shallot",
+     "garlic"
     ]
    },
    {
@@ -355,6 +402,11 @@
     "en": "Harvest the last tomatoes and peppers and clear diseased plants before the rainy season starts.",
     "zones": [
      "tropical"
+    ],
+    "crops": [
+     "tomato",
+     "bell_pepper",
+     "chili_pepper"
     ]
    },
    {
@@ -369,6 +421,59 @@
     "en": "Sow outdoors as soon as the soil has thawed and is dry enough: broad beans, peas, carrots and spinach.",
     "zones": [
      "nordic"
+    ]
+   },
+   {
+    "nl": "Knijp bloemknoppen uit je basilicum en marjolein zodra je ze ziet: zo blijft de plant blad geven.",
+    "en": "Pinch out flower buds on basil and marjoram as soon as you see them, so the plant keeps making leaves.",
+    "zones": [
+     "warm",
+     "tropical"
+    ],
+    "crops": [
+     "basil",
+     "thai_basil",
+     "lemon_basil",
+     "purple_basil",
+     "greek_basil",
+     "holy_basil",
+     "cinnamon_basil",
+     "shiso",
+     "marjoram"
+    ]
+   },
+   {
+    "nl": "Komen er bloemstengels in je munt, bieslook of andere kruiden? Knip ze terug en geef water, dan komt er nieuw, mals blad.",
+    "en": "Flower stems in your mint, chives or other herbs? Cut them back and water, and fresh, tender leaves will follow.",
+    "zones": [
+     "warm",
+     "tropical"
+    ],
+    "crops": [
+     "mint",
+     "peppermint",
+     "spearmint",
+     "moroccan_mint",
+     "apple_mint",
+     "chocolate_mint",
+     "strawberry_mint",
+     "ginger_mint",
+     "japanese_mint",
+     "water_mint",
+     "horsemint",
+     "lemon_balm",
+     "catnip",
+     "korean_mint",
+     "anise_hyssop",
+     "bergamot",
+     "wild_bergamot",
+     "lemon_bergamot",
+     "lemon_verbena",
+     "oregano",
+     "greek_oregano",
+     "lovage",
+     "sorrel",
+     "chives"
     ]
    }
   ],
@@ -393,6 +498,9 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "tomato"
     ]
    },
    {
@@ -419,6 +527,13 @@
     "en": "Harvest garlic and onions when the leaves turn yellow and fall over.",
     "zones": [
      "warm"
+    ],
+    "crops": [
+     "onion",
+     "red_onion",
+     "onion_seed",
+     "shallot",
+     "garlic"
     ]
    },
    {
@@ -442,6 +557,62 @@
     "zones": [
      "tropical"
     ]
+   },
+   {
+    "nl": "Komen er bloemstengels in je munt, bieslook of andere kruiden? Knip ze terug en geef water, dan komt er nieuw, mals blad.",
+    "en": "Flower stems in your mint, chives or other herbs? Cut them back and water, and fresh, tender leaves will follow.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ],
+    "crops": [
+     "mint",
+     "peppermint",
+     "spearmint",
+     "moroccan_mint",
+     "apple_mint",
+     "chocolate_mint",
+     "strawberry_mint",
+     "ginger_mint",
+     "japanese_mint",
+     "water_mint",
+     "horsemint",
+     "lemon_balm",
+     "catnip",
+     "korean_mint",
+     "anise_hyssop",
+     "bergamot",
+     "wild_bergamot",
+     "lemon_bergamot",
+     "lemon_verbena",
+     "oregano",
+     "greek_oregano",
+     "lovage",
+     "sorrel",
+     "chives"
+    ]
+   },
+   {
+    "nl": "Knijp bloemknoppen uit je basilicum en marjolein zodra je ze ziet: zo blijft de plant blad geven.",
+    "en": "Pinch out flower buds on basil and marjoram as soon as you see them, so the plant keeps making leaves.",
+    "zones": [
+     "warm",
+     "tropical"
+    ],
+    "crops": [
+     "basil",
+     "thai_basil",
+     "lemon_basil",
+     "purple_basil",
+     "greek_basil",
+     "holy_basil",
+     "cinnamon_basil",
+     "shiso",
+     "marjoram"
+    ]
    }
   ],
   "7": [
@@ -454,6 +625,11 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "courgette",
+     "round_courgette",
+     "pattypan"
     ]
    },
    {
@@ -474,6 +650,21 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "broccoli",
+     "cauliflower",
+     "cabbage",
+     "red_cabbage",
+     "savoy_cabbage",
+     "pointed_cabbage",
+     "romanesco",
+     "kale",
+     "cavolo_nero",
+     "brussels_sprouts",
+     "kohlrabi",
+     "chinese_cabbage",
+     "pak_choi"
     ]
    },
    {
@@ -493,6 +684,17 @@
     "en": "Give lettuce and endive afternoon shade: heat makes them bolt quickly.",
     "zones": [
      "mild"
+    ],
+    "crops": [
+     "lettuce",
+     "butterhead",
+     "oak_leaf",
+     "batavia",
+     "romaine",
+     "iceberg_lettuce",
+     "frisee",
+     "endive",
+     "escarole"
     ]
    },
    {
@@ -518,6 +720,65 @@
      "warm",
      "tropical"
     ]
+   },
+   {
+    "nl": "Knijp bloemknoppen uit je basilicum en marjolein zodra je ze ziet: zo blijft de plant blad geven.",
+    "en": "Pinch out flower buds on basil and marjoram as soon as you see them, so the plant keeps making leaves.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ],
+    "crops": [
+     "basil",
+     "thai_basil",
+     "lemon_basil",
+     "purple_basil",
+     "greek_basil",
+     "holy_basil",
+     "cinnamon_basil",
+     "shiso",
+     "marjoram"
+    ]
+   },
+   {
+    "nl": "Komen er bloemstengels in je munt, bieslook of andere kruiden? Knip ze terug en geef water, dan komt er nieuw, mals blad.",
+    "en": "Flower stems in your mint, chives or other herbs? Cut them back and water, and fresh, tender leaves will follow.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ],
+    "crops": [
+     "mint",
+     "peppermint",
+     "spearmint",
+     "moroccan_mint",
+     "apple_mint",
+     "chocolate_mint",
+     "strawberry_mint",
+     "ginger_mint",
+     "japanese_mint",
+     "water_mint",
+     "horsemint",
+     "lemon_balm",
+     "catnip",
+     "korean_mint",
+     "anise_hyssop",
+     "bergamot",
+     "wild_bergamot",
+     "lemon_bergamot",
+     "lemon_verbena",
+     "oregano",
+     "greek_oregano",
+     "lovage",
+     "sorrel",
+     "chives"
+    ]
    }
   ],
   "8": [
@@ -530,6 +791,12 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "onion",
+     "red_onion",
+     "onion_seed",
+     "shallot"
     ]
    },
    {
@@ -599,6 +866,28 @@
     "zones": [
      "nordic"
     ]
+   },
+   {
+    "nl": "Knijp bloemknoppen uit je basilicum en marjolein zodra je ze ziet: zo blijft de plant blad geven.",
+    "en": "Pinch out flower buds on basil and marjoram as soon as you see them, so the plant keeps making leaves.",
+    "zones": [
+     "temperate",
+     "continental",
+     "cool",
+     "nordic",
+     "mild"
+    ],
+    "crops": [
+     "basil",
+     "thai_basil",
+     "lemon_basil",
+     "purple_basil",
+     "greek_basil",
+     "holy_basil",
+     "cinnamon_basil",
+     "shiso",
+     "marjoram"
+    ]
    }
   ],
   "9": [
@@ -611,6 +900,12 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "pumpkin",
+     "butternut",
+     "hokkaido",
+     "spaghetti_squash"
     ]
    },
    {
@@ -622,6 +917,9 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "crops": [
+     "tomato"
     ]
    },
    {
@@ -749,6 +1047,11 @@
     "en": "Lift carrots, leeks and parsnips before the ground freezes, and store them cool in damp sand.",
     "zones": [
      "nordic"
+    ],
+    "crops": [
+     "carrot",
+     "leek",
+     "parsnip"
     ]
    }
   ],
@@ -782,6 +1085,11 @@
      "temperate",
      "cool",
      "mild"
+    ],
+    "crops": [
+     "leek",
+     "parsnip",
+     "celeriac"
     ]
    },
    {
@@ -789,6 +1097,11 @@
     "en": "Lift leeks, parsnips and celeriac before the ground freezes, or cover them with a thick layer of straw.",
     "zones": [
      "continental"
+    ],
+    "crops": [
+     "leek",
+     "parsnip",
+     "celeriac"
     ]
    },
    {
@@ -845,6 +1158,12 @@
      "continental",
      "cool",
      "mild"
+    ],
+    "crops": [
+     "kale",
+     "cavolo_nero",
+     "brussels_sprouts",
+     "lambs_lettuce"
     ]
    },
    {

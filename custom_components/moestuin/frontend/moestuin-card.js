@@ -3,7 +3,7 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.52.0";
+const CARD_VERSION = "0.63.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
@@ -11,7 +11,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Harvestino",
-    tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Plattegrond", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen" },
+    tabs: { today: "Vandaag", activities: "Activiteiten", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Tuinplanner", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen", preferences: "Voorkeuren" },
     weather_link: "Bekijk het weer van eerder",
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto",
@@ -45,7 +45,7 @@ const I18N = {
     water_amount_title: "Richtwaarde: liter water per m² per week, minder als het regent",
     spacing_title: "Afstand in de rij × tussen de rijen",
     tips_title: "Teeltinfo",
-    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
+    tip_labels: { about: "Over dit ras", thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", bolting: "Bloeien en doorschieten", after: "Na de oogst", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten", caution: "Let op" },
     kitchen_title: "In de keuken",
     plan_new_bed: "Nieuw bed",
     plan_size: "Tuin",
@@ -63,6 +63,7 @@ const I18N = {
     no_bed: "Nog zonder bed",
     rotation: (names) => `Wisselteelt: ${names} stond hier kort geleden ook. Deze familie kan beter 3 jaar op een andere plek staan.`,
     rotation_short: (y) => `Wisselteelt: zelfde familie hier in ${y}`,
+    bed_friend: (names) => `Goede buur in dit bed: ${names}.`,
     bed_enemy: (names) => `Slechte buur in dit bed: ${names}.`,
     take_out: "Uit bed halen",
     meters: "m",
@@ -118,7 +119,7 @@ const I18N = {
       ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} dagen sinds regen of water. Nog goed.` : "Nog goed."),
       dry_days: (w) => `${w.dry_days} dagen droog. Tijd om water te geven!`,
       dry_weather: () => "Droog en warm weer: geef water.",
-      rain_coming: (w) => `Er komt regen aan (${w.rain_coming_mm} mm). Wacht nog even.`,
+      rain_coming: (w) => `Er komt regen aan (${w.rain_coming}). Wacht nog even.`,
       sensor_dry: (w) => `Bodemvocht ${Math.round(w.moisture)}%: te droog, geef water.`,
       sensor_ok: (w) => `Bodemvocht ${Math.round(w.moisture)}%: vochtig genoeg.`,
     },
@@ -144,7 +145,7 @@ const I18N = {
     prevent_next: "Volgende keer voorkomen",
     greet: { morning: "Goedemorgen, tuinier!", afternoon: "Goedemiddag, tuinier!", evening: "Goedenavond, tuinier!", night: "Welterusten, tuinier!" },
     cheer_sow: (n) => `Deze maand kun je ${n} gewassen zaaien. Tijd om aan de slag te gaan!`,
-    cheer_harvest: (n) => `${n} gewassen zijn nu klaar om te oogsten. Smakelijk!`,
+    cheer_harvest: (n) => `${n} van je planten ${n === 1 ? "is" : "zijn"} nu klaar om te oogsten. Smakelijk!`,
     cheer_rest: "Rustige maand in de tuin: tijd om plannen te maken voor het nieuwe seizoen.",
     cheer_garden: (n) => `Er groeien ${n} planten in je moestuin.`,
     sow_indoors: "Binnen zaaien",
@@ -165,7 +166,9 @@ const I18N = {
     mark_harvested: "Geoogst",
     remove: "Verwijderen",
     planted: "Geplant",
-    days_left: (n) => (n <= 0 ? "Klaar om te oogsten!" : `Nog ±${n} dagen tot de oogst`),
+    days_left: (n) => (n <= 0 ? "Bijna klaar om te oogsten" : `Nog ±${n} dagen tot de oogst`),
+    harvest_states: { ready: "Klaar om te oogsten!", pick: "Pluk wat je nodig hebt", picked: "Geoogst", over: "De oogsttijd is voorbij" },
+    none_ripe: "Er is nu niets rijp in je moestuin",
     empty_garden: "Je moestuin is nog leeg. Voeg hierboven je eerste plant toe en zie hem groeien!",
     wizard: "Start de wizard",
     ai_note: "Aangevuld door AI",
@@ -188,7 +191,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden plan", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens" },
+    tabs: { today: "Today", activities: "Activities", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden planner", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens", preferences: "Preferences" },
     weather_link: "See the weather of the past",
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", checkup: "Check-up", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo",
@@ -222,7 +225,7 @@ const I18N = {
     water_amount_title: "Guideline: litres of water per m² per week, less when it rains",
     spacing_title: "Spacing in the row × between rows",
     tips_title: "Growing info",
-    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
+    tip_labels: { about: "About this variety", thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", bolting: "Flowering and bolting", after: "After the harvest", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers", caution: "Caution" },
     kitchen_title: "In the kitchen",
     plan_new_bed: "New bed",
     plan_size: "Garden",
@@ -240,6 +243,7 @@ const I18N = {
     no_bed: "Not in a bed yet",
     rotation: (names) => `Crop rotation: ${names} grew here recently. This family is better kept elsewhere for 3 years.`,
     rotation_short: (y) => `Rotation: same family here in ${y}`,
+    bed_friend: (names) => `Good neighbour in this bed: ${names}.`,
     bed_enemy: (names) => `Bad neighbour in this bed: ${names}.`,
     take_out: "Take out of bed",
     meters: "m",
@@ -295,7 +299,7 @@ const I18N = {
       ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} days since rain or water. Still fine.` : "Still fine."),
       dry_days: (w) => `${w.dry_days} dry days. Time to water!`,
       dry_weather: () => "Dry and warm weather: water it.",
-      rain_coming: (w) => `Rain is coming (${w.rain_coming_mm} mm). Wait a little.`,
+      rain_coming: (w) => `Rain is coming (${w.rain_coming}). Wait a little.`,
       sensor_dry: (w) => `Soil moisture ${Math.round(w.moisture)}%: too dry, water it.`,
       sensor_ok: (w) => `Soil moisture ${Math.round(w.moisture)}%: moist enough.`,
     },
@@ -321,7 +325,7 @@ const I18N = {
     prevent_next: "Prevent it next time",
     greet: { morning: "Good morning, gardener!", afternoon: "Good afternoon, gardener!", evening: "Good evening, gardener!", night: "Good night, gardener!" },
     cheer_sow: (n) => `You can sow ${n} crops this month. Time to get going!`,
-    cheer_harvest: (n) => `${n} crops are ready to harvest now. Enjoy!`,
+    cheer_harvest: (n) => `${n} of your plants ${n === 1 ? "is" : "are"} ready to harvest now. Enjoy!`,
     cheer_rest: "A quiet month in the garden: time to plan the new season.",
     cheer_garden: (n) => `${n} plants are growing in your garden.`,
     sow_indoors: "Sow indoors",
@@ -342,7 +346,9 @@ const I18N = {
     mark_harvested: "Harvested",
     remove: "Remove",
     planted: "Planted",
-    days_left: (n) => (n <= 0 ? "Ready to harvest!" : `About ${n} days to harvest`),
+    days_left: (n) => (n <= 0 ? "Almost ready to harvest" : `About ${n} days to harvest`),
+    harvest_states: { ready: "Ready to harvest!", pick: "Pick what you need", picked: "Harvested", over: "The harvest season is over" },
+    none_ripe: "Nothing in your garden is ripe right now",
     empty_garden: "Your garden is still empty. Add your first plant above and watch it grow!",
     wizard: "Start the wizard",
     ai_note: "Filled in by AI",
@@ -365,7 +371,7 @@ const I18N = {
   },
   fr: {
     title: "Potager",
-    tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Plan du potager", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles" },
+    tabs: { today: "Aujourd'hui", activities: "Activités", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Planificateur", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles", preferences: "Préférences" },
     weather_link: "Voir la météo passée",
     log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", checkup: "Suivi", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo",
@@ -399,7 +405,7 @@ const I18N = {
     water_amount_title: "Repère : litres d'eau par m² et par semaine, moins s'il pleut",
     spacing_title: "Distance sur la ligne × entre les lignes",
     tips_title: "Conseils de culture",
-    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
+    tip_labels: { about: "À propos de cette variété", thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", bolting: "Floraison et montée en graines", after: "Après la récolte", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs", caution: "Attention" },
     kitchen_title: "En cuisine",
     plan_new_bed: "Nouvelle planche",
     plan_size: "Potager",
@@ -417,6 +423,7 @@ const I18N = {
     no_bed: "Pas encore dans une planche",
     rotation: (names) => `Rotation des cultures : ${names} a poussé ici récemment. Mieux vaut attendre 3 ans avant de remettre cette famille au même endroit.`,
     rotation_short: (y) => `Rotation : même famille ici en ${y}`,
+    bed_friend: (names) => `Bon voisin dans cette planche : ${names}.`,
     bed_enemy: (names) => `Mauvais voisin dans cette planche : ${names}.`,
     take_out: "Retirer de la planche",
     meters: "m",
@@ -472,7 +479,7 @@ const I18N = {
       ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} jours depuis la pluie ou l'arrosage. Tout va bien.` : "Tout va bien."),
       dry_days: (w) => `${w.dry_days} jours sans eau. Il est temps d'arroser !`,
       dry_weather: () => "Temps sec et chaud : arrosez.",
-      rain_coming: (w) => `La pluie arrive (${w.rain_coming_mm} mm). Attendez un peu.`,
+      rain_coming: (w) => `La pluie arrive (${w.rain_coming}). Attendez un peu.`,
       sensor_dry: (w) => `Humidité du sol ${Math.round(w.moisture)} % : trop sec, arrosez.`,
       sensor_ok: (w) => `Humidité du sol ${Math.round(w.moisture)} % : assez humide.`,
     },
@@ -498,7 +505,7 @@ const I18N = {
     prevent_next: "Prévenir la prochaine fois",
     greet: { morning: "Bonjour !", afternoon: "Bon après-midi !", evening: "Bonsoir !", night: "Bonne nuit !" },
     cheer_sow: (n) => `Vous pouvez semer ${n} cultures ce mois-ci. Au travail !`,
-    cheer_harvest: (n) => `${n} cultures sont à récolter maintenant. Bon appétit !`,
+    cheer_harvest: (n) => `${n} de vos plantes ${n === 1 ? "est" : "sont"} à récolter maintenant. Bon appétit !`,
     cheer_rest: "Un mois calme au potager : le moment de préparer la nouvelle saison.",
     cheer_garden: (n) => `${n} plantes poussent dans votre potager.`,
     sow_indoors: "Semer à l'intérieur",
@@ -519,7 +526,9 @@ const I18N = {
     mark_harvested: "Récolté",
     remove: "Supprimer",
     planted: "Planté",
-    days_left: (n) => (n <= 0 ? "Prêt à récolter !" : `Encore environ ${n} jours avant la récolte`),
+    days_left: (n) => (n <= 0 ? "Bientôt prêt à récolter" : `Encore environ ${n} jours avant la récolte`),
+    harvest_states: { ready: "Prêt à récolter !", pick: "Cueillez selon vos besoins", picked: "Récolté", over: "La période de récolte est terminée" },
+    none_ripe: "Rien n'est mûr dans votre potager en ce moment",
     empty_garden: "Votre potager est encore vide. Ajoutez une première plante ci-dessus et regardez-la pousser !",
     wizard: "Lancer l'assistant",
     ai_note: "Complété par l'IA",
@@ -542,7 +551,7 @@ const I18N = {
   },
   de: {
     title: "Gemüsegarten",
-    tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplan", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten" },
+    tabs: { today: "Heute", activities: "Aktivitäten", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplaner", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten", preferences: "Einstellungen" },
     weather_link: "Wetter der Vergangenheit ansehen",
     log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", checkup: "Zwischenstand", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto",
@@ -576,7 +585,7 @@ const I18N = {
     water_amount_title: "Richtwert: Liter Wasser pro m² und Woche, bei Regen weniger",
     spacing_title: "Abstand in der Reihe × zwischen den Reihen",
     tips_title: "Anbautipps",
-    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
+    tip_labels: { about: "Über diese Sorte", thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", bolting: "Blüte und Schießen", after: "Nach der Ernte", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen", caution: "Vorsicht" },
     kitchen_title: "In der Küche",
     plan_new_bed: "Neues Beet",
     plan_size: "Garten",
@@ -594,6 +603,7 @@ const I18N = {
     no_bed: "Noch in keinem Beet",
     rotation: (names) => `Fruchtfolge: ${names} stand hier vor Kurzem. Setze diese Familie besser 3 Jahre lang woandershin.`,
     rotation_short: (y) => `Fruchtfolge: gleiche Familie hier ${y}`,
+    bed_friend: (names) => `Guter Nachbar in diesem Beet: ${names}.`,
     bed_enemy: (names) => `Schlechter Nachbar in diesem Beet: ${names}.`,
     take_out: "Aus dem Beet nehmen",
     meters: "m",
@@ -649,7 +659,7 @@ const I18N = {
       ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `Letztes Wasser vor ${w.dry_days} Tagen. Noch in Ordnung.` : "Noch in Ordnung."),
       dry_days: (w) => `${w.dry_days} trockene Tage. Zeit zum Gießen!`,
       dry_weather: () => "Trocken und warm: Bitte gießen.",
-      rain_coming: (w) => `Es kommt Regen (${w.rain_coming_mm} mm). Warte noch etwas.`,
+      rain_coming: (w) => `Es kommt Regen (${w.rain_coming}). Warte noch etwas.`,
       sensor_dry: (w) => `Bodenfeuchte ${Math.round(w.moisture)} %: zu trocken, bitte gießen.`,
       sensor_ok: (w) => `Bodenfeuchte ${Math.round(w.moisture)} %: feucht genug.`,
     },
@@ -675,7 +685,7 @@ const I18N = {
     prevent_next: "Nächstes Mal vorbeugen",
     greet: { morning: "Guten Morgen!", afternoon: "Guten Tag!", evening: "Guten Abend!", night: "Gute Nacht!" },
     cheer_sow: (n) => `Diesen Monat kannst du ${n} Kulturen säen. Los geht's!`,
-    cheer_harvest: (n) => `${n} Kulturen sind jetzt erntereif. Guten Appetit!`,
+    cheer_harvest: (n) => `${n} deiner Pflanzen ${n === 1 ? "ist" : "sind"} jetzt erntereif. Guten Appetit!`,
     cheer_rest: "Ein ruhiger Monat im Garten: Zeit, die neue Saison zu planen.",
     cheer_garden: (n) => (n === 1 ? "In deinem Garten wächst 1 Pflanze." : `In deinem Garten wachsen ${n} Pflanzen.`),
     sow_indoors: "Drinnen säen",
@@ -696,7 +706,9 @@ const I18N = {
     mark_harvested: "Geerntet",
     remove: "Entfernen",
     planted: "Gepflanzt",
-    days_left: (n) => (n <= 0 ? "Erntereif!" : `Noch etwa ${n} Tage bis zur Ernte`),
+    days_left: (n) => (n <= 0 ? "Fast erntereif" : `Noch etwa ${n} Tage bis zur Ernte`),
+    harvest_states: { ready: "Erntereif!", pick: "Ernte, was du brauchst", picked: "Geerntet", over: "Die Erntezeit ist vorbei" },
+    none_ripe: "In deinem Garten ist gerade nichts reif",
     empty_garden: "Dein Garten ist noch leer. Füge oben deine erste Pflanze hinzu und sieh ihr beim Wachsen zu!",
     wizard: "Assistent starten",
     ai_note: "Von der KI ergänzt",
@@ -719,16 +731,25 @@ const I18N = {
   },
 };
 
-// Where a bed is: open ground, greenhouse, cold frame or pot.
-const PLACES = ["open", "greenhouse", "cold_frame", "pot"];
-const PLACE_ICONS = { open: "mdi:sprout", greenhouse: "mdi:greenhouse", cold_frame: "mdi:window-closed-variant", pot: "mdi:pot-mix" };
+// Where a bed is: open ground, raised bed, greenhouse, cold frame or pot.
+const PLACES = ["open", "raised", "greenhouse", "cold_frame", "pot"];
+const PLACE_ICONS = { open: "mdi:sprout", raised: "mdi:table-furniture", greenhouse: "mdi:greenhouse", cold_frame: "mdi:window-closed-variant", pot: "mdi:pot-mix" };
+// The soil of one bed; the rest about soil is in moestuin-soil.js.
+const BED_SOILS = ["sand", "loam", "clay", "peat", "potting"];
+const SOIL_TEXT = {
+  nl: { title: "Grond", own: "Zoals de tuin", name: { sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", potting: "Potgrond" }, poor: (plant, soil) => `${plant} past niet bij ${soil.toLowerCase()}.`, ok: (plant, soil) => `${plant} op ${soil.toLowerCase()}:` },
+  en: { title: "Soil", own: "Same as the garden", name: { sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", potting: "Potting soil" }, poor: (plant, soil) => `${plant} does not suit ${soil.toLowerCase()}.`, ok: (plant, soil) => `${plant} on ${soil.toLowerCase()}:` },
+  fr: { title: "Sol", own: "Comme le potager", name: { sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", potting: "Terreau" }, poor: (plant, soil) => `${plant} ne convient pas à ce sol (${soil.toLowerCase()}).`, ok: (plant, soil) => `${plant} (${soil.toLowerCase()}) :` },
+  de: { title: "Boden", own: "Wie der Garten", name: { sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", potting: "Pflanzerde" }, poor: (plant, soil) => `${plant} passt nicht zu ${soil}.`, ok: (plant, soil) => `${plant} auf ${soil}:` },
+};
 const PLACE_TEXT = {
   nl: {
     title: "Plek",
     sow_here: "Hier zaaien",
-    name: { open: "Open grond", greenhouse: "Kas", cold_frame: "Koude bak", pot: "Pot" },
+    name: { open: "Open grond", raised: "Verhoogd bed", greenhouse: "Kas", cold_frame: "Koude bak", pot: "Pot" },
     hot_glass: "In jouw klimaat is de winter het groeiseizoen. Glas maakt het dan snel te heet: zet de boel open en hang een schaduwdoek op. Regen telt niet mee, dus geef zelf water.",
     hint: {
+      raised: "In een verhoogd bed warmt de grond in het voorjaar sneller op en loopt water beter weg. Het droogt ook sneller uit, dus je krijgt een dag eerder een melding om water te geven.",
       greenhouse: "In de kas begint het seizoen ongeveer een maand eerder en duurt het langer. Regen telt niet mee, dus geef zelf water. Vorstmeldingen houden rekening met 3 graden extra warmte.",
       cold_frame: "In de koude bak kunnen winterharde gewassen ongeveer een maand eerder. Vorstgevoelige planten wachten tot het buiten kan. Regen telt niet mee, dus geef zelf water.",
       pot: "Een pot droogt sneller uit en bevriest eerder dan de volle grond. Je krijgt daarom eerder een melding voor water en vorst.",
@@ -742,9 +763,10 @@ const PLACE_TEXT = {
   en: {
     title: "Place",
     sow_here: "Sow here",
-    name: { open: "Open ground", greenhouse: "Greenhouse", cold_frame: "Cold frame", pot: "Pot" },
+    name: { open: "Open ground", raised: "Raised bed", greenhouse: "Greenhouse", cold_frame: "Cold frame", pot: "Pot" },
     hot_glass: "In your climate winter is the growing season. Glass soon makes it too hot: keep it open and hang up a shade cloth. Rain does not count, so water it yourself.",
     hint: {
+      raised: "In a raised bed the soil warms up faster in spring and drains better. It also dries out faster, so you get a reminder to water a day earlier.",
       greenhouse: "In the greenhouse the season starts about a month earlier and lasts longer. Rain does not count, so water it yourself. Frost warnings allow for 3 degrees of extra warmth.",
       cold_frame: "In a cold frame hardy crops can start about a month earlier. Tender plants wait until they can go outside. Rain does not count, so water it yourself.",
       pot: "A pot dries out faster and freezes sooner than open ground, so you get water and frost warnings earlier.",
@@ -758,9 +780,10 @@ const PLACE_TEXT = {
   fr: {
     title: "Emplacement",
     sow_here: "Semer ici",
-    name: { open: "Pleine terre", greenhouse: "Serre", cold_frame: "Châssis froid", pot: "Pot" },
+    name: { open: "Pleine terre", raised: "Bac surélevé", greenhouse: "Serre", cold_frame: "Châssis froid", pot: "Pot" },
     hot_glass: "Dans votre climat, l'hiver est la saison de culture. Sous verre, il fait vite trop chaud : aérez bien et installez un voile d'ombrage. La pluie ne compte pas : arrosez vous-même.",
     hint: {
+      raised: "Dans un bac surélevé, la terre se réchauffe plus vite au printemps et draine mieux. Elle sèche aussi plus vite : le rappel d'arrosage arrive un jour plus tôt.",
       greenhouse: "Sous serre, la saison commence environ un mois plus tôt et dure plus longtemps. La pluie ne compte pas : arrosez vous-même. Les alertes de gel tiennent compte de 3 degrés de plus.",
       cold_frame: "Sous châssis froid, les cultures rustiques peuvent commencer environ un mois plus tôt. Les plantes frileuses attendent de pouvoir aller dehors. La pluie ne compte pas : arrosez vous-même.",
       pot: "Un pot sèche plus vite et gèle plus tôt que la pleine terre. Vous recevez donc plus tôt une alerte d'arrosage ou de gel.",
@@ -774,9 +797,10 @@ const PLACE_TEXT = {
   de: {
     title: "Standort",
     sow_here: "Hier säen",
-    name: { open: "Freiland", greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
+    name: { open: "Freiland", raised: "Hochbeet", greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
     hot_glass: "In deinem Klima ist der Winter die Anbauzeit. Unter Glas wird es schnell zu heiß: Lüfte gut und spanne ein Schattiernetz. Regen zählt nicht, gieße also selbst.",
     hint: {
+      raised: "Im Hochbeet erwärmt sich die Erde im Frühjahr schneller und Wasser läuft besser ab. Es trocknet auch schneller aus, deshalb kommt die Gießerinnerung einen Tag früher.",
       greenhouse: "Im Gewächshaus beginnt die Saison etwa einen Monat früher und dauert länger. Regen zählt nicht, gieße also selbst. Frostwarnungen rechnen mit 3 Grad mehr Wärme.",
       cold_frame: "Im Frühbeet können winterharte Kulturen etwa einen Monat früher starten. Frostempfindliche Pflanzen warten, bis sie nach draußen können. Regen zählt nicht, gieße also selbst.",
       pot: "Ein Topf trocknet schneller aus und friert eher durch als das Freiland. Deshalb kommen Gieß- und Frostwarnungen früher.",
@@ -804,6 +828,7 @@ const TAB_ICONS = {
   microgreens: "mdi:grass",
   examples: "mdi:land-plots",
   weather: "mdi:weather-partly-rainy",
+  preferences: "mdi:cog-outline",
 };
 
 // Each garden action has its own cheerful colour, used everywhere (tiles, calendar, legend).
@@ -925,6 +950,29 @@ const esc = (value) =>
 
 const round = (value) => (value === null || value === undefined || value === "" ? "–" : Math.round(Number(value)));
 
+// The name of an inch on the screens.
+const INCH_NAMES = { nl: "inch", en: "in", fr: "po", de: "Zoll" };
+
+// How temperatures (kept in °C) and rain (kept in mm) are shown; the same as units.py.
+const unitsOf = (preferences, language) => {
+  const fahrenheit = preferences?.temperature === "F";
+  const inch = preferences?.rain === "in";
+  const known = (value) => value !== null && value !== undefined && value !== "";
+  return {
+    key: `${fahrenheit}|${inch}`,
+    fahrenheit,
+    sign: fahrenheit ? "°F" : "°C",
+    // A difference in temperature has no 32 degrees on top.
+    degrees: (celsius, difference = false) => (!known(celsius) || !fahrenheit ? celsius : celsius * 1.8 + (difference ? 0 : 32)),
+    mmPerUnit: inch ? 25.4 : 1,
+    rainDigits: inch ? 2 : 0,
+    rainName: inch ? INCH_NAMES[language] || "in" : "mm",
+  };
+};
+
+// What the user chose; kept for the moments that the sensor is away, such as while saving.
+let lastPreferences = null;
+
 class MoestuinCard extends HTMLElement {
   constructor() {
     super();
@@ -933,6 +981,13 @@ class MoestuinCard extends HTMLElement {
     this._busy = false;
     this._lastKey = null;
     this._year = new Date().getFullYear();
+    // A part of Harvestino asks for the preferences. Without them on this card the sidebar app may have them.
+    this.shadowRoot.addEventListener("moestuin-open-preferences", (ev) => {
+      if (!this._config.tabs.includes("preferences")) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      this.showTab("preferences");
+    });
     this._logPlant = "";
     this._logDate = "";
     this._logMessage = "";
@@ -954,7 +1009,9 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "activities", "month", "garden", "examples", "microgreens", "guide", "weather", "agenda", "plan", "yearplan", "seeds", "health", "calendar"], ...config };
+    this._config = { tabs: ["today", "activities", "month", "garden", "examples", "microgreens", "guide", "weather", "agenda", "plan", "yearplan", "seeds", "health", "calendar", "preferences"], ...config };
+    // The sidebar app has a button for the preferences, so the card there goes without the tab.
+    if (config.preferences === false) this._config.tabs = this._config.tabs.filter((tab) => tab !== "preferences");
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -990,8 +1047,34 @@ class MoestuinCard extends HTMLElement {
   }
 
   get _lang() {
-    const lang = (this._config?.language || this._hass?.locale?.language || this._hass?.language || "nl").slice(0, 2);
+    const lang = (this._config?.language || this._preferences?.language || this._hass?.locale?.language || this._hass?.language || "nl").slice(0, 2);
     return I18N[lang] ? lang : "en";
+  }
+
+  get _preferences() {
+    const found = this._state("garden")?.attributes.preferences;
+    if (found) lastPreferences = found;
+    return lastPreferences;
+  }
+
+  get _units() {
+    return unitsOf(this._preferences, this._lang);
+  }
+
+  // How dates and numbers are written: like Home Assistant when that is in the same language.
+  get _locale() {
+    const own = this._hass.locale?.language || "";
+    return own.slice(0, 2) === this._lang ? own : this._lang === "en" ? "en-GB" : this._lang;
+  }
+
+  _degrees(celsius) {
+    return `${round(this._units.degrees(celsius))}°`;
+  }
+
+  _rain(millimetres) {
+    const { mmPerUnit, rainDigits, rainName } = this._units;
+    const known = millimetres !== null && millimetres !== undefined;
+    return `${known ? (millimetres / mmPerUnit).toLocaleString(this._locale, { maximumFractionDigits: rainDigits }) : "–"} ${rainName}`;
   }
 
   get _t() {
@@ -1052,19 +1135,41 @@ class MoestuinCard extends HTMLElement {
     if (!crop || (!crop.friends?.length && !crop.enemies?.length)) return reviewHtml ? `<div class="companions">${reviewHtml}</div>` : "";
     const growing = (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested && p.crop_id && p.crop_id !== crop.id);
     const inGarden = new Set(growing.map((p) => p.crop_id));
-    const chip = (id, cls) => {
-      const c = this._cropById(id);
-      return c ? `<span class="nb ${cls} ${inGarden.has(id) ? "here" : ""}">${this._icon(c)} ${esc(c.name)}</span>` : "";
-    };
     const clashes = (crop.enemies || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
     const matches = (crop.friends || []).filter((id) => inGarden.has(id)).map((id) => this._cropById(id)?.name).filter(Boolean);
     return `<div class="companions">
       ${reviewHtml}
       ${clashes.length ? `<div class="nb-alert bad">⚠️ ${esc(t.clash(clashes.join(", ")))}</div>` : ""}
       ${matches.length ? `<div class="nb-alert good">💚 ${esc(t.good_match(matches.join(", ")))}</div>` : ""}
-      ${crop.friends?.length ? `<div class="nb-line"><span class="nb-label">🤝 ${esc(t.friends)}</span>${crop.friends.map((id) => chip(id, "friend")).join("")}</div>` : ""}
-      ${crop.enemies?.length ? `<div class="nb-line"><span class="nb-label">🚫 ${esc(t.enemies)}</span>${crop.enemies.map((id) => chip(id, "enemy")).join("")}</div>` : ""}
+      ${this._neighbourLines(crop, inGarden)}
     </div>`;
+  }
+
+  // All good and bad neighbours of a crop; those that are already here stand out.
+  _neighbourLines(crop, here) {
+    const t = this._t;
+    const line = (ids, cls, icon, label) => {
+      const crops = (ids || []).map((id) => this._cropById(id)).filter(Boolean);
+      return crops.length ? `<div class="nb-line"><span class="nb-label">${icon} ${esc(label)}</span>${crops
+        .map((c) => `<span class="nb ${cls} ${here.has(c.id) ? "here" : ""}">${this._icon(c)} ${esc(c.name)}</span>`).join("")}</div>` : "";
+    };
+    return line(crop.friends, "friend", "🤝", t.friends) + line(crop.enemies, "enemy", "🚫", t.enemies);
+  }
+
+  // Does the season fit? Advice for a plant in the garden or for a crop that is being chosen, never a barrier.
+  _seasonTip(item, place) {
+    if (!this._gardenTips) return null; // arrives together with the drawing
+    const about = { min_temp_c: item.min_temp_c, place, zone: this._state("crop_database")?.attributes.climate || "temperate", language: this._lang, fahrenheit: this._units.fahrenheit };
+    const today = this._isoToday();
+    return item.uid
+      ? this._gardenTips.plantTip({ ...about, months: item.months, start: this._groundDay(item), today })
+      : this._gardenTips.seasonTip({ ...about, months: item.place_months?.[place] || item.months, month: Number(today.slice(5, 7)) });
+  }
+
+  // The day a plant went into the ground, or null when that is still to come.
+  _groundDay(p) {
+    const first = (actions) => (p.log || []).filter((x) => actions.includes(x.action)).map((x) => x.date).sort()[0] || null;
+    return first(["plant_out", "set_out", "sow_outdoors"]) || (first(["sow_indoors"]) ? null : p.planted_on || null);
   }
 
   // What a place means for the garden. Where winter is the growing season, glass is no head start.
@@ -1116,7 +1221,7 @@ class MoestuinCard extends HTMLElement {
       this._wizard.open();
     }
     if (!this._wizard.visible(this._state("garden"))) return false;
-    this._wizard.language = this._config.language;
+    this._wizard.language = this._lang;
     this._wizard.hass = this._hass;
     if (!this._wizard.isConnected) {
       const dark = Boolean(this._hass.themes?.darkMode);
@@ -1156,6 +1261,12 @@ class MoestuinCard extends HTMLElement {
       this._updateHistory();
       return;
     }
+    // And for the preferences, which must stay in place while they are being saved.
+    if (this._tab === "preferences" && this._settings?.isConnected) {
+      this._updatePreferences();
+      this._updateTabNames();
+      return;
+    }
     // And for the questions on the Today page.
     if (this._tab === "today" && this._checkups?.isConnected && this.shadowRoot.activeElement === this._checkups) {
       this._updateCheckups();
@@ -1187,6 +1298,8 @@ class MoestuinCard extends HTMLElement {
       ? `<div class="header small"><span class="badge"><ha-icon icon="${TAB_ICONS[tabs[0]]}"></ha-icon></span><span>${esc(this._config.title || t.tabs[tabs[0]])}</span></div>`
       : this._config.hero === false ? "" : this._hero();
 
+    const scrolled = [...this.shadowRoot.querySelectorAll(".planner, .bed-detail")].map((box) => box.scrollTop);
+
     this.shadowRoot.innerHTML = `
       <style>${STYLES}</style>
       <ha-card class="${dark ? "dark" : ""}">
@@ -1200,9 +1313,13 @@ class MoestuinCard extends HTMLElement {
     this._mountMicrogreens();
     this._mountActivities();
     this._mountHistory();
+    this._mountPreferences();
     this._mountCheckups();
     this._mountPests();
+    this._mountSoil();
     this._mountExamples();
+
+    this.shadowRoot.querySelectorAll(".planner, .bed-detail").forEach((box, i) => (box.scrollTop = scrolled[i] || 0));
 
     // On a phone the tabs scroll sideways: keep the open one in view.
     const nav = this.shadowRoot.querySelector("nav");
@@ -1237,6 +1354,10 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-harvest]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("update_item", { item: btn.dataset.harvest, status: "completed" }))
     );
+    // Plants that come back every year stay in the garden after a harvest.
+    this.shadowRoot.querySelectorAll("[data-picked]").forEach((btn) =>
+      btn.addEventListener("click", () => this._log(btn.dataset.picked, "harvest", this._isoToday(), true))
+    );
     this.shadowRoot.querySelectorAll("[data-photo]").forEach((input) =>
       input.addEventListener("change", () => input.files?.[0] && this._addPhoto(input.dataset.photo, input.files[0]))
     );
@@ -1267,6 +1388,19 @@ class MoestuinCard extends HTMLElement {
     );
   }
 
+  // The preferences are not redrawn, but the names around them follow the language.
+  _updateTabNames() {
+    const t = this._t;
+    this.shadowRoot.querySelectorAll("nav [data-tab]").forEach((btn) => {
+      btn.lastChild.textContent = t.tabs[btn.dataset.tab];
+    });
+    const small = this.shadowRoot.querySelector(".header.small > span:last-child");
+    if (small) small.textContent = this._config.title || t.tabs.preferences;
+    const hero = this.shadowRoot.querySelector(".hero");
+    if (hero) hero.outerHTML = this._hero();
+    this.shadowRoot.querySelector("ha-card").classList.toggle("dark", Boolean(this._hass.themes?.darkMode));
+  }
+
   // Friendly greeting with an encouraging line about this month.
   _hero() {
     const t = this._t;
@@ -1277,8 +1411,8 @@ class MoestuinCard extends HTMLElement {
     const harvest = count("harvest");
     const growing = Number(this._state("garden")?.state) || 0;
     const lines = [];
-    if (sow) lines.push(t.cheer_sow(sow));
-    else if (harvest) lines.push(t.cheer_harvest(harvest));
+    if (harvest) lines.push(t.cheer_harvest(harvest));
+    else if (sow) lines.push(t.cheer_sow(sow));
     else lines.push(t.cheer_rest);
     if (growing) lines.push(t.cheer_garden(growing));
     const month = t.months_long[new Date().getMonth()];
@@ -1305,14 +1439,16 @@ class MoestuinCard extends HTMLElement {
       const a = weather.attributes;
       const banner = WEATHER_BANNER[a.condition] || WEATHER_BANNER.partlycloudy;
       const night = a.condition === "clear-night";
+      // Home Assistant shows the sensor in its own unit; the attributes are always in °C.
+      const now = a.unit_of_measurement === "°F" ? (Number(weather.state) - 32) / 1.8 : weather.state;
       html += `
         <div class="weather ${night ? "night" : ""}" style="background:${banner}" data-more="${esc(a.weather_entity || this._ids.weather_today)}">
           <div class="w-main">
             <div class="w-icon">${weatherIcon(a.condition, "big")}</div>
             <div>
               <div class="w-label">${esc(t.today)}</div>
-              <div class="temp">${round(weather.state)}°</div>
-              <div class="w-sub">↑ ${round(a.high)}°  ↓ ${round(a.low)}°  ·  ${round(a.precipitation)} mm</div>
+              <div class="temp">${this._degrees(now)}</div>
+              <div class="w-sub">↑ ${this._degrees(a.high)}  ↓ ${this._degrees(a.low)}  ·  ${esc(this._rain(a.precipitation))}</div>
             </div>
           </div>
           <div class="forecast">${(a.forecast || [])
@@ -1322,9 +1458,9 @@ class MoestuinCard extends HTMLElement {
               return `<div class="day ${cold ? "cold" : ""}">
                 <div class="d-name">${esc(t.days[date.getDay()])}</div>
                 ${weatherIcon(day.condition)}
-                <div class="d-high">${round(day.temperature)}°</div>
-                <div class="d-low">${cold ? "❄️ " : ""}${round(day.templow)}°</div>
-                <div class="rain">${day.precipitation ? "💧 " + round(day.precipitation) + " mm" : ""}</div>
+                <div class="d-high">${this._degrees(day.temperature)}</div>
+                <div class="d-low">${cold ? "❄️ " : ""}${this._degrees(day.templow)}</div>
+                <div class="rain">${day.precipitation ? "💧 " + esc(this._rain(day.precipitation)) : ""}</div>
               </div>`;
             })
             .join("")}</div>
@@ -1345,7 +1481,7 @@ class MoestuinCard extends HTMLElement {
       // Older versions had no "frost" attribute: treat those as frost.
       const real = frost.attributes.frost !== false;
       warnings.push(`<div class="alert cold"><span class="a-icon">${real ? "❄️" : "🌡️"}</span>
-        <div><b>${esc(real ? t.frost : t.cold)} (${round(frost.attributes.lowest_temperature)}°)</b>${inOpen.length ? `<div>${esc(real ? t.frost_plants : t.cold_plants)}: ${esc(inOpen.join(", "))}</div>` : ""}${advice.map((a) => `<div>${esc(a)}</div>`).join("")}</div></div>`);
+        <div><b>${esc(real ? t.frost : t.cold)} (${this._degrees(frost.attributes.lowest_temperature)})</b>${inOpen.length ? `<div>${esc(real ? t.frost_plants : t.cold_plants)}: ${esc(inOpen.join(", "))}</div>` : ""}${advice.map((a) => `<div>${esc(a)}</div>`).join("")}</div></div>`);
     }
     if (water?.state === "on") {
       const beds = water.attributes.beds || [];
@@ -1411,7 +1547,7 @@ class MoestuinCard extends HTMLElement {
           <span class="tile-title">${esc(t[action])}</span>
           <span class="tile-count">${names.length}</span>
         </div>
-        <div class="chips">${names.length ? ordered.map(chip).join("") : `<span class="muted">${esc(t.nothing)}</span>`}</div>
+        <div class="chips">${names.length ? ordered.map(chip).join("") : `<span class="muted">${esc(action === "harvest" ? t.none_ripe : t.nothing)}</span>`}</div>
         ${this._underGlass(state, chip)}
       </section>`;
     }).join("")}</div>`;
@@ -1439,7 +1575,7 @@ class MoestuinCard extends HTMLElement {
     const harvested = plants.filter((p) => p.harvested);
     const today = new Date();
     const progress = (p) => {
-      if (!p.planted_on || !p.days_to_harvest) return null;
+      if (p.harvest_state !== "growing" || !p.planted_on || !p.days_to_harvest) return null;
       const days = Math.floor((today - new Date(p.planted_on + "T12:00:00")) / 86400000);
       // Not sown or planted yet (date in the future): nothing to count down.
       if (days < 0) return null;
@@ -1470,23 +1606,26 @@ class MoestuinCard extends HTMLElement {
           <div class="facts">
             ${p.sun ? `<span class="fact sun">☀️ ${esc(p.sun)}</span>` : ""}
             ${p.water ? `<span class="fact water" ${p.water_l_m2_week ? `title="${esc(t.water_amount_title)}"` : ""}>💧 ${esc(p.water)}${p.water_l_m2_week ? ` · ${round(p.water_l_m2_week)} l/m²/${esc(t.week)}` : ""}</span>` : ""}
-            ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${round(p.min_temp_c)}°</span>` : ""}
-            ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${round(p.germination_min_c)}°</span>` : ""}
+            ${p.min_temp_c !== null && p.min_temp_c !== undefined ? `<span class="fact temp">🌡️ ${this._degrees(p.min_temp_c)}</span>` : ""}
+            ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${this._degrees(p.germination_min_c)}</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
-          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "expert"], t.tips_title)}
+          ${p.harvested ? "" : this._soilFit(p)}
+          ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "bolting", "expert"], t.tips_title)}
+          ${this._tipBlock(p.tips, ["after"], t.tip_labels.after)}
           ${this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
           ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
+          ${!p.harvested && t.harvest_states[p.harvest_state] ? `<div class="p-text state-${esc(p.harvest_state)}">${esc(t.harvest_states[p.harvest_state])}</div>` : ""}
           <div class="muted small">
-            ${p.planted_on ? `${esc(p.planted_on > this._isoToday() ? t.planned_for : t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._hass.locale?.language))}` : ""}
+            ${p.planted_on ? `${esc(p.planted_on > this._isoToday() ? t.planned_for : t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._locale))}` : ""}
             ${p.source === "ai" ? ` · ${esc(t.ai_note)}` : ""}
           </div>
           <div class="actions">
             ${p.shop_url ? `<a class="pill" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.buy)}</a>` : ""}
-            ${p.harvested ? "" : `<button class="pill harvest" data-harvest="${esc(p.uid)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
+            ${p.harvested || p.harvest_state === "pick" ? "" : `<button class="pill harvest" ${p.lasting ? "data-picked" : "data-harvest"}="${esc(p.uid)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
             <label class="pill photo-pill" title="${esc(t.add_photo_title)}"><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${esc(this._photoBusy === p.uid ? t.photo_busy : t.add_photo)}<input type="file" accept="image/*" data-photo="${esc(p.uid)}" hidden></label>
             <button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
           </div>
@@ -1521,7 +1660,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   _fmtDate(iso, opts = { day: "numeric", month: "short" }) {
-    return new Date(iso + "T12:00:00").toLocaleDateString(this._hass.locale?.language || this._lang, opts);
+    return new Date(iso + "T12:00:00").toLocaleDateString(this._locale, opts);
   }
 
   _render_agenda() {
@@ -1643,7 +1782,7 @@ class MoestuinCard extends HTMLElement {
     const rowsH = Object.values(totals).sort((a, b) => b.kg - a.kg);
     const maxKg = Math.max(0.001, ...rowsH.map((r) => r.kg));
     const sumKg = rowsH.reduce((s, r) => s + r.kg, 0);
-    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(this._hass.locale?.language || this._lang);
+    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(this._locale);
     const harvest = `
       <section class="box">
         <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
@@ -1827,6 +1966,7 @@ class MoestuinCard extends HTMLElement {
       this._photoIdx[uid] = 0;
     } catch (err) {
       console.error("Harvestino: could not add photo", err);
+      if (err.code === "plus_needed") this._toast(err.message);
     } finally {
       this._photoBusy = null;
       this._lastKey = null;
@@ -1834,7 +1974,14 @@ class MoestuinCard extends HTMLElement {
     }
   }
 
+  // Photos can be part of Plus: ask first, so nothing is uploaded for nothing.
   async _uploadPhoto(file) {
+    const plus = await this._hass.callWS({ type: "moestuin/check_feature", feature: "photos" });
+    if (!plus.allowed) throw Object.assign(new Error(plus.message), { code: "plus_needed" });
+    return this._sendPhoto(file);
+  }
+
+  async _sendPhoto(file) {
     const form = new FormData();
     form.append("media_content_id", "media-source://media_source/local/moestuin");
     form.append("file", file, file.name);
@@ -1872,12 +2019,20 @@ class MoestuinCard extends HTMLElement {
           if (foe) enemies.add([p.name, foe.name].sort().join(" + "));
         }
       }
+      const wait = (p) => {
+        const tip = p.harvested ? null : this._seasonTip(p, selPlace);
+        return tip ? `<div class="season ${this._groundDay(p) ? "now" : ""}">${tip.cold ? "❄️" : "🗓️"} ${esc(tip.short)}</div>` : "";
+      };
       const row = (p) => `<div class="bed-row ${p.harvested ? "done" : ""}">
         ${this._icon(p)}
         <div class="feed-name"><b>${esc(p.name)}</b>${p.year ? ` <span class="muted small">${p.year}</span>` : ""}
-          ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}</div>
+          ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
+          ${!p.harvested && p.soils?.[p.ground] === "poor" ? `<div class="foe">${esc(SOIL_TEXT[this._lang].poor(p.name, SOIL_TEXT[this._lang].name[p.ground]))} ${esc(p.ground_help)}</div>` : ""}${wait(p)}</div>
         ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="pill ghost" data-unbed="${esc(p.uid)}" title="${esc(t.take_out)}"><ha-icon icon="mdi:close"></ha-icon></button>`}
       </div>`;
+      const s = SOIL_TEXT[this._lang];
+      const ownSoil = sel.soil || (selPlace === "raised" ? "potting" : ""); // what the user chose; empty: that of the garden
+      const gardenSoil = this._state("garden")?.attributes.soil;
       const free = growing.filter((p) => !p.bed_id);
       const crops = this._state("crop_database")?.attributes.crops || [];
       const names = [...new Set([...free.map((p) => p.name), ...crops.map((c) => c.name)])];
@@ -1898,6 +2053,10 @@ class MoestuinCard extends HTMLElement {
           ${PLACES.map((p) => `<button class="pill place-btn ${p === selPlace ? "on" : ""}" data-place="${p}" aria-pressed="${p === selPlace}"><ha-icon icon="${PLACE_ICONS[p]}"></ha-icon>${esc(PLACE_TEXT[this._lang].name[p])}</button>`).join("")}
         </div>
         ${this._placeHint(selPlace) ? `<div class="muted small">${esc(this._placeHint(selPlace))}</div>` : ""}
+        ${selPlace === "pot" ? "" : `<div class="place-row" role="group" aria-label="${esc(s.title)}">
+          <b>${esc(s.title)}</b>
+          ${(selPlace === "raised" ? BED_SOILS : ["", ...BED_SOILS]).map((soil) => `<button class="pill place-btn ${soil === ownSoil ? "on" : ""}" data-bed-soil="${soil}" aria-pressed="${soil === ownSoil}">${esc(soil ? s.name[soil] : `${s.own}${gardenSoil ? ` (${s.name[gardenSoil].toLowerCase()})` : ""}`)}</button>`).join("")}
+        </div>`}
         ${enemies.size ? `<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy([...enemies].join(", ")))}</div>` : ""}
         ${sel.water ? `<div class="water-row ${sel.water.needs ? "needs" : ""}">
           <span class="w-drop">💧</span>
@@ -1926,7 +2085,7 @@ class MoestuinCard extends HTMLElement {
       </section>`;
     }
 
-    return `<div class="agenda">
+    return `<div class="agenda planner ${detail ? "with-bed" : ""}">
       <section class="box">
         <div class="plan-bar">
           <button class="primary" id="bed-new"><ha-icon icon="mdi:plus"></ha-icon> ${esc(t.plan_new_bed)}</button>
@@ -1939,6 +2098,7 @@ class MoestuinCard extends HTMLElement {
         <div data-garden-view></div>
       </section>
       ${detail}
+      <div id="soil-slot"></div>
     </div>`;
   }
 
@@ -1950,7 +2110,7 @@ class MoestuinCard extends HTMLElement {
       if (w.reason === "dry_inside") return p.dry_inside;
       if (w.reason === "dry_days" || w.reason === "ok") return p[w.reason](w.dry_days);
     }
-    return t.water_reason[w.reason]?.(w) || "";
+    return t.water_reason[w.reason]?.({ ...w, rain_coming: this._rain(w.rain_coming_mm) }) || "";
   }
 
   // When a crop can be sown, planted and harvested in a greenhouse or cold frame.
@@ -1978,15 +2138,27 @@ class MoestuinCard extends HTMLElement {
     const t = this._t;
     const crop = this._findCrop(name);
     if (!crop || !this._bedSel) return "";
+    const place = this._plan().beds.find((b) => b.id === this._bedSel)?.location;
     const year = new Date().getFullYear();
     const earlier = this._rotation(this._bedSel, crop.family, year);
     const inBed = this._plan().plants.filter((p) => p.bed_id === this._bedSel && !p.harvested);
-    const foes = inBed.filter((p) => (crop.enemies || []).includes(p.crop_id)).map((p) => p.name);
-    const friends = inBed.filter((p) => (crop.friends || []).includes(p.crop_id)).map((p) => p.name);
-    const parts = [this._placeCalendar(crop)].filter(Boolean);
+    const near = (list) => inBed.filter((p) => p.crop_id && ((crop[list] || []).includes(p.crop_id) || (this._cropById(p.crop_id)?.[list] || []).includes(crop.id))).map((p) => p.name);
+    const foes = near("enemies");
+    const friends = near("friends").filter((other) => !foes.includes(other));
+    const season = this._seasonTip(crop, PLACES.includes(place) ? place : "open");
+    const parts = season ? [`<div class="nb-alert ${season.level === "now" ? "good" : "season"}">${season.level === "now" ? "🌱" : season.cold ? "❄️" : "🗓️"} ${esc(season.text)}</div>`] : [];
+    const calendar = this._placeCalendar(crop);
+    if (calendar) parts.push(calendar);
     if (earlier.length) parts.push(`<div class="nb-alert bad">🔄 ${esc(t.rotation(earlier.map((p) => `${p.name} (${p.year})`).join(", ")))}</div>`);
+    const ground = this._bedGround(this._plan().beds.find((b) => b.id === this._bedSel) || {});
+    const fit = crop.soils?.[ground];
+    if (fit && fit.fit !== "good") {
+      const s = SOIL_TEXT[this._lang];
+      parts.push(`<div class="nb-alert ${fit.fit === "poor" ? "bad" : "help"}">${esc(s[fit.fit](crop.name, s.name[ground]))} ${esc(fit.help)}</div>`);
+    }
     if (foes.length) parts.push(`<div class="nb-alert bad">⚠️ ${esc(t.bed_enemy(foes.join(", ")))}</div>`);
-    if (friends.length) parts.push(`<div class="nb-alert good">💚 ${esc(t.good_match(friends.join(", ")))}</div>`);
+    if (friends.length) parts.push(`<div class="nb-alert good">💚 ${esc(t.bed_friend(friends.join(", ")))}</div>`);
+    parts.push(this._neighbourLines(crop, new Set(inBed.map((p) => p.crop_id))));
     return parts.length ? `<div class="companions">${parts.join("")}</div>` : "";
   }
 
@@ -2005,6 +2177,7 @@ class MoestuinCard extends HTMLElement {
     root.querySelector("#bed-new")?.addEventListener("click", () => newBed({}));
     root.querySelectorAll("[data-new-place]").forEach((btn) => btn.addEventListener("click", () => newBed({ location: btn.dataset.newPlace })));
     root.querySelectorAll("[data-place]").forEach((btn) => btn.addEventListener("click", () => saveBed({ location: btn.dataset.place })));
+    root.querySelectorAll("[data-bed-soil]").forEach((btn) => btn.addEventListener("click", () => saveBed({ soil: btn.dataset.bedSoil })));
     root.querySelector("#plan-save")?.addEventListener("click", () => {
       const w = Math.round(Number(root.querySelector("#plan-w").value) * 100);
       const l = Math.round(Number(root.querySelector("#plan-l").value) * 100);
@@ -2190,7 +2363,7 @@ class MoestuinCard extends HTMLElement {
       this._hResult = null;
       this._render();
       try {
-        this._hPhotoId = await this._uploadPhoto(this._hFile);
+        this._hPhotoId = await this._sendPhoto(this._hFile);
         const data = { photo: this._hPhotoId };
         if (this._hPlant.trim()) data.plant = this._hPlant.trim();
         const res = await this._hass.callService("moestuin", "identify_problem", data, undefined, true, true);
@@ -2203,9 +2376,17 @@ class MoestuinCard extends HTMLElement {
       }
     });
     root.querySelector("#h-log")?.addEventListener("click", async () => {
-      await this._hass.callService("moestuin", "log_action", {
-        plant: this._hPlant.trim(), action: "problem", note: this._hResult.problem, photo: this._hPhotoId,
-      });
+      const data = { plant: this._hPlant.trim(), action: "problem", notes: this._hResult.problem };
+      try {
+        // Without Plus the problem is recorded without the photo.
+        const plus = await this._hass.callWS({ type: "moestuin/check_feature", feature: "photos" });
+        if (plus.allowed) data.photo = this._hPhotoId;
+        await this._hass.callService("moestuin", "log_action", data, undefined, false);
+      } catch (err) {
+        this._hMsg = String(err?.message || err);
+        this._render();
+        return;
+      }
       this._hMsg = this._t.health_logged;
       this._hResult = null;
       this._hFile = null;
@@ -2308,7 +2489,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   _updateGuide() {
-    this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION };
+    this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, units: this._units };
   }
 
   // ---------- microgreens (moestuin-microgreens.js) ----------
@@ -2334,7 +2515,7 @@ class MoestuinCard extends HTMLElement {
 
   _updateMicrogreens() {
     this._microgreens.context = {
-      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, state: this._state("microgreens"),
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, state: this._state("microgreens"), units: this._units,
     };
   }
 
@@ -2346,8 +2527,9 @@ class MoestuinCard extends HTMLElement {
     if (!slot) return;
     if (!this._gardenView) {
       this._gardenLoading ||= Promise.all(
-        ["view", "looks"].map((part) => import(new URL(`./moestuin-garden-${part}.js?v=${CARD_VERSION}`, import.meta.url).href))
-      ).then(([, { LOOKS }]) => {
+        ["view", "looks", "tips"].map((part) => import(new URL(`./moestuin-garden-${part}.js?v=${CARD_VERSION}`, import.meta.url).href))
+      ).then(([, { LOOKS }, tips]) => {
+        this._gardenTips = tips;
         const view = (this._gardenView = document.createElement("moestuin-garden-view"));
         view.looks = LOOKS;
         const save = async (service, data) => {
@@ -2365,7 +2547,9 @@ class MoestuinCard extends HTMLElement {
         });
         view.addEventListener("garden-move", (ev) => save("save_bed", { bed_id: ev.detail.id, x: ev.detail.x, y: ev.detail.y }));
         view.addEventListener("garden-area", (ev) => save("arrange_bed", { bed: ev.detail.bed, plants: ev.detail.plants }));
-        this._mountGardenView();
+        view.addEventListener("garden-screen", (ev) => this._fullScreen(ev.detail.full));
+        this._lastKey = null;
+        this._render(); // now with the season tips
       }, (err) => {
         this._gardenLoading = null;
         console.error("Harvestino: drawing not loaded", err);
@@ -2373,16 +2557,12 @@ class MoestuinCard extends HTMLElement {
       return;
     }
     const { plants, beds, size } = this._plan();
-    // The day the plant went into the ground, and the day it was picked for the last time.
-    const day = (p, actions, last) => {
-      const days = (p.log || []).filter((x) => actions.includes(x.action)).map((x) => x.date).sort();
-      return (last ? days.at(-1) : days[0]) || null;
-    };
-    const now = new Date();
+    const names = (ids) => (ids || []).map((id) => this._cropById(id)?.name).filter(Boolean);
     this._gardenView.data = {
       language: this._lang,
       dark: Boolean(this._hass.themes?.darkMode),
-      today: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`,
+      today: this._isoToday(),
+      full: this.hasAttribute("full"),
       south: Boolean(this._state("crop_database")?.attributes.climate?.endsWith("_south")),
       bed: this._bedSel,
       size,
@@ -2395,14 +2575,43 @@ class MoestuinCard extends HTMLElement {
       plants: plants.filter((p) => p.bed_id && !p.harvested).map((p) => {
         const crop = this._cropById(p.crop_id);
         return {
-          id: p.uid, name: p.name, crop_id: p.crop_id, icon: p.icon, bed_id: p.bed_id, area: p.area, months: p.months,
+          id: p.uid, name: p.name, crop_id: p.crop_id, icon: p.icon, bed_id: p.bed_id, area: p.area, months: p.months, state: p.harvest_state,
           spacing: p.spacing_cm, row: p.row_spacing_cm, days: p.days_to_harvest,
-          start: day(p, ["plant_out", "set_out", "sow_outdoors"]) || (day(p, ["sow_indoors"]) ? null : p.planted_on || null),
-          friends: crop?.friends, enemies: crop?.enemies,
+          start: this._groundDay(p), friends: crop?.friends, enemies: crop?.enemies,
+          good: names(crop?.friends), bad: names(crop?.enemies),
+          tip: this._seasonTip(p, beds.find((b) => b.id === p.bed_id)?.location || "open"),
         };
       }),
     };
     if (this._gardenView.parentNode !== slot) slot.replaceChildren(this._gardenView);
+  }
+
+  // The planner over the whole screen. Where the browser has no full screen (iPhone), it covers the page.
+  async _fullScreen(on) {
+    if (on === this.hasAttribute("full")) return;
+    this.toggleAttribute("full", on);
+    if (on) {
+      this._onScreen ||= () => document.fullscreenElement || this._fullScreen(false);
+      this._onEscape ||= (ev) => ev.key === "Escape" && !ev.defaultPrevented && this._fullScreen(false);
+      document.addEventListener("keydown", this._onEscape);
+      try {
+        await this.requestFullscreen();
+        document.addEventListener("fullscreenchange", this._onScreen);
+      } catch {
+        this.popover = "manual"; // the top layer: above the menu and the toolbar
+        this.showPopover?.();
+      }
+    } else {
+      document.removeEventListener("fullscreenchange", this._onScreen);
+      document.removeEventListener("keydown", this._onEscape);
+      this.removeAttribute("popover");
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    }
+    this._mountGardenView();
+  }
+
+  disconnectedCallback() {
+    this._fullScreen(false);
   }
 
   // ---------- activity calendar (moestuin-activities.js) ----------
@@ -2490,7 +2699,32 @@ class MoestuinCard extends HTMLElement {
   }
 
   _updateHistory() {
-    this._history.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
+    this._history.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), units: this._units };
+  }
+
+  // ---------- preferences (moestuin-preferences.js) ----------
+
+  _render_preferences() {
+    return `<div id="preferences-slot"></div>`;
+  }
+
+  _mountPreferences() {
+    const slot = this.shadowRoot.querySelector("#preferences-slot");
+    if (!slot) return;
+    if (!this._settings) {
+      this._settings = document.createElement("moestuin-preferences");
+      if (!customElements.get("moestuin-preferences")) {
+        import(new URL(`./moestuin-preferences.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the preferences", err)
+        );
+      }
+    }
+    slot.replaceWith(this._settings);
+    this._updatePreferences();
+  }
+
+  _updatePreferences() {
+    this._settings.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
   // ---------- questions how the plants are doing (moestuin-checkups.js) ----------
@@ -2518,6 +2752,42 @@ class MoestuinCard extends HTMLElement {
       icon: (item) => this._icon(item),
       upload: (file) => this._uploadPhoto(file),
     };
+  }
+
+  // ---------- soil (moestuin-soil.js) ----------
+
+  _loadSoil() {
+    if (this._soilLoading || customElements.get("moestuin-soil")) return;
+    this._soilLoading = true;
+    import(new URL(`./moestuin-soil.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+      console.error("Harvestino: could not load the kinds of soil", err)
+    );
+  }
+
+  // On which soils a plant grows, with help for the soil it stands in.
+  _soilFit(p) {
+    if (!Object.keys(p.soils || {}).length) return "";
+    this._loadSoil();
+    const soils = Object.fromEntries(Object.entries(p.soils).map(([soil, fit]) => [soil, { fit, help: soil === p.ground ? p.ground_help : null }]));
+    return `<moestuin-soil-fit language="${this._lang}" own="${esc(p.ground || "")}" soils="${esc(JSON.stringify(soils))}"></moestuin-soil-fit>`;
+  }
+
+  _mountSoil() {
+    const slot = this.shadowRoot.querySelector("#soil-slot");
+    if (!slot) return;
+    this._loadSoil();
+    this._soil ??= document.createElement("moestuin-soil");
+    slot.replaceWith(this._soil);
+    const garden = this._state("garden")?.attributes || {};
+    this._soil.context = {
+      hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode),
+      soil: garden.soil || null, plants: garden.plants || [], icon: (item) => this._icon(item),
+    };
+  }
+
+  // The soil in a bed: its own or that of the garden. A pot has potting soil, and so has a raised bed unless told otherwise.
+  _bedGround(bed) {
+    return bed.location === "pot" ? "potting" : bed.soil || (bed.location === "raised" ? "potting" : this._state("garden")?.attributes.soil || null);
   }
 
   // ---------- pests and diseases per month (moestuin-pests.js) ----------
@@ -2587,17 +2857,25 @@ class MoestuinCard extends HTMLElement {
     if (!name || this._busy) return;
     this._busy = true;
     this._render();
+    let left = "";
     try {
       await this._hass.callService("moestuin", "add_plant", { crop: name });
     } catch (err) {
+      // Home Assistant itself shows what went wrong; keep the name, so it need not be typed again.
       console.error("Harvestino: could not add plant", err);
+      left = name;
     } finally {
       this._busy = false;
       this._lastKey = null;
       this._render();
       const field = this.shadowRoot.querySelector("#plant-input");
-      if (field) field.value = "";
+      if (field) field.value = left;
     }
+  }
+
+  // A short message at the bottom of the screen, shown by Home Assistant.
+  _toast(message) {
+    this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message }, bubbles: true, composed: true }));
   }
 
   _todo(service, data) {
@@ -2841,6 +3119,7 @@ const STYLES = `
   .dark .nb.enemy { background: #4a2a24; color: #f3b5a6; }
   .nb-alert { font-size: 0.88rem; font-weight: 700; padding: 6px 10px; border-radius: 12px; }
   .nb-alert.bad { background: #f9d9d2; color: #a3381f; }
+  .nb-alert.help { background: #fdf0c8; color: #5c4400; }
   .nb-alert.good { background: #dcf1d6; color: #2f6f38; }
   .foe { font-size: 0.78rem; font-weight: 700; color: #a3381f; background: #f9d9d2; padding: 3px 8px; border-radius: 10px; align-self: flex-start; }
 
@@ -2866,6 +3145,31 @@ const STYLES = `
   .bed-form #bed-name { width: 150px; }
   .bed-form #bed-delete { margin-left: auto; }
   .small-title { font-size: 0.95rem; margin: 4px 0 0; }
+  .nb-alert.season { background: #fdeccd; color: #6d4506; }
+  .dark .nb-alert.season { background: #45391f; color: #f4cd85; }
+  .season { font-size: 0.8rem; color: var(--mt-muted); }
+  .season.now { font-weight: 700; color: #8a5a10; }
+  .dark .season.now { color: #f4cd85; }
+
+  /* The planner on the full screen: the drawing next to the open bed, or above it on a phone */
+  :host([full]) { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--mt-bg); }
+  :host([full]) ha-card { display: block; height: 100%; border-radius: 0; }
+  :host([full]) .header, :host([full]) .hero, :host([full]) nav { display: none; }
+  :host([full]) .body { height: 100%; box-sizing: border-box; padding: 12px; }
+  :host([full]) .planner { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 100%; }
+  :host([full]) .planner.with-bed { grid-template-columns: minmax(0, 1fr) minmax(340px, 28%); }
+  :host([full]) .planner > .box { display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; }
+  :host([full]) .planner > .bed-detail { overflow-y: auto; }
+  :host([full]) .bed-detail > * { flex: none; }
+  :host([full]) [data-garden-view] { flex: 1; min-height: 0; }
+  @media (max-width: 800px) {
+    :host([full]) .body { padding: 0; }
+    :host([full]) .planner, :host([full]) .planner.with-bed { display: block; overflow-y: auto; }
+    :host([full]) .planner > .box:first-child { height: 100%; border-radius: 0; }
+    :host([full]) .planner.with-bed > .box:first-child { height: 82%; }
+    :host([full]) .planner.with-bed .plan-bar { display: none; }
+    :host([full]) .planner > .bed-detail { overflow: visible; }
+  }
   .bed-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--mt-bg); }
   .bed-row.done { opacity: 0.55; }
   .bed-row .ci { width: 26px; height: 26px; }

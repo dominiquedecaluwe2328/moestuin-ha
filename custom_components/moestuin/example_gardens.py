@@ -25,9 +25,10 @@ from .const import ACTIONS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES, TEMPERATE
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden, GardenPlant
 from .i18n import Translations, load_data, pick
-from .locations import OPEN, place_months
+from .locations import OPEN, RAISED, place_months
 from .south import is_southern, turn_text
 from .setup_wizard import next_start
+from .soils import POTTING
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -198,6 +199,7 @@ def make_beds(
         bed = Bed(
             id=uuid.uuid4().hex[:12], name=name, x=MARGIN_CM + item.x, y=top + item.y,
             width=item.width, length=item.length, location=item.location,
+            soil=POTTING if item.location == RAISED else None,
         )
         beds.append(bed)
         for spot in chosen:
@@ -230,6 +232,7 @@ def async_register_example_gardens(hass: HomeAssistant, loaded: Callable[[], Moe
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="example_not_found")
         beds, plants = make_beds(example, garden, data.language, set(call.data["leave_out"]))
         if beds:
+            data.account.check_room(garden, data.language, len(plants))
             # An empty plan gets the size of the example; one in use only grows where needed.
             in_use = bool(garden.beds)
             width = max(bed.x + bed.width for bed in beds) + MARGIN_CM

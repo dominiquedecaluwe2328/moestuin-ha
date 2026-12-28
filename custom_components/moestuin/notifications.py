@@ -16,6 +16,7 @@ from .checkup_texts import checkup_text
 from .checkups import GOOD, async_answer_weather, weather_message, weather_to_send, weekly_lines
 from .climate import review_months
 from .const import (
+    ACTION_HARVEST,
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
     CONF_NOTIFY_CHECKUPS,
@@ -33,12 +34,25 @@ from .const import (
 )
 from .data import MoestuinConfigEntry, MoestuinData
 from .locations import early_crops, place_text
+from .soils import bed_soil
 from .texts import day_text, text
 from .water import bed_water_status
 from .weekly import SATURDAY, cannot_wait, weekly_message
 
 _LOGGER = logging.getLogger(__name__)
 WEATHER_GOOD = "MOESTUIN_WEATHER_GOOD_"  # followed by the last day that was asked about
+
+
+SKIP_NOTIFY = {"send_message", "notify"}
+
+
+def notify_services(hass: HomeAssistant) -> list[str]:
+    """Return the notify actions that can send a message, like the phone app."""
+    return sorted(
+        f"notify.{name}"
+        for name in hass.services.async_services_for_domain("notify")
+        if name not in SKIP_NOTIFY
+    )
 
 
 def build_messages(data: MoestuinData, now: datetime) -> list[str]:
@@ -74,7 +88,7 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
         if risky and (info["frost"] or not weekly):
             day = datetime.fromisoformat(info["date"]).date()
             on_day = day_text(day, language)
-            temp = f"{info['lowest_temperature']:g}"
+            temp = data.units.degrees(info["lowest_temperature"], language)
             if info["plants_at_risk"]:
                 kind = "frost" if info["frost"] else "cold"
                 if info["open_ground_at_risk"]:
@@ -91,7 +105,7 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
             dry = [
                 bed.name
                 for bed in data.garden.beds
-                if (not weekly or cannot_wait(weather, bed.location))
+                if (not weekly or cannot_wait(weather, bed.location, bed_soil(bed, data.garden.soil)))
                 and bed_water_status(data.weather.hass, data.garden, bed, weather, now.date())["needs"]
             ]
             if dry:
@@ -110,6 +124,10 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
         for action, crops in data.crops.for_month(
             now.month, (plant.crop_id for plant in data.garden.growing)
         ).items():
+            if action == ACTION_HARVEST:  # only what really grows in the garden
+                ripe = ", ".join(data.garden.harvestable(now.year, now.month, now.date()))
+                lines.append(f"{text(language, action)}: {ripe or text(language, 'notify.none_ripe')}.")
+                continue
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")
             lines.append(f"{text(language, action)}: {names}.")
         early = early_crops(data, now.month, (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT))

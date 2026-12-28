@@ -1,0 +1,402 @@
+/*
+ * Harvestino preferences: where the garden is, language, units, weather source and notifications.
+ * Used by moestuin-card.js, which keeps one element alive so unsaved choices survive a redraw.
+ * Reading and saving happens in preferences.py; it writes the same options as the integration settings.
+ */
+
+const TEXTS = {
+  nl: {
+    intro: "Stel Harvestino in zoals jij het prettig vindt.", loading: "Voorkeuren ophalen…", failed: "De voorkeuren konden niet geladen worden.", retry: "Opnieuw proberen",
+    only_admin: "Alleen een beheerder van Home Assistant kan de voorkeuren wijzigen.",
+    place: "Locatie van je moestuin", place_help: "Bepaalt je streek en het weer van eerder.", no_name: "Eigen locatie", search: "Zoek een andere plaats", search_button: "Zoeken",
+    searching: "Zoeken…", not_found: "Niet gevonden. Probeer een grotere plaats in de buurt.", search_failed: "Zoeken lukt nu niet. Controleer de internetverbinding.", use_home: "Gebruik de locatie van Home Assistant", new_place: (p) => `Wordt: ${p}`,
+    climate: "Streek", climate_help: "Bepaalt wanneer je kunt zaaien, planten en oogsten.", in_use: "Nu gebruikt",
+    soil: "Grondsoort", soil_help: "Bepaalt hoe vaak je water en mest geeft. Hoe je je grond herkent, lees je in de Tuinplanner.",
+    soils: { unknown: "Weet ik niet", sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen" },
+    language: "Taal", language_help: "Geldt voor alles in Harvestino: schermen, plantnamen, tips en meldingen.",
+    units: "Eenheden", temperature: "Temperatuur", rain: "Neerslag", auto: "Automatisch", auto_help: "Automatisch neemt de eenheden van Home Assistant over.", inch: "inch",
+    weather: "Weer", weather_entity: "Weerbron", weather_help: "Voor het weer van vandaag, de komende dagen en de waarschuwingen.",
+    notifications: "Meldingen", notify_service: "Sturen naar", nobody: "Niemand (meldingen uit)", notify_time: "Tijdstip",
+    notify_weekly: "Weekoverzicht op zaterdag", notify_frost: "Nachtvorst", notify_water: "Droogte", notify_fertilize: "Bemesten", notify_monthly: "Maandoverzicht op de 1e", notify_checkups: "Vragen hoe je planten het doen", notify_microgreens: "Kiemgroenten die klaar zijn",
+    weekly_help: "Met het weekoverzicht aan krijg je geen losse meldingen over bemesten en de nieuwe maand.",
+    save: "Opslaan", saving: "Opslaan…", saved: "Opgeslagen", cancel: "Wijzigingen weggooien", save_failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
+    more: "Meer instellingen (AI, zijbalk, zadenwinkel)",
+  },
+  en: {
+    intro: "Set up Harvestino the way you like it.", loading: "Fetching your preferences…", failed: "The preferences could not be loaded.", retry: "Try again",
+    only_admin: "Only an administrator of Home Assistant can change the preferences.",
+    place: "Where your garden is", place_help: "Decides your region and the weather of the past.", no_name: "Own location", search: "Search for another town", search_button: "Search",
+    searching: "Searching…", not_found: "Not found. Try a larger town nearby.", search_failed: "Searching does not work right now. Check the internet connection.", use_home: "Use the location of Home Assistant", new_place: (p) => `Will become: ${p}`,
+    climate: "Region", climate_help: "Decides when you can sow, plant and harvest.", in_use: "In use now",
+    soil: "Soil", soil_help: "Decides how often you water and feed. The garden planner shows how to recognise your soil.",
+    soils: { unknown: "Not sure", sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat" },
+    language: "Language", language_help: "For everything in Harvestino: screens, plant names, tips and notifications.",
+    units: "Units", temperature: "Temperature", rain: "Rain", auto: "Automatic", auto_help: "Automatic uses the units of Home Assistant.", inch: "inches",
+    weather: "Weather", weather_entity: "Weather source", weather_help: "For today's weather, the days ahead and the warnings.",
+    notifications: "Notifications", notify_service: "Send to", nobody: "Nobody (notifications off)", notify_time: "Time",
+    notify_weekly: "Weekend overview on Saturday", notify_frost: "Night frost", notify_water: "Dry weather", notify_fertilize: "Feeding", notify_monthly: "Monthly overview on the 1st", notify_checkups: "Questions about how your plants are doing", notify_microgreens: "Microgreens that are ready",
+    weekly_help: "With the weekend overview on, there are no separate messages about feeding and the new month.",
+    save: "Save", saving: "Saving…", saved: "Saved", cancel: "Discard changes", save_failed: "Saving did not work. Please try again.",
+    more: "More settings (AI, sidebar, seed shop)",
+  },
+  fr: {
+    intro: "Réglez Harvestino comme vous l'aimez.", loading: "Récupération de vos préférences…", failed: "Les préférences n'ont pas pu être chargées.", retry: "Réessayer",
+    only_admin: "Seul un administrateur de Home Assistant peut modifier les préférences.",
+    place: "Emplacement de votre potager", place_help: "Détermine votre région et la météo passée.", no_name: "Emplacement personnel", search: "Chercher une autre ville", search_button: "Rechercher",
+    searching: "Recherche…", not_found: "Introuvable. Essayez une plus grande ville à proximité.", search_failed: "La recherche ne fonctionne pas pour l'instant. Vérifiez la connexion internet.", use_home: "Utiliser l'emplacement de Home Assistant", new_place: (p) => `Deviendra : ${p}`,
+    climate: "Région", climate_help: "Détermine quand vous pouvez semer, planter et récolter.", in_use: "Utilisée actuellement",
+    soil: "Sol", soil_help: "Détermine la fréquence d'arrosage et de fertilisation. Le planificateur explique comment reconnaître votre sol.",
+    soils: { unknown: "Je ne sais pas", sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe" },
+    language: "Langue", language_help: "Pour tout Harvestino : écrans, noms des plantes, conseils et notifications.",
+    units: "Unités", temperature: "Température", rain: "Précipitations", auto: "Automatique", auto_help: "Automatique reprend les unités de Home Assistant.", inch: "pouces",
+    weather: "Météo", weather_entity: "Source météo", weather_help: "Pour la météo du jour, les jours à venir et les alertes.",
+    notifications: "Notifications", notify_service: "Envoyer à", nobody: "Personne (notifications désactivées)", notify_time: "Heure",
+    notify_weekly: "Aperçu du week-end le samedi", notify_frost: "Gel nocturne", notify_water: "Sécheresse", notify_fertilize: "Fertilisation", notify_monthly: "Aperçu du mois le 1er", notify_checkups: "Questions sur l'état de vos plantes", notify_microgreens: "Micropousses prêtes",
+    weekly_help: "Avec l'aperçu du week-end, il n'y a pas de messages séparés sur la fertilisation et le nouveau mois.",
+    save: "Enregistrer", saving: "Enregistrement…", saved: "Enregistré", cancel: "Annuler les modifications", save_failed: "L'enregistrement a échoué. Veuillez réessayer.",
+    more: "Plus de réglages (IA, barre latérale, boutique de graines)",
+  },
+  de: {
+    intro: "Stelle Harvestino so ein, wie es dir gefällt.", loading: "Einstellungen werden abgerufen…", failed: "Die Einstellungen konnten nicht geladen werden.", retry: "Erneut versuchen",
+    only_admin: "Nur ein Administrator von Home Assistant kann die Einstellungen ändern.",
+    place: "Standort deines Gartens", place_help: "Bestimmt deine Region und das Wetter von früher.", no_name: "Eigener Standort", search: "Anderen Ort suchen", search_button: "Suchen",
+    searching: "Suche läuft…", not_found: "Nicht gefunden. Versuche einen größeren Ort in der Nähe.", search_failed: "Die Suche geht gerade nicht. Prüfe die Internetverbindung.", use_home: "Standort von Home Assistant verwenden", new_place: (p) => `Wird: ${p}`,
+    climate: "Region", climate_help: "Bestimmt, wann du säen, pflanzen und ernten kannst.", in_use: "Gerade verwendet",
+    soil: "Boden", soil_help: "Bestimmt, wie oft du gießt und düngst. Wie du deinen Boden erkennst, steht im Gartenplaner.",
+    soils: { unknown: "Weiß ich nicht", sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden" },
+    language: "Sprache", language_help: "Für alles in Harvestino: Ansichten, Pflanzennamen, Tipps und Mitteilungen.",
+    units: "Einheiten", temperature: "Temperatur", rain: "Niederschlag", auto: "Automatisch", auto_help: "Automatisch übernimmt die Einheiten von Home Assistant.", inch: "Zoll",
+    weather: "Wetter", weather_entity: "Wetterquelle", weather_help: "Für das Wetter von heute, die nächsten Tage und die Warnungen.",
+    notifications: "Mitteilungen", notify_service: "Senden an", nobody: "Niemand (Mitteilungen aus)", notify_time: "Uhrzeit",
+    notify_weekly: "Wochenüberblick am Samstag", notify_frost: "Nachtfrost", notify_water: "Trockenheit", notify_fertilize: "Düngen", notify_monthly: "Monatsüberblick am 1.", notify_checkups: "Fragen, wie es deinen Pflanzen geht", notify_microgreens: "Microgreens, die fertig sind",
+    weekly_help: "Mit dem Wochenüberblick gibt es keine einzelnen Mitteilungen über Düngen und den neuen Monat.",
+    save: "Speichern", saving: "Wird gespeichert…", saved: "Gespeichert", cancel: "Änderungen verwerfen", save_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
+    more: "Weitere Einstellungen (KI, Seitenleiste, Saatgutshop)",
+  },
+};
+
+const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch" };
+const NOTIFY = ["notify_weekly", "notify_frost", "notify_water", "notify_checkups", "notify_microgreens", "notify_fertilize", "notify_monthly"];
+// The weekend overview has these in it; see garden_messages in notifications.py.
+const IN_WEEKLY = ["notify_fertilize", "notify_monthly"];
+const SETTINGS_URL = "/config/integrations/integration/moestuin";
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+class MoestuinPreferences extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._changes = {};
+    this._found = null; // towns that were looked up
+    this._note = "";
+    // Set before the element was defined? Then run it through the setter now.
+    if (Object.prototype.hasOwnProperty.call(this, "context")) {
+      const context = this.context;
+      delete this.context;
+      this.context = context;
+    }
+  }
+
+  // context: { hass, language, dark }
+  set context(context) {
+    const old = this._context;
+    this._context = context;
+    this.toggleAttribute("dark", context.dark);
+    if (!old) this._load();
+    else if (old.language !== context.language) this._render();
+  }
+
+  get context() {
+    return this._context;
+  }
+
+  // Shown again: someone may have changed the settings elsewhere.
+  connectedCallback() {
+    if (this._data && !this._busy && !Object.keys(this._changes).length && Date.now() - this._loaded > 5000) this._load();
+  }
+
+  get _t() {
+    return TEXTS[this._context.language] || TEXTS.en;
+  }
+
+  _call(message) {
+    return this._context.hass.connection.sendMessagePromise(message);
+  }
+
+  async _load() {
+    this._failed = false;
+    if (!this._data) this._render();
+    try {
+      this._data = await this._call({ type: "moestuin/preferences" });
+      this._loaded = Date.now();
+    } catch (err) {
+      console.error("Harvestino: could not load the preferences", err);
+      this._failed = !this._data;
+    }
+    this._render();
+  }
+
+  // ---------- choices ----------
+
+  _value(key) {
+    return key in this._changes ? this._changes[key] : this._data.values[key];
+  }
+
+  _set(key, value) {
+    if (key !== "place" && value === this._data.values[key]) delete this._changes[key];
+    else this._changes[key] = value;
+    this._note = "";
+    this._render();
+  }
+
+  async _search(query) {
+    if (query.trim().length < 2) return;
+    this._query = query;
+    this._found = { busy: true };
+    this._render();
+    try {
+      const { places } = await this._call({ type: "moestuin/preferences/places", query: query.trim(), language: TEXTS[this._context.language] ? this._context.language : "en" });
+      this._found = { places };
+    } catch (err) {
+      this._found = { failed: true };
+    }
+    this._render();
+  }
+
+  async _save() {
+    const changes = { ...this._changes };
+    if (changes.place && changes.place !== "home") {
+      const { name, latitude, longitude, elevation } = changes.place;
+      changes.place = { name, latitude, longitude, elevation: elevation ?? null };
+    }
+    this._busy = true;
+    this._note = "";
+    this._render();
+    try {
+      this._data = await this._call({ type: "moestuin/preferences/save", changes });
+      this._loaded = Date.now();
+      this._changes = {};
+      this._found = null;
+      this._query = "";
+      this._note = "saved";
+      setTimeout(() => {
+        if (this._note !== "saved") return;
+        this._note = "";
+        this._renderBar();
+      }, 5000);
+    } catch (err) {
+      console.error("Harvestino: could not save the preferences", err);
+      this._note = "save_failed";
+    }
+    this._busy = false;
+    this._render();
+  }
+
+  // ---------- drawing ----------
+
+  _frame(html) {
+    this.shadowRoot.innerHTML = `<style>${STYLES}</style><div class="preferences">${html}</div>`;
+  }
+
+  _select(key, options) {
+    const value = this._value(key) ?? "";
+    return `<select id="${key}" data-key="${key}" ${this._locked}>${options.map(([id, name]) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(name)}</option>`).join("")}</select>`;
+  }
+
+  _segments(key, label, options) {
+    const value = this._value(key);
+    return `<div class="segments ${options.length > 3 ? "even" : ""}" role="group" aria-label="${esc(label)}">${options
+      .map(([id, name]) => `<button data-key="${key}" data-value="${esc(id)}" aria-pressed="${id === value}" ${this._locked}>${esc(name)}</button>`).join("")}</div>`;
+  }
+
+  _switch(key) {
+    const t = this._t;
+    const off = !this._value("notify_service") || (IN_WEEKLY.includes(key) && this._value("notify_weekly"));
+    return `<label class="switch ${off ? "off" : ""}"><span>${esc(t[key])}</span><input type="checkbox" data-key="${key}" ${this._value(key) ? "checked" : ""} ${off ? "disabled" : this._locked}></label>`;
+  }
+
+  _placeName(place) {
+    return [place.name, place.region, place.country].filter((part, i, all) => part && all.indexOf(part) === i).join(", ");
+  }
+
+  _placeSection() {
+    const t = this._t;
+    const { place, can_edit } = this._data;
+    const next = this._changes.place;
+    const name = place.name || t.no_name;
+    const spot = [place.latitude, place.longitude].map((n) => n.toLocaleString(this._context.language === "en" ? "en-GB" : this._context.language)).join(" · ");
+    let results = "";
+    if (this._found?.busy) results = `<p class="muted" role="status">${esc(t.searching)}</p>`;
+    else if (this._found?.failed) results = `<p class="warn" role="alert">${esc(t.search_failed)}</p>`;
+    else if (this._found) {
+      results = this._found.places.length
+        ? `<div class="chips" role="group" aria-label="${esc(t.search)}">${this._found.places.map((p, i) => `<button class="chip" data-place="${i}" aria-pressed="${p === next}">${esc(this._placeName(p))}</button>`).join("")}</div>`
+        : `<p class="muted" role="status">${esc(t.not_found)}</p>`;
+    }
+    return `<section class="panel"><h3><ha-icon icon="mdi:map-marker"></ha-icon>${esc(t.place)}</h3>
+      <p><b>${esc(name)}</b> <small>${esc(spot)}</small></p>
+      ${next ? `<p class="new">${esc(t.new_place(next === "home" ? t.use_home : this._placeName(next)))}</p>` : ""}
+      ${can_edit ? `<form id="search"><label for="query">${esc(t.search)}</label><div class="row"><input id="query" type="search" minlength="2" maxlength="80" value="${esc(this._query || "")}" autocomplete="off"><button class="plain" ${this._locked}>${esc(t.search_button)}</button></div></form>
+        ${results}${place.home ? "" : `<button class="link" id="home">${esc(t.use_home)}</button>`}` : ""}
+      <p class="muted">${esc(t.place_help)}</p>
+      <label for="climate">${esc(t.climate)}</label>${this._select("climate", this._data.choices.climate.map(({ id, name: label }) => [id, label]))}
+      ${"climate" in this._changes || next ? "" : `<p class="muted">${esc(t.in_use)}: ${esc(this._data.climate_in_use)}</p>`}
+      <p class="muted">${esc(t.climate_help)}</p>
+      <label for="soil">${esc(t.soil)}</label>${this._select("soil", Object.entries(t.soils))}
+      <p class="muted">${esc(t.soil_help)}</p></section>`;
+  }
+
+  _render() {
+    const t = this._t;
+    if (!this._data) {
+      this._frame(this._failed
+        ? `<div class="panel"><p>${esc(t.failed)}</p><button class="primary" id="retry">${esc(t.retry)}</button></div>`
+        : `<p class="muted" role="status">${esc(t.loading)}</p>`);
+      this.shadowRoot.querySelector("#retry")?.addEventListener("click", () => this._load());
+      return;
+    }
+    // A redraw must not lose the place of someone using the keyboard, or what is being typed.
+    const active = this.shadowRoot.activeElement;
+    const focus = active && (active.id ? `#${active.id}` : active.dataset.value ? `[data-key="${active.dataset.key}"][data-value="${active.dataset.value}"]` : active.dataset.key ? `[data-key="${active.dataset.key}"]` : null);
+    const typed = this.shadowRoot.querySelector("#query")?.value;
+    if (typed !== undefined && this._note !== "saved") this._query = typed;
+    const { can_edit, choices, units_in_use } = this._data;
+    this._locked = can_edit && !this._busy ? "" : "disabled";
+    const auto = (unit) => `${t.auto} (${unit})`;
+    this._frame(`
+      <p class="muted intro">${esc(t.intro)}</p>
+      ${can_edit ? "" : `<p class="warn">${esc(t.only_admin)}</p>`}
+      <div class="grid">
+        <div class="col">${this._placeSection()}</div>
+        <div class="col">
+          <section class="panel"><h3><ha-icon icon="mdi:translate"></ha-icon>${esc(t.language)}</h3>
+            ${this._segments("language", t.language, Object.entries(LANGUAGES))}
+            <p class="muted">${esc(t.language_help)}</p></section>
+          <section class="panel"><h3><ha-icon icon="mdi:thermometer"></ha-icon>${esc(t.units)}</h3>
+            <span class="label">${esc(t.temperature)}</span>
+            ${this._segments("temperature_unit", t.temperature, [["auto", this._value("temperature_unit") === "auto" && !("temperature_unit" in this._changes) ? auto(`°${units_in_use.temperature}`) : t.auto], ["celsius", "Celsius"], ["fahrenheit", "Fahrenheit"]])}
+            <span class="label">${esc(t.rain)}</span>
+            ${this._segments("rain_unit", t.rain, [["auto", this._value("rain_unit") === "auto" && !("rain_unit" in this._changes) ? auto(units_in_use.rain === "in" ? t.inch : "mm") : t.auto], ["mm", "mm"], ["inch", t.inch]])}
+            <p class="muted">${esc(t.auto_help)}</p></section>
+          <section class="panel"><h3><ha-icon icon="mdi:weather-partly-cloudy"></ha-icon>${esc(t.weather)}</h3>
+            <label for="weather_entity">${esc(t.weather_entity)}</label>
+            ${this._select("weather_entity", [...(this._value("weather_entity") ? [] : [["", "–"]]), ...choices.weather.map(({ id, name }) => [id, name])])}
+            <p class="muted">${esc(t.weather_help)}</p></section>
+        </div>
+        <div class="col"><section class="panel"><h3><ha-icon icon="mdi:bell-outline"></ha-icon>${esc(t.notifications)}</h3>
+          <label for="notify_service">${esc(t.notify_service)}</label>
+          ${this._select("notify_service", [["", t.nobody], ...choices.notify.map((id) => [id, id.replace("notify.", "").replace(/^mobile_app_/, "").replaceAll("_", " ")])])}
+          <label for="notify_time">${esc(t.notify_time)}</label>
+          <input type="time" id="notify_time" data-key="notify_time" value="${esc(this._value("notify_time"))}" ${this._value("notify_service") ? this._locked : "disabled"}>
+          <div class="switches">${NOTIFY.map((key) => this._switch(key)).join("")}</div>
+          ${this._value("notify_weekly") ? `<p class="muted">${esc(t.weekly_help)}</p>` : ""}</section>
+          ${can_edit ? `<p><a href="${SETTINGS_URL}">${esc(t.more)}</a></p>` : ""}</div>
+      </div>
+      <div id="bar"></div>`);
+    this._wire();
+    this._renderBar();
+    if (focus) this.shadowRoot.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  // The bar with the save button; on its own, so that it can appear while someone is typing a time.
+  _renderBar() {
+    const t = this._t;
+    const dirty = Object.keys(this._changes).length > 0;
+    const bar = this.shadowRoot.querySelector("#bar");
+    if (!dirty && !this._busy && !this._note) return void (bar.innerHTML = "");
+    bar.innerHTML = `<div class="bar ${this._note}" role="status">${this._busy ? `<span>${esc(t.saving)}</span>` : dirty
+      ? `${this._note === "save_failed" ? `<span>${esc(t.save_failed)}</span>` : ""}<button class="link" id="cancel">${esc(t.cancel)}</button><button class="primary" id="save">${esc(t.save)}</button>`
+      : `<span>✓ ${esc(t.saved)}</span>`}</div>`;
+    bar.querySelector("#save")?.addEventListener("click", () => this._save());
+    bar.querySelector("#cancel")?.addEventListener("click", () => {
+      this._changes = {};
+      this._found = null;
+      this._note = "";
+      this._render();
+    });
+  }
+
+  _wire() {
+    const root = this.shadowRoot;
+    root.querySelectorAll("button[data-key]").forEach((el) => el.addEventListener("click", () => this._set(el.dataset.key, el.dataset.value)));
+    root.querySelectorAll("select, input[type=checkbox]").forEach((el) =>
+      el.addEventListener("change", () => this._set(el.dataset.key, el.type === "checkbox" ? el.checked : el.value || null))
+    );
+    // Without a redraw: that would take the hours or minutes from under the keyboard.
+    root.querySelector("#notify_time").addEventListener("input", (ev) => {
+      const { value } = ev.target;
+      if (value && value !== this._data.values.notify_time) this._changes.notify_time = value;
+      else delete this._changes.notify_time;
+      const shown = root.querySelector("#save");
+      this._note = "";
+      if (!shown || !Object.keys(this._changes).length) this._renderBar();
+    });
+    root.querySelector("#search")?.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      this._search(root.querySelector("#query").value);
+    });
+    root.querySelectorAll("[data-place]").forEach((el) => el.addEventListener("click", () => this._set("place", this._found.places[Number(el.dataset.place)])));
+    root.querySelector("#home")?.addEventListener("click", () => this._set("place", "home"));
+  }
+}
+
+const STYLES = `
+  :host { display: block; --surface: #fff; --text: #263022; --muted: #626d59; --green: #3a8345; --green-dark: #2f6f38; --soft: #e3f2d9; --line: #8b957c; --field: #fff; }
+  :host([dark]) { --surface: #2a2e23; --text: #eef0e4; --muted: #aab39b; --green: #7cc36d; --green-dark: #a5dc97; --soft: #34432b; --field: #20241b; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  .preferences { color: var(--text); container-type: inline-size; }
+  .grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @container (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .panel { background: var(--surface); border-radius: 18px; padding: 16px; box-shadow: 0 2px 8px rgba(60,70,40,0.08); display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  h3, p { margin: 0; }
+  h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  h3 ha-icon { color: var(--green); }
+  p { line-height: 1.45; }
+  .muted, small { color: var(--muted); }
+  .muted { font-size: 0.88rem; }
+  .intro { font-size: 1rem; margin-bottom: 12px; }
+  label, .label { font-weight: 600; font-size: 0.92rem; }
+  select, input[type=search], input[type=time] { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; height: 44px; width: 100%; min-width: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+  button:disabled, select:disabled, input:disabled { cursor: default; opacity: 0.6; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  a { color: var(--green-dark); }
+  #search { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; gap: 8px; }
+  .plain, .primary { border-radius: 12px; min-height: 44px; padding: 0 18px; font-weight: 700; }
+  .plain { background: var(--soft); color: var(--green-dark); }
+  .primary { background: var(--green); color: #fff; }
+  :host([dark]) .primary { color: #15200f; }
+  .link { color: var(--green-dark); text-decoration: underline; padding: 8px 0; text-align: left; align-self: flex-start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--soft); color: var(--green-dark); border-radius: 999px; padding: 9px 14px; font-size: 0.92rem; text-align: left; }
+  .chip[aria-pressed="true"] { background: var(--green); color: #fff; }
+  :host([dark]) .chip[aria-pressed="true"] { color: #15200f; }
+  .new { background: var(--soft); border-radius: 12px; padding: 9px 13px; font-weight: 600; }
+  .segments { display: flex; flex-wrap: wrap; gap: 6px; }
+  .segments.even { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+  .segments button { flex: 1 1 auto; min-height: 42px; padding: 6px 10px; border-radius: 12px; border: 1px solid var(--line); font-size: 0.95rem; }
+  @media (max-width: 480px) { .segments:not(.even) { gap: 4px; } .segments:not(.even) button { padding: 6px 4px; font-size: 0.86rem; } }
+  .segments [aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+  :host([dark]) .segments [aria-pressed="true"] { color: #15200f; }
+  .switches { display: flex; flex-direction: column; margin-top: 4px; }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-weight: 400; font-size: 1rem; cursor: pointer; }
+  .switch.off { color: var(--muted); cursor: default; }
+  .switch input { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 999px; background: var(--line); position: relative; cursor: inherit; transition: background 0.15s; }
+  .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  .switch input:checked { background: var(--green); }
+  .switch input:checked::after { transform: translateX(20px); }
+  .warn { background: #fdf0c8; color: #5c4400; border-radius: 12px; padding: 9px 13px; }
+  .preferences > .warn { margin-bottom: 14px; }
+  #bar { position: sticky; bottom: 12px; z-index: 1; margin-top: 14px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(40,50,25,0.22); }
+  .bar span { margin-right: auto; font-weight: 600; }
+  .bar.saved { background: var(--soft); color: var(--green-dark); border-color: transparent; }
+  .bar .link { align-self: center; }
+`;
+
+if (!customElements.get("moestuin-preferences")) customElements.define("moestuin-preferences", MoestuinPreferences);

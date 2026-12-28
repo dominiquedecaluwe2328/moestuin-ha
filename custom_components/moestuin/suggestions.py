@@ -8,6 +8,7 @@ from typing import Any
 from .const import ACTION_PLANT_OUT, ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS, ROTATION_FAMILIES
 from .crops import Crop, CropDatabase
 from .garden import Garden
+from .soils import GOOD, fits_poorly
 from .year_plan import YearPlan, Yields
 
 MAX_SUGGESTIONS = 8
@@ -48,6 +49,8 @@ def suggest_crops(
             continue
         if yields.get(crop) is None or own & set(crops.enemies(crop.id)):
             continue
+        if fits_poorly(crop, garden.soil):
+            continue
         reasons: list[dict[str, Any]] = []
         score = 0.0
         friends = sorted(names[i] for i in crops.friends(crop.id) if i in names)
@@ -64,6 +67,9 @@ def suggest_crops(
         if wait <= LOOKAHEAD_MONTHS:
             score += 2 - 0.5 * wait
             reasons.append({"key": "soon", "action": action, "month": (today.month + wait - 1) % 12 + 1})
+        if garden.soil in crop.soils and crop.soils[garden.soil].fit == GOOD:
+            score += 1
+            reasons.append({"key": "soil", "soil": garden.soil})
         if crop.id not in grown_before and yields.is_common(crop.id):
             score += 2
         if not friends and verdicts.get(crop.id) != "repeat":

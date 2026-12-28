@@ -14,7 +14,7 @@ from .climate import frost_season
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
-from .locations import LOCATIONS, OPEN, cold_advice, too_cold
+from .locations import LOCATIONS, OPEN, cold_advice, ground, too_cold
 from .water import bed_water_status
 
 FROST_THRESHOLD_C = 0.0
@@ -41,7 +41,7 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
     for plant in data.garden.outside(coldest.day):
         location = data.garden.location_of(plant)
         if plant.min_temp_c is not None and too_cold(coldest.low, plant.min_temp_c, location):
-            by_location[location].append(plant.name)
+            by_location[ground(location)].append(plant.name)
     by_location = {location: sorted(names) for location, names in by_location.items() if names}
     at_risk = sorted(name for names in by_location.values() for name in names)
     # Real night frost only at or below 0 °C. Above that, a warning is only about

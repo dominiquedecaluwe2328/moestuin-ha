@@ -6,6 +6,7 @@ from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS, ROTATION_FAMI
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden
 from .locations import place_months
+from .soils import bed_soil, fits_poorly
 
 CATCH_CROP_MAX_DAYS = 60
 MAX_SUGGESTIONS = 8
@@ -38,10 +39,12 @@ def bed_suggestions(
     def rank(crop: Crop) -> tuple[int, int, str]:
         return (0 if crop.id in friends else 1, crop.days_to_harvest or 999, crop.id)
 
+    soil = bed_soil(bed, garden.soil)
     fitting = [
         crop
         for crop in crops.crops
         if _goes_in_now(crop, month, bed.location, crops.zone) and crop.id not in enemies and crop.id not in growing_ids
+        and not fits_poorly(crop, soil)
     ]
     after = sorted((c for c in fitting if c.family not in recent_families), key=rank)
     between = (

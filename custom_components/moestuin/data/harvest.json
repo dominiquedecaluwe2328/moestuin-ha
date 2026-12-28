@@ -1,0 +1,189 @@
+{
+ "pick": ["thyme", "lemon_thyme", "creeping_thyme", "oregano", "greek_oregano", "sage", "purple_sage", "rosemary", "mint", "peppermint", "spearmint", "moroccan_mint", "apple_mint", "chocolate_mint", "strawberry_mint", "ginger_mint", "japanese_mint", "water_mint", "horsemint", "corsican_mint", "lovage", "tarragon", "lemon_balm", "bay_laurel", "sorrel", "french_sorrel", "blood_sorrel", "lavender", "chives", "garlic_chives", "salad_burnet", "hyssop", "lemon_verbena", "curry_plant", "winter_savory", "vietnamese_coriander", "curry_leaf", "myrtle", "nepitella", "cuban_oregano", "pelargonium_rose", "scented_geranium", "pineapple_sage", "fruit_sage", "white_sage", "society_garlic", "southernwood", "wormwood", "costmary", "catnip", "korean_mint", "anise_hyssop", "bergamot", "wild_bergamot", "lemon_bergamot"],
+ "lasting": ["horseradish", "welsh_onion", "tree_onion", "good_king_henry", "sea_kale", "skirret", "alpine_strawberry", "cardoon", "wild_rocket", "turkish_rocket", "caucasian_spinach", "buckshorn_plantain", "oyster_leaf", "rock_samphire", "reflexed_stonecrop", "marshmallow", "valerian", "echinacea", "roman_chamomile", "selfheal", "ladys_mantle", "lady_bedstraw", "ribwort_plantain", "sweet_cicely", "elecampane", "saffron_crocus", "caper", "moringa", "altai_onion", "stevia"],
+ "once": ["onion", "red_onion", "onion_seed", "shallot", "garlic", "elephant_garlic", "potato", "sweet_potato", "oca", "ulluco", "yacon", "cabbage", "red_cabbage", "savoy_cabbage", "pointed_cabbage", "chinese_cabbage", "cauliflower", "romanesco", "kohlrabi", "celeriac", "fennel", "sweet_corn", "popcorn", "iceberg_lettuce", "butterhead", "romaine", "lettuce", "batavia", "frisee", "endive", "escarole", "sugarloaf", "radicchio", "chicory", "pumpkin", "butternut", "hokkaido", "spaghetti_squash", "melon", "watermelon", "turnip", "daikon", "swede", "wheat", "spelt", "emmer", "einkorn", "durum_wheat", "rye", "barley", "oat", "rice", "dry_bean", "chickpea", "lentil", "quinoa", "flax", "camelina", "ginger", "turmeric"],
+ "bolting": [
+  {
+   "crops": ["basil", "thai_basil", "lemon_basil", "purple_basil", "greek_basil", "holy_basil", "cinnamon_basil", "shiso"],
+   "tip": {
+    "nl": "Knijp de toppen met bloemknoppen weg zodra je ze ziet, net boven een bladpaar. Na de bloei maakt de plant weinig nieuw blad en smaakt het bitterder. Pluk steeds de toppen, dan vertakt hij en blijft hij blad geven.",
+    "en": "Pinch out the tips with flower buds as soon as you see them, just above a pair of leaves. After flowering the plant makes few new leaves and they taste more bitter. Keep picking the tips, so it branches and goes on producing leaves.",
+    "fr": "Pincez les extrémités portant des boutons dès que vous les voyez, juste au-dessus d'une paire de feuilles. Après la floraison, la plante fait peu de feuilles nouvelles et elles sont plus amères. Cueillez toujours les extrémités : la plante se ramifie et continue à donner.",
+    "de": "Knipse die Spitzen mit Blütenknospen ab, sobald du sie siehst, direkt über einem Blattpaar. Nach der Blüte bildet die Pflanze kaum neue Blätter und sie schmecken bitterer. Ernte immer die Spitzen, dann verzweigt sie sich und liefert weiter Blätter."
+   }
+  },
+  {
+   "crops": ["coriander", "dill", "chervil", "papalo"],
+   "tip": {
+    "nl": "Schiet snel door bij warmte en droogte. Zaai daarom elke drie weken een klein beetje, meteen op de goede plek want verplanten geeft stress, en houd de grond vochtig. Halfschaduw helpt in de zomer. Knip bloemstengels weg zolang je blad wilt.",
+    "en": "Bolts quickly in warm, dry weather. So sow a little every three weeks, straight where it will grow because moving it causes stress, and keep the soil moist. Partial shade helps in summer. Cut off flower stalks as long as you want leaves.",
+    "fr": "Monte vite en graines par temps chaud et sec. Semez-en donc un peu toutes les trois semaines, directement en place car le repiquage la stresse, et gardez la terre humide. La mi-ombre aide en été. Coupez les hampes florales tant que vous voulez des feuilles.",
+    "de": "Schießt bei Wärme und Trockenheit schnell. Säe deshalb alle drei Wochen ein wenig, gleich an Ort und Stelle, denn Umpflanzen bedeutet Stress, und halte den Boden feucht. Halbschatten hilft im Sommer. Schneide Blütenstängel ab, solange du Blätter möchtest."
+   }
+  },
+  {
+   "crops": ["parsley", "flat_parsley", "leaf_celery"],
+   "tip": {
+    "nl": "Bloeit in het tweede jaar en is dan klaar. Zaai dus elk jaar een nieuwe rij. Haal een bloemstengel meteen bij de grond weg, dan heb je nog een paar weken blad. Pluk steeds de buitenste stelen.",
+    "en": "Flowers in its second year and is finished after that. So sow a new row every year. Cut off a flower stalk at ground level right away and you get a few more weeks of leaves. Always pick the outer stems.",
+    "fr": "Fleurit la deuxième année, puis c'est terminé. Semez donc un nouveau rang chaque année. Coupez aussitôt la hampe florale au ras du sol et vous aurez encore quelques semaines de feuilles. Cueillez toujours les tiges extérieures.",
+    "de": "Blüht im zweiten Jahr und ist danach am Ende. Säe also jedes Jahr eine neue Reihe. Schneide einen Blütenstängel sofort am Boden ab, dann hast du noch ein paar Wochen Blätter. Ernte immer die äußeren Stängel."
+   }
+  },
+  {
+   "crops": ["mint", "peppermint", "spearmint", "moroccan_mint", "apple_mint", "chocolate_mint", "strawberry_mint", "ginger_mint", "japanese_mint", "water_mint", "horsemint", "lemon_balm", "catnip", "korean_mint", "anise_hyssop", "bergamot", "wild_bergamot", "lemon_bergamot", "lemon_verbena"],
+   "tip": {
+    "nl": "Knip de stengels terug zodra er bloemknoppen in komen, tot ongeveer een handbreedte boven de grond. Daarna loopt de plant uit met vers, mals blad. Geef na het knippen water.",
+    "en": "Cut the stems back as soon as flower buds appear, to about a hand's width above the ground. The plant then sprouts fresh, tender leaves. Water it after cutting.",
+    "fr": "Rabattez les tiges dès que des boutons apparaissent, à une largeur de main du sol environ. La plante repart alors avec des feuilles fraîches et tendres. Arrosez après la coupe.",
+    "de": "Schneide die Stängel zurück, sobald Knospen erscheinen, bis etwa eine Handbreit über dem Boden. Danach treibt die Pflanze mit frischen, zarten Blättern aus. Gieße nach dem Schnitt."
+   }
+  },
+  {
+   "crops": ["thyme", "lemon_thyme", "creeping_thyme", "oregano", "greek_oregano", "marjoram", "savory", "winter_savory", "hyssop", "nepitella", "tarragon", "mexican_tarragon"],
+   "tip": {
+    "nl": "Pluk regelmatig de jonge toppen, dan komt de plant later in bloei en blijft hij vol. Vlak voor de bloei heeft het blad de meeste smaak. Knip uitgebloeide stengels terug, maar niet tot in het kale hout.",
+    "en": "Pick the young tips regularly: the plant then flowers later and stays bushy. The leaves have the most flavour just before flowering. Cut back stems that have finished flowering, but not into bare wood.",
+    "fr": "Cueillez régulièrement les jeunes pousses : la plante fleurit plus tard et reste touffue. Les feuilles ont le plus de goût juste avant la floraison. Rabattez les tiges défleuries, sans tailler dans le bois nu.",
+    "de": "Ernte regelmäßig die jungen Spitzen, dann blüht die Pflanze später und bleibt buschig. Kurz vor der Blüte schmecken die Blätter am besten. Schneide verblühte Stängel zurück, aber nicht bis ins kahle Holz."
+   }
+  },
+  {
+   "crops": ["rosemary", "sage", "purple_sage", "pineapple_sage", "fruit_sage", "white_sage", "curry_plant", "lavender"],
+   "tip": {
+    "nl": "Bloeien kan hier geen kwaad: je kunt gewoon blad blijven plukken en bijen zijn er blij mee. Wil je meer jong blad, knip dan de bloemstengels weg. Snoei na de bloei licht terug en nooit in het kale hout.",
+    "en": "Flowering does no harm here: you can keep picking leaves and bees love it. If you want more young leaves, cut off the flower stems. Prune lightly after flowering and never into bare wood.",
+    "fr": "La floraison ne gêne pas ici : vous pouvez continuer à cueillir des feuilles et les abeilles en profitent. Pour plus de jeunes feuilles, coupez les tiges florales. Taillez légèrement après la floraison, jamais dans le bois nu.",
+    "de": "Die Blüte schadet hier nicht: Du kannst weiter Blätter ernten und Bienen freuen sich. Möchtest du mehr junge Blätter, schneide die Blütenstängel ab. Nach der Blüte leicht zurückschneiden, nie ins kahle Holz."
+   }
+  },
+  {
+   "crops": ["chives", "garlic_chives", "society_garlic"],
+   "tip": {
+    "nl": "Knip bloemstengels bij de grond weg zodra je de knoppen ziet: ze zijn hard en kosten blad. De bloemen zelf kun je eten. Knip de hele pol daarna kort af en geef water, dan komt er nieuw, mals blad.",
+    "en": "Cut flower stems at ground level as soon as you see the buds: they are tough and cost leaves. The flowers themselves are edible. Then cut the whole clump short and water it, and new tender leaves will follow.",
+    "fr": "Coupez les tiges florales au ras du sol dès que les boutons apparaissent : elles sont dures et freinent les feuilles. Les fleurs, elles, se mangent. Rabattez ensuite toute la touffe et arrosez : de nouvelles feuilles tendres repoussent.",
+    "de": "Schneide Blütenstängel am Boden ab, sobald du Knospen siehst: Sie sind zäh und kosten Blätter. Die Blüten selbst sind essbar. Schneide danach den ganzen Horst kurz und gieße, dann wachsen neue, zarte Blätter."
+   }
+  },
+  {
+   "crops": ["lovage", "sorrel", "french_sorrel", "blood_sorrel", "salad_burnet", "costmary"],
+   "tip": {
+    "nl": "Haal de bloemstengel bij de grond weg zodra hij omhoogkomt. Zo blijft de plant blad maken en zaait hij zich niet overal uit. Pluk vaak het jonge blad.",
+    "en": "Remove the flower stalk at ground level as soon as it shoots up. The plant then keeps making leaves and does not seed itself everywhere. Pick the young leaves often.",
+    "fr": "Coupez la hampe florale au ras du sol dès qu'elle monte. La plante continue alors à faire des feuilles et ne se ressème pas partout. Cueillez souvent les jeunes feuilles.",
+    "de": "Entferne den Blütenstängel am Boden, sobald er hochkommt. So bildet die Pflanze weiter Blätter und sät sich nicht überall aus. Ernte oft die jungen Blätter."
+   }
+  },
+  {
+   "crops": ["spinach", "rocket", "mizuna", "mibuna", "mustard_greens", "turnip_greens", "pak_choi", "tatsoi", "komatsuna", "choy_sum", "chinese_cabbage", "cress", "orach"],
+   "tip": {
+    "nl": "Schiet door bij lange, warme dagen en droge grond. Zaai liever voor of na de warmste tijd, houd de grond vochtig en geef in de middag schaduw. Oogst jong: zie je een bloemstengel, pluk dan meteen alles wat nog goed is.",
+    "en": "Bolts on long, warm days and in dry soil. Sow before or after the hottest time instead, keep the soil moist and give afternoon shade. Harvest young: once you see a flower stalk, pick everything that is still good right away.",
+    "fr": "Monte en graines quand les jours sont longs et chauds et la terre sèche. Semez plutôt avant ou après la période la plus chaude, gardez la terre humide et donnez de l'ombre l'après-midi. Récoltez jeune : dès qu'une hampe apparaît, cueillez tout ce qui est encore bon.",
+    "de": "Schießt bei langen, warmen Tagen und trockenem Boden. Säe lieber vor oder nach der heißesten Zeit, halte den Boden feucht und gib nachmittags Schatten. Jung ernten: Siehst du einen Blütenstängel, ernte sofort alles, was noch gut ist."
+   }
+  },
+  {
+   "crops": ["lettuce", "butterhead", "oak_leaf", "batavia", "romaine", "iceberg_lettuce", "frisee", "endive", "escarole", "celtuce", "radicchio", "sugarloaf"],
+   "tip": {
+    "nl": "Schiet door bij hitte en droogte en smaakt dan bitter. Houd de grond gelijkmatig vochtig, geef op hete middagen schaduw en oogst zodra de krop stevig is. Zaai elke paar weken een beetje, dan heb je steeds jonge planten.",
+    "en": "Bolts in heat and drought and then tastes bitter. Keep the soil evenly moist, give shade on hot afternoons and harvest as soon as the head is firm. Sow a little every few weeks, so you always have young plants.",
+    "fr": "Monte en graines par chaleur et sécheresse et devient amère. Gardez la terre uniformément humide, donnez de l'ombre les après-midi chauds et récoltez dès que la pomme est ferme. Semez un peu toutes les quelques semaines pour toujours avoir de jeunes plants.",
+    "de": "Schießt bei Hitze und Trockenheit und schmeckt dann bitter. Halte den Boden gleichmäßig feucht, gib an heißen Nachmittagen Schatten und ernte, sobald der Kopf fest ist. Säe alle paar Wochen ein wenig, dann hast du immer junge Pflanzen."
+   }
+  },
+  {
+   "crops": ["onion", "red_onion", "onion_seed", "shallot", "leek"],
+   "tip": {
+    "nl": "Komt er een bloemstengel in, breek die er dan uit en eet deze plant als eerste: hij is niet goed te bewaren. Koude na het planten en droogte werken het in de hand, dus wacht tot de grond is opgewarmd en geef water als het droog is.",
+    "en": "If a flower stalk appears, snap it off and eat this plant first: it does not store well. Cold after planting and drought encourage it, so wait until the soil has warmed up and water in dry weather.",
+    "fr": "Si une hampe florale apparaît, cassez-la et mangez cette plante en premier : elle se conserve mal. Le froid après la plantation et la sécheresse favorisent la montée : attendez que la terre soit réchauffée et arrosez par temps sec.",
+    "de": "Erscheint ein Blütenstängel, brich ihn heraus und iss diese Pflanze zuerst: Sie lässt sich schlecht lagern. Kälte nach dem Pflanzen und Trockenheit fördern das Schießen, also warte, bis der Boden sich erwärmt hat, und gieße bei Trockenheit."
+   }
+  }
+ ],
+ "after": [
+  {
+   "crops": ["*"],
+   "tip": {
+    "nl": "Ruim de resten op. Gezonde resten kunnen op de composthoop, zieke niet. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Clear away the remains. Healthy remains can go on the compost heap, diseased ones can't. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Enlevez les restes. Les restes sains vont au compost, pas les malades. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Räume die Reste weg. Gesunde Reste dürfen auf den Kompost, kranke nicht. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["family:fabaceae"],
+   "tip": {
+    "nl": "Knip de planten bij de grond af en laat de wortels zitten: daar zit stikstof in. Zet er hierna een zware eter, zoals kool of pompoen. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Cut the plants off at ground level and leave the roots in: they hold nitrogen. Follow with a heavy feeder, such as cabbage or pumpkin. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Coupez les plantes au ras du sol et laissez les racines : elles contiennent de l'azote. Faites suivre par une culture gourmande, comme le chou ou la courge. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Schneide die Pflanzen am Boden ab und lass die Wurzeln drin: Sie enthalten Stickstoff. Danach passt ein Starkzehrer wie Kohl oder Kürbis. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["family:brassicaceae"],
+   "tip": {
+    "nl": "Trek ook de stronken en wortels uit de grond en zet hier een paar jaar geen kool. Zo krijgt knolvoet minder kans. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Pull out the stumps and roots too and grow no brassicas here for a few years. That gives clubroot less of a chance. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Arrachez aussi les trognons et les racines et ne cultivez pas de choux ici pendant quelques années. La hernie du chou a ainsi moins de chances. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Zieh auch Strünke und Wurzeln heraus und baue hier ein paar Jahre keinen Kohl an. So hat Kohlhernie weniger Chancen. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["potato"],
+   "tip": {
+    "nl": "Zoek ook de kleinste aardappelen op, anders komen ze volgend jaar weer op en houden ze ziekte in leven. Bewaar de oogst donker, koel en droog. Zet hier een paar jaar geen aardappel of tomaat. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Find even the smallest potatoes, or they come up again next year and keep disease alive. Store the harvest dark, cool and dry. Grow no potatoes or tomatoes here for a few years. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Cherchez même les plus petites pommes de terre, sinon elles repoussent l'an prochain et entretiennent les maladies. Conservez la récolte au noir, au frais et au sec. Ni pommes de terre ni tomates ici pendant quelques années. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Suche auch die kleinsten Kartoffeln heraus, sonst treiben sie nächstes Jahr wieder und halten Krankheiten am Leben. Lagere die Ernte dunkel, kühl und trocken. Hier ein paar Jahre keine Kartoffeln oder Tomaten. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["tomato", "bell_pepper", "chili_pepper", "eggplant", "tomatillo", "ground_cherry", "aji", "habanero", "rocoto", "tabasco_pepper", "scarlet_eggplant", "litchi_tomato", "naranjilla", "pepino"],
+   "tip": {
+    "nl": "Haal de hele plant weg. Zaten er bruine vlekken op blad of stengel, doe hem dan niet op de composthoop. Kies volgend jaar een andere plek. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Remove the whole plant. If there were brown spots on the leaves or stems, keep it off the compost heap. Choose another spot next year. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Enlevez toute la plante. S'il y avait des taches brunes sur les feuilles ou les tiges, ne la mettez pas au compost. Choisissez un autre endroit l'an prochain. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Entferne die ganze Pflanze. Waren braune Flecken auf Blättern oder Stängeln, gib sie nicht auf den Kompost. Wähle nächstes Jahr einen anderen Platz. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["onion", "red_onion", "onion_seed", "shallot", "garlic", "elephant_garlic"],
+   "tip": {
+    "nl": "Laat de oogst een paar weken drogen op een luchtige, droge plek en bewaar alleen gave bollen. Zet hier een paar jaar geen ui, knoflook of prei. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Let the harvest dry for a few weeks in an airy, dry place and store only sound bulbs. Grow no onions, garlic or leeks here for a few years. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Laissez sécher la récolte quelques semaines dans un endroit aéré et sec et ne gardez que les bulbes sains. Ni oignon, ni ail, ni poireau ici pendant quelques années. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Lass die Ernte ein paar Wochen an einem luftigen, trockenen Ort trocknen und lagere nur gesunde Zwiebeln. Hier ein paar Jahre keine Zwiebeln, Knoblauch oder Lauch. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["carrot", "beetroot", "parsnip", "hamburg_parsley", "celeriac", "salsify", "white_salsify", "black_radish", "chioggia_beet", "swede", "root_chervil"],
+   "tip": {
+    "nl": "Bewaar gave wortels koel in licht vochtig zand, zonder het blad. Het blad kan op de composthoop. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Store sound roots cool in slightly damp sand, without their leaves. The leaves can go on the compost heap. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Conservez les racines saines au frais dans du sable légèrement humide, sans les feuilles. Les feuilles vont au compost. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Lagere heile Wurzeln kühl in leicht feuchtem Sand, ohne das Laub. Das Laub kann auf den Kompost. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["pumpkin", "butternut", "hokkaido", "spaghetti_squash"],
+   "tip": {
+    "nl": "Laat de vruchten met steel een paar weken narijpen op een warme, droge plek. Ruim de ranken op; blad met meeldauw liever niet op de composthoop. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Let the fruits ripen with their stalks for a few weeks in a warm, dry place. Clear away the vines; keep leaves with mildew off the compost heap. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Laissez mûrir les fruits avec leur pédoncule quelques semaines dans un endroit chaud et sec. Enlevez les tiges ; évitez de composter les feuilles atteintes d'oïdium. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Lass die Früchte mit Stiel ein paar Wochen an einem warmen, trockenen Ort nachreifen. Räume die Ranken weg; Blätter mit Mehltau besser nicht auf den Kompost. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  },
+  {
+   "crops": ["courgette", "round_courgette", "pattypan", "cucumber", "gherkin", "melon", "watermelon"],
+   "tip": {
+    "nl": "Ruim de ranken op; blad met meeldauw liever niet op de composthoop. Kies volgend jaar een andere plek. Laat de grond niet kaal: dek hem af met blad, stro of compost.",
+    "en": "Clear away the vines; keep leaves with mildew off the compost heap. Choose another spot next year. Don't leave the soil bare: cover it with leaves, straw or compost.",
+    "fr": "Enlevez les tiges ; évitez de composter les feuilles atteintes d'oïdium. Choisissez un autre endroit l'an prochain. Ne laissez pas la terre nue : couvrez-la de feuilles, de paille ou de compost.",
+    "de": "Räume die Ranken weg; Blätter mit Mehltau besser nicht auf den Kompost. Wähle nächstes Jahr einen anderen Platz. Lass den Boden nicht kahl: Decke ihn mit Laub, Stroh oder Kompost ab."
+   }
+  }
+ ]
+}

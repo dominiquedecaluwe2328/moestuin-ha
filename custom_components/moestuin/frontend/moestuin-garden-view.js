@@ -6,10 +6,12 @@
  *   garden-move   {id, x, y}                         a bed was dragged
  *   garden-area   {bed, plants: [{plant, area}]}     plants got another spot in their bed
  *   garden-time   {date}                             the slider moved
+ *   garden-screen {full}                             full screen was asked for, or closed again
  * Home Assistant and the website use this same file.
  */
 const INK = "#5b4632";
 const BOX = 16; // height of a raised edge in cm
+const RAISED = 45; // the same for a raised bed
 const EDGE = 5; // width of the plank around a bed in cm
 
 const TEXT = {
@@ -21,6 +23,7 @@ const TEXT = {
     wider: "Breder", narrower: "Smaller", longer: "Langer", shorter: "Korter", done: "Klaar",
     plants: (n, r) => `${n} ${n === 1 ? "plant" : "planten"} in ${r} ${r === 1 ? "rij" : "rijen"}`, spacing: (a, b) => `${a} cm uit elkaar, rijen ${b} cm`,
     good: (l) => `Staat goed bij ${l}.`, bad: (l) => `Staat liever niet bij ${l}.`, and: "en",
+    screen: "Volledig scherm", close: "Sluiten", friends: "Goede buren", enemies: "Liever niet naast",
     planned: (d) => `vanaf ${d}`, grows: "groeit", ripe: "oogsten", bloom: "bloeit", over: "voorbij",
     early: "begin", half: "half", late: "eind",
   },
@@ -32,6 +35,7 @@ const TEXT = {
     wider: "Wider", narrower: "Narrower", longer: "Longer", shorter: "Shorter", done: "Done",
     plants: (n, r) => `${n} ${n === 1 ? "plant" : "plants"} in ${r} ${r === 1 ? "row" : "rows"}`, spacing: (a, b) => `${a} cm apart, rows ${b} cm`,
     good: (l) => `Grows well next to ${l}.`, bad: (l) => `Better not next to ${l}.`, and: "and",
+    screen: "Full screen", close: "Close", friends: "Good neighbours", enemies: "Keep away from",
     planned: (d) => `from ${d}`, grows: "growing", ripe: "harvest", bloom: "in bloom", over: "finished",
     early: "early", half: "mid", late: "late",
   },
@@ -43,6 +47,7 @@ const TEXT = {
     wider: "Plus large", narrower: "Moins large", longer: "Plus long", shorter: "Plus court", done: "Terminé",
     plants: (n, r) => `${n} ${n === 1 ? "plante" : "plantes"} sur ${r} ${r === 1 ? "rang" : "rangs"}`, spacing: (a, b) => `${a} cm d'écart, rangs à ${b} cm`,
     good: (l) => `Bon voisinage : ${l}.`, bad: (l) => `À éloigner de : ${l}.`, and: "et",
+    screen: "Plein écran", close: "Fermer", friends: "Bons voisins", enemies: "À éloigner de",
     planned: (d) => `dès ${d}`, grows: "pousse", ripe: "à récolter", bloom: "en fleur", over: "terminé",
     early: "début", half: "mi-", late: "fin",
   },
@@ -54,6 +59,7 @@ const TEXT = {
     wider: "Breiter", narrower: "Schmaler", longer: "Länger", shorter: "Kürzer", done: "Fertig",
     plants: (n, r) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"} in ${r} ${r === 1 ? "Reihe" : "Reihen"}`, spacing: (a, b) => `${a} cm Abstand, Reihen ${b} cm`,
     good: (l) => `Gute Nachbarn: ${l}.`, bad: (l) => `Besser nicht neben: ${l}.`, and: "und",
+    screen: "Vollbild", close: "Schließen", friends: "Gute Nachbarn", enemies: "Nicht neben",
     planned: (d) => `ab ${d}`, grows: "wächst", ripe: "ernten", bloom: "blüht", over: "vorbei",
     early: "Anfang", half: "Mitte", late: "Ende",
   },
@@ -286,6 +292,7 @@ function stateAt(life, look, plant, day, south) {
 
 // ---------- layout ----------
 
+const rim = (b) => (b?.location === "raised" ? RAISED : BOX); // how high the soil lies
 const inner = (b) => ({ x: EDGE, y: EDGE, w: Math.max(5, b.width - 2 * EDGE), h: Math.max(5, b.length - 2 * EDGE) });
 const crossing = (a, b) => a.life.forever || b.life.forever || (a.life.start < b.life.end && b.life.start < a.life.end);
 const touching = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -350,6 +357,12 @@ input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--
 #play { padding: 0 12px; line-height: 0; }
 .good { color: var(--gv-green); font-weight: 700; }
 .bad { color: var(--gv-bad); font-weight: 700; }
+.wait { margin: 0; padding: 8px 12px; border-radius: 12px; background: #fdeccd; color: #6d4506; }
+:host([dark]) .wait { background: #45391f; color: #f4cd85; }
+:host([fill]) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+:host([fill]) #stage { flex: 1; min-height: 160px; }
+:host([fill]) canvas { position: absolute; inset: 0; height: 100%; max-height: none; }
+:host([fill]) #info { height: 150px; overflow-y: auto; flex: none; }
 .chips small { font-weight: 400; color: var(--gv-soft); margin-inline-start: 6px; }
 `;
 
@@ -358,7 +371,7 @@ export class MoestuinGardenView extends HTMLElement {
     super();
     const root = this.attachShadow({ mode: "open" });
     root.innerHTML = `<style>${CSS}</style>
-      <div class="bar"><button id="back"></button><button id="undo"></button><div class="seg" role="group"><button id="v0"></button><button id="v1"></button></div></div>
+      <div class="bar"><button id="back"></button><button id="undo"></button><button id="screen"></button><div class="seg" role="group"><button id="v0"></button><button id="v1"></button></div></div>
       <div id="stage"><canvas role="img"></canvas></div>
       <div id="time"><div class="bar"><output></output><span class="chips"><button id="now"></button><button id="play"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"/></svg></button></span></div><input id="when" type="range" min="0" step="1"><div id="ticks" aria-hidden="true"></div></div>
       <div id="info" aria-live="polite"></div>`;
@@ -385,12 +398,13 @@ export class MoestuinGardenView extends HTMLElement {
 
   set looks(value) { this._looks = value; this._store.clear(); if (this._data) this.data = this._data; }
 
-  /** {language, dark, today, size, beds, plants, bed} */
+  /** {language, dark, today, size, beds, plants, bed, full}. With `full` (true or false) there is a full screen button. */
   set data(data) {
     this._data = data;
     if (this._drag?.on) return; // never pull a patch from under someone's finger
     this._lang = TEXT[data.language] ? data.language : "en";
     this.toggleAttribute("dark", Boolean(data.dark));
+    this.toggleAttribute("fill", Boolean(data.full));
     const today = dayOf(data.today);
     if (today !== this._today) {
       this._today = today;
@@ -437,7 +451,7 @@ export class MoestuinGardenView extends HTMLElement {
 
   // Width and length of what is drawn, in cm.
   _extent() { return [Math.max(this._size.width, ...this._beds.map((e) => e.x + e.width)), Math.max(this._size.length, ...this._beds.map((e) => e.y + e.length))]; }
-  _tall(e) { return e.location === "greenhouse" ? 195 : Math.max(40, ...e.patches.map((q) => q.k.h * 0.9 + BOX)); }
+  _tall(e) { return e.location === "greenhouse" ? 195 : Math.max(40, ...e.patches.map((q) => q.k.h * 0.9 + rim(e))); }
   // How far plants and glass stick out above the back of the garden at an angle (a = how flat the ground lies).
   _headroom(a) { return Math.max(0, ...this._beds.map((e) => this._tall(e) * 0.85 - e.y * a)); }
 
@@ -452,7 +466,8 @@ export class MoestuinGardenView extends HTMLElement {
     // As tall as the garden needs at this width, from above and at an angle.
     const wide = this._cv.clientWidth, [w, h] = this._extent();
     const need = Math.round(Math.max(280, (Math.max(h, h * 0.6 + this._headroom(0.6)) + 52) * Math.min(4.2, wide / (w + 52)) + 34));
-    if (wide && this._cv.style.height !== `${need}px`) this._cv.style.height = `${need}px`;
+    const height = this.hasAttribute("fill") ? "" : `${need}px`; // on a full screen it takes what there is
+    if (wide && this._cv.style.height !== height) this._cv.style.height = height;
     const r = this._cv.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -535,7 +550,7 @@ export class MoestuinGardenView extends HTMLElement {
   _drawBed(b) {
     const c = this._c, { x, y, width: w, length: h } = b, s = this._cam.s, ky = this._ky, tilt = this._tilt, on = b.id === this._bed, pot = b.location === "pot", glass = b.location === "greenhouse" || b.location === "cold_frame";
     if (this._X(x + w) < -80 || this._X(x) > this._W + 80 || this._Y(y + h) < -40 || this._Y(y) > this._H + 260 * s) return;
-    const z = pot ? Math.min(34, w * 0.6) : BOX, T = Math.min(EDGE, w / 8, h / 8), ink = Math.max(1, s * 0.55), box = (px, py, pw, ph, pz) => [[px, py, pz], [px + pw, py, pz], [px + pw, py + ph, pz], [px, py + ph, pz]];
+    const z = pot ? Math.min(34, w * 0.6) : rim(b), deep = z / BOX, T = Math.min(EDGE, w / 8, h / 8), ink = Math.max(1, s * 0.55), box = (px, py, pw, ph, pz) => [[px, py, pz], [px + pw, py, pz], [px + pw, py + ph, pz], [px, py + ph, pz]];
     const edge = this._drag?.bed === b.id && this._drag.bad ? "#c22f17" : b.warn ? "#d0603a" : INK, bold = edge === INK ? ink : Math.max(3, ink * 2);
     if (pot) {
       const cx = this._X(x + w / 2), rx = (w / 2) * s, cy = this._Y(y + h / 2, z), ry = (h / 2) * s * ky, by = this._Y(y + h / 2, 0);
@@ -544,11 +559,12 @@ export class MoestuinGardenView extends HTMLElement {
       c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); wash(c, "#d5835b", cx + rx, cy + ry, cx - rx, cy - ry, bold);
       c.save(); c.beginPath(); c.ellipse(cx, cy, rx * 0.84, ry * 0.84, 0, 0, 7); c.clip(); c.drawImage(this._soil(60, 60), cx - rx, cy - ry, rx * 2, ry * 2); c.restore();
     } else {
-      this._poly(box(x + 7, y + 7, w + 3, h + 3, 0), "#3a3a20", 0.2);
+      this._poly(box(x + 4 + 3 * deep, y + 4 + 3 * deep, w + 3, h + 3, 0), "#3a3a20", 0.2);
       if (glass) this._glass(b, 0);
       if (tilt > 0.02) {
         this._poly([[x, y + h, z], [x + w, y + h, z], [x + w, y + h, 0], [x, y + h, 0]], "#b98c5c", 1, edge, bold, 0.8); this._poly([[x, y + h, z / 2], [x + w, y + h, z / 2], [x + w, y + h, 0], [x, y + h, 0]], "#8d6238", 0.22, INK, ink * 0.6, 0.5);
         const step = Math.max(40, w / 30); for (let gx = x + step * 0.6; gx + 20 < x + w; gx += step) this._poly([[gx, y + h, z * 0.75], [gx + 20, y + h, z * 0.72]], null, 0, "#7a5531", ink * 0.6, 0.5);
+        for (let gz = BOX; gz < z - 5; gz += BOX) this._poly([[x, y + h, gz], [x + w, y + h, gz]], null, 0, INK, ink * 0.8, 0.6); // the planks of a raised bed
       }
       this._poly(box(x, y, w, h, z), "#cfa671", 1, edge, bold, 0.85); c.drawImage(this._soil(w, h), this._X(x + T), this._Y(y + T, z), (w - 2 * T) * s, (h - 2 * T) * s * ky); this._poly(box(x + T, y + T, w - 2 * T, h - 2 * T, z), null, 0, INK, ink * 0.8, 0.7);
       for (const [a, d] of [[0, 0], [w, 0], [w, h], [0, h]]) this._poly([[x + a, y + d, z], [x + a + (a ? -T : T), y + d + (d ? -T : T), z]], null, 0, INK, ink * 0.7, 0.6);
@@ -625,10 +641,10 @@ export class MoestuinGardenView extends HTMLElement {
     }
     const pot = b.location === "pot";
     for (const q of b.patches) {
-      if (!this._state(q)) continue; const wide = pot ? 400 : q.w * s, n = rows(q).n, sel = q.id === this._plant; let t = `${q.plant.name} · ${n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
-      if (c.measureText(t).width + 20 > wide) t = q.plant.name; while (t.length > 3 && c.measureText(t).width + 18 > wide) t = `${t.replace(/…$/, "").slice(0, -1)}…`;
-      this._tag(t, this._X(b.x + q.x + q.w / 2), this._Y(b.y + q.y + q.h, BOX) - 15, sel ? { bg: "#14432f", fg: "#ffffff" } : {});
-      if (sel && !pot) { c.fillStyle = "#ffc93c"; c.strokeStyle = "#2b2300"; c.lineWidth = 1.5; c.beginPath(); c.arc(this._X(b.x + q.x + q.w), this._Y(b.y + q.y + q.h, BOX), 9, 0, 7); c.fill(); c.stroke(); }
+      if (!this._state(q)) continue; const wide = pot ? 400 : q.w * s, n = rows(q).n, sel = q.id === this._plant; const cold = q.plant.start && q.plant.tip?.cold ? "❄️ " : ""; let t = `${cold}${q.plant.name} · ${n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
+      if (c.measureText(t).width + 20 > wide) t = cold + q.plant.name; while (t.length > 3 && c.measureText(t).width + 18 > wide) t = `${t.replace(/…$/, "").slice(0, -1)}…`;
+      this._tag(t, this._X(b.x + q.x + q.w / 2), this._Y(b.y + q.y + q.h, rim(b)) - 15, sel ? { bg: "#14432f", fg: "#ffffff" } : {});
+      if (sel && !pot) { c.fillStyle = "#ffc93c"; c.strokeStyle = "#2b2300"; c.lineWidth = 1.5; c.beginPath(); c.arc(this._X(b.x + q.x + q.w), this._Y(b.y + q.y + q.h, rim(b)), 9, 0, 7); c.fill(); c.stroke(); }
     }
   }
 
@@ -651,6 +667,9 @@ export class MoestuinGardenView extends HTMLElement {
   _doing(q) {
     const st = this._state(q), t = this._t;
     if (!st) return this._day < q.life.start ? t.planned(this._say(q.life.start)) : t.over;
+    if (["picked", "over"].includes(q.plant.state) && this._day >= this._today) return t.over;
+    // Herbs that stay for years have no harvest months: pick what you need.
+    if (q.plant.state === "pick") return t.grows;
     return st.ripe ? (q.k.m === "bloom" ? t.bloom : t.ripe) : t.grows;
   }
 
@@ -660,6 +679,7 @@ export class MoestuinGardenView extends HTMLElement {
     const $ = this._el, cv = this._cv, spot = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     $("#back").onclick = () => this._go(null);
     $("#undo").onclick = () => this._undo();
+    $("#screen").onclick = () => this._fire("garden-screen", { full: !this._data.full });
     $("#v0").onclick = () => { this._view = 0; this._ui(); };
     $("#v1").onclick = () => { this._view = 1; this._ui(); };
     $("#now").onclick = () => { this._stop(); this._setDay(this._today); };
@@ -682,9 +702,9 @@ export class MoestuinGardenView extends HTMLElement {
   _play() { if (this._day > this._to - 10) this._setDay(this._from); this._plant = null; this._timer = setInterval(() => { if (this._day >= this._to) return this._stop(); this._setDay(this._day + 7); }, 260); this._ui(); }
 
   _pick(sx, sy) {
-    const b = this._open(), [x, y] = this._back(sx, sy, BOX);
+    const b = this._open(), [x, y] = this._back(sx, sy, rim(b));
     if (b) {
-      const q = this._patch(); if (q && b.location !== "pot" && Math.hypot(this._X(b.x + q.x + q.w) - sx, this._Y(b.y + q.y + q.h, BOX) - sy) < 24) return { patch: q.id, size: true };
+      const q = this._patch(); if (q && b.location !== "pot" && Math.hypot(this._X(b.x + q.x + q.w) - sx, this._Y(b.y + q.y + q.h, rim(b)) - sy) < 24) return { patch: q.id, size: true };
       const inside = b.patches.filter((o) => this._state(o) && x >= b.x + o.x && x <= b.x + o.x + o.w && y >= b.y + o.y && y <= b.y + o.y + o.h); return inside.length ? { patch: (inside.find((o) => o === q) || inside[0]).id } : null;
     }
     const near = 10 / this._cam.s, e = [...this._beds].reverse().find((o) => x >= o.x - near && x <= o.x + o.width + near && y >= o.y - near - this._view * 25 && y <= o.y + o.length + near + 14); return e ? { bed: e.id } : null;
@@ -760,7 +780,7 @@ export class MoestuinGardenView extends HTMLElement {
   _ui() {
     if (!this._data || this._day === null) return;
     const $ = this._el, t = this._t, b = this._open(), q = this._patch(), set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
-    set("#back", t.all); set("#undo", t.undo); set("#v0", t.top); set("#v1", t.angle); set("#now", t.today); this._playing();
+    set("#back", t.all); set("#screen", this._data.full ? t.close : t.screen); $("#screen").hidden = this._data.full === undefined; set("#undo", t.undo); set("#v0", t.top); set("#v1", t.angle); set("#now", t.today); this._playing();
     $("#back").hidden = !b; $("#undo").hidden = !this._hist.length; $("#v0").setAttribute("aria-pressed", !this._view); $("#v1").setAttribute("aria-pressed", Boolean(this._view));
     $(".seg").setAttribute("aria-label", t.view); this._cv.setAttribute("aria-label", t.drawing); $("#now").disabled = this._day === this._today;
     const say = this._day === this._today ? t.today : this._say(this._day), full = `${say[0].toUpperCase()}${say.slice(1)}${yearOf(this._day) !== yearOf(this._today) ? ` ${yearOf(this._day)}` : ""}`;
@@ -778,12 +798,15 @@ export class MoestuinGardenView extends HTMLElement {
       const n = rows(q), near = b.patches.filter((o) => o !== q), good = near.filter((o) => this._tie(q, o) > 0).map((o) => o.plant.name), bad = near.filter((o) => this._tie(q, o) < 0).map((o) => o.plant.name), pot = b.location === "pot";
       kids.push(el("p", {}, el("b", { class: "name" }, q.plant.name), el("span", { class: "soft" }, ` ${this._doing(q)}`)), el("p", {}, `${t.plants(n.n, n.ny)}. ${t.spacing(Math.round(q.sp), Math.round(q.row))}.`));
       if (good.length) kids.push(el("p", { class: "good" }, t.good(this._names(good)))); if (bad.length) kids.push(el("p", { class: "bad" }, t.bad(this._names(bad))));
+      if (q.plant.tip) kids.push(el("p", { class: q.plant.tip.level === "wait" ? "wait" : "soft" }, `${q.plant.tip.cold ? "❄️ " : ""}${q.plant.tip.text}`));
+      if (q.plant.good?.length) kids.push(el("p", { class: "soft" }, el("b", { class: "good" }, `${t.friends}: `), q.plant.good.join(", ")));
+      if (q.plant.bad?.length) kids.push(el("p", { class: "soft" }, el("b", { class: "bad" }, `${t.enemies}: `), q.plant.bad.join(", ")));
       if (q.full) kids.push(el("p", { class: "bad" }, t.full)); kids.push(msg); if (!pot) kids.push(el("p", { class: "soft" }, t.hint));
       const size = (text, cols, lines, off) => el("button", { onclick: () => this._resize(cols, lines), disabled: off }, text);
       kids.push(el("div", { class: "chips" }, ...(pot ? [] : [size(t.wider, 1, 0), size(t.narrower, -1, 0, n.nx < 2), size(t.longer, 0, 1), size(t.shorter, 0, -1, n.ny < 2)]), el("button", { onclick: () => this._select(null) }, t.done)));
     } else {
       kids.push(msg, b.patches.length ? null : el("p", { class: "soft" }, t.empty));
-      kids.push(el("div", { class: "chips" }, ...b.patches.map((o) => el("button", { onclick: () => { if (!this._state(o)) { this._plant = o.id; this._setDay((o.life.start + o.life.ready) / 2); this._plant = o.id; } this._select(o.id); } }, o.plant.name, el("small", {}, this._doing(o))))));
+      kids.push(el("div", { class: "chips" }, ...b.patches.map((o) => el("button", { onclick: () => { if (!this._state(o)) { this._plant = o.id; this._setDay((o.life.start + o.life.ready) / 2); this._plant = o.id; } this._select(o.id); } }, o.plant.name, el("small", {}, o.plant.start && o.plant.tip ? `${o.plant.tip.cold ? "❄️ " : ""}${o.plant.tip.short}` : this._doing(o))))));
     }
     box.replaceChildren(...kids.filter(Boolean));
   }

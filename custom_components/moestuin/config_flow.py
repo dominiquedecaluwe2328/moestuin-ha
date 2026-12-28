@@ -8,11 +8,12 @@ import voluptuous as vol
 
 from homeassistant.config_entries import (
     ConfigEntry,
+    ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
     OptionsFlowWithReload,
 )
-from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
+from homeassistant.const import CONF_CODE, CONF_ELEVATION, CONF_EMAIL, CONF_LATITUDE, CONF_LONGITUDE
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
@@ -22,6 +23,9 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
     TimeSelector,
 )
 
@@ -39,28 +43,34 @@ from .const import (
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
+    CONF_PLUS,
     CONF_SHOP_LINKS,
     CONF_SHARE_PLANTS,
     CONF_SIDEBAR,
     CONF_WEATHER_ENTITY,
     NAME,
+    PLUS_URL,
     SHARE_URL,
     DEFAULT_LANGUAGE,
     DEFAULT_NOTIFY_TIME,
     DOMAIN,
     LANGUAGES,
+    AUTO_UNIT,
+    CONF_PLACE_NAME,
+    CONF_RAIN_UNIT,
+    CONF_TEMPERATURE_UNIT,
+    RAIN_UNITS,
+    TEMPERATURE_UNITS,
 )
+from .notifications import notify_services
+from .plans import Account, AccountError
 
-SKIP_NOTIFY = {"send_message", "notify"}
+ACCOUNT_ERRORS = {"too_many", "not_invited", "mail_unavailable", "wrong_code", "code_expired", "terms_required", "blocked"}
 
 
-def _notify_services(hass: HomeAssistant) -> list[str]:
-    """Return the notify actions that can send a message, like the phone app."""
-    return sorted(
-        f"notify.{name}"
-        for name in hass.services.async_services_for_domain("notify")
-        if name not in SKIP_NOTIFY
-    )
+def _account_error(err: AccountError) -> str:
+    """Return the translation key for what went wrong with the account."""
+    return err.code if err.code in ACCOUNT_ERRORS else "cannot_connect"
 
 
 def _language_selector() -> SelectSelector:
@@ -77,6 +87,16 @@ def _climate_selector() -> SelectSelector:
             options=[AUTO, *ZONES], translation_key=CONF_CLIMATE, mode=SelectSelectorMode.DROPDOWN
         )
     )
+
+
+def _unit_fields(current: dict[str, Any]) -> dict[Any, Any]:
+    """How temperatures and rain are shown."""
+    return {
+        vol.Required(key, default=current.get(key, AUTO_UNIT)): SelectSelector(
+            SelectSelectorConfig(options=options, translation_key=key, mode=SelectSelectorMode.DROPDOWN)
+        )
+        for key, options in ((CONF_TEMPERATURE_UNIT, TEMPERATURE_UNITS), (CONF_RAIN_UNIT, RAIN_UNITS))
+    }
 
 
 def _optional(key: str, current: dict[str, Any]) -> vol.Optional:
@@ -101,7 +121,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             EntitySelectorConfig(domain="ai_task")
         ),
     }
-    if notify := _notify_services(hass):
+    if notify := notify_services(hass):
         schema[_optional(CONF_NOTIFY_SERVICE, current)] = SelectSelector(
             SelectSelectorConfig(options=notify, mode=SelectSelectorMode.DROPDOWN)
         )
@@ -166,6 +186,7 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
                     },
                 ): LocationSelector(),
                 vol.Required(CONF_CLIMATE, default=AUTO): _climate_selector(),
+                **_unit_fields({}),
                 **_settings_schema(self.hass, {}),
             }
         )
@@ -173,23 +194,32 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class MoestuinOptionsFlow(OptionsFlowWithReload):
-    """Change language, weather, AI and notification settings."""
+    """Change language, weather, AI and notification settings, and link a Harvestino account."""
+
+    _settings: dict[str, Any]
+    _account: Account
+    _email: str
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Show the settings."""
-        if user_input is not None:
-            location = user_input.pop(CONF_LOCATION)
-            return self.async_create_entry(
-                data={
-                    **user_input,
-                    CONF_LATITUDE: location[CONF_LATITUDE],
-                    CONF_LONGITUDE: location[CONF_LONGITUDE],
-                }
-            )
+        account = await self._async_account()
         current = {**self.config_entry.data, **self.config_entry.options}
         latitude, longitude = garden_location(self.hass, self.config_entry)
+        if user_input is not None:
+            location = user_input.pop(CONF_LOCATION)
+            place = {CONF_LATITUDE: location[CONF_LATITUDE], CONF_LONGITUDE: location[CONF_LONGITUDE]}
+            if (place[CONF_LATITUDE], place[CONF_LONGITUDE]) == (latitude, longitude):
+                # Not moved: keep the name and height that came with it, see preferences.py.
+                place.update({key: current[key] for key in (CONF_PLACE_NAME, CONF_ELEVATION) if key in current})
+            link = user_input.pop(CONF_PLUS, account.linked)
+            self._settings = {**user_input, **place}
+            if link and not account.linked:
+                return await self.async_step_account()
+            if account.linked and not link:
+                await account.async_unlink()
+            return self.async_create_entry(data=self._settings)
         schema = vol.Schema(
             {
                 vol.Required(
@@ -199,7 +229,53 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                     CONF_LOCATION, default={CONF_LATITUDE: latitude, CONF_LONGITUDE: longitude}
                 ): LocationSelector(),
                 vol.Required(CONF_CLIMATE, default=current.get(CONF_CLIMATE, AUTO)): _climate_selector(),
+                **_unit_fields(current),
                 **_settings_schema(self.hass, current),
+                **({vol.Required(CONF_PLUS, default=account.linked): BooleanSelector()} if PLUS_URL else {}),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)
+
+    async def _async_account(self) -> Account:
+        """Return the account in use, so a change counts at once."""
+        if self.config_entry.state is ConfigEntryState.LOADED:
+            return self.config_entry.runtime_data.account
+        account = Account(self.hass)
+        await account.async_load()
+        return account
+
+    async def async_step_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask for the email address of the account and have a code sent."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            self._email = user_input[CONF_EMAIL].strip()
+            try:
+                await (await self._async_account()).async_request_code(self._email, self._settings[CONF_LANGUAGE])
+            except AccountError as err:
+                errors["base"] = _account_error(err)
+            else:
+                return await self.async_step_code()
+        return self.async_show_form(
+            step_id="account",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_EMAIL): TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL))}
+            ),
+            errors=errors,
+        )
+
+    async def async_step_code(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask for the code from the email and link the account."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            try:
+                await (await self._async_account()).async_link(self._email, user_input[CONF_CODE].strip())
+            except AccountError as err:
+                errors["base"] = _account_error(err)
+            else:
+                return self.async_create_entry(data=self._settings)
+        return self.async_show_form(
+            step_id="code",
+            data_schema=vol.Schema({vol.Required(CONF_CODE): TextSelector()}),
+            errors=errors,
+            description_placeholders={"email": self._email},
+        )

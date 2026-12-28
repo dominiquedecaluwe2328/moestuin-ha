@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 from .const import SUBTROPICAL, TEMPERATE, WARM, ZONES
 from .i18n import Translations, load_data, pick
 from .south import base_zone, is_southern, turn_month, turn_text
 
 TIPS_FILE = Path(__file__).parent / "data" / "tips.json"
+
+
+def _fits(tip: dict[str, Any], growing: Collection[str] | None) -> bool:
+    """Return whether a tip is about something in the garden, or about no crop in particular."""
+    return growing is None or "crops" not in tip or any(crop_id in growing for crop_id in tip["crops"])
 
 
 class Tips:
@@ -26,16 +33,22 @@ class Tips:
         raw = load_data(path, Translations.load(language) if language else None)
         return cls({int(m): tips for m, tips in raw["monthly"].items()}, raw["general"])
 
-    def for_month(self, month: int, language: str, zone: str = TEMPERATE) -> list[str]:
-        """Return this month's tips for a climate zone, followed by the general tips."""
+    def for_month(
+        self, month: int, language: str, zone: str = TEMPERATE, growing: Collection[str] | None = None
+    ) -> list[str]:
+        """Return this month's tips for a climate zone, followed by the general tips.
+
+        With the crops that are growing in the garden, tips about other crops are left out,
+        such as harvesting onions that are not there. None: every tip.
+        """
         tips = self._monthly.get(turn_month(month, zone), []) + self._general
         base = base_zone(zone)
         # The tips for warm climates also fit where summer is humid.
         base = WARM if base == SUBTROPICAL else base
-        texts = [pick(tip, language) for tip in tips if base in tip.get("zones", ZONES)]
+        texts = [pick(tip, language) for tip in tips if base in tip.get("zones", ZONES) and _fits(tip, growing)]
         return [turn_text(text, language) for text in texts] if is_southern(zone) else texts
 
-    def of_the_day(self, day: date, language: str, zone: str = TEMPERATE) -> str:
+    def of_the_day(self, day: date, language: str, zone: str = TEMPERATE, growing: Collection[str] | None = None) -> str:
         """Return one tip that changes every day."""
-        tips = self.for_month(day.month, language, zone)
+        tips = self.for_month(day.month, language, zone, growing)
         return tips[day.toordinal() % len(tips)]

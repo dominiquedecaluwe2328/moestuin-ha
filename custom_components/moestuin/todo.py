@@ -57,7 +57,7 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
             summary=plant.name,
             status=TodoItemStatus.COMPLETED if plant.harvested else TodoItemStatus.NEEDS_ACTION,
             due=date.fromisoformat(plant.planted_on) if plant.planted_on else None,
-            description=plant.describe(self.data.language, self.data.garden.location_of(plant)),
+            description=plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units),
         )
 
     @property
@@ -76,18 +76,20 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
         plant = self.data.garden.get(item.uid or "")
         if plant is None:
             return
-        if item.summary:
-            plant.name = item.summary
         if item.status is not None:
             harvested = item.status == TodoItemStatus.COMPLETED
+            if plant.harvested and not harvested:
+                self.data.account.check_room(self.data.garden, self.data.language)
             if harvested and not plant.harvested:
                 async with async_acting_as(self.hass, self._context):
                     plant.add_log(ACTION_HARVEST, dt_util.now().date())
             plant.harvested = harvested
+        if item.summary:
+            plant.name = item.summary
         plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
         # The description is generated; keep only what the user typed below it.
-        if item.description is not None and item.description != plant.describe(self.data.language, self.data.garden.location_of(plant)):
-            generated = plant.describe(self.data.language, self.data.garden.location_of(plant))
+        if item.description is not None and item.description != plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units):
+            generated = plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units)
             notes = item.description
             if plant.notes and generated.endswith(plant.notes):
                 generated = generated[: -len(plant.notes)].rstrip()

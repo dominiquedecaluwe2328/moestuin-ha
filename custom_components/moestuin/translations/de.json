@@ -11,6 +11,8 @@
           "language": "Sprache",
           "location": "Standort des Gartens",
           "climate": "Klima",
+          "temperature_unit": "Temperatur in",
+          "rain_unit": "Regen in",
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
@@ -29,6 +31,7 @@
           "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
           "location": "Standardmäßig dein Zuhause in Home Assistant.",
           "climate": "Bestimmt, wann du säen, pflanzen und ernten kannst. Automatisch richtet sich nach Standort und Höhe deines Gartens.",
+          "temperature_unit": "Automatisch übernimmt die Einstellung von Home Assistant.",
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
@@ -49,6 +52,8 @@
           "language": "Sprache",
           "location": "Standort des Gartens",
           "climate": "Klima",
+          "temperature_unit": "Temperatur in",
+          "rain_unit": "Regen in",
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
@@ -62,12 +67,14 @@
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Harvestino in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen",
-          "share_new_plants": "Neue Pflanzen für die Liste teilen"
+          "share_new_plants": "Neue Pflanzen für die Liste teilen",
+          "plus_account": "Harvestino Plus: mein Konto verknüpfen"
         },
         "data_description": {
           "language": "Sprache für Pflanzennamen, Tipps und Benachrichtigungen.",
           "location": "Bestimmt dein Klima und den Wetterrückblick.",
           "climate": "Bestimmt, wann du säen, pflanzen und ernten kannst. Automatisch richtet sich nach Standort und Höhe deines Gartens.",
+          "temperature_unit": "Automatisch übernimmt die Einstellung von Home Assistant.",
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
@@ -76,9 +83,34 @@
           "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Harvestino, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
           "notify_time": "Gilt auch für die Wochenendübersicht am Samstag. Wähle eine Uhrzeit am Morgen.",
-          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Harvestino am nächsten Morgen, ob es Schäden gibt."
+          "notify_checkups": "Am Samstag Fragen zu Keimen, Anwachsen und Wachstum. Nach viel Regen, Sturm, Hagel, großer Hitze oder Frost fragt Harvestino am nächsten Morgen, ob es Schäden gibt.",
+          "plus_account": "Ohne Konto nutzt du die kostenlose Version: 10 Pflanzen und alle Grundfunktionen. Schalte dies aus, um das Konto zu trennen; dein Garten bleibt, wie er ist."
+        }
+      },
+      "account": {
+        "title": "Dein Harvestino-Konto",
+        "description": "Gib die E-Mail-Adresse deines Harvestino-Kontos ein. Du bekommst einen Code per E-Mail.",
+        "data": {
+          "email": "E-Mail-Adresse"
+        }
+      },
+      "code": {
+        "title": "Code eingeben",
+        "description": "Gib den Code ein, der an {email} geschickt wurde.",
+        "data": {
+          "code": "Code"
         }
       }
+    },
+    "error": {
+      "too_many": "Zu viele Versuche. Warte kurz und versuche es noch einmal.",
+      "not_invited": "Diese E-Mail-Adresse kann hier noch kein Konto nutzen.",
+      "mail_unavailable": "Der Code konnte nicht gesendet werden. Versuche es später noch einmal.",
+      "wrong_code": "Dieser Code stimmt nicht.",
+      "code_expired": "Dieser Code ist nicht mehr gültig. Fang noch einmal an, um einen neuen zu bekommen.",
+      "cannot_connect": "Harvestino ist gerade nicht erreichbar. Versuche es später noch einmal.",
+      "terms_required": "Zu dieser E-Mail-Adresse gibt es noch kein Konto. Lege zuerst eines auf der Website von Harvestino an.",
+      "blocked": "Dieses Konto ist gesperrt. Bitte wende dich an Harvestino."
     }
   },
   "selector": {
@@ -106,6 +138,20 @@
         "warm_south": "Südhalbkugel, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs; Kapstadt, Gqeberha)",
         "subtropical_south": "Südhalbkugel, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales; Durban, Lowveld)",
         "tropical_south": "Südhalbkugel, tropisch (Darwin, Cairns, Broome)"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automatisch, wie Home Assistant",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automatisch, wie Home Assistant",
+        "mm": "Millimeter (mm)",
+        "inch": "Zoll"
       }
     },
     "crop": {
@@ -256,6 +302,7 @@
     "bed_location": {
       "options": {
         "open": "Freiland",
+        "raised": "Hochbeet",
         "greenhouse": "Gewächshaus",
         "cold_frame": "Frühbeet",
         "pot": "Topf"
@@ -280,7 +327,7 @@
         "sand": "Sand",
         "clay": "Ton",
         "loam": "Lehm",
-        "peat": "Torf",
+        "peat": "Moorboden",
         "unknown": "Weiß ich nicht"
       }
     },
@@ -360,6 +407,7 @@
         "sprouted": "Keimt es?",
         "settled": "Ist es angewachsen?",
         "growing": "Wie wächst es?",
+        "standing": "Steht es noch im Garten?",
         "recovered": "Hat es sich erholt?",
         "weather": "Wetterschaden"
       }
@@ -370,6 +418,15 @@
         "partly": "Mäßig",
         "bad": "Schlecht",
         "later": "Später fragen"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Sand",
+        "loam": "Lehm",
+        "clay": "Ton",
+        "peat": "Moorboden",
+        "potting": "Pflanzerde"
       }
     }
   },
@@ -587,7 +644,11 @@
         },
         "location": {
           "name": "Standort",
-          "description": "Freiland, Gewächshaus, Frühbeet oder Topf. Passt Kalender, Gießen und Frostwarnungen an."
+          "description": "Freiland, Hochbeet, Gewächshaus, Frühbeet oder Topf. Passt Kalender, Gießen und Frostwarnungen an."
+        },
+        "soil": {
+          "name": "Bodenart",
+          "description": "Nur wenn der Boden hier anders ist als im Rest des Gartens."
         },
         "x": {
           "name": "Von links",
@@ -962,6 +1023,16 @@
         "photo": {
           "name": "Foto",
           "description": "Ein Foto aus der Medienbibliothek von Home Assistant."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Bodenart des Gartens festlegen",
+      "description": "Passt das Gießen und Düngen an und zeigt, welche Kulturen hier gut wachsen.",
+      "fields": {
+        "soil": {
+          "name": "Bodenart",
+          "description": "Sand, Lehm, Ton, Moorboden oder unbekannt."
         }
       }
     }

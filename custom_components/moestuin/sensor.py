@@ -12,11 +12,12 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
+from .const import ACTION_HARVEST, ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .locations import COVERED, early_crops, own_early_plants, place_months
+from .soils import crop_soils, ground_facts
 from .microgreens_sensor import MicrogreensSensor
 from .planning import bed_suggestions
 from .checkups import open_count
@@ -77,6 +78,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "id": crop.id,
                         "name": crop.name(language),
                         "months": {action: list(crop.months(action)) for action in ACTIONS},
+                        "min_temp_c": crop.min_temp_c,
                         # The calendar under glass, for beds in a greenhouse or cold frame.
                         "place_months": {
                             location: place_months(
@@ -88,6 +90,7 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
                         "family": crop.family,
                         "friends": self.data.crops.friends(crop.id),
                         "enemies": self.data.crops.enemies(crop.id),
+                        "soils": crop_soils(crop, language),
                     }
                     for crop in self.data.crops.crops
                 ),
@@ -141,15 +144,24 @@ class ThisMonthSensor(MoestuinEntity, SensorEntity):
         in_garden = (plant.crop_id for plant in self.data.garden.growing)
         return self.data.crops.for_month(dt_util.now().month, in_garden)[self._action]
 
+    def _ripe(self) -> list[str]:
+        """Return the user's own plants that can be harvested now."""
+        garden, today = self.data.garden, dt_util.now().date()
+        return sorted({p.name for p in garden.growing if p.ready_to_harvest(today, garden.location_of(p))})
+
     @property
     def native_value(self) -> int:
-        """Return how many crops fit this month."""
-        return len(self._crops())
+        """Return how many crops fit this month, and for the harvest how many plants are ripe."""
+        return len(self._ripe() if self._action == ACTION_HARVEST else self._crops())
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """List the crops by name, and mark the ones in the user's garden."""
         language = self.data.language
+        if self._action == ACTION_HARVEST:
+            ripe = self._ripe()
+            month = MONTHS[language][dt_util.now().month - 1]
+            return {"month": month, "crops": ripe, "in_my_garden": ripe, "under_glass": {}, "my_plants_under_glass": []}
         in_garden = {plant.crop_id for plant in self.data.garden.growing}
         crops = self._crops()
         return {
@@ -211,6 +223,9 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                     **plant.as_attributes(language, garden.location_of(plant)),
                     "shop_url": self.data.shop_url(plant.name),
                     "rotation_warning": rotation(plant),
+                    **ground_facts(
+                        self.data.crops.get(plant.crop_id) if plant.crop_id else None, plant.ground, language
+                    ),
                 }
                 for plant in garden.plants
             ],
@@ -222,6 +237,9 @@ class GardenSensor(MoestuinEntity, SensorEntity):
                 }
                 for bed in garden.beds
             ],
+            # How the screens show everything, see moestuin-card.js.
+            "preferences": {"language": language, **self.data.units.as_dict()},
+            "soil": garden.soil,
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "reviews": garden.reviews(),
             "open_checkups": open_count(self.data, today),
@@ -283,7 +301,8 @@ class TipSensor(MoestuinEntity, SensorEntity):
         super().__init__(entry, "tip")
 
     async def async_added_to_hass(self) -> None:
-        """Pick a new tip just after midnight."""
+        """Pick a new tip just after midnight, and when the garden changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
         self.async_on_remove(
             async_track_time_change(self.hass, self._midnight, hour=0, minute=0, second=5)
         )
@@ -295,12 +314,19 @@ class TipSensor(MoestuinEntity, SensorEntity):
     @property
     def native_value(self) -> str:
         """Return today's tip."""
-        return self.data.tips.of_the_day(dt_util.now().date(), self.data.language, self.data.crops.zone)
+        return self.data.tips.of_the_day(
+            dt_util.now().date(), self.data.language, self.data.crops.zone, self.data.garden.standing_crops(dt_util.now().date())
+        )
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return all tips for this month."""
-        return {"tips": self.data.tips.for_month(dt_util.now().month, self.data.language, self.data.crops.zone)}
+        return {
+            "tips": self.data.tips.for_month(
+                dt_util.now().month, self.data.language, self.data.crops.zone,
+                self.data.garden.standing_crops(dt_util.now().date()),
+            )
+        }
 
 
 class SeedStockSensor(MoestuinEntity, SensorEntity):

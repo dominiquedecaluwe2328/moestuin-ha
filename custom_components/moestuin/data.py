@@ -29,9 +29,11 @@ from .history import WeatherHistory
 from .jobs import Jobs
 from .microgreens import Trays
 from .pests import Pests
+from .plans import PHOTOS, Account
 from .share import async_share_plant
 from .shop import Shop
 from .tips import Tips
+from .units import Units, garden_units
 from .year_plan import YearPlans
 
 _LOGGER = logging.getLogger(__name__)
@@ -52,6 +54,7 @@ class MoestuinData:
     trays: Trays
     jobs: Jobs
     history: WeatherHistory
+    account: Account
 
     def option(self, key: str, default: object = None) -> object:
         """Return an option, falling back to the setup data."""
@@ -61,6 +64,11 @@ class MoestuinData:
     def language(self) -> str:
         """Return the configured language."""
         return str(self.option(CONF_LANGUAGE, DEFAULT_LANGUAGE))
+
+    @property
+    def units(self) -> Units:
+        """Return the units to show temperatures and rain in."""
+        return garden_units(self.weather.hass, self.entry)
 
     def shop_url(self, crop_name: str) -> str | None:
         """Return a 'buy seeds' link, unless the user turned shop links off."""
@@ -82,6 +90,7 @@ class MoestuinData:
         name = name.strip()
         if not name:
             raise HomeAssistantError("A plant needs a name")
+        self.account.check_room(self.garden, language)
         if (variety := self.crops.find_variety(name)) and (crop := self.crops.get(variety.crop_id)):
             plant = GardenPlant.from_crop(crop, language, variety)
             title = wikipedia_title(crop.name(language))
@@ -155,6 +164,8 @@ class MoestuinData:
         job: str | None = None,
     ) -> tuple[GardenPlant, dict[str, object]]:
         """Record an action in the planting diary. Unknown plants are added first."""
+        if photo:
+            self.account.require(PHOTOS, self.language)
         plant = self.garden.find(plant_ref)
         if plant is None:
             plant = await self.async_add_plant(hass, plant_ref, bed=bed)

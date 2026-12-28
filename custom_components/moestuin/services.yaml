@@ -245,9 +245,21 @@ save_bed:
           translation_key: bed_location
           options:
             - open
+            - raised
             - greenhouse
             - cold_frame
             - pot
+    soil:
+      required: false
+      selector:
+        select:
+          translation_key: bed_soil
+          options:
+            - sand
+            - loam
+            - clay
+            - peat
+            - potting
     x:
       required: false
       selector:
@@ -422,6 +434,20 @@ delete_seed:
       required: true
       selector:
         text:
+set_soil:
+  fields:
+    soil:
+      required: true
+      selector:
+        select:
+          translation_key: wizard_soil
+          options:
+            - sand
+            - loam
+            - clay
+            - peat
+            - unknown
+
 set_plan:
   fields:
     width:
@@ -701,6 +727,7 @@ answer_checkup:
             - settled
             - growing
             - recovered
+            - standing
             - weather
     answer:
       required: true

@@ -3,10 +3,17 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.52.0";
+const PANEL_VERSION = "0.63.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
-const FULL_VIEWS = ["activities", "examples", "microgreens", "guide", "weather"];
+const FULL_VIEWS = ["plan", "activities", "examples", "microgreens", "guide", "weather"];
+
+const NAMES = {
+  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", examples: "Voorbeeldtuinen", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", preferences: "Voorkeuren", close: "Sluiten" },
+  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", examples: "Example gardens", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", preferences: "Preferences", close: "Close" },
+  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", examples: "Potagers modèles", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", preferences: "Préférences", close: "Fermer" },
+  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", examples: "Beispielgärten", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", preferences: "Einstellungen", close: "Schließen" },
+};
 
 const loadCard = () =>
   customElements.get("moestuin-card")
@@ -28,6 +35,18 @@ class MoestuinPanel extends HTMLElement {
     this._layout = null;
   }
 
+  // The choices of the user, from the garden sensor; kept while that is away for a moment.
+  get _language() {
+    const garden = Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden");
+    const chosen = this._hass.states?.[garden?.entity_id]?.attributes.preferences?.language;
+    if (chosen) this._lastLanguage = chosen;
+    return (this._lastLanguage || this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
+  }
+
+  get _words() {
+    return NAMES[this._language] || NAMES.en;
+  }
+
   set hass(hass) {
     this._hass = hass;
     this._update();
@@ -45,12 +64,20 @@ class MoestuinPanel extends HTMLElement {
 
   connectedCallback() {
     Promise.all([loadCard(), loadWizard()]).then(() => this._update());
+    // From the weather history: change the location.
+    this._onPreferences = (ev) => {
+      ev.preventDefault();
+      this._showPreferences(true);
+      this.scrollTop = 0;
+    };
+    this.addEventListener("moestuin-open-preferences", this._onPreferences);
     this._onResize = () => this._update();
     window.addEventListener("resize", this._onResize);
   }
 
   disconnectedCallback() {
     window.removeEventListener("resize", this._onResize);
+    this.removeEventListener("moestuin-open-preferences", this._onPreferences);
   }
 
   _update() {
@@ -60,6 +87,12 @@ class MoestuinPanel extends HTMLElement {
     if (layout !== this._layout) {
       this._layout = layout;
       this._build(wide);
+      this._shownLanguage = this._language;
+    } else if (this._shownLanguage !== this._language) {
+      // Only the names: building again would throw away what someone is doing.
+      this._shownLanguage = this._language;
+      this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => (b.textContent = this._words[b.dataset.view]));
+      this._updateGear();
     }
     for (const card of this._cards) card.hass = this._hass;
     this._updateWizard();
@@ -89,25 +122,19 @@ class MoestuinPanel extends HTMLElement {
     const show = this._wizard.visible(this._hass.states[id]);
     const slot = this.shadowRoot.getElementById("wizard");
     if (show) {
+      this._wizard.language = this._language;
       this._wizard.hass = this._hass;
       if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
     }
-    // The activities, example gardens, microgreens, encyclopedia and weather history also work while the garden is still empty.
-    const full = this._layout === "wide" && FULL_VIEWS.includes(this._view);
+    // The planner, activities, example gardens, microgreens, encyclopedia and weather history also work while the garden is still empty.
+    const full = this._view === "preferences" || (this._layout === "wide" && FULL_VIEWS.includes(this._view));
     slot.hidden = !show || full;
     this.shadowRoot.querySelector(".grid").hidden = show || full;
   }
 
   _build(wide) {
     const title = this._panel?.title || "Harvestino";
-    const lang = (this._hass.locale?.language || this._hass.language || "nl").slice(0, 2);
-    const names = {
-      nl: { garden: "Mijn tuin", activities: "Activiteiten", examples: "Voorbeeldtuinen", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie" },
-      en: { garden: "My garden", activities: "Activities", examples: "Example gardens", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history" },
-      fr: { garden: "Mon potager", activities: "Activités", examples: "Potagers modèles", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo" },
-      de: { garden: "Mein Garten", activities: "Aktivitäten", examples: "Beispielgärten", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick" },
-    };
-    const words = names[lang] || names.en;
+    const words = this._words;
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; height: 100%; background: #f3eedf; overflow-y: auto; }
@@ -117,14 +144,20 @@ class MoestuinPanel extends HTMLElement {
           padding: 0 12px; background: linear-gradient(90deg, #2f6f38, #3f8f4a); color: #fff; font-size: 20px; font-weight: 500;
           position: sticky; top: 0; z-index: 2;
         }
-        .views { margin-left: 24px; display: flex; gap: 6px; }
+        .views { margin-left: 24px; display: flex; gap: 6px; min-width: 0; overflow-x: auto; }
         .views button {
-          font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,0.16); border: none;
+          font: inherit; font-size: 15px; white-space: nowrap; color: #fff; background: rgba(255,255,255,0.16); border: none;
           border-radius: 999px; padding: 7px 16px; cursor: pointer;
         }
         .views button[aria-selected="true"] { background: #fff; color: #2f6f38; font-weight: 700; }
         .content { padding: 16px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
         .grid { display: grid; gap: 16px; }
+        #gear {
+          margin-left: auto; width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+          color: #fff; background: none; border: none; border-radius: 50%; cursor: pointer;
+        }
+        #gear:hover { background: rgba(255,255,255,0.16); }
+        #gear:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
         [hidden] { display: none !important; }
         #wizard { padding: 8px 0 24px; }
         .grid.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
@@ -133,16 +166,18 @@ class MoestuinPanel extends HTMLElement {
       <div class="toolbar"><ha-menu-button></ha-menu-button><span>${title}</span>
         ${wide ? `<div class="views" role="tablist">
           <button role="tab" data-view="garden">${words.garden}</button>
+          <button role="tab" data-view="plan">${words.plan}</button>
           <button role="tab" data-view="activities">${words.activities}</button>
           <button role="tab" data-view="examples">${words.examples}</button>
           <button role="tab" data-view="microgreens">${words.microgreens}</button>
           <button role="tab" data-view="guide">${words.guide}</button>
           <button role="tab" data-view="weather">${words.weather}</button>
         </div>` : ""}
+        <button id="gear"><ha-icon></ha-icon></button>
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
-      </div>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}</div>`;
+      </div>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div></div>`;
     const make = (config) => {
       const card = document.createElement("moestuin-card");
       card.setConfig(config);
@@ -157,14 +192,51 @@ class MoestuinPanel extends HTMLElement {
           [left, make({ tabs: ["agenda"] })],
           [left, make({ tabs: ["seeds"] })],
           [right, make({ tabs: ["garden"], wizard: false })],
-          [right, make({ tabs: ["plan"] })],
           [right, make({ tabs: ["yearplan"] })],
           [right, make({ tabs: ["health"] })],
           [right, make({ tabs: ["calendar"] })],
         ].map(([col, card]) => (col.appendChild(card), card))
-      : [left.appendChild(make({ wizard: false }))];
+      : [left.appendChild(make({ wizard: false, preferences: false }))];
     if (wide) this._wireViews(make);
+    this._wirePreferences(make);
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
+  }
+
+  // The gear opens the preferences on every screen, and closes them again.
+  _wirePreferences(make) {
+    const page = this.shadowRoot.getElementById("preferences");
+    this._showPreferences = (open) => {
+      if (open && this._view !== "preferences") this._before = this._view;
+      this._view = open ? "preferences" : this._before === "preferences" ? undefined : this._before;
+      if (open && !page.firstChild) {
+        const card = make({ tabs: ["preferences"], wizard: false });
+        page.appendChild(card);
+        this._cards.push(card);
+        card.hass = this._hass;
+      }
+      page.hidden = !open;
+      this._updateGear();
+      this._updateWizard();
+    };
+    this.shadowRoot.getElementById("gear").addEventListener("click", () => {
+      const open = this._view !== "preferences";
+      this._showPreferences(open);
+      if (!open && this._layout === "wide") this._showView(this._view || "garden");
+      this.scrollTop = 0;
+    });
+    if (this._view === "preferences") this._showPreferences(true);
+    else this._updateGear();
+  }
+
+  _updateGear() {
+    const open = this._view === "preferences";
+    const gear = this.shadowRoot.getElementById("gear");
+    const label = open ? this._words.close : this._words.preferences;
+    gear.title = label;
+    gear.setAttribute("aria-label", label);
+    gear.querySelector("ha-icon").setAttribute("icon", open ? "mdi:close" : "mdi:cog");
+    if (open) for (const id of FULL_VIEWS) this.shadowRoot.getElementById(id)?.toggleAttribute("hidden", true);
+    if (open) this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-selected", "false"));
   }
 
   // A plant that was tapped in one of the cards opens on the encyclopedia page.
@@ -182,6 +254,7 @@ class MoestuinPanel extends HTMLElement {
     const buttons = [...this.shadowRoot.querySelectorAll("[data-view]")];
     const show = (view) => {
       this._view = view;
+      this.shadowRoot.getElementById("preferences").hidden = true;
       this._back = null;
       const page = FULL_VIEWS.includes(view) && this.shadowRoot.getElementById(view);
       if (page && !page.firstChild) {
@@ -196,11 +269,12 @@ class MoestuinPanel extends HTMLElement {
     buttons.forEach((b) =>
       b.addEventListener("click", () => {
         show(b.dataset.view);
+        this._updateGear();
         this._updateWizard();
       })
     );
     this.shadowRoot.getElementById("examples").addEventListener("moestuin-examples-finished", () => {
-      show("garden");
+      show("plan"); // the new beds are in the drawing
       this._updateWizard();
     });
     const content = this.shadowRoot.querySelector(".content");
@@ -212,7 +286,8 @@ class MoestuinPanel extends HTMLElement {
       this._updateWizard();
       back.card.focusPlant(back.id);
     });
-    show(this._view || "garden");
+    this._showView = show;
+    show(this._view === "preferences" ? this._before || "garden" : this._view || "garden");
   }
 }
 

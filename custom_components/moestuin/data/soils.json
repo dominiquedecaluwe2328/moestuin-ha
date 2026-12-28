@@ -1,0 +1,964 @@
+{
+ "soils": {
+  "sand": {
+   "name": {
+    "nl": "Zand",
+    "en": "Sand",
+    "fr": "Sable",
+    "de": "Sand"
+   },
+   "look": {
+    "nl": "Los en korrelig. Een vochtig handje valt meteen uit elkaar.",
+    "en": "Loose and gritty. A moist handful falls apart at once.",
+    "fr": "Léger et granuleux. Une poignée humide s'effrite tout de suite.",
+    "de": "Locker und körnig. Eine feuchte Handvoll zerfällt sofort."
+   },
+   "water": {
+    "nl": "Water zakt snel weg. Geef vaker water, met kleinere beetjes.",
+    "en": "Water drains away fast. Water more often, a little at a time.",
+    "fr": "L'eau s'écoule vite. Arrosez plus souvent, par petites quantités.",
+    "de": "Wasser versickert schnell. Gieße öfter, aber in kleinen Mengen."
+   },
+   "feeding": {
+    "nl": "Voeding spoelt snel uit. Geef vaker mest, met kleinere giften.",
+    "en": "Nutrients wash out quickly. Feed more often, in smaller amounts.",
+    "fr": "Les nutriments sont vite lessivés. Fertilisez plus souvent, à petites doses.",
+    "de": "Nährstoffe werden schnell ausgewaschen. Dünge öfter, aber mit kleineren Gaben."
+   },
+   "improve": {
+    "nl": "Werk elk voorjaar compost door de bovenste laag en houd de grond bedekt met mulch.",
+    "en": "Work compost into the top layer every spring and keep the soil covered with mulch.",
+    "fr": "Incorporez du compost en surface chaque printemps et gardez le sol paillé.",
+    "de": "Arbeite jedes Frühjahr Kompost in die obere Schicht ein und halte den Boden mit Mulch bedeckt."
+   }
+  },
+  "loam": {
+   "name": {
+    "nl": "Leem",
+    "en": "Loam",
+    "fr": "Limon",
+    "de": "Lehm"
+   },
+   "look": {
+    "nl": "Zacht en kruimelig. Je kunt er een balletje van maken dat makkelijk breekt.",
+    "en": "Soft and crumbly. You can roll it into a ball that breaks easily.",
+    "fr": "Doux et friable. On peut en faire une boule qui se casse facilement.",
+    "de": "Weich und krümelig. Du kannst eine Kugel formen, die leicht zerbricht."
+   },
+   "water": {
+    "nl": "Houdt water goed vast en laat genoeg door. Het gewone waterschema past hier.",
+    "en": "Holds water well and still drains. The normal watering schedule fits.",
+    "fr": "Retient bien l'eau tout en la laissant passer. Le rythme d'arrosage normal convient.",
+    "de": "Hält Wasser gut und lässt genug durch. Der normale Gießrhythmus passt."
+   },
+   "feeding": {
+    "nl": "Van nature vruchtbaar. Het gewone bemestingsschema past hier.",
+    "en": "Naturally fertile. The normal feeding schedule fits.",
+    "fr": "Naturellement fertile. Le rythme de fertilisation normal convient.",
+    "de": "Von Natur aus fruchtbar. Der normale Düngerhythmus passt."
+   },
+   "improve": {
+    "nl": "Een laagje compost per jaar is genoeg. Loop er niet op als de grond nat is.",
+    "en": "One layer of compost a year is enough. Keep off it when it is wet.",
+    "fr": "Une couche de compost par an suffit. Ne marchez pas dessus quand il est mouillé.",
+    "de": "Eine Schicht Kompost im Jahr genügt. Betritt ihn nicht, wenn er nass ist."
+   }
+  },
+  "clay": {
+   "name": {
+    "nl": "Klei",
+    "en": "Clay",
+    "fr": "Argile",
+    "de": "Ton"
+   },
+   "look": {
+    "nl": "Zwaar en plakkerig. Je kunt er een lange, gladde rol van maken.",
+    "en": "Heavy and sticky. You can roll it into a long, smooth sausage.",
+    "fr": "Lourd et collant. On peut en faire un long boudin lisse.",
+    "de": "Schwer und klebrig. Du kannst eine lange, glatte Rolle formen."
+   },
+   "water": {
+    "nl": "Houdt lang water vast. Geef minder vaak water, maar dan wel ruim en langzaam.",
+    "en": "Holds water for a long time. Water less often, but slowly and well.",
+    "fr": "Retient l'eau longtemps. Arrosez moins souvent, mais lentement et généreusement.",
+    "de": "Hält Wasser lange. Gieße seltener, dafür langsam und reichlich."
+   },
+   "feeding": {
+    "nl": "Houdt voeding goed vast. Er is minder vaak mest nodig.",
+    "en": "Holds on to nutrients. It needs feeding less often.",
+    "fr": "Retient bien les nutriments. Il faut fertiliser moins souvent.",
+    "de": "Hält Nährstoffe gut fest. Du musst seltener düngen."
+   },
+   "improve": {
+    "nl": "Leg elk najaar compost op de grond. Spit of betreed natte klei niet.",
+    "en": "Spread compost on top every autumn. Do not dig or walk on wet clay.",
+    "fr": "Étalez du compost chaque automne. Ne bêchez pas et ne marchez pas sur l'argile mouillée.",
+    "de": "Verteile jeden Herbst Kompost auf dem Boden. Nassen Ton nicht umgraben oder betreten."
+   }
+  },
+  "peat": {
+   "name": {
+    "nl": "Veen",
+    "en": "Peat",
+    "fr": "Tourbe",
+    "de": "Moorboden"
+   },
+   "look": {
+    "nl": "Donker, licht en sponzig. Knijp je erin, dan komt er vaak water uit.",
+    "en": "Dark, light and spongy. Squeeze it and water often comes out.",
+    "fr": "Sombre, léger et spongieux. Si on le presse, il en sort souvent de l'eau.",
+    "de": "Dunkel, leicht und schwammig. Beim Zusammendrücken tritt oft Wasser aus."
+   },
+   "water": {
+    "nl": "Houdt veel water vast. Geef minder vaak water, maar laat veen nooit helemaal uitdrogen.",
+    "en": "Holds a lot of water. Water less often, but never let peat dry out completely.",
+    "fr": "Retient beaucoup d'eau. Arrosez moins souvent, mais ne laissez jamais la tourbe sécher complètement.",
+    "de": "Hält viel Wasser. Gieße seltener, aber lass Moorboden nie ganz austrocknen."
+   },
+   "feeding": {
+    "nl": "Geeft zelf stikstof af, maar bevat vaak weinig kalium. Geef minder vaak mest en kies er een met kalium.",
+    "en": "Releases nitrogen by itself, but is often low in potassium. Feed less often and choose a feed with potassium.",
+    "fr": "Libère de l'azote, mais contient souvent peu de potassium. Fertilisez moins souvent, avec un engrais contenant du potassium.",
+    "de": "Gibt selbst Stickstoff ab, enthält aber oft wenig Kalium. Dünge seltener und wähle einen Dünger mit Kalium."
+   },
+   "improve": {
+    "nl": "Veen is vaak zuur. Meet de zuurgraad en strooi alleen kalk als dat nodig is, liefst in het najaar.",
+    "en": "Peat is often acidic. Test the pH and only add lime if needed, preferably in autumn.",
+    "fr": "La tourbe est souvent acide. Mesurez le pH et ne chaulez que si nécessaire, de préférence en automne.",
+    "de": "Moorboden ist oft sauer. Miss den pH-Wert und kalke nur bei Bedarf, am besten im Herbst."
+   }
+  }
+ },
+ "help": {
+  "sand_feed": {
+   "nl": "Werk voor het planten ruim compost door het zand en laat het niet uitdrogen.",
+   "en": "Work plenty of compost into the sand before planting and do not let it dry out.",
+   "fr": "Incorporez beaucoup de compost au sable avant de planter et ne le laissez pas sécher.",
+   "de": "Arbeite vor dem Pflanzen reichlich Kompost in den Sand ein und lass ihn nicht austrocknen."
+  },
+  "sand_dry": {
+   "nl": "Zand droogt te snel uit voor deze plant. Kies liever een bak of pot met voedzame grond.",
+   "en": "Sand dries out too fast for this plant. A container with rich soil is a better choice.",
+   "fr": "Le sable sèche trop vite pour cette plante. Préférez un bac ou un pot avec une terre riche.",
+   "de": "Sand trocknet für diese Pflanze zu schnell aus. Besser ist ein Kübel oder Topf mit nährstoffreicher Erde."
+  },
+  "clay_roots": {
+   "nl": "In zware klei worden de wortels krom of vertakt. Kies een kort ras, of zaai in een bak met losse grond.",
+   "en": "In heavy clay the roots become crooked or forked. Choose a short variety, or sow in a raised bed with loose soil.",
+   "fr": "Dans l'argile lourde, les racines se tordent ou se divisent. Choisissez une variété courte ou semez dans un bac de terre légère.",
+   "de": "In schwerem Ton werden die Wurzeln krumm oder verzweigt. Wähle eine kurze Sorte oder säe in ein Hochbeet mit lockerer Erde."
+  },
+  "clay_loosen": {
+   "nl": "Maak de klei los met compost en begin pas als hij kruimelt, niet als hij plakt.",
+   "en": "Loosen the clay with compost and only start when it crumbles, not when it sticks.",
+   "fr": "Ameublissez l'argile avec du compost et ne commencez que lorsqu'elle s'émiette, pas quand elle colle.",
+   "de": "Lockere den Ton mit Kompost und fang erst an, wenn er krümelt, nicht wenn er klebt."
+  },
+  "clay_ridge": {
+   "nl": "Natte klei laat de wortels rotten. Plant op een rug of heuvel, zodat het water weg kan.",
+   "en": "Wet clay makes the roots rot. Plant on a ridge or mound so the water can drain.",
+   "fr": "L'argile mouillée fait pourrir les racines. Plantez sur une butte pour que l'eau s'écoule.",
+   "de": "In nassem Ton faulen die Wurzeln. Pflanze auf einen Damm oder Hügel, damit das Wasser ablaufen kann."
+  },
+  "clay_wet": {
+   "nl": "Klei blijft te lang nat voor deze plant. Kweek hem in een pot of verhoogd bed met grof zand door de grond.",
+   "en": "Clay stays wet too long for this plant. Grow it in a pot or raised bed with coarse sand mixed in.",
+   "fr": "L'argile reste humide trop longtemps pour cette plante. Cultivez-la en pot ou en bac surélevé, avec du sable grossier.",
+   "de": "Ton bleibt für diese Pflanze zu lange nass. Zieh sie im Topf oder Hochbeet mit grobem Sand in der Erde."
+  },
+  "loam_grit": {
+   "nl": "Meng wat grof zand of fijn grind door het plantgat, zodat water snel wegzakt.",
+   "en": "Mix some coarse sand or fine gravel into the planting hole so water drains quickly.",
+   "fr": "Mélangez du sable grossier ou du gravier fin au trou de plantation pour que l'eau s'écoule vite.",
+   "de": "Mische groben Sand oder feinen Kies in das Pflanzloch, damit Wasser schnell abläuft."
+  },
+  "peat_lime": {
+   "nl": "Deze plant groeit slecht in erg zure grond. Meet de zuurgraad en strooi zo nodig kalk, ruim voor het planten.",
+   "en": "This plant grows poorly in very acidic soil. Test the pH and add lime if needed, well before planting.",
+   "fr": "Cette plante pousse mal dans un sol très acide. Mesurez le pH et chaulez si nécessaire, bien avant de planter.",
+   "de": "Diese Pflanze wächst in sehr saurem Boden schlecht. Miss den pH-Wert und kalke bei Bedarf, lange vor dem Pflanzen."
+  },
+  "peat_ridge": {
+   "nl": "Veen blijft lang nat. Kweek op een rug en geef weinig stikstof.",
+   "en": "Peat stays wet for a long time. Grow on a ridge and give little nitrogen.",
+   "fr": "La tourbe reste longtemps humide. Cultivez sur butte et apportez peu d'azote.",
+   "de": "Moorboden bleibt lange nass. Baue auf einem Damm an und gib wenig Stickstoff."
+  },
+  "peat_wet": {
+   "nl": "Veen is te nat en vaak te zuur voor deze plant. Kweek hem in een pot of verhoogd bed.",
+   "en": "Peat is too wet and often too acidic for this plant. Grow it in a pot or raised bed.",
+   "fr": "La tourbe est trop humide et souvent trop acide pour cette plante. Cultivez-la en pot ou en bac surélevé.",
+   "de": "Moorboden ist für diese Pflanze zu nass und oft zu sauer. Zieh sie im Topf oder Hochbeet."
+  },
+  "acid_mix": {
+   "nl": "Deze plant wil zure grond. Meet de zuurgraad en meng zo nodig grond voor zuurminnende planten door het plantgat.",
+   "en": "This plant wants acidic soil. Test the pH and mix ericaceous compost into the planting hole if needed.",
+   "fr": "Cette plante veut un sol acide. Mesurez le pH et ajoutez au besoin de la terre de bruyère au trou de plantation.",
+   "de": "Diese Pflanze will sauren Boden. Miss den pH-Wert und mische bei Bedarf Rhododendronerde in das Pflanzloch."
+  },
+  "acid_pot": {
+   "nl": "Klei is te zwaar en meestal niet zuur genoeg. Kies een grote pot met grond voor zuurminnende planten.",
+   "en": "Clay is too heavy and usually not acidic enough. Choose a large pot with ericaceous compost.",
+   "fr": "L'argile est trop lourde et souvent pas assez acide. Choisissez un grand pot de terre de bruyère.",
+   "de": "Ton ist zu schwer und meist nicht sauer genug. Nimm einen großen Topf mit Rhododendronerde."
+  }
+ },
+ "profiles": {
+  "long_root": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "poor",
+    "peat": "good"
+   },
+   "help": {
+    "clay": "clay_roots"
+   }
+  },
+  "round_root": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "ok"
+   },
+   "help": {
+    "clay": "clay_loosen",
+    "peat": "peat_lime"
+   }
+  },
+  "tuber": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "good"
+   },
+   "help": {
+    "clay": "clay_loosen"
+   }
+  },
+  "cabbage": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_lime"
+   }
+  },
+  "hungry": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_lime"
+   }
+  },
+  "leafy": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "good"
+   },
+   "help": {
+    "sand": "sand_feed"
+   }
+  },
+  "onion": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_ridge"
+   }
+  },
+  "bean": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "clay": "clay_loosen",
+    "peat": "peat_lime"
+   }
+  },
+  "field_bean": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_lime"
+   }
+  },
+  "dry_herb": {
+   "fit": {
+    "sand": "good",
+    "loam": "ok",
+    "clay": "poor",
+    "peat": "poor"
+   },
+   "help": {
+    "loam": "loam_grit",
+    "clay": "clay_wet",
+    "peat": "peat_wet"
+   }
+  },
+  "warm_dry": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "poor",
+    "peat": "poor"
+   },
+   "help": {
+    "clay": "clay_wet",
+    "peat": "peat_wet"
+   }
+  },
+  "herb": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "ok"
+   },
+   "help": {
+    "clay": "clay_loosen",
+    "peat": "peat_ridge"
+   }
+  },
+  "easy": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "peat": "peat_ridge"
+   }
+  },
+  "light_acid": {
+   "fit": {
+    "sand": "good",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "good"
+   },
+   "help": {
+    "clay": "clay_loosen"
+   }
+  },
+  "moist": {
+   "fit": {
+    "sand": "poor",
+    "loam": "good",
+    "clay": "good",
+    "peat": "good"
+   },
+   "help": {
+    "sand": "sand_dry"
+   }
+  },
+  "damp": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "good"
+   },
+   "help": {
+    "sand": "sand_feed"
+   }
+  },
+  "berry": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "clay": "clay_ridge",
+    "peat": "peat_ridge"
+   }
+  },
+  "currant": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "ok"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_ridge"
+   }
+  },
+  "tree": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "good",
+    "peat": "poor"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "peat": "peat_wet"
+   }
+  },
+  "stone_fruit": {
+   "fit": {
+    "sand": "ok",
+    "loam": "good",
+    "clay": "ok",
+    "peat": "poor"
+   },
+   "help": {
+    "sand": "sand_feed",
+    "clay": "clay_ridge",
+    "peat": "peat_wet"
+   }
+  },
+  "acid": {
+   "fit": {
+    "sand": "ok",
+    "loam": "ok",
+    "clay": "poor",
+    "peat": "good"
+   },
+   "help": {
+    "sand": "acid_mix",
+    "loam": "acid_mix",
+    "clay": "acid_pot"
+   }
+  }
+ },
+ "crops": {
+  "tomato": "hungry",
+  "cucumber": "hungry",
+  "courgette": "hungry",
+  "pumpkin": "hungry",
+  "bell_pepper": "hungry",
+  "chili_pepper": "hungry",
+  "eggplant": "hungry",
+  "lettuce": "leafy",
+  "endive": "leafy",
+  "spinach": "cabbage",
+  "rocket": "easy",
+  "lambs_lettuce": "leafy",
+  "swiss_chard": "cabbage",
+  "kale": "cabbage",
+  "brussels_sprouts": "cabbage",
+  "broccoli": "cabbage",
+  "cauliflower": "cabbage",
+  "cabbage": "cabbage",
+  "kohlrabi": "cabbage",
+  "radish": "round_root",
+  "carrot": "long_root",
+  "beetroot": "round_root",
+  "parsnip": "long_root",
+  "celeriac": "moist",
+  "leek": "onion",
+  "onion": "onion",
+  "shallot": "onion",
+  "garlic": "onion",
+  "potato": "tuber",
+  "pea": "field_bean",
+  "snow_pea": "field_bean",
+  "broad_bean": "field_bean",
+  "green_bean": "bean",
+  "runner_bean": "bean",
+  "sweet_corn": "hungry",
+  "strawberry": "berry",
+  "rhubarb": "cabbage",
+  "asparagus": "warm_dry",
+  "basil": "hungry",
+  "parsley": "damp",
+  "chives": "easy",
+  "dill": "herb",
+  "coriander": "herb",
+  "thyme": "dry_herb",
+  "gherkin": "hungry",
+  "melon": "warm_dry",
+  "ground_cherry": "hungry",
+  "summer_purslane": "leafy",
+  "winter_purslane": "leafy",
+  "turnip": "round_root",
+  "salsify": "long_root",
+  "celery": "moist",
+  "leaf_celery": "damp",
+  "cress": "easy",
+  "fennel": "damp",
+  "chicory": "long_root",
+  "red_cabbage": "cabbage",
+  "savoy_cabbage": "cabbage",
+  "chinese_cabbage": "cabbage",
+  "onion_seed": "onion",
+  "spring_onion": "onion",
+  "chervil": "damp",
+  "oregano": "dry_herb",
+  "sage": "dry_herb",
+  "rosemary": "dry_herb",
+  "mint": "damp",
+  "mustard": "easy",
+  "phacelia": "easy",
+  "lovage": "damp",
+  "tarragon": "warm_dry",
+  "lemon_balm": "easy",
+  "savory": "dry_herb",
+  "marjoram": "warm_dry",
+  "bay_laurel": "warm_dry",
+  "sorrel": "leafy",
+  "borage": "easy",
+  "nasturtium": "easy",
+  "chamomile": "easy",
+  "lemongrass": "damp",
+  "lavender": "dry_herb",
+  "garlic_chives": "easy",
+  "stevia": "hungry",
+  "calendula": "easy",
+  "artichoke": "hungry",
+  "jerusalem_artichoke": "tuber",
+  "romanesco": "cabbage",
+  "pak_choi": "cabbage",
+  "pointed_cabbage": "cabbage",
+  "cavolo_nero": "cabbage",
+  "turnip_greens": "round_root",
+  "romaine": "leafy",
+  "daikon": "long_root",
+  "hamburg_parsley": "long_root",
+  "marrowfat_pea": "field_bean",
+  "watermelon": "warm_dry",
+  "mizuna": "easy",
+  "horseradish": "round_root",
+  "oca": "tuber",
+  "radicchio": "easy",
+  "nz_spinach": "cabbage",
+  "red_onion": "onion",
+  "salad_burnet": "easy",
+  "hyssop": "dry_herb",
+  "watercress": "moist",
+  "shiso": "hungry",
+  "lemon_verbena": "warm_dry",
+  "curry_plant": "dry_herb",
+  "wild_garlic": "damp",
+  "iceberg_lettuce": "leafy",
+  "frisee": "leafy",
+  "thai_basil": "hungry",
+  "lemon_basil": "hungry",
+  "purple_basil": "hungry",
+  "greek_basil": "dry_herb",
+  "holy_basil": "hungry",
+  "cinnamon_basil": "hungry",
+  "peppermint": "damp",
+  "spearmint": "damp",
+  "moroccan_mint": "damp",
+  "apple_mint": "damp",
+  "chocolate_mint": "damp",
+  "strawberry_mint": "damp",
+  "lemon_thyme": "dry_herb",
+  "creeping_thyme": "dry_herb",
+  "winter_savory": "dry_herb",
+  "greek_oregano": "dry_herb",
+  "purple_sage": "dry_herb",
+  "clary_sage": "dry_herb",
+  "flat_parsley": "damp",
+  "vietnamese_coriander": "damp",
+  "culantro": "damp",
+  "cumin": "warm_dry",
+  "caraway": "herb",
+  "anise": "warm_dry",
+  "fenugreek": "bean",
+  "nigella": "dry_herb",
+  "angelica": "damp",
+  "sweet_cicely": "damp",
+  "korean_mint": "dry_herb",
+  "catnip": "dry_herb",
+  "epazote": "herb",
+  "mexican_tarragon": "herb",
+  "mitsuba": "damp",
+  "wasabi": "moist",
+  "ginger": "damp",
+  "turmeric": "damp",
+  "curry_leaf": "warm_dry",
+  "myrtle": "dry_herb",
+  "juniper": "warm_dry",
+  "mugwort": "herb",
+  "nettle": "damp",
+  "ground_elder": "damp",
+  "sweet_woodruff": "damp",
+  "marshmallow": "hungry",
+  "meadowsweet": "moist",
+  "valerian": "damp",
+  "echinacea": "herb",
+  "nepitella": "dry_herb",
+  "licorice": "long_root",
+  "sichuan_pepper": "warm_dry",
+  "garlic_mustard": "leafy",
+  "chickweed": "leafy",
+  "cuban_oregano": "dry_herb",
+  "blood_sorrel": "leafy",
+  "scurvy_grass": "leafy",
+  "bronze_fennel": "warm_dry",
+  "viola_pansy": "easy",
+  "viola_cornuta": "easy",
+  "heartsease": "easy",
+  "sweet_violet": "damp",
+  "cornflower": "easy",
+  "signet_marigold": "easy",
+  "african_marigold": "easy",
+  "french_marigold": "easy",
+  "english_daisy": "easy",
+  "oxeye_daisy": "easy",
+  "chrysanthemum": "easy",
+  "shungiku": "leafy",
+  "safflower": "warm_dry",
+  "sunflower": "hungry",
+  "dandelion": "herb",
+  "cosmos": "easy",
+  "dahlia": "tuber",
+  "hollyhock": "easy",
+  "common_mallow": "herb",
+  "musk_mallow": "easy",
+  "hibiscus_syriacus": "hungry",
+  "roselle": "hungry",
+  "pinks": "dry_herb",
+  "sweet_william": "easy",
+  "hemerocallis": "damp",
+  "rose_rugosa": "currant",
+  "rose_damask": "hungry",
+  "dog_rose": "currant",
+  "pelargonium_rose": "dry_herb",
+  "tuberous_begonia": "tuber",
+  "snapdragon": "easy",
+  "primrose": "damp",
+  "cowslip": "easy",
+  "red_clover": "easy",
+  "white_clover": "easy",
+  "black_locust": "tree",
+  "redbud": "tree",
+  "butterfly_pea": "bean",
+  "elder": "currant",
+  "lilac": "tree",
+  "jasmine": "easy",
+  "apple_blossom": "tree",
+  "cherry_blossom": "stone_fruit",
+  "hawthorn": "tree",
+  "linden": "tree",
+  "bergamot": "damp",
+  "anise_hyssop": "dry_herb",
+  "pineapple_sage": "dry_herb",
+  "evening_primrose": "warm_dry",
+  "fuchsia": "damp",
+  "fireweed": "damp",
+  "dames_rocket": "easy",
+  "cuckooflower": "moist",
+  "sweet_alyssum": "easy",
+  "corn_poppy": "easy",
+  "campanula": "warm_dry",
+  "grape_hyacinth": "easy",
+  "society_garlic": "dry_herb",
+  "yucca": "dry_herb",
+  "feijoa": "warm_dry",
+  "lemon_blossom": "warm_dry",
+  "passionflower": "warm_dry",
+  "saffron_crocus": "dry_herb",
+  "buzz_buttons": "damp",
+  "okra": "hungry",
+  "sweet_potato": "tuber",
+  "butternut": "hungry",
+  "hokkaido": "hungry",
+  "spaghetti_squash": "hungry",
+  "pattypan": "hungry",
+  "round_courgette": "hungry",
+  "cucamelon": "hungry",
+  "achocha": "hungry",
+  "bitter_melon": "hungry",
+  "loofah": "hungry",
+  "kiwano": "hungry",
+  "white_salsify": "long_root",
+  "skirret": "long_root",
+  "cardoon": "hungry",
+  "yacon": "tuber",
+  "crosne": "tuber",
+  "mashua": "tuber",
+  "ulluco": "tuber",
+  "swede": "round_root",
+  "tatsoi": "cabbage",
+  "komatsuna": "cabbage",
+  "choy_sum": "cabbage",
+  "kailan": "cabbage",
+  "sprouting_broccoli": "cabbage",
+  "broccolini": "cabbage",
+  "kalettes": "cabbage",
+  "sea_kale": "warm_dry",
+  "samphire": "warm_dry",
+  "sea_aster": "easy",
+  "agretti": "warm_dry",
+  "orach": "cabbage",
+  "good_king_henry": "cabbage",
+  "red_amaranth": "hungry",
+  "malabar_spinach": "hungry",
+  "ice_plant": "cabbage",
+  "butterhead": "leafy",
+  "oak_leaf": "leafy",
+  "batavia": "leafy",
+  "celtuce": "leafy",
+  "sugarloaf": "leafy",
+  "catalogna": "leafy",
+  "escarole": "leafy",
+  "sugar_snap": "field_bean",
+  "yardlong_bean": "bean",
+  "borlotti": "bean",
+  "dry_bean": "bean",
+  "edamame": "bean",
+  "chickpea": "warm_dry",
+  "lentil": "warm_dry",
+  "tomatillo": "hungry",
+  "pepino": "hungry",
+  "popcorn": "hungry",
+  "quinoa": "hungry",
+  "welsh_onion": "onion",
+  "elephant_garlic": "onion",
+  "tree_onion": "onion",
+  "black_radish": "round_root",
+  "chioggia_beet": "round_root",
+  "grape": "berry",
+  "fig": "warm_dry",
+  "honeyberry": "berry",
+  "blueberry": "acid",
+  "raspberry": "berry",
+  "blackberry": "currant",
+  "loganberry": "berry",
+  "wineberry": "berry",
+  "black_raspberry": "berry",
+  "cloudberry": "acid",
+  "arctic_bramble": "acid",
+  "redcurrant": "currant",
+  "blackcurrant": "currant",
+  "jostaberry": "currant",
+  "gooseberry": "currant",
+  "kiwi": "berry",
+  "kiwiberry": "berry",
+  "cranberry": "acid",
+  "lingonberry": "acid",
+  "bilberry": "acid",
+  "aronia": "currant",
+  "elaeagnus": "warm_dry",
+  "sea_buckthorn": "warm_dry",
+  "saskatoon": "currant",
+  "cornelian_cherry": "tree",
+  "pawpaw": "tree",
+  "persimmon": "tree",
+  "date_plum": "tree",
+  "quince": "tree",
+  "medlar": "tree",
+  "apple": "tree",
+  "pear": "tree",
+  "nashi": "tree",
+  "plum": "tree",
+  "blackthorn": "tree",
+  "peach": "stone_fruit",
+  "apricot": "stone_fruit",
+  "almond": "warm_dry",
+  "sweet_cherry": "stone_fruit",
+  "sour_cherry": "stone_fruit",
+  "nanking_cherry": "stone_fruit",
+  "mulberry": "tree",
+  "hazelnut": "tree",
+  "walnut": "tree",
+  "sweet_chestnut": "warm_dry",
+  "strawberry_tree": "light_acid",
+  "goji": "warm_dry",
+  "schisandra": "berry",
+  "akebia": "warm_dry",
+  "che": "tree",
+  "jujube": "warm_dry",
+  "loquat": "warm_dry",
+  "olive": "warm_dry",
+  "pomegranate": "warm_dry",
+  "prickly_pear": "dry_herb",
+  "passion_fruit": "berry",
+  "lemon": "warm_dry",
+  "orange": "warm_dry",
+  "mandarin": "warm_dry",
+  "kumquat": "warm_dry",
+  "lime": "warm_dry",
+  "finger_lime": "warm_dry",
+  "calamondin": "warm_dry",
+  "bergamot_orange": "warm_dry",
+  "buddhas_hand": "warm_dry",
+  "makrut_lime": "warm_dry",
+  "trifoliate_orange": "warm_dry",
+  "grapefruit": "warm_dry",
+  "yuzu": "warm_dry",
+  "guava": "tree",
+  "strawberry_guava": "tree",
+  "tamarillo": "tree",
+  "naranjilla": "tree",
+  "litchi_tomato": "hungry",
+  "papaya": "tree",
+  "dragon_fruit": "dry_herb",
+  "alpine_strawberry": "berry",
+  "musk_strawberry": "berry",
+  "apricot_strawberry": "berry",
+  "beach_strawberry": "warm_dry",
+  "virginia_strawberry": "berry",
+  "aspergette": "warm_dry",
+  "huauzontle": "hungry",
+  "tree_spinach": "hungry",
+  "strawberry_spinach": "cabbage",
+  "chayote": "hungry",
+  "bottle_gourd": "hungry",
+  "shark_fin_squash": "hungry",
+  "cushaw": "hungry",
+  "winter_melon": "hungry",
+  "snake_gourd": "hungry",
+  "angled_luffa": "hungry",
+  "west_indian_gherkin": "hungry",
+  "scarlet_eggplant": "hungry",
+  "gboma": "hungry",
+  "rocoto": "hungry",
+  "habanero": "hungry",
+  "aji": "hungry",
+  "tabasco_pepper": "hungry",
+  "cime_di_rapa": "cabbage",
+  "mibuna": "cabbage",
+  "mustard_greens": "cabbage",
+  "ethiopian_kale": "cabbage",
+  "wild_rocket": "easy",
+  "turkish_rocket": "cabbage",
+  "winter_cress": "leafy",
+  "rat_tail_radish": "round_root",
+  "maca": "round_root",
+  "buckshorn_plantain": "leafy",
+  "oyster_leaf": "warm_dry",
+  "rock_samphire": "dry_herb",
+  "reflexed_stonecrop": "dry_herb",
+  "caucasian_spinach": "cabbage",
+  "okinawa_spinach": "leafy",
+  "waterleaf": "hungry",
+  "water_spinach": "moist",
+  "jute_mallow": "hungry",
+  "chinese_mallow": "easy",
+  "french_sorrel": "leafy",
+  "patience_dock": "leafy",
+  "alexanders": "damp",
+  "perfoliate_alexanders": "damp",
+  "root_chervil": "long_root",
+  "tuberous_pea": "tuber",
+  "groundnut": "tuber",
+  "peanut": "long_root",
+  "grass_pea": "field_bean",
+  "lablab": "bean",
+  "lima_bean": "bean",
+  "tepary_bean": "warm_dry",
+  "cowpea": "bean",
+  "winged_bean": "bean",
+  "asparagus_pea": "bean",
+  "jicama": "tuber",
+  "taro": "moist",
+  "chinese_yam": "tuber",
+  "woodland_sunflower": "tuber",
+  "iron_cross_oxalis": "tuber",
+  "burdock": "long_root",
+  "balloon_flower": "warm_dry",
+  "caper": "dry_herb",
+  "hop": "hungry",
+  "moringa": "hungry",
+  "chinese_toon": "damp",
+  "altai_onion": "onion",
+  "sand_leek": "onion",
+  "few_flowered_leek": "onion",
+  "mouse_garlic": "onion",
+  "wheat": "field_bean",
+  "spelt": "field_bean",
+  "emmer": "easy",
+  "einkorn": "easy",
+  "durum_wheat": "field_bean",
+  "rye": "light_acid",
+  "barley": "field_bean",
+  "oat": "light_acid",
+  "rice": "moist",
+  "sorghum": "hungry",
+  "foxtail_millet": "hungry",
+  "pearl_millet": "hungry",
+  "jobs_tears": "damp",
+  "buckwheat": "light_acid",
+  "grain_amaranth": "hungry",
+  "chia": "hungry",
+  "sesame": "dry_herb",
+  "flax": "easy",
+  "breadseed_poppy": "easy",
+  "camelina": "easy",
+  "sugar_beet": "round_root",
+  "ginger_mint": "damp",
+  "japanese_mint": "damp",
+  "water_mint": "moist",
+  "horsemint": "damp",
+  "corsican_mint": "damp",
+  "mexican_hyssop": "dry_herb",
+  "southernwood": "dry_herb",
+  "wormwood": "dry_herb",
+  "roman_chamomile": "dry_herb",
+  "papalo": "herb",
+  "ajowan": "warm_dry",
+  "wild_bergamot": "herb",
+  "lemon_bergamot": "dry_herb",
+  "white_sage": "dry_herb",
+  "fruit_sage": "herb",
+  "scented_geranium": "dry_herb",
+  "costmary": "herb",
+  "sweet_gale": "acid",
+  "galangal": "damp",
+  "myoga": "damp",
+  "cardamom": "damp",
+  "pandan": "moist",
+  "tea": "acid",
+  "aztec_sweet_herb": "hungry",
+  "wintergreen": "acid",
+  "lady_bedstraw": "warm_dry",
+  "milk_thistle": "herb",
+  "elecampane": "damp",
+  "ladys_mantle": "damp",
+  "selfheal": "herb",
+  "ribwort_plantain": "herb",
+  "crimson_clover": "field_bean",
+  "persian_clover": "field_bean",
+  "egyptian_clover": "field_bean",
+  "black_medic": "easy",
+  "sweet_clover": "easy",
+  "vetch": "field_bean",
+  "serradella": "light_acid",
+  "sainfoin": "warm_dry",
+  "lupin": "light_acid",
+  "fodder_radish": "easy",
+  "rapeseed": "field_bean",
+  "italian_ryegrass": "light_acid",
+  "black_oat": "light_acid",
+  "spurrey": "light_acid",
+  "niger": "easy"
+ }
+}

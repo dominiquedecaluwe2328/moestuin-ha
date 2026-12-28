@@ -50,10 +50,14 @@ from .const import (
     LOG_PRICK_OUT,
     LOG_SET_OUT,
     LOG_THIN,
+    PICK_PAUSE_DAYS,
+    QUESTION_STANDING,
 )
 from .coordinator import convert_value, to_float
 from .locations import COVERED, too_cold
+from .plans import PHOTOS
 from .texts import day_text
+from .units import Units
 from .who import as_caller
 
 if TYPE_CHECKING:
@@ -71,7 +75,8 @@ SETTLED: Final = "settled"
 GROWING: Final = "growing"
 RECOVERED: Final = "recovered"
 WEATHER: Final = "weather"
-PLANT_QUESTIONS: Final = (SPROUTED, SETTLED, GROWING, RECOVERED)
+STANDING: Final = QUESTION_STANDING
+PLANT_QUESTIONS: Final = (SPROUTED, SETTLED, GROWING, RECOVERED, STANDING)
 
 GOOD: Final = "good"
 PARTLY: Final = "partly"
@@ -99,6 +104,7 @@ ASK_WINDOW_DAYS: Final = 21  # after this the answer is no longer useful
 AGAIN_DAYS: Final = 7
 RECOVER_DAYS: Final = 10
 GROW_DAYS: Final = 42  # how often to ask how a plant grows
+STANDING_AGAIN_DAYS: Final = 28  # still there after the harvest: ask again after this long
 SEASON_START_DAYS: Final = 14  # plants that stay for years: ask once spring is under way
 QUICK_CROP_DAYS: Final = 45  # ready before there is anything to ask
 
@@ -237,6 +243,8 @@ def stands_outside(data: MoestuinData, plant: GardenPlant, day: date) -> bool:
     """Return True for a plant that is in the garden on this day, not on a windowsill or still a plan."""
     if not plant.in_season(day, data.garden.location_of(plant)):
         return False
+    if plant.added_on and plant.added_on > day.isoformat() and not plant.log:
+        return False  # it was not on the list yet
     started = _days(plant, IN_GROUND_ACTIONS)
     if not started:
         # On the list without a date: it can be there. Sown indoors only: it is not.
@@ -315,21 +323,41 @@ def _growth_question(data: MoestuinData, plant: GardenPlant, today: date) -> tup
     return GROWING, due
 
 
+def _standing_question(data: MoestuinData, plant: GardenPlant, today: date) -> tuple[str, date] | None:
+    """Return the question whether a plant is still there, once its harvest is over in this climate."""
+    if plant.picked and (last := plant.last_harvest):
+        due = last + timedelta(days=PICK_PAUSE_DAYS)
+    elif (end := plant.harvest_end(data.garden.location_of(plant), today)) and end < today:
+        due = end + timedelta(days=1)
+    else:
+        return None
+    if given := _answers(plant, STANDING):
+        due = max(due, date.fromisoformat(given[-1]["date"]) + timedelta(days=STANDING_AGAIN_DAYS))
+    return STANDING, due
+
+
 def plant_questions(data: MoestuinData, today: date) -> list[dict[str, Any]]:
     """Return the open questions about single plants, the newest subject first."""
     found = []
     for plant in data.garden.growing:
-        asked = _start_question(plant, today) or _growth_question(data, plant, today)
+        asked = (
+            _standing_question(data, plant, today)
+            or _start_question(plant, today)
+            or _growth_question(data, plant, today)
+        )
         if asked is None:
             continue
         question, due = asked
         if later := data.garden.snoozed.get(plant.uid):
             due = max(due, date.fromisoformat(later))
+        if question == STANDING:
+            # A reminder every four weeks for as long as there is no answer.
+            due += timedelta(days=max(0, (today - due).days) // STANDING_AGAIN_DAYS * STANDING_AGAIN_DAYS)
         if due <= today:
             found.append({"plant": plant, "question": question, "due": due})
     return sorted(
         found,
-        key=lambda item: (item["question"] == GROWING, -item["due"].toordinal(), item["plant"].name),
+        key=lambda item: (item["question"] in (GROWING, STANDING), -item["due"].toordinal(), item["plant"].name),
     )
 
 
@@ -383,16 +411,24 @@ def open_count(data: MoestuinData, today: date) -> int:
 # ---------- texts ----------
 
 
-def _event_text(event: dict[str, Any], language: str) -> str:
-    value = event.get("value")
-    return checkup_text(language, f"event.{event['kind']}", value=f"{value:g}" if value is not None else "")
+def _event_text(event: dict[str, Any], language: str, units: Units) -> str:
+    value, kind = event.get("value"), event["kind"]
+    if value is None:
+        shown = ""
+    elif kind in (HEAT, FROST):
+        shown = units.degrees(value, language)
+    elif kind == HEAVY_RAIN:
+        shown = units.rain(value, language)
+    else:
+        shown = f"{value:g}"
+    return checkup_text(language, f"event.{kind}", value=shown)
 
 
-def _weather_text(events: list[dict[str, Any]], language: str) -> str:
+def _weather_text(events: list[dict[str, Any]], language: str, units: Units) -> str:
     """Describe what the weather did, one line per day."""
     days: dict[str, list[str]] = {}
     for event in sorted(events, key=lambda e: (e["date"], KINDS.index(e["kind"]))):
-        days.setdefault(event["date"], []).append(_event_text(event, language))
+        days.setdefault(event["date"], []).append(_event_text(event, language, units))
     return "; ".join(
         f"{day_text(date.fromisoformat(day), language)}: {', '.join(parts)}" for day, parts in days.items()
     )
@@ -400,7 +436,7 @@ def _weather_text(events: list[dict[str, Any]], language: str) -> str:
 
 def _advice(data: MoestuinData, plant: GardenPlant, question: str, answer: str, today: date, language: str) -> str | None:
     """Return what to do after an answer. Nothing when all is well."""
-    if answer in (GOOD, LATER):
+    if answer in (GOOD, LATER) or question == STANDING:
         return None
     lines = [checkup_text(language, f"advice.{question}")]
     months = plant.months(data.garden.location_of(plant))
@@ -425,7 +461,7 @@ def checkups(data: MoestuinData, today: date, language: str) -> dict[str, Any]:
     weather = None
     if found := weather_question(data, today):
         weather = {
-            "what": _weather_text(found["events"], language),
+            "what": _weather_text(found["events"], language, data.units),
             "kinds": sorted({event["kind"] for event in found["events"]}, key=KINDS.index),
             "until": max(event["date"] for event in found["events"]),
             "plants": [_plant_info(plant) for plant in found["plants"]],
@@ -487,7 +523,7 @@ def weather_message(data: MoestuinData, found: dict[str, Any]) -> str:
     language = data.language
     return checkup_text(
         language, "notify.weather",
-        what=_weather_text(found["events"], language), plants=_names([p.name for p in found["plants"]], language),
+        what=_weather_text(found["events"], language, data.units), plants=_names([p.name for p in found["plants"]], language),
     )
 
 
@@ -519,7 +555,7 @@ async def async_answer_weather(
         await garden.async_save_changes()
         return None
     kinds = [kind for kind in KINDS if any(event["kind"] == kind for event in events)]
-    what = _weather_text(events, language)
+    what = _weather_text(events, language, data.units)
     for plant in {plant.uid: plant for plant in plants if plant}.values():
         entry = plant.add_log(
             LOG_CHECKUP, today, ". ".join(filter(None, [f"{checkup_text(language, 'damage')} ({what})", note])), photo=photo
@@ -544,6 +580,11 @@ async def async_answer_plant(
     text = checkup_text(language, f"log.{question}.{answer}")
     entry = plant.add_log(LOG_CHECKUP, today, ". ".join(filter(None, [text, note])), photo=photo)
     entry.update(question=question, answer=answer)
+    if question == STANDING and answer in (PARTLY, BAD):
+        if answer == PARTLY and not plant.picked:
+            plant.add_log(ACTION_HARVEST, today)
+        plant.harvested = True
+        advice = plant.current_tips(language)["after"]
     garden.snoozed.pop(plant.uid, None)
     await garden.async_update(plant)
     return advice
@@ -572,6 +613,8 @@ def async_register_checkups(hass: HomeAssistant, loaded: Callable[[], MoestuinDa
         data, today = loaded(), dt_util.now().date()
         question, answer = call.data[ATTR_QUESTION], call.data[ATTR_ANSWER]
         note, photo = call.data.get(ATTR_NOTES), call.data.get(ATTR_PHOTO)
+        if photo:
+            data.account.require(PHOTOS, data.language)
         if question == WEATHER:
             until = call.data.get(ATTR_UNTIL)
             advice = await async_answer_weather(

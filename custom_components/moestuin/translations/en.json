@@ -11,6 +11,8 @@
           "language": "Language",
           "location": "Garden location",
           "climate": "Climate",
+          "temperature_unit": "Temperature in",
+          "rain_unit": "Rain in",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -29,6 +31,7 @@
           "language": "Language for crop names, tips and notifications.",
           "location": "Defaults to your Home Assistant home location.",
           "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
+          "temperature_unit": "Automatic uses the setting of Home Assistant.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
@@ -49,6 +52,8 @@
           "language": "Language",
           "location": "Garden location",
           "climate": "Climate",
+          "temperature_unit": "Temperature in",
+          "rain_unit": "Rain in",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -62,12 +67,14 @@
           "notify_time": "Time for notifications",
           "sidebar": "Show Harvestino in the sidebar",
           "shop_links": "Show seed shop links",
-          "share_new_plants": "Share new plants for the crop list"
+          "share_new_plants": "Share new plants for the crop list",
+          "plus_account": "Harvestino Plus: link my account"
         },
         "data_description": {
           "language": "Language for crop names, tips and notifications.",
           "location": "Used for your climate and for the weather history.",
           "climate": "Decides when you can sow, plant and harvest. Automatic looks at the location and height of your garden.",
+          "temperature_unit": "Automatic uses the setting of Home Assistant.",
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
@@ -76,9 +83,34 @@
           "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Harvestino makers, so they can be added in a later version. Nothing about you or your garden is sent.",
           "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
           "notify_time": "Also used for the weekend overview on Saturday. Choose a time in the morning.",
-          "notify_checkups": "Questions on Saturday about coming up, settling in and growing. After heavy rain, storm, hail, great heat or frost, Harvestino asks the next morning whether there is damage."
+          "notify_checkups": "Questions on Saturday about coming up, settling in and growing. After heavy rain, storm, hail, great heat or frost, Harvestino asks the next morning whether there is damage.",
+          "plus_account": "Without an account you use the free version: 10 plants and all basic features. Turn this off to unlink the account; your garden stays as it is."
+        }
+      },
+      "account": {
+        "title": "Your Harvestino account",
+        "description": "Fill in the email address of your Harvestino account. You will get a code by email.",
+        "data": {
+          "email": "Email address"
+        }
+      },
+      "code": {
+        "title": "Enter the code",
+        "description": "Enter the code that was sent to {email}.",
+        "data": {
+          "code": "Code"
         }
       }
+    },
+    "error": {
+      "too_many": "Too many attempts. Wait a moment and try again.",
+      "not_invited": "This email address cannot use an account here yet.",
+      "mail_unavailable": "The code could not be sent. Try again later.",
+      "wrong_code": "This code is not right.",
+      "code_expired": "This code is no longer valid. Start again for a new code.",
+      "cannot_connect": "Harvestino cannot be reached right now. Try again later.",
+      "terms_required": "There is no account with this email address yet. Create one on the Harvestino website first.",
+      "blocked": "This account is blocked. Please contact Harvestino."
     }
   },
   "selector": {
@@ -106,6 +138,20 @@
         "warm_south": "Southern hemisphere, almost no frost (Sydney, Adelaide, Perth, Alice Springs; Cape Town, Gqeberha)",
         "subtropical_south": "Southern hemisphere, subtropical (Brisbane, Gold Coast, north coast of New South Wales; Durban, Lowveld)",
         "tropical_south": "Southern hemisphere, tropical (Darwin, Cairns, Broome)"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automatic, like Home Assistant",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automatic, like Home Assistant",
+        "mm": "Millimetres (mm)",
+        "inch": "Inches"
       }
     },
     "crop": {
@@ -256,6 +302,7 @@
     "bed_location": {
       "options": {
         "open": "Open ground",
+        "raised": "Raised bed",
         "greenhouse": "Greenhouse",
         "cold_frame": "Cold frame",
         "pot": "Pot"
@@ -360,6 +407,7 @@
         "sprouted": "Is it coming up?",
         "settled": "Has it settled in?",
         "growing": "How is it growing?",
+        "standing": "Is it still in the garden?",
         "recovered": "Has it recovered?",
         "weather": "Weather damage"
       }
@@ -370,6 +418,15 @@
         "partly": "So-so",
         "bad": "Bad",
         "later": "Ask later"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Sand",
+        "loam": "Loam",
+        "clay": "Clay",
+        "peat": "Peat",
+        "potting": "Potting soil"
       }
     }
   },
@@ -587,7 +644,11 @@
         },
         "location": {
           "name": "Place",
-          "description": "Open ground, greenhouse, cold frame or pot. Adjusts the calendar, watering and frost warnings."
+          "description": "Open ground, raised bed, greenhouse, cold frame or pot. Adjusts the calendar, watering and frost warnings."
+        },
+        "soil": {
+          "name": "Soil",
+          "description": "Only when the soil here differs from the rest of the garden."
         },
         "x": {
           "name": "From the left",
@@ -962,6 +1023,16 @@
         "photo": {
           "name": "Photo",
           "description": "A photo from the Home Assistant media library."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Set the soil of the garden",
+      "description": "Adjusts watering and feeding, and shows which crops do well here.",
+      "fields": {
+        "soil": {
+          "name": "Soil",
+          "description": "Sand, loam, clay, peat or unknown."
         }
       }
     }

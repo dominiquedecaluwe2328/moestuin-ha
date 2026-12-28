@@ -55,6 +55,7 @@
       "beds": [
         {
           "name": {"nl": "Bak", "en": "Raised bed"},
+          "location": "raised",
           "x": 0, "y": 0, "width": 120, "length": 120,
           "plants": [
             {"crop": "snow_pea", "area": [0, 0, 60, 30]},
@@ -261,6 +262,7 @@
       "beds": [
         {
           "name": {"nl": "Bak", "en": "Raised bed"},
+          "location": "raised",
           "x": 0, "y": 0, "width": 120, "length": 200,
           "plants": [
             {"crop": "tomato", "area": [0, 0, 120, 60]},
@@ -325,6 +327,7 @@
       "beds": [
         {
           "name": {"nl": "Bak", "en": "Raised bed"},
+          "location": "raised",
           "x": 0, "y": 0, "width": 120, "length": 120,
           "plants": [
             {"crop": "rosemary", "area": [0, 0, 60, 60]},

@@ -1338,15 +1338,231 @@
   ],
   "potato": [
    {
+    "id": "potato_early",
+    "name": {
+     "nl": "Vroege aardappel",
+     "en": "Early potato"
+    },
+    "type": {
+     "nl": "alle vroege rassen, klaar in 75 tot 90 dagen",
+     "en": "all early varieties, ready in 75 to 90 days"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": 80,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het een vroeg ras is? Kies dan deze. Vroege aardappelen zijn klein en fijn van smaak, en vaak al gerooid voor de aardappelziekte komt.",
+      "en": "Not sure which variety you have, only that it is an early one? Then choose this. Early potatoes are small and delicate, and often lifted before blight arrives."
+     },
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Dek het jonge loof af met vlies of aarde als er nachtvorst komt. Rooi als de plant bloeit en eet ze vers, want ze bewaren kort.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Cover the young foliage with fleece or soil when night frost is forecast. Lift when the plant flowers and eat them fresh, as they do not keep long."
+     },
+     "taste": {
+      "nl": "Mild en vol, kruimig of vastkokend.",
+      "en": "Mild and full, floury or waxy."
+     },
+     "cooking": {
+      "nl": "Koken, bakken, frituren, pureren of roosteren.",
+      "en": "Boil, fry, deep-fry, mash or roast."
+     },
+     "dishes": {
+      "nl": "Frietjes, stamppot, gratin.",
+      "en": "Fries, stamppot, gratin."
+     }
+    },
+    "aliases": [
+     "Aardappel vroeg",
+     "Early potatoes",
+     "First early potato"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "potato_mid",
+    "name": {
+     "nl": "Middelvroege aardappel",
+     "en": "Second early potato"
+    },
+    "type": {
+     "nl": "alle middelvroege rassen, klaar in 90 tot 110 dagen",
+     "en": "all second early varieties, ready in 90 to 110 days"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 100,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het middelvroeg is? Kies dan deze. Middelvroege aardappelen geven meer dan vroege en zijn een paar maanden te bewaren.",
+      "en": "Not sure which variety you have, only that it is a second early? Then choose this. Second earlies yield more than earlies and keep for a few months."
+     },
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Rooi als het loof begint te vergelen. Controleer het loof vanaf juni wekelijks op phytophthora.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Lift when the foliage starts to yellow. Check the foliage weekly for blight from June."
+     },
+     "taste": {
+      "nl": "Mild en vol, kruimig of vastkokend.",
+      "en": "Mild and full, floury or waxy."
+     },
+     "cooking": {
+      "nl": "Koken, bakken, frituren, pureren of roosteren.",
+      "en": "Boil, fry, deep-fry, mash or roast."
+     },
+     "dishes": {
+      "nl": "Frietjes, stamppot, gratin.",
+      "en": "Fries, stamppot, gratin."
+     }
+    },
+    "aliases": [
+     "Aardappel middelvroeg",
+     "Middenvroege aardappel",
+     "Second early potatoes"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "potato_late",
+    "name": {
+     "nl": "Late aardappel",
+     "en": "Maincrop potato"
+    },
+    "type": {
+     "nl": "alle late rassen, klaar in 115 tot 135 dagen",
+     "en": "all maincrop varieties, ready in 115 to 135 days"
+    },
+    "season": "late",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     4,
+     5
+    ],
+    "harvest": [
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": 130,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "heavy",
+    "soil": "loose",
+    "min_temp_c": 5,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het een laat ras is? Kies dan deze. Late aardappelen geven de grootste oogst en zijn het langst te bewaren.",
+      "en": "Not sure which variety you have, only that it is a late one? Then choose this. Maincrop potatoes give the biggest harvest and keep the longest."
+     },
+     "thinning": {
+      "nl": "Niet zaaien of uitdunnen: poot de knollen 10 cm diep met de kiemen naar boven. Bij veel scheuten per knol kun je de zwakste wegnemen voor grotere aardappelen.",
+      "en": "No sowing or thinning: plant the tubers 10 cm deep with the sprouts facing up. With many shoots per tuber, remove the weakest for bigger potatoes."
+     },
+     "water": {
+      "nl": "Water vooral tijdens de bloei, dan worden de knollen gevormd. Daarna alleen bij lange droogte, en niet over het loof.",
+      "en": "Water mainly during flowering, when the tubers form. After that only in long dry spells, and not over the foliage."
+     },
+     "fertilizer": {
+      "nl": "Werk in de herfst of het vroege voorjaar compost of stalmest door de grond. Bij het aanaarden eventueel wat extra organische mest; te veel stikstof geeft veel loof en weinig knollen.",
+      "en": "Dig in compost or manure in autumn or early spring. Optionally add a little organic fertiliser when earthing up; too much nitrogen gives lots of leaves and few tubers."
+     },
+     "care": {
+      "nl": "Laat de pootaardappelen eerst 4 tot 6 weken voorkiemen op een lichte, koele plek. Aanaarden zodra het loof 15 tot 20 cm hoog is. Staat het langst in de grond en heeft dus de meeste kans op phytophthora: controleer het loof vanaf juni wekelijks. Laat de knollen na het afsterven van het loof nog 2 weken zitten en bewaar ze donker, koel en vorstvrij.",
+      "en": "Chit the seed potatoes for 4 to 6 weeks in a light, cool place first. Earth up once the foliage is 15 to 20 cm tall. Stays in the ground longest and so runs the highest risk of blight: check the foliage weekly from June. Leave the tubers in for 2 weeks after the foliage dies and store them dark, cool and frost-free."
+     },
+     "taste": {
+      "nl": "Mild en vol, kruimig of vastkokend.",
+      "en": "Mild and full, floury or waxy."
+     },
+     "cooking": {
+      "nl": "Koken, bakken, frituren, pureren of roosteren.",
+      "en": "Boil, fry, deep-fry, mash or roast."
+     },
+     "dishes": {
+      "nl": "Frietjes, stamppot, gratin.",
+      "en": "Fries, stamppot, gratin."
+     }
+    },
+    "aliases": [
+     "Aardappel laat",
+     "Bewaaraardappel",
+     "Maincrop potatoes",
+     "Late potato"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
     "id": "bintje",
     "name": {
      "nl": "Aardappel 'Bintje'",
      "en": "Potato 'Bintje'"
     },
     "type": {
-     "nl": "middenvroeg, kruimig, frietaardappel",
+     "nl": "middelvroeg, kruimig, frietaardappel",
      "en": "second early, floury, chip potato"
     },
+    "season": "mid",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1405,9 +1621,10 @@
      "en": "Potato 'Charlotte'"
     },
     "type": {
-     "nl": "middenvroeg, vastkokend, salade-aardappel",
+     "nl": "middelvroeg, vastkokend, salade-aardappel",
      "en": "second early, waxy, salad potato"
     },
+    "season": "mid",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1467,9 +1684,10 @@
      "en": "Potato 'Nicola'"
     },
     "type": {
-     "nl": "middenvroeg, vastkokend",
+     "nl": "middelvroeg, vastkokend",
      "en": "second early, waxy"
     },
+    "season": "mid",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1531,6 +1749,7 @@
      "nl": "middenlaat, licht kruimig, voor friet en puree",
      "en": "maincrop, slightly floury, for chips and mash"
     },
+    "season": "late",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1593,6 +1812,7 @@
      "nl": "middenlaat, vastkokend, nootachtige smaak",
      "en": "maincrop, waxy, nutty flavour"
     },
+    "season": "late",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1656,6 +1876,7 @@
      "nl": "zeer vroeg, vastkokend, nieuwe aardappel",
      "en": "first early, waxy, new potato"
     },
+    "season": "early",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1720,6 +1941,7 @@
      "nl": "vroeg, kruimig",
      "en": "first early, floury"
     },
+    "season": "early",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1782,6 +2004,7 @@
      "nl": "zeer vroeg, kruimig, oud ras",
      "en": "first early, floury, old variety"
     },
+    "season": "early",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1846,6 +2069,7 @@
      "nl": "middenlaat, rode schil, vastkokend",
      "en": "maincrop, red skin, waxy"
     },
+    "season": "late",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1910,6 +2134,7 @@
      "nl": "middenlaat, kruimig, Belgische frietaardappel",
      "en": "maincrop, floury, Belgian chip potato"
     },
+    "season": "late",
     "sow_indoors": [],
     "sow_outdoors": [],
     "plant_out": [
@@ -1960,6 +2185,1404 @@
      }
     },
     "aliases": [],
+    "water_l_m2_week": 15
+   }
+  ],
+  "strawberry": [
+   {
+    "id": "strawberry_gariguette",
+    "name": {
+     "nl": "Aardbei 'Gariguette'",
+     "en": "Strawberry 'Gariguette'"
+    },
+    "type": {
+     "nl": "vroeg, langwerpig en oranjerood",
+     "en": "early, long and orange-red"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     5,
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 25,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Frans ras met slanke, puntige vruchten, een van de eerste van het seizoen.",
+      "en": "A French variety with slender, pointed fruits, one of the first of the season."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 25 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 25 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "De vruchten zijn zacht en bewaren kort: pluk om de dag. Let op meeldauw en houd de planten luchtig. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "The fruits are soft and keep only briefly: pick every other day. Watch for mildew and keep the plants airy. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Friszoet, sappig en heel geurig.",
+      "en": "Tangy-sweet, juicy and very fragrant."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_honeoye",
+    "name": {
+     "nl": "Aardbei 'Honeoye'",
+     "en": "Strawberry 'Honeoye'"
+    },
+    "type": {
+     "nl": "vroeg, felrood en stevig",
+     "en": "early, bright red and firm"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     5,
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Amerikaans ras uit 1979 dat ongeveer een week eerder rijpt dan 'Elsanta' en veel draagt.",
+      "en": "An American variety from 1979 that ripens about a week before 'Elsanta' and crops heavily."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Laat de vruchten helemaal donkerrood worden, anders blijven ze zuur. Gevoelig voor wortelrot: kies een plek waar het water goed wegloopt. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Let the fruits turn fully dark red, otherwise they stay sour. Prone to root rot: choose a spot that drains well. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Fris en vol, licht zuur.",
+      "en": "Fresh and full, slightly sour."
+     },
+     "cooking": {
+      "nl": "Bij uitstek voor jam, sap en de vriezer; blijft na het ontdooien mooi van kleur.",
+      "en": "Ideal for jam, juice and the freezer; keeps its colour well after thawing."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_lambada",
+    "name": {
+     "nl": "Aardbei 'Lambada'",
+     "en": "Strawberry 'Lambada'"
+    },
+    "type": {
+     "nl": "vroeg, glanzend rood en heel zoet",
+     "en": "early, glossy red and very sweet"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     5,
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Nederlands ras uit 1982, geliefd om zijn smaak. Rijpt een paar dagen eerder dan 'Elsanta'.",
+      "en": "A Dutch variety from 1982, loved for its flavour. Ripens a few days before 'Elsanta'."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Weinig last van vruchtrot, maar gevoelig voor meeldauw: plant ruim en giet niet over het blad. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Little trouble with fruit rot, but prone to mildew: plant with plenty of room and do not water over the leaves. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zeer zoet en sappig, met een vol aroma.",
+      "en": "Very sweet and juicy, with a full aroma."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_darselect",
+    "name": {
+     "nl": "Aardbei 'Darselect'",
+     "en": "Strawberry 'Darselect'"
+    },
+    "type": {
+     "nl": "vroeg, groot en kegelvormig",
+     "en": "early, large and cone-shaped"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Frans ras uit 1998 met grote, stevige vruchten. Rijpt een paar dagen voor 'Elsanta'.",
+      "en": "A French variety from 1998 with large, firm fruits. Ripens a few days before 'Elsanta'."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Sterk tegen wortelziektes, maar gevoelig voor meeldauw. Laat de grond niet uitdrogen als de vruchten groeien. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Strong against root diseases, but prone to mildew. Do not let the soil dry out while the fruit swells. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet met een klein zuurtje.",
+      "en": "Sweet with a touch of acidity."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_daroyal",
+    "name": {
+     "nl": "Aardbei 'Daroyal'",
+     "en": "Strawberry 'Daroyal'"
+    },
+    "type": {
+     "nl": "vroeg, groot en donkerrood",
+     "en": "early, large and dark red"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     5,
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Frans ras met grote vruchten en een hoge opbrengst.",
+      "en": "A French variety with large fruits and a high yield."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Een robuuste plant die minder gevoelig is voor bodemziektes. Dek de vroege bloemen af met vlies als er vorst komt. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "A robust plant that suffers less from soil diseases. Cover the early flowers with fleece when frost is forecast. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet en aromatisch.",
+      "en": "Sweet and aromatic."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Salade met aardbei en geitenkaas, aardbeien door de muesli, clafoutis.",
+      "en": "Salad with strawberry and goat's cheese, strawberries in muesli, clafoutis."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_clery",
+    "name": {
+     "nl": "Aardbei 'Clery'",
+     "en": "Strawberry 'Clery'"
+    },
+    "type": {
+     "nl": "heel vroeg, helderrood en gelijkmatig",
+     "en": "very early, bright red and even"
+    },
+    "season": "early",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     5,
+     6
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Italiaans ras met mooie, gelijkmatige vruchten, vaak als eerste rijp.",
+      "en": "An Italian variety with neat, even fruits, often the first to ripen."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Bloeit vroeg: dek af met vlies als er vorst komt. Gevoelig voor grauwe schimmel, dus haal rotte vruchten meteen weg. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Flowers early: cover with fleece when frost is forecast. Prone to grey mould, so remove rotten fruit at once. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet, met weinig zuur.",
+      "en": "Sweet, with little acidity."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_elsanta",
+    "name": {
+     "nl": "Aardbei 'Elsanta'",
+     "en": "Strawberry 'Elsanta'"
+    },
+    "type": {
+     "nl": "middelvroeg, groot en glanzend",
+     "en": "mid-season, large and glossy"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Het bekendste Nederlandse ras, uit 1975. Draagt veel, en de stevige vruchten blijven na de pluk langer goed.",
+      "en": "The best-known Dutch variety, from 1975. Crops heavily, and the firm fruits keep longer after picking."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Gevoelig voor verwelkingsziekte en wortelrot: plant niet waar kort geleden aardappelen, tomaten of aardbeien stonden. Lichte, luchtige grond is het beste. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Prone to verticillium wilt and root rot: do not plant where potatoes, tomatoes or strawberries grew recently. Light, airy soil is best. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet, sappig en aromatisch.",
+      "en": "Sweet, juicy and aromatic."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_sonata",
+    "name": {
+     "nl": "Aardbei 'Sonata'",
+     "en": "Strawberry 'Sonata'"
+    },
+    "type": {
+     "nl": "middelvroeg, mooi van vorm en glanzend",
+     "en": "mid-season, well shaped and glossy"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Nederlands ras met grote, regelmatige vruchten en een goede opbrengst. Een fijne keuze voor de moestuin.",
+      "en": "A Dutch variety with large, regular fruits and a good yield. A fine choice for the kitchen garden."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Kan goed tegen wisselend weer en groeit ook goed in een ruime pot. Geef in een pot in de zomer elke dag water. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Copes well with changeable weather and also grows well in a roomy pot. In a pot, water every day in summer. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet en heel sappig.",
+      "en": "Sweet and very juicy."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_korona",
+    "name": {
+     "nl": "Aardbei 'Korona'",
+     "en": "Strawberry 'Korona'"
+    },
+    "type": {
+     "nl": "middelvroeg, donkerrood en sappig",
+     "en": "mid-season, dark red and juicy"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Nederlands ras uit 1978 en een vaste waarde in moestuinen, met veel donkerrode vruchten.",
+      "en": "A Dutch variety from 1978 and a garden favourite, with plenty of dark red fruits."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Pluk op tijd en verwerk snel, want de rijpe vruchten zijn zacht. Kan slecht tegen droogte en is gevoelig voor vruchtrot: ververs nat stro. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Pick in time and use quickly, as the ripe fruits are soft. Dislikes drought and is prone to fruit rot: replace wet straw. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zoet, sappig en vol van smaak.",
+      "en": "Sweet, juicy and full of flavour."
+     },
+     "cooking": {
+      "nl": "Bij uitstek voor jam, sap en de vriezer; blijft na het ontdooien mooi van kleur.",
+      "en": "Ideal for jam, juice and the freezer; keeps its colour well after thawing."
+     },
+     "dishes": {
+      "nl": "Aardbeienjam, aardbeiensaus, sorbet.",
+      "en": "Strawberry jam, strawberry sauce, sorbet."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_polka",
+    "name": {
+     "nl": "Aardbei 'Polka'",
+     "en": "Strawberry 'Polka'"
+    },
+    "type": {
+     "nl": "middelvroeg, donkerrood tot in het hart",
+     "en": "mid-season, dark red to the core"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Nederlands ras met middelgrote vruchten die ook van binnen rood zijn. Geliefd bij jammakers.",
+      "en": "A Dutch variety with medium-sized fruits that are red inside as well. A favourite for jam."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Een makkelijke plant die veel uitlopers maakt: houd de rijen open zodat het blad snel droogt. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "An easy plant that makes many runners: keep the rows open so the leaves dry quickly. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Kruidig zoet, met een duidelijk aardbeienaroma.",
+      "en": "Rich and sweet, with a pronounced strawberry aroma."
+     },
+     "cooking": {
+      "nl": "Bij uitstek voor jam, sap en de vriezer; blijft na het ontdooien mooi van kleur.",
+      "en": "Ideal for jam, juice and the freezer; keeps its colour well after thawing."
+     },
+     "dishes": {
+      "nl": "Aardbeienjam, aardbeiensaus, sorbet.",
+      "en": "Strawberry jam, strawberry sauce, sorbet."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_senga_sengana",
+    "name": {
+     "nl": "Aardbei 'Senga Sengana'",
+     "en": "Strawberry 'Senga Sengana'"
+    },
+    "type": {
+     "nl": "middelvroeg, donkerrood, klassieker voor jam",
+     "en": "mid-season, dark red, a classic for jam"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Een Duits ras uit 1954 met veel middelgrote vruchten. Nog altijd een favoriet voor jam en de vriezer.",
+      "en": "A German variety from 1954 with many medium-sized fruits. Still a favourite for jam and the freezer."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 35 cm, 70 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 35 cm apart, 70 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Groeit krachtig, geef dus ruimte. Gevoelig voor grauwe schimmel: haal rotte vruchten meteen weg. Goede bestuiver voor 'Mieze Schindler'. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Grows vigorously, so give it room. Prone to grey mould: remove rotten fruit at once. A good pollinator for 'Mieze Schindler'. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Vol en geurig, zoet met een fris zuur.",
+      "en": "Full and fragrant, sweet with a fresh acidity."
+     },
+     "cooking": {
+      "nl": "Bij uitstek voor jam, sap en de vriezer; blijft na het ontdooien mooi van kleur.",
+      "en": "Ideal for jam, juice and the freezer; keeps its colour well after thawing."
+     },
+     "dishes": {
+      "nl": "Aardbeienjam, aardbeiensaus, sorbet.",
+      "en": "Strawberry jam, strawberry sauce, sorbet."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_cambridge_favourite",
+    "name": {
+     "nl": "Aardbei 'Cambridge Favourite'",
+     "en": "Strawberry 'Cambridge Favourite'"
+    },
+    "type": {
+     "nl": "middelvroeg, oranjerood, Brits tuinras",
+     "en": "mid-season, orange-red, British garden variety"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Brits ras uit de jaren veertig dat elk jaar betrouwbaar draagt.",
+      "en": "A British variety from the nineteen-forties that crops reliably every year."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Een vergevingsgezinde plant, goed voor beginners. Rijpe vruchten blijven even goed aan de plant hangen. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "A forgiving plant, good for beginners. Ripe fruits keep on the plant for a while. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Mild zoet en sappig.",
+      "en": "Mildly sweet and juicy."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_florence",
+    "name": {
+     "nl": "Aardbei 'Florence'",
+     "en": "Strawberry 'Florence'"
+    },
+    "type": {
+     "nl": "laat, groot en donkerrood",
+     "en": "late, large and dark red"
+    },
+    "season": "late",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Een Brits ras uit 1997 dat ongeveer twee weken na 'Elsanta' rijpt en zo je oogst verlengt.",
+      "en": "A British variety from 1997 that ripens about two weeks after 'Elsanta' and so extends your harvest."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 35 cm, 70 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 35 cm apart, 70 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Een gezonde plant, sterk tegen bodemziektes en meeldauw. Groeit krachtig, geef dus ruimte. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "A healthy plant, strong against soil diseases and mildew. Grows vigorously, so give it room. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Vol en zoet, met een beetje fris.",
+      "en": "Full and sweet, with a little freshness."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_malwina",
+    "name": {
+     "nl": "Aardbei 'Malwina'",
+     "en": "Strawberry 'Malwina'"
+    },
+    "type": {
+     "nl": "heel laat, groot en donkerrood",
+     "en": "very late, large and dark red"
+    },
+    "season": "late",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Een Duits ras dat pas rijpt als de meeste andere aardbeien op zijn, met grote donkere vruchten.",
+      "en": "A German variety that ripens only when most other strawberries are over, with large dark fruits."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 35 cm, 70 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 35 cm apart, 70 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Bloeit laat en ontsnapt zo vaak aan nachtvorst. Geef schaduw op hete dagen, want de vruchten kunnen verbranden in de zon. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Flowers late and so often escapes night frost. Give shade on hot days, as the fruits can scorch in the sun. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Vol, zoet en aromatisch.",
+      "en": "Full, sweet and aromatic."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Salade met aardbei en geitenkaas, aardbeien door de muesli, clafoutis.",
+      "en": "Salad with strawberry and goat's cheese, strawberries in muesli, clafoutis."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_frau_mieze_schindler",
+    "name": {
+     "nl": "Aardbei 'Mieze Schindler'",
+     "en": "Strawberry 'Mieze Schindler'"
+    },
+    "type": {
+     "nl": "laat, klein en donkerrood, heeft een bestuiver nodig",
+     "en": "late, small and dark red, needs a pollinator"
+    },
+    "season": "late",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 35,
+    "row_spacing_cm": 70,
+    "tips": {
+     "about": {
+      "nl": "Een oud Duits ras uit 1925, geliefd om het aroma van bosaardbeien. De opbrengst is bescheiden.",
+      "en": "An old German variety from 1925, loved for its wild strawberry aroma. The yield is modest."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 35 cm, 70 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 35 cm apart, 70 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Heeft alleen vrouwelijke bloemen: zet er een ander ras naast dat tegelijk bloeit, zoals 'Senga Sengana', anders komen er geen vruchten. De vruchten zijn zacht, eet ze meteen. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Has only female flowers: plant another variety that flowers at the same time next to it, such as 'Senga Sengana', or there will be no fruit. The fruits are soft, so eat them right away. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zeer aromatisch en zoet, als een bosaardbei.",
+      "en": "Very aromatic and sweet, like a wild strawberry."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [
+     "Frau Mieze Schindler"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_mara_des_bois",
+    "name": {
+     "nl": "Aardbei 'Mara des Bois'",
+     "en": "Strawberry 'Mara des Bois'"
+    },
+    "type": {
+     "nl": "doordragend, geurig als een bosaardbei",
+     "en": "everbearing, fragrant like a wild strawberry"
+    },
+    "season": "ever",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Frans ras uit het begin van de jaren negentig dat van juni tot in de herfst middelgrote vruchten geeft.",
+      "en": "A French variety from the early nineties that gives medium-sized fruits from June into autumn."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond de hele zomer licht vochtig: ±15 l/m² per week in droge periodes. Bij droogte stopt de plant met bloeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist all summer: about 15 l/m² per week in dry spells. In drought the plant stops flowering. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Deze plant draagt maandenlang: geef vanaf de eerste vruchten elke 3 tot 4 weken wat organische, kaliumrijke mest.",
+      "en": "Dig in compost before planting. This plant crops for months: from the first fruits, give some organic fertiliser rich in potassium every 3 to 4 weeks."
+     },
+     "care": {
+      "nl": "De vruchten zijn zacht: pluk ze rijp en eet ze dezelfde dag. Let in de nazomer op meeldauw. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Haal bij jonge planten de eerste bloemen weg: dan groeien ze beter aan. Vernieuw de planten om de 2 jaar.",
+      "en": "The fruits are soft: pick them ripe and eat them the same day. Watch for mildew in late summer. Plant with the crown at soil level, lay straw under the fruit and net against birds. Remove the first flowers of young plants so they establish better. Renew the plants every 2 years."
+     },
+     "taste": {
+      "nl": "Intens en zoet, met het aroma van bosaardbeien.",
+      "en": "Intense and sweet, with a wild strawberry aroma."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_ostara",
+    "name": {
+     "nl": "Aardbei 'Ostara'",
+     "en": "Strawberry 'Ostara'"
+    },
+    "type": {
+     "nl": "doordragend, middelgroot, bekend tuinras",
+     "en": "everbearing, medium-sized, well-known garden variety"
+    },
+    "season": "ever",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een bekende Nederlandse doordrager met een hoge opbrengst, verspreid over de zomer en het najaar.",
+      "en": "A well-known Dutch everbearer with a high yield, spread over summer and autumn."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond de hele zomer licht vochtig: ±15 l/m² per week in droge periodes. Bij droogte stopt de plant met bloeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist all summer: about 15 l/m² per week in dry spells. In drought the plant stops flowering. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Deze plant draagt maandenlang: geef vanaf de eerste vruchten elke 3 tot 4 weken wat organische, kaliumrijke mest.",
+      "en": "Dig in compost before planting. This plant crops for months: from the first fruits, give some organic fertiliser rich in potassium every 3 to 4 weeks."
+     },
+     "care": {
+      "nl": "Haal de eerste twee bloemtrossen weg: dan draagt de plant later in het seizoen meer. Doet het ook goed in een bak of pot. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Haal bij jonge planten de eerste bloemen weg: dan groeien ze beter aan. Vernieuw de planten om de 2 jaar.",
+      "en": "Remove the first two flower trusses: the plant then crops more later in the season. Also does well in a planter or pot. Plant with the crown at soil level, lay straw under the fruit and net against birds. Remove the first flowers of young plants so they establish better. Renew the plants every 2 years."
+     },
+     "taste": {
+      "nl": "Zoet en sappig, licht fris.",
+      "en": "Sweet and juicy, slightly tangy."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Salade met aardbei en geitenkaas, aardbeien door de muesli, clafoutis.",
+      "en": "Salad with strawberry and goat's cheese, strawberries in muesli, clafoutis."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_charlotte",
+    "name": {
+     "nl": "Aardbei 'Charlotte'",
+     "en": "Strawberry 'Charlotte'"
+    },
+    "type": {
+     "nl": "doordragend, hartvormig en zoet",
+     "en": "everbearing, heart-shaped and sweet"
+    },
+    "season": "ever",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Franse doordrager met middelgrote, hartvormige vruchten. Niet te verwarren met de aardappel 'Charlotte'.",
+      "en": "A French everbearer with medium-sized, heart-shaped fruits. Not to be confused with the potato 'Charlotte'."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond de hele zomer licht vochtig: ±15 l/m² per week in droge periodes. Bij droogte stopt de plant met bloeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist all summer: about 15 l/m² per week in dry spells. In drought the plant stops flowering. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Deze plant draagt maandenlang: geef vanaf de eerste vruchten elke 3 tot 4 weken wat organische, kaliumrijke mest.",
+      "en": "Dig in compost before planting. This plant crops for months: from the first fruits, give some organic fertiliser rich in potassium every 3 to 4 weeks."
+     },
+     "care": {
+      "nl": "Een robuuste plant met weinig ziektes. Pluk regelmatig, dan blijft hij nieuwe bloemen maken. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Haal bij jonge planten de eerste bloemen weg: dan groeien ze beter aan. Vernieuw de planten om de 2 jaar.",
+      "en": "A robust plant with few diseases. Pick regularly and it keeps making new flowers. Plant with the crown at soil level, lay straw under the fruit and net against birds. Remove the first flowers of young plants so they establish better. Renew the plants every 2 years."
+     },
+     "taste": {
+      "nl": "Zoet, met iets van bosaardbei.",
+      "en": "Sweet, with a hint of wild strawberry."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Salade met aardbei en geitenkaas, aardbeien door de muesli, clafoutis.",
+      "en": "Salad with strawberry and goat's cheese, strawberries in muesli, clafoutis."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_albion",
+    "name": {
+     "nl": "Aardbei 'Albion'",
+     "en": "Strawberry 'Albion'"
+    },
+    "type": {
+     "nl": "doordragend, groot, stevig en felrood",
+     "en": "everbearing, large, firm and bright red"
+    },
+    "season": "ever",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Een Amerikaans ras uit 2006 met grote, stevige vruchten die lang goed blijven.",
+      "en": "An American variety from 2006 with large, firm fruits that keep well."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond de hele zomer licht vochtig: ±15 l/m² per week in droge periodes. Bij droogte stopt de plant met bloeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist all summer: about 15 l/m² per week in dry spells. In drought the plant stops flowering. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Deze plant draagt maandenlang: geef vanaf de eerste vruchten elke 3 tot 4 weken wat organische, kaliumrijke mest.",
+      "en": "Dig in compost before planting. This plant crops for months: from the first fruits, give some organic fertiliser rich in potassium every 3 to 4 weeks."
+     },
+     "care": {
+      "nl": "Sterk tegen verwelkingsziekte en wortelhalsrot. Heeft veel voeding en water nodig om te blijven dragen. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Haal bij jonge planten de eerste bloemen weg: dan groeien ze beter aan. Vernieuw de planten om de 2 jaar.",
+      "en": "Strong against verticillium wilt and crown rot. Needs plenty of food and water to keep cropping. Plant with the crown at soil level, lay straw under the fruit and net against birds. Remove the first flowers of young plants so they establish better. Renew the plants every 2 years."
+     },
+     "taste": {
+      "nl": "Zoet en stevig van beet.",
+      "en": "Sweet with a firm bite."
+     },
+     "cooking": {
+      "nl": "Allround: vers, op taart, in jam of smoothies.",
+      "en": "All-round: fresh, on cakes, in jam or smoothies."
+     },
+     "dishes": {
+      "nl": "Aardbeientaart, yoghurt met aardbeien, tiramisu met aardbeien.",
+      "en": "Strawberry tart, yoghurt with strawberries, strawberry tiramisu."
+     }
+    },
+    "aliases": [],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "strawberry_pineberry",
+    "name": {
+     "nl": "Aardbei 'Pineberry'",
+     "en": "Strawberry 'Pineberry'"
+    },
+    "type": {
+     "nl": "wit met rode pitjes, smaakt naar ananas",
+     "en": "white with red seeds, tastes of pineapple"
+    },
+    "season": "mid",
+    "sow_indoors": [],
+    "sow_outdoors": [],
+    "plant_out": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "harvest": [
+     6,
+     7
+    ],
+    "days_to_harvest": null,
+    "sun": "full_sun",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -10,
+    "germination_min_c": 8,
+    "spacing_cm": 30,
+    "row_spacing_cm": 60,
+    "tips": {
+     "about": {
+      "nl": "Kleine witte aardbeien met rode pitjes. De opbrengst is lager dan bij rode rassen, maar vogels laten ze vaker hangen.",
+      "en": "Small white strawberries with red seeds. The yield is lower than with red varieties, but birds leave them alone more often."
+     },
+     "thinning": {
+      "nl": "Meestal koop je een jonge plant: niet zaaien of uitdunnen. Plant op 30 cm, 60 cm tussen de rijen.",
+      "en": "Usually bought as a young plant: no sowing or thinning. Plant 30 cm apart, 60 cm between rows."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, vooral tijdens de bloei en als de vruchten groeien. Giet aan de voet, want natte vruchten schimmelen snel.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, especially during flowering and while the fruit swells. Water at the base, as wet fruit soon goes mouldy."
+     },
+     "fertilizer": {
+      "nl": "Werk voor het planten compost door de grond. Geef na de oogst wat organische mest: dan maakt de plant de knoppen voor volgend jaar. Geef voor de bloei weinig, anders krijg je vooral blad en zachte vruchten.",
+      "en": "Dig in compost before planting. Give some organic fertiliser after the harvest, when the plant makes the buds for next year. Feed little before flowering, or you get mostly leaves and soft fruit."
+     },
+     "care": {
+      "nl": "Rijp als de pitjes rood zijn en de vrucht een roze blos krijgt. Zet er een rood ras bij dat tegelijk bloeit: dan komen er meer vruchten. Plant met het hart precies op de grond, leg stro onder de vruchten en span een net tegen vogels. Knip uitlopers weg en vernieuw de planten om de 3 jaar.",
+      "en": "Ripe when the seeds are red and the fruit blushes pink. Plant a red variety that flowers at the same time nearby for more fruit. Plant with the crown at soil level, lay straw under the fruit and net against birds. Cut off runners and renew the plants every 3 years."
+     },
+     "taste": {
+      "nl": "Zacht en zoet, met iets van ananas.",
+      "en": "Soft and sweet, with a hint of pineapple."
+     },
+     "cooking": {
+      "nl": "Vers eten, liefst op kamertemperatuur en op de dag van de pluk.",
+      "en": "Eat fresh, preferably at room temperature and on the day of picking."
+     },
+     "dishes": {
+      "nl": "Aardbeien met slagroom, aardbeien met basilicum, pavlova.",
+      "en": "Strawberries and cream, strawberries with basil, pavlova."
+     }
+    },
+    "aliases": [
+     "Ananasaardbei",
+     "White Pineberry"
+    ],
     "water_l_m2_week": 15
    }
   ]

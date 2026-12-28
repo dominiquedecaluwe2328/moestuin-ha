@@ -11,7 +11,8 @@ from .climate import water_season
 from .const import IN_GROUND_ACTIONS
 from .coordinator import GardenWeather
 from .garden import Bed, Garden
-from .locations import COVERED, OPEN, dry_days_for, rain_needed
+from .locations import COVERED, OPEN, dry_days_for, ground, rain_needed
+from .soils import bed_soil, water_days
 
 WET_RAIN_MM = 5.0  # a day with this much rain counts as watering
 RAIN_COMING_MM = 3.0
@@ -79,9 +80,9 @@ def bed_water_status(
         return result
     dry_days = (today - date.fromisoformat(max(wet_days))).days
     result["dry_days"] = dry_days
-    if bed.location == OPEN and today.month not in water_season(garden.zone):
+    if ground(bed.location) == OPEN and today.month not in water_season(garden.zone):
         return result
-    if dry_days >= dry_days_for(high, bed.location):
+    if dry_days >= water_days(dry_days_for(high, bed.location), bed_soil(bed, garden.soil)):
         if rain_helps:
             result["reason"] = "rain_coming"
         else:

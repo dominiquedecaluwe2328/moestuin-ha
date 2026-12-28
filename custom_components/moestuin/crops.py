@@ -10,6 +10,8 @@ from typing import Any
 from .climate import TEMPERATE, ZONES, adapt_crop, adapt_tips, adapt_variety, load_calendars
 from .const import ACTIONS, LANGUAGES
 from .i18n import Translations, load_data, pick
+from .soils import SoilFit, load_soils, soil_fits
+from .units import METRIC, Units
 
 DATA_FILE = Path(__file__).parent / "data" / "crops.json"
 
@@ -44,9 +46,17 @@ class Crop:
     latin: str = ""
     groups: tuple[str, ...] = ()  # herb, flower, vegetable, tomato, potato, fruit, field
     icon: str | None = None
+    soils: dict[str, SoilFit] = field(default_factory=dict)  # sand, loam, clay and peat, from soils.json
     # Only in the encyclopedia: can be looked up and added to the garden, but is left
     # out of "this month", the calendar and suggestions, which would become endless.
     extended: bool = False
+    # What happens at and after the harvest, from harvest.json and yields.json.
+    pick: bool = False  # a herb that stays for years: pick what you need, there is no harvest period
+    once: bool = False  # harvested in one go, such as onions
+    quick: bool = False  # has to be eaten soon after it is ready, such as radish
+    lasting: bool = False  # comes back every year
+    harvest_after: int = 0  # years before the first harvest
+    after: dict[str, str] = field(default_factory=dict)  # what to do once it is harvested
 
     def name(self, language: str) -> str:
         """Return the crop name in the given language."""
@@ -151,6 +161,35 @@ def _local_names(crops: list[Crop], translations: Translations) -> dict[str, str
     return found
 
 
+def _add_harvest(crops: list[Crop], folder: Path) -> list[Crop]:
+    """Add how each crop is harvested, how to prevent bolting, and what to do afterwards."""
+    if not (path := folder / "harvest.json").exists():
+        return crops
+    data = load_data(path)
+    yields = load_data(folder / "yields.json")
+    quick = set(load_data(folder / "activities.json")["quick"])
+    pick_ids, once, lasting = set(data["pick"]), set(data["once"]), set(data["lasting"])
+    bolting = {crop_id: group["tip"] for group in data["bolting"] for crop_id in group["crops"]}
+    after = {key: group["tip"] for group in data["after"] for key in group["crops"]}
+    result = []
+    for crop in crops:
+        known = yields.get(crop.id)
+        perennial = known.get("perennial", False) if known else crop.kind == "plant" and crop.days_to_harvest is None
+        result.append(
+            replace(
+                crop,
+                pick=crop.id in pick_ids,
+                once=crop.id in once,
+                quick=crop.id in quick,
+                lasting=perennial or crop.id in pick_ids or crop.id in lasting,
+                harvest_after=known.get("harvest_after", 0) if known else 0,
+                after=after.get(crop.id) or after.get(f"family:{crop.family}") or after["*"],
+                tips={**crop.tips, "bolting": bolting[crop.id]} if crop.id in bolting else crop.tips,
+            )
+        )
+    return result
+
+
 class CropDatabase:
     """All built-in crops, with lookups by id and by month."""
 
@@ -172,13 +211,14 @@ class CropDatabase:
         self._variety_names: dict[str, Variety] | None = None  # filled at the first search
 
     @classmethod
-    def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE, language: str | None = None) -> CropDatabase:
+    def load(cls, path: Path = DATA_FILE, zone: str = TEMPERATE, language: str | None = None, units: Units = METRIC) -> CropDatabase:
         """Load the database from disk, for a climate zone. Blocking: run it in the executor.
 
         Dutch and English are always there; `language` adds French or German.
+        Temperatures in the advice are shown in the chosen units.
         """
         translations = Translations.load(language) if language else None
-        raw = load_data(path, translations)
+        raw = units.in_data(load_data(path, translations))
         companions_file = path.with_name("companions.json")
         companions = {}
         if companions_file.exists():
@@ -186,12 +226,12 @@ class CropDatabase:
         varieties_file = path.with_name("varieties.json")
         varieties: list[Variety] = []
         if varieties_file.exists():
-            for crop_id, items in load_data(varieties_file, translations)["varieties"].items():
+            for crop_id, items in units.in_data(load_data(varieties_file, translations))["varieties"].items():
                 varieties.extend(Variety.from_dict(crop_id, item) for item in items)
         crops = [Crop.from_dict(item) for item in raw["crops"]]
         tips_file = path.with_name("crop_tips.json")
         if tips_file.exists():
-            extra = load_data(tips_file, translations)
+            extra = units.in_data(load_data(tips_file, translations))
             crops = [
                 replace(
                     crop,
@@ -206,7 +246,7 @@ class CropDatabase:
             ]
         guide_file = path.with_name("guide.json")
         if guide_file.exists():
-            guide = load_data(guide_file, translations)
+            guide = units.in_data(load_data(guide_file, translations))
             known = guide["existing"]
             crops = [
                 replace(
@@ -224,7 +264,7 @@ class CropDatabase:
                 varieties.extend(replace(Variety.from_dict(crop_id, item), extended=True) for item in items)
         expert_file = path.with_name("expert_tips.json")
         if expert_file.exists():
-            raw_expert = load_data(expert_file, translations)
+            raw_expert = units.in_data(load_data(expert_file, translations))
             expert, sources = raw_expert["crops"], raw_expert["sources"]
             crops = [
                 replace(
@@ -236,6 +276,11 @@ class CropDatabase:
                 else crop
                 for crop in crops
             ]
+        crops = _add_harvest(crops, path.parent)
+        soils_file = path.with_name("soils.json")
+        if soils_file.exists():
+            fits = soil_fits(load_soils(soils_file))
+            crops = [replace(crop, soils=fits.get(crop.id, {})) for crop in crops]
         more_file = path.with_name("guide_varieties.json")
         if more_file.exists():
             for crop_id, items in load_data(more_file, translations).items():

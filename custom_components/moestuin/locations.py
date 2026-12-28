@@ -1,4 +1,4 @@
-"""Where a bed is: open ground, greenhouse, cold frame or pot.
+"""Where a bed is: open ground, raised bed, greenhouse, cold frame or pot.
 
 The place changes the calendar, the need for water and the cold a plant can take.
 All numbers are cautious rules of thumb for *unheated* greenhouses and frames.
@@ -27,14 +27,15 @@ from .south import base_zone, is_southern, turn_months
 ATTR_LOCATION: Final = "location"
 
 OPEN: Final = "open"
+RAISED: Final = "raised"
 GREENHOUSE: Final = "greenhouse"
 COLD_FRAME: Final = "cold_frame"
 POT: Final = "pot"
-LOCATIONS: Final = [OPEN, GREENHOUSE, COLD_FRAME, POT]
+LOCATIONS: Final = [OPEN, RAISED, GREENHOUSE, COLD_FRAME, POT]
 COVERED: Final = (GREENHOUSE, COLD_FRAME)  # no rain gets in, and the season is longer
 
 # Width and length (cm) of a new bed.
-DEFAULT_SIZE: Final = {GREENHOUSE: (200, 300), COLD_FRAME: (120, 80), POT: (50, 50)}
+DEFAULT_SIZE: Final = {RAISED: (120, 200), GREENHOUSE: (200, 300), COLD_FRAME: (120, 80), POT: (50, 50)}
 
 # How much warmer the coldest moment of the night is than in the open, in °C.
 NIGHT_WARMTH_C: Final = {GREENHOUSE: 3.0, COLD_FRAME: 2.0}
@@ -47,13 +48,14 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
     "nl": {
         "name.greenhouse": "Kas",
         "name.cold_frame": "Koude bak",
+        "name.raised": "Verhoogd bed",
         "name.pot": "Pot",
         "in.greenhouse": "in de kas",
         "in.cold_frame": "in de koude bak",
         "for.greenhouse": "voor de kas",
         "for.cold_frame": "voor de koude bak",
-        "frost": "Kans op nachtvorst ({temp}°C op {day}).",
-        "cold": "Koude nacht verwacht ({temp}°C op {day}), geen vorst.",
+        "frost": "Kans op nachtvorst ({temp} op {day}).",
+        "cold": "Koude nacht verwacht ({temp} op {day}), geen vorst.",
         "advice.greenhouse": "In de kas: leg vliesdoek over {crops} en houd de kas 's nachts dicht.",
         "advice.cold_frame": "In de koude bak: houd het deksel dicht en leg er een deken of noppenfolie op voor {crops}.",
         "advice.pot": "In pot: zet {crops} binnen, of tegen de gevel met noppenfolie om de pot.",
@@ -63,13 +65,14 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
     "en": {
         "name.greenhouse": "Greenhouse",
         "name.cold_frame": "Cold frame",
+        "name.raised": "Raised bed",
         "name.pot": "Pot",
         "in.greenhouse": "in the greenhouse",
         "in.cold_frame": "in the cold frame",
         "for.greenhouse": "for the greenhouse",
         "for.cold_frame": "for the cold frame",
-        "frost": "Frost is possible ({temp}°C on {day}).",
-        "cold": "Cold night expected ({temp}°C on {day}), no frost.",
+        "frost": "Frost is possible ({temp} on {day}).",
+        "cold": "Cold night expected ({temp} on {day}), no frost.",
         "advice.greenhouse": "In the greenhouse: put fleece over {crops} and keep it closed at night.",
         "advice.cold_frame": "In the cold frame: keep the lid closed and cover it with a blanket or bubble wrap for {crops}.",
         "advice.pot": "In pots: bring {crops} inside, or move them against the house with bubble wrap around the pot.",
@@ -79,13 +82,14 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
     "fr": {
         "name.greenhouse": "Serre",
         "name.cold_frame": "Châssis froid",
+        "name.raised": "Bac surélevé",
         "name.pot": "Pot",
         "in.greenhouse": "dans la serre",
         "in.cold_frame": "sous le châssis froid",
         "for.greenhouse": "pour la serre",
         "for.cold_frame": "pour le châssis froid",
-        "frost": "Risque de gel nocturne ({temp} °C le {day}).",
-        "cold": "Nuit froide prévue ({temp} °C le {day}), sans gel.",
+        "frost": "Risque de gel nocturne ({temp} le {day}).",
+        "cold": "Nuit froide prévue ({temp} le {day}), sans gel.",
         "advice.greenhouse": "Dans la serre : couvrez d'un voile {crops} et gardez la serre fermée la nuit.",
         "advice.cold_frame": "Sous le châssis froid : gardez le couvercle fermé et posez dessus une couverture ou du papier bulle pour {crops}.",
         "advice.pot": "En pot : rentrez {crops}, ou placez les pots contre la maison, entourés de papier bulle.",
@@ -95,13 +99,14 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
     "de": {
         "name.greenhouse": "Gewächshaus",
         "name.cold_frame": "Frühbeet",
+        "name.raised": "Hochbeet",
         "name.pot": "Topf",
         "in.greenhouse": "im Gewächshaus",
         "in.cold_frame": "im Frühbeet",
         "for.greenhouse": "fürs Gewächshaus",
         "for.cold_frame": "fürs Frühbeet",
-        "frost": "Nachtfrost möglich ({temp} °C am {day}).",
-        "cold": "Kalte Nacht erwartet ({temp} °C am {day}), kein Frost.",
+        "frost": "Nachtfrost möglich ({temp} am {day}).",
+        "cold": "Kalte Nacht erwartet ({temp} am {day}), kein Frost.",
         "advice.greenhouse": "Im Gewächshaus: Vlies über {crops} legen und nachts geschlossen halten.",
         "advice.cold_frame": "Im Frühbeet: Deckel geschlossen halten und für {crops} eine Decke oder Luftpolsterfolie darüberlegen.",
         "advice.pot": "Im Topf: {crops} hereinholen oder an die Hauswand stellen, mit Luftpolsterfolie um den Topf.",
@@ -115,6 +120,11 @@ def place_text(language: str, key: str, **kwargs: object) -> str:
     """Return a text about a place in the given language, falling back to Dutch."""
     value = TEXTS.get(language, {}).get(key) or TEXTS[DEFAULT_LANGUAGE][key]
     return value.format(**kwargs) if kwargs else value
+
+
+def ground(location: str) -> str:
+    """Return the place that takes the same cold: a raised bed stands in the open as well."""
+    return OPEN if location == RAISED else location
 
 
 # ---------- calendar ----------
@@ -214,7 +224,7 @@ def cold_advice(language: str, at_risk: Mapping[str, list[str]]) -> list[str]:
     return [
         place_text(language, f"advice.{location}", crops=", ".join(at_risk[location]))
         for location in LOCATIONS
-        if location != OPEN and at_risk.get(location)
+        if ground(location) != OPEN and at_risk.get(location)
     ]
 
 
@@ -233,9 +243,9 @@ def dry_days_for(high: float | None, location: str) -> int:
         high += DAY_WARMTH_C[location]
         if high >= 30:
             return 1
-    if high >= 25:
-        return 2
-    return 5 if high < 15 else 3
+    days = 2 if high >= 25 else 5 if high < 15 else 3
+    # Water runs out of a raised bed, and its sides warm up: a day less than open ground.
+    return days - 1 if location == RAISED else days
 
 
 def rain_needed(normal_mm: float, location: str) -> float | None:

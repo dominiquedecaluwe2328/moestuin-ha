@@ -11,6 +11,8 @@
           "language": "Taal",
           "location": "Locatie van de moestuin",
           "climate": "Klimaat",
+          "temperature_unit": "Temperatuur in",
+          "rain_unit": "Regen in",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -29,6 +31,7 @@
           "language": "Taal voor gewasnamen, tips en meldingen.",
           "location": "Standaard de thuislocatie van Home Assistant.",
           "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
+          "temperature_unit": "Automatisch neemt de instelling van Home Assistant over.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
@@ -49,6 +52,8 @@
           "language": "Taal",
           "location": "Locatie van de moestuin",
           "climate": "Klimaat",
+          "temperature_unit": "Temperatuur in",
+          "rain_unit": "Regen in",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -62,12 +67,14 @@
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Harvestino in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen",
-          "share_new_plants": "Nieuwe planten delen voor de gewassenlijst"
+          "share_new_plants": "Nieuwe planten delen voor de gewassenlijst",
+          "plus_account": "Harvestino Plus: mijn account koppelen"
         },
         "data_description": {
           "language": "Taal voor gewasnamen, tips en meldingen.",
           "location": "Hiermee bepaalt Harvestino je klimaat en haalt het de weerhistorie op.",
           "climate": "Bepaalt wanneer je kunt zaaien, planten en oogsten. Automatisch kijkt naar de plek en hoogte van je tuin.",
+          "temperature_unit": "Automatisch neemt de instelling van Home Assistant over.",
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
@@ -76,9 +83,34 @@
           "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Harvestino, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
           "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Harvestino ook op andere dagen.",
           "notify_time": "Geldt ook voor het weekoverzicht op zaterdag. Kies een tijd in de ochtend.",
-          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Harvestino de volgende ochtend of er schade is."
+          "notify_checkups": "Op zaterdag vragen over opkomen, aanslaan en groeien. Na veel regen, storm, hagel, grote hitte of nachtvorst vraagt Harvestino de volgende ochtend of er schade is.",
+          "plus_account": "Zonder account gebruik je de gratis versie: 10 planten en alle basisfuncties. Zet dit uit om het account te ontkoppelen; je tuin blijft staan."
+        }
+      },
+      "account": {
+        "title": "Je Harvestino-account",
+        "description": "Vul het e-mailadres van je Harvestino-account in. Je krijgt een code per e-mail.",
+        "data": {
+          "email": "E-mailadres"
+        }
+      },
+      "code": {
+        "title": "Code invullen",
+        "description": "Vul de code in die naar {email} is gestuurd.",
+        "data": {
+          "code": "Code"
         }
       }
+    },
+    "error": {
+      "too_many": "Te vaak geprobeerd. Wacht even en probeer het opnieuw.",
+      "not_invited": "Dit e-mailadres mag hier nog geen account gebruiken.",
+      "mail_unavailable": "De code kon niet verstuurd worden. Probeer het later opnieuw.",
+      "wrong_code": "Deze code klopt niet.",
+      "code_expired": "Deze code is niet meer geldig. Begin opnieuw voor een nieuwe code.",
+      "cannot_connect": "Harvestino is nu niet bereikbaar. Probeer het later opnieuw.",
+      "terms_required": "Er is nog geen account met dit e-mailadres. Maak er eerst een aan op de website van Harvestino.",
+      "blocked": "Dit account is geblokkeerd. Neem contact op met Harvestino."
     }
   },
   "selector": {
@@ -106,6 +138,20 @@
         "warm_south": "Zuidelijk halfrond, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs; Kaapstad, Gqeberha)",
         "subtropical_south": "Zuidelijk halfrond, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales; Durban, Lowveld)",
         "tropical_south": "Zuidelijk halfrond, tropisch (Darwin, Cairns, Broome)"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automatisch, zoals Home Assistant",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automatisch, zoals Home Assistant",
+        "mm": "Millimeter (mm)",
+        "inch": "Inch"
       }
     },
     "crop": {
@@ -256,6 +302,7 @@
     "bed_location": {
       "options": {
         "open": "Open grond",
+        "raised": "Verhoogd bed",
         "greenhouse": "Kas",
         "cold_frame": "Koude bak",
         "pot": "Pot"
@@ -360,6 +407,7 @@
         "sprouted": "Komt het op?",
         "settled": "Is het aangeslagen?",
         "growing": "Hoe groeit het?",
+        "standing": "Staat het nog in de moestuin?",
         "recovered": "Is het hersteld?",
         "weather": "Schade door het weer"
       }
@@ -370,6 +418,15 @@
         "partly": "Matig",
         "bad": "Slecht",
         "later": "Later vragen"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Zand",
+        "loam": "Leem",
+        "clay": "Klei",
+        "peat": "Veen",
+        "potting": "Potgrond"
       }
     }
   },
@@ -587,7 +644,11 @@
         },
         "location": {
           "name": "Plek",
-          "description": "Open grond, kas, koude bak of pot. Past de kalender, het water geven en de vorstmeldingen aan."
+          "description": "Open grond, verhoogd bed, kas, koude bak of pot. Past de kalender, het water geven en de vorstmeldingen aan."
+        },
+        "soil": {
+          "name": "Grondsoort",
+          "description": "Alleen als de grond hier anders is dan in de rest van de tuin."
         },
         "x": {
           "name": "Van links",
@@ -962,6 +1023,16 @@
         "photo": {
           "name": "Foto",
           "description": "Een foto uit de mediabibliotheek van Home Assistant."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Grondsoort van de tuin instellen",
+      "description": "Past het water geven en bemesten aan, en laat zien welke gewassen hier goed groeien.",
+      "fields": {
+        "soil": {
+          "name": "Grondsoort",
+          "description": "Zand, leem, klei, veen of onbekend."
         }
       }
     }

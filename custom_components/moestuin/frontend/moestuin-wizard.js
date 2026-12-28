@@ -254,7 +254,7 @@ const TEXTS = {
       },
       soil: {
         sand: ["Sand", "locker, trocknet schnell"], clay: ["Ton", "schwer und klebrig"], loam: ["Lehm", "krümelig und fruchtbar"],
-        peat: ["Torf", "dunkel und feucht"], unknown: ["Weiß ich nicht", "kein Problem"],
+        peat: ["Moorboden", "dunkel und feucht"], unknown: ["Weiß ich nicht", "kein Problem"],
       },
       sun: { full_sun: ["Volle Sonne", "6 Stunden am Tag oder mehr"], partial_shade: ["Halbschatten", "3 bis 6 Stunden am Tag"], shade: ["Schatten", "weniger als 3 Stunden am Tag"] },
       experience: { beginner: ["Nein, ich fange gerade an", "wir wählen einfache Kulturen"], experienced: ["Ja, ich habe Erfahrung", "es darf auch schwieriger sein"] },
@@ -284,7 +284,7 @@ const TEXTS = {
       sand: "Sandboden trocknet schnell aus. Arbeite vor der Aussaat Kompost ein und gieße bei Trockenheit etwas öfter.",
       clay: "Tritt nicht auf nassen Tonboden und grabe ihn nicht um, solange er klebt. Jedes Jahr eine Schicht Kompost macht ihn lockerer.",
       loam: "Lehm eignet sich für fast alles. Eine dünne Schicht Kompost pro Jahr reicht.",
-      peat: "Torf hält viel Wasser und ist oft sauer. Etwas Kalk, lange vor der Aussaat, hilft.",
+      peat: "Moorboden hält viel Wasser und ist oft sauer. Etwas Kalk, lange vor der Aussaat, hilft.",
       unknown: "Drücke eine Handvoll feuchte Erde. Zerfällt sie, ist es Sand. Bleibt sie eine glatte Kugel, ist es Ton.",
       raised: "Fülle deine Hochbeete mit einer Mischung aus Pflanzerde und Kompost und fülle sie jedes Jahr vor der Saison auf.",
       balcony: "Nimm Töpfe mit Löchern im Boden und gieße bei warmem Wetter täglich. Tomaten und Kartoffeln brauchen einen großen Topf.",
@@ -530,6 +530,7 @@ class MoestuinWizard extends HTMLElement {
       <h2 tabindex="-1">${esc(t.proposal)}</h2>
       <p class="hint">${place === "balcony" ? "" : `${esc(t.neighbours)} `}${esc(t.proposal_hint)}</p>
       <div class="beds ${place}">${beds}</div>
+      ${this._proposal.left_out ? `<p class="hint">${esc(this._proposal.left_out)}</p>` : ""}
       ${missing ? `<ul class="missing">${missing}</ul>` : ""}
       <div class="tip"><span aria-hidden="true">💡</span><span>${esc(t.soil_tip[place === "garden" ? soil : place])}</span></div>
       ${this._message ? `<p class="error" role="alert">${esc(this._message)}</p>` : ""}

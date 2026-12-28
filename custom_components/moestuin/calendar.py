@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .activities import activities
-from .const import ACTIONS, LOG_FERTILIZE
+from .const import ACTION_HARVEST, ACTIONS, LOG_FERTILIZE
 from .data import MoestuinConfigEntry, MoestuinData
 from .entity import MoestuinEntity
 from .locations import own_early_plants
@@ -38,6 +38,8 @@ def month_events(data: MoestuinData, year: int, month: int) -> list[CalendarEven
     in_garden = {plant.crop_id for plant in data.garden.growing}
     events: list[CalendarEvent] = []
     for action, crops in data.crops.for_month(month, in_garden).items():
+        if action == ACTION_HARVEST:
+            continue  # below: only what really grows in the garden
         early = own_early_plants(data, month, action)
         if not crops and not early:
             continue
@@ -52,6 +54,16 @@ def month_events(data: MoestuinData, year: int, month: int) -> list[CalendarEven
                 summary=f"{text(language, action)}: {', '.join(title_names)}",
                 description="\n".join(f"• {name}" for name in early + names),
                 uid=f"{action}-{start.isoformat()}",
+            )
+        )
+    if ripe := data.garden.harvestable(year, month, dt_util.now().date()):
+        events.append(
+            CalendarEvent(
+                start=start,
+                end=end,
+                summary=f"{text(language, ACTION_HARVEST)}: {', '.join(ripe)}",
+                description="\n".join(f"• {name}" for name in ripe),
+                uid=f"{ACTION_HARVEST}-{start.isoformat()}",
             )
         )
     order = {action: index for index, action in enumerate(ACTIONS)}

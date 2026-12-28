@@ -26,6 +26,7 @@ from homeassistant.util import dt as dt_util
 
 from .climate import garden_location, is_near_home
 from .const import DOMAIN
+from .plans import ERR_PLUS_NEEDED, WEATHER_HISTORY, PlusNeeded
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -279,6 +280,11 @@ async def ws_weather_history(
             break
     else:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
+        return
+    try:
+        entry.runtime_data.account.require(WEATHER_HISTORY, entry.runtime_data.language)
+    except PlusNeeded as err:
+        connection.send_error(msg["id"], ERR_PLUS_NEEDED, str(err))
         return
     history: WeatherHistory = entry.runtime_data.history
     try:
