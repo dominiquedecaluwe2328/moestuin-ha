@@ -11,7 +11,7 @@ const FOODS = ["salad", "fruiting", "roots", "legumes", "cabbages", "leafy", "on
 const ANSWER_ICONS = {
   place: { garden: "mdi:shovel", raised: "mdi:package-variant", balcony: "mdi:balcony" },
   size: { small: "mdi:size-s", medium: "mdi:size-m", large: "mdi:size-l" },
-  soil: { sand: "mdi:beach", clay: "mdi:pot-mix-outline", loam: "mdi:layers", peat: "mdi:water", unknown: "mdi:help" },
+  soil: { sand: "mdi:beach", clay: "mdi:pot-mix-outline", loam: "mdi:layers", peat: "mdi:water", mixed: "mdi:shovel", unknown: "mdi:help" },
   sun: { full_sun: "mdi:white-balance-sunny", partial_shade: "mdi:weather-partly-cloudy", shade: "mdi:tree" },
   experience: { beginner: "mdi:sprout", experienced: "mdi:tree" },
 };
@@ -47,7 +47,7 @@ const TEXTS = {
       },
       soil: {
         sand: ["Zand", "los, water zakt snel weg"], clay: ["Klei", "zwaar en plakkerig"], loam: ["Leem", "kruimelig en vruchtbaar"],
-        peat: ["Veen", "donker en vochtig"], unknown: ["Weet ik niet", "geen probleem"],
+        peat: ["Veen", "donker en vochtig"], mixed: ["Zelf gemengd", "met tuinaarde of potgrond"], unknown: ["Weet ik niet", "geen probleem"],
       },
       sun: { full_sun: ["Volle zon", "6 uur of meer per dag"], partial_shade: ["Halfschaduw", "3 tot 6 uur per dag"], shade: ["Schaduw", "minder dan 3 uur per dag"] },
       experience: { beginner: ["Nee, ik begin net", "we kiezen makkelijke gewassen"], experienced: ["Ja, ik heb ervaring", "er mag ook iets lastigers bij"] },
@@ -78,6 +78,7 @@ const TEXTS = {
       clay: "Loop niet op natte klei en spit hem niet als hij plakt. Met elk jaar een laag compost wordt hij losser.",
       loam: "Leem is fijne grond voor bijna alles. Een laagje compost per jaar is genoeg.",
       peat: "Veen houdt veel water vast en is vaak zuur. Een beetje kalk, ruim voor het zaaien, helpt.",
+      mixed: "Een mengsel zakt elk jaar wat in. Vul het in het voorjaar aan met een laag compost.",
       unknown: "Knijp een handje vochtige grond samen. Valt het uit elkaar, dan is het zand. Blijft het een gladde bal, dan is het klei.",
       raised: "Vul je bakken met een mengsel van potgrond en compost, en vul ze elk jaar voor het seizoen bij.",
       balcony: "Neem potten met gaten in de bodem en geef bij warm weer elke dag water. Voor tomaten en aardappelen is een grote pot nodig.",
@@ -116,7 +117,7 @@ const TEXTS = {
       },
       soil: {
         sand: ["Sand", "loose, drains quickly"], clay: ["Clay", "heavy and sticky"], loam: ["Loam", "crumbly and fertile"],
-        peat: ["Peat", "dark and moist"], unknown: ["I don't know", "no problem"],
+        peat: ["Peat", "dark and moist"], mixed: ["Own mix", "with topsoil or potting soil"], unknown: ["I don't know", "no problem"],
       },
       sun: { full_sun: ["Full sun", "6 hours a day or more"], partial_shade: ["Partial shade", "3 to 6 hours a day"], shade: ["Shade", "less than 3 hours a day"] },
       experience: { beginner: ["No, I'm just starting", "we choose easy crops"], experienced: ["Yes, I have experience", "something harder is fine too"] },
@@ -147,6 +148,7 @@ const TEXTS = {
       clay: "Don't walk on wet clay and don't dig it while it is sticky. A layer of compost every year makes it looser.",
       loam: "Loam suits almost everything. A thin layer of compost a year is enough.",
       peat: "Peat holds a lot of water and is often acidic. A little lime, well before sowing, helps.",
+      mixed: "A mix sinks a little every year. Top it up with a layer of compost in spring.",
       unknown: "Squeeze a handful of moist soil. If it falls apart it is sand. If it stays a smooth ball it is clay.",
       raised: "Fill your raised beds with a mix of potting soil and compost, and top them up every year before the season.",
       balcony: "Use pots with holes in the bottom and water every day in warm weather. Tomatoes and potatoes need a large pot.",
@@ -185,7 +187,7 @@ const TEXTS = {
       },
       soil: {
         sand: ["Sable", "léger, sèche vite"], clay: ["Argile", "lourd et collant"], loam: ["Limon", "friable et fertile"],
-        peat: ["Tourbe", "sombre et humide"], unknown: ["Je ne sais pas", "ce n'est pas grave"],
+        peat: ["Tourbe", "sombre et humide"], mixed: ["Mélange maison", "avec terre de jardin ou terreau"], unknown: ["Je ne sais pas", "ce n'est pas grave"],
       },
       sun: { full_sun: ["Plein soleil", "6 heures par jour ou plus"], partial_shade: ["Mi-ombre", "3 à 6 heures par jour"], shade: ["Ombre", "moins de 3 heures par jour"] },
       experience: { beginner: ["Non, je débute", "nous choisissons des cultures faciles"], experienced: ["Oui, j'ai de l'expérience", "plus difficile, ça va aussi"] },
@@ -216,6 +218,7 @@ const TEXTS = {
       clay: "Ne marchez pas sur l'argile humide et ne la bêchez pas quand elle colle. Une couche de compost chaque année l'allège.",
       loam: "Le limon convient à presque tout. Une fine couche de compost par an suffit.",
       peat: "La tourbe retient beaucoup d'eau et est souvent acide. Un peu de chaux, bien avant les semis, aide.",
+      mixed: "Un mélange se tasse un peu chaque année. Complétez-le au printemps avec une couche de compost.",
       unknown: "Pressez une poignée de terre humide. Si elle s'effrite, c'est du sable. Si elle reste en boule lisse, c'est de l'argile.",
       raised: "Remplissez vos bacs d'un mélange de terreau et de compost, et complétez-les chaque année avant la saison.",
       balcony: "Utilisez des pots percés et arrosez chaque jour par temps chaud. Les tomates et les pommes de terre ont besoin d'un grand pot.",
@@ -254,7 +257,7 @@ const TEXTS = {
       },
       soil: {
         sand: ["Sand", "locker, trocknet schnell"], clay: ["Ton", "schwer und klebrig"], loam: ["Lehm", "krümelig und fruchtbar"],
-        peat: ["Moorboden", "dunkel und feucht"], unknown: ["Weiß ich nicht", "kein Problem"],
+        peat: ["Moorboden", "dunkel und feucht"], mixed: ["Eigene Mischung", "mit Gartenerde oder Pflanzerde"], unknown: ["Weiß ich nicht", "kein Problem"],
       },
       sun: { full_sun: ["Volle Sonne", "6 Stunden am Tag oder mehr"], partial_shade: ["Halbschatten", "3 bis 6 Stunden am Tag"], shade: ["Schatten", "weniger als 3 Stunden am Tag"] },
       experience: { beginner: ["Nein, ich fange gerade an", "wir wählen einfache Kulturen"], experienced: ["Ja, ich habe Erfahrung", "es darf auch schwieriger sein"] },
@@ -285,6 +288,7 @@ const TEXTS = {
       clay: "Tritt nicht auf nassen Tonboden und grabe ihn nicht um, solange er klebt. Jedes Jahr eine Schicht Kompost macht ihn lockerer.",
       loam: "Lehm eignet sich für fast alles. Eine dünne Schicht Kompost pro Jahr reicht.",
       peat: "Moorboden hält viel Wasser und ist oft sauer. Etwas Kalk, lange vor der Aussaat, hilft.",
+      mixed: "Eine Mischung sackt jedes Jahr etwas zusammen. Fülle sie im Frühjahr mit einer Schicht Kompost auf.",
       unknown: "Drücke eine Handvoll feuchte Erde. Zerfällt sie, ist es Sand. Bleibt sie eine glatte Kugel, ist es Ton.",
       raised: "Fülle deine Hochbeete mit einer Mischung aus Pflanzerde und Kompost und fülle sie jedes Jahr vor der Saison auf.",
       balcony: "Nimm Töpfe mit Löchern im Boden und gieße bei warmem Wetter täglich. Tomaten und Kartoffeln brauchen einen großen Topf.",

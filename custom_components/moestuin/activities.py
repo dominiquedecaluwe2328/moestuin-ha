@@ -161,6 +161,12 @@ class ActivityCalendar:
 
     def _possible_starts(self, subject: _Subject) -> None:
         """Fill in when a plant that is not in the ground yet can be sown and planted."""
+        if planned := subject.plant.planned:
+            # The user picked a day: only that month counts. A day that has passed can still be done.
+            chosen = max(_index(subject.plant.planned_on), self._now)
+            if planned["action"] != ACTION_SOW_INDOORS:
+                subject.starts = {chosen: planned["action"]}
+                return
         months = subject.plant.months(subject.location)
         put_in = LOG_SET_OUT if subject.plant.kind in ("bulb", "tuber") else ACTION_PLANT_OUT
         for index in self._horizon:
@@ -171,8 +177,16 @@ class ActivityCalendar:
                 subject.starts[index] = put_in
             elif month in months[ACTION_SOW_OUTDOORS] and not subject.raised:
                 subject.starts[index] = ACTION_SOW_OUTDOORS
+        if planned and not subject.raised:
+            subject.starts = {
+                start: action for start, action in subject.starts.items()
+                if chosen < start <= chosen + MAX_RAISING_MONTHS and action == put_in
+            }
         self._keep_one_season(subject)
         if subject.raised:
+            return
+        if planned:
+            subject.sow_indoors = [chosen]
             return
         grown_inside = not months[ACTION_PLANT_OUT] and not months[ACTION_SOW_OUTDOORS]  # sprouts
         out = [i for i in subject.starts if _month(i) in months[ACTION_PLANT_OUT]]

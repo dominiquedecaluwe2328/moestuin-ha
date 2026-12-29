@@ -259,7 +259,17 @@ save_bed:
             - loam
             - clay
             - peat
+            - mixed
             - potting
+    sun:
+      required: false
+      selector:
+        select:
+          translation_key: bed_sun
+          options:
+            - full_sun
+            - partial_shade
+            - shade
     x:
       required: false
       selector:
@@ -446,6 +456,7 @@ set_soil:
             - loam
             - clay
             - peat
+            - mixed
             - unknown
 
 set_plan:
@@ -487,6 +498,13 @@ arrange_bed:
     plants:
       required: true
       example: '[{"plant": "Tomaat", "area": {"x": 5, "y": 5, "width": 120, "length": 90}}]'
+      selector:
+        object:
+place_crops:
+  fields:
+    crops:
+      required: true
+      example: '[{"crop": "carrot", "bed": "Bed 1", "area": {"x": 5, "y": 5, "width": 110, "length": 60}}]'
       selector:
         object:
 make_year_plan:
@@ -581,6 +599,7 @@ setup_garden:
             - clay
             - loam
             - peat
+            - mixed
             - unknown
     sun:
       required: false
@@ -723,6 +742,7 @@ answer_checkup:
         select:
           translation_key: checkup_question
           options:
+            - begun
             - sprouted
             - settled
             - growing
@@ -761,5 +781,51 @@ answer_checkup:
     photo:
       required: false
       example: "media-source://media_source/local/moestuin/tomaat.jpg"
+      selector:
+        text:
+save_note:
+  fields:
+    note_id:
+      required: false
+      selector:
+        text:
+    title:
+      required: false
+      example: "Idee voor volgend jaar"
+      selector:
+        text:
+    text:
+      required: false
+      example: "Tomaten verder uit elkaar zetten"
+      selector:
+        text:
+          multiline: true
+    date:
+      required: false
+      selector:
+        date:
+    plant:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    bed:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
+    photo:
+      required: false
+      example: "media-source://media_source/local/moestuin/tomaat.jpg"
+      selector:
+        text:
+    pinned:
+      required: false
+      selector:
+        boolean:
+delete_note:
+  fields:
+    note_id:
+      required: true
       selector:
         text:

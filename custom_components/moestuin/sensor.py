@@ -242,6 +242,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
             "soil": garden.soil,
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "reviews": garden.reviews(),
+            "notebook_changed": garden.notebook_changed,
             "open_checkups": open_count(self.data, today),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }

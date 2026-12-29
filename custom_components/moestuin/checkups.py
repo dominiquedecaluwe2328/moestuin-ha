@@ -70,13 +70,14 @@ ATTR_ANSWER: Final = "answer"
 ATTR_DAMAGED: Final = "damaged"
 ATTR_UNTIL: Final = "until"
 
+BEGUN: Final = "begun"  # was it sown or planted on the planned day?
 SPROUTED: Final = "sprouted"
 SETTLED: Final = "settled"
 GROWING: Final = "growing"
 RECOVERED: Final = "recovered"
 WEATHER: Final = "weather"
 STANDING: Final = QUESTION_STANDING
-PLANT_QUESTIONS: Final = (SPROUTED, SETTLED, GROWING, RECOVERED, STANDING)
+PLANT_QUESTIONS: Final = (BEGUN, SPROUTED, SETTLED, GROWING, RECOVERED, STANDING)
 
 GOOD: Final = "good"
 PARTLY: Final = "partly"
@@ -241,15 +242,9 @@ def _answers(plant: GardenPlant, question: str | None = None) -> list[dict[str, 
 
 def stands_outside(data: MoestuinData, plant: GardenPlant, day: date) -> bool:
     """Return True for a plant that is in the garden on this day, not on a windowsill or still a plan."""
-    if not plant.in_season(day, data.garden.location_of(plant)):
-        return False
-    if plant.added_on and plant.added_on > day.isoformat() and not plant.log:
-        return False  # it was not on the list yet
+    # On the list without a date, or sown indoors only: then it is not there yet.
     started = _days(plant, IN_GROUND_ACTIONS)
-    if not started:
-        # On the list without a date: it can be there. Sown indoors only: it is not.
-        return not _days(plant, (ACTION_SOW_INDOORS,))
-    return min(started) <= day
+    return bool(started) and min(started) <= day and plant.in_season(day, data.garden.location_of(plant))
 
 
 def _season_start(plant: GardenPlant, today: date) -> date | None:
@@ -263,6 +258,11 @@ def _season_start(plant: GardenPlant, today: date) -> date | None:
             break
         start = previous
     return start
+
+
+def _begun_question(plant: GardenPlant, today: date) -> tuple[str, date] | None:
+    """Return the question whether a plant was sown or planted, from the day it was planned for."""
+    return (BEGUN, day) if (day := plant.planned_on) and day <= today else None
 
 
 def _start_question(plant: GardenPlant, today: date) -> tuple[str, date] | None:
@@ -327,7 +327,7 @@ def _standing_question(data: MoestuinData, plant: GardenPlant, today: date) -> t
     """Return the question whether a plant is still there, once its harvest is over in this climate."""
     if plant.picked and (last := plant.last_harvest):
         due = last + timedelta(days=PICK_PAUSE_DAYS)
-    elif (end := plant.harvest_end(data.garden.location_of(plant), today)) and end < today:
+    elif (end := plant.harvest_end(data.garden.location_of(plant))) and end < today:
         due = end + timedelta(days=1)
     else:
         return None
@@ -341,7 +341,8 @@ def plant_questions(data: MoestuinData, today: date) -> list[dict[str, Any]]:
     found = []
     for plant in data.garden.growing:
         asked = (
-            _standing_question(data, plant, today)
+            _begun_question(plant, today)
+            or _standing_question(data, plant, today)
             or _start_question(plant, today)
             or _growth_question(data, plant, today)
         )
@@ -438,6 +439,8 @@ def _advice(data: MoestuinData, plant: GardenPlant, question: str, answer: str, 
     """Return what to do after an answer. Nothing when all is well."""
     if answer in (GOOD, LATER) or question == STANDING:
         return None
+    if question == BEGUN:
+        return checkup_text(language, f"advice.begun.{answer}")
     lines = [checkup_text(language, f"advice.{question}")]
     months = plant.months(data.garden.location_of(plant))
     if question == SPROUTED and answer == BAD and plant.kind == "seed":
@@ -577,6 +580,11 @@ async def async_answer_plant(
         await garden.async_snooze(plant.uid, today + timedelta(days=AGAIN_DAYS))
         return None
     advice = _advice(data, plant, question, answer, today, language)
+    if question == BEGUN:
+        _answer_begun(plant, answer, today, note, photo)
+        garden.snoozed.pop(plant.uid, None)
+        await garden.async_update(plant)
+        return advice
     text = checkup_text(language, f"log.{question}.{answer}")
     entry = plant.add_log(LOG_CHECKUP, today, ". ".join(filter(None, [text, note])), photo=photo)
     entry.update(question=question, answer=answer)
@@ -588,6 +596,18 @@ async def async_answer_plant(
     garden.snoozed.pop(plant.uid, None)
     await garden.async_update(plant)
     return advice
+
+
+def _answer_begun(plant: GardenPlant, answer: str, today: date, note: str | None, photo: str | None) -> None:
+    """Move the plan to the diary, a week ahead, or away."""
+    if (planned := plant.planned) is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="checkup_closed")
+    if answer == GOOD:
+        plant.add_log(planned["action"], min(plant.planned_on, today), note, photo=photo)
+    elif answer == PARTLY:
+        plant.planned = {**planned, "date": (today + timedelta(days=AGAIN_DAYS)).isoformat()}
+    else:
+        plant.planned = None
 
 
 # ---------- action and websocket ----------

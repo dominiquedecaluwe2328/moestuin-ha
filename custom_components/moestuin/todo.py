@@ -56,7 +56,7 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
             uid=plant.uid,
             summary=plant.name,
             status=TodoItemStatus.COMPLETED if plant.harvested else TodoItemStatus.NEEDS_ACTION,
-            due=date.fromisoformat(plant.planted_on) if plant.planted_on else None,
+            due=date.fromisoformat(plant.planted_on) if plant.planted_on else plant.planned_on,
             description=plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units),
         )
 
@@ -66,8 +66,8 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
         return [self._item(plant) for plant in self.data.garden.plants]
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
-        """Add a plant. Details come from the built-in list or from AI."""
-        planted = item.due if isinstance(item.due, date) else dt_util.now().date()
+        """Add a plant. Details come from the built-in list or from AI. Without a date it has not begun."""
+        planted = item.due if isinstance(item.due, date) else None
         async with async_acting_as(self.hass, self._context):
             await self.data.async_add_plant(self.hass, item.summary or "", planted, item.description)
 
@@ -86,7 +86,19 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
             plant.harvested = harvested
         if item.summary:
             plant.name = item.summary
-        plant.planted_on = item.due.isoformat() if isinstance(item.due, date) else None
+        due = item.due if isinstance(item.due, date) else None
+        if due == self._item(plant).due:
+            pass  # only something else changed
+        elif due is None:
+            plant.planted_on = plant.planned = None
+        elif due > dt_util.now().date():
+            plant.planted_on = None
+            if not plant.in_ground:
+                action = plant.planned["action"] if plant.planned else plant.begin_action
+                plant.begin(action, due, dt_util.now().date())
+        else:
+            plant.planted_on, plant.planned = due.isoformat(), None
+            plant.ensure_log()
         # The description is generated; keep only what the user typed below it.
         if item.description is not None and item.description != plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units):
             generated = plant.describe(self.data.language, self.data.garden.location_of(plant), self.data.units)

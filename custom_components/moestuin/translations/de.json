@@ -125,19 +125,47 @@
     "climate": {
       "options": {
         "auto": "Automatisch, nach deinem Standort",
-        "temperate": "Westeuropa, Seeklima (Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs; Nordwestküste der USA)",
-        "continental": "Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec; hoher Süden Jordaniens)",
-        "cool": "Nordeuropa, kühl (Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen; Ostküste Kanadas)",
-        "nordic": "Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island; kanadische Prärie, Alaska)",
-        "mild": "Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens; Hochland Jordaniens)",
-        "warm": "Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens; Jordantal und Akaba)",
-        "tropical": "Ohne Frost, tropisch (Südflorida, Hawaii)",
-        "cool_south": "Südhalbkugel, kühles Hochland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
-        "temperate_south": "Südhalbkugel, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat; Osten des Freistaats, Ausläufer der Drakensberge)",
-        "mild_south": "Südhalbkugel, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales; Johannesburg, Pretoria, Bloemfontein)",
-        "warm_south": "Südhalbkugel, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs; Kapstadt, Gqeberha)",
-        "subtropical_south": "Südhalbkugel, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales; Durban, Lowveld)",
-        "tropical_south": "Südhalbkugel, tropisch (Darwin, Cairns, Broome)"
+        "europe_temperate": "Europa: Westeuropa, Seeklima (Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs)",
+        "europe_continental": "Europa: Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich)",
+        "europe_cool": "Europa: Nordeuropa, kühl (Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen)",
+        "europe_nordic": "Europa: Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island)",
+        "europe_mild": "Europa: Südeuropa, mild (Südfrankreich, Italien, spanische Küste)",
+        "europe_warm": "Europa: Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta)",
+        "north_america_temperate": "Nordamerika: Nordwestküste, Seeklima (Seattle, Portland, Vancouver)",
+        "north_america_continental": "Nordamerika: Nordosten und Mittlerer Westen, kontinental (New York, Chicago, Denver, Süden von Ontario und Quebec)",
+        "north_america_cool": "Nordamerika: Ostküste Kanadas, kühl (Halifax, Fredericton, Stadt Québec, Norden Neuenglands)",
+        "north_america_nordic": "Nordamerika: Hoher Norden, kurzer Sommer (kanadische Prärie, Alaska)",
+        "north_america_mild": "Nordamerika: Südosten und Mitte Kaliforniens, mild (Atlanta, Dallas, Nashville, San Francisco)",
+        "north_america_warm": "Nordamerika: Tiefer Süden, fast kein Frost (Golfküste, größter Teil Floridas, Süden Kaliforniens)",
+        "north_america_tropical": "Nordamerika: Ohne Frost, tropisch (Südflorida, Puerto Rico)",
+        "asia_continental": "Asien: Jordanien, hoher Süden (Tafilah, Schobak, Ma'an)",
+        "asia_mild": "Asien: Jordanien, Hochland, mild (Amman, Irbid, Karak)",
+        "asia_warm": "Asien: Jordanien, Tal, fast kein Frost (Jordantal, Totes Meer, Akaba)",
+        "africa_cool_south": "Afrika: Südliches Afrika, kühles Hochland (Sutherland, Dullstroom, Lesotho)",
+        "africa_temperate_south": "Afrika: Südafrika, gemäßigt mit Frost (Osten des Freistaats, Ausläufer der Drakensberge)",
+        "africa_mild_south": "Afrika: Südafrika, mild mit leichtem Frost (Johannesburg, Pretoria, Bloemfontein)",
+        "africa_warm_south": "Afrika: Südafrika, fast kein Frost (Kapstadt, Gqeberha)",
+        "africa_subtropical_south": "Afrika: Südafrika, subtropisch (Durban, Lowveld)",
+        "oceania_cool_south": "Australien und Ozeanien: Australien, kühles Hochland (Snowy Mountains)",
+        "oceania_temperate_south": "Australien und Ozeanien: Australien, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat)",
+        "oceania_mild_south": "Australien und Ozeanien: Australien, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales)",
+        "oceania_warm_south": "Australien und Ozeanien: Australien, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Australien und Ozeanien: Australien, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales)",
+        "oceania_tropical_south": "Australien und Ozeanien: Australien, tropisch (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Australien und Ozeanien: Hawaii, tropisch (Honolulu, Hilo)",
+        "temperate": "Gemäßigtes Seeklima",
+        "continental": "Kontinental",
+        "cool": "Kühl",
+        "nordic": "Kurzer Sommer",
+        "mild": "Mild",
+        "warm": "Fast kein Frost",
+        "tropical": "Ohne Frost, tropisch",
+        "cool_south": "Südhalbkugel, kühles Hochland",
+        "temperate_south": "Südhalbkugel, gemäßigt mit Frost",
+        "mild_south": "Südhalbkugel, mild mit leichtem Frost",
+        "warm_south": "Südhalbkugel, fast kein Frost",
+        "subtropical_south": "Südhalbkugel, subtropisch",
+        "tropical_south": "Südhalbkugel, tropisch"
       }
     },
     "temperature_unit": {
@@ -328,6 +356,7 @@
         "clay": "Ton",
         "loam": "Lehm",
         "peat": "Moorboden",
+        "mixed": "Eigene Mischung",
         "unknown": "Weiß ich nicht"
       }
     },
@@ -404,6 +433,7 @@
     },
     "checkup_question": {
       "options": {
+        "begun": "Wie geplant gesät oder gepflanzt?",
         "sprouted": "Keimt es?",
         "settled": "Ist es angewachsen?",
         "growing": "Wie wächst es?",
@@ -426,7 +456,15 @@
         "loam": "Lehm",
         "clay": "Ton",
         "peat": "Moorboden",
+        "mixed": "Eigene Mischung",
         "potting": "Pflanzerde"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Volle Sonne",
+        "partial_shade": "Halbschatten",
+        "shade": "Schatten"
       }
     }
   },
@@ -545,6 +583,12 @@
     },
     "checkup_needs_plants": {
       "message": "Wähle, um welche Pflanze es geht."
+    },
+    "note_not_found": {
+      "message": "Diese Notiz steht nicht in deinem Notizbuch."
+    },
+    "empty_note": {
+      "message": "Schreib zuerst etwas oder füge ein Foto hinzu."
     }
   },
   "services": {
@@ -558,7 +602,7 @@
         },
         "planted_on": {
           "name": "Gepflanzt oder gesät am",
-          "description": "Das Datum, an dem du gesät oder gepflanzt hast."
+          "description": "Das Datum, an dem du gesät oder gepflanzt hast. Es darf auch ein Tag sein, der noch kommt: dann ist es ein Plan."
         },
         "notes": {
           "name": "Notizen",
@@ -649,6 +693,10 @@
         "soil": {
           "name": "Bodenart",
           "description": "Nur wenn der Boden hier anders ist als im Rest des Gartens."
+        },
+        "sun": {
+          "name": "Sonne",
+          "description": "Wie viel Sonne dieses Beet bekommt. Leer heißt unbekannt."
         },
         "x": {
           "name": "Von links",
@@ -835,6 +883,16 @@
         "plants": {
           "name": "Pflanzen",
           "description": "Liste mit Name oder ID jeder Pflanze und einer Fläche (area): x, y, width und length in cm ab der linken oberen Ecke des Beets. Ohne Fläche wählt die Zeichnung selbst einen Platz."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Kulturen in die Beete setzen",
+      "description": "Setzt Kulturen an ihren Platz in deinen Beeten, wie in der Aussaatberatung. Sie bekommen noch kein Pflanzdatum.",
+      "fields": {
+        "crops": {
+          "name": "Kulturen",
+          "description": "Liste mit Name oder ID jeder Kultur (crop), dem Beet (bed) und einer Fläche (area): x, y, width und length in cm ab der linken oberen Ecke des Beets."
         }
       }
     },
@@ -1032,7 +1090,55 @@
       "fields": {
         "soil": {
           "name": "Bodenart",
-          "description": "Sand, Lehm, Ton, Moorboden oder unbekannt."
+          "description": "Sand, Lehm, Ton, Moorboden, eigene Mischung oder unbekannt."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Notiz speichern",
+      "description": "Schreibt etwas in dein Notizbuch oder ändert eine Notiz.",
+      "fields": {
+        "note_id": {
+          "name": "Notiz-ID",
+          "description": "Leer lassen für eine neue Notiz."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Darf leer bleiben."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Was du dir merken möchtest."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leer lassen für heute."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name oder ID einer Pflanze in deinem Garten. Darf leer bleiben."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID eines Beets. Darf leer bleiben."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Medien-ID eines Fotos."
+        },
+        "pinned": {
+          "name": "Anheften",
+          "description": "Hält die Notiz ganz oben."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Notiz löschen",
+      "description": "Entfernt eine Notiz aus deinem Notizbuch.",
+      "fields": {
+        "note_id": {
+          "name": "Notiz-ID",
+          "description": "Notiz-ID"
         }
       }
     }

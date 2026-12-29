@@ -19,7 +19,7 @@ const ACTIONS = {
   harvest: { color: "#b8456f", soft: "#f8dde7" },
 };
 const GROUPS = {
-  herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato", fruit: "grape", field: "wheat",
+  herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato", fruit: "grape", field: "wheat", support: "french_marigold",
 };
 
 // How early a potato or strawberry is ready; other plants have no such type.
@@ -30,7 +30,7 @@ const TEXTS = {
     intro: (n) => `Zoek in ${n.toLocaleString("nl")} planten en rassen.`,
     search: "Zoek op naam, bijv. viooltje of Charlotte",
     all: "Alles",
-    groups: { herb: "Kruiden", flower: "Eetbare bloemen", vegetable: "Groenten", tomato: "Tomaten", potato: "Aardappelen", fruit: "Fruit en noten", field: "Granen en groenbemesters" },
+    groups: { herb: "Kruiden", flower: "Eetbare bloemen", vegetable: "Groenten", tomato: "Tomaten", potato: "Aardappelen", fruit: "Fruit en noten", field: "Granen en groenbemesters", support: "Ondersteunende planten" },
     when: "Wanneer",
     any: "Hele jaar",
     now: { sow: "Nu zaaien", plant_out: "Nu planten", harvest: "Nu oogsten" },
@@ -52,6 +52,7 @@ const TEXTS = {
     retry: "Opnieuw proberen",
     loading: "Encyclopedie laden…",
     buy: "Zaden kopen",
+    not_eaten: "Deze plant eet je niet. Hij staat er voor je andere planten.",
     pick_any_time: "Pluk wat je nodig hebt. Er is geen vaste oogstperiode.",
     actions: { sow_indoors: "Binnen zaaien", sow_outdoors: "Buiten zaaien", plant_out: "Uitplanten of poten", harvest: "Oogsten" },
     calendar: "Kalender",
@@ -88,7 +89,7 @@ const TEXTS = {
     intro: (n) => `Search ${n.toLocaleString("en")} plants and varieties.`,
     search: "Search by name, e.g. pansy or Charlotte",
     all: "All",
-    groups: { herb: "Herbs", flower: "Edible flowers", vegetable: "Vegetables", tomato: "Tomatoes", potato: "Potatoes", fruit: "Fruit and nuts", field: "Grains and green manure" },
+    groups: { herb: "Herbs", flower: "Edible flowers", vegetable: "Vegetables", tomato: "Tomatoes", potato: "Potatoes", fruit: "Fruit and nuts", field: "Grains and green manure", support: "Supporting plants" },
     when: "When",
     any: "All year",
     now: { sow: "Sow now", plant_out: "Plant now", harvest: "Harvest now" },
@@ -110,6 +111,7 @@ const TEXTS = {
     retry: "Try again",
     loading: "Loading the plant guide…",
     buy: "Buy seeds",
+    not_eaten: "You don't eat this plant. It is there for your other plants.",
     pick_any_time: "Pick what you need. There is no fixed harvest period.",
     actions: { sow_indoors: "Sow indoors", sow_outdoors: "Sow outdoors", plant_out: "Plant out", harvest: "Harvest" },
     calendar: "Calendar",
@@ -146,7 +148,7 @@ const TEXTS = {
     intro: (n) => `Cherchez parmi ${n.toLocaleString("fr")} plantes et variétés.`,
     search: "Chercher un nom, par ex. pensée ou Charlotte",
     all: "Tout",
-    groups: { herb: "Aromatiques", flower: "Fleurs comestibles", vegetable: "Légumes", tomato: "Tomates", potato: "Pommes de terre", fruit: "Fruits et noix", field: "Céréales et engrais verts" },
+    groups: { herb: "Aromatiques", flower: "Fleurs comestibles", vegetable: "Légumes", tomato: "Tomates", potato: "Pommes de terre", fruit: "Fruits et noix", field: "Céréales et engrais verts", support: "Plantes compagnes" },
     when: "Quand",
     any: "Toute l'année",
     now: { sow: "À semer maintenant", plant_out: "À planter maintenant", harvest: "À récolter maintenant" },
@@ -168,6 +170,7 @@ const TEXTS = {
     retry: "Réessayer",
     loading: "Chargement de l'encyclopédie…",
     buy: "Acheter des graines",
+    not_eaten: "Cette plante ne se mange pas. Elle est là pour vos autres plantes.",
     pick_any_time: "Cueillez selon vos besoins. Il n'y a pas de période de récolte fixe.",
     actions: { sow_indoors: "Semer à l'intérieur", sow_outdoors: "Semer dehors", plant_out: "Planter dehors", harvest: "Récolter" },
     calendar: "Calendrier",
@@ -204,7 +207,7 @@ const TEXTS = {
     intro: (n) => `Suche in ${n.toLocaleString("de")} Pflanzen und Sorten.`,
     search: "Name suchen, z. B. Stiefmütterchen oder Charlotte",
     all: "Alle",
-    groups: { herb: "Kräuter", flower: "Essbare Blüten", vegetable: "Gemüse", tomato: "Tomaten", potato: "Kartoffeln", fruit: "Obst und Nüsse", field: "Getreide und Gründüngung" },
+    groups: { herb: "Kräuter", flower: "Essbare Blüten", vegetable: "Gemüse", tomato: "Tomaten", potato: "Kartoffeln", fruit: "Obst und Nüsse", field: "Getreide und Gründüngung", support: "Helferpflanzen" },
     when: "Wann",
     any: "Ganzes Jahr",
     now: { sow: "Jetzt säen", plant_out: "Jetzt pflanzen", harvest: "Jetzt ernten" },
@@ -226,6 +229,7 @@ const TEXTS = {
     retry: "Noch einmal versuchen",
     loading: "Pflanzenlexikon wird geladen…",
     buy: "Saatgut kaufen",
+    not_eaten: "Diese Pflanze isst man nicht. Sie ist für deine anderen Pflanzen da.",
     pick_any_time: "Ernte, was du brauchst. Es gibt keine feste Erntezeit.",
     actions: { sow_indoors: "Drinnen säen", sow_outdoors: "Draußen säen", plant_out: "Auspflanzen", harvest: "Ernten" },
     calendar: "Kalender",
@@ -507,7 +511,7 @@ class MoestuinGuide extends HTMLElement {
       [t.facts.min, this._degrees(p.min_temp_c)],
       [t.facts.row, `${p.spacing_cm} cm`],
       [t.facts.rows, p.row_spacing_cm ? `${p.row_spacing_cm} cm` : null],
-      [t.facts.days, p.days_to_harvest ? t.days(p.days_to_harvest) : null],
+      [t.facts.days, p.days_to_harvest && p.eaten !== false ? t.days(p.days_to_harvest) : null],
     ].filter(([, value]) => value);
     const from = p.expert_source;
     const source = from ? `<br><a class="link" href="${esc(from.url)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}: ${esc(from.name)}</a>` : "";
@@ -548,14 +552,14 @@ class MoestuinGuide extends HTMLElement {
             .map((_, i) => `<td class="${i + 1 === now ? "now" : ""}">${p[a].includes(i + 1) ? `<i style="background:${ACTIONS[a].color}" title="${esc(t.actions[a])}: ${esc(t.months_long[i])}"></i>` : ""}</td>`)
             .join("")}</tr>`)
           .join("")}</tbody></table>
-        ${p.pick ? `<p>${esc(t.pick_any_time)}</p>` : ""}
+        ${p.pick ? `<p>${esc(p.eaten === false ? t.not_eaten : t.pick_any_time)}</p>` : ""}
         ${t.regions[p.region] ? `<div class="muted small region">${esc(t.region_own)}: ${esc(t.regions[p.region])}</div>` : ""}
       </section>
       <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         ${p.soils ? `<div class="soil"><moestuin-soil-fit language="${esc(this._context.language)}" help="all" own="${esc(p.garden_soil || "")}" soils="${esc(JSON.stringify(p.soils))}"></moestuin-soil-fit></div>` : ""}</section>
       <div class="two">
         <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "bolting", "expert"])}</section>
-        <section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>
+        ${p.eaten === false ? "" : `<section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>`}
       </div>
       ${kinds.length ? `<section class="nb"><h3>${esc(t.varieties)}</h3>${bySeason.length
           ? bySeason.map(([s, list]) => `<h4>${esc(t.seasons[s])}</h4>${chips(list)}${list.length > 12 ? `<button class="link" data-season="${s}">${esc(t.all_varieties(list.length))}</button>` : ""}`).join("")
@@ -575,11 +579,12 @@ class MoestuinGuide extends HTMLElement {
   async _add(button) {
     const t = this._t;
     const message = this.shadowRoot.querySelector("#message");
+    const { hass, dark } = this._context;
     button.disabled = true;
     button.textContent = t.adding;
     try {
-      await this._context.hass.callService("moestuin", "add_plant", { crop: this._plant.id });
-      message.textContent = t.added;
+      const { addWithStart } = await import(new URL(`./moestuin-start.js${new URL(import.meta.url).search}`, import.meta.url).href);
+      message.textContent = (await addWithStart({ hass, dark, language: this._context.language, crop: this._plant.id })) ? t.added : "";
     } catch (err) {
       console.error("Harvestino: could not add plant", err);
       message.textContent = t.add_failed;

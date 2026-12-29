@@ -1,4 +1,4 @@
-"""Kinds of soil: sand, loam, clay and peat.
+"""Kinds of soil: sand, loam, clay and peat, or a mix the user made.
 
 The user picks the soil of the garden, and for a bed when it is different. The soil changes
 how long a bed can do without water, how often plants are fed and which crops do well.
@@ -34,9 +34,13 @@ ATTR_SOIL: Final = "soil"
 
 SOILS: Final = ["sand", "loam", "clay", "peat"]
 UNKNOWN: Final = "unknown"
+# Mixed by the user, such as sand with topsoil and potting soil. What is in it differs per garden,
+# so watering and feeding stay normal and we do not judge which crops suit it.
+MIXED: Final = "mixed"
+GARDEN_SOILS: Final = [*SOILS, MIXED]
 # A raised bed that was filled with bought soil: the ground below does not matter there.
 POTTING: Final = "potting"
-BED_SOILS: Final = [*SOILS, POTTING]
+BED_SOILS: Final = [*GARDEN_SOILS, POTTING]
 
 GOOD: Final = "good"
 OK: Final = "ok"
@@ -126,7 +130,7 @@ def describe_soils(raw: dict[str, Any], garden: Garden, language: str) -> dict[s
         "soil": garden.soil,
         "soils": [
             {"id": soil, **{key: pick(raw["soils"][soil][key], language) for key in ("name", "look", "water", "feeding", "improve")}}
-            for soil in SOILS
+            for soil in GARDEN_SOILS
         ],
     }
 

@@ -56,7 +56,7 @@ def month_events(data: MoestuinData, year: int, month: int) -> list[CalendarEven
                 uid=f"{action}-{start.isoformat()}",
             )
         )
-    if ripe := data.garden.harvestable(year, month, dt_util.now().date()):
+    if ripe := data.garden.harvestable(year, month):
         events.append(
             CalendarEvent(
                 start=start,
@@ -118,6 +118,15 @@ def diary_events(data: MoestuinData, start: date, end: date) -> list[CalendarEve
                         uid=f"{plant.uid}-{item['id']}",
                     )
                 )
+        if (day := plant.planned_on) and start <= day < end and not plant.harvested:
+            events.append(
+                CalendarEvent(
+                    start=day,
+                    end=day + timedelta(days=1),
+                    summary=f"{text(language, 'log.planned.' + plant.planned['action'])}: {plant.name}",
+                    uid=f"{plant.uid}-planned",
+                )
+            )
         today = dt_util.now().date()
         for day in plant.fertilize_dates(end - timedelta(days=1)):
             if day >= start:

@@ -84,13 +84,16 @@ from .const import (
 from .example_gardens import async_register_example_gardens
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
+from .notebook import async_register_notebook
 from .pests import Pests, async_identify, async_register_pests
+from .planting import ATTR_SUN, SUN, async_register_planting
 from .plans import REFRESH_INTERVAL, Account, async_register_plans
 from .preferences import async_register_preferences
 from .units import garden_units
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
-from .soils import ATTR_SOIL, BED_SOILS, SERVICE_SET_SOIL, SOILS, UNKNOWN, async_register_soils
+from .start import async_register_start
+from .soils import ATTR_SOIL, BED_SOILS, GARDEN_SOILS, SERVICE_SET_SOIL, UNKNOWN, async_register_soils
 from .coordinator import WeatherCoordinator
 from .crops import CropDatabase
 from .data import MoestuinConfigEntry, MoestuinData
@@ -101,6 +104,7 @@ from .history import WeatherHistory, async_register_history
 from .jobs import Jobs
 from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
 from .shop import Shop
+from .support import async_register_support
 from .tips import Tips
 from .notifications import async_setup_notifications
 from .voice import async_setup_voice
@@ -152,6 +156,7 @@ SAVE_BED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_LENGTH): SIZE,
         vol.Optional(ATTR_LOCATION): vol.In(LOCATIONS),
         vol.Optional(ATTR_SOIL): vol.Any(vol.In(BED_SOILS), None, ""),  # empty: the soil of the garden
+        vol.Optional(ATTR_SUN): vol.Any(vol.In(SUN), None, ""),  # empty: not known
         vol.Optional(ATTR_MOISTURE_ENTITY): vol.Any(cv.entity_id, None, ""),
         vol.Optional(ATTR_MOISTURE_MIN): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=0, max=100)), None),
         vol.Optional(ATTR_VALVE_ENTITY): vol.Any(cv.entity_domain(["valve", "switch"]), None, ""),
@@ -172,7 +177,7 @@ IDENTIFY_SCHEMA = vol.Schema(
         vol.Optional(ATTR_LOG, default=False): cv.boolean,
     }
 )
-SET_SOIL_SCHEMA = vol.Schema({vol.Required(ATTR_SOIL): vol.In([*SOILS, UNKNOWN])})
+SET_SOIL_SCHEMA = vol.Schema({vol.Required(ATTR_SOIL): vol.In([*GARDEN_SOILS, UNKNOWN])})
 DELETE_BED_SCHEMA = vol.Schema({vol.Required(ATTR_BED_ID): cv.string})
 SET_PLAN_SCHEMA = vol.Schema({vol.Required(ATTR_WIDTH): SIZE, vol.Required(ATTR_LENGTH): SIZE})
 YEAR = vol.All(vol.Coerce(int), vol.Range(min=1990, max=2100))
@@ -228,6 +233,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_pests(hass)
     async_register_plans(hass)
     async_register_soils(hass)
+    async_register_start(hass)
+    async_register_support(hass)
 
     def loaded() -> MoestuinData:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
@@ -280,7 +287,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 same = sum(b.location == location for b in garden.beds)
                 bed.name = place_text(data.language, f"name.{location}") + (f" {same + 1}" if same else "")
         for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH, ATTR_MOISTURE_ENTITY,
-                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION, ATTR_SOIL):
+                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION, ATTR_SOIL, ATTR_SUN):
             if key in call.data:
                 setattr(bed, key, call.data[key] if call.data[key] != "" else None)
         await garden.async_save_bed(bed)
@@ -439,6 +446,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_year_plan_services(hass, loaded)
     async_register_microgreens(hass, loaded)
     async_register_checkups(hass, loaded)
+    async_register_planting(hass, loaded)
+    async_register_notebook(hass, loaded)
     return True
 
 

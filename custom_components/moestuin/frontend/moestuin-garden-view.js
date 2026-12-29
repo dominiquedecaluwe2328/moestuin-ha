@@ -439,6 +439,16 @@ export class MoestuinGardenView extends HTMLElement {
   _open() { return this._beds.find((b) => b.id === this._bed) || null; }
   _patch() { return this._open()?.patches.find((q) => q.id === this._plant) || null; }
   _state(q, day = this._day) { return stateAt(q.life, q.k, q.plant, day, this._data?.south); }
+  // Plants of the open bed that are not there on this day (still to come, or finished). They are drawn as an empty
+  // spot, so a plant that was just added can always be found. Spots that another plant has now are left out.
+  _absent(b) {
+    const here = b.patches.filter((q) => this._state(q)), taken = [...here];
+    return b.patches.filter((q) => {
+      if (here.includes(q) || (q !== this._patch() && taken.some((o) => touching({ ...o, x: o.x + 0.5, y: o.y + 0.5, w: o.w - 1, h: o.h - 1 }, q)))) return false;
+      taken.push(q);
+      return true;
+    });
+  }
   _fire(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true })); }
 
   // ---------- camera ----------
@@ -574,6 +584,10 @@ export class MoestuinGardenView extends HTMLElement {
       const sel = q === focus, tie = !sel && focus ? this._tie(focus, q) : 0, col = sel ? (this._drag?.bad ? "#c22f17" : "#fff3c4") : tie > 0 ? "#d6f59a" : tie < 0 ? "#ff8a70" : "#f6e6c6";
       c.setLineDash(sel ? [] : [6, 5]); this._poly(box(x + q.x + 1, y + q.y + 1, q.w - 2, q.h - 2, z), col, sel || tie ? 0.34 : 0.08, col, sel ? 3 : 1.6, 0.95); c.setLineDash([]);
     }
+    if (on && !pot) for (const q of this._absent(b)) {
+      const sel = q.id === this._plant, col = sel ? (this._drag?.bad ? "#c22f17" : "#fff3c4") : "#f6e6c6";
+      c.setLineDash([3, 5]); this._poly(box(x + q.x + 1, y + q.y + 1, q.w - 2, q.h - 2, z), col, sel ? 0.34 : 0.14, col, sel ? 3 : 1.6, 0.7); c.setLineDash([]);
+    }
     const list = [];
     for (const [q, st] of here) {
       const n = rows(q); let nx = n.nx, ny = n.ny; while (nx * ny > 700) { nx = Math.ceil(nx / 2); ny = Math.ceil(ny / (ny > 6 ? 2 : 1)); } // very full patches are drawn a little thinner
@@ -640,10 +654,11 @@ export class MoestuinGardenView extends HTMLElement {
       return;
     }
     const pot = b.location === "pot";
+    const absent = this._absent(b);
     for (const q of b.patches) {
-      if (!this._state(q)) continue; const wide = pot ? 400 : q.w * s, n = rows(q).n, sel = q.id === this._plant; const cold = q.plant.start && q.plant.tip?.cold ? "❄️ " : ""; let t = `${cold}${q.plant.name} · ${n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
+      const away = absent.includes(q); if (!away && !this._state(q)) continue; if (away && pot) continue; const wide = pot ? 400 : q.w * s, n = rows(q).n, sel = q.id === this._plant; const cold = q.plant.start && q.plant.tip?.cold ? "❄️ " : ""; let t = `${cold}${q.plant.name} · ${away ? this._doing(q) : n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
       if (c.measureText(t).width + 20 > wide) t = cold + q.plant.name; while (t.length > 3 && c.measureText(t).width + 18 > wide) t = `${t.replace(/…$/, "").slice(0, -1)}…`;
-      this._tag(t, this._X(b.x + q.x + q.w / 2), this._Y(b.y + q.y + q.h, rim(b)) - 15, sel ? { bg: "#14432f", fg: "#ffffff" } : {});
+      this._tag(t, this._X(b.x + q.x + q.w / 2), this._Y(b.y + q.y + q.h, rim(b)) - 15, sel ? { bg: "#14432f", fg: "#ffffff" } : away ? { bg: "#efe6cd", fg: "#5d5540" } : {});
       if (sel && !pot) { c.fillStyle = "#ffc93c"; c.strokeStyle = "#2b2300"; c.lineWidth = 1.5; c.beginPath(); c.arc(this._X(b.x + q.x + q.w), this._Y(b.y + q.y + q.h, rim(b)), 9, 0, 7); c.fill(); c.stroke(); }
     }
   }
@@ -696,7 +711,7 @@ export class MoestuinGardenView extends HTMLElement {
 
   _go(id) { this._bed = id; this._plant = null; this._msg = ""; this._moving = false; this._ui(); this._fire("garden-bed", { id }); }
   _select(id) { this._plant = id; this._msg = ""; this._ui(); }
-  _setDay(day) { this._day = clamp(day, this._from, this._to); if (this._patch() && !this._state(this._patch())) this._plant = null; this._ui(); this._fire("garden-time", { date: isoOf(this._day) }); }
+  _setDay(day) { this._day = clamp(day, this._from, this._to); if (this._open()?.location === "pot" && this._patch() && !this._state(this._patch())) this._plant = null; this._ui(); this._fire("garden-time", { date: isoOf(this._day) }); }
   _stop() { clearInterval(this._timer); this._timer = 0; this._playing(); }
   _playing() { const text = this._timer ? this._t.stop : this._t.play, b = this._el("#play"); b.title = text; b.setAttribute("aria-label", text); b.querySelector("path").setAttribute("d", this._timer ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 3l15 9-15 9z"); }
   _play() { if (this._day > this._to - 10) this._setDay(this._from); this._plant = null; this._timer = setInterval(() => { if (this._day >= this._to) return this._stop(); this._setDay(this._day + 7); }, 260); this._ui(); }
@@ -705,7 +720,7 @@ export class MoestuinGardenView extends HTMLElement {
     const b = this._open(), [x, y] = this._back(sx, sy, rim(b));
     if (b) {
       const q = this._patch(); if (q && b.location !== "pot" && Math.hypot(this._X(b.x + q.x + q.w) - sx, this._Y(b.y + q.y + q.h, rim(b)) - sy) < 24) return { patch: q.id, size: true };
-      const inside = b.patches.filter((o) => this._state(o) && x >= b.x + o.x && x <= b.x + o.x + o.w && y >= b.y + o.y && y <= b.y + o.y + o.h); return inside.length ? { patch: (inside.find((o) => o === q) || inside[0]).id } : null;
+      const spots = b.location === "pot" ? [] : this._absent(b), inside = b.patches.filter((o) => (this._state(o) || spots.includes(o)) && x >= b.x + o.x && x <= b.x + o.x + o.w && y >= b.y + o.y && y <= b.y + o.y + o.h); return inside.length ? { patch: (inside.find((o) => o === q) || inside[0]).id } : null;
     }
     const near = 10 / this._cam.s, e = [...this._beds].reverse().find((o) => x >= o.x - near && x <= o.x + o.width + near && y >= o.y - near - this._view * 25 && y <= o.y + o.length + near + 14); return e ? { bed: e.id } : null;
   }

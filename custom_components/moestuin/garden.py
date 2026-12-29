@@ -19,6 +19,7 @@ from .const import (
     ACTION_SOW_INDOORS,
     ACTION_SOW_OUTDOORS,
     ACTIONS,
+    BEGIN_ACTIONS,
     CARE_ACTIONS,
     DOMAIN,
     FERTILIZE_INTERVAL_DAYS,
@@ -42,6 +43,7 @@ from .const import (
 )
 from .crops import Crop, CropDatabase, Variety
 from .locations import OPEN, place_months
+from .notebook import Note
 from .seeds import Seed
 from .soils import bed_soil, feed_days
 from .texts import month_ranges, text
@@ -50,6 +52,9 @@ from .who import LOGGED_BY
 
 STORAGE_VERSION = 1
 STORAGE_KEY = f"{DOMAIN}.garden"
+
+# A longer wait for the harvest months means that this season is over.
+MAX_HARVEST_WAIT_DAYS = 200
 
 DETAIL_FIELDS = ("sun", "water", "feeding", "soil")
 
@@ -80,6 +85,9 @@ class GardenPlant:
     review: dict[str, Any] | None = None
     variety: str | None = None  # id of a variety in varieties.json
     added_on: str | None = None  # None: from before this was remembered
+    # Will be sown or planted on a day that is still to come: {"date", "action"}.
+    # It moves to the diary once the user says that it is done.
+    planned: dict[str, str] | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str, variety: Variety | None = None) -> GardenPlant:
@@ -152,9 +160,41 @@ class GardenPlant:
             entry["by"] = by
         self.log.append(entry)
         self.log.sort(key=lambda item: item["date"])
+        if action in BEGIN_ACTIONS:
+            self.planned = None  # it has begun
         if action not in (LOG_FERTILIZE, LOG_WATER, LOG_PROBLEM, LOG_PHOTO, LOG_CHECKUP, ACTION_HARVEST, *CARE_ACTIONS) and (self.planted_on is None or day.isoformat() < self.planted_on):
             self.planted_on = day.isoformat()
         return entry
+
+    def begin(self, action: str, day: date, today: date, note: str | None = None) -> dict[str, Any]:
+        """Record how and when this plant begins. A day that is still to come is a plan, not a diary entry."""
+        if day <= today:
+            return self.add_log(action, day, note)
+        self.planned = {"date": day.isoformat(), "action": action}
+        if note:
+            self.notes = "\n".join(filter(None, [self.notes, note]))
+        return {**self.planned, "planned": True}
+
+    @property
+    def begin_action(self) -> str:
+        """Return how a plant begins when only its date is known."""
+        return LOG_SET_OUT if self.kind in ("bulb", "tuber") else ACTION_PLANT_OUT
+
+    @property
+    def planned_on(self) -> date | None:
+        """Return the day on which this plant will be sown or planted."""
+        return date.fromisoformat(self.planned["date"]) if self.planned else None
+
+    def _plan_coming_starts(self, today: date) -> None:
+        """Turn a sowing or planting with a day still to come into a plan. It used to be a diary entry."""
+        iso = today.isoformat()
+        coming = [item for item in self.log if item["action"] in BEGIN_ACTIONS and item["date"] > iso]
+        if not coming:
+            return
+        self.log = [item for item in self.log if item not in coming]
+        self.planned = self.planned or {"date": coming[0]["date"], "action": coming[0]["action"]}
+        if self.planned_on and self.planted_on and self.planted_on > iso:
+            self.planted_on = None
 
     def set_review(
         self, day: date, rating: int | None = None, verdict: str | None = None, note: str | None = None
@@ -191,8 +231,7 @@ class GardenPlant:
         """Give plants from before the diary existed a first entry from their date."""
         if self.log or not self.planted_on:
             return
-        action = LOG_SET_OUT if self.kind in ("bulb", "tuber") else ACTION_PLANT_OUT
-        self.log.append({"id": "start", "date": self.planted_on, "action": action, "note": None})
+        self.log.append({"id": "start", "date": self.planted_on, "action": self.begin_action, "note": None})
 
     def _last(self, actions: list[str]) -> date | None:
         days = [item["date"] for item in self.log if item["action"] in actions]
@@ -280,7 +319,7 @@ class GardenPlant:
         first entry made when a plant is added to the list does not count: adding
         basil to the list in December does not mean it stands outside.
         """
-        if self.harvested:
+        if self.harvested or (self.planned and not self.in_ground):
             return False
         started = [
             date.fromisoformat(item["date"])
@@ -295,6 +334,11 @@ class GardenPlant:
         return day.month in self.outdoor_months(location)
 
     # ---------- harvest ----------
+
+    @property
+    def eaten(self) -> bool:
+        """Return False for a plant that is only there for the garden."""
+        return bool(self.details.get("eaten", True))
 
     @property
     def pick(self) -> bool:
@@ -313,8 +357,17 @@ class GardenPlant:
         return sorted(
             (date.fromisoformat(item["date"]), item["action"])
             for item in self.log
-            if item["action"] in (ACTION_SOW_INDOORS, *IN_GROUND_ACTIONS)
+            if item["action"] in BEGIN_ACTIONS
         )
+
+    @property
+    def coming_start(self) -> tuple[date, str] | None:
+        """Return the start of a plant that is not in the ground yet: planned, or sown indoors already."""
+        if self.in_ground or self.harvested:
+            return None
+        if self.planned:
+            return self.planned_on, self.planned["action"]
+        return next(iter(self._starts()), None)
 
     @property
     def in_ground(self) -> bool:
@@ -359,7 +412,7 @@ class GardenPlant:
         if self.picked or ((last := self.last_harvest) and (today - last).days < PICK_PAUSE_DAYS):
             return False
         # Harvest months also come back later in the year, when the plant itself is long finished.
-        end = self.harvest_end(location, today)
+        end = self.harvest_end(location)
         if end and end < today and not self._still_there_since(end):
             return False
         start, action = self._starts()[0]
@@ -368,7 +421,7 @@ class GardenPlant:
         # Still counts when it gets ready later this weekend.
         return self._ready_on(start, action) <= today + timedelta(days=1)
 
-    def ripe_between(self, first: date, last: date, today: date, location: str = OPEN) -> bool:
+    def ripe_between(self, first: date, last: date, location: str = OPEN) -> bool:
         """Return True when this plant can be ripe in (part of) a month."""
         if self.harvested or self.pick or self.picked or not self.in_ground:
             return False
@@ -377,40 +430,57 @@ class GardenPlant:
         start, action = self._starts()[0]
         if first.year < start.year + (self.details.get("harvest_after") or 0) or self._ready_on(start, action) > last:
             return False
-        end = self.harvest_end(location, today)
+        end = self.harvest_end(location)
         return end is None or end >= first
 
-    def harvest_end(self, location: str, today: date) -> date | None:
+    def harvest_end(self, location: str, coming: tuple[date, str] | None = None) -> date | None:
         """Return the day after which this plant is normally finished, where the garden is.
 
-        None for plants that stay for years, and when the harvest months are not known.
+        With a coming start: when it would be finished after that one.
+
+        None for plants that stay for years, for plants that have not begun, and when the
+        harvest months are not known.
         """
         months = set(self.months(location)[ACTION_HARVEST])
         if self.lasting or not months:
             return None
-        starts = self._starts()
-        if starts:
-            ends = []
-            for start, action in starts:
-                ready = self._ready_on(start, action)
-                end = _harvest_run_end(ready, months)
-                if (end - ready).days > 200 and ready.month not in months and any(
-                    month in months for month in _months_between(start, ready)
-                ):
-                    end = ready  # it got ready just after the season
-                if self.details.get("quick"):
-                    end = min(end, _month_end(_month_end(ready) + timedelta(days=1)))
-                ends.append(max(end, ready + timedelta(days=QUICK_HARVEST_DAYS)))
-            return max(ends)
-        if self.added_on:
-            # Without a date it can be a plan for later: give it a full season.
-            return _harvest_run_end(date.fromisoformat(self.added_on) + timedelta(days=30), months)
-        if self.in_season(today, location):
+        ends = []
+        for start, action in [coming] if coming else self._starts():
+            ready = self._ready_on(start, action)
+            end = _harvest_run_end(ready, months)
+            if (end - ready).days > 200 and ready.month not in months and any(
+                month in months for month in _months_between(start, ready)
+            ):
+                end = ready  # it got ready just after the season
+            if self.details.get("quick"):
+                end = min(end, _month_end(_month_end(ready) + timedelta(days=1)))
+            ends.append(max(end, ready + timedelta(days=QUICK_HARVEST_DAYS)))
+        return max(ends, default=None)
+
+    def harvest_from(self, location: str, start: date, action: str) -> date | None:
+        """Return the first day with something to harvest after a start, or None when that is not known.
+
+        Also None when it is too late in the season to still get a harvest from it.
+        """
+        months = self.months(location)[ACTION_HARVEST]
+        after = self.details.get("harvest_after") or 0
+        if self.pick or self.kind == "green_manure" or not (months or self.details.get("days_to_harvest")):
             return None
-        day = today.replace(day=1) - timedelta(days=1)
-        while day.month not in months:
-            day = day.replace(day=1) - timedelta(days=1)
-        return day
+        ready = self._ready_on(start, action)
+        if after:
+            ready = max(ready, date(start.year + after, 1, 1))
+        first = ready
+        while months and first.month not in months:
+            first = _month_end(first) + timedelta(days=1)
+        return None if (first - ready).days > MAX_HARVEST_WAIT_DAYS and not after and not self.lasting else first
+
+    def expected_harvest(self, location: str = OPEN) -> date | None:
+        """Return from when there is something to harvest, by the diary or by the plan."""
+        if self.harvested or self.picked:
+            return None
+        if starts := self._starts():
+            return self.harvest_from(location, *starts[0])
+        return self.harvest_from(location, self.planned_on, self.planned["action"]) if self.planned else None
 
     def harvest_state(self, today: date, location: str = OPEN) -> str:
         """Return how far this plant is: planned, growing, ready, picked, over, or pick for herbs that stay."""
@@ -422,7 +492,7 @@ class GardenPlant:
             return "picked"
         if self.ready_to_harvest(today, location):
             return "ready"
-        if (end := self.harvest_end(location, today)) and end < today:
+        if (end := self.harvest_end(location)) and end < today:
             return "over"
         return "growing" if self.in_ground else "planned"
 
@@ -452,7 +522,7 @@ class GardenPlant:
             lines.append(f"{text(language, 'label.row_spacing')}: {rows} cm")
         for action, months in self.months(location).items():
             if action == ACTION_HARVEST and self.pick:
-                lines.append(f"{text(language, action)}: {text(language, 'pick_any_time')}")
+                lines.append(f"{text(language, action)}: {text(language, 'pick_any_time' if self.eaten else 'not_eaten')}")
             elif months:
                 lines.append(f"{text(language, action)}: {month_ranges(months, language)}")
         for key, tip in self.current_tips(language).items():
@@ -497,7 +567,10 @@ class GardenPlant:
             # Herbs that stay for years have no harvest period.
             "months": {**self.months(location), **({ACTION_HARVEST: []} if self.pick else {})},
             "lasting": self.lasting,
+            "eaten": self.eaten,
             "harvest_state": self.harvest_state(dt_util.now().date(), location),
+            "planned": dict(self.planned) if self.planned else None,
+            "harvest_from": _iso(self.expected_harvest(location)),
             "location": location,
             "kind": self.kind,
             "feeding_key": self.details.get("feeding"),
@@ -597,6 +670,7 @@ def crop_details(crop: Crop, variety: Variety | None = None) -> dict[str, Any]:
         "tips": {key: dict(value) for key, value in crop.tips.items()},
         "icon": crop.icon,
         "pick": crop.pick,
+        "eaten": crop.eaten,
         "once": crop.once,
         "quick": crop.quick,
         "lasting": crop.lasting,
@@ -627,7 +701,8 @@ class Bed:
     water_minutes: int = 15
     last_watered: str | None = None
     location: str = OPEN  # open, raised, greenhouse, cold_frame or pot
-    soil: str | None = None  # sand, loam, clay, peat or potting; None: that of the garden
+    soil: str | None = None  # sand, loam, clay, peat, mixed or potting; None: that of the garden
+    sun: str | None = None  # full_sun, partial_shade or shade; None: not known
 
     def as_attributes(self) -> dict[str, Any]:
         """Return the bed for the dashboard."""
@@ -644,11 +719,13 @@ class Garden:
         self._plants: dict[str, GardenPlant] = {}
         self._beds: dict[str, Bed] = {}
         self._seeds: dict[str, Seed] = {}
+        self._notes: dict[str, Note] = {}
+        self.notebook_changed: str | None = None  # tells the screens to fetch the notes again
         self.rain: dict[str, float] = {}
         # Severe weather: [{"date", "kind", "value", "sent", "answered"}], see checkups.py.
         self.weather_events: list[dict[str, Any]] = []
         self.snoozed: dict[str, str] = {}  # questions to ask again later: plant uid (or "weather") -> date
-        self.soil: str | None = None  # sand, loam, clay or peat; None: not known
+        self.soil: str | None = None  # sand, loam, clay, peat or mixed; None: not known
         self.zone = TEMPERATE  # the climate, for the watering and feeding season
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
@@ -670,8 +747,10 @@ class Garden:
                     # Keep the calendar and needs in step with the built-in list.
                     plant.details = {**plant.details, **crop_details(crop, crops.variety(plant.variety))}
             plant.ensure_log()
+            plant._plan_coming_starts(dt_util.now().date())
             self._keep(plant)
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
+        self._notes = {item["id"]: Note(**item) for item in data.get("notes", [])}
         if crops and language:
             named = [*(p for p in self._plants.values() if p.source == "database"), *self._seeds.values()]
             await self._hass.async_add_executor_job(crops.translate_names, named, language)
@@ -726,10 +805,10 @@ class Garden:
             if plant.crop_id and plant.in_ground and plant.harvest_state(day, self.location_of(plant)) in states
         }
 
-    def harvestable(self, year: int, month: int, today: date) -> list[str]:
+    def harvestable(self, year: int, month: int) -> list[str]:
         """Return the names of the user's own plants that can be ripe in a month, for the calendar."""
         first = date(year, month, 1)
-        return sorted({p.name for p in self._plants.values() if p.ripe_between(first, _month_end(first), today, self.location_of(p))})
+        return sorted({p.name for p in self._plants.values() if p.ripe_between(first, _month_end(first), self.location_of(p))})
 
     def to_review(self, day: date) -> list[GardenPlant]:
         """Return the plants of the season of this day that have no review yet."""
@@ -770,7 +849,8 @@ class Garden:
     async def async_remove(self, uids: list[str]) -> None:
         """Remove plants."""
         for uid in uids:
-            self._plants.pop(uid, None)
+            if plant := self._plants.pop(uid, None):
+                self._forget_in_notes("plant_id", uid, plant.name)
         await self._async_save()
 
     async def async_move(self, uid: str, previous_uid: str | None) -> None:
@@ -842,6 +922,35 @@ class Garden:
         self._seeds.pop(seed_id, None)
         await self._async_save()
 
+    # ---------- notebook ----------
+
+    @property
+    def notes(self) -> list[Note]:
+        """Return the notes, in the order they were written."""
+        return list(self._notes.values())
+
+    def get_note(self, note_id: str) -> Note | None:
+        """Return one note."""
+        return self._notes.get(note_id)
+
+    async def async_save_note(self, note: Note) -> None:
+        """Add or update a note."""
+        self._notes[note.id] = note
+        self.notebook_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    async def async_delete_note(self, note_id: str) -> None:
+        """Remove a note."""
+        self._notes.pop(note_id, None)
+        self.notebook_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    def _forget_in_notes(self, key: str, ref: str, name: str) -> None:
+        """Keep the notes about a plant or bed that is removed."""
+        for note in self._notes.values():
+            if getattr(note, key) == ref:
+                note.forget(key, name)
+
     # ---------- beds ----------
 
     @property
@@ -865,7 +974,8 @@ class Garden:
 
     async def async_delete_bed(self, bed_id: str) -> None:
         """Remove a bed. Its plants stay in the garden, without a bed."""
-        self._beds.pop(bed_id, None)
+        if bed := self._beds.pop(bed_id, None):
+            self._forget_in_notes("bed_id", bed_id, bed.name)
         for plant in self._plants.values():
             if plant.bed_id == bed_id:
                 plant.put_in(None)
@@ -938,6 +1048,7 @@ class Garden:
                 "plants": [asdict(p) for p in self._plants.values()],
                 "beds": [asdict(b) for b in self._beds.values()],
                 "seeds": [asdict(s) for s in self._seeds.values()],
+                "notes": [asdict(n) for n in self._notes.values()],
                 "rain": self.rain,
                 "weather_events": self.weather_events,
                 "snoozed": self.snoozed,

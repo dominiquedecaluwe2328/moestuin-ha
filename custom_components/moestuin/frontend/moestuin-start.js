@@ -1,0 +1,240 @@
+/**
+ * Asks when a plant is sown or planted: today, on a date, or not known yet.
+ * The card, the encyclopedia, the pests page and the year plan all open this same window.
+ * What is possible, and when to expect the harvest, comes from the integration (start.py).
+ */
+const TEXTS = {
+  nl: {
+    title: "Wanneer zaai of plant je dit?", today: "Vandaag", date: "Op een datum", none: "Weet ik nog niet", day: "Datum",
+    actions: { sow_indoors: "Binnen zaaien", sow_outdoors: "Buiten zaaien", plant_out: "Uitplanten", set_out: "Poten" },
+    how: "Hoe", when: "Wanneer", unknown: "Geen probleem. We vragen pas hoe het gaat als je een datum hebt gekozen. Dat kan later, bij de plant.",
+    fits: (m) => `Dit kan hier in ${m}.`, late: (m) => `Deze datum valt buiten het seizoen. Hier is de goede tijd: ${m}.`,
+    harvest: (d) => `Oogst vanaf ongeveer ${d}.`, add: "Toevoegen", save: "Opslaan", cancel: "Annuleren", busy: "Bezig…",
+    failed: "Dit is niet gelukt. Probeer het nog eens.", year: "het hele jaar", range: (a, b) => `${a} t/m ${b}`,
+  },
+  en: {
+    title: "When do you sow or plant this?", today: "Today", date: "On a date", none: "Not sure yet", day: "Date",
+    actions: { sow_indoors: "Sow indoors", sow_outdoors: "Sow outdoors", plant_out: "Plant out", set_out: "Plant bulbs or tubers" },
+    how: "How", when: "When", unknown: "No problem. We only ask how it is doing once you have picked a date. You can do that later, on the plant itself.",
+    fits: (m) => `Here the time for this is ${m}.`, late: (m) => `This date is out of season. The right time here: ${m}.`,
+    harvest: (d) => `Harvest from around ${d}.`, add: "Add", save: "Save", cancel: "Cancel", busy: "Working…",
+    failed: "That did not work. Please try again.", year: "the whole year", range: (a, b) => `${a} to ${b}`,
+  },
+  fr: {
+    title: "Quand semez-vous ou plantez-vous ?", today: "Aujourd'hui", date: "À une date", none: "Je ne sais pas encore", day: "Date",
+    actions: { sow_indoors: "Semer à l'intérieur", sow_outdoors: "Semer dehors", plant_out: "Repiquer", set_out: "Planter bulbes ou tubercules" },
+    how: "Comment", when: "Quand", unknown: "Pas de problème. Nous ne demandons des nouvelles que lorsque vous avez choisi une date. Vous pourrez le faire plus tard, sur la fiche de la plante.",
+    fits: (m) => `Ici, la bonne période est : ${m}.`, late: (m) => `Cette date est hors saison. La bonne période ici : ${m}.`,
+    harvest: (d) => `Récolte à partir du ${d} environ.`, add: "Ajouter", save: "Enregistrer", cancel: "Annuler", busy: "En cours…",
+    failed: "Cela n'a pas fonctionné. Réessayez.", year: "toute l'année", range: (a, b) => `${a} à ${b}`,
+  },
+  de: {
+    title: "Wann säst oder pflanzt du das?", today: "Heute", date: "An einem Datum", none: "Weiß ich noch nicht", day: "Datum",
+    actions: { sow_indoors: "Drinnen säen", sow_outdoors: "Draußen säen", plant_out: "Auspflanzen", set_out: "Knollen oder Zwiebeln stecken" },
+    how: "Wie", when: "Wann", unknown: "Kein Problem. Wir fragen erst, wie es läuft, wenn du ein Datum gewählt hast. Das geht später bei der Pflanze.",
+    fits: (m) => `Hier passt das in diese Zeit: ${m}.`, late: (m) => `Dieses Datum liegt außerhalb der Saison. Die richtige Zeit hier: ${m}.`,
+    harvest: (d) => `Ernte etwa ab ${d}.`, add: "Hinzufügen", save: "Speichern", cancel: "Abbrechen", busy: "Moment…",
+    failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.", year: "das ganze Jahr", range: (a, b) => `${a} bis ${b}`,
+  },
+};
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const isoToday = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+class MoestuinStart extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._mode = null; // today, date or none; null until we know what is possible
+    this._choice = {};
+    this._busy = false;
+    this._error = "";
+  }
+
+  // options: { hass, language, dark, crop or plant, bed, submit }. submit gets { action, date }, or null without a date.
+  async open(options) {
+    this._options = options;
+    this._lang = TEXTS[options.language] ? options.language : "en";
+    this._locale = this._lang === "en" ? "en-GB" : this._lang;
+    this.toggleAttribute("dark", Boolean(options.dark));
+    await this._load();
+    const planned = this._info.planned;
+    this._mode = planned || this._info.date !== isoToday() ? "date" : "today";
+    if (planned) {
+      this._choice = { action: planned.action, date: planned.date };
+      await this._load();
+    }
+    this._render();
+    this.shadowRoot.querySelector("dialog").showModal();
+    return new Promise((resolve) => (this._resolve = resolve));
+  }
+
+  async _load() {
+    const { hass, crop, plant, bed } = this._options;
+    const request = (this._request = (this._request || 0) + 1);
+    const info = await hass.connection.sendMessagePromise({
+      type: "moestuin/start", language: this._lang, ...(plant ? { plant } : { crop }), ...(bed ? { bed } : {}), ...this._choice,
+    });
+    if (request === this._request) this._info = info;
+  }
+
+  async _pick(mode, choice) {
+    this._mode = mode;
+    this._choice = choice;
+    this._error = "";
+    try {
+      await this._load();
+    } catch (err) {
+      console.error("Harvestino: could not load the dates", err);
+      this._error = TEXTS[this._lang].failed;
+    }
+    this._render();
+  }
+
+  _close(done) {
+    this.shadowRoot.querySelector("dialog").close();
+    this.remove();
+    this._resolve(done);
+  }
+
+  async _submit() {
+    if (this._busy) return;
+    this._busy = true;
+    this._error = "";
+    this._render();
+    try {
+      await this._options.submit(this._mode === "none" ? null : { action: this._info.action, date: this._info.date });
+      this._close(true);
+    } catch (err) {
+      console.error("Harvestino: could not save the date", err);
+      this._busy = false;
+      this._error = err?.message || TEXTS[this._lang].failed;
+      this._render();
+    }
+  }
+
+  // For example: March to May and September.
+  _months(months) {
+    const t = TEXTS[this._lang];
+    if (months.length === 12) return t.year;
+    const name = (m) => new Date(2027, m - 1, 1).toLocaleDateString(this._locale, { month: "long" });
+    const has = (m) => months.includes(((m + 11) % 12) + 1);
+    const runs = months.filter((m) => !has(m - 1)).sort((a, b) => a - b).flatMap((first) => {
+      let last = first;
+      while (has(last + 1)) last++;
+      if (last === first + 1) return [name(first), name((first % 12) + 1)];
+      return last === first ? name(first) : t.range(name(first), name(((last - 1) % 12) + 1));
+    });
+    return new Intl.ListFormat(this._locale, { type: "conjunction" }).format(runs);
+  }
+
+  _segments(label, key, options, value) {
+    return `<div class="seg" role="group" aria-label="${esc(label)}">${options.map(([id, text]) =>
+      `<button type="button" data-${key}="${esc(id)}" aria-pressed="${id === value}" ${this._busy ? "disabled" : ""}>${esc(text)}</button>`).join("")}</div>`;
+  }
+
+  _render() {
+    const t = TEXTS[this._lang];
+    const info = this._info;
+    const months = info.options.find((o) => o.action === info.action)?.months || [];
+    const harvest = info.harvest_from && new Date(`${info.harvest_from}T12:00:00`).toLocaleDateString(this._locale, { day: "numeric", month: "long", year: "numeric" });
+    const details = this._mode === "none" ? `<p class="muted">${esc(t.unknown)}</p>` : `
+      ${info.options.length > 1 ? this._segments(t.how, "action", info.options.map((o) => [o.action, t.actions[o.action]]), info.action) : ""}
+      ${this._mode === "date" ? `<label>${esc(t.day)}<input type="date" id="date" required value="${esc(info.date)}" ${this._busy ? "disabled" : ""}></label>` : ""}
+      <p class="${info.fits ? "muted" : "late"}" role="status">${months.length ? esc((info.fits ? t.fits : t.late)(this._months(months))) : ""}
+        ${harvest ? `<b>${esc(t.harvest(harvest))}</b>` : ""}</p>`;
+    const inside = `
+      <h2 id="title">${esc(info.name)}</h2><p class="lead">${esc(t.title)}</p>
+      ${this._segments(t.when, "mode", ["today", "date", "none"].map((mode) => [mode, t[mode]]), this._mode)}
+      ${details}
+      <div role="alert">${this._error ? `<p class="late">${esc(this._error)}</p>` : ""}</div>
+      <div class="row"><button type="button" class="quiet" id="cancel" ${this._busy ? "disabled" : ""}>${esc(t.cancel)}</button>
+        <button type="button" class="primary" id="save" ${this._busy ? "disabled" : ""}>${esc(this._busy ? t.busy : this._options.plant ? t.save : t.add)}</button></div>`;
+    const root = this.shadowRoot;
+    if (!root.querySelector("dialog")) {
+      root.innerHTML = `<style>${STYLES}</style><dialog aria-labelledby="title"><div id="inside"></div></dialog>`;
+      root.querySelector("dialog").addEventListener("cancel", (ev) => {
+        ev.preventDefault();
+        if (!this._busy) this._close(false);
+      });
+    }
+    // Keep the focus where it was, so the window also works with the keyboard.
+    const active = root.activeElement;
+    const again = active?.id ? `#${active.id}` : ["mode", "action"].map((k) => active?.dataset?.[k] && `[data-${k}="${active.dataset[k]}"]`).find(Boolean);
+    root.querySelector("#inside").innerHTML = inside;
+    if (again) root.querySelector(again)?.focus();
+    root.querySelectorAll("[data-mode]").forEach((el) => el.addEventListener("click", () => {
+      const mode = el.dataset.mode;
+      const { action } = this._info;
+      this._pick(mode, mode === "today" ? { action, date: isoToday() } : mode === "date" ? { action } : this._choice);
+    }));
+    root.querySelectorAll("[data-action]").forEach((el) => el.addEventListener("click", () =>
+      this._pick(this._mode, { action: el.dataset.action, ...(this._mode === "today" ? { date: isoToday() } : {}) })));
+    root.querySelector("#date")?.addEventListener("change", (ev) => ev.target.value && this._pick("date", { action: this._info.action, date: ev.target.value }));
+    root.querySelector("#cancel").addEventListener("click", () => this._close(false));
+    root.querySelector("#save").addEventListener("click", () => this._submit());
+  }
+}
+
+const STYLES = `
+  :host { --surface: #fff; --text: #263022; --muted: #626d59; --green: #3a8345; --green-dark: #2f6f38; --soft: #e3f2d9; --line: rgba(120,130,100,0.4); --warn-soft: #fdeccd; --warn: #6d4506; }
+  :host([dark]) { --surface: #2a2e23; --text: #eef0e4; --muted: #aab39b; --green: #7cc36d; --green-dark: #a5dc97; --soft: #34432b; --warn-soft: #45391f; --warn: #f4cd85; }
+  * { box-sizing: border-box; }
+  dialog { border: none; border-radius: 22px; padding: 22px; width: min(480px, calc(100vw - 24px)); background: var(--surface); color: var(--text); font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  dialog::backdrop { background: rgba(20, 28, 16, 0.5); }
+  #inside { display: grid; gap: 14px; }
+  h2, p { margin: 0; } h2 { font-size: 1.3rem; } p { line-height: 1.45; }
+  .lead { margin-top: -8px; font-size: 1.05rem; }
+  .muted { color: var(--muted); } .muted b { color: var(--text); }
+  .late { background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 10px 14px; }
+  [role="alert"]:empty { display: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; min-height: 44px; }
+  button:disabled { cursor: default; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--soft); border-radius: 16px; padding: 4px; }
+  .seg button { border-radius: 13px; padding: 6px 8px; font-weight: 600; line-height: 1.2; }
+  .seg [aria-pressed="true"] { background: var(--green-dark); color: var(--surface); }
+  label { display: grid; gap: 6px; font-weight: 600; }
+  input { min-height: 46px; border-radius: 12px; border: 1.5px solid var(--line); background: transparent; padding: 8px 12px; width: 100%; color-scheme: light; }
+  :host([dark]) input { color-scheme: dark; }
+  .row { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .primary { background: var(--green-dark); color: var(--surface); font-weight: 700; border-radius: 999px; padding: 10px 20px; }
+  .quiet { color: var(--green-dark); font-weight: 700; padding: 10px 14px; border-radius: 999px; }
+`;
+
+if (!customElements.get("moestuin-start")) customElements.define("moestuin-start", MoestuinStart);
+
+const openWindow = (options) => {
+  const el = document.createElement("moestuin-start");
+  document.body.append(el);
+  return el.open(options).catch((err) => {
+    el.remove();
+    throw err;
+  });
+};
+
+/** Add a plant, after asking when it is sown or planted. Returns false when the user changed their mind. */
+export function addWithStart({ hass, language, dark, crop, bed }) {
+  return openWindow({
+    hass, language, dark, crop, bed,
+    submit: (start) => hass.callService("moestuin", "add_plant", {
+      crop, ...(bed ? { bed } : {}), ...(start ? { action: start.action, planted_on: start.date } : {}),
+    }),
+  });
+}
+
+/** Pick or change the date of a plant that is on the list already. */
+export function changeStart({ hass, language, dark, plant }) {
+  return openWindow({
+    hass, language, dark, plant: plant.uid,
+    submit: (start) => {
+      if (start) return hass.callService("moestuin", "log_action", { plant: plant.uid, action: start.action, date: start.date });
+      return plant.planned ? hass.callService("moestuin", "answer_checkup", { plant: plant.uid, question: "begun", answer: "bad" }, undefined, false, true) : null;
+    },
+  });
+}

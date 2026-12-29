@@ -125,19 +125,47 @@
     "climate": {
       "options": {
         "auto": "Automatique, d'après votre emplacement",
-        "temperate": "Europe de l'Ouest, océanique (plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande ; côte nord-ouest des États-Unis)",
-        "continental": "Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec ; hautes terres du sud de la Jordanie)",
-        "cool": "Europe du Nord, frais (Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude ; côte est du Canada)",
-        "nordic": "Grand Nord, été court (nord de la Scandinavie, Finlande, Islande ; Prairies canadiennes, Alaska)",
-        "mild": "Europe du Sud, doux (sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie ; hauts plateaux de Jordanie)",
-        "warm": "Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie ; vallée du Jourdain et Aqaba)",
-        "tropical": "Sans gel, tropical (sud de la Floride, Hawaï)",
-        "cool_south": "Hémisphère sud, hauteurs fraîches (Snowy Mountains ; Sutherland, Dullstroom, Lesotho)",
-        "temperate_south": "Hémisphère sud, tempéré avec gel (Tasmanie, Canberra, Ballarat ; est de l'État-Libre, contreforts du Drakensberg)",
-        "mild_south": "Hémisphère sud, doux avec gelées légères (Melbourne, intérieur du Victoria et de la Nouvelle-Galles du Sud ; Johannesburg, Pretoria, Bloemfontein)",
-        "warm_south": "Hémisphère sud, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs ; Le Cap, Gqeberha)",
-        "subtropical_south": "Hémisphère sud, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud ; Durban, Lowveld)",
-        "tropical_south": "Hémisphère sud, tropical (Darwin, Cairns, Broome)"
+        "europe_temperate": "Europe : Europe de l'Ouest, océanique (plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande)",
+        "europe_continental": "Europe : Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche)",
+        "europe_cool": "Europe : Europe du Nord, frais (Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude)",
+        "europe_nordic": "Europe : Grand Nord, été court (nord de la Scandinavie, Finlande, Islande)",
+        "europe_mild": "Europe : Europe du Sud, doux (sud de la France, Italie, côte espagnole)",
+        "europe_warm": "Europe : Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète)",
+        "north_america_temperate": "Amérique du Nord : Côte nord-ouest, océanique (Seattle, Portland, Vancouver)",
+        "north_america_continental": "Amérique du Nord : Nord-Est et Midwest, continental (New York, Chicago, Denver, sud de l'Ontario et du Québec)",
+        "north_america_cool": "Amérique du Nord : Côte est du Canada, frais (Halifax, Fredericton, ville de Québec, nord de la Nouvelle-Angleterre)",
+        "north_america_nordic": "Amérique du Nord : Grand Nord, été court (Prairies canadiennes, Alaska)",
+        "north_america_mild": "Amérique du Nord : Sud-Est et centre de la Californie, doux (Atlanta, Dallas, Nashville, San Francisco)",
+        "north_america_warm": "Amérique du Nord : Extrême Sud, presque sans gel (côte du Golfe, majeure partie de la Floride, sud de la Californie)",
+        "north_america_tropical": "Amérique du Nord : Sans gel, tropical (sud de la Floride, Porto Rico)",
+        "asia_continental": "Asie : Jordanie, hautes terres du sud (Tafilah, Shoubak, Ma'an)",
+        "asia_mild": "Asie : Jordanie, hauts plateaux, doux (Amman, Irbid, Karak)",
+        "asia_warm": "Asie : Jordanie, vallée, presque sans gel (vallée du Jourdain, mer Morte, Aqaba)",
+        "africa_cool_south": "Afrique : Afrique australe, hauteurs fraîches (Sutherland, Dullstroom, Lesotho)",
+        "africa_temperate_south": "Afrique : Afrique du Sud, tempéré avec gel (est de l'État-Libre, contreforts du Drakensberg)",
+        "africa_mild_south": "Afrique : Afrique du Sud, doux avec gelées légères (Johannesburg, Pretoria, Bloemfontein)",
+        "africa_warm_south": "Afrique : Afrique du Sud, presque sans gel (Le Cap, Gqeberha)",
+        "africa_subtropical_south": "Afrique : Afrique du Sud, subtropical (Durban, Lowveld)",
+        "oceania_cool_south": "Australie et Océanie : Australie, hauteurs fraîches (Snowy Mountains)",
+        "oceania_temperate_south": "Australie et Océanie : Australie, tempéré avec gel (Tasmanie, Canberra, Ballarat)",
+        "oceania_mild_south": "Australie et Océanie : Australie, doux avec gelées légères (Melbourne, intérieur du Victoria et de la Nouvelle-Galles du Sud)",
+        "oceania_warm_south": "Australie et Océanie : Australie, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Australie et Océanie : Australie, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud)",
+        "oceania_tropical_south": "Australie et Océanie : Australie, tropical (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Australie et Océanie : Hawaï, tropical (Honolulu, Hilo)",
+        "temperate": "Tempéré océanique",
+        "continental": "Continental",
+        "cool": "Frais",
+        "nordic": "Été court",
+        "mild": "Doux",
+        "warm": "Presque sans gel",
+        "tropical": "Sans gel, tropical",
+        "cool_south": "Hémisphère sud, hauteurs fraîches",
+        "temperate_south": "Hémisphère sud, tempéré avec gel",
+        "mild_south": "Hémisphère sud, doux avec gelées légères",
+        "warm_south": "Hémisphère sud, presque sans gel",
+        "subtropical_south": "Hémisphère sud, subtropical",
+        "tropical_south": "Hémisphère sud, tropical"
       }
     },
     "temperature_unit": {
@@ -328,6 +356,7 @@
         "clay": "Argile",
         "loam": "Limon",
         "peat": "Tourbe",
+        "mixed": "Mélange maison",
         "unknown": "Je ne sais pas"
       }
     },
@@ -404,6 +433,7 @@
     },
     "checkup_question": {
       "options": {
+        "begun": "A-t-elle été semée ou plantée comme prévu ?",
         "sprouted": "Est-ce que ça lève ?",
         "settled": "La reprise est-elle bonne ?",
         "growing": "Comment ça pousse ?",
@@ -426,7 +456,15 @@
         "loam": "Limon",
         "clay": "Argile",
         "peat": "Tourbe",
+        "mixed": "Mélange maison",
         "potting": "Terreau"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Plein soleil",
+        "partial_shade": "Mi-ombre",
+        "shade": "Ombre"
       }
     }
   },
@@ -545,6 +583,12 @@
     },
     "checkup_needs_plants": {
       "message": "Choisissez la plante concernée."
+    },
+    "note_not_found": {
+      "message": "Cette note n'est pas dans votre carnet."
+    },
+    "empty_note": {
+      "message": "Écrivez d'abord quelque chose ou ajoutez une photo."
     }
   },
   "services": {
@@ -558,7 +602,7 @@
         },
         "planted_on": {
           "name": "Planté ou semé le",
-          "description": "La date à laquelle vous l'avez semée ou plantée."
+          "description": "La date à laquelle vous l'avez semée ou plantée. Cela peut aussi être un jour à venir : c'est alors un projet."
         },
         "notes": {
           "name": "Notes",
@@ -649,6 +693,10 @@
         "soil": {
           "name": "Type de sol",
           "description": "Seulement si le sol est différent ici du reste du potager."
+        },
+        "sun": {
+          "name": "Soleil",
+          "description": "L'ensoleillement de cette planche. Laissez vide si vous ne savez pas."
         },
         "x": {
           "name": "Depuis la gauche",
@@ -835,6 +883,16 @@
         "plants": {
           "name": "Plantes",
           "description": "Liste avec, pour chaque plante, le nom ou l'identifiant et une zone (area) : x, y, width et length en cm depuis le coin supérieur gauche de la planche. Sans zone, le dessin choisit une place."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Placer des cultures dans les planches",
+      "description": "Met les cultures à leur place dans vos planches, comme dans le conseil de semis. Elles n'ont pas encore de date de plantation.",
+      "fields": {
+        "crops": {
+          "name": "Cultures",
+          "description": "Liste avec, pour chaque culture, le nom ou l'identifiant (crop), la planche (bed) et une zone (area) : x, y, width et length en cm depuis le coin supérieur gauche de la planche."
         }
       }
     },
@@ -1032,7 +1090,55 @@
       "fields": {
         "soil": {
           "name": "Type de sol",
-          "description": "Sable, limon, argile, tourbe ou inconnu."
+          "description": "Sable, limon, argile, tourbe, mélange maison ou inconnu."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Enregistrer une note",
+      "description": "Écrit dans votre carnet ou modifie une note.",
+      "fields": {
+        "note_id": {
+          "name": "ID de la note",
+          "description": "Laissez vide pour une nouvelle note."
+        },
+        "title": {
+          "name": "Titre",
+          "description": "Facultatif."
+        },
+        "text": {
+          "name": "Texte",
+          "description": "Ce que vous voulez retenir."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Laissez vide pour aujourd'hui."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Nom ou ID d'une plante de votre potager. Facultatif."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou ID d'une planche. Facultatif."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "ID média d'une photo."
+        },
+        "pinned": {
+          "name": "Épingler",
+          "description": "Garde la note en haut."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Supprimer une note",
+      "description": "Retire une note de votre carnet.",
+      "fields": {
+        "note_id": {
+          "name": "ID de la note",
+          "description": "ID de la note"
         }
       }
     }

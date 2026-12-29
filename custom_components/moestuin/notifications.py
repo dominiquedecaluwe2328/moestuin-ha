@@ -125,7 +125,7 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
             now.month, (plant.crop_id for plant in data.garden.growing)
         ).items():
             if action == ACTION_HARVEST:  # only what really grows in the garden
-                ripe = ", ".join(data.garden.harvestable(now.year, now.month, now.date()))
+                ripe = ", ".join(data.garden.harvestable(now.year, now.month))
                 lines.append(f"{text(language, action)}: {ripe or text(language, 'notify.none_ripe')}.")
                 continue
             names = ", ".join(sorted(crop.name(language) for crop in crops)) or text(language, "notify.none")

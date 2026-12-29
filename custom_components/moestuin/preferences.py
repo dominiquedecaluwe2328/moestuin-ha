@@ -22,7 +22,18 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .climate import AUTO, CONF_CLIMATE, ZONES, garden_location, garden_zone, is_near_home
+from .climate import (
+    AUTO,
+    CONF_CLIMATE,
+    REGIONS,
+    chosen_region,
+    garden_location,
+    garden_zone,
+    is_near_home,
+    region_name_key,
+    regions_near,
+)
+from . import const
 from .const import (
     AUTO_UNIT,
     CONF_LANGUAGE,
@@ -49,7 +60,7 @@ from .const import (
 )
 from .frontend import async_remove_app_panel
 from .notifications import notify_services
-from .soils import ATTR_SOIL, SOILS, UNKNOWN
+from .soils import ATTR_SOIL, GARDEN_SOILS, UNKNOWN
 from .units import garden_units
 
 _LOGGER = logging.getLogger(__name__)
@@ -82,8 +93,8 @@ PLACE_SCHEMA: Final = vol.Any(
 CHANGES_SCHEMA: Final = {
     vol.Optional("place"): PLACE_SCHEMA,
     vol.Optional(CONF_LANGUAGE): vol.In(LANGUAGES),
-    vol.Optional(CONF_CLIMATE): vol.In([AUTO, *ZONES]),
-    vol.Optional(ATTR_SOIL): vol.In([*SOILS, UNKNOWN]),
+    vol.Optional(CONF_CLIMATE): vol.In([AUTO, *REGIONS]),
+    vol.Optional(ATTR_SOIL): vol.In([*GARDEN_SOILS, UNKNOWN]),
     vol.Optional(CONF_TEMPERATURE_UNIT): vol.In(TEMPERATURE_UNITS),
     vol.Optional(CONF_RAIN_UNIT): vol.In(RAIN_UNITS),
     vol.Optional(CONF_WEATHER_ENTITY): cv.entity_domain("weather"),
@@ -107,6 +118,21 @@ def _climate_names(language: str) -> dict[str, str]:
     return json.loads(path.read_text(encoding="utf-8"))["selector"][CONF_CLIMATE]["options"]
 
 
+def _split(name: str) -> tuple[str, str]:
+    """Split "Europe: West Europe (…)" in the continent and the region."""
+    continent, _, region = name.rpartition(":")
+    return continent.strip(), region.strip()
+
+
+def _regions(names: dict[str, str], latitude: float, longitude: float) -> list[dict[str, str]]:
+    """Return the regions with the continent they are on."""
+    found = []
+    for region in regions_near(latitude, longitude):
+        continent, name = _split(names[region])
+        found.append({"id": region, "name": name, "group": continent})
+    return found
+
+
 async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: bool) -> dict[str, Any]:
     """Return the preferences with everything there is to choose from."""
     current = {**entry.data, **entry.options}
@@ -122,6 +148,8 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
     if (source := current.get(CONF_WEATHER_ENTITY)) and source not in weather:
         weather[source] = source
     names = await hass.async_add_executor_job(partial(_climate_names, language))
+    region = chosen_region(current.get(CONF_CLIMATE, AUTO), latitude, longitude)
+    zone = garden_zone(hass, entry)
     return {
         "can_edit": admin,
         "place": {
@@ -133,7 +161,7 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
         },
         "values": {
             CONF_LANGUAGE: language,
-            CONF_CLIMATE: current.get(CONF_CLIMATE, AUTO),
+            CONF_CLIMATE: region,
             ATTR_SOIL: (data.garden.soil if (data := getattr(entry, "runtime_data", None)) else None) or UNKNOWN,
             CONF_TEMPERATURE_UNIT: current.get(CONF_TEMPERATURE_UNIT, AUTO_UNIT),
             CONF_RAIN_UNIT: current.get(CONF_RAIN_UNIT, AUTO_UNIT),
@@ -142,10 +170,10 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
             CONF_NOTIFY_TIME: str(current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME))[:5],
             **{kind: bool(current.get(kind, True)) for kind in NOTIFY_KINDS},
         },
-        "climate_in_use": names[garden_zone(hass, entry)],
+        "climate_in_use": _split(names[region if region != AUTO else region_name_key(zone, latitude, longitude)])[1],
         "units_in_use": garden_units(hass, entry).as_dict(),
         "choices": {
-            "climate": [{"id": zone, "name": names[zone]} for zone in (AUTO, *ZONES)],
+            "climate": [{"id": AUTO, "name": names[AUTO], "group": None}, *_regions(names, latitude, longitude)],
             "weather": [{"id": key, "name": name} for key, name in weather.items()],
             "notify": notify,
         },
@@ -182,18 +210,27 @@ async def ws_preferences(
 async def ws_find_places(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Look up a town by name, at Open-Meteo."""
-    params = {"name": msg["query"].strip(), "count": MAX_PLACES, "language": msg["language"], "format": "json"}
+    """Look up a town by name: at our own server, or at Open-Meteo as long as that is not public."""
+    query, language = msg["query"].strip(), msg["language"]
+    # Open-Meteo is only free without advertising and subscriptions, so not once there is a paid version.
+    own = bool(const.PLUS_URL)
+    url = f"{const.PLUS_URL.rstrip('/')}/v1/places" if own else PLACES_URL
+    params = (
+        {"q": query, "language": language}
+        if own
+        else {"name": query, "count": MAX_PLACES, "language": language, "format": "json"}
+    )
     try:
         async with async_get_clientsession(hass).get(
-            PLACES_URL, params=params, timeout=aiohttp.ClientTimeout(total=15)
+            url, params=params, timeout=aiohttp.ClientTimeout(total=15)
         ) as resp:
             resp.raise_for_status()
-            found = (await resp.json()).get("results", [])
+            answer = await resp.json()
+            found = answer if own else answer.get("results", [])
         places = [
             {
                 "name": item["name"],
-                "region": item.get("admin1"),
+                "region": item.get("region" if own else "admin1"),
                 "country": item.get("country"),
                 "latitude": item["latitude"],
                 "longitude": item["longitude"],

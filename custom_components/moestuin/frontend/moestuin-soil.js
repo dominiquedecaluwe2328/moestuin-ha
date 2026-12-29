@@ -8,11 +8,13 @@
  */
 
 const ORDER = ["sand", "loam", "clay", "peat"];
+// Mixed by the user: a choice for the garden, but nothing to recognise and no verdict per plant.
+const CHOICES = [...ORDER, "mixed", "unknown"];
 
 const TEXTS = {
   nl: {
     title: "Grondsoort van je tuin", intro: "Harvestino past het water geven en bemesten aan je grond aan.",
-    names: { sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", potting: "Potgrond", unknown: "Weet ik niet" },
+    names: { sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", mixed: "Zelf gemengd", potting: "Potgrond", unknown: "Weet ik niet" },
     fit: { good: "groeit goed", ok: "kan met hulp", poor: "niet geschikt" }, grows: "Groeit op",
     look: "Zo herken je je grond", look_hint: "Neem een handje vochtige grond en knijp het samen.",
     water: "Water", feeding: "Voeding", improve: "Verbeteren",
@@ -22,7 +24,7 @@ const TEXTS = {
   },
   en: {
     title: "Soil in your garden", intro: "Harvestino adjusts watering and feeding to your soil.",
-    names: { sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", potting: "Potting soil", unknown: "Not sure" },
+    names: { sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", mixed: "Own mix", potting: "Potting soil", unknown: "Not sure" },
     fit: { good: "grows well", ok: "needs some help", poor: "not suitable" }, grows: "Grows on",
     look: "How to recognise your soil", look_hint: "Take a handful of moist soil and squeeze it.",
     water: "Water", feeding: "Feeding", improve: "Improving it",
@@ -32,7 +34,7 @@ const TEXTS = {
   },
   fr: {
     title: "Le sol de votre potager", intro: "Harvestino adapte l'arrosage et la fertilisation à votre sol.",
-    names: { sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", potting: "Terreau", unknown: "Je ne sais pas" },
+    names: { sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", mixed: "Mélange maison", potting: "Terreau", unknown: "Je ne sais pas" },
     fit: { good: "pousse bien", ok: "possible avec de l'aide", poor: "ne convient pas" }, grows: "Pousse sur",
     look: "Reconnaître votre sol", look_hint: "Prenez une poignée de terre humide et pressez-la.",
     water: "Eau", feeding: "Fertilisation", improve: "Amélioration",
@@ -42,7 +44,7 @@ const TEXTS = {
   },
   de: {
     title: "Der Boden in deinem Garten", intro: "Harvestino passt das Gießen und Düngen an deinen Boden an.",
-    names: { sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", potting: "Pflanzerde", unknown: "Weiß ich nicht" },
+    names: { sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", mixed: "Eigene Mischung", potting: "Pflanzerde", unknown: "Weiß ich nicht" },
     fit: { good: "wächst gut", ok: "geht mit Hilfe", poor: "nicht geeignet" }, grows: "Wächst auf",
     look: "So erkennst du deinen Boden", look_hint: "Nimm eine Handvoll feuchte Erde und drücke sie zusammen.",
     water: "Wasser", feeding: "Düngen", improve: "Verbessern",
@@ -178,11 +180,11 @@ class MoestuinSoil extends HTMLElement {
     const chosen = this._context.soil || "unknown";
     const soil = this._soils?.find((s) => s.id === chosen);
     const look = !soil && this._soils
-      ? `<h4>${esc(t.look)}</h4><p class="muted">${esc(t.look_hint)}</p><dl>${this._soils.map((s) => `<div><dt>${esc(s.name)}</dt><dd>${esc(s.look)}</dd></div>`).join("")}</dl>` : "";
+      ? `<h4>${esc(t.look)}</h4><p class="muted">${esc(t.look_hint)}</p><dl>${this._soils.filter((s) => ORDER.includes(s.id)).map((s) => `<div><dt>${esc(s.name)}</dt><dd>${esc(s.look)}</dd></div>`).join("")}</dl>` : "";
     const focused = this.shadowRoot.activeElement?.dataset?.soil;
     this.shadowRoot.innerHTML = `<style>${COLORS}${STYLES}</style><section>
       <h3>${esc(t.title)}</h3><p class="muted">${esc(t.intro)}</p>
-      <div class="choices" role="group" aria-label="${esc(t.title)}">${[...ORDER, "unknown"].map((id) =>
+      <div class="choices" role="group" aria-label="${esc(t.title)}">${CHOICES.map((id) =>
         `<button data-soil="${id}" aria-pressed="${id === chosen}">${esc(t.names[id])}</button>`).join("")}</div>
       <div role="alert">${this._error ? `<p class="caution">${esc(t.failed)}</p>` : ""}</div>
       ${soil ? `<p class="look">${esc(soil.look)}</p><div class="advice">${this._advice(soil)}</div>` : look}

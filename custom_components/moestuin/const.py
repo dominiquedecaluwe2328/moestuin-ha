@@ -102,6 +102,8 @@ LOG_ACTIONS: Final = [
 ]
 # Actions after which a plant is in the ground and can be fed.
 IN_GROUND_ACTIONS: Final = [ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT, LOG_SET_OUT]
+# Actions with which a plant begins. With a date that is still to come they are a plan.
+BEGIN_ACTIONS: Final = (ACTION_SOW_INDOORS, *IN_GROUND_ACTIONS)
 
 # A plant counts as outside for this many days after it was sown outdoors or planted out,
 # even when that is earlier than its calendar says.

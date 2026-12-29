@@ -125,19 +125,47 @@
     "climate": {
       "options": {
         "auto": "Automatisch, op basis van je locatie",
-        "temperate": "West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk; noordwestkust van de VS)",
-        "continental": "Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec; hoge zuiden van Jordanië)",
-        "cool": "Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden; oostkust van Canada)",
-        "nordic": "Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland; prairies van Canada, Alaska)",
-        "mild": "Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië; hoogland van Jordanië)",
-        "warm": "Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië; Jordaanvallei en Aqaba)",
-        "tropical": "Zonder vorst, tropisch (Zuid-Florida, Hawaï)",
-        "cool_south": "Zuidelijk halfrond, koel hoogland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
-        "temperate_south": "Zuidelijk halfrond, gematigd met vorst (Tasmanië, Canberra, Ballarat; oosten van de Vrijstaat, voet van de Drakensbergen)",
-        "mild_south": "Zuidelijk halfrond, mild met lichte vorst (Melbourne, binnenland van Victoria en Nieuw-Zuid-Wales; Johannesburg, Pretoria, Bloemfontein)",
-        "warm_south": "Zuidelijk halfrond, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs; Kaapstad, Gqeberha)",
-        "subtropical_south": "Zuidelijk halfrond, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales; Durban, Lowveld)",
-        "tropical_south": "Zuidelijk halfrond, tropisch (Darwin, Cairns, Broome)"
+        "europe_temperate": "Europa: West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk)",
+        "europe_continental": "Europa: Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk)",
+        "europe_cool": "Europa: Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden)",
+        "europe_nordic": "Europa: Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland)",
+        "europe_mild": "Europa: Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje)",
+        "europe_warm": "Europa: Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta)",
+        "north_america_temperate": "Noord-Amerika: Noordwestkust, zeeklimaat (Seattle, Portland, Vancouver)",
+        "north_america_continental": "Noord-Amerika: Noordoosten en midwesten, landklimaat (New York, Chicago, Denver, zuiden van Ontario en Quebec)",
+        "north_america_cool": "Noord-Amerika: Oostkust van Canada, koel (Halifax, Fredericton, stad Quebec, noorden van New England)",
+        "north_america_nordic": "Noord-Amerika: Hoge noorden, korte zomer (prairies van Canada, Alaska)",
+        "north_america_mild": "Noord-Amerika: Zuidoosten en midden van Californië, mild (Atlanta, Dallas, Nashville, San Francisco)",
+        "north_america_warm": "Noord-Amerika: Uiterste zuiden, bijna geen vorst (Golfkust, grootste deel van Florida, zuiden van Californië)",
+        "north_america_tropical": "Noord-Amerika: Zonder vorst, tropisch (Zuid-Florida, Puerto Rico)",
+        "asia_continental": "Azië: Jordanië, hoge zuiden (Tafilah, Shoubak, Ma'an)",
+        "asia_mild": "Azië: Jordanië, hoogland, mild (Amman, Irbid, Karak)",
+        "asia_warm": "Azië: Jordanië, vallei, bijna geen vorst (Jordaanvallei, Dode Zee, Aqaba)",
+        "africa_cool_south": "Afrika: Zuidelijk Afrika, koel hoogland (Sutherland, Dullstroom, Lesotho)",
+        "africa_temperate_south": "Afrika: Zuid-Afrika, gematigd met vorst (oosten van de Vrijstaat, voet van de Drakensbergen)",
+        "africa_mild_south": "Afrika: Zuid-Afrika, mild met lichte vorst (Johannesburg, Pretoria, Bloemfontein)",
+        "africa_warm_south": "Afrika: Zuid-Afrika, bijna geen vorst (Kaapstad, Gqeberha)",
+        "africa_subtropical_south": "Afrika: Zuid-Afrika, subtropisch (Durban, Lowveld)",
+        "oceania_cool_south": "Australië en Oceanië: Australië, koel hoogland (Snowy Mountains)",
+        "oceania_temperate_south": "Australië en Oceanië: Australië, gematigd met vorst (Tasmanië, Canberra, Ballarat)",
+        "oceania_mild_south": "Australië en Oceanië: Australië, mild met lichte vorst (Melbourne, binnenland van Victoria en Nieuw-Zuid-Wales)",
+        "oceania_warm_south": "Australië en Oceanië: Australië, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Australië en Oceanië: Australië, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales)",
+        "oceania_tropical_south": "Australië en Oceanië: Australië, tropisch (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Australië en Oceanië: Hawaï, tropisch (Honolulu, Hilo)",
+        "temperate": "Gematigd zeeklimaat",
+        "continental": "Landklimaat",
+        "cool": "Koel klimaat",
+        "nordic": "Korte zomer",
+        "mild": "Mild klimaat",
+        "warm": "Bijna geen vorst",
+        "tropical": "Zonder vorst, tropisch",
+        "cool_south": "Zuidelijk halfrond, koel hoogland",
+        "temperate_south": "Zuidelijk halfrond, gematigd met vorst",
+        "mild_south": "Zuidelijk halfrond, mild met lichte vorst",
+        "warm_south": "Zuidelijk halfrond, bijna geen vorst",
+        "subtropical_south": "Zuidelijk halfrond, subtropisch",
+        "tropical_south": "Zuidelijk halfrond, tropisch"
       }
     },
     "temperature_unit": {
@@ -328,6 +356,7 @@
         "clay": "Klei",
         "loam": "Leem",
         "peat": "Veen",
+        "mixed": "Zelf gemengd",
         "unknown": "Weet ik niet"
       }
     },
@@ -404,6 +433,7 @@
     },
     "checkup_question": {
       "options": {
+        "begun": "Is het gezaaid of geplant zoals gepland?",
         "sprouted": "Komt het op?",
         "settled": "Is het aangeslagen?",
         "growing": "Hoe groeit het?",
@@ -426,7 +456,15 @@
         "loam": "Leem",
         "clay": "Klei",
         "peat": "Veen",
+        "mixed": "Zelf gemengd",
         "potting": "Potgrond"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Volle zon",
+        "partial_shade": "Halfschaduw",
+        "shade": "Schaduw"
       }
     }
   },
@@ -545,6 +583,12 @@
     },
     "checkup_needs_plants": {
       "message": "Kies om welke plant het gaat."
+    },
+    "note_not_found": {
+      "message": "Deze notitie staat niet in je notitieboek."
+    },
+    "empty_note": {
+      "message": "Schrijf eerst iets op of voeg een foto toe."
     }
   },
   "services": {
@@ -558,7 +602,7 @@
         },
         "planted_on": {
           "name": "Geplant of gezaaid op",
-          "description": "Datum waarop je hebt gezaaid of geplant."
+          "description": "Datum waarop je hebt gezaaid of geplant. Mag ook een dag zijn die nog komt: dan is het een plan."
         },
         "notes": {
           "name": "Notities",
@@ -649,6 +693,10 @@
         "soil": {
           "name": "Grondsoort",
           "description": "Alleen als de grond hier anders is dan in de rest van de tuin."
+        },
+        "sun": {
+          "name": "Zon",
+          "description": "Hoeveel zon dit bed krijgt. Leeg is onbekend."
         },
         "x": {
           "name": "Van links",
@@ -835,6 +883,16 @@
         "plants": {
           "name": "Planten",
           "description": "Lijst met per plant de naam of id en een vak (area): x, y, width en length in cm vanaf de linkerbovenhoek van het bed. Zonder vak kiest de tekening zelf een plek."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Gewassen in de bedden zetten",
+      "description": "Zet gewassen op hun plek in je bedden, zoals in het zaaiadvies. Ze krijgen nog geen plantdatum.",
+      "fields": {
+        "crops": {
+          "name": "Gewassen",
+          "description": "Lijst met per gewas de naam of id (crop), het bed (bed) en een vak (area): x, y, width en length in cm vanaf de linkerbovenhoek van het bed."
         }
       }
     },
@@ -1032,7 +1090,55 @@
       "fields": {
         "soil": {
           "name": "Grondsoort",
-          "description": "Zand, leem, klei, veen of onbekend."
+          "description": "Zand, leem, klei, veen, zelf gemengd of onbekend."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Notitie opslaan",
+      "description": "Schrijft iets in je notitieboek of past een notitie aan.",
+      "fields": {
+        "note_id": {
+          "name": "Notitie-id",
+          "description": "Leeg laten maakt een nieuwe notitie."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Mag leeg blijven."
+        },
+        "text": {
+          "name": "Tekst",
+          "description": "Wat je wilt onthouden."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg laten is vandaag."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Naam of id van een plant in je moestuin. Mag leeg blijven."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van een bed. Mag leeg blijven."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Media-id van een foto."
+        },
+        "pinned": {
+          "name": "Vastzetten",
+          "description": "Zet de notitie bovenaan."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Notitie verwijderen",
+      "description": "Haalt een notitie uit je notitieboek.",
+      "fields": {
+        "note_id": {
+          "name": "Notitie-id",
+          "description": "Notitie-id"
         }
       }
     }

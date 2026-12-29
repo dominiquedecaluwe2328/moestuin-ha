@@ -208,8 +208,9 @@ class MoestuinPests extends HTMLElement {
     this._error = false;
     this._render();
     try {
-      await this._context.hass.callService("moestuin", "add_plant", { crop: cropId });
-      this._added.add(cropId);
+      const { hass, dark, language } = this._context;
+      const { addWithStart } = await import(new URL(`./moestuin-start.js${new URL(import.meta.url).search}`, import.meta.url).href);
+      if (await addWithStart({ hass, dark, language, crop: cropId })) this._added.add(cropId);
     } catch (err) {
       console.error("Harvestino: could not add the plant", err);
       this._error = true;
