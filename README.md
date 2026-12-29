@@ -4,6 +4,8 @@
 
 Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender, het lokale weer, een overzicht van wat er in je tuin staat, meldingen en tips. In natuurlijke kleuren en eenvoudig in gebruik.
 
+☕ **Vind je Harvestino fijn? [Steun de maker op Ko-fi](https://ko-fi.com/harvestinoapp).**
+
 *Harvestino heette eerst Moestuin. Alleen de naam is veranderd: je tuin, je dashboard en je automatiseringen werken gewoon door.*
 
 ![Harvestino met het weer, taken en je planten](docs/overzicht.png)
@@ -119,6 +121,8 @@ Versies tot en met commit [`c57ee3b`](https://github.com/dominiquedecaluwe2328/m
 ## English
 
 Harvestino brings your vegetable garden into Home Assistant: a sowing and harvest calendar, local weather, an overview of what grows in your garden, notifications and tips. Natural colours, easy to use.
+
+☕ **Do you enjoy Harvestino? [Support the maker on Ko-fi](https://ko-fi.com/harvestinoapp).**
 
 *Harvestino used to be called Moestuin. Only the name has changed: your garden, dashboard and automations keep working.*
 
