@@ -10,10 +10,12 @@ import uuid
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.util import dt as dt_util
 
 from .ai import async_ai_details, async_find_photo, photo_candidates, wikipedia_title
 from .climate import TEMPERATE
 from .const import (
+    BEGIN_ACTIONS,
     CONF_AI_TASK_ENTITY,
     CONF_SHARE_PLANTS,
     CONF_LANGUAGE,
@@ -118,13 +120,16 @@ class MoestuinData:
                         async_share_plant(hass, name, language, details, hass.data.get(f"{DOMAIN}_version", "")),
                         f"{DOMAIN} share plant",
                     )
-        plant.planted_on = planted_on.isoformat() if planted_on else None
         plant.notes = notes or None
         plant.put_in(self._bed_id(bed))
-        if planted_on and action:
-            plant.add_log(action, planted_on)
-        else:
-            plant.ensure_log()
+        if planted_on and (action in BEGIN_ACTIONS or planted_on > dt_util.now().date()):
+            plant.begin(action if action in BEGIN_ACTIONS else plant.begin_action, planted_on, dt_util.now().date())
+        elif planted_on:
+            plant.planted_on = planted_on.isoformat()
+            if action:
+                plant.add_log(action, planted_on)
+            else:
+                plant.ensure_log()
         plant.photo_url, plant.photo_page = await async_find_photo(
             hass, self._photo_candidates(plant, title)
         )
@@ -171,7 +176,11 @@ class MoestuinData:
             plant = await self.async_add_plant(hass, plant_ref, bed=bed)
         elif bed:
             plant.put_in(self._bed_id(bed))
-        entry = plant.add_log(action, day, note, amount, unit, photo, job)
+        today = dt_util.now().date()
+        if action in BEGIN_ACTIONS and day > today:
+            entry = plant.begin(action, day, today, note)
+        else:
+            entry = plant.add_log(action, day, note, amount, unit, photo, job)
         if action == LOG_WATER and (bed := self.garden.find_bed(plant.bed_id)):
             if not bed.last_watered or bed.last_watered < day.isoformat():
                 bed.last_watered = day.isoformat()

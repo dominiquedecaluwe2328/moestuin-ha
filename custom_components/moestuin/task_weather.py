@@ -69,6 +69,10 @@ def _sow_days(days: list[ForecastDay], garden: Garden | None, season: tuple[int,
         done = {item["action"] for item in plant.log}
         if done & set(IN_GROUND_ACTIONS):
             continue
+        if plant.planned:
+            if plant.planned["action"] != ACTION_SOW_INDOORS:
+                months.add(plant.planned_on.month)
+            continue
         own = plant.months(garden.location_of(plant))
         months.update(own[ACTION_PLANT_OUT])
         if ACTION_SOW_INDOORS not in done:

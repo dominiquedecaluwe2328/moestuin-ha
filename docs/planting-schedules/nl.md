@@ -2,7 +2,10 @@
 
 Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je eigen tuin.
 
-## West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk; noordwestkust van de VS)
+## Gematigd zeeklimaat
+
+- Europa: West-Europa, zeeklimaat (Nederland, België, Engeland, Ierland, grootste deel van Frankrijk)
+- Noord-Amerika: Noordwestkust, zeeklimaat (Seattle, Portland, Vancouver)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -117,7 +120,11 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | mei - juli |  | juni - september |
 | Zuring |  | maart - mei, augustus |  | april - oktober |
 
-## Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk; noordoosten en midwesten van de VS, zuiden van Ontario en Quebec; hoge zuiden van Jordanië)
+## Landklimaat
+
+- Europa: Midden-Europa, landklimaat (Oost- en Zuid-Duitsland, Polen, Oostenrijk)
+- Noord-Amerika: Noordoosten en midwesten, landklimaat (New York, Chicago, Denver, zuiden van Ontario en Quebec)
+- Azië: Jordanië, hoge zuiden (Tafilah, Shoubak, Ma'an)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -232,7 +239,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | mei - juli |  | juni - september |
 | Zuring |  | maart - mei, augustus |  | april - oktober |
 
-## Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden; oostkust van Canada)
+## Koel klimaat
+
+- Europa: Noord-Europa, koel (Schotland, Denemarken, zuiden van Noorwegen en Zweden, hooggelegen gebieden)
+- Noord-Amerika: Oostkust van Canada, koel (Halifax, Fredericton, stad Quebec, noorden van New England)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -347,7 +357,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | juni |  | juli - september |
 | Zuring |  | april - mei, augustus |  | mei - oktober |
 
-## Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland; prairies van Canada, Alaska)
+## Korte zomer
+
+- Europa: Hoge noorden, korte zomer (noorden van Scandinavië, Finland, IJsland)
+- Noord-Amerika: Hoge noorden, korte zomer (prairies van Canada, Alaska)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -462,7 +475,11 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | juni |  | juli - september |
 | Zuring |  | mei, augustus |  | mei - oktober |
 
-## Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje; binnenland van het zuidoosten van de VS, midden van Californië; hoogland van Jordanië)
+## Mild klimaat
+
+- Europa: Zuid-Europa, mild (Zuid-Frankrijk, Italië, kust van Spanje)
+- Noord-Amerika: Zuidoosten en midden van Californië, mild (Atlanta, Dallas, Nashville, San Francisco)
+- Azië: Jordanië, hoogland, mild (Amman, Irbid, Karak)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -577,7 +594,11 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | april - juli |  | mei - oktober |
 | Zuring |  | februari - mei, augustus - september |  | april - november |
 
-## Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta; Golfkust, grootste deel van Florida, zuiden van Californië; Jordaanvallei en Aqaba)
+## Bijna geen vorst
+
+- Europa: Uiterste zuiden, bijna geen vorst (Andalusië, Algarve, Sicilië, Kreta)
+- Noord-Amerika: Uiterste zuiden, bijna geen vorst (Golfkust, grootste deel van Florida, zuiden van Californië)
+- Azië: Jordanië, vallei, bijna geen vorst (Jordaanvallei, Dode Zee, Aqaba)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -692,7 +713,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | maart - mei |  | mei - oktober |
 | Zuring |  | februari - mei, augustus - september |  | april - november |
 
-## Zonder vorst, tropisch (Zuid-Florida, Hawaï)
+## Zonder vorst, tropisch
+
+- Noord-Amerika: Zonder vorst, tropisch (Zuid-Florida, Puerto Rico)
+- Australië en Oceanië: Hawaï, tropisch (Honolulu, Hilo)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -807,7 +831,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | maart - mei |  | mei - oktober |
 | Zuring |  | februari - mei, augustus - september |  | april - november |
 
-## Zuidelijk halfrond, koel hoogland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)
+## Zuidelijk halfrond, koel hoogland
+
+- Afrika: Zuidelijk Afrika, koel hoogland (Sutherland, Dullstroom, Lesotho)
+- Australië en Oceanië: Australië, koel hoogland (Snowy Mountains)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -922,7 +949,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | december |  | januari - maart |
 | Zuring |  | februari, oktober - november |  | november - april |
 
-## Zuidelijk halfrond, gematigd met vorst (Tasmanië, Canberra, Ballarat; oosten van de Vrijstaat, voet van de Drakensbergen)
+## Zuidelijk halfrond, gematigd met vorst
+
+- Afrika: Zuid-Afrika, gematigd met vorst (oosten van de Vrijstaat, voet van de Drakensbergen)
+- Australië en Oceanië: Australië, gematigd met vorst (Tasmanië, Canberra, Ballarat)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -1037,7 +1067,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | november - januari |  | december - maart |
 | Zuring |  | februari, september - november |  | oktober - april |
 
-## Zuidelijk halfrond, mild met lichte vorst (Melbourne, binnenland van Victoria en Nieuw-Zuid-Wales; Johannesburg, Pretoria, Bloemfontein)
+## Zuidelijk halfrond, mild met lichte vorst
+
+- Afrika: Zuid-Afrika, mild met lichte vorst (Johannesburg, Pretoria, Bloemfontein)
+- Australië en Oceanië: Australië, mild met lichte vorst (Melbourne, binnenland van Victoria en Nieuw-Zuid-Wales)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -1152,7 +1185,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | oktober - januari |  | november - april |
 | Zuring |  | februari - maart, augustus - november |  | oktober - mei |
 
-## Zuidelijk halfrond, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs; Kaapstad, Gqeberha)
+## Zuidelijk halfrond, bijna geen vorst
+
+- Afrika: Zuid-Afrika, bijna geen vorst (Kaapstad, Gqeberha)
+- Australië en Oceanië: Australië, bijna geen vorst (Sydney, Adelaide, Perth, Alice Springs)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -1267,7 +1303,10 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | september - november |  | november - april |
 | Zuring |  | februari - maart, augustus - november |  | oktober - mei |
 
-## Zuidelijk halfrond, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales; Durban, Lowveld)
+## Zuidelijk halfrond, subtropisch
+
+- Afrika: Zuid-Afrika, subtropisch (Durban, Lowveld)
+- Australië en Oceanië: Australië, subtropisch (Brisbane, Gold Coast, noordkust van Nieuw-Zuid-Wales)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|
@@ -1382,7 +1421,9 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Zomerpostelein |  | september - november |  | november - april |
 | Zuring |  | februari - maart, augustus - november |  | oktober - mei |
 
-## Zuidelijk halfrond, tropisch (Darwin, Cairns, Broome)
+## Zuidelijk halfrond, tropisch
+
+- Australië en Oceanië: Australië, tropisch (Darwin, Cairns, Broome)
 
 | Gewas | Binnen zaaien | Buiten zaaien | Uitplanten | Oogsten |
 |---|---|---|---|---|

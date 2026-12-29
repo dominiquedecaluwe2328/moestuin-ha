@@ -22,7 +22,7 @@ from .crops import Crop, CropDatabase
 from .garden import Bed, GardenPlant
 from .locations import OPEN, POT, RAISED
 from .plans import FREE_PLANTS, TEXTS, fit_crops
-from .soils import GOOD, OK, POOR, POTTING, SOILS, UNKNOWN
+from .soils import GARDEN_SOILS, GOOD, OK, POOR, POTTING, UNKNOWN
 
 if TYPE_CHECKING:
     from .data import MoestuinData
@@ -280,7 +280,7 @@ SETUP_GARDEN_SCHEMA = vol.Schema(
     {
         vol.Required("place"): vol.In(PLACES),
         vol.Optional("size", default="medium"): vol.In(SIZES),
-        vol.Optional("soil", default=UNKNOWN): vol.In([*SOILS, UNKNOWN]),
+        vol.Optional("soil", default=UNKNOWN): vol.In([*GARDEN_SOILS, UNKNOWN]),
         vol.Optional("sun", default="full_sun"): vol.In(SUNS),
         vol.Optional("experience", default="beginner"): vol.In(EXPERIENCES),
         vol.Optional("foods", default=list): vol.All(cv.ensure_list, [vol.In(FOODS)]),

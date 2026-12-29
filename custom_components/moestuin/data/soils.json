@@ -127,6 +127,38 @@
     "fr": "La tourbe est souvent acide. Mesurez le pH et ne chaulez que si nécessaire, de préférence en automne.",
     "de": "Moorboden ist oft sauer. Miss den pH-Wert und kalke nur bei Bedarf, am besten im Herbst."
    }
+  },
+  "mixed": {
+   "name": {
+    "nl": "Zelf gemengd",
+    "en": "Own mix",
+    "fr": "Mélange maison",
+    "de": "Eigene Mischung"
+   },
+   "look": {
+    "nl": "Grond die je zelf hebt gemengd, bijvoorbeeld zand met tuinaarde, potgrond of compost.",
+    "en": "Soil you mixed yourself, such as sand with topsoil, potting soil or compost.",
+    "fr": "Une terre que vous avez mélangée vous-même, par exemple du sable avec de la terre de jardin, du terreau ou du compost.",
+    "de": "Erde, die du selbst gemischt hast, zum Beispiel Sand mit Gartenerde, Pflanzerde oder Kompost."
+   },
+   "water": {
+    "nl": "Het gewone waterschema geldt. Zit er veel zand in, voel dan bij droog weer wat vaker of de grond nog vochtig is.",
+    "en": "The normal watering schedule applies. If there is a lot of sand in it, check more often in dry weather whether the soil is still moist.",
+    "fr": "Le rythme d'arrosage normal s'applique. S'il contient beaucoup de sable, vérifiez plus souvent par temps sec si la terre est encore humide.",
+    "de": "Der normale Gießrhythmus gilt. Ist viel Sand darin, prüfe bei trockenem Wetter öfter, ob die Erde noch feucht ist."
+   },
+   "feeding": {
+    "nl": "Het gewone bemestingsschema geldt. In verse potgrond zit vaak al voeding voor de eerste weken.",
+    "en": "The normal feeding schedule applies. Fresh potting soil often holds enough food for the first weeks.",
+    "fr": "Le rythme de fertilisation normal s'applique. Un terreau neuf contient souvent de quoi nourrir les premières semaines.",
+    "de": "Der normale Düngerhythmus gilt. Frische Pflanzerde enthält oft schon Nährstoffe für die ersten Wochen."
+   },
+   "improve": {
+    "nl": "Een mengsel met potgrond of compost zakt elk jaar wat in. Vul het in het voorjaar aan met compost.",
+    "en": "A mix with potting soil or compost sinks a little every year. Top it up with compost in spring.",
+    "fr": "Un mélange avec du terreau ou du compost se tasse un peu chaque année. Complétez-le avec du compost au printemps.",
+    "de": "Eine Mischung mit Pflanzerde oder Kompost sackt jedes Jahr etwas zusammen. Fülle sie im Frühjahr mit Kompost auf."
+   }
   }
  },
  "help": {
@@ -745,6 +777,10 @@
   "tree_onion": "onion",
   "black_radish": "round_root",
   "chioggia_beet": "round_root",
+  "poached_egg_plant": "easy",
+  "yarrow": "easy",
+  "tansy": "easy",
+  "comfrey": "damp",
   "grape": "berry",
   "fig": "warm_dry",
   "honeyberry": "berry",

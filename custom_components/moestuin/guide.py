@@ -52,7 +52,8 @@ def _groups(crop: Crop, variety: Variety | None) -> list[str]:
     if crop.id in GROUP_OF_CROP:
         return [GROUP_OF_CROP[crop.id]]
     # The flowers of a pumpkin are edible, but 150 pumpkins would hide the real flowers.
-    return [group for group in crop.groups if group != "flower"] or list(crop.groups)
+    rest = [group for group in crop.groups if group != "flower"]
+    return rest if set(rest) - {"support"} else list(crop.groups)
 
 
 def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, Any]:
@@ -73,6 +74,7 @@ def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, An
             for action in ACTIONS
         },
         "pick": crop.pick,
+        "eaten": crop.eaten,
         "caution": "caution" in crop.tips,
         "search": _search_names(crop, variety),
     }

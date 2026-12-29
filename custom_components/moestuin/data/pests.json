@@ -71,13 +71,35 @@
     },
     {
      "plants": [
-      "garlic",
+      "garlic"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "In een veldproef met knoflook tussen tabaksplanten zaten er op het hoogtepunt een derde tot bijna de helft minder bladluizen op. In een moestuin kan dat anders uitpakken.",
+      "en": "In a field trial with garlic between tobacco plants there were a third to almost half fewer aphids at the peak. In a vegetable garden the result may differ."
+     }
+    },
+    {
+     "plants": [
       "chives"
      ],
      "proof": "tradition",
      "text": {
       "nl": "De sterke geur zou bladluizen op afstand houden.",
       "en": "The strong smell is said to keep aphids away."
+     }
+    },
+    {
+     "plants": [
+      "poached_egg_plant",
+      "calendula",
+      "yarrow",
+      "tansy"
+     ],
+     "proof": "tradition",
+     "text": {
+      "nl": "Hun bloemen geven voedsel aan zweefvliegen, lieveheersbeestjes en sluipwespen, die luizen opruimen.",
+      "en": "Their flowers feed hoverflies, ladybirds and parasitic wasps, which clear up aphids."
      }
     }
    ]
@@ -150,6 +172,16 @@
     ]
    },
    "helpers": [
+    {
+     "plants": [
+      "cornflower"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "Lokt een sluipwesp die de rupsen van de kooluil aanpakt, een andere rups in de kool. Tegen het koolwitje zelf is dat niet aangetoond, dus houd het gaas erop.",
+      "en": "Attracts a parasitic wasp that attacks the caterpillars of the cabbage moth, another caterpillar in brassicas. This has not been shown for the cabbage white itself, so keep the mesh on."
+     }
+    },
     {
      "plants": [
       "thyme",
@@ -673,8 +705,8 @@
      ],
      "proof": "tradition",
      "text": {
-      "nl": "De sterke geur zou de koolvlieg verjagen. Gebruik het naast een koolkraag of gaas, niet in plaats daarvan.",
-      "en": "The strong smell is said to drive away the cabbage root fly. Use it alongside a collar or mesh, not instead of it."
+      "nl": "De sterke geur zou de koolvlieg verjagen, maar in onderzoek deed een sterke geur niet meer dan ander groen. Gebruik het naast een koolkraag of gaas, niet in plaats daarvan.",
+      "en": "The strong smell is said to drive away the cabbage root fly, but in research a strong smell did no more than other greenery. Use it alongside a collar or mesh, not instead of it."
      }
     }
    ]
@@ -728,12 +760,13 @@
    "helpers": [
     {
      "plants": [
-      "savory"
+      "savory",
+      "basil"
      ],
-     "proof": "tradition",
+     "proof": "tested",
      "text": {
-      "nl": "Bonenkruid tussen de bonen zou zwarte luis op afstand houden.",
-      "en": "Savory between the beans is said to keep black aphids away."
+      "nl": "In veldproeven zaten er minder zwarte luizen op tuinbonen met basilicum of bonenkruid ertussen. Bij grote hitte werkte het niet.",
+      "en": "In field trials there were fewer black aphids on broad beans with basil or savory in between. In great heat it did not work."
      }
     }
    ]
@@ -1096,7 +1129,19 @@
      "Choose resistant varieties."
     ]
    },
-   "helpers": []
+   "helpers": [
+    {
+     "plants": [
+      "chives",
+      "garlic"
+     ],
+     "proof": "tradition",
+     "text": {
+      "nl": "Tuiniers zetten ze ertussen om meeldauw te remmen. Dat het werkt, is niet bewezen.",
+      "en": "Gardeners plant them in between to slow down mildew. There is no proof that it works."
+     }
+    }
+   ]
   },
   {
    "id": "downy_mildew",

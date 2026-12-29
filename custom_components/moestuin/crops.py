@@ -51,6 +51,7 @@ class Crop:
     # out of "this month", the calendar and suggestions, which would become endless.
     extended: bool = False
     # What happens at and after the harvest, from harvest.json and yields.json.
+    eaten: bool = True  # False: only grown for what it does for the garden
     pick: bool = False  # a herb that stays for years: pick what you need, there is no harvest period
     once: bool = False  # harvested in one go, such as onions
     quick: bool = False  # has to be eaten soon after it is ready, such as radish
@@ -92,6 +93,7 @@ class Crop:
             row_spacing_cm=data.get("row_spacing_cm"),
             latin=data.get("latin", ""),
             groups=tuple(data.get("groups", [])),
+            eaten=data.get("groups") != ["support"],
             icon=data.get("icon"),
             extended=data.get("extended", False),
         )

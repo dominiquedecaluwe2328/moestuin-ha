@@ -15,7 +15,7 @@ import aiohttp
 import voluptuous as vol
 
 from homeassistant.components import websocket_api
-from homeassistant.config_entries import ConfigEntryState
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -35,6 +35,7 @@ STORAGE_VERSION: Final = 1
 REFRESH_INTERVAL: Final = timedelta(hours=24)
 # Plus keeps working this long when the server cannot be reached.
 OFFLINE_DAYS: Final = 30
+ADS_INTERVAL: Final = timedelta(hours=6)
 TIMEOUT: Final = aiohttp.ClientTimeout(total=15)
 
 # So many plants can grow in the free version at the same time. Harvested plants do not count.
@@ -109,6 +110,7 @@ class Account:
         self.email: str | None = None
         self._plan: str | None = None
         self._checked: datetime | None = None
+        self._ads: tuple[str, datetime, list[dict[str, str]]] | None = None
 
     async def async_load(self) -> None:
         """Load the linked account."""
@@ -165,8 +167,10 @@ class Account:
 
     # ---------- server ----------
 
-    async def _async_call(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
-        headers = {"Authorization": f"Bearer {self._token}"} if self._token else {}
+    async def _async_call(
+        self, method: str, path: str, body: dict[str, Any] | None = None, *, known: bool = True
+    ) -> dict[str, Any]:
+        headers = {"Authorization": f"Bearer {self._token}"} if known and self._token else {}
         try:
             async with async_get_clientsession(self._hass).request(
                 method, f"{const.PLUS_URL.rstrip('/')}{path}", json=body, headers=headers, timeout=TIMEOUT
@@ -227,6 +231,34 @@ class Account:
             self._plan, self._checked = plan, dt_util.utcnow()
         await self._async_save()
 
+    async def async_ad(self, language: str) -> dict[str, str] | None:
+        """Return the advertisement of today. There is none with Plus, or when the server cannot be reached."""
+        if not self.limited:
+            return None
+        now = dt_util.utcnow()
+        if self._ads is None or self._ads[0] != language or now - self._ads[1] > ADS_INTERVAL:
+            try:
+                # Without the account: nobody needs to know who sees it.
+                answer = await self._async_call("GET", f"/v1/ads?language={language}", known=False)
+            except AccountError as err:
+                _LOGGER.debug("Could not get the advertisements: %s", err)
+                answer = {}
+            self._ads = (language, now, _read_ads(answer.get("ads")))
+        ads = self._ads[2]
+        return ads[dt_util.now().toordinal() % len(ads)] if ads else None
+
+
+def _read_ads(found: Any) -> list[dict[str, str]]:
+    """Keep what can be shown: text and a normal link."""
+    fields = ("sponsor", "title", "text", "url")
+    return [
+        {field: ad[field] for field in fields}
+        for ad in (found if isinstance(found, list) else [])
+        if isinstance(ad, dict)
+        and all(isinstance(ad.get(field), str) and ad[field] for field in fields)
+        and ad["url"].startswith("https://")
+    ]
+
 
 def fit_crops[T](beds: list[list[T]], room: int) -> tuple[list[list[T]], list[T]]:
     """Keep as many crops as there is room for, taking turns per bed. Returns what stays and what does not."""
@@ -249,8 +281,24 @@ def fit_crops[T](beds: list[list[T]], room: int) -> tuple[list[list[T]], list[T]
 
 @callback
 def async_register_plans(hass: HomeAssistant) -> None:
-    """Register the command with which the card checks a Plus feature before it starts, such as uploading a photo."""
+    """Register the commands with which the card checks a Plus feature before it starts, and asks for the advertisement."""
     websocket_api.async_register_command(hass, ws_check_feature)
+    websocket_api.async_register_command(hass, ws_ad)
+
+
+def _loaded(hass: HomeAssistant) -> ConfigEntry | None:
+    return next((e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED), None)
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/ad"})
+@websocket_api.async_response
+async def ws_ad(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Give the advertisement for under the garden. An empty garden has none."""
+    entry = _loaded(hass)
+    ad = None
+    if entry is not None and (entry.runtime_data.garden.plants or entry.runtime_data.garden.beds):
+        ad = await entry.runtime_data.account.async_ad(entry.runtime_data.language)
+    connection.send_result(msg["id"], {"ad": ad})
 
 
 @websocket_api.websocket_command(
@@ -259,7 +307,7 @@ def async_register_plans(hass: HomeAssistant) -> None:
 @callback
 def ws_check_feature(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Tell whether a feature can be used, with the explanation when it cannot."""
-    entry = next((e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED), None)
+    entry = _loaded(hass)
     message = None
     if entry is not None:
         try:

@@ -438,7 +438,10 @@ class MoestuinYearPlan extends HTMLElement {
       const id = el.dataset.idea;
       if (this._d.mode === "suggest") {
         el.disabled = true;
-        if (await this._try(() => this._call("add_plant", { crop: id }))) this._added.add(id);
+        await this._try(async () => {
+          const { addWithStart } = await import(new URL(`./moestuin-start.js${new URL(import.meta.url).search}`, import.meta.url).href);
+          if (await addWithStart({ hass: this._d.hass, dark: this._d.dark, language: this._d.lang, crop: id })) this._added.add(id);
+        });
         this._render();
         return;
       }

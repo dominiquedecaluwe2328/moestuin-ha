@@ -24,6 +24,9 @@
     "arrange_bed": {
       "service": "mdi:view-grid-plus-outline"
     },
+    "place_crops": {
+      "service": "mdi:sprout-outline"
+    },
     "move_plant": {
       "service": "mdi:cursor-move"
     },
@@ -71,6 +74,12 @@
     },
     "answer_checkup": {
       "service": "mdi:clipboard-check-outline"
+    },
+    "save_note": {
+      "service": "mdi:notebook-outline"
+    },
+    "delete_note": {
+      "service": "mdi:notebook-remove-outline"
     }
   }
 }

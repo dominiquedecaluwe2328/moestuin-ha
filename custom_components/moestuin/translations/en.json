@@ -125,19 +125,47 @@
     "climate": {
       "options": {
         "auto": "Automatic, from your location",
-        "temperate": "West Europe, maritime (Netherlands, Belgium, England, Ireland, most of France; Pacific Northwest)",
-        "continental": "Central Europe, continental (east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec; high south of Jordan)",
-        "cool": "North Europe, cool (Scotland, Denmark, south of Norway and Sweden, high ground; Atlantic Canada)",
-        "nordic": "Far north, short summer (north of Scandinavia, Finland, Iceland; Canadian prairies, Alaska)",
-        "mild": "South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California; highlands of Jordan)",
-        "warm": "Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California; Jordan Valley and Aqaba)",
-        "tropical": "No frost, tropical (south Florida, Hawaii)",
-        "cool_south": "Southern hemisphere, cool high country (Snowy Mountains; Sutherland, Dullstroom, Lesotho)",
-        "temperate_south": "Southern hemisphere, temperate with frost (Tasmania, Canberra, Ballarat; eastern Free State, Drakensberg foothills)",
-        "mild_south": "Southern hemisphere, mild with light frost (Melbourne, inland Victoria and New South Wales; Johannesburg, Pretoria, Bloemfontein)",
-        "warm_south": "Southern hemisphere, almost no frost (Sydney, Adelaide, Perth, Alice Springs; Cape Town, Gqeberha)",
-        "subtropical_south": "Southern hemisphere, subtropical (Brisbane, Gold Coast, north coast of New South Wales; Durban, Lowveld)",
-        "tropical_south": "Southern hemisphere, tropical (Darwin, Cairns, Broome)"
+        "europe_temperate": "Europe: West Europe, maritime (Netherlands, Belgium, England, Ireland, most of France)",
+        "europe_continental": "Europe: Central Europe, continental (east and south Germany, Poland, Austria)",
+        "europe_cool": "Europe: North Europe, cool (Scotland, Denmark, south of Norway and Sweden, high ground)",
+        "europe_nordic": "Europe: Far north, short summer (north of Scandinavia, Finland, Iceland)",
+        "europe_mild": "Europe: South Europe, mild (south of France, Italy, coast of Spain)",
+        "europe_warm": "Europe: Far south, almost no frost (Andalusia, Algarve, Sicily, Crete)",
+        "north_america_temperate": "North America: Pacific Northwest, maritime (Seattle, Portland, Vancouver)",
+        "north_america_continental": "North America: Northeast and Midwest, continental (New York, Chicago, Denver, southern Ontario and Quebec)",
+        "north_america_cool": "North America: Atlantic Canada, cool (Halifax, Fredericton, Quebec City, northern New England)",
+        "north_america_nordic": "North America: Far north, short summer (Canadian prairies, Alaska)",
+        "north_america_mild": "North America: Inland Southeast and central California, mild (Atlanta, Dallas, Nashville, San Francisco)",
+        "north_america_warm": "North America: Far south, almost no frost (Gulf coast, most of Florida, southern California)",
+        "north_america_tropical": "North America: No frost, tropical (south Florida, Puerto Rico)",
+        "asia_continental": "Asia: Jordan, high south (Tafilah, Shoubak, Ma'an)",
+        "asia_mild": "Asia: Jordan, highlands, mild (Amman, Irbid, Karak)",
+        "asia_warm": "Asia: Jordan, valley, almost no frost (Jordan Valley, Dead Sea, Aqaba)",
+        "africa_cool_south": "Africa: Southern Africa, cool high country (Sutherland, Dullstroom, Lesotho)",
+        "africa_temperate_south": "Africa: South Africa, temperate with frost (eastern Free State, Drakensberg foothills)",
+        "africa_mild_south": "Africa: South Africa, mild with light frost (Johannesburg, Pretoria, Bloemfontein)",
+        "africa_warm_south": "Africa: South Africa, almost no frost (Cape Town, Gqeberha)",
+        "africa_subtropical_south": "Africa: South Africa, subtropical (Durban, Lowveld)",
+        "oceania_cool_south": "Australia and Oceania: Australia, cool high country (Snowy Mountains)",
+        "oceania_temperate_south": "Australia and Oceania: Australia, temperate with frost (Tasmania, Canberra, Ballarat)",
+        "oceania_mild_south": "Australia and Oceania: Australia, mild with light frost (Melbourne, inland Victoria and New South Wales)",
+        "oceania_warm_south": "Australia and Oceania: Australia, almost no frost (Sydney, Adelaide, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Australia and Oceania: Australia, subtropical (Brisbane, Gold Coast, north coast of New South Wales)",
+        "oceania_tropical_south": "Australia and Oceania: Australia, tropical (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Australia and Oceania: Hawaii, tropical (Honolulu, Hilo)",
+        "temperate": "Temperate, maritime",
+        "continental": "Continental",
+        "cool": "Cool",
+        "nordic": "Short summer",
+        "mild": "Mild",
+        "warm": "Almost no frost",
+        "tropical": "No frost, tropical",
+        "cool_south": "Southern hemisphere, cool high country",
+        "temperate_south": "Southern hemisphere, temperate with frost",
+        "mild_south": "Southern hemisphere, mild with light frost",
+        "warm_south": "Southern hemisphere, almost no frost",
+        "subtropical_south": "Southern hemisphere, subtropical",
+        "tropical_south": "Southern hemisphere, tropical"
       }
     },
     "temperature_unit": {
@@ -328,6 +356,7 @@
         "clay": "Clay",
         "loam": "Loam",
         "peat": "Peat",
+        "mixed": "Own mix",
         "unknown": "I don't know"
       }
     },
@@ -404,6 +433,7 @@
     },
     "checkup_question": {
       "options": {
+        "begun": "Was it sown or planted as planned?",
         "sprouted": "Is it coming up?",
         "settled": "Has it settled in?",
         "growing": "How is it growing?",
@@ -426,7 +456,15 @@
         "loam": "Loam",
         "clay": "Clay",
         "peat": "Peat",
+        "mixed": "Own mix",
         "potting": "Potting soil"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Full sun",
+        "partial_shade": "Partial shade",
+        "shade": "Shade"
       }
     }
   },
@@ -545,6 +583,12 @@
     },
     "checkup_needs_plants": {
       "message": "Choose which plant it is about."
+    },
+    "note_not_found": {
+      "message": "This note is not in your notebook."
+    },
+    "empty_note": {
+      "message": "Write something first or add a photo."
     }
   },
   "services": {
@@ -558,7 +602,7 @@
         },
         "planted_on": {
           "name": "Planted or sown on",
-          "description": "The date you sowed or planted it."
+          "description": "The date you sowed or planted it. It can also be a day that is still to come: then it is a plan."
         },
         "notes": {
           "name": "Notes",
@@ -649,6 +693,10 @@
         "soil": {
           "name": "Soil",
           "description": "Only when the soil here differs from the rest of the garden."
+        },
+        "sun": {
+          "name": "Sun",
+          "description": "How much sun this bed gets. Leave empty when not known."
         },
         "x": {
           "name": "From the left",
@@ -835,6 +883,16 @@
         "plants": {
           "name": "Plants",
           "description": "List with the name or id of each plant and an area: x, y, width and length in cm from the top left corner of the bed. Without an area the drawing picks a spot."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Put crops in the beds",
+      "description": "Puts crops in their spot in your beds, as in the sowing advice. They do not get a planting date yet.",
+      "fields": {
+        "crops": {
+          "name": "Crops",
+          "description": "List with for each crop the name or id (crop), the bed (bed) and an area (area): x, y, width and length in cm from the top left corner of the bed."
         }
       }
     },
@@ -1032,7 +1090,55 @@
       "fields": {
         "soil": {
           "name": "Soil",
-          "description": "Sand, loam, clay, peat or unknown."
+          "description": "Sand, loam, clay, peat, own mix or unknown."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Save note",
+      "description": "Writes something in your notebook or changes a note.",
+      "fields": {
+        "note_id": {
+          "name": "Note ID",
+          "description": "Leave empty for a new note."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional."
+        },
+        "text": {
+          "name": "Text",
+          "description": "What you want to remember."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Name or ID of a plant in your garden. Optional."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or ID of a bed. Optional."
+        },
+        "photo": {
+          "name": "Photo",
+          "description": "Media ID of a photo."
+        },
+        "pinned": {
+          "name": "Pin",
+          "description": "Keeps the note at the top."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Delete note",
+      "description": "Removes a note from your notebook.",
+      "fields": {
+        "note_id": {
+          "name": "Note ID",
+          "description": "Note ID"
         }
       }
     }

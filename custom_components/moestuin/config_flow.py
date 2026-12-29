@@ -29,7 +29,7 @@ from homeassistant.helpers.selector import (
     TimeSelector,
 )
 
-from .climate import AUTO, CONF_CLIMATE, ZONES, garden_location
+from .climate import AUTO, CONF_CLIMATE, chosen_region, garden_location, regions_near
 from .const import (
     CONF_AI_TASK_ENTITY,
     CONF_LANGUAGE,
@@ -81,10 +81,12 @@ def _language_selector() -> SelectSelector:
     )
 
 
-def _climate_selector() -> SelectSelector:
+def _climate_selector(latitude: float, longitude: float) -> SelectSelector:
     return SelectSelector(
         SelectSelectorConfig(
-            options=[AUTO, *ZONES], translation_key=CONF_CLIMATE, mode=SelectSelectorMode.DROPDOWN
+            options=[AUTO, *regions_near(latitude, longitude)],
+            translation_key=CONF_CLIMATE,
+            mode=SelectSelectorMode.DROPDOWN,
         )
     )
 
@@ -185,7 +187,9 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
                         CONF_LONGITUDE: self.hass.config.longitude,
                     },
                 ): LocationSelector(),
-                vol.Required(CONF_CLIMATE, default=AUTO): _climate_selector(),
+                vol.Required(CONF_CLIMATE, default=AUTO): _climate_selector(
+                    self.hass.config.latitude, self.hass.config.longitude
+                ),
                 **_unit_fields({}),
                 **_settings_schema(self.hass, {}),
             }
@@ -228,7 +232,9 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                 vol.Required(
                     CONF_LOCATION, default={CONF_LATITUDE: latitude, CONF_LONGITUDE: longitude}
                 ): LocationSelector(),
-                vol.Required(CONF_CLIMATE, default=current.get(CONF_CLIMATE, AUTO)): _climate_selector(),
+                vol.Required(
+                    CONF_CLIMATE, default=chosen_region(current.get(CONF_CLIMATE, AUTO), latitude, longitude)
+                ): _climate_selector(latitude, longitude),
                 **_unit_fields(current),
                 **_settings_schema(self.hass, current),
                 **({vol.Required(CONF_PLUS, default=account.linked): BooleanSelector()} if PLUS_URL else {}),

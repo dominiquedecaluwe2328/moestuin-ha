@@ -2,7 +2,10 @@
 
 Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost in deinem Garten.
 
-## Westeuropa, Seeklima (Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs; Nordwestküste der USA)
+## Gemäßigtes Seeklima
+
+- Europa: Westeuropa, Seeklima (Westdeutschland, Niederlande, Belgien, England, Irland, größter Teil Frankreichs)
+- Nordamerika: Nordwestküste, Seeklima (Seattle, Portland, Vancouver)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -117,7 +120,11 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | März - April | April | August - September |
 | Zwiebel (Steckzwiebeln) |  |  | März - April | Juli - August |
 
-## Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich; Nordosten und Mittlerer Westen der USA, Süden von Ontario und Quebec; hoher Süden Jordaniens)
+## Kontinental
+
+- Europa: Mitteleuropa, kontinental (Ost- und Süddeutschland, Polen, Österreich)
+- Nordamerika: Nordosten und Mittlerer Westen, kontinental (New York, Chicago, Denver, Süden von Ontario und Quebec)
+- Asien: Jordanien, hoher Süden (Tafilah, Schobak, Ma'an)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -232,7 +239,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | März - April | April | August - September |
 | Zwiebel (Steckzwiebeln) |  |  | März - April | Juli - August |
 
-## Nordeuropa, kühl (Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen; Ostküste Kanadas)
+## Kühl
+
+- Europa: Nordeuropa, kühl (Schottland, Dänemark, Süden von Norwegen und Schweden, Höhenlagen)
+- Nordamerika: Ostküste Kanadas, kühl (Halifax, Fredericton, Stadt Québec, Norden Neuenglands)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -347,7 +357,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | April - Mai | April | September - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | April - Mai | August - September |
 
-## Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island; kanadische Prärie, Alaska)
+## Kurzer Sommer
+
+- Europa: Hoher Norden, kurzer Sommer (Norden Skandinaviens, Finnland, Island)
+- Nordamerika: Hoher Norden, kurzer Sommer (kanadische Prärie, Alaska)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -462,7 +475,11 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Mai | Mai | September - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Mai | August - September |
 
-## Südeuropa, mild (Südfrankreich, Italien, spanische Küste; Binnenland im Südosten der USA, Mitte Kaliforniens; Hochland Jordaniens)
+## Mild
+
+- Europa: Südeuropa, mild (Südfrankreich, Italien, spanische Küste)
+- Nordamerika: Südosten und Mitte Kaliforniens, mild (Atlanta, Dallas, Nashville, San Francisco)
+- Asien: Jordanien, Hochland, mild (Amman, Irbid, Karak)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -577,7 +594,11 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | Februar - März | Februar - April | März - April | August - Oktober |
 | Zwiebel (Steckzwiebeln) |  |  | Februar - April | Juni - August |
 
-## Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta; Golfküste, größter Teil Floridas, Süden Kaliforniens; Jordantal und Akaba)
+## Fast kein Frost
+
+- Europa: Tiefer Süden, fast kein Frost (Andalusien, Algarve, Sizilien, Kreta)
+- Nordamerika: Tiefer Süden, fast kein Frost (Golfküste, größter Teil Floridas, Süden Kaliforniens)
+- Asien: Jordanien, Tal, fast kein Frost (Jordantal, Totes Meer, Akaba)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -692,7 +713,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | September - Oktober | Oktober - November | November - Januar | Mai - Juni |
 | Zwiebel (Steckzwiebeln) |  |  | Oktober - Januar | April - Juni |
 
-## Ohne Frost, tropisch (Südflorida, Hawaii)
+## Ohne Frost, tropisch
+
+- Nordamerika: Ohne Frost, tropisch (Südflorida, Puerto Rico)
+- Australien und Ozeanien: Hawaii, tropisch (Honolulu, Hilo)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -807,7 +831,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | September | Oktober | Oktober - November | März - Mai |
 | Zwiebel (Steckzwiebeln) |  |  | Oktober - November | Februar - April |
 
-## Südhalbkugel, kühles Hochland (Snowy Mountains; Sutherland, Dullstroom, Lesotho)
+## Südhalbkugel, kühles Hochland
+
+- Afrika: Südliches Afrika, kühles Hochland (Sutherland, Dullstroom, Lesotho)
+- Australien und Ozeanien: Australien, kühles Hochland (Snowy Mountains)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -922,7 +949,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | August - September | Oktober - November | Oktober | März - April |
 | Zwiebel (Steckzwiebeln) |  |  | Oktober - November | Februar - März |
 
-## Südhalbkugel, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat; Osten des Freistaats, Ausläufer der Drakensberge)
+## Südhalbkugel, gemäßigt mit Frost
+
+- Afrika: Südafrika, gemäßigt mit Frost (Osten des Freistaats, Ausläufer der Drakensberge)
+- Australien und Ozeanien: Australien, gemäßigt mit Frost (Tasmanien, Canberra, Ballarat)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -1037,7 +1067,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | August - September | September - Oktober | Oktober | Februar - März |
 | Zwiebel (Steckzwiebeln) |  |  | September - Oktober | Januar - Februar |
 
-## Südhalbkugel, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales; Johannesburg, Pretoria, Bloemfontein)
+## Südhalbkugel, mild mit leichtem Frost
+
+- Afrika: Südafrika, mild mit leichtem Frost (Johannesburg, Pretoria, Bloemfontein)
+- Australien und Ozeanien: Australien, mild mit leichtem Frost (Melbourne, Inland von Victoria und New South Wales)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -1152,7 +1185,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | August - September | April - Mai, August - Oktober | September - Oktober | Februar - April, November - Dezember |
 | Zwiebel (Steckzwiebeln) |  |  | August - Oktober | Dezember - Februar |
 
-## Südhalbkugel, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs; Kapstadt, Gqeberha)
+## Südhalbkugel, fast kein Frost
+
+- Afrika: Südafrika, fast kein Frost (Kapstadt, Gqeberha)
+- Australien und Ozeanien: Australien, fast kein Frost (Sydney, Adelaide, Perth, Alice Springs)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -1267,7 +1303,10 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | März - April | April - Mai | Mai - Juli | November - Dezember |
 | Zwiebel (Steckzwiebeln) |  |  | April - Juli | Oktober - Dezember |
 
-## Südhalbkugel, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales; Durban, Lowveld)
+## Südhalbkugel, subtropisch
+
+- Afrika: Südafrika, subtropisch (Durban, Lowveld)
+- Australien und Ozeanien: Australien, subtropisch (Brisbane, Gold Coast, Nordküste von New South Wales)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|
@@ -1382,7 +1421,9 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Zwiebel (aus Samen) | März - April | April - Mai | Mai - Juni | September - November |
 | Zwiebel (Steckzwiebeln) |  |  | April - Mai | August - November |
 
-## Südhalbkugel, tropisch (Darwin, Cairns, Broome)
+## Südhalbkugel, tropisch
+
+- Australien und Ozeanien: Australien, tropisch (Darwin, Cairns, Broome)
 
 | Pflanze | Drinnen säen | Draußen säen | Auspflanzen | Ernten |
 |---|---|---|---|---|

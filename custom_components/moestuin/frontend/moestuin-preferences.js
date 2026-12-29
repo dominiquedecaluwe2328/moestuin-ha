@@ -12,7 +12,7 @@ const TEXTS = {
     searching: "Zoeken…", not_found: "Niet gevonden. Probeer een grotere plaats in de buurt.", search_failed: "Zoeken lukt nu niet. Controleer de internetverbinding.", use_home: "Gebruik de locatie van Home Assistant", new_place: (p) => `Wordt: ${p}`,
     climate: "Streek", climate_help: "Bepaalt wanneer je kunt zaaien, planten en oogsten.", in_use: "Nu gebruikt",
     soil: "Grondsoort", soil_help: "Bepaalt hoe vaak je water en mest geeft. Hoe je je grond herkent, lees je in de Tuinplanner.",
-    soils: { unknown: "Weet ik niet", sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen" },
+    soils: { unknown: "Weet ik niet", sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", mixed: "Zelf gemengd" },
     language: "Taal", language_help: "Geldt voor alles in Harvestino: schermen, plantnamen, tips en meldingen.",
     units: "Eenheden", temperature: "Temperatuur", rain: "Neerslag", auto: "Automatisch", auto_help: "Automatisch neemt de eenheden van Home Assistant over.", inch: "inch",
     weather: "Weer", weather_entity: "Weerbron", weather_help: "Voor het weer van vandaag, de komende dagen en de waarschuwingen.",
@@ -29,7 +29,7 @@ const TEXTS = {
     searching: "Searching…", not_found: "Not found. Try a larger town nearby.", search_failed: "Searching does not work right now. Check the internet connection.", use_home: "Use the location of Home Assistant", new_place: (p) => `Will become: ${p}`,
     climate: "Region", climate_help: "Decides when you can sow, plant and harvest.", in_use: "In use now",
     soil: "Soil", soil_help: "Decides how often you water and feed. The garden planner shows how to recognise your soil.",
-    soils: { unknown: "Not sure", sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat" },
+    soils: { unknown: "Not sure", sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", mixed: "Own mix" },
     language: "Language", language_help: "For everything in Harvestino: screens, plant names, tips and notifications.",
     units: "Units", temperature: "Temperature", rain: "Rain", auto: "Automatic", auto_help: "Automatic uses the units of Home Assistant.", inch: "inches",
     weather: "Weather", weather_entity: "Weather source", weather_help: "For today's weather, the days ahead and the warnings.",
@@ -46,7 +46,7 @@ const TEXTS = {
     searching: "Recherche…", not_found: "Introuvable. Essayez une plus grande ville à proximité.", search_failed: "La recherche ne fonctionne pas pour l'instant. Vérifiez la connexion internet.", use_home: "Utiliser l'emplacement de Home Assistant", new_place: (p) => `Deviendra : ${p}`,
     climate: "Région", climate_help: "Détermine quand vous pouvez semer, planter et récolter.", in_use: "Utilisée actuellement",
     soil: "Sol", soil_help: "Détermine la fréquence d'arrosage et de fertilisation. Le planificateur explique comment reconnaître votre sol.",
-    soils: { unknown: "Je ne sais pas", sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe" },
+    soils: { unknown: "Je ne sais pas", sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", mixed: "Mélange maison" },
     language: "Langue", language_help: "Pour tout Harvestino : écrans, noms des plantes, conseils et notifications.",
     units: "Unités", temperature: "Température", rain: "Précipitations", auto: "Automatique", auto_help: "Automatique reprend les unités de Home Assistant.", inch: "pouces",
     weather: "Météo", weather_entity: "Source météo", weather_help: "Pour la météo du jour, les jours à venir et les alertes.",
@@ -63,7 +63,7 @@ const TEXTS = {
     searching: "Suche läuft…", not_found: "Nicht gefunden. Versuche einen größeren Ort in der Nähe.", search_failed: "Die Suche geht gerade nicht. Prüfe die Internetverbindung.", use_home: "Standort von Home Assistant verwenden", new_place: (p) => `Wird: ${p}`,
     climate: "Region", climate_help: "Bestimmt, wann du säen, pflanzen und ernten kannst.", in_use: "Gerade verwendet",
     soil: "Boden", soil_help: "Bestimmt, wie oft du gießt und düngst. Wie du deinen Boden erkennst, steht im Gartenplaner.",
-    soils: { unknown: "Weiß ich nicht", sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden" },
+    soils: { unknown: "Weiß ich nicht", sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", mixed: "Eigene Mischung" },
     language: "Sprache", language_help: "Für alles in Harvestino: Ansichten, Pflanzennamen, Tipps und Mitteilungen.",
     units: "Einheiten", temperature: "Temperatur", rain: "Niederschlag", auto: "Automatisch", auto_help: "Automatisch übernimmt die Einheiten von Home Assistant.", inch: "Zoll",
     weather: "Wetter", weather_entity: "Wetterquelle", weather_help: "Für das Wetter von heute, die nächsten Tage und die Warnungen.",
@@ -202,7 +202,13 @@ class MoestuinPreferences extends HTMLElement {
 
   _select(key, options) {
     const value = this._value(key) ?? "";
-    return `<select id="${key}" data-key="${key}" ${this._locked}>${options.map(([id, name]) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(name)}</option>`).join("")}</select>`;
+    const option = ([id, name]) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(name)}</option>`;
+    const groups = [...new Set(options.map(([, , group]) => group))];
+    const items = groups.map((group) => {
+      const own = options.filter((o) => o[2] === group).map(option).join("");
+      return group ? `<optgroup label="${esc(group)}">${own}</optgroup>` : own;
+    });
+    return `<select id="${key}" data-key="${key}" ${this._locked}>${items.join("")}</select>`;
   }
 
   _segments(key, label, options) {
@@ -241,7 +247,7 @@ class MoestuinPreferences extends HTMLElement {
       ${can_edit ? `<form id="search"><label for="query">${esc(t.search)}</label><div class="row"><input id="query" type="search" minlength="2" maxlength="80" value="${esc(this._query || "")}" autocomplete="off"><button class="plain" ${this._locked}>${esc(t.search_button)}</button></div></form>
         ${results}${place.home ? "" : `<button class="link" id="home">${esc(t.use_home)}</button>`}` : ""}
       <p class="muted">${esc(t.place_help)}</p>
-      <label for="climate">${esc(t.climate)}</label>${this._select("climate", this._data.choices.climate.map(({ id, name: label }) => [id, label]))}
+      <label for="climate">${esc(t.climate)}</label>${this._select("climate", this._data.choices.climate.map(({ id, name: label, group }) => [id, label, group]))}
       ${"climate" in this._changes || next ? "" : `<p class="muted">${esc(t.in_use)}: ${esc(this._data.climate_in_use)}</p>`}
       <p class="muted">${esc(t.climate_help)}</p>
       <label for="soil">${esc(t.soil)}</label>${this._select("soil", Object.entries(t.soils))}

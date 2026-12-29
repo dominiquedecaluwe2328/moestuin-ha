@@ -232,8 +232,12 @@ def _hold(
     return _problem(weekend[0])
 
 
-def _next_step(plant: GardenPlant, month: int, hold: str | None, location: str) -> str | None:
+def _next_step(plant: GardenPlant, today: date, hold: str | None, location: str) -> str | None:
     """Return the next step for a plant that is not in the ground yet."""
+    if plant.planned:
+        # The user picked a day: nothing to do before that week.
+        return plant.planned["action"] if plant.planned_on <= today + timedelta(days=6) else None
+    month = today.month
     months = plant.months(location)
     done = {item["action"] for item in plant.log}
     if done & set(IN_GROUND_ACTIONS):
@@ -368,7 +372,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
     for plant in garden.growing:
         location = garden.location_of(plant)
         hold = _hold(weather, weekend, plant.min_temp_c, location)
-        if action := _next_step(plant, month, hold, location):
+        if action := _next_step(plant, today, hold, location):
             not_outside.add(plant.uid)
             plan(plant.name if action == ACTION_SOW_INDOORS else _placed(plant.name, language, location), action, hold)
 

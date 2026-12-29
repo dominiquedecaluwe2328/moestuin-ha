@@ -3,16 +3,16 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.63.0";
+const PANEL_VERSION = "0.73.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
-const FULL_VIEWS = ["plan", "activities", "examples", "microgreens", "guide", "weather"];
+const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "microgreens", "guide", "weather"];
 
 const NAMES = {
-  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", examples: "Voorbeeldtuinen", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", preferences: "Voorkeuren", close: "Sluiten" },
-  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", examples: "Example gardens", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", preferences: "Preferences", close: "Close" },
-  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", examples: "Potagers modèles", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", preferences: "Préférences", close: "Fermer" },
-  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", examples: "Beispielgärten", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", preferences: "Einstellungen", close: "Schließen" },
+  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", preferences: "Voorkeuren", close: "Sluiten" },
+  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", preferences: "Preferences", close: "Close" },
+  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", preferences: "Préférences", close: "Fermer" },
+  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", preferences: "Einstellungen", close: "Schließen" },
 };
 
 const loadCard = () =>
@@ -24,6 +24,8 @@ const loadWizard = () =>
   customElements.get("moestuin-wizard")
     ? Promise.resolve()
     : import(new URL(`./moestuin-wizard.js?v=${PANEL_VERSION}`, import.meta.url).href);
+
+const loadAd = () => import(new URL(`./moestuin-ad.js?v=${PANEL_VERSION}`, import.meta.url).href);
 
 class MoestuinPanel extends HTMLElement {
   constructor() {
@@ -64,6 +66,7 @@ class MoestuinPanel extends HTMLElement {
 
   connectedCallback() {
     Promise.all([loadCard(), loadWizard()]).then(() => this._update());
+    loadAd().catch((err) => console.debug("Harvestino: no advertisement", err));
     // From the weather history: change the location.
     this._onPreferences = (ev) => {
       ev.preventDefault();
@@ -96,6 +99,7 @@ class MoestuinPanel extends HTMLElement {
     }
     for (const card of this._cards) card.hass = this._hass;
     this._updateWizard();
+    this._updateAd();
     const menu = this.shadowRoot.querySelector("ha-menu-button");
     if (menu) {
       menu.hass = this._hass;
@@ -126,10 +130,19 @@ class MoestuinPanel extends HTMLElement {
       this._wizard.hass = this._hass;
       if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
     }
-    // The planner, activities, example gardens, microgreens, encyclopedia and weather history also work while the garden is still empty.
+    // The planner, activities, notebook, example gardens, supporting plants, microgreens, encyclopedia and weather history also work while the garden is still empty.
     const full = this._view === "preferences" || (this._layout === "wide" && FULL_VIEWS.includes(this._view));
     slot.hidden = !show || full;
     this.shadowRoot.querySelector(".grid").hidden = show || full;
+    this.shadowRoot.querySelector("moestuin-ad").hidden = show || full;
+  }
+
+  // Under the garden, only in the free version (moestuin-ad.js).
+  _updateAd() {
+    this.shadowRoot.querySelector("moestuin-ad").context = {
+      hass: this._hass, language: this._language, dark: Boolean(this._hass.themes?.darkMode),
+      garden: Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden")?.entity_id,
+    };
   }
 
   _build(wide) {
@@ -168,7 +181,9 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="garden">${words.garden}</button>
           <button role="tab" data-view="plan">${words.plan}</button>
           <button role="tab" data-view="activities">${words.activities}</button>
+          <button role="tab" data-view="notebook">${words.notebook}</button>
           <button role="tab" data-view="examples">${words.examples}</button>
+          <button role="tab" data-view="support">${words.support}</button>
           <button role="tab" data-view="microgreens">${words.microgreens}</button>
           <button role="tab" data-view="guide">${words.guide}</button>
           <button role="tab" data-view="weather">${words.weather}</button>
@@ -177,7 +192,7 @@ class MoestuinPanel extends HTMLElement {
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
-      </div>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div></div>`;
+      </div><moestuin-ad></moestuin-ad>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div></div>`;
     const make = (config) => {
       const card = document.createElement("moestuin-card");
       card.setConfig(config);
@@ -279,6 +294,13 @@ class MoestuinPanel extends HTMLElement {
     });
     const content = this.shadowRoot.querySelector(".content");
     content.addEventListener("moestuin-plant-open", (ev) => this._openPlant(ev, show));
+    content.addEventListener("moestuin-note-open", (ev) => {
+      ev.preventDefault();
+      show("notebook");
+      this._updateWizard();
+      this.shadowRoot.getElementById("notebook").firstChild.writeNote(ev.detail);
+      this.scrollTop = 0;
+    });
     content.addEventListener("moestuin-guide-back", () => {
       const back = this._back;
       if (!back) return;

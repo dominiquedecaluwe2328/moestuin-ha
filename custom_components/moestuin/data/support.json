@@ -1,0 +1,272 @@
+{
+ "goals": [
+  {
+   "pest": "aphids"
+  },
+  {
+   "pest": "black_bean_aphid"
+  },
+  {
+   "pest": "whitefly"
+  },
+  {
+   "pest": "cabbage_white"
+  },
+  {
+   "pest": "cabbage_root_fly"
+  },
+  {
+   "pest": "flea_beetle"
+  },
+  {
+   "pest": "carrot_fly"
+  },
+  {
+   "pest": "onion_fly"
+  },
+  {
+   "pest": "leek_moth"
+  },
+  {
+   "pest": "asparagus_beetle"
+  },
+  {
+   "pest": "root_nematodes"
+  },
+  {
+   "pest": "grey_mould"
+  },
+  {
+   "pest": "powdery_mildew"
+  },
+  {
+   "id": "early_blight",
+   "kind": "disease",
+   "emoji": "🍂",
+   "name": {
+    "nl": "Alternaria (bladvlekken bij tomaat)",
+    "en": "Early blight (leaf spots on tomatoes)"
+   },
+   "crops": [
+    "tomato"
+   ],
+   "helpers": [
+    {
+     "plants": [
+      "african_marigold"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "In proeven met hoge afrikaantjes tussen de tomaten hadden de tomaten minder last van deze schimmel. Reken er niet op tegen phytophthora, de aardappelziekte.",
+      "en": "In trials with African marigolds between the tomatoes, the tomatoes suffered less from this fungus. Do not count on it against late blight, the potato disease."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pollination",
+   "kind": "garden",
+   "emoji": "🐝",
+   "name": {
+    "nl": "Meer bijen en betere vruchtzetting",
+    "en": "More bees and better fruit set"
+   },
+   "crops": [
+    "strawberry",
+    "courgette",
+    "round_courgette",
+    "pattypan",
+    "pumpkin",
+    "butternut",
+    "hokkaido",
+    "spaghetti_squash",
+    "cucumber",
+    "gherkin",
+    "melon",
+    "runner_bean",
+    "broad_bean",
+    "raspberry",
+    "blueberry",
+    "apple",
+    "pear",
+    "plum",
+    "sweet_cherry"
+   ],
+   "helpers": [
+    {
+     "plants": [
+      "borage"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "Zet het vlak naast je aardbeien. In een proef in gewone moestuinen was de oogst aan aardbeien ongeveer een derde zwaarder.",
+      "en": "Put it right next to your strawberries. In a trial in ordinary gardens the strawberry harvest was about a third heavier."
+     }
+    },
+    {
+     "plants": [
+      "phacelia",
+      "lavender",
+      "cornflower",
+      "poached_egg_plant"
+     ],
+     "proof": "tradition",
+     "text": {
+      "nl": "Ze lokken bijen en hommels naar de moestuin. Die heb je nodig voor onder andere courgette, pompoen en fruit.",
+      "en": "They bring bees and bumblebees to the garden. You need those for courgettes, pumpkins and fruit, among others."
+     }
+    }
+   ]
+  },
+  {
+   "id": "soil",
+   "kind": "garden",
+   "emoji": "🌱",
+   "name": {
+    "nl": "Betere grond",
+    "en": "Better soil"
+   },
+   "crops": [
+    "*"
+   ],
+   "helpers": [
+    {
+     "plants": [
+      "white_clover",
+      "lupin"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "Halen met bacteriën aan hun wortels stikstof uit de lucht. Die komt vrij voor het volgende gewas als je ze onderwerkt.",
+      "en": "Take nitrogen from the air with bacteria on their roots. It is released for the next crop when you dig them in."
+     }
+    },
+    {
+     "plants": [
+      "phacelia",
+      "mustard"
+     ],
+     "proof": "tested",
+     "text": {
+      "nl": "Zaai ze op een leeg bed. Ze bedekken de grond, houden onkruid tegen en laten voeding niet wegspoelen. Zaai geen mosterd waar je kolen wilt zetten: beide kunnen knolvoet krijgen.",
+      "en": "Sow them on an empty bed. They cover the soil, hold back weeds and stop nutrients from washing away. Do not sow mustard where you want to grow brassicas: both can get clubroot."
+     }
+    },
+    {
+     "plants": [
+      "comfrey"
+     ],
+     "proof": "tradition",
+     "text": {
+      "nl": "Leg het afgeknipte blad als mulch rond tomaten en andere zware eters. Het verteert snel en geeft voeding.",
+      "en": "Lay the cut leaves as mulch around tomatoes and other heavy feeders. They rot quickly and feed the soil."
+     }
+    }
+   ]
+  }
+ ],
+ "notes": {
+  "disease": {
+   "nl": "Tegen schimmels helpen buurplanten maar weinig. Ruimte tussen de planten en droog blad doen meer: geef water aan de voet.",
+   "en": "Neighbouring plants do little against fungi. Space between the plants and dry leaves do more: water at the base."
+  }
+ },
+ "plants": {
+  "french_marigold": {
+   "place": {
+    "nl": "Zet ze tussen of vlak naast de tomaten, om de 30 cm, meteen als je de tomaten plant.",
+    "en": "Put them between or right next to the tomatoes, every 30 cm, as soon as you plant the tomatoes."
+   }
+  },
+  "african_marigold": {
+   "place": {
+    "nl": "Wordt hoog en breed. Zet hem tussen de tomaten met genoeg ruimte, zodat de lucht erdoor kan.",
+    "en": "Grows tall and wide. Put it between the tomatoes with enough room for the air to move."
+   }
+  },
+  "sweet_alyssum": {
+   "place": {
+    "nl": "Zaai het als rand langs het bed of tussen de sla. Het blijft laag en neemt weinig licht weg.",
+    "en": "Sow it as an edge along the bed or between the lettuce. It stays low and takes little light."
+   }
+  },
+  "phacelia": {
+   "place": {
+    "nl": "Zaai een strook aan de rand, of een heel bed dat even leeg is. Maai voordat het zaad rijp is.",
+    "en": "Sow a strip at the edge, or a whole bed that is empty for a while. Mow before the seed is ripe."
+   }
+  },
+  "poached_egg_plant": {
+   "place": {
+    "nl": "Zaai het langs de rand van het bed, op een plek waar het zich mag uitzaaien.",
+    "en": "Sow it along the edge of the bed, in a spot where it may seed itself."
+   }
+  },
+  "white_clover": {
+   "place": {
+    "nl": "Zaai het tussen de rijen als de kolen aangeslagen zijn, en houd het kort zodat het geen water en licht wegneemt.",
+    "en": "Sow it between the rows once the brassicas have settled, and keep it short so it does not take water and light."
+   }
+  },
+  "cornflower": {
+   "place": {
+    "nl": "Zaai het tussen of langs de kolen. Een paar planten per bed is genoeg.",
+    "en": "Sow it between or along the brassicas. A few plants per bed are enough."
+   }
+  },
+  "yarrow": {
+   "place": {
+    "nl": "Zet het in een vaste hoek of aan de rand, want het komt elk jaar terug en breidt zich uit.",
+    "en": "Put it in a permanent corner or at the edge, because it comes back every year and spreads."
+   }
+  },
+  "tansy": {
+   "place": {
+    "nl": "Zet het in een pot of buiten de moestuinbedden, want het woekert.",
+    "en": "Put it in a pot or outside the vegetable beds, because it spreads fast."
+   }
+  },
+  "comfrey": {
+   "place": {
+    "nl": "Geef het een vaste plek naast de composthoop of in een hoek met halfschaduw.",
+    "en": "Give it a permanent spot next to the compost heap or in a corner with partial shade."
+   }
+  },
+  "lavender": {
+   "place": {
+    "nl": "Zet het aan de zonnige, droge rand van de moestuin, niet tussen planten die veel water krijgen.",
+    "en": "Put it at the sunny, dry edge of the garden, not between plants that get a lot of water."
+   }
+  },
+  "borage": {
+   "place": {
+    "nl": "Zet één plant naast de aardbeien of de courgette. Hij wordt breed en zaait zichzelf uit.",
+    "en": "Put one plant next to the strawberries or courgettes. It grows wide and seeds itself."
+   }
+  },
+  "calendula": {
+   "place": {
+    "nl": "Zaai het tussen de groenten of langs de rand. Knip uitgebloeide bloemen weg, dan blijft het bloeien.",
+    "en": "Sow it between the vegetables or along the edge. Remove spent flowers to keep it flowering."
+   }
+  },
+  "nasturtium": {
+   "place": {
+    "nl": "Zet de lokplant een meter van de planten die je wilt beschermen, en kijk hem elke week na.",
+    "en": "Put this trap plant a metre from the plants you want to protect, and check it every week."
+   }
+  },
+  "lupin": {
+   "place": {
+    "nl": "Zaai het op een leeg bed met lichte, niet te kalkrijke grond en maai het bij de bloei.",
+    "en": "Sow it on an empty bed with light soil that is not too chalky, and mow it when it flowers."
+   }
+  },
+  "mustard": {
+   "place": {
+    "nl": "Zaai het na de oogst op een leeg bed en werk het onder voordat het bloeit.",
+    "en": "Sow it on an empty bed after the harvest and dig it in before it flowers."
+   }
+  }
+ }
+}

@@ -422,7 +422,7 @@ class MoestuinHistory extends HTMLElement {
     const spot = `${this._number(latitude, 2)}, ${this._number(longitude, 2)}`;
     const change = this._context.hass.user?.is_admin ? ` · <a href="${SETTINGS_URL}" id="change-place">${esc(t.change)}</a>` : "";
     return `<p class="muted foot"><ha-icon icon="mdi:map-marker"></ha-icon> ${esc(t.place)}: ${esc(name ? `${name} (${spot})` : spot)}${change}<br>${esc(t.source)}
-      ${esc(t.credit)} <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p>`;
+      ${esc(t.credit)} <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>`;
   }
 
   _render(focus) {

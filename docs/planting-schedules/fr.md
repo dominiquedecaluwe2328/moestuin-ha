@@ -2,7 +2,10 @@
 
 Repères en mois entiers. Tenez toujours compte de la météo et des dernières gelées chez vous.
 
-## Europe de l'Ouest, océanique (plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande ; côte nord-ouest des États-Unis)
+## Tempéré océanique
+
+- Europe : Europe de l'Ouest, océanique (plus grande partie de la France, Belgique, Pays-Bas, Angleterre, Irlande)
+- Amérique du Nord : Côte nord-ouest, océanique (Seattle, Portland, Vancouver)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -117,7 +120,11 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | février - avril | juillet - août |
 | Épinard |  | mars - avril, août - septembre |  | avril - juin, septembre - novembre |
 
-## Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche ; nord-est et Midwest des États-Unis, sud de l'Ontario et du Québec ; hautes terres du sud de la Jordanie)
+## Continental
+
+- Europe : Europe centrale, continental (est et sud de l'Allemagne, Pologne, Autriche)
+- Amérique du Nord : Nord-Est et Midwest, continental (New York, Chicago, Denver, sud de l'Ontario et du Québec)
+- Asie : Jordanie, hautes terres du sud (Tafilah, Shoubak, Ma'an)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -232,7 +239,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | mars - avril | juillet - août |
 | Épinard |  | mars - avril, août - septembre |  | avril - juin, septembre - novembre |
 
-## Europe du Nord, frais (Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude ; côte est du Canada)
+## Frais
+
+- Europe : Europe du Nord, frais (Écosse, Danemark, sud de la Norvège et de la Suède, zones d'altitude)
+- Amérique du Nord : Côte est du Canada, frais (Halifax, Fredericton, ville de Québec, nord de la Nouvelle-Angleterre)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -347,7 +357,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | avril - mai | août - septembre |
 | Épinard |  | avril - mai, août |  | mai - juin, septembre - novembre |
 
-## Grand Nord, été court (nord de la Scandinavie, Finlande, Islande ; Prairies canadiennes, Alaska)
+## Été court
+
+- Europe : Grand Nord, été court (nord de la Scandinavie, Finlande, Islande)
+- Amérique du Nord : Grand Nord, été court (Prairies canadiennes, Alaska)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -462,7 +475,11 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | mai | août - septembre |
 | Épinard |  | mai, août |  | mai - juin, septembre - octobre |
 
-## Europe du Sud, doux (sud de la France, Italie, côte espagnole ; intérieur du sud-est des États-Unis, centre de la Californie ; hauts plateaux de Jordanie)
+## Doux
+
+- Europe : Europe du Sud, doux (sud de la France, Italie, côte espagnole)
+- Amérique du Nord : Sud-Est et centre de la Californie, doux (Atlanta, Dallas, Nashville, San Francisco)
+- Asie : Jordanie, hauts plateaux, doux (Amman, Irbid, Karak)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -577,7 +594,11 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | février - avril | juin - août |
 | Épinard |  | février - avril, août - octobre |  | avril - juin, septembre - novembre |
 
-## Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète ; côte du Golfe, majeure partie de la Floride, sud de la Californie ; vallée du Jourdain et Aqaba)
+## Presque sans gel
+
+- Europe : Extrême Sud, presque sans gel (Andalousie, Algarve, Sicile, Crète)
+- Amérique du Nord : Extrême Sud, presque sans gel (côte du Golfe, majeure partie de la Floride, sud de la Californie)
+- Asie : Jordanie, vallée, presque sans gel (vallée du Jourdain, mer Morte, Aqaba)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -692,7 +713,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | octobre - janvier | avril - juin |
 | Épinard |  | octobre - février |  | novembre - avril |
 
-## Sans gel, tropical (sud de la Floride, Hawaï)
+## Sans gel, tropical
+
+- Amérique du Nord : Sans gel, tropical (sud de la Floride, Porto Rico)
+- Australie et Océanie : Hawaï, tropical (Honolulu, Hilo)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -807,7 +831,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | octobre - novembre | février - avril |
 | Épinard |  | octobre - février |  | novembre - mars |
 
-## Hémisphère sud, hauteurs fraîches (Snowy Mountains ; Sutherland, Dullstroom, Lesotho)
+## Hémisphère sud, hauteurs fraîches
+
+- Afrique : Afrique australe, hauteurs fraîches (Sutherland, Dullstroom, Lesotho)
+- Australie et Océanie : Australie, hauteurs fraîches (Snowy Mountains)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -922,7 +949,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | octobre - novembre | février - mars |
 | Épinard |  | février, octobre - novembre |  | mars - mai, novembre - décembre |
 
-## Hémisphère sud, tempéré avec gel (Tasmanie, Canberra, Ballarat ; est de l'État-Libre, contreforts du Drakensberg)
+## Hémisphère sud, tempéré avec gel
+
+- Afrique : Afrique du Sud, tempéré avec gel (est de l'État-Libre, contreforts du Drakensberg)
+- Australie et Océanie : Australie, tempéré avec gel (Tasmanie, Canberra, Ballarat)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -1037,7 +1067,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | août - octobre | janvier - février |
 | Épinard |  | février - mars, septembre - octobre |  | mars - mai, octobre - décembre |
 
-## Hémisphère sud, doux avec gelées légères (Melbourne, intérieur du Victoria et de la Nouvelle-Galles du Sud ; Johannesburg, Pretoria, Bloemfontein)
+## Hémisphère sud, doux avec gelées légères
+
+- Afrique : Afrique du Sud, doux avec gelées légères (Johannesburg, Pretoria, Bloemfontein)
+- Australie et Océanie : Australie, doux avec gelées légères (Melbourne, intérieur du Victoria et de la Nouvelle-Galles du Sud)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -1152,7 +1185,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | août - octobre | décembre - février |
 | Épinard |  | février - avril, août - octobre |  | mars - mai, octobre - décembre |
 
-## Hémisphère sud, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs ; Le Cap, Gqeberha)
+## Hémisphère sud, presque sans gel
+
+- Afrique : Afrique du Sud, presque sans gel (Le Cap, Gqeberha)
+- Australie et Océanie : Australie, presque sans gel (Sydney, Adélaïde, Perth, Alice Springs)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -1267,7 +1303,10 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | avril - juillet | octobre - décembre |
 | Épinard |  | avril - août |  | mai - octobre |
 
-## Hémisphère sud, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud ; Durban, Lowveld)
+## Hémisphère sud, subtropical
+
+- Afrique : Afrique du Sud, subtropical (Durban, Lowveld)
+- Australie et Océanie : Australie, subtropical (Brisbane, Gold Coast, côte nord de la Nouvelle-Galles du Sud)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|
@@ -1382,7 +1421,9 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Échalote |  |  | avril - mai | août - novembre |
 | Épinard |  | mars - juillet |  | mai - septembre |
 
-## Hémisphère sud, tropical (Darwin, Cairns, Broome)
+## Hémisphère sud, tropical
+
+- Australie et Océanie : Australie, tropical (Darwin, Cairns, Broome)
 
 | Plante | Semer à l'intérieur | Semer dehors | Planter dehors | Récolter |
 |---|---|---|---|---|

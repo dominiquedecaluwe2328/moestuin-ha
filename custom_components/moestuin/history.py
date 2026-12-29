@@ -1,4 +1,6 @@
-"""Temperature and rain of the past years at the garden, from Open-Meteo.
+"""Temperature and rain of the past years at the garden, from NASA POWER.
+
+That service is free for everybody, also next to advertising or a subscription. It runs some days behind.
 
 Nothing is fetched until someone opens the weather history. After that the days are
 kept on disk, so a refresh only asks for the last few days.
@@ -30,14 +32,16 @@ from .plans import ERR_PLUS_NEEDED, WEATHER_HISTORY, PlusNeeded
 
 _LOGGER = logging.getLogger(__name__)
 
-ARCHIVE_URL: Final = "https://archive-api.open-meteo.com/v1/archive"
-FORECAST_URL: Final = "https://api.open-meteo.com/v1/forecast"
+POWER_URL: Final = "https://power.larc.nasa.gov/api/temporal/daily/point"
+# Days of another service do not mix with these.
+SOURCE: Final = "nasa_power"
+UNKNOWN: Final = -900
 STORAGE_KEY: Final = f"{DOMAIN}.weather_history"
 STORAGE_VERSION: Final = 1
 
 YEARS_BACK: Final = 10  # full years before this one
 RECENT_DAYS: Final = 30
-# The archive runs some days behind; the forecast service fills the gap until the archive has them.
+# The last weeks can still be corrected.
 REVISED_DAYS: Final = 14
 RETRY_AFTER: Final = timedelta(hours=1)
 DRY_DAY_MM: Final = 1.0
@@ -61,6 +65,7 @@ class WeatherHistory:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
         self._loaded = False
         self._tried: datetime | None = None
+        self._checked: date | None = None
         self._lock = asyncio.Lock()
         self._summary: tuple[date, dict[str, Any]] | None = None
 
@@ -88,7 +93,7 @@ class WeatherHistory:
             return {**self._summary[1], "stale": failed}
 
     def _needs_refresh(self, today: date) -> bool:
-        if today - timedelta(days=1) in self.days:
+        if self.days and self._checked == today:
             return False
         return not self.days or self._tried is None or dt_util.utcnow() - self._tried >= RETRY_AFTER
 
@@ -96,53 +101,51 @@ class WeatherHistory:
         data = await self._store.async_load()
         self._loaded = True
         # Another place has other weather: start again after the garden moved.
-        if data and data["latitude"] == self.latitude and data["longitude"] == self.longitude:
+        if data and (data.get("source"), data["latitude"], data["longitude"]) == (SOURCE, self.latitude, self.longitude):
+            self._checked = date.fromisoformat(data["checked"])
             self.days = {date.fromisoformat(day): tuple(values) for day, values in data["days"].items()}
 
     async def _async_refresh(self, today: date) -> None:
         self._tried = dt_util.utcnow()
         first = date(today.year - YEARS_BACK, 1, 1)
-        yesterday = today - timedelta(days=1)
         start = max(first, max(self.days) - timedelta(days=REVISED_DAYS)) if self.days else first
-        archive = await self._async_fetch(
-            ARCHIVE_URL, {"start_date": start.isoformat(), "end_date": yesterday.isoformat()}
-        )
-        recent: dict[date, Day] = {}
-        try:
-            recent = await self._async_fetch(FORECAST_URL, {"past_days": REVISED_DAYS, "forecast_days": 1})
-        except (aiohttp.ClientError, TimeoutError, KeyError, TypeError, ValueError) as err:
-            _LOGGER.debug("The last days are not known yet: %s", err)
-        days = {**self.days, **recent, **archive}
+        days = {**self.days, **await self._async_fetch(start, today - timedelta(days=1))}
         self.days = {day: days[day] for day in sorted(days) if first <= day < today}
+        self._checked = today
         self._summary = None
         await self._store.async_save(
             {
+                "source": SOURCE,
+                "checked": today.isoformat(),
                 "latitude": self.latitude,
                 "longitude": self.longitude,
                 "days": {day.isoformat(): values for day, values in self.days.items()},
             }
         )
 
-    async def _async_fetch(self, url: str, period: dict[str, Any]) -> dict[date, Day]:
+    async def _async_fetch(self, start: date, end: date) -> dict[date, Day]:
         """Return the complete days of a period."""
         params = {
+            "start": f"{start:%Y%m%d}",
+            "end": f"{end:%Y%m%d}",
             "latitude": self.latitude,
             "longitude": self.longitude,
-            "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
-            "timezone": "auto",
-            **period,
+            "community": "ag",
+            "parameters": "T2M_MAX,T2M_MIN,PRECTOTCORR",
+            "format": "json",
         }
         async with async_get_clientsession(self._hass).get(
-            url, params=params, timeout=aiohttp.ClientTimeout(total=60)
+            POWER_URL, params=params, timeout=aiohttp.ClientTimeout(total=60)
         ) as resp:
             resp.raise_for_status()
-            daily = (await resp.json())["daily"]
-        rows = zip(
-            daily["time"], daily["temperature_2m_max"], daily["temperature_2m_min"], daily["precipitation_sum"],
-            strict=True,
-        )
-        # Days the service does not know yet come back empty.
-        return {date.fromisoformat(day): (high, low, rain) for day, high, low, rain in rows if None not in (high, low, rain)}
+            found = (await resp.json())["properties"]["parameter"]
+        high, low, rain = found["T2M_MAX"], found["T2M_MIN"], found["PRECTOTCORR"]
+        # Days that are not known yet are filled with -999.
+        return {
+            date.fromisoformat(day): values
+            for day in high
+            if min(values := (round(high[day], 1), round(low[day], 1), round(rain[day], 1))) > UNKNOWN
+        }
 
 
 # ---------- working it out ----------

@@ -2,7 +2,10 @@
 
 A guide in whole months. Always check the weather and the last frost in your own garden.
 
-## West Europe, maritime (Netherlands, Belgium, England, Ireland, most of France; Pacific Northwest)
+## Temperate, maritime
+
+- Europe: West Europe, maritime (Netherlands, Belgium, England, Ireland, most of France)
+- North America: Pacific Northwest, maritime (Seattle, Portland, Vancouver)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -117,7 +120,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | August - September |  | October - March |
 
-## Central Europe, continental (east and south Germany, Poland, Austria; Northeast and Midwest USA, southern Ontario and Quebec; high south of Jordan)
+## Continental
+
+- Europe: Central Europe, continental (east and south Germany, Poland, Austria)
+- North America: Northeast and Midwest, continental (New York, Chicago, Denver, southern Ontario and Quebec)
+- Asia: Jordan, high south (Tafilah, Shoubak, Ma'an)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -232,7 +239,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | August - September |  | March, October - December |
 
-## North Europe, cool (Scotland, Denmark, south of Norway and Sweden, high ground; Atlantic Canada)
+## Cool
+
+- Europe: North Europe, cool (Scotland, Denmark, south of Norway and Sweden, high ground)
+- North America: Atlantic Canada, cool (Halifax, Fredericton, Quebec City, northern New England)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -347,7 +357,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September | April - May |
 | Winter purslane |  | August |  | October - March |
 
-## Far north, short summer (north of Scandinavia, Finland, Iceland; Canadian prairies, Alaska)
+## Short summer
+
+- Europe: Far north, short summer (north of Scandinavia, Finland, Iceland)
+- North America: Far north, short summer (Canadian prairies, Alaska)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -462,7 +475,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September | May |
 | Winter purslane |  | August |  | October |
 
-## South Europe, mild (south of France, Italy, coast of Spain; inland south-east of the USA, central California; highlands of Jordan)
+## Mild
+
+- Europe: South Europe, mild (south of France, Italy, coast of Spain)
+- North America: Inland Southeast and central California, mild (Atlanta, Dallas, Nashville, San Francisco)
+- Asia: Jordan, highlands, mild (Amman, Irbid, Karak)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -577,7 +594,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | August - October |  | October - March |
 
-## Far south, almost no frost (Andalusia, Algarve, Sicily, Crete; Gulf coast, most of Florida, southern California; Jordan Valley and Aqaba)
+## Almost no frost
+
+- Europe: Far south, almost no frost (Andalusia, Algarve, Sicily, Crete)
+- North America: Far south, almost no frost (Gulf coast, most of Florida, southern California)
+- Asia: Jordan, valley, almost no frost (Jordan Valley, Dead Sea, Aqaba)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -692,7 +713,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | October - February |  | November - April |
 
-## No frost, tropical (south Florida, Hawaii)
+## No frost, tropical
+
+- North America: No frost, tropical (south Florida, Puerto Rico)
+- Australia and Oceania: Hawaii, tropical (Honolulu, Hilo)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -807,7 +831,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | September - October | March - May |
 | Winter purslane |  | October - February |  | November - March |
 
-## Southern hemisphere, cool high country (Snowy Mountains; Sutherland, Dullstroom, Lesotho)
+## Southern hemisphere, cool high country
+
+- Africa: Southern Africa, cool high country (Sutherland, Dullstroom, Lesotho)
+- Australia and Oceania: Australia, cool high country (Snowy Mountains)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -922,7 +949,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | March | October - November |
 | Winter purslane |  | February |  | April - September |
 
-## Southern hemisphere, temperate with frost (Tasmania, Canberra, Ballarat; eastern Free State, Drakensberg foothills)
+## Southern hemisphere, temperate with frost
+
+- Africa: South Africa, temperate with frost (eastern Free State, Drakensberg foothills)
+- Australia and Oceania: Australia, temperate with frost (Tasmania, Canberra, Ballarat)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -1037,7 +1067,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | March - April | September - November |
 | Winter purslane |  | February - March |  | April - September |
 
-## Southern hemisphere, mild with light frost (Melbourne, inland Victoria and New South Wales; Johannesburg, Pretoria, Bloemfontein)
+## Southern hemisphere, mild with light frost
+
+- Africa: South Africa, mild with light frost (Johannesburg, Pretoria, Bloemfontein)
+- Australia and Oceania: Australia, mild with light frost (Melbourne, inland Victoria and New South Wales)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -1152,7 +1185,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | March - April | September - November |
 | Winter purslane |  | February - April |  | April - September |
 
-## Southern hemisphere, almost no frost (Sydney, Adelaide, Perth, Alice Springs; Cape Town, Gqeberha)
+## Southern hemisphere, almost no frost
+
+- Africa: South Africa, almost no frost (Cape Town, Gqeberha)
+- Australia and Oceania: Australia, almost no frost (Sydney, Adelaide, Perth, Alice Springs)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -1267,7 +1303,10 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | March - April | September - November |
 | Winter purslane |  | April - August |  | May - October |
 
-## Southern hemisphere, subtropical (Brisbane, Gold Coast, north coast of New South Wales; Durban, Lowveld)
+## Southern hemisphere, subtropical
+
+- Africa: South Africa, subtropical (Durban, Lowveld)
+- Australia and Oceania: Australia, subtropical (Brisbane, Gold Coast, north coast of New South Wales)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|
@@ -1382,7 +1421,9 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Wild garlic |  |  | March - April | September - November |
 | Winter purslane |  | March - July |  | May - September |
 
-## Southern hemisphere, tropical (Darwin, Cairns, Broome)
+## Southern hemisphere, tropical
+
+- Australia and Oceania: Australia, tropical (Darwin, Cairns, Broome)
 
 | Crop | Sow indoors | Sow outdoors | Plant out | Harvest |
 |---|---|---|---|---|

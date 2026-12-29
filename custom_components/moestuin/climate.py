@@ -336,9 +336,70 @@ def _southern_zone(latitude: float, longitude: float, elevation: float | None) -
     return f"{zone}{SOUTH}"
 
 
+EUROPE: Final = "europe"
+NORTH_AMERICA: Final = "north_america"
+ASIA: Final = "asia"
+AFRICA: Final = "africa"
+OCEANIA: Final = "oceania"
+_SOUTHERN: Final = tuple(f"{zone}{SOUTH}" for zone in (COOL, TEMPERATE, MILD, WARM, SUBTROPICAL))
+# The regions to choose from, per continent. The same calendar can be used on more than one continent.
+CONTINENTS: Final[dict[str, tuple[str, ...]]] = {
+    EUROPE: (TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM),
+    NORTH_AMERICA: (TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL),
+    ASIA: (CONTINENTAL, MILD, WARM),
+    AFRICA: _SOUTHERN,
+    OCEANIA: (*_SOUTHERN, f"{TROPICAL}{SOUTH}", TROPICAL),
+}
+# "europe_temperate": (Europe, temperate); this is what the settings keep.
+REGIONS: Final[dict[str, tuple[str, str]]] = {
+    f"{continent}_{zone}": (continent, zone) for continent, zones in CONTINENTS.items() for zone in zones
+}
+
+
+def continent_of(latitude: float, longitude: float) -> str | None:
+    """Return the continent of a place, roughly; None for South America, which has no regions of its own."""
+    if longitude < -45 and latitude >= 0:
+        return OCEANIA if longitude < -150 and latitude < 30 else NORTH_AMERICA
+    if latitude < 0:
+        return None if -130 < longitude < -20 else AFRICA if -20 <= longitude < 60 else OCEANIA
+    if longitude > 60 or (longitude > 34.2 and latitude < 34) or (longitude > 35 and latitude < 41.2):
+        return ASIA
+    if longitude > 29.1 and 36 < latitude < 41:  # Turkey
+        return ASIA
+    # Up to the Mediterranean; Madeira and the Canary Islands count as Europe.
+    if longitude > -13 and latitude < (35.9 if longitude < -2 else 37.4 if longitude < 11.4 else 33.5):
+        return AFRICA
+    return EUROPE
+
+
+def regions_near(latitude: float, longitude: float) -> list[str]:
+    """Return all regions, those of the garden's own continent first."""
+    own = continent_of(latitude, longitude)
+    return sorted(REGIONS, key=lambda region: REGIONS[region][0] != own)
+
+
+def region_name_key(zone: str, latitude: float, longitude: float) -> str:
+    """Return the region for a climate zone at this place, or the zone itself when there is none."""
+    region = f"{continent_of(latitude, longitude)}_{zone}"
+    return region if region in REGIONS else zone
+
+
+def chosen_region(chosen: str, latitude: float, longitude: float) -> str:
+    """Return the choice to show. Before the regions were split per continent, only the zone was kept."""
+    if chosen in REGIONS:
+        return chosen
+    if chosen not in ZONES:
+        return AUTO
+    if (region := region_name_key(chosen, latitude, longitude)) in REGIONS:
+        return region
+    return next(region for region, (_continent, zone) in REGIONS.items() if zone == chosen)
+
+
 def garden_zone(hass: HomeAssistant, entry: ConfigEntry) -> str:
     """Return the climate zone of the garden: the user's choice, or else from its location."""
     chosen = entry.options.get(CONF_CLIMATE, entry.data.get(CONF_CLIMATE, AUTO))
+    if chosen in REGIONS:
+        return REGIONS[chosen][1]
     if chosen in ZONES:
         return chosen
     # A town that was looked up by name comes with its height.
