@@ -1,0 +1,570 @@
+{
+ "guides": [
+  {
+   "id": "pome",
+   "jobs": [
+    "prune_winter"
+   ],
+   "crops": [
+    "apple",
+    "pear",
+    "nashi",
+    "quince",
+    "medlar"
+   ],
+   "title": {
+    "nl": "Appel en peer snoeien",
+    "en": "Pruning apple and pear",
+    "fr": "Tailler pommiers et poiriers",
+    "de": "Apfel und Birne schneiden"
+   },
+   "when": {
+    "nl": "Aan het eind van de winter, op een droge dag zonder vorst.",
+    "en": "In late winter, on a dry day without frost.",
+    "fr": "À la fin de l'hiver, par temps sec et sans gel.",
+    "de": "Im Spätwinter, an einem trockenen, frostfreien Tag."
+   },
+   "steps": [
+    {
+     "picture": "pome-1",
+     "text": {
+      "nl": "Haal eerst dode takken weg. Daarna takken die elkaar kruisen en takken die recht omhoog groeien.",
+      "en": "Take out dead branches first. Then branches that cross each other and branches that grow straight up.",
+      "fr": "Retirez d'abord le bois mort, puis les branches qui se croisent et celles qui poussent tout droit vers le haut.",
+      "de": "Entferne zuerst tote Äste. Danach Äste, die sich kreuzen, und Triebe, die steil nach oben wachsen."
+     }
+    },
+    {
+     "picture": "pome-2",
+     "text": {
+      "nl": "Zo komt er licht en lucht tussen de takken. Takken die bijna plat liggen, geven het meeste fruit.",
+      "en": "Now light and air can get in between the branches. Branches that are almost level bear the most fruit.",
+      "fr": "La lumière et l'air circulent entre les branches. Celles qui sont presque à l'horizontale donnent le plus de fruits.",
+      "de": "So kommen Licht und Luft zwischen die Äste. Fast waagerechte Äste tragen am meisten."
+     }
+    },
+    {
+     "picture": "cut",
+     "text": {
+      "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
+      "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
+      "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Haal per jaar niet meer dan een kwart van de takken weg. Snoei je te veel, dan maakt de boom vooral nieuwe takken en weinig fruit.",
+    "en": "Don't remove more than a quarter of the branches in a year. Prune too much and the tree makes new wood instead of fruit.",
+    "fr": "Ne retirez pas plus d'un quart des branches par an. Une taille trop forte donne du bois et peu de fruits.",
+    "de": "Entferne pro Jahr höchstens ein Viertel der Äste. Schneidest du zu viel, bildet der Baum vor allem neue Triebe und wenig Obst."
+   }
+  },
+  {
+   "id": "stone",
+   "jobs": [
+    "prune_summer"
+   ],
+   "crops": [
+    "plum",
+    "peach",
+    "apricot",
+    "sweet_cherry",
+    "sour_cherry",
+    "nanking_cherry"
+   ],
+   "title": {
+    "nl": "Pruim, kers en perzik snoeien",
+    "en": "Pruning plum, cherry and peach",
+    "fr": "Tailler pruniers, cerisiers et pêchers",
+    "de": "Pflaume, Kirsche und Pfirsich schneiden"
+   },
+   "when": {
+    "nl": "In de zomer, na de oogst en bij droog weer.",
+    "en": "In summer, after the harvest and in dry weather.",
+    "fr": "En été, après la récolte et par temps sec.",
+    "de": "Im Sommer, nach der Ernte und bei trockenem Wetter."
+   },
+   "steps": [
+    {
+     "picture": "stone-1",
+     "text": {
+      "nl": "Haal takken weg die recht omhoog of door het midden groeien.",
+      "en": "Take out branches that grow straight up or through the middle.",
+      "fr": "Retirez les branches qui poussent tout droit ou qui traversent le centre.",
+      "de": "Entferne Triebe, die steil nach oben oder durch die Mitte wachsen."
+     }
+    },
+    {
+     "picture": "stone-2",
+     "text": {
+      "nl": "Er blijft een open boom over. Na regen droogt hij snel, en dat scheelt ziektes.",
+      "en": "What is left is an open tree. It dries quickly after rain, which means less disease.",
+      "fr": "Il reste un arbre aéré. Il sèche vite après la pluie, ce qui limite les maladies.",
+      "de": "Übrig bleibt ein lichter Baum. Er trocknet nach Regen schnell ab, das beugt Krankheiten vor."
+     }
+    },
+    {
+     "picture": "cut",
+     "text": {
+      "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
+      "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
+      "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Snoei niet in de winter: door de wonden komen dan makkelijk schimmels binnen. Een perzik draagt op takken van vorig jaar. Knip takken die vrucht gaven daar terug tot een jonge scheut.",
+    "en": "Don't prune in winter, when fungi easily get in through the cuts. Peaches fruit on last year's shoots, so cut branches that have fruited back to a young shoot.",
+    "fr": "Ne taillez pas en hiver : les champignons entrent facilement par les plaies. Le pêcher fructifie sur les rameaux de l'an dernier ; rabattez ceux qui ont donné sur une jeune pousse.",
+    "de": "Schneide nicht im Winter, denn dann dringen leicht Pilze in die Wunden ein. Pfirsiche tragen an Trieben vom Vorjahr. Kürze abgetragene Triebe dort bis zu einem jungen Trieb ein."
+   }
+  },
+  {
+   "id": "goblet",
+   "jobs": [
+    "prune_winter"
+   ],
+   "crops": [
+    "redcurrant",
+    "gooseberry"
+   ],
+   "title": {
+    "nl": "Rode bes en kruisbes snoeien",
+    "en": "Pruning redcurrant and gooseberry",
+    "fr": "Tailler groseilliers rouges et à maquereau",
+    "de": "Rote Johannisbeere und Stachelbeere schneiden"
+   },
+   "when": {
+    "nl": "Aan het eind van de winter, voor de knoppen uitlopen.",
+    "en": "In late winter, before the buds open.",
+    "fr": "À la fin de l'hiver, avant le départ des bourgeons.",
+    "de": "Im Spätwinter, bevor die Knospen austreiben."
+   },
+   "steps": [
+    {
+     "picture": "goblet-1",
+     "text": {
+      "nl": "Maak het midden leeg. Kort de hoofdtakken een derde in en laat aan de zijtakken een paar knoppen zitten.",
+      "en": "Clear the middle. Shorten the main branches by a third and leave a few buds on the side shoots.",
+      "fr": "Dégagez le centre. Raccourcissez les branches principales d'un tiers et gardez quelques bourgeons sur les rameaux latéraux.",
+      "de": "Mach die Mitte frei. Kürze die Haupttriebe um ein Drittel und lass an den Seitentrieben ein paar Knospen stehen."
+     }
+    },
+    {
+     "picture": "goblet-2",
+     "text": {
+      "nl": "De struik lijkt nu op een open kom. De bessen krijgen zon en je kunt er goed bij om te plukken.",
+      "en": "The bush now looks like an open bowl. The berries get sun and are easy to pick.",
+      "fr": "L'arbuste a maintenant la forme d'une coupe ouverte. Les fruits sont au soleil et faciles à cueillir.",
+      "de": "Der Strauch sieht jetzt aus wie eine offene Schale. Die Beeren bekommen Sonne und lassen sich gut pflücken."
+     }
+    },
+    {
+     "picture": "cut",
+     "text": {
+      "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
+      "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
+      "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Deze struiken dragen op oudere takken. Laat dus acht tot tien hoofdtakken staan en vervang elk jaar de oudste.",
+    "en": "These bushes fruit on older wood. Keep eight to ten main branches and replace the oldest each year.",
+    "fr": "Ces arbustes fructifient sur le vieux bois. Gardez huit à dix branches principales et remplacez chaque année la plus vieille.",
+    "de": "Diese Sträucher tragen an älterem Holz. Lass acht bis zehn Haupttriebe stehen und ersetze jedes Jahr den ältesten."
+   }
+  },
+  {
+   "id": "renew",
+   "jobs": [
+    "prune_winter"
+   ],
+   "crops": [
+    "blackcurrant",
+    "jostaberry",
+    "blueberry",
+    "aronia",
+    "elder",
+    "goji",
+    "rose_rugosa",
+    "rose_damask",
+    "hibiscus_syriacus"
+   ],
+   "title": {
+    "nl": "Struiken verjongen",
+    "en": "Renewing shrubs",
+    "fr": "Rajeunir les arbustes",
+    "de": "Sträucher verjüngen"
+   },
+   "when": {
+    "nl": "Aan het eind van de winter, voor de knoppen uitlopen.",
+    "en": "In late winter, before the buds open.",
+    "fr": "À la fin de l'hiver, avant le départ des bourgeons.",
+    "de": "Im Spätwinter, bevor die Knospen austreiben."
+   },
+   "steps": [
+    {
+     "picture": "renew-1",
+     "text": {
+      "nl": "Knip de dikste, donkerste takken vlak boven de grond af. Dat zijn de oudste.",
+      "en": "Cut the thickest, darkest stems just above the ground. Those are the oldest.",
+      "fr": "Coupez au ras du sol les tiges les plus grosses et les plus foncées : ce sont les plus vieilles.",
+      "de": "Schneide die dicksten, dunkelsten Triebe knapp über dem Boden ab. Das sind die ältesten."
+     }
+    },
+    {
+     "picture": "renew-2",
+     "text": {
+      "nl": "De jonge takken blijven staan en krijgen de ruimte. Van onderaf groeien er nieuwe bij.",
+      "en": "The young stems stay and get more room. New ones grow from the base.",
+      "fr": "Les jeunes tiges restent et ont plus de place. De nouvelles repartent de la base.",
+      "de": "Die jungen Triebe bleiben stehen und bekommen Platz. Von unten wachsen neue nach."
+     }
+    },
+    {
+     "picture": "cut",
+     "text": {
+      "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
+      "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
+      "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Haal elk jaar hoogstens een derde van de takken weg. Een struik die pas een paar jaar staat, hoef je nog niet te snoeien.",
+    "en": "Remove no more than a third of the stems each year. A shrub that is only a few years old doesn't need pruning yet.",
+    "fr": "Retirez au plus un tiers des tiges par an. Un arbuste planté depuis peu n'a pas encore besoin de taille.",
+    "de": "Entferne jedes Jahr höchstens ein Drittel der Triebe. Ein Strauch, der erst wenige Jahre steht, braucht noch keinen Schnitt."
+   }
+  },
+  {
+   "id": "grape",
+   "jobs": [
+    "prune_winter"
+   ],
+   "crops": [
+    "grape",
+    "kiwi",
+    "kiwiberry"
+   ],
+   "title": {
+    "nl": "Druif en kiwi snoeien",
+    "en": "Pruning grape and kiwi",
+    "fr": "Tailler la vigne et le kiwi",
+    "de": "Weinrebe und Kiwi schneiden"
+   },
+   "when": {
+    "nl": "Midden in de winter, als de plant in rust is. Later gaan de wonden bloeden.",
+    "en": "In midwinter, while the plant is dormant. Later on the cuts will bleed sap.",
+    "fr": "En plein hiver, pendant le repos de la plante. Plus tard, les plaies pleurent.",
+    "de": "Mitten im Winter, in der Ruhezeit. Später bluten die Wunden."
+   },
+   "steps": [
+    {
+     "picture": "grape-1",
+     "text": {
+      "nl": "Laat de dikke takken langs de draad zitten. Knip bij een druif elke scheut van vorig jaar af boven de tweede knop.",
+      "en": "Leave the thick arms along the wire. On a grape, cut every shoot from last year above the second bud.",
+      "fr": "Gardez les gros bras le long du fil. Sur la vigne, coupez chaque sarment de l'an dernier au-dessus du deuxième bourgeon.",
+      "de": "Lass die dicken Arme am Draht. Schneide bei der Weinrebe jeden Trieb vom Vorjahr über der zweiten Knospe ab."
+     }
+    },
+    {
+     "picture": "grape-2",
+     "text": {
+      "nl": "Uit de knoppen die overblijven groeien in het voorjaar nieuwe scheuten, met de trossen eraan.",
+      "en": "In spring new shoots grow from the buds that are left, and they carry the bunches.",
+      "fr": "Au printemps, de nouvelles pousses partent des bourgeons restants et portent les grappes.",
+      "de": "Aus den übrigen Knospen wachsen im Frühjahr neue Triebe, an denen die Trauben hängen."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Een kiwi snoei je minder kort: laat aan een zijtak nog een knop of vier zitten na de plek waar de laatste vruchten hingen.",
+    "en": "Prune a kiwi less hard: leave about four buds on a side shoot beyond the place where the last fruit hung.",
+    "fr": "Le kiwi se taille moins court : gardez environ quatre bourgeons après l'emplacement des derniers fruits.",
+    "de": "Eine Kiwi schneidest du weniger stark: Lass am Seitentrieb nach der Stelle der letzten Früchte noch etwa vier Knospen stehen."
+   }
+  },
+  {
+   "id": "canes",
+   "jobs": [
+    "old_canes"
+   ],
+   "crops": [
+    "raspberry",
+    "blackberry",
+    "loganberry",
+    "wineberry",
+    "black_raspberry"
+   ],
+   "title": {
+    "nl": "Framboos en braam snoeien",
+    "en": "Pruning raspberry and blackberry",
+    "fr": "Tailler framboisiers et ronces",
+    "de": "Himbeere und Brombeere schneiden"
+   },
+   "when": {
+    "nl": "In de herfst, als de oogst voorbij is.",
+    "en": "In autumn, once the harvest is over.",
+    "fr": "En automne, une fois la récolte terminée.",
+    "de": "Im Herbst, wenn die Ernte vorbei ist."
+   },
+   "steps": [
+    {
+     "picture": "canes-1",
+     "text": {
+      "nl": "Knip de stengels die vrucht gaven bij de grond af. Ze zijn bruin en houtig, en dragen niet nog een keer.",
+      "en": "Cut the canes that bore fruit down to the ground. They are brown and woody, and won't fruit again.",
+      "fr": "Coupez au ras du sol les cannes qui ont porté des fruits. Brunes et ligneuses, elles ne donneront plus rien.",
+      "de": "Schneide die Ruten, die getragen haben, am Boden ab. Sie sind braun und verholzt und tragen nicht noch einmal."
+     }
+    },
+    {
+     "picture": "canes-2",
+     "text": {
+      "nl": "Bind de jonge groene stengels aan de draad. Daar hangt volgend jaar het fruit aan.",
+      "en": "Tie the young green canes to the wire. They will carry next year's fruit.",
+      "fr": "Attachez les jeunes cannes vertes au fil. Elles porteront les fruits l'an prochain.",
+      "de": "Binde die jungen grünen Ruten an den Draht. An ihnen hängen nächstes Jahr die Früchte."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Herfstframbozen dragen op stengels van hetzelfde jaar. Die knip je aan het eind van de winter allemaal af.",
+    "en": "Autumn raspberries fruit on canes of the same year. Cut all of those down in late winter.",
+    "fr": "Les framboisiers remontants fructifient sur les cannes de l'année. Coupez-les toutes à la fin de l'hiver.",
+    "de": "Herbsthimbeeren tragen an den Ruten desselben Jahres. Schneide sie im Spätwinter alle ab."
+   }
+  },
+  {
+   "id": "herbs",
+   "jobs": [
+    "trim",
+    "prune_spring"
+   ],
+   "crops": [
+    "thyme",
+    "lemon_thyme",
+    "creeping_thyme",
+    "oregano",
+    "greek_oregano",
+    "lavender",
+    "hyssop",
+    "winter_savory",
+    "lemon_balm",
+    "curry_plant",
+    "sage",
+    "purple_sage",
+    "southernwood",
+    "lemon_verbena"
+   ],
+   "title": {
+    "nl": "Lavendel en kruiden snoeien",
+    "en": "Trimming lavender and herbs",
+    "fr": "Tailler la lavande et les aromatiques",
+    "de": "Lavendel und Kräuter schneiden"
+   },
+   "when": {
+    "nl": "Meteen na de bloei. Salie, citroenkruid en citroenverbena in het voorjaar, als er nieuwe blaadjes komen.",
+    "en": "Right after flowering. Sage, southernwood and lemon verbena in spring, when new leaves appear.",
+    "fr": "Juste après la floraison. La sauge, l'aurone et la verveine citronnelle au printemps, quand les nouvelles feuilles apparaissent.",
+    "de": "Gleich nach der Blüte. Salbei, Eberraute und Zitronenverbene im Frühjahr, wenn neue Blätter kommen."
+   },
+   "steps": [
+    {
+     "picture": "herbs-1",
+     "text": {
+      "nl": "Knip de uitgebloeide bloemen weg, met een klein stukje groen erbij. Maak er meteen een mooie bol van.",
+      "en": "Cut off the faded flowers with a little of the green. Shape the plant into a neat dome as you go.",
+      "fr": "Coupez les fleurs fanées avec un peu de vert. Profitez-en pour donner à la plante une belle forme arrondie.",
+      "de": "Schneide die verblühten Blüten mit einem kleinen Stück Grün ab. Gib der Pflanze dabei gleich eine schöne runde Form."
+     }
+    },
+    {
+     "picture": "herbs-2",
+     "text": {
+      "nl": "Er blijft overal groen blad staan. Daaruit loopt de plant weer uit.",
+      "en": "There is green leaf left all over. That is where the plant grows back from.",
+      "fr": "Il reste du feuillage vert partout. C'est de là que la plante repart.",
+      "de": "Überall bleibt grünes Laub stehen. Daraus treibt die Pflanze wieder aus."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Knip niet tot in het kale, bruine hout onderaan. Daar groeit meestal niets meer uit.",
+    "en": "Don't cut into the bare, brown wood at the bottom. It rarely grows back.",
+    "fr": "Ne coupez pas dans le bois brun et nu de la base : il ne repart presque jamais.",
+    "de": "Schneide nicht bis ins kahle, braune Holz unten. Dort wächst meist nichts mehr nach."
+   }
+  },
+  {
+   "id": "tomato",
+   "jobs": [
+    "side_shoots"
+   ],
+   "crops": [
+    "tomato"
+   ],
+   "title": {
+    "nl": "Tomaten dieven",
+    "en": "Pinching out tomatoes",
+    "fr": "Retirer les gourmands des tomates",
+    "de": "Tomaten ausgeizen"
+   },
+   "when": {
+    "nl": "Elke week, zolang de plant groeit. Liefst 's ochtends op een droge dag.",
+    "en": "Every week while the plant is growing, ideally on a dry morning.",
+    "fr": "Chaque semaine pendant la croissance, de préférence un matin sec.",
+    "de": "Jede Woche, solange die Pflanze wächst. Am besten an einem trockenen Morgen."
+   },
+   "steps": [
+    {
+     "picture": "tomato-1",
+     "text": {
+      "nl": "Zoek de scheutjes die tussen de stengel en een blad groeien. Breek ze met je vingers weg als ze nog klein zijn.",
+      "en": "Look for the shoots growing between the stem and a leaf. Snap them off with your fingers while they are small.",
+      "fr": "Cherchez les pousses entre la tige et une feuille. Cassez-les avec les doigts tant qu'elles sont petites.",
+      "de": "Suche die kleinen Triebe zwischen Stängel und Blatt. Brich sie mit den Fingern aus, solange sie klein sind."
+     }
+    },
+    {
+     "picture": "tomato-2",
+     "text": {
+      "nl": "Eén stevige stengel blijft over. De bladeren en de trossen laat je zitten.",
+      "en": "One strong stem is left. Leave the leaves and the trusses alone.",
+      "fr": "Il reste une seule tige solide. Gardez les feuilles et les grappes.",
+      "de": "Ein kräftiger Stängel bleibt übrig. Blätter und Fruchtstände lässt du stehen."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Struiktomaten hoef je niet te dieven. Die maken hun vruchten juist aan de zijscheuten.",
+    "en": "Bush tomatoes don't need this. They set their fruit on the side shoots.",
+    "fr": "Inutile pour les tomates buissonnantes : elles fructifient justement sur les pousses latérales.",
+    "de": "Buschtomaten musst du nicht ausgeizen. Sie tragen gerade an den Seitentrieben."
+   }
+  },
+  {
+   "id": "top",
+   "jobs": [
+    "top"
+   ],
+   "crops": [
+    "broad_bean",
+    "brussels_sprouts",
+    "melon",
+    "watermelon",
+    "basil",
+    "thai_basil",
+    "lemon_basil",
+    "purple_basil",
+    "holy_basil",
+    "cinnamon_basil"
+   ],
+   "title": {
+    "nl": "De top eruit knijpen",
+    "en": "Pinching out the top",
+    "fr": "Pincer la tête",
+    "de": "Die Spitze auskneifen"
+   },
+   "when": {
+    "nl": "Als de plant goed aan de groei is. Bij basilicum mag het vaker, bij tuinbonen als de onderste peulen er zijn.",
+    "en": "When the plant is growing well. Basil can be pinched often, broad beans once the lowest pods have formed.",
+    "fr": "Quand la plante pousse bien. Le basilic se pince souvent, la fève dès que les premières gousses sont là.",
+    "de": "Wenn die Pflanze gut wächst. Basilikum darfst du öfter entspitzen, Dicke Bohnen, sobald die untersten Hülsen da sind."
+   },
+   "steps": [
+    {
+     "picture": "top-1",
+     "text": {
+      "nl": "Knijp of knip het topje eraf, net boven een paar bladeren.",
+      "en": "Pinch or cut off the tip, just above a pair of leaves.",
+      "fr": "Pincez ou coupez l'extrémité, juste au-dessus d'une paire de feuilles.",
+      "de": "Kneife oder schneide die Spitze knapp über einem Blattpaar ab."
+     }
+    },
+    {
+     "picture": "top-2",
+     "text": {
+      "nl": "Bij basilicum en meloen groeien er vanaf die plek twee nieuwe scheuten. Zo wordt de plant voller.",
+      "en": "Basil and melon grow two new shoots from that point, so the plant fills out.",
+      "fr": "Chez le basilic et le melon, deux nouvelles pousses partent de là et la plante s'étoffe.",
+      "de": "Bei Basilikum und Melone wachsen an dieser Stelle zwei neue Triebe. So wird die Pflanze buschiger."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Tuinbonen steken hun kracht daarna in de peulen, en je hebt minder last van zwarte luis. Bij spruitkool haal je aan het eind van de zomer het bovenste roosje weg.",
+    "en": "Broad beans then put their energy into the pods, and get fewer blackfly. On Brussels sprouts, remove the top cluster of leaves at the end of summer.",
+    "fr": "La fève consacre alors sa force aux gousses et attire moins de pucerons noirs. Sur le chou de Bruxelles, retirez le bouquet de feuilles du sommet à la fin de l'été.",
+    "de": "Dicke Bohnen stecken ihre Kraft danach in die Hülsen und haben weniger Schwarze Läuse. Beim Rosenkohl entfernst du Ende des Sommers die oberste Blattrosette."
+   }
+  },
+  {
+   "id": "cutback",
+   "jobs": [
+    "cut_back"
+   ],
+   "crops": [
+    "mint",
+    "peppermint",
+    "spearmint",
+    "moroccan_mint",
+    "apple_mint",
+    "chocolate_mint",
+    "strawberry_mint",
+    "ginger_mint",
+    "japanese_mint",
+    "water_mint",
+    "asparagus",
+    "tarragon",
+    "lovage",
+    "jerusalem_artichoke"
+   ],
+   "title": {
+    "nl": "Dood loof afknippen",
+    "en": "Cutting back dead growth",
+    "fr": "Couper le feuillage fané",
+    "de": "Abgestorbenes Laub abschneiden"
+   },
+   "when": {
+    "nl": "In de herfst, als het loof helemaal geel of bruin is.",
+    "en": "In autumn, when the growth is completely yellow or brown.",
+    "fr": "En automne, quand le feuillage est entièrement jaune ou brun.",
+    "de": "Im Herbst, wenn das Laub ganz gelb oder braun ist."
+   },
+   "steps": [
+    {
+     "picture": "cutback-1",
+     "text": {
+      "nl": "Wacht tot alles verkleurd is. Knip de stengels dan een paar centimeter boven de grond af.",
+      "en": "Wait until everything has changed colour. Then cut the stems a few centimetres above the ground.",
+      "fr": "Attendez que tout ait jauni, puis coupez les tiges à quelques centimètres du sol.",
+      "de": "Warte, bis alles verfärbt ist. Schneide die Stängel dann ein paar Zentimeter über dem Boden ab."
+     }
+    },
+    {
+     "picture": "cutback-2",
+     "text": {
+      "nl": "De wortels leven gewoon door. In het voorjaar komt de plant vanzelf terug.",
+      "en": "The roots live on. In spring the plant comes back by itself.",
+      "fr": "Les racines restent vivantes. Au printemps, la plante revient d'elle-même.",
+      "de": "Die Wurzeln leben weiter. Im Frühjahr kommt die Pflanze von selbst zurück."
+     }
+    }
+   ],
+   "tip": {
+    "nl": "Knip niet te vroeg. Zolang het loof groen is, slaat de plant voedsel op in de wortels voor volgend jaar.",
+    "en": "Don't cut too early. While the growth is green, the plant stores food in its roots for next year.",
+    "fr": "Ne coupez pas trop tôt : tant qu'il est vert, le feuillage nourrit les racines pour l'année suivante.",
+    "de": "Schneide nicht zu früh. Solange das Laub grün ist, speichert die Pflanze Nahrung für das nächste Jahr in den Wurzeln."
+   }
+  }
+ ]
+}

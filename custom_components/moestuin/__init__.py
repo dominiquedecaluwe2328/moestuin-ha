@@ -18,6 +18,7 @@ from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
 from .activities import async_register_activities
+from .backup import async_register_backup
 from .checkups import WeatherWatcher, async_register_checkups
 from .climate import garden_location, garden_zone
 from .const import (
@@ -43,6 +44,9 @@ from .const import (
     SERVICE_WATER_BED,
     ATTR_SEED_ID,
     ATTR_USE_BY,
+    ATTR_GERMINATION,
+    ATTR_TESTED_ON,
+    ATTR_STORAGE,
     ATTR_VARIETY,
     ATTR_YEAR,
     SERVICE_DELETE_SEED,
@@ -55,6 +59,9 @@ from .const import (
     MEDIA_FOLDER,
     ATTR_BED,
     ATTR_BED_ID,
+    ATTR_BEDS,
+    ATTR_EVERYWHERE,
+    ATTR_SPOTS,
     ATTR_LENGTH,
     ATTR_NAME,
     ATTR_WIDTH,
@@ -84,11 +91,13 @@ from .const import (
 from .example_gardens import async_register_example_gardens
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
+from .harvests import ATTR_COUNT, MAX_COUNT, async_register_harvests
 from .notebook import async_register_notebook
 from .pests import Pests, async_identify, async_register_pests
 from .planting import ATTR_SUN, SUN, async_register_planting
 from .plans import REFRESH_INTERVAL, Account, async_register_plans
 from .preferences import async_register_preferences
+from .pruning import async_register_pruning
 from .units import garden_units
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
@@ -103,12 +112,14 @@ from .guide import async_register_guide
 from .history import WeatherHistory, async_register_history
 from .jobs import Jobs
 from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
+from .shapes import ATTR_CUTOUTS, ATTR_OUTLINE, CUTOUTS, OUTLINE, SPOTS
 from .shop import Shop
 from .support import async_register_support
+from .tasks import async_register_tasks
 from .tips import Tips
 from .notifications import async_setup_notifications
 from .voice import async_setup_voice
-from .who import as_caller
+from .who import as_caller, async_guard_actions
 from .year_plan import YearPlans, Yields
 from .year_plan_services import async_register_year_plan_services
 
@@ -121,13 +132,21 @@ PLATFORMS: list[Platform] = [
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
+COUNT = vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_COUNT)))
 ADD_PLANT_SCHEMA = vol.Schema(
     {
         vol.Required(ATTR_CROP): cv.string,
         vol.Optional(ATTR_PLANTED_ON): cv.date,
         vol.Optional(ATTR_NOTES): cv.string,
         vol.Optional(ATTR_ACTION): vol.In(LOG_ACTIONS),
-        vol.Optional(ATTR_BED): cv.string,
+        vol.Exclusive(ATTR_BED, "where"): cv.string,
+        vol.Optional(ATTR_COUNT): COUNT,
+        # The same plant in several beds at once.
+        vol.Exclusive(ATTR_BEDS, "where"): vol.All(
+            cv.ensure_list,
+            vol.Length(min=1, max=100),
+            [{vol.Optional(ATTR_BED): vol.Any(None, cv.string), vol.Optional(ATTR_COUNT): COUNT}],
+        ),
     }
 )
 
@@ -142,6 +161,7 @@ LOG_ACTION_SCHEMA = vol.Schema(
         vol.Optional(ATTR_UNIT): vol.In(HARVEST_UNITS),
         vol.Optional(ATTR_PHOTO): vol.All(cv.string, vol.Match(r"^media-source://")),
         vol.Optional(ATTR_JOB): cv.string,
+        vol.Optional(ATTR_EVERYWHERE): cv.boolean,
     }
 )
 
@@ -157,6 +177,8 @@ SAVE_BED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_LOCATION): vol.In(LOCATIONS),
         vol.Optional(ATTR_SOIL): vol.Any(vol.In(BED_SOILS), None, ""),  # empty: the soil of the garden
         vol.Optional(ATTR_SUN): vol.Any(vol.In(SUN), None, ""),  # empty: not known
+        vol.Optional(ATTR_OUTLINE): OUTLINE,
+        vol.Optional(ATTR_CUTOUTS): CUTOUTS,
         vol.Optional(ATTR_MOISTURE_ENTITY): vol.Any(cv.entity_id, None, ""),
         vol.Optional(ATTR_MOISTURE_MIN): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=0, max=100)), None),
         vol.Optional(ATTR_VALVE_ENTITY): vol.Any(cv.entity_domain(["valve", "switch"]), None, ""),
@@ -190,6 +212,9 @@ SAVE_SEED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_USE_BY): vol.Any(YEAR, None),
         vol.Optional(ATTR_AMOUNT): vol.Any(vol.Coerce(str), None),
         vol.Optional(ATTR_NOTES): vol.Any(cv.string, None),
+        vol.Optional(ATTR_GERMINATION): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=0, max=100))),
+        vol.Optional(ATTR_TESTED_ON): vol.Any(None, cv.date),
+        vol.Optional(ATTR_STORAGE): vol.Any(None, vol.All(cv.string, vol.Length(max=80))),
     }
 )
 DELETE_SEED_SCHEMA = vol.Schema({vol.Required(ATTR_SEED_ID): cv.string})
@@ -205,7 +230,14 @@ ARRANGE_BED_SCHEMA = vol.Schema(
         vol.Required(ATTR_PLANTS): vol.All(
             cv.ensure_list,
             vol.Length(min=1),
-            [{vol.Required(ATTR_PLANT): cv.string, vol.Required(ATTR_AREA): vol.Any(None, AREA_SCHEMA)}],
+            [
+                {
+                    vol.Required(ATTR_PLANT): cv.string,
+                    vol.Required(ATTR_AREA): vol.Any(None, AREA_SCHEMA),
+                    vol.Optional(ATTR_SPOTS): SPOTS,
+                    vol.Optional(ATTR_COUNT): COUNT,
+                }
+            ],
         ),
     }
 )
@@ -228,8 +260,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await async_register_card(hass)
     async_register_guide(hass)
     async_register_activities(hass)
+    async_register_backup(hass)
     async_register_history(hass)
     async_register_preferences(hass)
+    async_register_pruning(hass)
     async_register_pests(hass)
     async_register_plans(hass)
     async_register_soils(hass)
@@ -246,19 +280,21 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
     async def add_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
-        plant = await data.async_add_plant(
+        places = call.data.get(ATTR_BEDS) or [call.data]
+        plants = await data.async_add_plants(
             hass,
             call.data[ATTR_CROP],
+            [(place.get(ATTR_BED), place.get(ATTR_COUNT)) for place in places],
             call.data.get(ATTR_PLANTED_ON),
             call.data.get(ATTR_NOTES),
             call.data.get(ATTR_ACTION),
-            call.data.get(ATTR_BED),
         )
-        return plant.as_attributes(data.language, data.garden.location_of(plant))
+        shown = [plant.as_attributes(data.language, data.garden.location_of(plant)) for plant in plants]
+        return {**shown[0], "plants": [{key: item[key] for key in ("uid", "bed_id", "count")} for item in shown]}
 
     async def log_action(call: ServiceCall) -> ServiceResponse:
         data = loaded()
-        plant, entry = await data.async_log_action(
+        entries = await data.async_log_action(
             hass,
             call.data[ATTR_PLANT],
             call.data[ATTR_ACTION],
@@ -269,8 +305,14 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_UNIT),
             call.data.get(ATTR_PHOTO),
             call.data.get(ATTR_JOB),
+            call.data.get(ATTR_EVERYWHERE),
         )
-        return {"plant": plant.as_attributes(data.language, data.garden.location_of(plant)), "entry": entry}
+        plant, entry = entries[0]
+        return {
+            "plant": plant.as_attributes(data.language, data.garden.location_of(plant)),
+            "entry": entry,
+            "entries": [{"plant": p.uid, "bed_id": p.bed_id, **item} for p, item in entries],
+        }
 
     async def save_bed(call: ServiceCall) -> ServiceResponse:
         data = loaded()
@@ -287,7 +329,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 same = sum(b.location == location for b in garden.beds)
                 bed.name = place_text(data.language, f"name.{location}") + (f" {same + 1}" if same else "")
         for key in (ATTR_NAME, ATTR_X, ATTR_Y, ATTR_WIDTH, ATTR_LENGTH, ATTR_MOISTURE_ENTITY,
-                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION, ATTR_SOIL, ATTR_SUN):
+                    ATTR_MOISTURE_MIN, ATTR_VALVE_ENTITY, ATTR_WATER_MINUTES, ATTR_LOCATION, ATTR_SOIL, ATTR_SUN,
+                    ATTR_OUTLINE, ATTR_CUTOUTS):
             if key in call.data:
                 setattr(bed, key, call.data[key] if call.data[key] != "" else None)
         await garden.async_save_bed(bed)
@@ -354,12 +397,19 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             if variety and ATTR_VARIETY not in call.data:
                 seed.variety = variety.short_names[0] if variety.short_names else variety.name(data.language)
         for key, attr in ((ATTR_VARIETY, "variety"), (ATTR_YEAR, "year"), (ATTR_USE_BY, "use_by"),
-                          (ATTR_AMOUNT, "amount"), (ATTR_NOTES, "notes")):
+                          (ATTR_AMOUNT, "amount"), (ATTR_NOTES, "notes"), (ATTR_STORAGE, "storage")):
             if key in call.data:
                 setattr(seed, attr, call.data[key] if call.data[key] != "" else None)
+        if ATTR_GERMINATION in call.data:
+            if call.data[ATTR_GERMINATION] != seed.germination:
+                seed.tested_on = None  # another number: the old test does not belong to it
+            seed.germination = call.data[ATTR_GERMINATION]
+        if ATTR_TESTED_ON in call.data:
+            tested = call.data[ATTR_TESTED_ON]
+            seed.tested_on = tested.isoformat() if tested and seed.germination is not None else None
         await garden.async_save_seed(seed)
         today = dt_util.now().date()
-        return seed.as_attributes(data.crops, today.year, today.month)
+        return seed.as_attributes(data.crops, today)
 
     async def delete_seed(call: ServiceCall) -> None:
         await loaded().garden.async_delete_seed(call.data[ATTR_SEED_ID])
@@ -377,9 +427,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         return plant.as_attributes(data.language, data.garden.location_of(plant))
 
     async def arrange_bed(call: ServiceCall) -> None:
-        await loaded().async_arrange_bed(
-            call.data[ATTR_BED], [(item[ATTR_PLANT], item[ATTR_AREA]) for item in call.data[ATTR_PLANTS]]
-        )
+        await loaded().async_arrange_bed(call.data[ATTR_BED], call.data[ATTR_PLANTS])
 
     async def review_plant(call: ServiceCall) -> ServiceResponse:
         data = loaded()
@@ -448,6 +496,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_checkups(hass, loaded)
     async_register_planting(hass, loaded)
     async_register_notebook(hass, loaded)
+    async_register_tasks(hass, loaded)
+    async_register_harvests(hass, loaded)
+    async_guard_actions(hass)  # the last one, so that it covers them all
     return True
 
 

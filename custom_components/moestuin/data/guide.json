@@ -17,6 +17,7 @@
 "brussels_sprouts":{"latin":"Brassica oleracea var. gemmifera","groups":["vegetable"]},
 "broccoli":{"latin":"Brassica oleracea var. italica","groups":["vegetable","flower"],"tips":{"flower":{"nl":"Ook open gele bloempjes zijn eetbaar en smaken mild naar broccoli.","en":"Open yellow flowers are edible too and taste mildly of broccoli."}}},
 "cauliflower":{"latin":"Brassica oleracea var. botrytis","groups":["vegetable"]},
+"winter_cauliflower":{"latin":"Brassica oleracea var. botrytis","groups":["vegetable"]},
 "cabbage":{"latin":"Brassica oleracea var. capitata","groups":["vegetable"]},
 "kohlrabi":{"latin":"Brassica oleracea var. gongylodes","groups":["vegetable"]},
 "radish":{"latin":"Raphanus sativus","groups":["vegetable","flower"],"tips":{"flower":{"nl":"De roze-witte bloemen smaken mild naar radijs.","en":"The pink-white flowers taste mildly of radish."}}},

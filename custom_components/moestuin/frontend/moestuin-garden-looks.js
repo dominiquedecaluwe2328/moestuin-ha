@@ -18,6 +18,7 @@ export const LOOKS = {
   brussels_sprouts: ["kale","b",56,80,{"edge":"wave","a":"#8fbf6a","m":"ball","r":2.2}],
   broccoli: ["cabbage","b",52,45,{"edge":"wave","a":"#3f7a45"}],
   cauliflower: ["cabbage","b",60,42,{"edge":"wave","a":"#f6efd8"}],
+  winter_cauliflower: ["cabbage","b",60,42,{"edge":"wave","a":"#f6efd8"}],
   cabbage: ["cabbage","b",54,30,{"edge":"wave"}],
   kohlrabi: ["rosette","b",32,32,{"n":6,"a":"#a9cf86","m":"root"}],
   radish: ["rosette","g",11,11,{"n":4,"a":"#d8354f","m":"root"}],

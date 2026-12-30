@@ -90,7 +90,7 @@ ANSWERS: Final = (GOOD, PARTLY, BAD, LATER)
 SPROUT_DAYS: Final = 14
 SPROUT_DAYS_CROP: Final = {
     "cress": 5, "radish": 8, "rocket": 8, "mizuna": 8, "turnip_greens": 8, "pak_choi": 8, "lettuce": 10,
-    "mustard": 8, "daikon": 8, "turnip": 8, "kale": 10, "cabbage": 10, "broccoli": 10, "cauliflower": 10,
+    "mustard": 8, "daikon": 8, "turnip": 8, "kale": 10, "cabbage": 10, "broccoli": 10, "cauliflower": 10, "winter_cauliflower": 10,
     "courgette": 10, "cucumber": 10, "gherkin": 10, "pumpkin": 10,
     "bell_pepper": 20, "chili_pepper": 20, "eggplant": 20, "leek": 20, "onion_seed": 20, "spring_onion": 20,
     "chives": 20, "garlic_chives": 20, "dill": 20, "coriander": 20, "carrot": 21, "celery": 24, "celeriac": 24,

@@ -107,6 +107,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | März - April | Oktober - März |
 | Wassermelone | April - Mai |  | Juni | August - September |
 | Weißkohl | März - April |  | Mai - Juni | August - November |
+| Winterblumenkohl | Juni - Juli | Juni - Juli | Juli - August | März - Mai |
 | Winterportulak |  | August - September |  | Oktober - März |
 | Wirsing | März - Mai |  | Mai - Juli | September - Februar |
 | Wurzelpetersilie |  | März - Mai |  | September - Dezember |
@@ -226,6 +227,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | März - April | Oktober - März |
 | Wassermelone | April - Mai |  | Juni | August - September |
 | Weißkohl | März - April |  | Mai - Juni | August - November |
+| Winterblumenkohl | Juni - Juli | Juni - Juli | Juli - August | März - Mai |
 | Winterportulak |  | August - September |  | März, Oktober - Dezember |
 | Wirsing | März - Mai |  | Mai - Juli | September - Dezember |
 | Wurzelpetersilie |  | März - Mai |  | September - Dezember |
@@ -344,6 +346,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | April - Mai | Oktober - März |
 | Wassermelone | Mai |  | Juni | September - Oktober |
 | Weißkohl | März - April |  | Mai - Juni | September - November |
+| Winterblumenkohl | Juni - Juli | Juni - Juli | Juli - August | April - Mai |
 | Winterportulak |  | August |  | Oktober - März |
 | Wirsing | März - Mai |  | Mai - Juli | September - Februar |
 | Wurzelpetersilie |  | April - Mai |  | September - Dezember |
@@ -462,6 +465,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | Mai | Oktober |
 | Wassermelone | Mai |  | Juni | September |
 | Weißkohl | März - April |  | Mai - Juni | September - Oktober |
+| Winterblumenkohl | Juni - Juli | Juni - Juli | Juli - August | Mai |
 | Winterportulak |  | August |  | Oktober |
 | Wirsing | März - Mai |  | Mai - Juli | September - Oktober |
 | Wurzelpetersilie |  | Mai |  | September - Oktober |
@@ -581,6 +585,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | Februar - April | Oktober - März |
 | Wassermelone | März - Mai |  | Mai - Juni | Juli - Oktober |
 | Weißkohl | Februar - April, Juni - Juli |  | April - Juni, August - September | August - Dezember |
+| Winterblumenkohl | Juni - Juli | Juni - Juli | Juli - August | März - Mai |
 | Winterportulak |  | August - Oktober |  | Oktober - März |
 | Wirsing | Februar - Juli |  | April - September | September - Februar |
 | Wurzelpetersilie |  | Februar - Mai |  | September - Dezember |
@@ -700,6 +705,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | Februar - April | Oktober - März |
 | Wassermelone | März |  | April - Mai | Juli - August |
 | Weißkohl | August - Oktober |  | Oktober - Januar | Dezember - Mai |
+| Winterblumenkohl | August - Oktober | September - Oktober | Oktober - Januar | Dezember - Mai |
 | Winterportulak |  | Oktober - Februar |  | November - April |
 | Wirsing | August - Oktober |  | Oktober - Januar | Dezember - Mai |
 | Wurzelpetersilie |  | Januar - Februar, Oktober - November |  | Februar - Mai |
@@ -818,6 +824,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | Februar - April | Oktober - März |
 | Wassermelone | November - Januar |  | Dezember - März | März - Juni |
 | Weißkohl | August - Oktober |  | Oktober - Januar | Dezember - April |
+| Winterblumenkohl | August - Oktober | September - November | Oktober - Januar | Dezember - April |
 | Winterportulak |  | Oktober - Februar |  | November - März |
 | Wirsing | August - Oktober |  | Oktober - Januar | Dezember - April |
 | Wurzelpetersilie |  | Oktober - Januar |  | Februar - April |
@@ -936,6 +943,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | Oktober - November | April - September |
 | Wassermelone | November |  | Dezember | März - April |
 | Weißkohl | September - Oktober |  | November - Dezember | März - Mai |
+| Winterblumenkohl | Dezember - Januar | Dezember - Januar | Januar - Februar | Oktober - November |
 | Winterportulak |  | Februar |  | April - September |
 | Wirsing | September - November |  | November - Januar | März - August |
 | Wurzelpetersilie |  | Oktober - November |  | März - Juni |
@@ -1054,6 +1062,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | September - Oktober | April - September |
 | Wassermelone | Oktober - November |  | Dezember | Februar - März |
 | Weißkohl | September - Oktober |  | November - Dezember | Februar - Mai |
+| Winterblumenkohl | Dezember - Januar | Dezember - Januar | Januar - Februar | September - November |
 | Winterportulak |  | Februar - März |  | April - September |
 | Wirsing | September - November |  | November - Januar | März - August |
 | Wurzelpetersilie |  | September - November |  | März - Juni |
@@ -1172,6 +1181,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | August - Oktober | April - September |
 | Wassermelone | September - November |  | November - Dezember | Januar - April |
 | Weißkohl | Dezember - Januar, August - Oktober |  | Februar - März, Oktober - Dezember | Februar - Juni |
+| Winterblumenkohl | Dezember - Januar | Dezember - Januar | Januar - Februar | September - November |
 | Winterportulak |  | Februar - April |  | April - September |
 | Wirsing | August - Januar |  | Oktober - März | März - August |
 | Wurzelpetersilie |  | August - November |  | März - Juni |
@@ -1290,6 +1300,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | August - Oktober | April - September |
 | Wassermelone | September |  | Oktober - November | Januar - Februar |
 | Weißkohl | Februar - April |  | April - Juli | Juni - November |
+| Winterblumenkohl | Februar - April | März - April | April - Juli | Juni - November |
 | Winterportulak |  | April - August |  | Mai - Oktober |
 | Wirsing | Februar - April |  | April - Juli | Juni - November |
 | Wurzelpetersilie |  | April - Mai, Juli - August |  | August - November |
@@ -1408,6 +1419,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | August - Oktober | April - September |
 | Wassermelone | August |  | September - Oktober | November - Februar |
 | Weißkohl | Februar - Mai |  | März - Juli | Mai - Oktober |
+| Winterblumenkohl | Februar - Mai | März - April | März - Juli | Mai - Oktober |
 | Winterportulak |  | März - Juli |  | Mai - September |
 | Wirsing | Februar - Mai |  | März - Juli | Mai - Oktober |
 | Wurzelpetersilie |  | März - Juni |  | Juli - Oktober |
@@ -1525,6 +1537,7 @@ Richtwerte in ganzen Monaten. Achte immer auf das Wetter und den letzten Frost i
 | Topinambur |  |  | August - Oktober | April - September |
 | Wassermelone | Mai - Juli |  | Juni - September | September - Dezember |
 | Weißkohl | Februar - April |  | April - Juli | Juni - Oktober |
+| Winterblumenkohl | Februar - April | März - Mai | April - Juli | Juni - Oktober |
 | Winterportulak |  | April - August |  | Mai - September |
 | Wirsing | Februar - April |  | April - Juli | Juni - Oktober |
 | Wurzelpetersilie |  | April - Juli |  | August - Oktober |

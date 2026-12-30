@@ -16,6 +16,7 @@
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
+          "notify_email": "Envoyer aussi par e-mail avec",
           "notify_weekly": "Aperçu du week-end le samedi matin",
           "notify_frost": "Alerte en cas de gel nocturne",
           "notify_water": "Alerte en cas de temps sec",
@@ -23,6 +24,7 @@
           "notify_fertilize": "Prévenir quand il faut fertiliser",
           "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
           "notify_checkups": "Demander comment vont vos plantes, aussi après une météo violente",
+          "notify_tasks": "Notification le jour de vos propres tâches",
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Harvestino dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers"
@@ -35,6 +37,7 @@
           "weather_entity": "La météo chez vous, par exemple de Met.no.",
           "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
           "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
+          "notify_email": "Toutes les notifications d'une journée dans un seul e-mail. Configurez d'abord l'intégration SMTP de Home Assistant avec votre propre adresse. Laissez vide pour désactiver l'e-mail.",
           "sidebar": "Ajoute une application Harvestino au menu de Home Assistant.",
           "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Harvestino peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
           "notify_weekly": "Un seul message avec ce que vous pouvez faire ce week-end, adapté à la météo. Remplace les messages séparés pour l'arrosage, la fertilisation et l'aperçu mensuel. Seuls un vrai gel et une sécheresse par temps chaud sont aussi signalés les autres jours.",
@@ -57,6 +60,7 @@
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
+          "notify_email": "Envoyer aussi par e-mail avec",
           "notify_weekly": "Aperçu du week-end le samedi matin",
           "notify_frost": "Alerte en cas de gel nocturne",
           "notify_water": "Alerte en cas de temps sec",
@@ -64,6 +68,7 @@
           "notify_fertilize": "Prévenir quand il faut fertiliser",
           "notify_microgreens": "Prévenir quand les micropousses peuvent aller à la lumière ou sont prêtes",
           "notify_checkups": "Demander comment vont vos plantes, aussi après une météo violente",
+          "notify_tasks": "Notification le jour de vos propres tâches",
           "notify_time": "Heure des notifications",
           "sidebar": "Afficher Harvestino dans la barre latérale",
           "shop_links": "Afficher les liens vers les semenciers",
@@ -78,6 +83,7 @@
           "weather_entity": "La météo chez vous, par exemple de Met.no.",
           "ai_task_entity": "Complète les données des plantes qui ne sont pas dans la liste intégrée. Laissez vide pour utiliser l'IA par défaut de Home Assistant.",
           "notify_service": "Par exemple l'application Home Assistant de votre téléphone. Laissez vide pour désactiver les notifications.",
+          "notify_email": "Toutes les notifications d'une journée dans un seul e-mail. Configurez d'abord l'intégration SMTP de Home Assistant avec votre propre adresse. Laissez vide pour désactiver l'e-mail.",
           "sidebar": "Ajoute une application Harvestino au menu de Home Assistant.",
           "shop_links": "Affiche un lien pour acheter des graines à côté des cultures. Le créateur de Harvestino peut recevoir une petite commission par ces liens, sans frais supplémentaires pour vous.",
           "share_new_plants": "Envoie le nom et les données de culture complétées par l'IA des plantes absentes de la liste aux créateurs de Harvestino, pour les ajouter dans une version future. Rien sur vous ni sur votre potager n'est envoyé.",
@@ -466,6 +472,14 @@
         "partial_shade": "Mi-ombre",
         "shade": "Ombre"
       }
+    },
+    "task_unit": {
+      "options": {
+        "day": "jours",
+        "week": "semaines",
+        "month": "mois",
+        "year": "ans"
+      }
     }
   },
   "entity": {
@@ -529,6 +543,9 @@
     "todo": {
       "my_garden": {
         "name": "Mon potager"
+      },
+      "tasks": {
+        "name": "Mes tâches"
       }
     }
   },
@@ -589,6 +606,27 @@
     },
     "empty_note": {
       "message": "Écrivez d'abord quelque chose ou ajoutez une photo."
+    },
+    "only_look": {
+      "message": "Vous pouvez seulement consulter ce potager. Demandez à un administrateur de Home Assistant si vous voulez aussi le modifier."
+    },
+    "task_not_found": {
+      "message": "Cette tâche n'est plus dans votre liste."
+    },
+    "task_needs_title": {
+      "message": "Indiquez ce que vous voulez faire."
+    },
+    "task_ends_early": {
+      "message": "La date de fin est avant la première fois."
+    },
+    "task_done": {
+      "message": "Cette tâche est déjà faite."
+    },
+    "postpone_to_past": {
+      "message": "Choisissez un jour plus tard."
+    },
+    "job_not_found": {
+      "message": "Cette tâche ne peut pas être reportée."
     }
   },
   "services": {
@@ -615,6 +653,14 @@
         "bed": {
           "name": "Planche",
           "description": "Nom ou identifiant de la planche sur le plan."
+        },
+        "count": {
+          "name": "Nombre",
+          "description": "Combien de plantes il y a."
+        },
+        "beds": {
+          "name": "Planches",
+          "description": "Pour plusieurs planches à la fois : une liste avec, pour chaque planche, le nom ou l'identifiant (bed) et le nombre de plantes (count). Laissez alors Planche et Nombre vides."
         }
       }
     },
@@ -657,6 +703,10 @@
         "job": {
           "name": "Tâche",
           "description": "De quelle tâche il s'agit, par exemple earth_up. Le calendrier des activités le remplit."
+        },
+        "everywhere": {
+          "name": "Dans toutes les planches",
+          "description": "Noter ceci pour cette variété dans toutes les planches où elle pousse. Une récolte est alors répartie entre les planches. Pour une récolte notée par nom, cela se fait tout seul."
         }
       }
     },
@@ -713,6 +763,14 @@
         "length": {
           "name": "Longueur",
           "description": "En centimètres."
+        },
+        "outline": {
+          "name": "Forme",
+          "description": "Quelle partie de la planche est de la terre. Vide : tout le rectangle, round : un rond, ou des coins en millièmes de la largeur et de la longueur. C'est plus facile dans le dessin."
+        },
+        "cutouts": {
+          "name": "Découpes",
+          "description": "Endroits sans terre, comme une allée, en cm depuis le coin supérieur gauche de la planche."
         },
         "moisture_entity": {
           "name": "Capteur d'humidité du sol",
@@ -831,6 +889,18 @@
         "notes": {
           "name": "Notes",
           "description": "Par exemple la variété ou l'endroit dans le potager."
+        },
+        "germination": {
+          "name": "Taux de germination",
+          "description": "Le pourcentage de graines qui lèvent, d'après le sachet ou votre propre test."
+        },
+        "tested_on": {
+          "name": "Testé le",
+          "description": "Le jour de votre test de germination. Laissez vide si le chiffre figure sur le sachet."
+        },
+        "storage": {
+          "name": "Lieu de conservation",
+          "description": "L'endroit où vous gardez le sachet, par exemple dans une boîte à la cave."
         }
       }
     },
@@ -882,7 +952,7 @@
         },
         "plants": {
           "name": "Plantes",
-          "description": "Liste avec, pour chaque plante, le nom ou l'identifiant et une zone (area) : x, y, width et length en cm depuis le coin supérieur gauche de la planche. Sans zone, le dessin choisit une place."
+          "description": "Liste avec, pour chaque plante, le nom ou l'identifiant et une zone (area) : x, y, width et length en cm depuis le coin supérieur gauche de la planche. Sans zone, le dessin choisit une place. Avec des emplacements (spots), chaque plante est placée séparément : une liste avec x et y par plante."
         }
       }
     },
@@ -1129,6 +1199,10 @@
         "pinned": {
           "name": "Épingler",
           "description": "Garde la note en haut."
+        },
+        "pruning": {
+          "name": "Guide de taille",
+          "description": "Affiche la photo avec les images de ce guide de taille, par exemple pome (pommier et poirier). Facultatif."
         }
       }
     },
@@ -1139,6 +1213,122 @@
         "note_id": {
           "name": "ID de la note",
           "description": "ID de la note"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Noter le nombre de plantes",
+      "description": "Note combien de plantes il y a, pour comparer la récolte par plante.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom ou identifiant d'une plante de votre potager."
+        },
+        "count": {
+          "name": "Nombre",
+          "description": "Le nombre de plantes."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Enregistrer une tâche",
+      "description": "Ajoute votre propre tâche au potager ou en modifie une.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de la tâche",
+          "description": "Laissez vide pour créer une tâche."
+        },
+        "title": {
+          "name": "Tâche",
+          "description": "Ce que vous voulez faire."
+        },
+        "date": {
+          "name": "Date",
+          "description": "La première fois. Laissez vide pour aujourd'hui."
+        },
+        "every": {
+          "name": "Répéter tous les",
+          "description": "Nombre de jours, semaines, mois ou années. Vide ou 0 : une seule fois."
+        },
+        "unit": {
+          "name": "Unité",
+          "description": "Jours, semaines, mois ou ans."
+        },
+        "until": {
+          "name": "Jusqu'au",
+          "description": "La tâche ne revient plus après ce jour. Facultatif."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Facultatif."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Nom ou identifiant d'une plante de votre potager. Facultatif."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant d'une planche. Facultatif."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Cocher une tâche",
+      "description": "Une tâche répétée passe à la fois suivante.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de la tâche",
+          "description": "Quelle tâche."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Quand elle a été faite. Laissez vide pour aujourd'hui."
+        },
+        "undo": {
+          "name": "Annuler",
+          "description": "Retire la dernière coche."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Reporter une tâche",
+      "description": "Déplace une tâche à un jour plus tard. Les fois suivantes ne changent pas.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de la tâche",
+          "description": "Quelle tâche."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Le nouveau jour."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Supprimer une tâche",
+      "description": "Retire votre propre tâche.",
+      "fields": {
+        "task_id": {
+          "name": "Identifiant de la tâche",
+          "description": "Quelle tâche."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Reporter un travail",
+      "description": "Reporte un travail du calendrier d'activités. Vous n'aurez pas de notification avant ce jour.",
+      "fields": {
+        "job": {
+          "name": "Travail",
+          "description": "Par exemple fertilize ou harvest."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Nom ou identifiant d'une plante de votre potager."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Le nouveau jour. Laissez vide pour revenir au moment prévu."
         }
       }
     }

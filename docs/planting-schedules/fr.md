@@ -36,6 +36,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | avril - mai |  | mai - juin | août - novembre |
 | Chou rouge | mars - avril | avril - mai | mai - juin | août - décembre |
 | Chou-fleur | mars - avril |  | mai - juin | juillet - octobre |
+| Chou-fleur d'hiver | juin - juillet | juin - juillet | juillet - août | mars - mai |
 | Chou-rave | mars | avril - juillet | avril - juillet | juin - octobre |
 | Ciboulette | février - mars | mars - mai | avril - mai | avril - octobre |
 | Ciboulette chinoise | mars | avril - mai | mai | mai - octobre |
@@ -155,6 +156,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | avril - mai |  | mai - juin | août - novembre |
 | Chou rouge | mars - avril | avril - mai | mai - juin | août - décembre |
 | Chou-fleur | mars - avril |  | mai - juin | juillet - octobre |
+| Chou-fleur d'hiver | juin - juillet | juin - juillet | juillet - août | mars - mai |
 | Chou-rave | mars | avril - juillet | avril - juillet | juin - octobre |
 | Ciboulette | février - mars | mars - mai | avril - mai | avril - octobre |
 | Ciboulette chinoise | mars | avril - mai | mai | mai - octobre |
@@ -273,6 +275,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | avril - mai |  | mai - juin | septembre - novembre |
 | Chou rouge | mars - avril | avril - mai | mai - juin | septembre - décembre |
 | Chou-fleur | mars - avril |  | mai - juin | août - octobre |
+| Chou-fleur d'hiver | juin - juillet | juin - juillet | juillet - août | avril - mai |
 | Chou-rave | mars | avril - juillet | avril - juillet | juillet - octobre |
 | Ciboulette | février - mars | avril - mai | avril - mai | mai - octobre |
 | Ciboulette chinoise | mars | avril - mai | mai | juin - octobre |
@@ -391,6 +394,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | avril - mai |  | mai - juin | septembre - octobre |
 | Chou rouge | mars - avril | mai | mai - juin | septembre - octobre |
 | Chou-fleur | mars - avril |  | mai - juin | août - octobre |
+| Chou-fleur d'hiver | juin - juillet | juin - juillet | juillet - août | mai |
 | Chou-rave | mars | mai - juillet | mai - juillet | juillet - octobre |
 | Ciboulette | février - mars | mai | mai | mai - octobre |
 | Ciboulette chinoise | mars | mai | mai | juin - octobre |
@@ -510,6 +514,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | mars - juillet |  | avril - juin, août - septembre | août - décembre |
 | Chou rouge | février - avril, juin - juillet | mars - mai, juillet | avril - juin, août - septembre | août - décembre |
 | Chou-fleur | février - avril, juin - juillet |  | avril - juin, août - septembre | juin - décembre |
+| Chou-fleur d'hiver | juin - juillet | juin - juillet | juillet - août | mars - mai |
 | Chou-rave | février - mars | mars - juillet | mars - juillet | mai - novembre |
 | Ciboulette | février - mars | février - mai | mars - mai | avril - novembre |
 | Ciboulette chinoise | février - mars | mars - mai | avril - mai | avril - novembre |
@@ -629,6 +634,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | août - octobre |  | octobre - janvier | décembre - mai |
 | Chou rouge | août - octobre | septembre - octobre | octobre - janvier | décembre - mai |
 | Chou-fleur | août - octobre |  | octobre - janvier | décembre - mai |
+| Chou-fleur d'hiver | août - octobre | septembre - octobre | octobre - janvier | décembre - mai |
 | Chou-rave | août - octobre | septembre - janvier | octobre - février | novembre - mai |
 | Ciboulette | février - mars | février - mai | mars - mai | avril - novembre |
 | Ciboulette chinoise | février - mars | mars - mai | avril - mai | avril - novembre |
@@ -747,6 +753,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | août - octobre |  | octobre - janvier | décembre - avril |
 | Chou rouge | août - octobre | septembre - novembre | octobre - janvier | décembre - avril |
 | Chou-fleur | août - octobre |  | octobre - janvier | décembre - avril |
+| Chou-fleur d'hiver | août - octobre | septembre - novembre | octobre - janvier | décembre - avril |
 | Chou-rave | août - octobre | septembre - janvier | octobre - janvier | novembre - avril |
 | Ciboulette | février - mars | février - mai | mars - mai | avril - novembre |
 | Ciboulette chinoise | février - mars | mars - mai | avril - mai | avril - novembre |
@@ -865,6 +872,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | octobre - novembre |  | novembre - décembre | mars - mai |
 | Chou rouge | septembre - octobre | octobre - novembre | novembre - décembre | mars - juin |
 | Chou-fleur | septembre - octobre |  | novembre - décembre | février - avril |
+| Chou-fleur d'hiver | décembre - janvier | décembre - janvier | janvier - février | octobre - novembre |
 | Chou-rave | septembre | octobre - janvier | octobre - janvier | janvier - avril |
 | Ciboulette | août - septembre | octobre - novembre | octobre - novembre | novembre - avril |
 | Ciboulette chinoise | septembre | octobre - novembre | novembre | décembre - avril |
@@ -983,6 +991,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | octobre - novembre |  | novembre - décembre | février - mai |
 | Chou rouge | septembre - octobre | octobre - novembre | novembre - décembre | février - juin |
 | Chou-fleur | septembre - octobre |  | novembre - décembre | janvier - avril |
+| Chou-fleur d'hiver | décembre - janvier | décembre - janvier | janvier - février | septembre - novembre |
 | Chou-rave | septembre | octobre - janvier | octobre - janvier | décembre - avril |
 | Ciboulette | août - septembre | septembre - novembre | octobre - novembre | octobre - avril |
 | Ciboulette chinoise | septembre | octobre - novembre | novembre | novembre - avril |
@@ -1101,6 +1110,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | septembre - janvier |  | février - mars, octobre - décembre | février - juin |
 | Chou rouge | décembre - janvier, août - octobre | janvier, septembre - novembre | février - mars, octobre - décembre | février - juin |
 | Chou-fleur | décembre - janvier, août - octobre |  | février - mars, octobre - décembre | décembre - juin |
+| Chou-fleur d'hiver | décembre - janvier | décembre - janvier | janvier - février | septembre - novembre |
 | Chou-rave | août - septembre | septembre - janvier | septembre - janvier | novembre - mai |
 | Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
 | Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
@@ -1219,6 +1229,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | février - avril |  | avril - juillet | juin - novembre |
 | Chou rouge | février - avril | mars - avril | avril - juillet | juin - novembre |
 | Chou-fleur | février - avril |  | avril - juillet | juin - novembre |
+| Chou-fleur d'hiver | février - avril | mars - avril | avril - juillet | juin - novembre |
 | Chou-rave | février - avril | mars - juillet | avril - août | mai - novembre |
 | Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
 | Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
@@ -1337,6 +1348,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | février - mai |  | mars - juillet | mai - octobre |
 | Chou rouge | février - mai | mars - avril | mars - juillet | mai - octobre |
 | Chou-fleur | février - mai |  | mars - juillet | mai - octobre |
+| Chou-fleur d'hiver | février - mai | mars - avril | mars - juillet | mai - octobre |
 | Chou-rave | février - mai | mars - juin | mars - juillet | mai - octobre |
 | Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
 | Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |
@@ -1454,6 +1466,7 @@ Repères en mois entiers. Tenez toujours compte de la météo et des dernières 
 | Chou romanesco | février - avril |  | avril - juillet | juin - octobre |
 | Chou rouge | février - avril | mars - mai | avril - juillet | juin - octobre |
 | Chou-fleur | février - avril |  | avril - juillet | juin - octobre |
+| Chou-fleur d'hiver | février - avril | mars - mai | avril - juillet | juin - octobre |
 | Chou-rave | février - avril | mars - juillet | avril - juillet | mai - octobre |
 | Ciboulette | août - septembre | août - novembre | septembre - novembre | octobre - mai |
 | Ciboulette chinoise | août - septembre | septembre - novembre | octobre - novembre | octobre - mai |

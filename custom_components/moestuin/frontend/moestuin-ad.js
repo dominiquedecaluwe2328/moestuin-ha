@@ -20,6 +20,12 @@ class MoestuinAd extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    // Set before the element was defined? Then run it through the setter now.
+    if (Object.prototype.hasOwnProperty.call(this, "context")) {
+      const context = this.context;
+      delete this.context;
+      this.context = context;
+    }
   }
 
   /** { hass, language, dark, garden }: garden is the entity id of the garden sensor. */

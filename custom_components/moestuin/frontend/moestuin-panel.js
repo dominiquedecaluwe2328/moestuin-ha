@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.73.0";
+const PANEL_VERSION = "0.82.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "microgreens", "guide", "weather"];
@@ -26,6 +26,7 @@ const loadWizard = () =>
     : import(new URL(`./moestuin-wizard.js?v=${PANEL_VERSION}`, import.meta.url).href);
 
 const loadAd = () => import(new URL(`./moestuin-ad.js?v=${PANEL_VERSION}`, import.meta.url).href);
+const loadKofi = () => import(new URL(`./moestuin-kofi.js?v=${PANEL_VERSION}`, import.meta.url).href);
 
 class MoestuinPanel extends HTMLElement {
   constructor() {
@@ -67,6 +68,7 @@ class MoestuinPanel extends HTMLElement {
   connectedCallback() {
     Promise.all([loadCard(), loadWizard()]).then(() => this._update());
     loadAd().catch((err) => console.debug("Harvestino: no advertisement", err));
+    loadKofi().catch((err) => console.debug("Harvestino: no Ko-fi button", err));
     // From the weather history: change the location.
     this._onPreferences = (ev) => {
       ev.preventDefault();
@@ -100,6 +102,7 @@ class MoestuinPanel extends HTMLElement {
     for (const card of this._cards) card.hass = this._hass;
     this._updateWizard();
     this._updateAd();
+    this._updateKofi();
     const menu = this.shadowRoot.querySelector("ha-menu-button");
     if (menu) {
       menu.hass = this._hass;
@@ -123,7 +126,10 @@ class MoestuinPanel extends HTMLElement {
       });
     }
     const id = Object.values(this._hass.entities || {}).find((e) => e.platform === "moestuin" && e.translation_key === "garden")?.entity_id;
-    const show = this._wizard.visible(this._hass.states[id]);
+    const { user } = this._hass;
+    // Someone who can only look has nothing to set up, see moestuin-card.js.
+    const looking = user && !user.is_admin && this._hass.states[id]?.attributes.viewers?.includes(user.id);
+    const show = !looking && this._wizard.visible(this._hass.states[id]);
     const slot = this.shadowRoot.getElementById("wizard");
     if (show) {
       this._wizard.language = this._language;
@@ -135,6 +141,13 @@ class MoestuinPanel extends HTMLElement {
     slot.hidden = !show || full;
     this.shadowRoot.querySelector(".grid").hidden = show || full;
     this.shadowRoot.querySelector("moestuin-ad").hidden = show || full;
+  }
+
+  // At the bottom of every page, but not during the setup wizard (moestuin-kofi.js).
+  _updateKofi() {
+    const kofi = this.shadowRoot.querySelector("moestuin-kofi");
+    kofi.hidden = !this.shadowRoot.getElementById("wizard").hidden;
+    kofi.context = { language: this._language, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
   // Under the garden, only in the free version (moestuin-ad.js).
@@ -192,7 +205,7 @@ class MoestuinPanel extends HTMLElement {
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
-      </div><moestuin-ad></moestuin-ad>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div></div>`;
+      </div><moestuin-ad></moestuin-ad>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div><moestuin-kofi></moestuin-kofi></div>`;
     const make = (config) => {
       const card = document.createElement("moestuin-card");
       card.setConfig(config);
@@ -203,13 +216,13 @@ class MoestuinPanel extends HTMLElement {
     this._cards = wide
       ? [
           [left, make({ tabs: ["today"], hero: true })],
-          [left, make({ tabs: ["month"] })],
-          [left, make({ tabs: ["agenda"] })],
-          [left, make({ tabs: ["seeds"] })],
-          [right, make({ tabs: ["garden"], wizard: false })],
-          [right, make({ tabs: ["yearplan"] })],
-          [right, make({ tabs: ["health"] })],
-          [right, make({ tabs: ["calendar"] })],
+          [left, make({ tabs: ["month"], tour: "icon" })],
+          [left, make({ tabs: ["agenda"], tour: "icon" })],
+          [left, make({ tabs: ["seeds"], tour: "icon" })],
+          [right, make({ tabs: ["garden"], wizard: false, tour: "icon" })],
+          [right, make({ tabs: ["yearplan"], tour: "icon" })],
+          [right, make({ tabs: ["health"], tour: "icon" })],
+          [right, make({ tabs: ["calendar"], tour: "icon" })],
         ].map(([col, card]) => (col.appendChild(card), card))
       : [left.appendChild(make({ wizard: false, preferences: false }))];
     if (wide) this._wireViews(make);

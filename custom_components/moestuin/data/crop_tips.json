@@ -594,6 +594,41 @@
   "germination_min_c": 8,
   "row_spacing_cm": 60
  },
+ "winter_cauliflower": {
+  "water_l_m2_week": 15,
+  "tips": {
+   "thinning": {
+    "nl": "Zaai vanaf eind mei tot in juli in potjes of op een zaaibed. Plant na 5 tot 7 weken uit, 60 cm uit elkaar en 70 cm tussen de rijen, en druk de grond stevig aan.",
+    "en": "Sow in pots or in a seedbed from late May into July. Plant out after 5 to 7 weeks, 60 cm apart and 70 cm between rows, and firm the soil well."
+   },
+   "water": {
+    "nl": "Geef vooral water in de eerste weken na het planten en opnieuw in het voorjaar: ±15 l/m² per week bij droog weer. In de winter is te natte grond een groter risico dan droogte.",
+    "en": "Water mainly in the first weeks after planting and again in spring: about 15 l/m² per week in dry weather. In winter, soil that is too wet is a bigger risk than drought."
+   },
+   "fertilizer": {
+    "nl": "Zware eter: geef compost bij het planten, maar weinig stikstof in het najaar, want slap blad bevriest sneller. Bemest bij tussen eind januari en maart.",
+    "en": "Heavy feeder: give compost when planting, but little nitrogen in autumn, as soft leaves freeze sooner. Feed again between late January and March."
+   },
+   "care": {
+    "nl": "Kies een beschutte plek met grond die goed water doorlaat, en liefst een laat, winterhard ras. Dek af met vliesdoek bij strenge vorst, vouw de binnenste bladeren over de kool en span een net tegen duiven. Een strenge winter kan de plant alsnog doden.",
+    "en": "Choose a sheltered spot with free-draining soil, and preferably a late, hardy variety. Cover with fleece in hard frost, fold the inner leaves over the curd and net against pigeons. A severe winter can still kill the plant."
+   },
+   "taste": {
+    "nl": "Mild en licht zoet.",
+    "en": "Mild and slightly sweet."
+   },
+   "cooking": {
+    "nl": "Roosteren, in soep, in curry of als gratin. De stronk en jonge bladeren kun je ook eten.",
+    "en": "Roast, in soup, in curry or as a gratin. You can eat the stalk and young leaves too."
+   },
+   "dishes": {
+    "nl": "Geroosterde bloemkool, bloemkoolsoep, bloemkoolcurry.",
+    "en": "Roast cauliflower, cauliflower soup, cauliflower curry."
+   }
+  },
+  "germination_min_c": 7,
+  "row_spacing_cm": 70
+ },
  "cabbage": {
   "water_l_m2_week": 15,
   "tips": {

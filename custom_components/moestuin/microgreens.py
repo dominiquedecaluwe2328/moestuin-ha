@@ -221,7 +221,10 @@ class Trays:
 
     async def async_load(self) -> None:
         """Load the trays from storage."""
-        data = await self._store.async_load() or {}
+        self.fill(await self._store.async_load() or {})
+
+    def fill(self, data: dict[str, Any]) -> None:
+        """Take over the trays as they were stored, or as they are in a backup. Does not save them."""
         self._trays = {item["id"]: Tray(**item) for item in data.get("trays", [])}
 
     def _pairs(self) -> list[tuple[Tray, Microgreen]]:
@@ -277,8 +280,16 @@ class Trays:
         self._listeners.append(listener)
         return lambda: self._listeners.remove(listener)
 
+    def as_stored(self) -> dict[str, Any]:
+        """Return all trays, as they are stored and as they go in a backup."""
+        return {"trays": [asdict(tray) for tray in self._trays.values()]}
+
+    async def async_replace(self, data: dict[str, Any]) -> None:
+        """Store other trays instead of these. They are there once Harvestino loads again."""
+        await self._store.async_save(data)
+
     async def _async_save(self) -> None:
-        await self._store.async_save({"trays": [asdict(tray) for tray in self._trays.values()]})
+        await self._store.async_save(self.as_stored())
         for listener in list(self._listeners):
             listener()
 

@@ -15,6 +15,7 @@
 "Brussels sprouts": "Chou de Bruxelles",
 "Broccoli": "Brocoli",
 "Cauliflower": "Chou-fleur",
+"Winter cauliflower": "Chou-fleur d'hiver",
 "Cabbage": "Chou blanc",
 "Kohlrabi": "Chou-rave",
 "Radish": "Radis",
@@ -195,6 +196,12 @@
 "Mild and slightly sweet.": "Doux et légèrement sucré.",
 "Boil, roast, purée or raw.": "Bouilli, rôti, en purée ou cru.",
 "Cauliflower cheese, roast cauliflower, cauliflower rice.": "Gratin de chou-fleur, chou-fleur rôti, semoule de chou-fleur.",
+"Sow in pots or in a seedbed from late May into July. Plant out after 5 to 7 weeks, 60 cm apart and 70 cm between rows, and firm the soil well.": "Semez en pots ou en pépinière de fin mai à juillet. Repiquez après 5 à 7 semaines, à 60 cm sur la ligne et 70 cm entre les lignes, et tassez bien la terre.",
+"Water mainly in the first weeks after planting and again in spring: about 15 l/m² per week in dry weather. In winter, soil that is too wet is a bigger risk than drought.": "Arrosez surtout les premières semaines après la plantation, puis de nouveau au printemps : environ 15 l/m² par semaine par temps sec. En hiver, un sol trop humide est plus risqué que la sécheresse.",
+"Heavy feeder: give compost when planting, but little nitrogen in autumn, as soft leaves freeze sooner. Feed again between late January and March.": "Plante gourmande : apportez du compost à la plantation, mais peu d'azote en automne, car un feuillage tendre gèle plus vite. Fertilisez de nouveau entre fin janvier et mars.",
+"Choose a sheltered spot with free-draining soil, and preferably a late, hardy variety. Cover with fleece in hard frost, fold the inner leaves over the curd and net against pigeons. A severe winter can still kill the plant.": "Choisissez un endroit abrité au sol bien drainé et, de préférence, une variété tardive et rustique. Couvrez d'un voile par fort gel, repliez les feuilles du cœur sur la pomme et posez un filet contre les pigeons. Un hiver rigoureux peut malgré tout tuer la plante.",
+"Roast, in soup, in curry or as a gratin. You can eat the stalk and young leaves too.": "Rôti, en soupe, en curry ou en gratin. Le trognon et les jeunes feuilles se mangent aussi.",
+"Roast cauliflower, cauliflower soup, cauliflower curry.": "Chou-fleur rôti, soupe de chou-fleur, curry de chou-fleur.",
 "Plant deep and firm. Even watering prevents splitting. Net against cabbage fly and cabbage whites.": "Plantez profond et ferme. Un arrosage régulier évite l'éclatement. Filet contre la mouche du chou et la piéride.",
 "Fresh, sweetish and crunchy.": "Frais, légèrement sucré et croquant.",
 "Raw as coleslaw, braised, fermented.": "Cru en coleslaw, braisé, fermenté.",
@@ -9367,6 +9374,9 @@
 ],
 "cauliflower": [
 "Choux-fleurs"
+],
+"winter_cauliflower": [
+"Choux-fleurs d'hiver"
 ],
 "cabbage": [
 "Chou",

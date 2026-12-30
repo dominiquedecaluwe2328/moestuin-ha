@@ -86,7 +86,7 @@ def _feed_days(days: list[ForecastDay], garden: Garden | None, today: date) -> l
     season = [day for day in days if day.day.month in months]
     if garden is None:
         return season
-    due = [upcoming for plant in garden.outside(today) if (upcoming := plant.next_fertilize(today))]
+    due = [upcoming for plant in garden.outside(today) if (upcoming := garden.next_feed(plant, today))]
     return [day for day in season if due and day.day >= min(due)]
 
 

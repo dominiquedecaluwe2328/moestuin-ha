@@ -41,6 +41,7 @@ from .const import (
 )
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden, GardenPlant
+from .harvests import MAX_COUNT
 from .locations import OPEN
 from .soils import bed_soil, crop_soils, feed_days
 from .south import is_southern
@@ -112,6 +113,7 @@ def _bed(garden: Garden, bed: Bed, start: int, year: int) -> dict[str, Any]:
     return {
         "id": bed.id, "name": bed.name, "width": bed.width, "length": bed.length, "location": bed.location,
         "sun": bed.sun, "ground": bed_soil(bed, garden.soil),
+        **({"outline": bed.outline} if bed.outline else {}), **({"cutouts": bed.cutouts} if bed.cutouts else {}),
         "history": [{"family": family, "year": season} for family, season in sorted(history)],
     }
 
@@ -154,6 +156,7 @@ def _plant(garden: Garden, plant: GardenPlant, today: date, now: int, language: 
     details = plant.details
     return {
         "id": plant.uid, "name": plant.name, "crop_id": plant.crop_id, "bed_id": plant.bed_id, "area": plant.area,
+        "count": plant.count,
         "state": plant.harvest_state(today, location),
         # The last month in the bed. None: it stays, or nobody knows.
         "until": None if end is None else now + (end.year - today.year) * 12 + end.month - today.month,
@@ -237,6 +240,7 @@ PLACE_CROPS_SCHEMA = vol.Schema(
                     vol.Required("area"): {
                         vol.Required("x"): CM, vol.Required("y"): CM, vol.Required("width"): SIZE, vol.Required("length"): SIZE,
                     },
+                    vol.Optional("count"): vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_COUNT)),
                 }
             ],
         )
@@ -263,6 +267,7 @@ def async_register_planting(hass: HomeAssistant, loaded: Callable[[], MoestuinDa
             # No date yet: this is a plan, the diary starts when the user sows.
             plant = GardenPlant.from_crop(crop, data.language)
             plant.put_in(bed.id)
+            plant.count = item.get("count")
             plant.area = {
                 "x": min(area["x"], bed.width - width), "y": min(area["y"], bed.length - length), "width": width, "length": length,
             }

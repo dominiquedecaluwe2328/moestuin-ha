@@ -46,7 +46,9 @@ from .garden import Bed, GardenPlant, fertilize_season
 from .i18n import pick
 from .jobs import Jobs
 from .locations import COVERED, OPEN
+from .pruning import PRUNING_JOBS
 from .soils import bed_soil
+from .tasks import job_key
 from .water import bed_water_status
 
 MONTHS_AHEAD = 12
@@ -116,6 +118,7 @@ class ActivityCalendar:
                     for index in self._horizon:
                         if _month(index) in months:
                             self._found[index].setdefault(job_id, {})
+        self._put_off()
         order = list(self._jobs.jobs)
         return [
             {
@@ -384,7 +387,7 @@ class ActivityCalendar:
         if not (interval := plant.fertilize_interval):
             return
         if subject.planted:
-            upcoming = plant.next_fertilize(self._today)
+            upcoming = self._data.garden.next_feed(plant, self._today)
             if upcoming is None:
                 return
             # What was missed is to do today, and the next feeds are counted from there.
@@ -414,6 +417,42 @@ class ActivityCalendar:
             entry = self._entry(self._now, job_id, plant, self._data.garden.location_of(plant), bed, None)
             entry["done"] = True
             entry["done_dates"].append(item["date"])
+
+    def _put_off(self) -> None:
+        """Move the jobs that the user put off to the chosen day."""
+        for key, until in self._data.garden.put_off.items():
+            if until <= self._today.isoformat():
+                continue
+            job_id, _, ref = key.partition(":")
+            target = _index(date.fromisoformat(until))
+            keys = {
+                item_key
+                for index in self._horizon
+                for item_key, item in (self._found[index].get(job_id) or {}).items()
+                if ref in (item["uid"], item["block_id"])
+            }
+            if len(keys) != 1:
+                continue
+            ref = keys.pop()
+            open_entry = (self._found[self._now].get(job_id) or {}).get(ref)
+            if open_entry is None or (open_entry["done"] and not open_entry["dates"]):
+                # Feeding already counts from the chosen day.
+                entry = (self._found[target].get(job_id) or {}).get(ref) if target in self._horizon else None
+                if entry and until in entry["dates"]:
+                    entry["postponed"] = until
+                continue
+            later = {**open_entry, "done": False, "due": False, "done_dates": []}
+            for index in range(self._now, min(target, self._horizon.stop)):
+                plants = self._found[index].get(job_id) or {}
+                if (entry := plants.pop(ref, None)) and entry["done_dates"]:
+                    plants[ref] = {**entry, "done": True, "due": False, "dates": []}  # keep the tick
+                elif entry and not plants and "general" not in self._jobs.jobs[job_id]:
+                    del self._found[index][job_id]
+            if target not in self._horizon:
+                continue
+            entry = self._found[target].setdefault(job_id, {}).setdefault(ref, later)
+            dates = {day for day in [*open_entry["dates"], *entry["dates"]] if day > until and day[:7] == until[:7]}
+            entry.update({"due": False, "done": False, "dates": sorted({until, *dates}), "postponed": until})
 
     def _done_before(self, plant: GardenPlant, job_id: str, index: int) -> bool:
         """Return whether a job that is done once was already done."""
@@ -477,16 +516,31 @@ def activities(hass: HomeAssistant, data: MoestuinData, today: date, language: s
     dry = {
         bed.id for bed in data.garden.beds if bed_water_status(hass, data.garden, bed, data.weather.data, today)["needs"]
     }
+    months = ActivityCalendar(data, jobs, today, dry).build()
+    for month in months:
+        month["tasks"] = []
+    last = date(months[-1]["year"], months[-1]["month"], 28) + timedelta(days=4)
+    last -= timedelta(days=last.day)  # the last day of the last month
+    first = _index(today)
+    for task in data.garden.tasks:
+        by_month: dict[int, list[str]] = {}
+        for day in task.times(last):
+            by_month.setdefault(max(_index(day), first), []).append(day.isoformat())
+        for index, dates in by_month.items():
+            months[index - first]["tasks"].append({"id": task.id, "title": task.title, "notes": task.notes, "dates": dates})
+    for month in months:
+        month["tasks"].sort(key=lambda item: (item["dates"][0], item["title"].casefold()))
     return {
         "zone": data.crops.zone,
         "categories": list(CATEGORIES),
-        "months": ActivityCalendar(data, jobs, today, dry).build(),
+        "months": months,
         "jobs": {
             job_id: {
                 "category": job["category"],
                 "title": pick(job["title"], language),
                 "tip": pick(job["tip"], language),
                 "action": log_action_for(job_id, job["category"]),
+                "pictures": job_id in PRUNING_JOBS,
             }
             for job_id, job in jobs.jobs.items()
         },

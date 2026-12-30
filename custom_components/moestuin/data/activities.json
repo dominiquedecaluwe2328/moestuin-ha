@@ -1051,6 +1051,15 @@
     },
     {
      "crops": [
+      "winter_cauliflower"
+     ],
+     "after": [
+      7,
+      8
+     ]
+    },
+    {
+     "crops": [
       "cardoon"
      ],
      "after": [
@@ -1079,6 +1088,7 @@
      "crops": [
       "broccoli",
       "cauliflower",
+      "winter_cauliflower",
       "cabbage",
       "red_cabbage",
       "savoy_cabbage",

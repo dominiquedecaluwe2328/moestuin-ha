@@ -104,5 +104,6 @@
   "watercress": {"pp": 6, "long": true},
   "watermelon": {"pp": 0.5, "long": true},
   "wild_garlic": {"hh": 10, "long": true, "perennial": true},
+  "winter_cauliflower": {"pp": 2},
   "winter_purslane": {"pp": 10, "long": true}
 }

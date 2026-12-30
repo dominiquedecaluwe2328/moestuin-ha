@@ -4,15 +4,25 @@
  * watercolour style of the app. It stores nothing itself. Set `looks` and `data`, and listen to:
  *   garden-bed    {id | null}                        a bed was opened or closed
  *   garden-move   {id, x, y}                         a bed was dragged
- *   garden-area   {bed, plants: [{plant, area}]}     plants got another spot in their bed
+ *   garden-area   {bed, plants: [{plant, area, spots, count}]}  plants got another spot in their bed. spots: null for
+ *                                                    rows, or [[x, y], ...] when every plant was put down on its own;
+ *                                                    only then there is a count
+ *   garden-shape  {id, bed, plants: [{plant, area, spots}]} a bed got another shape: bed has x, y, width, length,
+ *                                                    outline and cutouts (moestuin-garden-shape.js), and plants
+ *                                                    those that keep their place in the garden while the box moved
  *   garden-time   {date}                             the slider moved
  *   garden-screen {full}                             full screen was asked for, or closed again
  * Home Assistant and the website use this same file.
  */
+import {
+  EDGE, MOST_CORNERS, MOST_CUTOUTS, PRESETS, bedsTouch, canCut, canShape, corners, cutoutsOf, fitted, holeCorners, isShaped, soilShare, soilTest, surface, tangled,
+  tidied, turned,
+} from "./moestuin-garden-shape.js";
+
 const INK = "#5b4632";
 const BOX = 16; // height of a raised edge in cm
 const RAISED = 45; // the same for a raised bed
-const EDGE = 5; // width of the plank around a bed in cm
+const LEAST = 900; // cm² of soil that a bed keeps
 
 const TEXT = {
   nl: {
@@ -20,6 +30,13 @@ const TEXT = {
     play: "Speel het seizoen af", stop: "Stop", today: "Vandaag", moment: "Moment in het jaar", drawing: "Tekening van je moestuin",
     pick: "Tik op een bak om in te zoomen.", drag: "Sleep een bak naar een andere plek.", hint: "Sleep het vak om het te verplaatsen, of trek aan de gele punt om het groter of kleiner te maken.",
     empty: "Hier staat nog niets.", taken: "Daar staat al iets. Het vak is teruggezet.", noroom: "Daar is geen ruimte meer voor.", full: "Dit past niet meer in de bak.",
+    shape: "Vorm aanpassen", form: "Vorm", box: "Rechthoek", round: "Rond", triangle: "Driehoek", corner: "Schuine hoek", l: "L-vorm", u: "U-vorm", free: "Zelf tekenen", turn: "Kwartslag draaien",
+    holes: "Uitsparing toevoegen", path: "Pad", hole: "Vak", roundhole: "Rond vak", picked: "Gekozen uitsparing", gone: "Weghalen", less: "Hoek weghalen",
+    corners: "Sleep een gele punt om de vorm te veranderen. Met een witte punt maak je er een hoek bij.", cuts: "Een uitsparing is een plek zonder aarde, zoals een pad of een boom. Sleep hem naar de goede plek.",
+    pen: "Teken met je vinger of muis in één keer rond het bed.", stop_pen: "Niet tekenen", nopen: "Dat werd geen dichte vorm. Teken één lijn helemaal rond.", noshape: "Zo kan het bed niet. De vorm is teruggezet.", beside: "Dit vak ligt helemaal naast de aarde.",
+    loose: "Los neerzetten", inrows: "In rijen zetten", more: "Plant erbij", fewer: "Plant weghalen", apart: (n) => `${n} ${n === 1 ? "plant" : "planten"}, los neergezet.`,
+    looseHint: "Sleep elke plant naar de plek die je wilt. Ze mogen tussen andere planten staan.", close_by: "Daar staat al een plant of is geen aarde. De plant is teruggezet.",
+    some: (n, m) => `${n} ${n === 1 ? "plant" : "planten"}. In dit vak is ruimte voor ${m}.`, toomany: (n, m) => `Je hebt ${n} planten ingevuld, in dit vak passen er ${m}.`,
     wider: "Breder", narrower: "Smaller", longer: "Langer", shorter: "Korter", done: "Klaar",
     plants: (n, r) => `${n} ${n === 1 ? "plant" : "planten"} in ${r} ${r === 1 ? "rij" : "rijen"}`, spacing: (a, b) => `${a} cm uit elkaar, rijen ${b} cm`,
     good: (l) => `Staat goed bij ${l}.`, bad: (l) => `Staat liever niet bij ${l}.`, and: "en",
@@ -32,6 +49,13 @@ const TEXT = {
     play: "Play the season", stop: "Stop", today: "Today", moment: "Moment in the year", drawing: "Drawing of your garden",
     pick: "Tap a bed to zoom in.", drag: "Drag a bed to another spot.", hint: "Drag the patch to move it, or pull the yellow dot to resize it.",
     empty: "Nothing here yet.", taken: "Something already grows there. The patch was put back.", noroom: "There is no room for that.", full: "This no longer fits in the bed.",
+    shape: "Change shape", form: "Shape", box: "Rectangle", round: "Round", triangle: "Triangle", corner: "Slanted corner", l: "L-shape", u: "U-shape", free: "Draw it yourself", turn: "Quarter turn",
+    holes: "Add a cut-out", path: "Path", hole: "Square", roundhole: "Circle", picked: "Chosen cut-out", gone: "Remove", less: "Remove corner",
+    corners: "Drag a yellow dot to change the shape. A white dot adds a corner.", cuts: "A cut-out is a spot without soil, such as a path or a tree. Drag it to the right place.",
+    pen: "Draw around the bed in one go, with your finger or mouse.", stop_pen: "Don't draw", nopen: "That did not become a closed shape. Draw one line all the way round.", noshape: "The bed can't be like that. The shape was put back.", beside: "This patch lies entirely beside the soil.",
+    loose: "Place one by one", inrows: "Put in rows", more: "Add a plant", fewer: "Remove a plant", apart: (n) => `${n} ${n === 1 ? "plant" : "plants"}, placed one by one.`,
+    looseHint: "Drag each plant to the spot you want. They may stand between other plants.", close_by: "There is a plant there already, or no soil. The plant was put back.",
+    some: (n, m) => `${n} ${n === 1 ? "plant" : "plants"}. This patch has room for ${m}.`, toomany: (n, m) => `You filled in ${n} plants, this patch has room for ${m}.`,
     wider: "Wider", narrower: "Narrower", longer: "Longer", shorter: "Shorter", done: "Done",
     plants: (n, r) => `${n} ${n === 1 ? "plant" : "plants"} in ${r} ${r === 1 ? "row" : "rows"}`, spacing: (a, b) => `${a} cm apart, rows ${b} cm`,
     good: (l) => `Grows well next to ${l}.`, bad: (l) => `Better not next to ${l}.`, and: "and",
@@ -44,6 +68,13 @@ const TEXT = {
     play: "Voir la saison défiler", stop: "Arrêter", today: "Aujourd'hui", moment: "Moment de l'année", drawing: "Dessin de votre potager",
     pick: "Touchez une planche pour zoomer.", drag: "Faites glisser une planche vers un autre endroit.", hint: "Faites glisser la zone pour la déplacer, ou tirez sur le point jaune pour changer sa taille.",
     empty: "Rien ici pour l'instant.", taken: "La place est déjà prise. La zone a été remise à sa place.", noroom: "Il n'y a plus assez de place.", full: "Cela ne tient plus dans la planche.",
+    shape: "Modifier la forme", form: "Forme", box: "Rectangle", round: "Rond", triangle: "Triangle", corner: "Coin coupé", l: "Forme en L", u: "Forme en U", free: "Dessiner soi-même", turn: "Quart de tour",
+    holes: "Ajouter une découpe", path: "Allée", hole: "Carré", roundhole: "Cercle", picked: "Découpe choisie", gone: "Enlever", less: "Enlever le coin",
+    corners: "Faites glisser un point jaune pour changer la forme. Un point blanc ajoute un coin.", cuts: "Une découpe est un endroit sans terre, comme une allée ou un arbre. Faites-la glisser au bon endroit.",
+    pen: "Dessinez le tour de la planche d'un seul trait, au doigt ou à la souris.", stop_pen: "Ne pas dessiner", nopen: "Le trait ne forme pas un contour fermé. Dessinez une seule ligne tout autour.", noshape: "Cette forme n'est pas possible. La forme précédente a été remise.", beside: "Cette zone est entièrement hors de la terre.",
+    loose: "Placer une à une", inrows: "Mettre en rangs", more: "Ajouter une plante", fewer: "Enlever une plante", apart: (n) => `${n} ${n === 1 ? "plante placée" : "plantes placées"} une à une.`,
+    looseHint: "Faites glisser chaque plante à l'endroit voulu. Elles peuvent se trouver entre d'autres plantes.", close_by: "Il y a déjà une plante ici, ou pas de terre. La plante a été remise à sa place.",
+    some: (n, m) => `${n} ${n === 1 ? "plante" : "plantes"}. Il y a de la place pour ${m} dans cette zone.`, toomany: (n, m) => `Vous avez indiqué ${n} plantes, cette zone en contient ${m}.`,
     wider: "Plus large", narrower: "Moins large", longer: "Plus long", shorter: "Plus court", done: "Terminé",
     plants: (n, r) => `${n} ${n === 1 ? "plante" : "plantes"} sur ${r} ${r === 1 ? "rang" : "rangs"}`, spacing: (a, b) => `${a} cm d'écart, rangs à ${b} cm`,
     good: (l) => `Bon voisinage : ${l}.`, bad: (l) => `À éloigner de : ${l}.`, and: "et",
@@ -56,6 +87,13 @@ const TEXT = {
     play: "Saison abspielen", stop: "Stopp", today: "Heute", moment: "Zeitpunkt im Jahr", drawing: "Zeichnung deines Gartens",
     pick: "Tippe auf ein Beet, um hineinzuzoomen.", drag: "Ziehe ein Beet an eine andere Stelle.", hint: "Ziehe die Fläche, um sie zu verschieben, oder ziehe am gelben Punkt, um die Größe zu ändern.",
     empty: "Hier wächst noch nichts.", taken: "Dort wächst schon etwas. Die Fläche wurde zurückgesetzt.", noroom: "Dafür ist kein Platz mehr.", full: "Das passt nicht mehr ins Beet.",
+    shape: "Form ändern", form: "Form", box: "Rechteck", round: "Rund", triangle: "Dreieck", corner: "Schräge Ecke", l: "L-Form", u: "U-Form", free: "Selbst zeichnen", turn: "Vierteldrehung",
+    holes: "Aussparung hinzufügen", path: "Weg", hole: "Viereck", roundhole: "Kreis", picked: "Gewählte Aussparung", gone: "Entfernen", less: "Ecke entfernen",
+    corners: "Ziehe an einem gelben Punkt, um die Form zu ändern. Ein weißer Punkt fügt eine Ecke hinzu.", cuts: "Eine Aussparung ist eine Stelle ohne Erde, zum Beispiel ein Weg oder ein Baum. Ziehe sie an die richtige Stelle.",
+    pen: "Zeichne mit dem Finger oder der Maus in einem Zug um das Beet herum.", stop_pen: "Nicht zeichnen", nopen: "Das wurde keine geschlossene Form. Zeichne eine Linie ganz herum.", noshape: "So geht das Beet nicht. Die Form wurde zurückgesetzt.", beside: "Diese Fläche liegt ganz neben der Erde.",
+    loose: "Einzeln setzen", inrows: "In Reihen setzen", more: "Pflanze dazu", fewer: "Pflanze entfernen", apart: (n) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"}, einzeln gesetzt.`,
+    looseHint: "Ziehe jede Pflanze an die gewünschte Stelle. Sie dürfen zwischen anderen Pflanzen stehen.", close_by: "Dort steht schon eine Pflanze oder es ist keine Erde da. Die Pflanze wurde zurückgesetzt.",
+    some: (n, m) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"}. Auf dieser Fläche ist Platz für ${m}.`, toomany: (n, m) => `Du hast ${n} Pflanzen eingetragen, auf diese Fläche passen ${m}.`,
     wider: "Breiter", narrower: "Schmaler", longer: "Länger", shorter: "Kürzer", done: "Fertig",
     plants: (n, r) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"} in ${r} ${r === 1 ? "Reihe" : "Reihen"}`, spacing: (a, b) => `${a} cm Abstand, Reihen ${b} cm`,
     good: (l) => `Gute Nachbarn: ${l}.`, bad: (l) => `Besser nicht neben: ${l}.`, and: "und",
@@ -63,6 +101,11 @@ const TEXT = {
     planned: (d) => `ab ${d}`, grows: "wächst", ripe: "ernten", bloom: "blüht", over: "vorbei",
     early: "Anfang", half: "Mitte", late: "Ende",
   },
+};
+
+const ICONS = {
+  box: "M1 4H23V20H1Z", round: "M12 1A11 11 0 1 1 11.9 1Z", triangle: "M12 2L23 22H1Z", corner: "M1 2H13L23 11V22H1Z", l: "M2 1H10V14H23V23H2Z", u: "M1 1H8V15H16V1H23V23H1Z",
+  free: "M3 8C6 0 13 5 18 3C25 4 23 12 21 17C18 25 9 21 5 21C-1 19 1 13 3 8Z",
 };
 
 const PALETTE = {
@@ -296,28 +339,93 @@ const rim = (b) => (b?.location === "raised" ? RAISED : BOX); // how high the so
 const inner = (b) => ({ x: EDGE, y: EDGE, w: Math.max(5, b.width - 2 * EDGE), h: Math.max(5, b.length - 2 * EDGE) });
 const crossing = (a, b) => a.life.forever || b.life.forever || (a.life.start < b.life.end && b.life.start < a.life.end);
 const touching = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-const rows = (q) => { const nx = Math.max(1, Math.floor((q.w + 0.5) / q.sp)), ny = Math.max(1, Math.floor((q.h + 0.5) / q.row)); return { nx, ny, n: nx * ny }; };
+// Columns and rows of a patch, how many plants that is and in how many rows. What falls beside the soil does not count.
+function rows(q) {
+  const nx = Math.max(1, Math.floor((q.w + 0.5) / q.sp)), ny = Math.max(1, Math.floor((q.h + 0.5) / q.row));
+  if (!q.bed || !isShaped(q.bed)) return { nx, ny, n: nx * ny, lines: ny };
+  const key = [q.x, q.y, q.w, q.h, q.bed.width, q.bed.length, JSON.stringify([q.bed.outline, q.bed.cutouts])].join();
+  if (q.count?.key !== key) {
+    const soil = soilTest(q.bed, EDGE); let n = 0, lines = 0;
+    for (let j = 0; j < ny; j++) { let row = 0; for (let i = 0; i < nx; i++) if (soil(q.x + (q.w * (i + 0.5)) / nx, q.y + (q.h * (j + 0.5)) / ny)) row++; n += row; if (row) lines++; }
+    q.count = { key, nx, ny, n, lines };
+  }
+  return q.count;
+}
+
+// Where each plant of a patch stands, in cm in the bed: on its own spot, or spread over the patch when the number is
+// known. null: the patch is full of rows.
+function standing(q) {
+  if (q.spots) return q.spots;
+  const n = rows(q);
+  if (!q.many || q.many >= n.n) return null;
+  const key = [q.x, q.y, q.w, q.h, q.many, n.n, q.bed && JSON.stringify([q.bed.outline, q.bed.cutouts])].join();
+  if (q.stand?.key === key) return q.stand.points;
+  let points = [];
+  if (q.bed && isShaped(q.bed)) {
+    const soil = soilTest(q.bed, EDGE), all = [];
+    for (let j = 0; j < n.ny; j++) for (let i = 0; i < n.nx; i++) { const x = q.x + (q.w * (i + 0.5)) / n.nx, y = q.y + (q.h * (j + 0.5)) / n.ny; if (soil(x, y)) all.push([x, y]); }
+    points = Array.from({ length: q.many }, (_, i) => all[Math.floor(((i + 0.5) * all.length) / q.many)]);
+  } else {
+    // As many columns as give each plant about the same room both ways.
+    let best = null;
+    for (let nx = Math.min(n.nx, q.many); nx > 0; nx--) { const ny = Math.ceil(q.many / nx); if (ny > n.ny) break; const off = Math.abs(Math.log(q.w / nx / q.sp / (q.h / ny / q.row))) + (nx * ny - q.many) / q.many; if (!best || off < best.off) best = { nx, ny, off }; }
+    for (let j = 0; j < best.ny; j++) { const here = Math.min(best.nx, q.many - j * best.nx); for (let i = 0; i < here; i++) points.push([q.x + (q.w * (i + 0.5)) / here, q.y + (q.h * (j + 0.5)) / best.ny]); }
+  }
+  q.stand = { key, points };
+  return points;
+}
+const number = (q) => (q.spots ? q.spots.length : q.many || rows(q).n); // how many plants there are
+const everyPlant = (q) => standing(q) || gridOf(q);
+function gridOf(q) {
+  const n = rows(q), soil = q.bed && isShaped(q.bed) ? soilTest(q.bed, EDGE) : () => true, points = [];
+  for (let j = 0; j < n.ny; j++) for (let i = 0; i < n.nx; i++) { const x = q.x + (q.w * (i + 0.5)) / n.nx, y = q.y + (q.h * (j + 0.5)) / n.ny; if (soil(x, y)) points.push([x, y]); }
+  return points;
+}
+// The box around plants that stand on their own.
+function around(bed, q) {
+  const room = inner(bed), half = Math.min(q.sp / 2, room.w / 2, room.h / 2), xs = q.spots.map((p) => p[0]), ys = q.spots.map((p) => p[1]);
+  q.x = Math.max(room.x, Math.min(...xs) - half); q.y = Math.max(room.y, Math.min(...ys) - half);
+  q.w = Math.max(1, Math.min(room.x + room.w, Math.max(...xs) + half) - q.x); q.h = Math.max(1, Math.min(room.y + room.h, Math.max(...ys) + half) - q.y);
+}
+// The roomiest spots that are left for more plants of a patch, between everything that stands there at the same time.
+function roomiest(bed, q, wanted) {
+  const room = inner(bed), soil = isShaped(bed) ? soilTest(bed, EDGE) : () => true, step = Math.max(5, Math.round(Math.max(room.w, room.h) / 45)), edge = (size) => Math.min(q.sp * 0.4, size / 2), spots = [];
+  for (let y = room.y + edge(room.h); y <= room.y + room.h - edge(room.h) + 0.1; y += step) for (let x = room.x + edge(room.w); x <= room.x + room.w - edge(room.w) + 0.1; x += step) if (soil(x, y)) spots.push({ x: Math.round(x), y: Math.round(y), far: 9 });
+  const near = (px, py, sp) => { for (const s of spots) s.far = Math.min(s.far, Math.hypot(s.x - px, s.y - py) / ((sp + q.sp) / 2)); };
+  for (const o of bed.patches) if (o !== q && !o.full && crossing(o, q)) for (const [px, py] of everyPlant(o)) near(px, py, o.sp);
+  for (const [px, py] of q.spots || []) near(px, py, q.sp);
+  const found = [];
+  while (found.length < wanted && spots.length) { const s = spots.reduce((a, b) => (b.far > a.far ? b : a)); if (s.far < 0.3) break; found.push([s.x, s.y]); near(s.x, s.y, q.sp); }
+  return found;
+}
+const MOST_SPOTS = 100; // more plants than this stand in rows
 
 // Give the plants of a bed a spot. A saved spot counts; the others share what is left.
 export function layout(bed, patches) {
   const room = inner(bed), fit = (q) => { q.w = Math.min(q.w, room.w); q.h = Math.min(q.h, room.h); q.x = Math.max(room.x, Math.min(q.x, room.x + room.w - q.w)); q.y = Math.max(room.y, Math.min(q.y, room.y + room.h - q.h)); };
   const placed = [], open = [];
-  for (const q of patches) if (q.area) { Object.assign(q, { x: q.area.x, y: q.area.y, w: q.area.width, h: q.area.length }); fit(q); placed.push(q); } else open.push(q);
+  const shaped = isShaped(bed), soil = shaped && soilTest(bed, EDGE);
+  for (const q of patches) {
+    q.bed = bed; q.full = false;
+    if (q.area) { Object.assign(q, { x: q.area.x, y: q.area.y, w: q.area.width, h: q.area.length }); fit(q); if (q.spots) q.spots = q.spots.map(([x, y]) => [clamp(x, room.x, room.x + room.w), clamp(y, room.y, room.y + room.h)]); if (q.spots || rows(q).n) { placed.push(q); continue; } q.area = null; } // no soil there any more
+    q.spots = null; open.push(q);
+  }
   if (!placed.length && open.length) {
     // Side by side along the longest side; crops that follow each other may share a strip.
     const strips = [];
     for (const q of [...open].sort((a, b) => a.life.start - b.life.start)) { const free = open.length > 3 && strips.find((s) => s.every((o) => !crossing(o, q))); if (free) free.push(q); else strips.push([q]); }
     const long = room.w >= room.h, size = (long ? room.w : room.h) / strips.length;
     strips.forEach((s, i) => s.forEach((q) => Object.assign(q, long ? { x: room.x + i * size, y: room.y, w: size, h: room.h } : { x: room.x, y: room.y + i * size, w: room.w, h: size })));
-    return patches;
+    if (open.every((q) => rows(q).n)) return patches;
   }
   for (const q of open) {
-    const sizes = [[Math.max(q.sp, 60), Math.max(q.row, 50)], [q.sp, q.row], [Math.min(q.sp, 25), Math.min(q.row, 25)], [10, 10]];
+    const across = q.many && Math.max(1, Math.min(q.many, Math.floor((room.w + 0.5) / q.sp)));
+    const sizes = [...(q.many ? [[across * q.sp, Math.ceil(q.many / across) * q.row]] : []), [Math.max(q.sp, 60), Math.max(q.row, 50)], [q.sp, q.row], [Math.min(q.sp, 25), Math.min(q.row, 25)], [10, 10]];
     find: for (const [w, h] of sizes) {
       const o = { w: Math.min(w, room.w), h: Math.min(h, room.h), life: q.life }, step = Math.max(5, Math.round(Math.max(room.w, room.h) / 60));
-      for (o.y = room.y; o.y + o.h <= room.y + room.h + 0.1; o.y += step) for (o.x = room.x; o.x + o.w <= room.x + room.w + 0.1; o.x += step) if (!placed.some((p) => crossing(p, o) && touching(p, o))) { Object.assign(q, { x: o.x, y: o.y, w: o.w, h: o.h }); placed.push(q); break find; }
+      for (o.y = room.y; o.y + o.h <= room.y + room.h + 0.1; o.y += step) for (o.x = room.x; o.x + o.w <= room.x + room.w + 0.1; o.x += step) if ((!shaped || [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]].every(([i, j]) => soil(o.x + i * o.w, o.y + j * o.h))) && !placed.some((p) => crossing(p, o) && (p.spots ? p.spots.some(([x, y]) => x > o.x && x < o.x + o.w && y > o.y && y < o.y + o.h) : touching(p, o)))) { Object.assign(q, { x: o.x, y: o.y, w: o.w, h: o.h }); placed.push(q); break find; }
     }
-    if (q.w === undefined) { Object.assign(q, { x: room.x, y: room.y, w: Math.min(20, room.w), h: Math.min(20, room.h), full: true }); }
+    if (!placed.includes(q)) Object.assign(q, { x: room.x, y: room.y, w: Math.min(20, room.w), h: Math.min(20, room.h), full: true });
   }
   return patches;
 }
@@ -354,6 +462,8 @@ input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--
 #info b.name { font-size: 1.1rem; }
 .soft { color: var(--gv-soft); font-size: 0.9rem; }
 .quiet { background: none; }
+.chips > b { flex-basis: 100%; }
+.form { display: inline-flex; align-items: center; gap: 8px; }
 #play { padding: 0 12px; line-height: 0; }
 .good { color: var(--gv-green); font-weight: 700; }
 .bad { color: var(--gv-bad); font-weight: 700; }
@@ -362,6 +472,7 @@ input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--
 :host([fill]) { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 :host([fill]) #stage { flex: 1; min-height: 160px; }
 :host([fill]) canvas { position: absolute; inset: 0; height: 100%; max-height: none; }
+:host([fill]) #info[data-shape] { height: 210px; }
 :host([fill]) #info { height: 150px; overflow-y: auto; flex: none; }
 .chips small { font-weight: 400; color: var(--gv-soft); margin-inline-start: 6px; }
 `;
@@ -378,7 +489,7 @@ export class MoestuinGardenView extends HTMLElement {
     this._el = (q) => root.querySelector(q);
     this._cv = root.querySelector("canvas");
     this._c = this._cv.getContext("2d");
-    Object.assign(this, { _beds: [], _size: { width: 700, length: 450 }, _bed: null, _plant: null, _view: 0, _tilt: 0, _moving: false, _drag: null, _hist: [], _msg: "", _store: new Map(), _cam: null, _W: 0, _H: 0, _dpr: 1, _raf: 0, _last: 0, _timer: 0, _lang: "nl", _day: null, _today: 0 });
+    Object.assign(this, { _beds: [], _size: { width: 700, length: 450 }, _bed: null, _plant: null, _spot: null, _view: 0, _tilt: 0, _moving: false, _drag: null, _hist: [], _msg: "", _shaping: false, _hole: null, _corner: null, _pen: null, _store: new Map(), _cam: null, _W: 0, _H: 0, _dpr: 1, _raf: 0, _last: 0, _timer: 0, _lang: "nl", _day: null, _today: 0 });
     this._still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this._bind();
   }
@@ -401,6 +512,7 @@ export class MoestuinGardenView extends HTMLElement {
   /** {language, dark, today, size, beds, plants, bed, full}. With `full` (true or false) there is a full screen button. */
   set data(data) {
     this._data = data;
+    if (data.look) { this._moving = false; this._calm(); } // someone who may only look cannot move anything
     if (this._drag?.on) return; // never pull a patch from under someone's finger
     this._lang = TEXT[data.language] ? data.language : "en";
     this.toggleAttribute("dark", Boolean(data.dark));
@@ -418,13 +530,21 @@ export class MoestuinGardenView extends HTMLElement {
     this._beds = data.beds.map((b) => {
       const patches = data.plants.filter((p) => p.bed_id === b.id).map((p) => {
         const look = this._looks?.[p.crop_id] || this._looks?.[p.icon], sp = Math.max(1, p.spacing || 30), k = describe(look, sp);
-        return { id: p.id, plant: p, area: p.area, sp, row: Math.max(1, p.row || sp), k, key: look ? p.crop_id || p.icon : `?${sp}`, life: lifeOf(p, k, today) };
+        return { id: p.id, plant: p, area: p.area, spots: p.area && p.spots?.length ? p.spots.map((s) => [...s]) : null, many: p.count || null, sp, row: Math.max(1, p.row || sp), k, key: look ? p.crop_id || p.icon : `?${sp}`, life: lifeOf(p, k, today) };
       });
-      return { ...b, patches: layout(b, patches) };
+      const bed = { ...b, patches };
+      layout(bed, patches);
+      // The number was changed somewhere else: the last ones go, or new ones get the roomiest spots.
+      for (const q of patches) if (q.spots && q.many && q.many !== q.spots.length) { q.spots = q.many < q.spots.length ? q.spots.slice(0, q.many) : [...q.spots, ...roomiest(bed, q, Math.min(q.many, MOST_SPOTS) - q.spots.length)]; around(bed, q); }
+      return bed;
     });
-    if (data.bed !== undefined && data.bed !== this._bed) { this._bed = data.bed; this._plant = null; this._msg = ""; }
+    if (data.bed !== undefined && data.bed !== this._bed) { this._bed = data.bed; this._plant = null; this._msg = ""; this._calm(); }
     if (this._bed && !this._beds.some((b) => b.id === this._bed)) this._bed = null;
     if (!this._patch()) this._plant = null;
+    if (!(this._spot < this._patch()?.spots?.length)) this._spot = null;
+    if (this._shaping && !canCut(this._open() || { location: "pot" })) this._calm();
+    if (this._hole !== null && !cutoutsOf(this._open() || {})[this._hole]) this._hole = null;
+    if (this._corner !== null && !(this._corner < this._corners().length)) this._corner = null;
     if (this.isConnected) this._fit();
     this._ui();
   }
@@ -444,7 +564,7 @@ export class MoestuinGardenView extends HTMLElement {
   _absent(b) {
     const here = b.patches.filter((q) => this._state(q)), taken = [...here];
     return b.patches.filter((q) => {
-      if (here.includes(q) || (q !== this._patch() && taken.some((o) => touching({ ...o, x: o.x + 0.5, y: o.y + 0.5, w: o.w - 1, h: o.h - 1 }, q)))) return false;
+      if (here.includes(q) || (q !== this._patch() && !q.spots && taken.some((o) => !o.spots && touching({ ...o, x: o.x + 0.5, y: o.y + 0.5, w: o.w - 1, h: o.h - 1 }, q)))) return false;
       taken.push(q);
       return true;
     });
@@ -466,9 +586,10 @@ export class MoestuinGardenView extends HTMLElement {
   _headroom(a) { return Math.max(0, ...this._beds.map((e) => this._tall(e) * 0.85 - e.y * a)); }
 
   _target() {
+    if (this._drag?.still) return this._drag.still; // the bed changes size under your finger: keep the view
     const b = this._open(), t = this._view, a = 1 - 0.4 * t, r = b ? [b.x, b.y, b.width, b.length] : [0, 0, ...this._extent()];
     const up = t * (b ? this._tall(b) * 0.85 : this._headroom(a));
-    const pad = b ? 22 : 26, h = r[3] * a + up + pad * 2, s = Math.min(this._W / (r[2] + pad * 2), (this._H - 34) / h, 4.2);
+    const pad = !b ? 26 : this._pen ? Math.max(60, Math.max(b.width, b.length) * 0.3) : this._shaping ? 60 : 22, h = r[3] * a + up + pad * 2, s = Math.min(this._W / (r[2] + pad * 2), (this._H - 34) / h, 4.2);
     return { x: r[0] + r[2] / 2, y: r[1] + r[3] / 2 - (up / 2 - 12 / s) / a, s: Math.max(0.02, s) };
   }
 
@@ -568,6 +689,9 @@ export class MoestuinGardenView extends HTMLElement {
       if (tilt > 0.02) { c.beginPath(); c.moveTo(cx - rx, cy); c.lineTo(cx - rx * 0.72, by); c.ellipse(cx, by, rx * 0.72, ry * 0.72, 0, Math.PI, 0, true); c.lineTo(cx + rx, cy); c.closePath(); wash(c, "#c8714a", cx + rx, by, cx - rx, cy, ink); }
       c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); wash(c, "#d5835b", cx + rx, cy + ry, cx - rx, cy - ry, bold);
       c.save(); c.beginPath(); c.ellipse(cx, cy, rx * 0.84, ry * 0.84, 0, 0, 7); c.clip(); c.drawImage(this._soil(60, 60), cx - rx, cy - ry, rx * 2, ry * 2); c.restore();
+    } else if (isShaped(b)) {
+      if (glass) this._glass(b, 0);
+      this._shapedBed(b, z, ink, edge, bold);
     } else {
       this._poly(box(x + 4 + 3 * deep, y + 4 + 3 * deep, w + 3, h + 3, 0), "#3a3a20", 0.2);
       if (glass) this._glass(b, 0);
@@ -579,22 +703,38 @@ export class MoestuinGardenView extends HTMLElement {
       this._poly(box(x, y, w, h, z), "#cfa671", 1, edge, bold, 0.85); c.drawImage(this._soil(w, h), this._X(x + T), this._Y(y + T, z), (w - 2 * T) * s, (h - 2 * T) * s * ky); this._poly(box(x + T, y + T, w - 2 * T, h - 2 * T, z), null, 0, INK, ink * 0.8, 0.7);
       for (const [a, d] of [[0, 0], [w, 0], [w, h], [0, h]]) this._poly([[x + a, y + d, z], [x + a + (a ? -T : T), y + d + (d ? -T : T), z]], null, 0, INK, ink * 0.7, 0.6);
     }
-    const here = b.patches.map((q) => [q, this._state(q)]).filter((e) => e[1]), focus = on ? this._patch() : null;
+    const here = b.patches.map((q) => [q, this._state(q)]).filter((e) => e[1]), focus = on ? this._patch() : null, shaped = isShaped(b), soil = shaped && soilTest(b, EDGE);
+    c.save(); if (on && shaped) this._clipSoil(b, z); // a patch may stick out over the edge: that part stays empty
     if (on && !pot) for (const [q] of here) {
       const sel = q === focus, tie = !sel && focus ? this._tie(focus, q) : 0, col = sel ? (this._drag?.bad ? "#c22f17" : "#fff3c4") : tie > 0 ? "#d6f59a" : tie < 0 ? "#ff8a70" : "#f6e6c6";
+      if (q.spots) { this._rings(b, q, z, col, sel || tie ? 0.34 : 0.08, !sel); continue; }
       c.setLineDash(sel ? [] : [6, 5]); this._poly(box(x + q.x + 1, y + q.y + 1, q.w - 2, q.h - 2, z), col, sel || tie ? 0.34 : 0.08, col, sel ? 3 : 1.6, 0.95); c.setLineDash([]);
     }
     if (on && !pot) for (const q of this._absent(b)) {
       const sel = q.id === this._plant, col = sel ? (this._drag?.bad ? "#c22f17" : "#fff3c4") : "#f6e6c6";
+      if (q.spots) { this._rings(b, q, z, col, sel ? 0.34 : 0.14, true); continue; }
       c.setLineDash([3, 5]); this._poly(box(x + q.x + 1, y + q.y + 1, q.w - 2, q.h - 2, z), col, sel ? 0.34 : 0.14, col, sel ? 3 : 1.6, 0.7); c.setLineDash([]);
     }
+    c.restore();
+    if (focus && shaped && !focus.spots && !this._shaping) this._poly(box(x + focus.x + 1, y + focus.y + 1, focus.w - 2, focus.h - 2, z), null, 0, this._drag?.bad ? "#c22f17" : "#fff3c4", 3, 0.9);
     const list = [];
     for (const [q, st] of here) {
+      const own = standing(q);
+      if (own) {
+        const thin = Math.ceil(own.length / 700);
+        if (st.seed && !shaped && !q.spots) for (const py of new Set(own.map((p) => p[1]))) this._poly([[x + q.x + 3, y + py, z], [x + q.x + q.w - 3, y + py, z]], null, 0, "#5a3b22", Math.max(2, 3 * s), 0.4);
+        own.forEach(([px, py], m) => {
+          if (m % thin) return;
+          if (st.seed) { c.fillStyle = "#f3e2b8"; c.beginPath(); c.arc(this._X(x + px), this._Y(y + py, z), Math.max(1, s * 0.9), 0, 7); c.fill(); } else list.push([q, st, m, x + px, y + py]);
+        });
+        continue;
+      }
       const n = rows(q); let nx = n.nx, ny = n.ny; while (nx * ny > 700) { nx = Math.ceil(nx / 2); ny = Math.ceil(ny / (ny > 6 ? 2 : 1)); } // very full patches are drawn a little thinner
       const dx = q.w / nx, dy = q.h / ny;
       for (let j = 0; j < ny; j++) {
-        const py = y + q.y + dy * (j + 0.5); if (st.seed) this._poly([[x + q.x + 3, py, z], [x + q.x + q.w - 3, py, z]], null, 0, "#5a3b22", Math.max(2, 3 * s), 0.4);
+        const py = y + q.y + dy * (j + 0.5); if (st.seed && !shaped) this._poly([[x + q.x + 3, py, z], [x + q.x + q.w - 3, py, z]], null, 0, "#5a3b22", Math.max(2, 3 * s), 0.4);
         for (let i = 0; i < nx; i++) {
+          if (shaped && !soil(q.x + dx * (i + 0.5), q.y + dy * (j + 0.5))) continue;
           const m = i + j * nx, px = x + q.x + dx * (i + 0.5) + Math.sin(m * 12.9 + q.x) * q.sp * 0.05;
           if (st.seed) { c.fillStyle = "#f3e2b8"; c.beginPath(); c.arc(this._X(px), this._Y(py, z), Math.max(1, s * 0.9), 0, 7); c.fill(); } else list.push([q, st, m, px, py + Math.sin(m * 7.7) * q.sp * 0.04]);
         }
@@ -607,6 +747,95 @@ export class MoestuinGardenView extends HTMLElement {
     for (const [q, st, m, px, py] of list) { const p = this._sprite(q, st, m); c.globalAlpha = focus && focus !== q ? 0.8 : 1; c.drawImage(p.o, this._X(px) - (p.w / 2) * s, this._Y(py, z) - p.base * s * v, p.w * s, p.h * s * v); }
     c.globalAlpha = 1; if (glass) this._glass(b, 1);
   }
+
+  // A ring around every plant that stands on its own.
+  _rings(b, q, z, col, a, dashed) {
+    const c = this._c, R = Math.max(6, q.sp * 0.42) * this._cam.s;
+    q.spots.forEach(([x, y], i) => {
+      const on = q.id === this._plant && i === this._spot;
+      c.setLineDash(dashed ? [4, 5] : []); c.beginPath(); c.ellipse(this._X(b.x + x), this._Y(b.y + y, z), R, R * this._ky, 0, 0, 7);
+      c.globalAlpha = a; c.fillStyle = col; c.fill(); c.globalAlpha = 0.95; c.strokeStyle = on && !this._drag?.bad ? "#ffc93c" : col; c.lineWidth = on ? 4 : dashed ? 1.6 : 2.5; c.stroke();
+    });
+    c.setLineDash([]); c.globalAlpha = 1;
+  }
+
+  _path(points, z) { const c = this._c; points.forEach((p, i) => c[i ? "lineTo" : "moveTo"](this._X(p[0]), this._Y(p[1], z))); c.closePath(); }
+
+  // The outline and the holes of a bed, in cm in the garden.
+  _lines(b) { const lay = (points) => points.map(([x, y]) => [x + b.x, y + b.y]); return { around: lay(corners(b)), holes: cutoutsOf(b).map((o) => lay(holeCorners(o))) }; }
+
+  // Paint only where there is soil. Each hole is a clip of its own, so holes may overlap.
+  _clipSoil(b, z, { around, holes } = this._lines(b)) {
+    const c = this._c; c.beginPath(); this._path(around, z); c.clip();
+    for (const hole of holes) { c.beginPath(); c.rect(-10, -10, this._W + 20, this._H + 20); this._path(hole, z); c.clip("evenodd"); }
+  }
+
+  // A bed that is not a plain rectangle: the ground in the holes, the sides you can see, and the soil on top.
+  _shapedBed(b, z, ink, edge, bold) {
+    const c = this._c, s = this._cam.s, ky = this._ky, deep = z / BOX, lines = this._lines(b), { around, holes } = lines, T = Math.min(EDGE, b.width / 8, b.length / 8);
+    const shift = (points, d) => points.map((p) => [p[0] + d, p[1] + d]);
+    this._poly(shift(around, 4 + 3 * deep), "#3a3a20", 0.2);
+    c.save(); c.beginPath(); this._path(around, 0); c.clip(); // a hole may stick out of the bed
+    for (const hole of holes) { this._poly(hole, "#ddcfab", 1); this._poly(hole, null, 0, "#8d7a55", ink, 0.5); }
+    c.restore();
+    if (this._tilt > 0.02) {
+      const walls = [], soil = soilTest(b), step = Math.max(0.5, Math.max(b.width, b.length) / 150);
+      const wall = (points) => points.forEach((p, i) => {
+        const q = points[(i + 1) % points.length], long = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (Math.abs(q[0] - p[0]) < 0.01) return;
+        // Soil just behind this side and none before it: you look against the plank. Holes may open a part of it.
+        const n = Math.max(1, Math.min(60, Math.ceil(long / 6))), at = (k) => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n];
+        let from = null;
+        for (let k = 0; k <= n; k++) {
+          const [mx, my] = at(k + 0.5), seen = k < n && soil(mx - b.x, my - b.y - step) && !soil(mx - b.x, my - b.y + step);
+          if (seen && from === null) from = k;
+          if (!seen && from !== null) { walls.push([at(from), at(k)]); from = null; }
+        }
+      });
+      wall(around); holes.forEach(wall);
+      walls.sort((p, q) => p[0][1] + p[1][1] - q[0][1] - q[1][1]);
+      for (const [p, q] of walls) {
+        const face = (top, low) => [[...p, top], [...q, top], [...q, low], [...p, low]];
+        this._poly(face(z, 0), "#b98c5c", 1, "#b98c5c", 1); this._poly(face(z / 2, 0), "#8d6238", 0.22);
+        for (let gz = BOX; gz < z - 5; gz += BOX) this._poly([[...p, gz], [...q, gz]], null, 0, INK, ink * 0.8, 0.6);
+        this._poly([[...p, 0], [...q, 0]], null, 0, edge, bold, 0.8);
+      }
+    }
+    c.save(); this._clipSoil(b, z, lines);
+    const x = this._X(b.x), y = this._Y(b.y, z), w = b.width * s, h = b.length * s * ky;
+    c.drawImage(this._soil(b.width, b.length), x, y, w, h);
+    // The plank: a line along the edge, of which the clip only leaves the inner half.
+    c.lineJoin = "miter";
+    for (const [width, col, a] of [[T + 0.8 / s, INK, 0.55], [T, "#cfa671", 1]]) {
+      c.save(); c.translate(x, y); c.scale(s, s * ky); c.beginPath();
+      for (const points of [around, ...holes]) { points.forEach((p, i) => c[i ? "lineTo" : "moveTo"](p[0] - b.x, p[1] - b.y)); c.closePath(); }
+      c.lineWidth = 2 * width; c.strokeStyle = col; c.globalAlpha = a; c.stroke(); c.restore();
+    }
+    for (const points of [around, ...holes]) this._poly(points.map((p) => [...p, z]), null, 0, edge, bold * 2, 0.85);
+    c.restore();
+  }
+
+  // The dots and lines to change the shape with.
+  _shapeTools(b) {
+    const c = this._c, z = rim(b), bad = this._drag?.bad, dot = (x, y, r, fill, line = "#2b2300") => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = fill; c.fill(); c.strokeStyle = line; c.lineWidth = 1.5; c.stroke(); };
+    if (this._pen) {
+      if (this._pen.length > 1) { c.beginPath(); this._pen.forEach((p, i) => c[i ? "lineTo" : "moveTo"](this._X(p[0]), this._Y(p[1], z))); c.lineJoin = c.lineCap = "round"; c.strokeStyle = "#2b2300"; c.lineWidth = 7; c.stroke(); c.strokeStyle = "#ffc93c"; c.lineWidth = 4; c.stroke(); }
+      return;
+    }
+    cutoutsOf(b).forEach((o, i) => {
+      const on = i === this._hole; if (!on) c.setLineDash([6, 5]);
+      this._poly(holeCorners(o).map(([x, y]) => [x + b.x, y + b.y, z]), on ? "#fff3c4" : null, 0.3, on && bad ? "#c22f17" : on ? "#ffc93c" : "#fffdf4", on ? 3 : 2, 1); c.setLineDash([]);
+      if (on) dot(this._X(b.x + o.x + o.width), this._Y(b.y + o.y + o.length, z), 9, "#ffc93c");
+    });
+    const points = this._corners(); if (!points.length) return;
+    this._poly(points.map((p) => [...p, z]), null, 0, bad ? "#c22f17" : "#ffc93c", 2.5, 1);
+    if (points.length < MOST_CORNERS) for (const [x, y] of this._middles(points)) dot(this._X(x), this._Y(y, z), 6, "#ffffff");
+    points.forEach(([x, y], i) => dot(this._X(x), this._Y(y, z), i === this._corner ? 11 : 9, i === this._corner ? "#e08a00" : "#ffc93c"));
+  }
+
+  // Corners that can be dragged, in cm in the garden. A round bed has none, a rectangle has four.
+  _corners() { const b = this._open(); return b && canShape(b) && b.outline !== "round" ? corners(b).map(([x, y]) => [x + b.x, y + b.y]) : []; }
+  _middles(points) { return points.map((p, i) => { const q = points[(i + 1) % points.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }); }
 
   // Panes of a greenhouse, or the low lid of a cold frame.
   _glass(b, front) {
@@ -653,13 +882,14 @@ export class MoestuinGardenView extends HTMLElement {
       }
       return;
     }
+    if (this._shaping) return this._shapeTools(b);
     const pot = b.location === "pot";
     const absent = this._absent(b);
     for (const q of b.patches) {
-      const away = absent.includes(q); if (!away && !this._state(q)) continue; if (away && pot) continue; const wide = pot ? 400 : q.w * s, n = rows(q).n, sel = q.id === this._plant; const cold = q.plant.start && q.plant.tip?.cold ? "❄️ " : ""; let t = `${cold}${q.plant.name} · ${away ? this._doing(q) : n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
+      const away = absent.includes(q); if (!away && !this._state(q)) continue; if (away && pot) continue; const wide = pot ? 400 : q.w * s, n = number(q), sel = q.id === this._plant; const cold = q.plant.start && q.plant.tip?.cold ? "❄️ " : ""; let t = `${cold}${q.plant.name} · ${away ? this._doing(q) : n}`; c.font = `700 14px ${getComputedStyle(this).fontFamily}`;
       if (c.measureText(t).width + 20 > wide) t = cold + q.plant.name; while (t.length > 3 && c.measureText(t).width + 18 > wide) t = `${t.replace(/…$/, "").slice(0, -1)}…`;
       this._tag(t, this._X(b.x + q.x + q.w / 2), this._Y(b.y + q.y + q.h, rim(b)) - 15, sel ? { bg: "#14432f", fg: "#ffffff" } : away ? { bg: "#efe6cd", fg: "#5d5540" } : {});
-      if (sel && !pot) { c.fillStyle = "#ffc93c"; c.strokeStyle = "#2b2300"; c.lineWidth = 1.5; c.beginPath(); c.arc(this._X(b.x + q.x + q.w), this._Y(b.y + q.y + q.h, rim(b)), 9, 0, 7); c.fill(); c.stroke(); }
+      if (sel && !pot && !q.spots) { c.fillStyle = "#ffc93c"; c.strokeStyle = "#2b2300"; c.lineWidth = 1.5; c.beginPath(); c.arc(this._X(b.x + q.x + q.w), this._Y(b.y + q.y + q.h, rim(b)), 9, 0, 7); c.fill(); c.stroke(); }
     }
   }
 
@@ -701,16 +931,16 @@ export class MoestuinGardenView extends HTMLElement {
     $("#play").onclick = () => (this._timer ? this._stop() : this._play());
     $("#when").oninput = (e) => { this._stop(); this._setDay(this._from + Number(e.target.value)); };
     // Only hold back scrolling when a touch starts on something that can be dragged.
-    cv.addEventListener("touchstart", (e) => { const p = this._cam && this._pick(...spot(e.touches[0])); if (p && (this._moving || (p.patch && p.patch === this._plant))) e.preventDefault(); }, { passive: false });
-    cv.addEventListener("pointerdown", (e) => { if (!this._cam) return; const [sx, sy] = spot(e), p = this._pick(sx, sy); this._drag = { ...p, none: !p, sx, sy, from: this._back(sx, sy, BOX) }; if (p) try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ } });
+    cv.addEventListener("touchstart", (e) => { const p = this._cam && this._pick(...spot(e.touches[0])); if (this._pen || (p && !this._data.look && (this._shaping || this._moving || (p.patch && p.patch === this._plant)))) e.preventDefault(); }, { passive: false });
+    cv.addEventListener("pointerdown", (e) => { if (!this._cam) return; const [sx, sy] = spot(e); if (this._pen) return this._startPen(e, sx, sy); const p = this._pick(sx, sy); this._drag = { ...p, none: !p, sx, sy, from: this._back(sx, sy, BOX) }; if (p) try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ } });
     cv.addEventListener("pointermove", (e) => this._dragging(e, ...spot(e)));
     cv.addEventListener("pointerup", () => this._drop(false));
     cv.addEventListener("pointercancel", () => this._drop(true));
-    this.addEventListener("keydown", (e) => { if (e.key === "Escape" && this._bed) { e.stopPropagation(); if (this._plant) this._select(null); else this._go(null); } });
+    this.addEventListener("keydown", (e) => { if (e.key === "Escape" && this._bed) { e.stopPropagation(); if (this._pen) { this._pen = null; this._ui(); } else if (this._shaping) { this._calm(); this._ui(); } else if (this._plant) this._select(null); else this._go(null); } });
   }
 
-  _go(id) { this._bed = id; this._plant = null; this._msg = ""; this._moving = false; this._ui(); this._fire("garden-bed", { id }); }
-  _select(id) { this._plant = id; this._msg = ""; this._ui(); }
+  _go(id) { this._bed = id; this._plant = null; this._msg = ""; this._moving = false; this._calm(); this._ui(); this._fire("garden-bed", { id }); }
+  _select(id, spot = null) { this._plant = id; this._spot = spot; this._msg = ""; this._ui(); }
   _setDay(day) { this._day = clamp(day, this._from, this._to); if (this._open()?.location === "pot" && this._patch() && !this._state(this._patch())) this._plant = null; this._ui(); this._fire("garden-time", { date: isoOf(this._day) }); }
   _stop() { clearInterval(this._timer); this._timer = 0; this._playing(); }
   _playing() { const text = this._timer ? this._t.stop : this._t.play, b = this._el("#play"); b.title = text; b.setAttribute("aria-label", text); b.querySelector("path").setAttribute("d", this._timer ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 3l15 9-15 9z"); }
@@ -718,47 +948,107 @@ export class MoestuinGardenView extends HTMLElement {
 
   _pick(sx, sy) {
     const b = this._open(), [x, y] = this._back(sx, sy, rim(b));
+    if (b && this._shaping) return this._pickShape(b, sx, sy, x - b.x, y - b.y);
     if (b) {
-      const q = this._patch(); if (q && b.location !== "pot" && Math.hypot(this._X(b.x + q.x + q.w) - sx, this._Y(b.y + q.y + q.h, rim(b)) - sy) < 24) return { patch: q.id, size: true };
-      const spots = b.location === "pot" ? [] : this._absent(b), inside = b.patches.filter((o) => (this._state(o) || spots.includes(o)) && x >= b.x + o.x && x <= b.x + o.x + o.w && y >= b.y + o.y && y <= b.y + o.y + o.h); return inside.length ? { patch: (inside.find((o) => o === q) || inside[0]).id } : null;
+      const q = this._patch(), one = b.location === "pot" ? null : this._pickSpot(b, sx, sy);
+      if (one && (one.patch === this._plant || !q || q.spots)) return one;
+      if (q && !q.spots && b.location !== "pot" && Math.hypot(this._X(b.x + q.x + q.w) - sx, this._Y(b.y + q.y + q.h, rim(b)) - sy) < 24) return { patch: q.id, size: true };
+      const spots = b.location === "pot" ? [] : this._absent(b), inside = b.patches.filter((o) => (!o.spots || b.location === "pot") && (this._state(o) || spots.includes(o)) && x >= b.x + o.x && x <= b.x + o.x + o.w && y >= b.y + o.y && y <= b.y + o.y + o.h); return one && !inside.includes(q) ? one : inside.length ? { patch: (inside.find((o) => o === q) || inside[0]).id } : null;
     }
-    const near = 10 / this._cam.s, e = [...this._beds].reverse().find((o) => x >= o.x - near && x <= o.x + o.width + near && y >= o.y - near - this._view * 25 && y <= o.y + o.length + near + 14); return e ? { bed: e.id } : null;
+    const near = 10 / this._cam.s, all = [...this._beds].reverse();
+    // A bed may stand in the bend of another: first the one whose soil is under the finger.
+    const e = all.find((o) => isShaped(o) && soilTest(o)(x - o.x, y - o.y)) || all.find((o) => x >= o.x - near && x <= o.x + o.width + near && y >= o.y - near - this._view * 25 && y <= o.y + o.length + near + 14); return e ? { bed: e.id } : null;
   }
+
+  // The plant on its own spot that is under the finger; one of the chosen patch goes first.
+  _pickSpot(b, sx, sy) {
+    let best = null;
+    for (const q of b.patches) {
+      if (!q.spots || (!this._state(q) && !this._absent(b).includes(q))) continue;
+      q.spots.forEach(([x, y], spot) => {
+        const far = Math.hypot(this._X(b.x + x) - sx, this._Y(b.y + y, rim(b)) - sy) / Math.max(16, q.sp * 0.42 * this._cam.s) - (q.id === this._plant ? 0.3 : 0);
+        if (far < 1 && (!best || far < best.far)) best = { patch: q.id, spot, far };
+      });
+    }
+    return best && { patch: best.patch, spot: best.spot };
+  }
+
+  _was(q) { return { x: q.x, y: q.y, w: q.w, h: q.h, spots: q.spots && q.spots.map((p) => [...p]) }; }
 
   _dragging(e, sx, sy) {
     const d = this._drag; if (!this._cam) return;
-    if (!d) { if (e.pointerType === "mouse") { const p = this._pick(sx, sy); this._cv.style.cursor = !p ? "default" : p.size ? "nwse-resize" : this._moving || p.patch === this._plant ? "grab" : "pointer"; } return; }
-    if (d.none || (!d.on && Math.hypot(sx - d.sx, sy - d.sy) < 6)) return;
+    if (d?.pen) { const [x, y] = this._back(sx, sy, rim(this._open())), last = this._pen.at(-1); if (Math.hypot(x - last[0], y - last[1]) * this._cam.s > 3) { this._pen.push([clamp(x, 0, this._size.width), clamp(y, 0, this._size.length)]); this._kick(); } return; }
+    if (!d) { if (e.pointerType === "mouse") { const p = this._pick(sx, sy); this._cv.style.cursor = this._pen ? "crosshair" : !p ? "default" : p.size ? "nwse-resize" : this._shaping ? "grab" : this._moving || p.patch === this._plant ? "grab" : "pointer"; } return; }
+    if (d.none || this._data.look || (!d.on && Math.hypot(sx - d.sx, sy - d.sy) < 6)) return;
+    if (d.shape) return this._dragShape(d, sx, sy);
     if (d.patch ? d.patch !== this._plant && e.pointerType !== "mouse" : !this._moving) return;
     const [x, y] = this._back(sx, sy, BOX), dx = Math.round((x - d.from[0]) / 5) * 5, dy = Math.round((y - d.from[1]) / 5) * 5;
     if (d.patch) {
       const b = this._open(), q = b.patches.find((o) => o.id === d.patch); if (b.location === "pot") return;
-      if (!d.on) { d.on = true; d.old = { x: q.x, y: q.y, w: q.w, h: q.h }; this._plant = q.id; }
+      if (!d.on) { d.on = true; d.old = this._was(q); this._plant = q.id; this._spot = d.spot ?? null; }
       const o = d.old, room = inner(b);
+      if (d.spot !== undefined) {
+        const [px, py] = o.spots[d.spot], at = [clamp(px + dx, room.x, room.x + room.w), clamp(py + dy, room.y, room.y + room.h)];
+        q.spots[d.spot] = at; around(b, q); d.bad = !this._free(b, q, d.spot);
+        return this._ui();
+      }
       if (d.size) { q.w = clamp(o.w + dx, Math.min(q.sp, o.w, room.w), room.x + room.w - o.x); q.h = clamp(o.h + dy, Math.min(q.row, o.h, room.h), room.y + room.h - o.y); }
       else { q.x = clamp(o.x + dx, room.x, room.x + room.w - q.w); q.y = clamp(o.y + dy, room.y, room.y + room.h - q.h); }
-      d.bad = this._clash(b, q);
+      d.gone = !rows(q).n; d.bad = d.gone || this._clash(b, q);
     } else {
       const b = this._beds.find((o) => o.id === d.bed); if (!d.on) { d.on = true; d.old = { x: b.x, y: b.y }; }
       b.x = clamp(d.old.x + dx, 0, Math.max(0, this._size.width - b.width)); b.y = clamp(d.old.y + dy, 0, Math.max(0, this._size.length - b.length));
-      const as = (p) => ({ x: p.x, y: p.y, w: p.width, h: p.length }); d.bad = this._beds.some((o) => o !== b && touching(as(o), as(b)));
+      d.bad = this._beds.some((o) => o !== b && bedsTouch(o, b));
     }
     this._ui();
   }
 
-  _clash(b, q) { return b.patches.some((o) => o !== q && !o.full && crossing(o, q) && touching({ ...o, x: o.x + 0.5, y: o.y + 0.5, w: o.w - 1, h: o.h - 1 }, q)); }
+  // Can this plant stand here? Close together is up to the gardener, on top of each other is not.
+  _free(b, q, spot) {
+    const [x, y] = q.spots[spot];
+    if (isShaped(b) && !soilTest(b, EDGE)(x, y)) return false;
+    const on = (sp) => ([px, py]) => Math.hypot(px - x, py - y) < Math.min(sp, q.sp) * 0.3;
+    return !q.spots.some((p, i) => i !== spot && on(q.sp)(p)) && !b.patches.some((o) => o !== q && !o.full && crossing(o, q) && everyPlant(o).some(on(o.sp)));
+  }
+
+  _clash(b, q) { return b.patches.some((o) => o !== q && !o.full && !o.spots && !q.spots && crossing(o, q) && touching({ ...o, x: o.x + 0.5, y: o.y + 0.5, w: o.w - 1, h: o.h - 1 }, q)); }
 
   _drop(cancelled) {
     const d = this._drag; this._drag = null; if (!d) return;
+    if (d.pen) return this._endPen(cancelled);
+    if (d.shape || this._shaping) return this._dropShape(d, cancelled);
     if (d.on) {
       const b = d.patch ? this._open() : this._beds.find((o) => o.id === d.bed), q = d.patch && b?.patches.find((o) => o.id === d.patch), thing = q || b;
-      if (thing && (d.bad || cancelled)) { Object.assign(thing, d.old); this._msg = cancelled ? "" : this._t.taken; }
+      if (thing && (d.bad || cancelled)) { Object.assign(thing, d.old); this._msg = cancelled ? "" : d.spot !== undefined ? this._t.close_by : d.gone ? this._t.beside : this._t.taken; }
       else if (q) this._place(b, q, d.old);
       else if (b) { this._hist.push({ bed: b.id, x: d.old.x, y: d.old.y }); this._fire("garden-move", { id: b.id, x: Math.round(b.x), y: Math.round(b.y) }); }
       return this._ui();
     }
     if (cancelled) return;
-    if (d.patch) this._select(d.patch); else if (d.bed && !this._moving) this._go(d.bed); else if (this._bed) this._select(null);
+    if (d.patch) this._select(d.patch, d.spot); else if (d.bed && !this._moving) this._go(d.bed); else if (this._bed) this._select(null);
+  }
+
+  // Every plant on a spot of its own, or back in rows.
+  _loosen(b, q) {
+    const old = this._was(q), wanted = q.many || (q.full ? 1 : number(q)), spots = q.full ? [] : everyPlant(q).map((p) => p.map(Math.round));
+    // What does not fit in the rows gets the roomiest spots, also between other plants.
+    if (spots.length < wanted) { q.spots = spots; spots.push(...roomiest(b, q, wanted - spots.length)); q.spots = null; }
+    if (spots.length < wanted) { this._msg = this._t.noroom; return this._ui(); }
+    q.spots = spots; q.many = spots.length; around(b, q); this._spot = null; this._place(b, q, old); this._ui();
+  }
+  _align(b, q) {
+    const old = this._was(q), area = q.area; q.spots = null; this._spot = null;
+    if (rows(q).n < q.many || this._clash(b, q)) { q.area = null; layout(b, b.patches); }
+    if (q.full) { Object.assign(q, old, { area, full: false }); this._msg = this._t.noroom; } else this._place(b, q, old);
+    this._ui();
+  }
+  _addSpot(b, q) {
+    const more = roomiest(b, q, 1), old = this._was(q);
+    if (!more.length) this._msg = this._t.noroom; else { q.spots.push(...more); q.many = q.spots.length; this._spot = q.many - 1; around(b, q); this._place(b, q, old); }
+    this._ui();
+  }
+  _dropSpot(b, q) {
+    const old = this._was(q); q.spots.splice(this._spot ?? q.spots.length - 1, 1); q.many = q.spots.length; this._spot = null; around(b, q); this._place(b, q, old); this._ui();
   }
 
   // Save the spot of a patch. The other plants without a spot are fixed too, so they stay where they are drawn.
@@ -771,24 +1061,186 @@ export class MoestuinGardenView extends HTMLElement {
     const plants = patches.map((q) => {
       q.area = { x: Math.round(q.x), y: Math.round(q.y), width: Math.max(1, Math.round(q.w)), length: Math.max(1, Math.round(q.h)) };
       q.full = false;
-      return { plant: q.id, area: q.area };
+      const spots = q.spots && q.spots.map((p) => p.map(Math.round));
+      return { plant: q.id, area: q.area, spots, ...(spots && { count: spots.length }) };
     });
     this._fire("garden-area", { bed: b.id, plants });
   }
 
+  // ---------- the shape of a bed ----------
+
+  _calm() { this._shaping = false; this._hole = this._corner = this._pen = null; }
+
+  _pickShape(b, sx, sy, x, y) {
+    const z = rim(b), far = (p) => Math.hypot(this._X(p[0]) - sx, this._Y(p[1], z) - sy), nearest = (points, most) => { let best = null, off = most; points.forEach((p, i) => { const d = far(p); if (d < off) { off = d; best = i; } }); return best; };
+    const holes = cutoutsOf(b), own = holes[this._hole], points = this._corners();
+    if (own && far([b.x + own.x + own.width, b.y + own.y + own.length]) < 22) return { shape: "hole", hole: this._hole, size: true };
+    const corner = nearest(points, 22); if (corner !== null) return { shape: "corner", corner };
+    const add = points.length < MOST_CORNERS ? nearest(this._middles(points), 16) : null; if (add !== null) return { shape: "corner", corner: add + 1, add: true };
+    const at = (o) => x >= o.x && x <= o.x + o.width && y >= o.y && y <= o.y + o.length, hole = own && at(own) ? this._hole : holes.findLastIndex(at);
+    return hole >= 0 ? { shape: "hole", hole } : null;
+  }
+
+  _snap(b) { return { x: b.x, y: b.y, width: b.width, length: b.length, outline: b.outline ?? null, cutouts: (b.cutouts || []).map((c) => ({ ...c })), areas: new Map(b.patches.map((q) => [q.id, q.area && { ...q.area }])), spots: new Map(b.patches.map((q) => [q.id, q.spots])) }; }
+  _putBack(b, old) {
+    const { areas, spots, ...fields } = old; Object.assign(b, fields, { cutouts: old.cutouts.map((c) => ({ ...c })) });
+    for (const q of b.patches) if (areas.has(q.id)) { const area = areas.get(q.id); q.area = area && { ...area }; q.spots = spots.get(q.id) || null; }
+    layout(b, b.patches);
+  }
+
+  // Give the bed other corners. Its box follows, and plants and holes keep their place in the garden.
+  _setCorners(b, old, points) {
+    const next = fitted(points), dx = old.x - next.x, dy = old.y - next.y;
+    Object.assign(b, next, { cutouts: old.cutouts.map((c) => ({ ...c, x: Math.max(0, c.x + dx), y: Math.max(0, c.y + dy) })) });
+    for (const q of b.patches) { const area = old.areas.get(q.id); q.area = area && { ...area, x: Math.max(0, area.x + dx), y: Math.max(0, area.y + dy) }; q.spots = old.spots.get(q.id)?.map(([x, y]) => [Math.max(0, x + dx), Math.max(0, y + dy)]) || null; }
+    layout(b, b.patches);
+  }
+
+  // Can the bed be like this?
+  _fits(b) {
+    const points = corners(b);
+    return b.width >= 20 && b.length >= 20 && surface(points) >= LEAST && !tangled(points) && soilShare(b) * b.width * b.length >= LEAST && !this._beds.some((o) => o !== b && bedsTouch(o, b));
+  }
+
+  // Keep the new shape, or put the old one back.
+  _reshape(b, old, change) {
+    change?.();
+    if (change) layout(b, b.patches);
+    if (!this._fits(b)) { this._putBack(b, old); this._msg = this._t.noshape; return false; }
+    this._msg = ""; this._hist.push({ shape: b.id, old }); this._sendShape(b, old);
+    return true;
+  }
+
+  _sendShape(b, old) {
+    const moved = b.x !== old.x || b.y !== old.y;
+    this._fire("garden-shape", {
+      id: b.id, bed: { x: b.x, y: b.y, width: b.width, length: b.length, outline: b.outline ?? null, cutouts: (b.cutouts || []).map((c) => ({ ...c })) },
+      plants: moved ? b.patches.filter((q) => q.area).map((q) => ({ plant: q.id, area: q.area, spots: q.spots && q.spots.map((p) => p.map(Math.round)) })) : [],
+    });
+  }
+
+  _dragShape(d, sx, sy) {
+    const b = this._open(), [x, y] = this._back(sx, sy, BOX), dx = Math.round((x - d.from[0]) / 5) * 5, dy = Math.round((y - d.from[1]) / 5) * 5;
+    if (!d.on) { d.still = this._target(); d.on = true; d.old = this._snap(b); d.points = this._corners(); d.first = cutoutsOf(b)[d.hole]; }
+    if (d.shape === "corner") {
+      const points = d.add ? d.points.toSpliced(d.corner, 0, this._middles(d.points)[d.corner - 1]) : [...d.points], [px, py] = points[d.corner];
+      points[d.corner] = [clamp(Math.round(px + dx), 0, this._size.width), clamp(Math.round(py + dy), 0, this._size.length)];
+      this._hole = null; this._corner = d.corner; this._setCorners(b, d.old, points);
+    } else {
+      this._corner = null; this._hole = d.hole; const o = d.first, c = { ...o };
+      if (d.size) { c.width = clamp(o.width + dx, 10, b.width - o.x); c.length = clamp(o.length + dy, 10, b.length - o.y); }
+      else { c.x = clamp(o.x + dx, 0, b.width - o.width); c.y = clamp(o.y + dy, 0, b.length - o.length); }
+      b.cutouts = d.old.cutouts.map((e, i) => (i === d.hole ? this._whole(c) : e)); layout(b, b.patches);
+    }
+    d.bad = !this._fits(b);
+    this._ui();
+  }
+
+  _whole(c) { return { x: Math.round(c.x), y: Math.round(c.y), width: Math.max(1, Math.round(c.width)), length: Math.max(1, Math.round(c.length)), round: Boolean(c.round) }; }
+
+  _dropShape(d, cancelled) {
+    const b = this._open();
+    if (b && d.on && cancelled) { this._putBack(b, d.old); this._corner = null; }
+    else if (b && d.on) { if (!this._reshape(b, d.old)) this._corner = null; }
+    else if (b && !cancelled) {
+      this._hole = this._corner = null; this._msg = "";
+      if (d.shape === "hole") this._hole = d.hole;
+      else if (d.shape) {
+        this._corner = d.corner;
+        if (d.add) { const points = this._corners(), old = this._snap(b); this._reshape(b, old, () => this._setCorners(b, old, points.toSpliced(d.corner, 0, this._middles(points)[d.corner - 1]))); }
+      }
+    }
+    this._ui();
+  }
+
+  _startPen(e, sx, sy) {
+    this._pen = [this._back(sx, sy, rim(this._open()))]; this._msg = ""; this._drag = { pen: true, still: this._target() };
+    try { this._cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+  }
+
+  _endPen(cancelled) {
+    const b = this._open(), points = cancelled || !b ? null : tidied(this._pen);
+    this._pen = points ? null : [];
+    if (points) { const old = this._snap(b); this._corner = null; this._reshape(b, old, () => this._setCorners(b, old, points)); } else if (!cancelled) this._msg = this._t.nopen;
+    this._ui();
+  }
+
+  // One of the buttons with a shape.
+  _form(kind) {
+    const b = this._open(), old = this._snap(b); this._pen = null; this._corner = null; this._msg = "";
+    if (kind === "free") this._pen = [];
+    else this._reshape(b, old, () => { b.outline = kind === "box" ? null : kind === "round" ? "round" : kind === "turn" ? turned(b.outline) : PRESETS[kind].map((p) => [...p]); });
+    this._ui();
+  }
+
+  _addHole(kind) {
+    const b = this._open(), old = this._snap(b), size = Math.min(60, b.width / 3, b.length / 3), wide = b.width >= b.length, path = Math.min(40, Math.max(b.width, b.length) / 4);
+    // A path runs across the bed; the others start in the middle.
+    const c = kind !== "path" ? { x: (b.width - size) / 2, y: (b.length - size) / 2, width: size, length: size, round: kind === "roundhole" }
+      : wide ? { x: (b.width - path) / 2, y: 0, width: path, length: b.length } : { x: 0, y: (b.length - path) / 2, width: b.width, length: path };
+    this._pen = this._corner = null;
+    if (this._reshape(b, old, () => { b.cutouts = [...old.cutouts, this._whole(c)]; })) this._hole = b.cutouts.length - 1;
+    this._ui();
+  }
+
+  // Change the chosen hole: other size, a quarter turn, or gone.
+  _changeHole(work) {
+    const b = this._open(), old = this._snap(b), at = this._hole, c = cutoutsOf(b)[at], next = work && { ...c, ...work(c, b) };
+    if (next) { next.width = clamp(next.width, 10, b.width); next.length = clamp(next.length, 10, b.length); next.x = clamp(next.x, 0, b.width - next.width); next.y = clamp(next.y, 0, b.length - next.length); }
+    this._reshape(b, old, () => { b.cutouts = next ? old.cutouts.map((o, i) => (i === at ? this._whole(next) : o)) : old.cutouts.filter((_, i) => i !== at); });
+    if (!next) this._hole = null;
+    this._ui();
+  }
+
+  _dropCorner() {
+    const b = this._open(), old = this._snap(b), points = this._corners().filter((_, i) => i !== this._corner); this._corner = null;
+    this._reshape(b, old, () => this._setCorners(b, old, points)); this._ui();
+  }
+
+  // Which button belongs to the shape that the bed has now.
+  _kind(b) {
+    if (!b.outline) return "box"; if (b.outline === "round") return "round";
+    const same = (points) => points.length === b.outline.length && points.every((p) => b.outline.some((o) => Math.abs(o[0] - p[0]) < 3 && Math.abs(o[1] - p[1]) < 3));
+    return Object.keys(PRESETS).find((k) => { let points = PRESETS[k]; for (let i = 0; i < 4; i++) { if (same(points)) return true; points = turned(points); } return false; }) || "free";
+  }
+
+  _shapeInfo(b, msg) {
+    const t = this._t, kids = [], button = (text, work, props = {}) => el("button", { onclick: work, ...props }, text), group = (name, ...list) => el("div", { class: "chips", role: "group", "aria-label": name }, el("b", {}, name), ...list);
+    if (this._pen) return [el("p", {}, t.pen), msg, el("div", { class: "chips" }, button(t.stop_pen, () => { this._pen = null; this._msg = ""; this._ui(); }))];
+    const hole = this._hole === null ? null : cutoutsOf(b)[this._hole], kind = this._kind(b);
+    kids.push(msg);
+    if (hole) {
+      const step = (dw, dl) => () => this._changeHole((c) => ({ width: c.width + dw, length: c.length + dl })), move = (dx, dy) => () => this._changeHole((c) => ({ x: c.x + dx, y: c.y + dy }));
+      const turn = () => this._changeHole((c, o) => ({ width: c.length >= o.length ? o.width : c.length, length: c.width >= o.width ? o.length : c.width, x: c.x + (c.width - c.length) / 2, y: c.y + (c.length - c.width) / 2 }));
+      kids.push(group(`${t.picked}: ${hole.width} × ${hole.length} cm`, button(t.wider, step(10, 0)), button(t.narrower, step(-10, 0), { disabled: hole.width <= 10 }), button(t.longer, step(0, 10)), button(t.shorter, step(0, -10), { disabled: hole.length <= 10 }),
+        ...[["←", -10, 0], ["→", 10, 0], ["↑", 0, -10], ["↓", 0, 10]].map(([sign, x, y]) => button(sign, move(x, y))), button(t.turn, turn), button(t.gone, () => this._changeHole(null)), button(t.done, () => { this._hole = null; this._msg = ""; this._ui(); })));
+      return kids;
+    }
+    if (canShape(b)) {
+      const forms = ["box", "round", "triangle", "corner", "l", "u", "free"].map((k) => { const e = button("", () => this._form(k), { "aria-pressed": String(k === kind), class: "form" }); e.innerHTML = `<svg viewBox="-2 -2 28 28" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="${ICONS[k]}"/></svg>`; e.append(t[k]); return e; });
+      kids.push(group(t.form, ...forms));
+      if (Array.isArray(b.outline)) kids.push(el("div", { class: "chips" }, button(t.turn, () => this._form("turn")), this._corner !== null && this._corners().length > 3 ? button(t.less, () => this._dropCorner()) : null));
+    }
+    const full = (b.cutouts?.length || 0) >= MOST_CUTOUTS;
+    kids.push(group(t.holes, ...["path", "hole", "roundhole"].map((k) => button(`+ ${t[k]}`, () => this._addHole(k), { disabled: full }))));
+    kids.push(el("p", { class: "soft" }, this._corners().length ? `${t.corners} ${t.cuts}` : t.cuts), el("div", { class: "chips" }, button(t.done, () => { this._calm(); this._msg = ""; this._ui(); })));
+    return kids;
+  }
+
   _undo() {
     const h = this._hist.pop(); if (!h) return; this._msg = "";
+    if (h.shape) { const b = this._beds.find((o) => o.id === h.shape); if (b) { const now = this._snap(b); this._hole = this._corner = null; this._putBack(b, h.old); this._sendShape(b, now); } return this._ui(); }
     if (h.bed) { const b = this._beds.find((o) => o.id === h.bed); if (b) { Object.assign(b, { x: h.x, y: h.y }); this._fire("garden-move", { id: b.id, x: h.x, y: h.y }); } }
-    else { const b = this._beds.find((o) => o.id === h.in), q = b?.patches.find((o) => o.id === h.patch); if (q) { Object.assign(q, h.old); this._keep(b, [q]); } }
+    else { const b = this._beds.find((o) => o.id === h.in), q = b?.patches.find((o) => o.id === h.patch); if (q) { Object.assign(q, h.old); if (q.spots) q.many = q.spots.length; this._spot = null; this._keep(b, [q]); } }
     this._ui();
   }
 
   // Buttons do the same as pulling the yellow dot: one plant or row more or less.
   _resize(cols, lines) {
-    const b = this._open(), q = this._patch(), room = inner(b), n = rows(q), old = { x: q.x, y: q.y, w: q.w, h: q.h };
+    const b = this._open(), q = this._patch(), room = inner(b), n = rows(q), old = this._was(q);
     if (cols) q.w = Math.min(room.w, Math.max(1, n.nx + cols) * q.sp); if (lines) q.h = Math.min(room.h, Math.max(1, n.ny + lines) * q.row);
     q.x = clamp(q.x, room.x, room.x + room.w - q.w); q.y = clamp(q.y, room.y, room.y + room.h - q.h);
-    if (this._clash(b, q) || ((cols > 0 || lines > 0) && rows(q).n <= n.n)) { Object.assign(q, old); this._msg = this._t.noroom; } else this._place(b, q, old);
+    if (this._clash(b, q) || !rows(q).n || ((cols > 0 || lines > 0) && rows(q).n <= n.n)) { Object.assign(q, old); this._msg = this._t.noroom; } else this._place(b, q, old);
     this._ui();
   }
 
@@ -808,21 +1260,24 @@ export class MoestuinGardenView extends HTMLElement {
 
   _info(b, q) {
     const t = this._t, box = this._el("#info"), msg = this._msg ? el("p", { class: "bad" }, this._msg) : null, kids = [];
-    if (!b) { if (this._beds.length) kids.push(el("p", { class: "soft" }, this._moving ? t.drag : t.pick), msg, el("div", { class: "chips" }, ...(this._moving ? [] : this._beds.map((e) => el("button", { onclick: () => this._go(e.id) }, e.name))), el("button", { class: "quiet", "aria-pressed": String(this._moving), onclick: () => { this._moving = !this._moving; this._msg = ""; this._ui(); } }, this._moving ? t.done : t.move))); }
+    if (!b) { if (this._beds.length) kids.push(el("p", { class: "soft" }, this._moving ? t.drag : t.pick), msg, el("div", { class: "chips" }, ...(this._moving ? [] : this._beds.map((e) => el("button", { onclick: () => this._go(e.id) }, e.name))), this._data.look ? null : el("button", { class: "quiet", "aria-pressed": String(this._moving), onclick: () => { this._moving = !this._moving; this._msg = ""; this._ui(); } }, this._moving ? t.done : t.move))); }
+    else if (this._shaping) kids.push(...this._shapeInfo(b, msg));
     else if (q) {
       const n = rows(q), near = b.patches.filter((o) => o !== q), good = near.filter((o) => this._tie(q, o) > 0).map((o) => o.plant.name), bad = near.filter((o) => this._tie(q, o) < 0).map((o) => o.plant.name), pot = b.location === "pot";
-      kids.push(el("p", {}, el("b", { class: "name" }, q.plant.name), el("span", { class: "soft" }, ` ${this._doing(q)}`)), el("p", {}, `${t.plants(n.n, n.ny)}. ${t.spacing(Math.round(q.sp), Math.round(q.row))}.`));
+      kids.push(el("p", {}, el("b", { class: "name" }, q.plant.name), el("span", { class: "soft" }, ` ${this._doing(q)}`)), el("p", {}, q.spots ? t.apart(q.spots.length) : `${!q.many || q.many === n.n ? `${t.plants(n.n, n.lines)}.` : (q.many < n.n ? t.some : t.toomany)(q.many, n.n)} ${t.spacing(Math.round(q.sp), Math.round(q.row))}.`));
       if (good.length) kids.push(el("p", { class: "good" }, t.good(this._names(good)))); if (bad.length) kids.push(el("p", { class: "bad" }, t.bad(this._names(bad))));
       if (q.plant.tip) kids.push(el("p", { class: q.plant.tip.level === "wait" ? "wait" : "soft" }, `${q.plant.tip.cold ? "❄️ " : ""}${q.plant.tip.text}`));
       if (q.plant.good?.length) kids.push(el("p", { class: "soft" }, el("b", { class: "good" }, `${t.friends}: `), q.plant.good.join(", ")));
       if (q.plant.bad?.length) kids.push(el("p", { class: "soft" }, el("b", { class: "bad" }, `${t.enemies}: `), q.plant.bad.join(", ")));
-      if (q.full) kids.push(el("p", { class: "bad" }, t.full)); kids.push(msg); if (!pot) kids.push(el("p", { class: "soft" }, t.hint));
+      if (q.full) kids.push(el("p", { class: "bad" }, t.full)); kids.push(msg); if (!pot && !this._data.look) kids.push(el("p", { class: "soft" }, q.spots ? t.looseHint : t.hint));
       const size = (text, cols, lines, off) => el("button", { onclick: () => this._resize(cols, lines), disabled: off }, text);
-      kids.push(el("div", { class: "chips" }, ...(pot ? [] : [size(t.wider, 1, 0), size(t.narrower, -1, 0, n.nx < 2), size(t.longer, 0, 1), size(t.shorter, 0, -1, n.ny < 2)]), el("button", { onclick: () => this._select(null) }, t.done)));
+      kids.push(el("div", { class: "chips" }, ...(pot || this._data.look ? [] : q.spots ? [el("button", { onclick: () => this._addSpot(b, q), disabled: q.spots.length >= MOST_SPOTS }, t.more), el("button", { onclick: () => this._dropSpot(b, q), disabled: q.spots.length < 2 }, t.fewer), el("button", { onclick: () => this._align(b, q) }, t.inrows)] : [number(q) <= MOST_SPOTS ? el("button", { onclick: () => this._loosen(b, q) }, t.loose) : null, size(t.wider, 1, 0), size(t.narrower, -1, 0, n.nx < 2), size(t.longer, 0, 1), size(t.shorter, 0, -1, n.ny < 2)]), el("button", { onclick: () => this._select(null) }, t.done)));
     } else {
       kids.push(msg, b.patches.length ? null : el("p", { class: "soft" }, t.empty));
-      kids.push(el("div", { class: "chips" }, ...b.patches.map((o) => el("button", { onclick: () => { if (!this._state(o)) { this._plant = o.id; this._setDay((o.life.start + o.life.ready) / 2); this._plant = o.id; } this._select(o.id); } }, o.plant.name, el("small", {}, o.plant.start && o.plant.tip ? `${o.plant.tip.cold ? "❄️ " : ""}${o.plant.tip.short}` : this._doing(o))))));
+      kids.push(el("div", { class: "chips" }, ...b.patches.map((o) => el("button", { onclick: () => { if (!this._state(o)) { this._plant = o.id; this._setDay((o.life.start + o.life.ready) / 2); this._plant = o.id; } this._select(o.id); } }, o.plant.name, el("small", {}, o.plant.start && o.plant.tip ? `${o.plant.tip.cold ? "❄️ " : ""}${o.plant.tip.short}` : this._doing(o)))),
+        canCut(b) && !this._data.look ? el("button", { class: "quiet", onclick: () => { this._shaping = true; this._msg = ""; this._ui(); } }, t.shape) : null));
     }
+    box.toggleAttribute("data-shape", Boolean(b && this._shaping));
     box.replaceChildren(...kids.filter(Boolean));
   }
 }

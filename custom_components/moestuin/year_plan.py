@@ -38,6 +38,7 @@ from .const import (
 from .crops import Crop, CropDatabase
 from .garden import Bed, Garden, GardenPlant
 from .locations import GREENHOUSE, OPEN, POT, place_months
+from .shapes import bed_m2
 
 YIELDS_FILE = Path(__file__).parent / "data" / "yields.json"
 STORAGE_VERSION = 1
@@ -358,7 +359,7 @@ class _Layout:
         self.year = year
         self.start = start
         self.location = {bed.id: bed.location for bed in garden.beds}
-        self.area = {bed.id: bed.width * bed.length / 10000 for bed in garden.beds}
+        self.area = {bed.id: bed_m2(bed) for bed in garden.beds}
         self.free = {bed_id: [area] * 13 for bed_id, area in self.area.items()}  # index = month
         self.growing: dict[str, list[tuple[str, range]]] = {bed_id: [] for bed_id in self.area}
         self.blocks: list[Block] = []
@@ -753,7 +754,7 @@ def describe_plan(
         "wishes": plan.wishes,
         "scale": plan.scale,
         "needed_m2": plan.needed_m2,
-        "beds_m2": round(sum(bed.width * bed.length for bed in garden.beds) / 10000, 1),
+        "beds_m2": round(sum(bed_m2(bed) for bed in garden.beds), 1),
         "unplaced": names(plan.unplaced),
         "present": names(plan.present),
         "too_late": names(plan.too_late),
@@ -792,7 +793,10 @@ class YearPlans:
 
     async def async_load(self) -> None:
         """Load the plans from storage."""
-        data = await self._store.async_load() or {}
+        self.fill(await self._store.async_load() or {})
+
+    def fill(self, data: dict[str, Any]) -> None:
+        """Take over the plans as they were stored, or as they are in a backup. Does not save them."""
         self._plans = {item["year"]: YearPlan.from_dict(item) for item in data.get("plans", [])}
         self._active = data.get("active")
 
@@ -830,10 +834,16 @@ class YearPlans:
         self._listeners.append(listener)
         return lambda: self._listeners.remove(listener)
 
+    def as_stored(self) -> dict[str, Any]:
+        """Return all plans, as they are stored and as they go in a backup."""
+        return {"plans": [plan.as_dict() for plan in self._plans.values()], "active": self._active}
+
+    async def async_replace(self, data: dict[str, Any]) -> None:
+        """Store other plans instead of these. They are there once Harvestino loads again."""
+        await self._store.async_save(data)
+
     async def _async_write(self) -> None:
-        await self._store.async_save(
-            {"plans": [plan.as_dict() for plan in self._plans.values()], "active": self._active}
-        )
+        await self._store.async_save(self.as_stored())
         for listener in list(self._listeners):
             listener()
 

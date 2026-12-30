@@ -6,6 +6,8 @@
 //   icon({crop_id, icon}) -> address of a picture, load() -> facts, apply({crops, arrange}) -> saves the layout,
 //   planner() -> optional, opens the garden planner. The host may put el.rules in place before opening.
 
+import { corners, cutoutsOf, holeCorners, isShaped } from "./moestuin-garden-shape.js";
+
 const TEXTS = {
   nl: {
     title: "Zaai- en plantadvies", close: "Sluiten", loading: "Even rekenen…", failed: "Dit lukte niet. Probeer het nog een keer.",
@@ -20,7 +22,7 @@ const TEXTS = {
     unplaced: { room: "Geen plek meer voor", place: "Kan in geen van je bedden:" },
     again: "Andere keuze", apply: "Zet dit in mijn moestuin", applied: "Staat in je moestuin. In de tuinplanner kun je alles nog verschuiven.", to_guide: "Lees de plantbeschrijving",
     now_there: "Staat er al", order: "Zelfde plek, later in het jaar",
-    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "planten"}: ${s.rows} ${s.rows === 1 ? "rij" : "rijen"} van ${s.columns}`,
+    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "planten"}: ${s.rows} ${s.rows === 1 ? "rij" : "rijen"} van ${s.count < s.rows * s.columns ? "hoogstens " : ""}${s.columns}`,
     where: (a) => `Vak van ${a.width} × ${a.length} cm, ${a.x} cm van links en ${a.y} cm van boven.`,
     space: (p, r) => `${p} cm tussen de planten en ${r} cm tussen de rijen.`,
     when: { sow_indoors: (m) => `Zaai binnen voor in ${m}`, sow_bed: (m) => `Zaai voor op een zaaibedje in ${m}`, sow_outdoors: (m) => `Zaai op deze plek in ${m}`, plant_out: (m) => `Plant op deze plek in ${m}`, set_out: (m) => `Poot op deze plek in ${m}`, buy: (m) => `Koop jonge plantjes en zet ze hier in ${m}`, harvest: (m) => `Oogst vanaf ${m}` },
@@ -63,7 +65,7 @@ const TEXTS = {
     unplaced: { room: "No room left for", place: "Does not suit any of your beds:" },
     again: "Choose again", apply: "Put this in my garden", applied: "It is in your garden. You can still move everything in the garden planner.", to_guide: "Read the planting guide",
     now_there: "Already there", order: "Same spot, later in the year",
-    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "plants"}: ${s.rows} ${s.rows === 1 ? "row" : "rows"} of ${s.columns}`,
+    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "plants"}: ${s.rows} ${s.rows === 1 ? "row" : "rows"} of ${s.count < s.rows * s.columns ? "at most " : ""}${s.columns}`,
     where: (a) => `Patch of ${a.width} × ${a.length} cm, ${a.x} cm from the left and ${a.y} cm from the top.`,
     space: (p, r) => `${p} cm between plants and ${r} cm between rows.`,
     when: { sow_indoors: (m) => `Sow indoors in ${m}`, sow_bed: (m) => `Sow in a seedbed in ${m}`, sow_outdoors: (m) => `Sow in this spot in ${m}`, plant_out: (m) => `Plant in this spot in ${m}`, set_out: (m) => `Plant in this spot in ${m}`, buy: (m) => `Buy young plants and put them here in ${m}`, harvest: (m) => `Harvest from ${m}` },
@@ -106,7 +108,7 @@ const TEXTS = {
     unplaced: { room: "Plus de place pour", place: "Ne convient à aucune de vos planches :" },
     again: "Autre choix", apply: "Mettre dans mon potager", applied: "C'est dans votre potager. Vous pouvez encore tout déplacer dans le planificateur.", to_guide: "Lire le guide de plantation",
     now_there: "Déjà en place", order: "Même place, plus tard dans l'année",
-    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "plants"} : ${s.rows} ${s.rows === 1 ? "rang" : "rangs"} de ${s.columns}`,
+    amount: (s) => `${s.count} ${s.count === 1 ? "plant" : "plants"} : ${s.rows} ${s.rows === 1 ? "rang" : "rangs"} de ${s.columns}${s.count < s.rows * s.columns ? " au plus" : ""}`,
     where: (a) => `Zone de ${a.width} × ${a.length} cm, à ${a.x} cm de la gauche et ${a.y} cm du haut.`,
     space: (p, r) => `${p} cm entre les plants et ${r} cm entre les rangs.`,
     when: { sow_indoors: (m) => `Semez à l'intérieur (${m})`, sow_bed: (m) => `Semez en pépinière (${m})`, sow_outdoors: (m) => `Semez en place (${m})`, plant_out: (m) => `Plantez ici (${m})`, set_out: (m) => `Plantez ici (${m})`, buy: (m) => `Achetez de jeunes plants et mettez-les ici (${m})`, harvest: (m) => `Récolte à partir de : ${m}` },
@@ -149,7 +151,7 @@ const TEXTS = {
     unplaced: { room: "Kein Platz mehr für", place: "Passt in keines deiner Beete:" },
     again: "Andere Auswahl", apply: "In meinen Garten setzen", applied: "Steht in deinem Garten. Im Gartenplaner kannst du alles noch verschieben.", to_guide: "Pflanzanleitung lesen",
     now_there: "Steht schon da", order: "Gleicher Platz, später im Jahr",
-    amount: (s) => `${s.count} ${s.count === 1 ? "Pflanze" : "Pflanzen"}: ${s.rows} ${s.rows === 1 ? "Reihe" : "Reihen"} mit je ${s.columns}`,
+    amount: (s) => `${s.count} ${s.count === 1 ? "Pflanze" : "Pflanzen"}: ${s.rows} ${s.rows === 1 ? "Reihe" : "Reihen"} mit je ${s.count < s.rows * s.columns ? "höchstens " : ""}${s.columns}`,
     where: (a) => `Fläche von ${a.width} × ${a.length} cm, ${a.x} cm von links und ${a.y} cm von oben.`,
     space: (p, r) => `${p} cm zwischen den Pflanzen und ${r} cm zwischen den Reihen.`,
     when: { sow_indoors: (m) => `Im Haus vorziehen im ${m}`, sow_bed: (m) => `In einem Saatbeet vorziehen im ${m}`, sow_outdoors: (m) => `Hier säen im ${m}`, plant_out: (m) => `Hier pflanzen im ${m}`, set_out: (m) => `Hier stecken im ${m}`, buy: (m) => `Jungpflanzen kaufen und hier einsetzen im ${m}`, harvest: (m) => `Ernte ab ${m}` },
@@ -388,7 +390,11 @@ export class MoestuinGardenAdvice extends HTMLElement {
       if (number) labels.push(`<g transform="translate(${later ? o.x + o.width - edge : o.x + edge} ${later ? o.y + o.length - edge : o.y + edge})"><circle r="${font * 0.75}" fill="#2f6f38"/><text text-anchor="middle" dominant-baseline="central" font-size="${font}" font-weight="700" fill="#fff">${number}</text></g>`);
       return `<g><title>${esc(o.name)}</title><rect x="${o.x + unit / 2}" y="${o.y + unit / 2}" width="${Math.max(1, o.width - unit)}" height="${Math.max(1, o.length - unit)}" rx="${2 * unit}" fill="${later ? "none" : o.fresh || !this._result ? "var(--good)" : "var(--there)"}" stroke="${later ? "var(--text)" : "var(--green)"}" stroke-width="${unit * 0.6}" ${later ? `stroke-dasharray="${2.5 * unit}"` : ""}/>${later ? "" : icon(o, s)}</g>`;
     });
-    return `<svg viewBox="${-unit} ${-unit} ${bed.width + 2 * unit} ${bed.length + 2 * unit}" role="img" aria-label="${esc(this._t.drawing(bed.name))}"><rect width="${bed.width}" height="${bed.length}" rx="${2 * unit}" fill="var(--soil)" stroke="var(--line)" stroke-width="${unit}"/>${parts.join("")}${labels.join("")}</svg>`;
+    const path = (points) => `M${points.map((p) => p.map((v) => Math.round(v * 10) / 10).join(" ")).join("L")}Z`;
+    const ground = isShaped(bed)
+      ? `<path d="${path(corners(bed))}" fill="var(--soil)" stroke="var(--line)" stroke-width="${unit}"/>${cutoutsOf(bed).map((c) => `<path d="${path(holeCorners(c))}" fill="var(--surface, #fff)" stroke="var(--line)" stroke-width="${unit}"/>`).join("")}`
+      : `<rect width="${bed.width}" height="${bed.length}" rx="${2 * unit}" fill="var(--soil)" stroke="var(--line)" stroke-width="${unit}"/>`;
+    return `<svg viewBox="${-unit} ${-unit} ${bed.width + 2 * unit} ${bed.length + 2 * unit}" role="img" aria-label="${esc(this._t.drawing(bed.name))}">${ground}${parts.join("")}${labels.join("")}</svg>`;
   }
 
   _src(id) { return id && this._context.icon({ crop_id: id, icon: this._crops.get(id)?.icon }); }
@@ -556,7 +562,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
     else if (d.persons) { this._persons = Math.max(1, Math.min(12, this._persons + Number(d.persons))); this.shadowRoot.querySelector("output").textContent = this._persons; }
     else if ("go" in d) { this._result = this._rules.advise(this._facts, this._chosen, this._persons); this._done = false; this._error = null; this._render(); this.shadowRoot.querySelector("main").focus(); }
     else if ("again" in d) { this._result = null; if (this._done) this._chosen = []; this._done = false; this._error = null; this._render(); }
-    else if ("apply" in d) this._save(this._result.spots.map((s) => ({ crop_id: s.crop_id, bed_id: s.bed_id, area: s.area })), true);
+    else if ("apply" in d) this._save(this._result.spots.map((s) => ({ crop_id: s.crop_id, bed_id: s.bed_id, area: s.area, ...(s.count ? { count: s.count } : {}) })), true);
     else if (d.add) { const [i, j] = d.add.split(":").map(Number), spot = this._free[i]; this._save([{ crop_id: spot.picks[j].crop_id, bed_id: spot.bed_id, area: spot.picks[j].area }]); }
     else if ("planner" in d) { this.shadowRoot.querySelector("dialog").close(); this._context.planner(); }
     else if ("print" in d) this._print();

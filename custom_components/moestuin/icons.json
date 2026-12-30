@@ -33,6 +33,9 @@
     "save_seed": {
       "service": "mdi:seed-plus-outline"
     },
+    "set_plant_count": {
+      "service": "mdi:counter"
+    },
     "delete_seed": {
       "service": "mdi:seed-off-outline"
     },
@@ -80,6 +83,21 @@
     },
     "delete_note": {
       "service": "mdi:notebook-remove-outline"
+    },
+    "save_task": {
+      "service": "mdi:clipboard-plus-outline"
+    },
+    "complete_task": {
+      "service": "mdi:clipboard-check-outline"
+    },
+    "postpone_task": {
+      "service": "mdi:clipboard-clock-outline"
+    },
+    "delete_task": {
+      "service": "mdi:clipboard-remove-outline"
+    },
+    "postpone_job": {
+      "service": "mdi:calendar-clock"
     }
   }
 }

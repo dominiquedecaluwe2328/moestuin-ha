@@ -425,7 +425,7 @@ class MoestuinNotebook extends HTMLElement {
     try {
       await this._send({
         title: note.title || "", text: note.text || "", date: note.date, pinned: note.pinned,
-        photo: note.photo || "", plant: note.plant_id || "", bed: note.bed_id || "",
+        photo: note.photo || "", plant: note.plant_id || "", bed: note.bed_id || "", pruning: note.pruning || "",
       });
     } catch (err) {
       console.error("Harvestino: could not put the note back", err);

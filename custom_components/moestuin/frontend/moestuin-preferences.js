@@ -18,7 +18,10 @@ const TEXTS = {
     weather: "Weer", weather_entity: "Weerbron", weather_help: "Voor het weer van vandaag, de komende dagen en de waarschuwingen.",
     notifications: "Meldingen", notify_service: "Sturen naar", nobody: "Niemand (meldingen uit)", notify_time: "Tijdstip",
     notify_weekly: "Weekoverzicht op zaterdag", notify_frost: "Nachtvorst", notify_water: "Droogte", notify_fertilize: "Bemesten", notify_monthly: "Maandoverzicht op de 1e", notify_checkups: "Vragen hoe je planten het doen", notify_microgreens: "Kiemgroenten die klaar zijn",
+    notify_tasks: "Je eigen taken", notify_email: "Ook e-mailen via", no_email: "Geen e-mail", email_help: "Alle meldingen van een dag in één e-mail, vanaf je eigen mailadres. Dat kost niets.",
+    email_missing: "Er is nog geen e-mail ingesteld in Home Assistant.", email_how: "Zo stel je dat in",
     weekly_help: "Met het weekoverzicht aan krijg je geen losse meldingen over bemesten en de nieuwe maand.",
+    people: "Wie mag wat", people_help: "Iedereen met een account in dit Home Assistant kan Harvestino openen. Kies wie ook iets mag aanpassen.", look: "Kijken", change: "Aanpassen", admin: "Beheerder, mag altijd alles", alone: "Er zijn nog geen andere mensen met een account. Die voeg je toe bij Instellingen > Personen.",
     save: "Opslaan", saving: "Opslaan…", saved: "Opgeslagen", cancel: "Wijzigingen weggooien", save_failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
     more: "Meer instellingen (AI, zijbalk, zadenwinkel)",
   },
@@ -35,7 +38,10 @@ const TEXTS = {
     weather: "Weather", weather_entity: "Weather source", weather_help: "For today's weather, the days ahead and the warnings.",
     notifications: "Notifications", notify_service: "Send to", nobody: "Nobody (notifications off)", notify_time: "Time",
     notify_weekly: "Weekend overview on Saturday", notify_frost: "Night frost", notify_water: "Dry weather", notify_fertilize: "Feeding", notify_monthly: "Monthly overview on the 1st", notify_checkups: "Questions about how your plants are doing", notify_microgreens: "Microgreens that are ready",
+    notify_tasks: "Your own tasks", notify_email: "Also email with", no_email: "No email", email_help: "All notifications of a day in one email, from your own mail address. This is free.",
+    email_missing: "Email is not set up in Home Assistant yet.", email_how: "How to set it up",
     weekly_help: "With the weekend overview on, there are no separate messages about feeding and the new month.",
+    people: "Who can do what", people_help: "Everybody with an account in this Home Assistant can open Harvestino. Choose who can make changes too.", look: "Look", change: "Change", admin: "Administrator, can always do everything", alone: "Nobody else has an account yet. You add people under Settings > People.",
     save: "Save", saving: "Saving…", saved: "Saved", cancel: "Discard changes", save_failed: "Saving did not work. Please try again.",
     more: "More settings (AI, sidebar, seed shop)",
   },
@@ -52,7 +58,10 @@ const TEXTS = {
     weather: "Météo", weather_entity: "Source météo", weather_help: "Pour la météo du jour, les jours à venir et les alertes.",
     notifications: "Notifications", notify_service: "Envoyer à", nobody: "Personne (notifications désactivées)", notify_time: "Heure",
     notify_weekly: "Aperçu du week-end le samedi", notify_frost: "Gel nocturne", notify_water: "Sécheresse", notify_fertilize: "Fertilisation", notify_monthly: "Aperçu du mois le 1er", notify_checkups: "Questions sur l'état de vos plantes", notify_microgreens: "Micropousses prêtes",
+    notify_tasks: "Vos propres tâches", notify_email: "Aussi par e-mail avec", no_email: "Pas d'e-mail", email_help: "Toutes les notifications d'une journée dans un seul e-mail, depuis votre propre adresse. C'est gratuit.",
+    email_missing: "L'e-mail n'est pas encore configuré dans Home Assistant.", email_how: "Comment le configurer",
     weekly_help: "Avec l'aperçu du week-end, il n'y a pas de messages séparés sur la fertilisation et le nouveau mois.",
+    people: "Qui peut faire quoi", people_help: "Toute personne ayant un compte dans ce Home Assistant peut ouvrir Harvestino. Choisissez qui peut aussi modifier le potager.", look: "Consulter", change: "Modifier", admin: "Administrateur, peut toujours tout faire", alone: "Personne d'autre n'a encore de compte. Ajoutez des personnes sous Paramètres > Personnes.",
     save: "Enregistrer", saving: "Enregistrement…", saved: "Enregistré", cancel: "Annuler les modifications", save_failed: "L'enregistrement a échoué. Veuillez réessayer.",
     more: "Plus de réglages (IA, barre latérale, boutique de graines)",
   },
@@ -69,16 +78,20 @@ const TEXTS = {
     weather: "Wetter", weather_entity: "Wetterquelle", weather_help: "Für das Wetter von heute, die nächsten Tage und die Warnungen.",
     notifications: "Mitteilungen", notify_service: "Senden an", nobody: "Niemand (Mitteilungen aus)", notify_time: "Uhrzeit",
     notify_weekly: "Wochenüberblick am Samstag", notify_frost: "Nachtfrost", notify_water: "Trockenheit", notify_fertilize: "Düngen", notify_monthly: "Monatsüberblick am 1.", notify_checkups: "Fragen, wie es deinen Pflanzen geht", notify_microgreens: "Microgreens, die fertig sind",
+    notify_tasks: "Deine eigenen Aufgaben", notify_email: "Auch per E-Mail mit", no_email: "Keine E-Mail", email_help: "Alle Mitteilungen eines Tages in einer E-Mail, von deiner eigenen Mailadresse. Das kostet nichts.",
+    email_missing: "E-Mail ist in Home Assistant noch nicht eingerichtet.", email_how: "So richtest du sie ein",
     weekly_help: "Mit dem Wochenüberblick gibt es keine einzelnen Mitteilungen über Düngen und den neuen Monat.",
+    people: "Wer darf was", people_help: "Alle mit einem Konto in diesem Home Assistant können Harvestino öffnen. Wähle, wer auch etwas ändern darf.", look: "Ansehen", change: "Ändern", admin: "Administrator, darf immer alles", alone: "Noch niemand anderes hat ein Konto. Personen fügst du unter Einstellungen > Personen hinzu.",
     save: "Speichern", saving: "Wird gespeichert…", saved: "Gespeichert", cancel: "Änderungen verwerfen", save_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
     more: "Weitere Einstellungen (KI, Seitenleiste, Saatgutshop)",
   },
 };
 
 const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch" };
-const NOTIFY = ["notify_weekly", "notify_frost", "notify_water", "notify_checkups", "notify_microgreens", "notify_fertilize", "notify_monthly"];
+const NOTIFY = ["notify_weekly", "notify_tasks", "notify_frost", "notify_water", "notify_checkups", "notify_microgreens", "notify_fertilize", "notify_monthly"];
 // The weekend overview has these in it; see garden_messages in notifications.py.
 const IN_WEEKLY = ["notify_fertilize", "notify_monthly"];
+const EMAIL_URL = "https://www.home-assistant.io/integrations/smtp/";
 const SETTINGS_URL = "/config/integrations/integration/moestuin";
 
 const esc = (value) =>
@@ -106,6 +119,7 @@ class MoestuinPreferences extends HTMLElement {
     this.toggleAttribute("dark", context.dark);
     if (!old) this._load();
     else if (old.language !== context.language) this._render();
+    if (this._backup) this._backup.context = context;
   }
 
   get context() {
@@ -217,9 +231,14 @@ class MoestuinPreferences extends HTMLElement {
       .map(([id, name]) => `<button data-key="${key}" data-value="${esc(id)}" aria-pressed="${id === value}" ${this._locked}>${esc(name)}</button>`).join("")}</div>`;
   }
 
+  // Whether anything is sent at all.
+  get _sends() {
+    return Boolean(this._value("notify_service") || this._value("notify_email"));
+  }
+
   _switch(key) {
     const t = this._t;
-    const off = !this._value("notify_service") || (IN_WEEKLY.includes(key) && this._value("notify_weekly"));
+    const off = !this._sends || (IN_WEEKLY.includes(key) && this._value("notify_weekly"));
     return `<label class="switch ${off ? "off" : ""}"><span>${esc(t[key])}</span><input type="checkbox" data-key="${key}" ${this._value(key) ? "checked" : ""} ${off ? "disabled" : this._locked}></label>`;
   }
 
@@ -254,6 +273,42 @@ class MoestuinPreferences extends HTMLElement {
       <p class="muted">${esc(t.soil_help)}</p></section>`;
   }
 
+  // Who can only look. Administrators can always change everything, so there is nothing to choose for them.
+  _peopleSection() {
+    const t = this._t;
+    const { people } = this._data;
+    const viewers = this._value("viewers");
+    const row = ({ id, name, admin }) => {
+      const looks = viewers.includes(id);
+      const button = (look, label) => `<button data-person="${esc(id)}" data-look="${look}" aria-pressed="${looks === look}" ${this._locked}>${esc(label)}</button>`;
+      return `<li><span><b>${esc(name)}</b>${admin ? `<small>${esc(t.admin)}</small>` : ""}</span>${admin ? "" : `<div class="segments" role="group" aria-label="${esc(name)}">${button(true, t.look)}${button(false, t.change)}</div>`}</li>`;
+    };
+    return `<section class="panel"><h3><ha-icon icon="mdi:account-group-outline"></ha-icon>${esc(t.people)}</h3>
+      <p class="muted">${esc(t.people_help)}</p><ul class="people">${people.map(row).join("")}</ul>
+      ${people.some((p) => !p.admin) || people.length > 1 ? "" : `<p class="muted">${esc(t.alone)}</p>`}</section>`;
+  }
+
+  _choosePerson(id, look) {
+    const others = this._value("viewers").filter((other) => other !== id);
+    const viewers = look ? [...others, id] : others;
+    const saved = this._data.values.viewers;
+    this._set("viewers", viewers.length === saved.length && viewers.every((v) => saved.includes(v)) ? saved : viewers);
+  }
+
+  // The backup keeps its own place while the preferences are drawn again.
+  _mountBackup() {
+    const slot = this.shadowRoot.querySelector("#backup");
+    if (!slot) return;
+    if (!this._backup) {
+      this._backup = document.createElement("moestuin-backup");
+      const url = new URL("./moestuin-backup.js", import.meta.url);
+      url.search = new URL(import.meta.url).search; // the version
+      import(url.href).catch((err) => console.error("Harvestino: could not load the backup", err));
+    }
+    this._backup.context = this._context;
+    slot.replaceWith(this._backup);
+  }
+
   _render() {
     const t = this._t;
     if (!this._data) {
@@ -265,7 +320,7 @@ class MoestuinPreferences extends HTMLElement {
     }
     // A redraw must not lose the place of someone using the keyboard, or what is being typed.
     const active = this.shadowRoot.activeElement;
-    const focus = active && (active.id ? `#${active.id}` : active.dataset.value ? `[data-key="${active.dataset.key}"][data-value="${active.dataset.value}"]` : active.dataset.key ? `[data-key="${active.dataset.key}"]` : null);
+    const focus = active && (active.id ? `#${active.id}` : active.dataset.person ? `[data-person="${active.dataset.person}"][data-look="${active.dataset.look}"]` : active.dataset.value ? `[data-key="${active.dataset.key}"][data-value="${active.dataset.value}"]` : active.dataset.key ? `[data-key="${active.dataset.key}"]` : null);
     const typed = this.shadowRoot.querySelector("#query")?.value;
     if (typed !== undefined && this._note !== "saved") this._query = typed;
     const { can_edit, choices, units_in_use } = this._data;
@@ -275,7 +330,7 @@ class MoestuinPreferences extends HTMLElement {
       <p class="muted intro">${esc(t.intro)}</p>
       ${can_edit ? "" : `<p class="warn">${esc(t.only_admin)}</p>`}
       <div class="grid">
-        <div class="col">${this._placeSection()}</div>
+        <div class="col">${this._placeSection()}${can_edit ? this._peopleSection() : ""}</div>
         <div class="col">
           <section class="panel"><h3><ha-icon icon="mdi:translate"></ha-icon>${esc(t.language)}</h3>
             ${this._segments("language", t.language, Object.entries(LANGUAGES))}
@@ -294,13 +349,18 @@ class MoestuinPreferences extends HTMLElement {
         <div class="col"><section class="panel"><h3><ha-icon icon="mdi:bell-outline"></ha-icon>${esc(t.notifications)}</h3>
           <label for="notify_service">${esc(t.notify_service)}</label>
           ${this._select("notify_service", [["", t.nobody], ...choices.notify.map((id) => [id, id.replace("notify.", "").replace(/^mobile_app_/, "").replaceAll("_", " ")])])}
+          ${choices.email.length ? `<label for="notify_email">${esc(t.notify_email)}</label>
+          ${this._select("notify_email", [["", t.no_email], ...choices.email.map((id) => [id, id.replace("notify.", "").replaceAll("_", " ")])])}
+          <p class="muted">${esc(t.email_help)}</p>` : `<p class="muted">${esc(t.email_missing)} <a href="${EMAIL_URL}" target="_blank" rel="noopener">${esc(t.email_how)}</a></p>`}
           <label for="notify_time">${esc(t.notify_time)}</label>
-          <input type="time" id="notify_time" data-key="notify_time" value="${esc(this._value("notify_time"))}" ${this._value("notify_service") ? this._locked : "disabled"}>
+          <input type="time" id="notify_time" data-key="notify_time" value="${esc(this._value("notify_time"))}" ${this._sends ? this._locked : "disabled"}>
           <div class="switches">${NOTIFY.map((key) => this._switch(key)).join("")}</div>
           ${this._value("notify_weekly") ? `<p class="muted">${esc(t.weekly_help)}</p>` : ""}</section>
+          ${can_edit ? `<div id="backup"></div>` : ""}
           ${can_edit ? `<p><a href="${SETTINGS_URL}">${esc(t.more)}</a></p>` : ""}</div>
       </div>
       <div id="bar"></div>`);
+    this._mountBackup();
     this._wire();
     this._renderBar();
     if (focus) this.shadowRoot.querySelector(focus)?.focus({ preventScroll: true });
@@ -327,6 +387,7 @@ class MoestuinPreferences extends HTMLElement {
   _wire() {
     const root = this.shadowRoot;
     root.querySelectorAll("button[data-key]").forEach((el) => el.addEventListener("click", () => this._set(el.dataset.key, el.dataset.value)));
+    root.querySelectorAll("[data-person]").forEach((el) => el.addEventListener("click", () => this._choosePerson(el.dataset.person, el.dataset.look === "true")));
     root.querySelectorAll("select, input[type=checkbox]").forEach((el) =>
       el.addEventListener("change", () => this._set(el.dataset.key, el.type === "checkbox" ? el.checked : el.value || null))
     );
@@ -389,6 +450,11 @@ const STYLES = `
   @media (max-width: 480px) { .segments:not(.even) { gap: 4px; } .segments:not(.even) button { padding: 6px 4px; font-size: 0.86rem; } }
   .segments [aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
   :host([dark]) .segments [aria-pressed="true"] { color: #15200f; }
+  .people { list-style: none; margin: 0; padding: 0; }
+  .people li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0; min-height: 44px; }
+  .people li + li { border-top: 1px solid var(--soft); }
+  .people small { display: block; }
+  .people .segments { flex-wrap: nowrap; }
   .switches { display: flex; flex-direction: column; margin-top: 4px; }
   .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-weight: 400; font-size: 1rem; cursor: pointer; }
   .switch.off { color: var(--muted); cursor: default; }

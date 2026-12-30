@@ -16,6 +16,7 @@
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
+          "notify_email": "Ook per e-mail sturen via",
           "notify_weekly": "Weekoverzicht op zaterdagochtend",
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
@@ -23,6 +24,7 @@
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
+          "notify_tasks": "Melding op de dag van je eigen taken",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Harvestino in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen"
@@ -35,6 +37,7 @@
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
+          "notify_email": "Alle meldingen van een dag in één e-mail. Stel hiervoor eerst de SMTP-integratie van Home Assistant in, met je eigen mailadres. Leeg laten zet e-mail uit.",
           "sidebar": "Voegt een Harvestino-app toe aan het menu van Home Assistant.",
           "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Harvestino een kleine vergoeding krijgen, zonder extra kosten voor jou.",
           "notify_weekly": "Eén melding met wat je dat weekend kunt doen, afgestemd op het weer. Vervangt de losse meldingen voor water, bemesten en het maandoverzicht. Alleen echte nachtvorst en droogte bij warm weer meldt Harvestino ook op andere dagen.",
@@ -57,6 +60,7 @@
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
+          "notify_email": "Ook per e-mail sturen via",
           "notify_weekly": "Weekoverzicht op zaterdagochtend",
           "notify_frost": "Melding bij nachtvorst",
           "notify_water": "Melding bij droogte",
@@ -64,6 +68,7 @@
           "notify_fertilize": "Melding als het tijd is om te bemesten",
           "notify_microgreens": "Melding als kiemgroenten in het licht mogen of klaar zijn",
           "notify_checkups": "Vragen hoe je planten het doen, ook na zwaar weer",
+          "notify_tasks": "Melding op de dag van je eigen taken",
           "notify_time": "Tijdstip van meldingen",
           "sidebar": "Harvestino in de zijbalk tonen",
           "shop_links": "Links naar zadenwinkel tonen",
@@ -78,6 +83,7 @@
           "weather_entity": "Het weer van jouw locatie, bijvoorbeeld van Buienradar of Met.no.",
           "ai_task_entity": "Vult gegevens aan voor planten die niet in de ingebouwde lijst staan. Leeg laten gebruikt de standaard-AI van Home Assistant.",
           "notify_service": "Bijvoorbeeld de Home Assistant-app op je telefoon. Leeg laten zet meldingen uit.",
+          "notify_email": "Alle meldingen van een dag in één e-mail. Stel hiervoor eerst de SMTP-integratie van Home Assistant in, met je eigen mailadres. Leeg laten zet e-mail uit.",
           "sidebar": "Voegt een Harvestino-app toe aan het menu van Home Assistant.",
           "shop_links": "Toont bij gewassen een link om zaden te kopen. Via deze links kan de maker van Harvestino een kleine vergoeding krijgen, zonder extra kosten voor jou.",
           "share_new_plants": "Stuurt de naam en de door AI ingevulde teeltgegevens van planten die niet in de lijst staan naar de makers van Harvestino, zodat ze in een volgende versie in de lijst komen. Er wordt niets over jou of je tuin verstuurd.",
@@ -466,6 +472,14 @@
         "partial_shade": "Halfschaduw",
         "shade": "Schaduw"
       }
+    },
+    "task_unit": {
+      "options": {
+        "day": "dagen",
+        "week": "weken",
+        "month": "maanden",
+        "year": "jaar"
+      }
     }
   },
   "entity": {
@@ -529,6 +543,9 @@
     "todo": {
       "my_garden": {
         "name": "Mijn moestuin"
+      },
+      "tasks": {
+        "name": "Eigen taken"
       }
     }
   },
@@ -589,6 +606,27 @@
     },
     "empty_note": {
       "message": "Schrijf eerst iets op of voeg een foto toe."
+    },
+    "only_look": {
+      "message": "Jij kunt in deze moestuin alleen kijken. Vraag een beheerder van Home Assistant als je ook iets wilt aanpassen."
+    },
+    "task_not_found": {
+      "message": "Deze taak staat niet meer in je lijst."
+    },
+    "task_needs_title": {
+      "message": "Vul in wat je wilt doen."
+    },
+    "task_ends_early": {
+      "message": "De einddatum ligt voor de eerste keer."
+    },
+    "task_done": {
+      "message": "Deze taak is al gedaan."
+    },
+    "postpone_to_past": {
+      "message": "Kies een latere dag."
+    },
+    "job_not_found": {
+      "message": "Deze klus kan niet worden uitgesteld."
     }
   },
   "services": {
@@ -615,6 +653,14 @@
         "bed": {
           "name": "Bed",
           "description": "Naam of id van het bed op je plattegrond."
+        },
+        "count": {
+          "name": "Aantal",
+          "description": "Hoeveel planten het zijn."
+        },
+        "beds": {
+          "name": "Bedden",
+          "description": "Voor meer bedden tegelijk: een lijst met per bed de naam of id (bed) en het aantal planten (count). Laat Bed en Aantal dan leeg."
         }
       }
     },
@@ -657,6 +703,10 @@
         "job": {
           "name": "Klus",
           "description": "Welke klus het was, bijvoorbeeld earth_up. De activiteitenkalender vult dit zelf in."
+        },
+        "everywhere": {
+          "name": "In alle bedden",
+          "description": "Leg dit vast voor dit ras in alle bedden waar het staat. Een oogst wordt dan over de bedden verdeeld. Bij een oogst op naam gebeurt dat vanzelf."
         }
       }
     },
@@ -713,6 +763,14 @@
         "length": {
           "name": "Lengte",
           "description": "In centimeters."
+        },
+        "outline": {
+          "name": "Vorm",
+          "description": "Welk deel van het bed aarde is. Leeg is het hele vak, round is rond, of hoeken in duizendsten van de breedte en lengte. Makkelijker gaat het in de tekening."
+        },
+        "cutouts": {
+          "name": "Uitsparingen",
+          "description": "Plekken zonder aarde, zoals een pad, in cm vanaf de linkerbovenhoek van het bed."
         },
         "moisture_entity": {
           "name": "Bodemvochtsensor",
@@ -831,6 +889,18 @@
         "notes": {
           "name": "Notities",
           "description": "Bijvoorbeeld het ras of de plek in de tuin."
+        },
+        "germination": {
+          "name": "Kiemkracht",
+          "description": "Hoeveel procent van de zaden opkomt, van het zakje of uit je eigen kiemproef."
+        },
+        "tested_on": {
+          "name": "Getest op",
+          "description": "Dag van je eigen kiemproef. Leeg laten als het getal op het zakje staat."
+        },
+        "storage": {
+          "name": "Bewaarplaats",
+          "description": "Waar je het zakje bewaart, bijvoorbeeld in een blik in de schuur."
         }
       }
     },
@@ -882,7 +952,7 @@
         },
         "plants": {
           "name": "Planten",
-          "description": "Lijst met per plant de naam of id en een vak (area): x, y, width en length in cm vanaf de linkerbovenhoek van het bed. Zonder vak kiest de tekening zelf een plek."
+          "description": "Lijst met per plant de naam of id en een vak (area): x, y, width en length in cm vanaf de linkerbovenhoek van het bed. Zonder vak kiest de tekening zelf een plek. Met plekken (spots) staat elke plant los: een lijst met x en y per plant."
         }
       }
     },
@@ -1129,6 +1199,10 @@
         "pinned": {
           "name": "Vastzetten",
           "description": "Zet de notitie bovenaan."
+        },
+        "pruning": {
+          "name": "Snoeihulp",
+          "description": "Toont de foto bij de snoeiplaatjes van deze snoeihulp, bijvoorbeeld pome (appel en peer). Mag leeg blijven."
         }
       }
     },
@@ -1139,6 +1213,122 @@
         "note_id": {
           "name": "Notitie-id",
           "description": "Notitie-id"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Aantal planten vastleggen",
+      "description": "Legt vast hoeveel planten er staan, zodat je de opbrengst per plant kunt vergelijken.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam of id van een plant in je moestuin."
+        },
+        "count": {
+          "name": "Aantal",
+          "description": "Hoeveel planten er staan."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Taak opslaan",
+      "description": "Zet een eigen taak in je moestuin of past een taak aan.",
+      "fields": {
+        "task_id": {
+          "name": "Taak-id",
+          "description": "Leeg laten maakt een nieuwe taak."
+        },
+        "title": {
+          "name": "Taak",
+          "description": "Wat je wilt doen."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De eerste keer. Leeg laten is vandaag."
+        },
+        "every": {
+          "name": "Herhalen om de",
+          "description": "Aantal dagen, weken, maanden of jaren. Leeg of 0 is één keer."
+        },
+        "unit": {
+          "name": "Eenheid",
+          "description": "Dagen, weken, maanden of jaren."
+        },
+        "until": {
+          "name": "Tot en met",
+          "description": "Na deze dag komt de taak niet meer terug. Mag leeg blijven."
+        },
+        "notes": {
+          "name": "Notitie",
+          "description": "Mag leeg blijven."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Naam of id van een plant in je moestuin. Mag leeg blijven."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van een bed. Mag leeg blijven."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Taak afvinken",
+      "description": "Een taak die herhaalt, gaat naar de volgende keer.",
+      "fields": {
+        "task_id": {
+          "name": "Taak-id",
+          "description": "Welke taak."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Wanneer het gedaan is. Leeg laten is vandaag."
+        },
+        "undo": {
+          "name": "Ongedaan maken",
+          "description": "Haalt het laatste vinkje weg."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Taak uitstellen",
+      "description": "Zet een taak op een latere dag. De keren daarna veranderen niet.",
+      "fields": {
+        "task_id": {
+          "name": "Taak-id",
+          "description": "Welke taak."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De nieuwe dag."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Taak verwijderen",
+      "description": "Haalt een eigen taak weg.",
+      "fields": {
+        "task_id": {
+          "name": "Taak-id",
+          "description": "Welke taak."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Klus uitstellen",
+      "description": "Stelt een klus uit de activiteitenkalender uit. Tot die dag krijg je er geen melding over.",
+      "fields": {
+        "job": {
+          "name": "Klus",
+          "description": "Bijvoorbeeld fertilize of harvest."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Naam of id van een plant in je moestuin."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De nieuwe dag. Leeg laten zet de klus weer op zijn eigen moment."
         }
       }
     }

@@ -16,10 +16,12 @@ const TEXTS = {
     now: "Nu", all: "Alles", previous: "Vorige maand", following: "Volgende maand", overview: "Overzicht van twaalf maanden",
     short: { sow: "Zaaien", plant: "Planten", thin: "Uitdunnen", cuttings: "Stekken", water: "Water", feed: "Bemesten", care: "Klussen", harvest: "Oogsten" },
     categories: { sow: "Zaaien", plant: "Poten en planten", thin: "Uitdunnen en verspenen", cuttings: "Stekken en scheuren", water: "Water", feed: "Bemesten", care: "Andere klussen", harvest: "Oogsten" },
+    show_how: "Bekijk hoe je dit doet", hide_how: "Plaatjes verbergen",
     done: "Gedaan", is_done: "Gedaan", due: "Nu doen", planned: "jaarplan",
     count: (n) => `${n} ${n === 1 ? "klus" : "klussen"}`,
     spacing: (cm) => `tot ${cm} cm`, litres: (l) => `±${l} liter per m² per week`,
     every: (d) => (d % 7 === 0 ? (d === 7 ? "elke week" : `elke ${d / 7} weken`) : `elke ${d} dagen`), and: "en",
+    later: "Uitstellen", put_off: (day) => `uitgesteld tot ${day}`, sooner: "Toch nu", own: "Eigen taken",
     places: { greenhouse: "kas", cold_frame: "koude bak", pot: "pot" },
   },
   en: {
@@ -32,10 +34,12 @@ const TEXTS = {
     now: "Now", all: "Everything", previous: "Previous month", following: "Next month", overview: "Overview of twelve months",
     short: { sow: "Sowing", plant: "Planting", thin: "Thinning", cuttings: "Cuttings", water: "Water", feed: "Feeding", care: "Jobs", harvest: "Harvest" },
     categories: { sow: "Sowing", plant: "Planting", thin: "Thinning and pricking out", cuttings: "Cuttings and dividing", water: "Water", feed: "Feeding", care: "Other jobs", harvest: "Harvest" },
+    show_how: "See how to do this", hide_how: "Hide the pictures",
     done: "Done", is_done: "Done", due: "Do it now", planned: "year plan",
     count: (n) => `${n} ${n === 1 ? "job" : "jobs"}`,
     spacing: (cm) => `to ${cm} cm`, litres: (l) => `about ${l} litres per m² per week`,
     every: (d) => (d % 7 === 0 ? (d === 7 ? "every week" : `every ${d / 7} weeks`) : `every ${d} days`), and: "and",
+    later: "Put off", put_off: (day) => `put off until ${day}`, sooner: "Now after all", own: "Own tasks",
     places: { greenhouse: "greenhouse", cold_frame: "cold frame", pot: "pot" },
   },
   fr: {
@@ -48,10 +52,12 @@ const TEXTS = {
     now: "Maintenant", all: "Tout", previous: "Mois précédent", following: "Mois suivant", overview: "Aperçu de douze mois",
     short: { sow: "Semer", plant: "Planter", thin: "Éclaircir", cuttings: "Bouturer", water: "Arroser", feed: "Fertiliser", care: "Tâches", harvest: "Récolter" },
     categories: { sow: "Semer", plant: "Planter", thin: "Éclaircir et repiquer", cuttings: "Bouturer et diviser", water: "Arroser", feed: "Fertiliser", care: "Autres tâches", harvest: "Récolter" },
+    show_how: "Voir comment faire", hide_how: "Masquer les images",
     done: "Fait", is_done: "Fait", due: "À faire maintenant", planned: "plan annuel",
     count: (n) => `${n} ${n === 1 ? "tâche" : "tâches"}`,
     spacing: (cm) => `à ${cm} cm`, litres: (l) => `environ ${l} litres par m² par semaine`,
     every: (d) => (d % 7 === 0 ? (d === 7 ? "chaque semaine" : `toutes les ${d / 7} semaines`) : `tous les ${d} jours`), and: "et",
+    later: "Reporter", put_off: (day) => `reporté à ${day}`, sooner: "Finalement maintenant", own: "Mes tâches",
     places: { greenhouse: "serre", cold_frame: "châssis froid", pot: "pot" },
   },
   de: {
@@ -64,10 +70,12 @@ const TEXTS = {
     now: "Jetzt", all: "Alles", previous: "Voriger Monat", following: "Nächster Monat", overview: "Übersicht über zwölf Monate",
     short: { sow: "Säen", plant: "Pflanzen", thin: "Ausdünnen", cuttings: "Stecklinge", water: "Gießen", feed: "Düngen", care: "Aufgaben", harvest: "Ernten" },
     categories: { sow: "Säen", plant: "Pflanzen und stecken", thin: "Ausdünnen und pikieren", cuttings: "Stecklinge und teilen", water: "Gießen", feed: "Düngen", care: "Andere Aufgaben", harvest: "Ernten" },
+    show_how: "So geht es", hide_how: "Bilder ausblenden",
     done: "Erledigt", is_done: "Erledigt", due: "Jetzt tun", planned: "Jahresplan",
     count: (n) => `${n} ${n === 1 ? "Aufgabe" : "Aufgaben"}`,
     spacing: (cm) => `auf ${cm} cm`, litres: (l) => `etwa ${l} Liter pro m² pro Woche`,
     every: (d) => (d % 7 === 0 ? (d === 7 ? "jede Woche" : `alle ${d / 7} Wochen`) : `alle ${d} Tage`), and: "und",
+    later: "Verschieben", put_off: (day) => `verschoben auf ${day}`, sooner: "Doch jetzt", own: "Eigene Aufgaben",
     places: { greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
   },
 };
@@ -96,6 +104,8 @@ class MoestuinActivities extends HTMLElement {
     this._filter = null; // a category, or null for everything
     this._busy = false;
     this._error = false;
+    this._later = null; // the job being put off: "job plant"
+    this._how = new Set(); // jobs with their pruning pictures open
     // Set before the element was defined? Then run it through the setter now.
     if (Object.prototype.hasOwnProperty.call(this, "context")) {
       const context = this.context;
@@ -104,7 +114,7 @@ class MoestuinActivities extends HTMLElement {
     }
   }
 
-  // context: { hass, language, dark, version, states, icon }. States are replaced only when they change.
+  // context: { hass, language, dark, version, states, icon, today }. States are replaced only when they change.
   set context(context) {
     const old = this._context;
     this._context = context;
@@ -204,15 +214,22 @@ class MoestuinActivities extends HTMLElement {
     if (plant.litres) info.push(t.litres(plant.litres));
     if (plant.dates.length) info.push(this._days(plant.dates));
     else if (plant.every_days) info.push(t.every(plant.every_days));
+    if (plant.postponed) info[info.length - 1] = t.put_off(this._days([plant.postponed])); // instead of the bare date
     if (plant.bed) info.push(plant.bed);
     if (plant.block_id) info.push(t.planned);
     // Watering is only asked when a bed is dry; the year plan only knows sowing and planting.
     const can = current && !plant.done && (job.job !== "water" || plant.due) && (!plant.block_id || PLAN_ACTIONS.includes(job.job));
+    const ref = plant.uid || plant.block_id;
+    const choosing = this._later === `${job.job} ${ref}`;
+    // Whether a bed is dry changes by the day, so watering has no later date.
+    const move = !can && !plant.postponed ? "" : job.job === "water" || plant.done ? "" : plant.postponed
+      ? `<button class="move" data-sooner="${esc(job.job)}" data-ref="${esc(ref)}" ${this._busy ? "disabled" : ""}>${esc(t.sooner)}</button>`
+      : `<button class="move" data-later="${esc(job.job)}" data-ref="${esc(ref)}" aria-expanded="${choosing}" aria-label="${esc(`${t.later}: ${this._data.jobs[job.job].title}, ${plant.name}`)}">${esc(t.later)}</button>`;
     const end = plant.done
       ? `<span class="ready"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(t.is_done)}</span>`
       : can ? `<button class="tick" data-job="${esc(job.job)}" data-plant="${esc(plant.uid || "")}" data-block="${esc(plant.block_id || "")}" ${this._busy ? "disabled" : ""} aria-label="${esc(`${t.done}: ${this._data.jobs[job.job].title}, ${plant.name}`)}">${esc(t.done)}</button>` : "";
     return `<li class="${plant.done ? "done" : ""}">${this._context.icon(plant)}
-      <span class="who"><b>${esc(plant.name)}</b>${plant.due && !plant.done ? ` <em>${esc(t.due)}</em>` : ""}${info.length ? `<span class="muted">${esc(info.join(" · "))}</span>` : ""}</span>${end}</li>`;
+      <span class="who"><b>${esc(plant.name)}</b>${plant.due && !plant.done ? ` <em>${esc(t.due)}</em>` : ""}${info.length ? `<span class="muted">${esc(info.join(" · "))}</span>` : ""}</span>${move}${end}${choosing ? "<moestuin-later></moestuin-later>" : ""}</li>`;
   }
 
   // Nearly every plant needs water: one line per amount instead of a line per plant.
@@ -233,6 +250,14 @@ class MoestuinActivities extends HTMLElement {
     return `${rows.length ? `<ul>${rows.map((p) => this._plant(p, job, current)).join("")}</ul>` : ""}${this._watering(together)}`;
   }
 
+  // Jobs such as pruning have pictures (moestuin-pruning.js).
+  _pictures(job) {
+    if (!this._data.jobs[job.job].pictures || !job.plants.some((p) => p.crop_id)) return "";
+    const open = this._how.has(job.job);
+    return `<button class="how" data-how="${esc(job.job)}" aria-expanded="${open}"><ha-icon icon="mdi:${open ? "chevron-up" : "image-multiple-outline"}"></ha-icon>${esc(open ? this._t.hide_how : this._t.show_how)}</button>
+      ${open ? `<div data-pictures="${esc(job.job)}"></div>` : ""}`;
+  }
+
   _month() {
     const t = this._t;
     const { months, categories, jobs } = this._data;
@@ -244,11 +269,14 @@ class MoestuinActivities extends HTMLElement {
       const style = CATEGORY_STYLE[category];
       const list = this._of(month, category).map((job) => `<div class="job">
         <h4>${esc(jobs[job.job].title)}</h4><p class="muted">${esc(jobs[job.job].tip)}</p>
-        ${this._plants(job, index === 0)}</div>`).join("");
+        ${this._pictures(job)}${this._plants(job, index === 0)}</div>`).join("");
       return `<section style="--c:${style.color}"><h3><span class="dot"><ha-icon icon="${style.icon}"></ha-icon></span>${esc(t.categories[category])}</h3>${list}</section>`;
     }).join("");
+    // This month the own tasks are in the list above the calendar.
+    const own = index && !this._filter && month.tasks?.length ? `<section style="--c:#5f7a2f"><h3><span class="dot"><ha-icon icon="mdi:clipboard-check-outline"></ha-icon></span>${esc(t.own)}</h3><ul>${month.tasks
+      .map((task) => `<li><span class="who"><b>${esc(task.title)}</b><span class="muted">${esc(this._days(task.dates))}</span></span></li>`).join("")}</ul></section>` : "";
     let quiet = "";
-    if (!shown.length) {
+    if (!shown.length && !own) {
       const upcoming = months.slice(index + 1).find((m) => (this._filter ? this._of(m, this._filter) : m.jobs).length);
       quiet = `<div class="empty"><p>${esc(this._filter ? t.quiet_filter : t.quiet)}</p>${upcoming
         ? `<button class="primary" data-month="${this._key(upcoming)}">${esc(t.next(this._name(upcoming, { month: "long" })))}</button>` : ""}</div>`;
@@ -258,14 +286,14 @@ class MoestuinActivities extends HTMLElement {
         <h2 aria-live="polite">${esc(title[0].toUpperCase() + title.slice(1))}${index === 0 ? ` <span class="pill">${esc(t.now)}</span>` : ""}</h2>
         <button class="nav" data-step="1" aria-label="${esc(t.following)}" ${index === months.length - 1 ? "disabled" : ""}>›</button>
       </div>
-      <div class="cards">${cards}</div>${quiet}`;
+      <div class="cards">${own}${cards}</div>${quiet}`;
   }
 
   // ---------- drawing and clicking ----------
 
   _render(focus) {
     const t = this._t;
-    if (!this._data.months.some((m) => m.jobs.length)) {
+    if (!this._data.months.some((m) => m.jobs.length || m.tasks?.length)) {
       this._frame(`<p class="empty">${esc(t.empty)}</p>`);
       return;
     }
@@ -291,16 +319,44 @@ class MoestuinActivities extends HTMLElement {
       this._render(`[data-step="${el.dataset.step}"]`);
     });
     on("[data-job]", (el) => this._done(el.dataset));
+    on("[data-later]", ({ dataset }) => {
+      const key = `${dataset.later} ${dataset.ref}`;
+      this._later = this._later === key ? null : key;
+      this._render();
+      this.shadowRoot.querySelector("moestuin-later")?.focus();
+    });
+    on("[data-sooner]", ({ dataset }) => this._put_off(dataset.sooner, dataset.ref, ""));
+    const later = root.querySelector("moestuin-later");
+    if (later) {
+      later.options = this._context;
+      later.toggleAttribute("dark", this._context.dark);
+      later.addEventListener("later", (ev) => {
+        const [job, ref] = this._later.split(" ");
+        this._later = null;
+        if (ev.detail) this._put_off(job, ref, ev.detail);
+        else this._render();
+      });
+    }
+    on("[data-how]", (el) => {
+      const job = el.dataset.how;
+      if (!this._how.delete(job)) this._how.add(job);
+      this._render(`[data-how="${job}"]`);
+    });
+    root.querySelectorAll("[data-pictures]").forEach((el) => {
+      const month = this._data.months.find((m) => this._key(m) === this._selected);
+      const { plants } = month.jobs.find((job) => job.job === el.dataset.pictures);
+      el.replaceWith(this._context.pruning({ job: el.dataset.pictures, crops: [...new Set(plants.map((p) => p.crop_id).filter(Boolean))].sort() }));
+    });
     if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
   }
 
-  async _done({ job, plant, block }) {
-    const { hass } = this._context;
+  _put_off(job, plant, date) {
+    return this._change((hass) => hass.callService("moestuin", "postpone_job", { job, plant, date }));
+  }
+
+  _done({ job, plant, block }) {
     const info = this._data.jobs[job];
-    this._busy = true;
-    this._error = false;
-    this._render();
-    try {
+    return this._change(async (hass) => {
       if (block) await hass.callService("moestuin", "complete_plan_task", { block_id: block, action: job });
       else {
         const data = { plant, action: info.action };
@@ -308,6 +364,15 @@ class MoestuinActivities extends HTMLElement {
         if (info.action !== job) Object.assign(data, { job, notes: info.title });
         await hass.callService("moestuin", "log_action", data);
       }
+    });
+  }
+
+  async _change(work) {
+    this._busy = true;
+    this._error = false;
+    this._render();
+    try {
+      await work(this._context.hass);
     } catch (err) {
       console.error("Harvestino: could not record the job", err);
       this._error = true;
@@ -351,6 +416,9 @@ const STYLES = `
   thead .sel { border-radius: 10px 10px 0 0; color: var(--green-dark); }
   tbody tr:last-child .sel { border-radius: 0 0 10px 10px; }
   .newyear { border-left: 2px dotted var(--line); }
+  .how { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--green-dark); font-weight: 700; --mdc-icon-size: 20px; }
+  .cards > section:has(moestuin-pruning) { column-span: all; margin-top: 14px; }
+  moestuin-pruning { margin: 6px 0 16px; }
   .month-head { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 12px; }
   h2 { font-size: 1.4rem; flex: 0 1 11em; text-align: center; }
   .pill { font-size: 0.8rem; vertical-align: middle; background: var(--soft); color: var(--green-dark); border-radius: 999px; padding: 3px 10px; }
@@ -364,13 +432,14 @@ const STYLES = `
   h4 { font-size: 0.98rem; }
   .job p { font-size: 0.88rem; }
   ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
-  li { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; }
   li img { width: 32px; height: 32px; flex: none; }
-  .who { flex: 1; min-width: 0; line-height: 1.25; }
+  .who { flex: 1 1 84px; min-width: 0; line-height: 1.25; }
   .who .muted { display: block; font-size: 0.84rem; }
   .who em { font-style: normal; font-size: 0.78rem; font-weight: 700; background: #fdf0c8; color: #5c4400; border-radius: 999px; padding: 2px 8px; }
   li.done b { font-weight: 400; color: var(--muted); }
   .tick { flex: none; border-radius: 12px; padding: 7px 13px; font-weight: 700; font-size: 0.88rem; background: var(--soft); color: var(--green-dark); }
+  .move { flex: none; margin-left: auto; padding: 7px 2px; font-weight: 700; font-size: 0.84rem; color: var(--muted); }
   .ready { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--green-dark); font-size: 0.88rem; --mdc-icon-size: 18px; }
   .amount { margin-top: 8px; font-size: 0.9rem; }
   .amount div { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }

@@ -62,7 +62,7 @@ const TEXTS = {
     soils: { rich: "humusrijk", loose: "los en steenvrij", well_drained: "goed doorlatend", any: "elke tuingrond" },
     days: (n) => `±${n} dagen`,
     week: "l/m² per week",
-    grow: "Teeltinfo",
+    pruning: "Snoeien", grow: "Teeltinfo",
     kitchen: "In de keuken",
     source: "Bron",
     tips: { thinning: "Zaaien en uitdunnen", water: "Water geven", fertilizer: "Bemesten", care: "Extra aandacht", bolting: "Bloeien en doorschieten", expert: "Extra tip", taste: "Smaak", cooking: "Bereiding", dishes: "Gerechten", flower: "Bloemen eten" },
@@ -121,7 +121,7 @@ const TEXTS = {
     soils: { rich: "rich in humus", loose: "loose and stone-free", well_drained: "well drained", any: "any garden soil" },
     days: (n) => `about ${n} days`,
     week: "l/m² per week",
-    grow: "Growing info",
+    pruning: "Pruning", grow: "Growing info",
     kitchen: "In the kitchen",
     source: "Source",
     tips: { thinning: "Sowing and thinning", water: "Watering", fertilizer: "Feeding", care: "Extra attention", bolting: "Flowering and bolting", expert: "Extra tip", taste: "Taste", cooking: "Cooking", dishes: "Dishes", flower: "Eating the flowers" },
@@ -180,7 +180,7 @@ const TEXTS = {
     soils: { rich: "riche en humus", loose: "meuble et sans cailloux", well_drained: "bien drainé", any: "toute terre de jardin" },
     days: (n) => `environ ${n} jours`,
     week: "l/m² par semaine",
-    grow: "Conseils de culture",
+    pruning: "Taille", grow: "Conseils de culture",
     kitchen: "En cuisine",
     source: "Source",
     tips: { thinning: "Semis et éclaircissage", water: "Arrosage", fertilizer: "Fertilisation", care: "À surveiller", bolting: "Floraison et montée en graines", expert: "Conseil en plus", taste: "Goût", cooking: "Préparation", dishes: "Plats", flower: "Manger les fleurs" },
@@ -239,7 +239,7 @@ const TEXTS = {
     soils: { rich: "humusreich", loose: "locker und steinfrei", well_drained: "durchlässig", any: "jeder Gartenboden" },
     days: (n) => `etwa ${n} Tage`,
     week: "l/m² pro Woche",
-    grow: "Anbautipps",
+    pruning: "Schnitt", grow: "Anbautipps",
     kitchen: "In der Küche",
     source: "Quelle",
     tips: { thinning: "Säen und ausdünnen", water: "Gießen", fertilizer: "Düngen", care: "Besonders beachten", bolting: "Blüte und Schießen", expert: "Extra-Tipp", taste: "Geschmack", cooking: "Zubereitung", dishes: "Gerichte", flower: "Blüten essen" },
@@ -561,6 +561,7 @@ class MoestuinGuide extends HTMLElement {
         <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "bolting", "expert"])}</section>
         ${p.eaten === false ? "" : `<section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>`}
       </div>
+      ${p.pruning ? `<section><h3>${esc(t.pruning)}</h3><div id="pruning"></div></section>` : ""}
       ${kinds.length ? `<section class="nb"><h3>${esc(t.varieties)}</h3>${bySeason.length
           ? bySeason.map(([s, list]) => `<h4>${esc(t.seasons[s])}</h4>${chips(list)}${list.length > 12 ? `<button class="link" data-season="${s}">${esc(t.all_varieties(list.length))}</button>` : ""}`).join("")
           : chips(kinds)}
@@ -572,6 +573,7 @@ class MoestuinGuide extends HTMLElement {
     root.querySelectorAll("[data-season]").forEach((btn) => btn.addEventListener("click", () => this._showVarieties(p.id, btn.dataset.season)));
     root.querySelector("#add").addEventListener("click", (ev) => this._add(ev.currentTarget));
     root.querySelectorAll("[data-plant]").forEach((btn) => btn.addEventListener("click", () => this._open(btn.dataset.plant)));
+    root.querySelector("#pruning")?.replaceWith(this._context.pruning({ crops: [p.crop_id] }));
     root.querySelector("h2").focus({ preventScroll: true });
     this.scrollIntoView({ block: "start" });
   }

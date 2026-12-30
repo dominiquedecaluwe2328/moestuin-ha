@@ -34,6 +34,7 @@ ATTR_NOTE_ID: Final = "note_id"
 ATTR_TITLE: Final = "title"
 ATTR_TEXT: Final = "text"
 ATTR_PINNED: Final = "pinned"
+ATTR_PRUNING: Final = "pruning"
 MAX_TITLE: Final = 120
 MAX_TEXT: Final = 10000
 
@@ -51,6 +52,7 @@ class Note:
     photo: str | None = None
     pinned: bool = False
     by: str | None = None
+    pruning: str | None = None  # a picture of your own with this pruning guide, see pruning.py
 
     def forget(self, key: str, name: str) -> None:
         """The plant or bed is gone: keep the note, and say what it was about."""
@@ -73,6 +75,7 @@ SAVE_NOTE_SCHEMA: Final = vol.Schema(
         vol.Optional(ATTR_BED): _optional(cv.string),
         vol.Optional(ATTR_PHOTO): _optional(vol.All(cv.string, vol.Match(r"^media-source://"))),
         vol.Optional(ATTR_PINNED): cv.boolean,
+        vol.Optional(ATTR_PRUNING): _optional(cv.slug),
     }
 )
 DELETE_NOTE_SCHEMA: Final = vol.Schema({vol.Required(ATTR_NOTE_ID): cv.string})
@@ -107,6 +110,8 @@ def _apply(note: Note, changes: dict[str, Any], data: MoestuinData) -> None:
         note.photo = photo
     if ATTR_PINNED in changes:
         note.pinned = changes[ATTR_PINNED]
+    if ATTR_PRUNING in changes:
+        note.pruning = changes[ATTR_PRUNING] or None
     if not (note.title or note.text or note.photo):
         raise _error("empty_note")
 

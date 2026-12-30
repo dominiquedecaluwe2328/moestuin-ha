@@ -17,6 +17,7 @@ from .const import (
     CONF_NOTIFY_CHECKUPS,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
+    CONF_NOTIFY_TASKS,
     CONF_NOTIFY_WATER,
     FORECAST_DAYS,
     IN_GROUND_ACTIONS,
@@ -28,6 +29,7 @@ from .i18n import pick
 from .locations import COVERED, NIGHT_WARMTH_C, OPEN, cold_advice, dry_days_for, ground, place_months, place_text, too_cold
 from .soils import water_days
 from .pests import pest_focus
+from .tasks import is_put_off, task_lines
 from .texts import day_text, text
 from .water import RAIN_COMING_MM, bed_water_status
 
@@ -358,6 +360,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
     weather = data.weather.data
     garden = data.garden
     weekend = _weekend(weather, today)
+    sunday = today + timedelta(days=1)
 
     start: dict[str, list[str]] = {action: [] for action in START_ACTIONS}
     waiting: dict[str, list[str]] = {"cold": [], "wet": [], "hot": []}
@@ -374,6 +377,8 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         hold = _hold(weather, weekend, plant.min_temp_c, location)
         if action := _next_step(plant, today, hold, location):
             not_outside.add(plant.uid)
+            if is_put_off(garden, action, plant.uid, sunday):
+                continue
             plan(plant.name if action == ACTION_SOW_INDOORS else _placed(plant.name, language, location), action, hold)
 
     places = [OPEN, *(place for place in COVERED if any(bed.location == place for bed in garden.beds))]
@@ -382,7 +387,7 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         crop = data.crops.get(seed.crop_id) if seed.crop_id else None
         if crop is None or crop.id in growing_crops:
             continue
-        if seed.as_attributes(data.crops, today.year, month)["status"] == "old":
+        if seed.as_attributes(data.crops, today)["status"] == "old":
             continue
         # In open ground when that is possible, otherwise under glass if there is any.
         for location in places:
@@ -400,15 +405,19 @@ def weekly_message(data: MoestuinData, now: datetime) -> str:
         feed = [
             plant.name
             for plant in garden.outside(today)
-            if plant.uid not in not_outside and (due := plant.next_fertilize(today)) and due <= until
+            if plant.uid not in not_outside and (due := garden.next_feed(plant, today)) and due <= until
         ]
     if feed and (hold := _hold(weather, weekend, None)):
         waiting[hold].append(f"{_t(language, 'feeding_task')} ({_names(feed, language)})")
         feed = []
 
-    harvest = [plant.name for plant in garden.plants if plant.ready_to_harvest(today, garden.location_of(plant))]
+    harvest = [
+        plant.name
+        for plant in garden.plants
+        if plant.ready_to_harvest(today, garden.location_of(plant)) and not is_put_off(garden, ACTION_HARVEST, plant.uid, sunday)
+    ]
 
-    tasks: list[str] = []
+    tasks: list[str] = task_lines(data, today, late=True) if data.option(CONF_NOTIFY_TASKS, True) else []
     best = _best_day(weekend)
     if best and len(weekend) > 1 and (start[ACTION_SOW_OUTDOORS] or start[ACTION_PLANT_OUT] or feed):
         tasks.append(_t(language, "best_day", day=_t(language, f"day.{best.day.weekday()}")))
