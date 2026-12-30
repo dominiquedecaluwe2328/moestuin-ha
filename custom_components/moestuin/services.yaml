@@ -27,6 +27,7 @@ add_plant:
             - "brussels_sprouts"
             - "broccoli"
             - "cauliflower"
+            - "winter_cauliflower"
             - "cabbage"
             - "kohlrabi"
             - "radish"
@@ -148,6 +149,19 @@ add_plant:
       example: "Bed 1"
       selector:
         text:
+    count:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 10000
+          mode: box
+    beds:
+      required: false
+      example: '[{"bed": "Bed 1", "count": 4}, {"bed": "Bed 2", "count": 3}]'
+      selector:
+        object:
+
 log_action:
   fields:
     plant:
@@ -216,6 +230,10 @@ log_action:
       example: "earth_up"
       selector:
         text:
+    everywhere:
+      required: false
+      selector:
+        boolean:
 
 remove_log_entry:
   fields:
@@ -302,6 +320,16 @@ save_bed:
           max: 100000
           unit_of_measurement: cm
           mode: box
+    outline:
+      required: false
+      example: '[[0, 0], [600, 0], [1000, 400], [1000, 1000], [0, 1000]]'
+      selector:
+        object:
+    cutouts:
+      required: false
+      example: '[{"x": 100, "y": 0, "width": 40, "length": 120}]'
+      selector:
+        object:
     moisture_entity:
       required: false
       selector:
@@ -394,6 +422,22 @@ save_seed:
       required: false
       selector:
         text:
+    germination:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    tested_on:
+      required: false
+      selector:
+        date:
+    storage:
+      required: false
+      example: "Blik in de schuur"
+      selector:
+        text:
 identify_problem:
   fields:
     photo:
@@ -438,6 +482,20 @@ review_plant:
       required: false
       selector:
         text:
+set_plant_count:
+  fields:
+    plant:
+      required: true
+      example: "Tomaat"
+      selector:
+        text:
+    count:
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 10000
+          mode: box
 delete_seed:
   fields:
     seed_id:
@@ -823,9 +881,109 @@ save_note:
       required: false
       selector:
         boolean:
+    pruning:
+      required: false
+      example: "pome"
+      selector:
+        text:
 delete_note:
   fields:
     note_id:
       required: true
       selector:
         text:
+save_task:
+  fields:
+    task_id:
+      required: false
+      selector:
+        text:
+    title:
+      required: false
+      example: "Gras maaien"
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:
+    every:
+      required: false
+      example: 2
+      selector:
+        number:
+          min: 0
+          max: 365
+          mode: box
+    unit:
+      required: false
+      example: "week"
+      selector:
+        select:
+          translation_key: task_unit
+          options: ["day", "week", "month", "year"]
+    until:
+      required: false
+      selector:
+        date:
+    notes:
+      required: false
+      selector:
+        text:
+          multiline: true
+    plant:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    bed:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
+complete_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:
+    undo:
+      required: false
+      selector:
+        boolean:
+postpone_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    date:
+      required: true
+      selector:
+        date:
+delete_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+postpone_job:
+  fields:
+    job:
+      required: true
+      example: "fertilize"
+      selector:
+        text:
+    plant:
+      required: true
+      example: "Tomaat"
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:

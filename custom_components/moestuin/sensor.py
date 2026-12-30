@@ -24,6 +24,7 @@ from .checkups import open_count
 from .climate import AUTO, CONF_CLIMATE, sow_season
 from .task_weather import best_days
 from .water import bed_water_status
+from .who import viewers
 from .texts import MONTHS
 from .year_plan_sensor import YearPlanSensor
 
@@ -221,6 +222,7 @@ class GardenSensor(MoestuinEntity, SensorEntity):
             "plants": [
                 {
                     **plant.as_attributes(language, garden.location_of(plant)),
+                    "next_fertilize": feed.isoformat() if (feed := garden.next_feed(plant, today)) else None,
                     "shop_url": self.data.shop_url(plant.name),
                     "rotation_warning": rotation(plant),
                     **ground_facts(
@@ -239,10 +241,13 @@ class GardenSensor(MoestuinEntity, SensorEntity):
             ],
             # How the screens show everything, see moestuin-card.js.
             "preferences": {"language": language, **self.data.units.as_dict()},
+            # These users can only look, so their screens leave out the buttons to change things.
+            "viewers": viewers(self.hass),
             "soil": garden.soil,
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "reviews": garden.reviews(),
             "notebook_changed": garden.notebook_changed,
+            "tasks_changed": garden.tasks_changed,
             "open_checkups": open_count(self.data, today),
             "shop_name": self.data.shop.name if self.data.shop.active else None,
         }
@@ -361,7 +366,7 @@ class SeedStockSensor(MoestuinEntity, SensorEntity):
         today = dt_util.now().date()
         seeds = []
         for seed in sorted(self.data.garden.seeds, key=lambda s: (s.name.casefold(), s.variety or "")):
-            item = seed.as_attributes(self.data.crops, today.year, today.month)
+            item = seed.as_attributes(self.data.crops, today)
             item["shop_url"] = self.data.shop_url(seed.name)
             seeds.append(item)
         return {"seeds": seeds}

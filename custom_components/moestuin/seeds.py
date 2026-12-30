@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from datetime import date
 from typing import Any
 
 from .const import ACTION_SOW_INDOORS, ACTION_SOW_OUTDOORS
@@ -23,6 +24,23 @@ SEED_LIFE_YEARS: dict[str, int] = {
 SEED_LIFE_BY_CROP: dict[str, int] = {"parsnip": 1, "salsify": 1, "spinach": 3, "chives": 2}
 DEFAULT_SEED_LIFE = 3
 
+# How well seeds germinate (%) decides how thickly to sow them; the same steps as in advice.ts.
+GOOD_GERMINATION = 75
+FAIR_GERMINATION = 50
+POOR_GERMINATION = 25
+TEST_COUNTS_DAYS = 365  # a germination test says something about seeds past their date for this long
+
+
+def sow_advice(germination: int | None) -> str | None:
+    """Return how to sow seeds that germinate this well: normal, thicker, double or replace."""
+    if germination is None:
+        return None
+    if germination >= GOOD_GERMINATION:
+        return "normal"
+    if germination >= FAIR_GERMINATION:
+        return "thicker"
+    return "double" if germination >= POOR_GERMINATION else "replace"
+
 
 @dataclass(slots=True)
 class Seed:
@@ -36,6 +54,9 @@ class Seed:
     use_by: int | None = None  # last year they germinate well; None = computed
     amount: str | None = None
     notes: str | None = None
+    germination: int | None = None  # % that comes up, from the packet or from a test
+    tested_on: str | None = None  # day of your own germination test; None: it is on the packet
+    storage: str | None = None  # where the packet is kept
 
     def last_good_year(self, crops: CropDatabase) -> int | None:
         """Return the last year these seeds germinate well."""
@@ -49,12 +70,19 @@ class Seed:
         )
         return self.year + life
 
-    def as_attributes(self, crops: CropDatabase, year: int, month: int) -> dict[str, Any]:
+    def as_attributes(self, crops: CropDatabase, today: date) -> dict[str, Any]:
         """Return the seed with its status for the dashboard."""
         last = self.last_good_year(crops)
-        status = "ok" if last is None or last > year else "use_this_year" if last == year else "old"
+        status = "ok" if last is None or last > today.year else "use_this_year" if last == today.year else "old"
+        if status == "old" and self._passed_test(today):
+            status = "use_this_year"  # past their date, but they still come up
         crop = crops.get(self.crop_id) if self.crop_id else None
         sow_now = bool(
-            crop and (month in crop.months(ACTION_SOW_INDOORS) or month in crop.months(ACTION_SOW_OUTDOORS))
+            crop and (today.month in crop.months(ACTION_SOW_INDOORS) or today.month in crop.months(ACTION_SOW_OUTDOORS))
         )
-        return {**asdict(self), "last_good_year": last, "status": status, "sow_now": sow_now}
+        return {**asdict(self), "last_good_year": last, "status": status, "sow_now": sow_now, "sow_advice": sow_advice(self.germination)}
+
+    def _passed_test(self, today: date) -> bool:
+        if not self.tested_on or (self.germination or 0) < FAIR_GERMINATION:
+            return False
+        return (today - date.fromisoformat(self.tested_on)).days <= TEST_COUNTS_DAYS

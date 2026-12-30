@@ -143,6 +143,9 @@ def async_register_year_plan_services(hass: HomeAssistant, loaded: Callable[[], 
             plant.add_log(action, day)
             plant.put_in(bed.id if bed else plant.bed_id)
             await data.garden.async_update(plant)
+        if plant.count is None and block.count:
+            plant.count = block.count  # to compare the harvest per plant later
+            await data.garden.async_update(plant)
         block.plant_uid = plant.uid
         await data.year_plans.async_save(plan)
         return plant.as_attributes(data.language)

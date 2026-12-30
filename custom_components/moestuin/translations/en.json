@@ -16,6 +16,7 @@
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
+          "notify_email": "Also send by email with",
           "notify_weekly": "Weekend overview on Saturday morning",
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
@@ -23,6 +24,7 @@
           "notify_fertilize": "Notify when it is time to feed",
           "notify_microgreens": "Notify when microgreens can go into the light or are ready",
           "notify_checkups": "Ask how your plants are doing, also after severe weather",
+          "notify_tasks": "Notification on the day of your own tasks",
           "notify_time": "Time for notifications",
           "sidebar": "Show Harvestino in the sidebar",
           "shop_links": "Show seed shop links"
@@ -35,6 +37,7 @@
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
+          "notify_email": "All notifications of a day in one email. First set up the SMTP integration of Home Assistant with your own mail address. Leave empty to turn email off.",
           "sidebar": "Adds a Harvestino app to the Home Assistant menu.",
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Harvestino may receive a small commission through these links, at no extra cost to you.",
           "notify_weekly": "One message with what you can do that weekend, matched to the weather. Replaces the separate messages for watering, feeding and the monthly overview. Only real frost and drought in warm weather are also reported on other days.",
@@ -57,6 +60,7 @@
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
+          "notify_email": "Also send by email with",
           "notify_weekly": "Weekend overview on Saturday morning",
           "notify_frost": "Notify about night frost",
           "notify_water": "Notify about dry weather",
@@ -64,6 +68,7 @@
           "notify_fertilize": "Notify when it is time to feed",
           "notify_microgreens": "Notify when microgreens can go into the light or are ready",
           "notify_checkups": "Ask how your plants are doing, also after severe weather",
+          "notify_tasks": "Notification on the day of your own tasks",
           "notify_time": "Time for notifications",
           "sidebar": "Show Harvestino in the sidebar",
           "shop_links": "Show seed shop links",
@@ -78,6 +83,7 @@
           "weather_entity": "The weather at your location, for example from Met.no.",
           "ai_task_entity": "Fills in details for plants that are not in the built-in list. Leave empty to use Home Assistant's default AI.",
           "notify_service": "For example the Home Assistant app on your phone. Leave empty to turn notifications off.",
+          "notify_email": "All notifications of a day in one email. First set up the SMTP integration of Home Assistant with your own mail address. Leave empty to turn email off.",
           "sidebar": "Adds a Harvestino app to the Home Assistant menu.",
           "shop_links": "Shows a link to buy seeds next to crops. The maker of Harvestino may receive a small commission through these links, at no extra cost to you.",
           "share_new_plants": "Sends the name and the AI-filled growing details of plants that are not in the list to the Harvestino makers, so they can be added in a later version. Nothing about you or your garden is sent.",
@@ -466,6 +472,14 @@
         "partial_shade": "Partial shade",
         "shade": "Shade"
       }
+    },
+    "task_unit": {
+      "options": {
+        "day": "days",
+        "week": "weeks",
+        "month": "months",
+        "year": "years"
+      }
     }
   },
   "entity": {
@@ -529,6 +543,9 @@
     "todo": {
       "my_garden": {
         "name": "My garden"
+      },
+      "tasks": {
+        "name": "Own tasks"
       }
     }
   },
@@ -589,6 +606,27 @@
     },
     "empty_note": {
       "message": "Write something first or add a photo."
+    },
+    "only_look": {
+      "message": "You can only look at this garden. Ask an administrator of Home Assistant if you want to make changes too."
+    },
+    "task_not_found": {
+      "message": "This task is no longer on your list."
+    },
+    "task_needs_title": {
+      "message": "Fill in what you want to do."
+    },
+    "task_ends_early": {
+      "message": "The end date is before the first time."
+    },
+    "task_done": {
+      "message": "This task is already done."
+    },
+    "postpone_to_past": {
+      "message": "Choose a later day."
+    },
+    "job_not_found": {
+      "message": "This job cannot be put off."
     }
   },
   "services": {
@@ -615,6 +653,14 @@
         "bed": {
           "name": "Bed",
           "description": "Name or id of the bed on your garden plan."
+        },
+        "count": {
+          "name": "Number",
+          "description": "How many plants there are."
+        },
+        "beds": {
+          "name": "Beds",
+          "description": "For several beds at once: a list with for each bed the name or id (bed) and the number of plants (count). Leave Bed and Number empty then."
         }
       }
     },
@@ -657,6 +703,10 @@
         "job": {
           "name": "Job",
           "description": "Which job it was, for example earth_up. The activity calendar fills this in."
+        },
+        "everywhere": {
+          "name": "In all beds",
+          "description": "Record this for this variety in every bed it grows in. A harvest is then shared out over the beds. For a harvest by name this happens by itself."
         }
       }
     },
@@ -713,6 +763,14 @@
         "length": {
           "name": "Length",
           "description": "In centimetres."
+        },
+        "outline": {
+          "name": "Shape",
+          "description": "Which part of the bed is soil. Empty is the whole box, round is a circle, or corners in thousandths of the width and length. It is easier in the drawing."
+        },
+        "cutouts": {
+          "name": "Cut-outs",
+          "description": "Spots without soil, such as a path, in cm from the top left corner of the bed."
         },
         "moisture_entity": {
           "name": "Soil moisture sensor",
@@ -831,6 +889,18 @@
         "notes": {
           "name": "Notes",
           "description": "For example the variety or the spot in the garden."
+        },
+        "germination": {
+          "name": "Germination",
+          "description": "How many percent of the seeds come up, from the packet or from your own test."
+        },
+        "tested_on": {
+          "name": "Tested on",
+          "description": "Day of your own germination test. Leave empty when the number is on the packet."
+        },
+        "storage": {
+          "name": "Storage place",
+          "description": "Where you keep the packet, for example in a tin in the shed."
         }
       }
     },
@@ -882,7 +952,7 @@
         },
         "plants": {
           "name": "Plants",
-          "description": "List with the name or id of each plant and an area: x, y, width and length in cm from the top left corner of the bed. Without an area the drawing picks a spot."
+          "description": "List with the name or id of each plant and an area: x, y, width and length in cm from the top left corner of the bed. Without an area the drawing picks a spot. With spots every plant stands on its own: a list with x and y for each plant."
         }
       }
     },
@@ -1129,6 +1199,10 @@
         "pinned": {
           "name": "Pin",
           "description": "Keeps the note at the top."
+        },
+        "pruning": {
+          "name": "Pruning guide",
+          "description": "Shows the photo with the pictures of this pruning guide, for example pome (apple and pear). Optional."
         }
       }
     },
@@ -1139,6 +1213,122 @@
         "note_id": {
           "name": "Note ID",
           "description": "Note ID"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Set number of plants",
+      "description": "Records how many plants there are, so you can compare the harvest per plant.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name or id of a plant in your garden."
+        },
+        "count": {
+          "name": "Number",
+          "description": "How many plants there are."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Save task",
+      "description": "Adds your own task to the garden or changes one.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Leave empty to make a new task."
+        },
+        "title": {
+          "name": "Task",
+          "description": "What you want to do."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The first time. Leave empty for today."
+        },
+        "every": {
+          "name": "Repeat every",
+          "description": "Number of days, weeks, months or years. Empty or 0 means once."
+        },
+        "unit": {
+          "name": "Unit",
+          "description": "Days, weeks, months or years."
+        },
+        "until": {
+          "name": "Until",
+          "description": "The task does not come back after this day. Optional."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Optional."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Name or ID of a plant in your garden. Optional."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or ID of a bed. Optional."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Tick off task",
+      "description": "A repeating task moves to its next time.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Which task."
+        },
+        "date": {
+          "name": "Date",
+          "description": "When it was done. Leave empty for today."
+        },
+        "undo": {
+          "name": "Undo",
+          "description": "Takes the last tick away."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Put off task",
+      "description": "Moves a task to a later day. The times after that do not change.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Which task."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The new day."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Delete task",
+      "description": "Removes your own task.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "Which task."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Put off job",
+      "description": "Puts off a job from the activity calendar. You get no notification about it until that day.",
+      "fields": {
+        "job": {
+          "name": "Job",
+          "description": "For example fertilize or harvest."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Name or ID of a plant in your garden."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The new day. Leave empty to put the job back at its own time."
         }
       }
     }

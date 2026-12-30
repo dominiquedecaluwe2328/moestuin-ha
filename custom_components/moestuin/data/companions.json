@@ -48,7 +48,8 @@
    "romaine",
    "romanesco",
    "savoy_cabbage",
-   "wild_garlic"
+   "wild_garlic",
+   "winter_cauliflower"
   ],
   "enemies": [
    "runner_bean",
@@ -237,7 +238,8 @@
    "red_cabbage",
    "romanesco",
    "savoy_cabbage",
-   "tomato"
+   "tomato",
+   "winter_cauliflower"
   ],
   "enemies": [
    "iceberg_lettuce",
@@ -264,7 +266,8 @@
    "red_cabbage",
    "romanesco",
    "savoy_cabbage",
-   "tomato"
+   "tomato",
+   "winter_cauliflower"
   ],
   "enemies": [
    "iceberg_lettuce",
@@ -433,7 +436,8 @@
    "red_cabbage",
    "romaine",
    "romanesco",
-   "savoy_cabbage"
+   "savoy_cabbage",
+   "winter_cauliflower"
   ],
   "enemies": [
    "carrot",
@@ -630,7 +634,8 @@
    "strawberry",
    "swiss_chard",
    "tomato",
-   "watermelon"
+   "watermelon",
+   "winter_cauliflower"
   ],
   "enemies": [
    "celeriac",
@@ -770,7 +775,8 @@
    "strawberry",
    "swiss_chard",
    "tomato",
-   "watermelon"
+   "watermelon",
+   "winter_cauliflower"
   ],
   "enemies": [
    "celeriac",
@@ -847,7 +853,8 @@
    "romanesco",
    "savoy_cabbage",
    "turnip",
-   "turnip_greens"
+   "turnip_greens",
+   "winter_cauliflower"
   ]
  },
  "nz_spinach": {
@@ -1159,7 +1166,8 @@
    "strawberry",
    "swiss_chard",
    "tomato",
-   "watermelon"
+   "watermelon",
+   "winter_cauliflower"
   ],
   "enemies": [
    "celeriac",
@@ -1232,7 +1240,8 @@
    "romanesco",
    "rosemary",
    "salad_burnet",
-   "savoy_cabbage"
+   "savoy_cabbage",
+   "winter_cauliflower"
   ],
   "enemies": [
    "cucumber",
@@ -1342,7 +1351,8 @@
    "romanesco",
    "savoy_cabbage",
    "strawberry",
-   "tomato"
+   "tomato",
+   "winter_cauliflower"
   ],
   "enemies": [
    "beetroot",
@@ -1388,7 +1398,8 @@
    "pointed_cabbage",
    "red_cabbage",
    "romanesco",
-   "savoy_cabbage"
+   "savoy_cabbage",
+   "winter_cauliflower"
   ]
  },
  "summer_purslane": {
@@ -1452,7 +1463,8 @@
    "salad_burnet",
    "savoy_cabbage",
    "strawberry",
-   "tomato"
+   "tomato",
+   "winter_cauliflower"
   ],
   "enemies": []
  },
@@ -1535,6 +1547,24 @@
    "pea",
    "runner_bean",
    "snow_pea"
+  ]
+ },
+ "winter_cauliflower": {
+  "friends": [
+   "beetroot",
+   "celeriac",
+   "celery",
+   "dill",
+   "iceberg_lettuce",
+   "lettuce",
+   "romaine",
+   "sage",
+   "spinach",
+   "thyme"
+  ],
+  "enemies": [
+   "mustard",
+   "strawberry"
   ]
  }
 }

@@ -19,6 +19,7 @@ from .const import ACTION_HARVEST, ACTIONS, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
 from .crops import Crop, CropDatabase, Variety
 from .data import MoestuinData
 from .garden import crop_details
+from .pruning import PRUNING_JOBS
 from .soils import crop_soils
 from .i18n import pick
 
@@ -156,4 +157,8 @@ def ws_guide_plant(
     if data is None or plant is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown plant")
         return
-    connection.send_result(msg["id"], {**plant, "garden_soil": data.garden.soil, "shop_url": data.shop_url(plant["name"])})
+    pruning = any(job in PRUNING_JOBS for job, _ in data.jobs.rules_for(plant["crop_id"]))
+    connection.send_result(
+        msg["id"],
+        {**plant, "garden_soil": data.garden.soil, "shop_url": data.shop_url(plant["name"]), "pruning": pruning},
+    )

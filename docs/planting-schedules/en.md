@@ -118,6 +118,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | April - May |  | June | August - September |
 | White mustard (green manure) |  | March - September |  | May - November |
 | Wild garlic |  |  | September - October | March - May |
+| Winter cauliflower | June - July | June - July | July - August | March - May |
 | Winter purslane |  | August - September |  | October - March |
 
 ## Continental
@@ -237,6 +238,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | April - May |  | June | August - September |
 | White mustard (green manure) |  | March - September |  | May - November |
 | Wild garlic |  |  | September - October | March - May |
+| Winter cauliflower | June - July | June - July | July - August | March - May |
 | Winter purslane |  | August - September |  | March, October - December |
 
 ## Cool
@@ -355,6 +357,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | May |  | June | September - October |
 | White mustard (green manure) |  | April - August |  | June - November |
 | Wild garlic |  |  | September | April - May |
+| Winter cauliflower | June - July | June - July | July - August | April - May |
 | Winter purslane |  | August |  | October - March |
 
 ## Short summer
@@ -473,6 +476,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | May |  | June | September |
 | White mustard (green manure) |  | May - August |  | June - October |
 | Wild garlic |  |  | September | May |
+| Winter cauliflower | June - July | June - July | July - August | May |
 | Winter purslane |  | August |  | October |
 
 ## Mild
@@ -592,6 +596,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | March - May |  | May - June | July - October |
 | White mustard (green manure) |  | February - October |  | April - November |
 | Wild garlic |  |  | September - October | March - May |
+| Winter cauliflower | June - July | June - July | July - August | March - May |
 | Winter purslane |  | August - October |  | October - March |
 
 ## Almost no frost
@@ -711,6 +716,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | March |  | April - May | July - August |
 | White mustard (green manure) |  | January - February, September - November |  | November - May |
 | Wild garlic |  |  | September - October | March - May |
+| Winter cauliflower | August - October | September - October | October - January | December - May |
 | Winter purslane |  | October - February |  | November - April |
 
 ## No frost, tropical
@@ -829,6 +835,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | November - January |  | December - March | March - June |
 | White mustard (green manure) |  | October - January |  | November - April |
 | Wild garlic |  |  | September - October | March - May |
+| Winter cauliflower | August - October | September - November | October - January | December - April |
 | Winter purslane |  | October - February |  | November - March |
 
 ## Southern hemisphere, cool high country
@@ -947,6 +954,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | November |  | December | March - April |
 | White mustard (green manure) |  | October - February |  | December - May |
 | Wild garlic |  |  | March | October - November |
+| Winter cauliflower | December - January | December - January | January - February | October - November |
 | Winter purslane |  | February |  | April - September |
 
 ## Southern hemisphere, temperate with frost
@@ -1065,6 +1073,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | October - November |  | December | February - March |
 | White mustard (green manure) |  | September - March |  | November - May |
 | Wild garlic |  |  | March - April | September - November |
+| Winter cauliflower | December - January | December - January | January - February | September - November |
 | Winter purslane |  | February - March |  | April - September |
 
 ## Southern hemisphere, mild with light frost
@@ -1183,6 +1192,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | September - November |  | November - December | January - April |
 | White mustard (green manure) |  | August - April |  | October - May |
 | Wild garlic |  |  | March - April | September - November |
+| Winter cauliflower | December - January | December - January | January - February | September - November |
 | Winter purslane |  | February - April |  | April - September |
 
 ## Southern hemisphere, almost no frost
@@ -1301,6 +1311,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | September |  | October - November | January - February |
 | White mustard (green manure) |  | March - May, July - August |  | May - November |
 | Wild garlic |  |  | March - April | September - November |
+| Winter cauliflower | February - April | March - April | April - July | June - November |
 | Winter purslane |  | April - August |  | May - October |
 
 ## Southern hemisphere, subtropical
@@ -1419,6 +1430,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | August |  | September - October | November - February |
 | White mustard (green manure) |  | March - May, July - August |  | May - November |
 | Wild garlic |  |  | March - April | September - November |
+| Winter cauliflower | February - May | March - April | March - July | May - October |
 | Winter purslane |  | March - July |  | May - September |
 
 ## Southern hemisphere, tropical
@@ -1536,4 +1548,5 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | May - July |  | June - September | September - December |
 | White mustard (green manure) |  | April - July |  | May - October |
 | Wild garlic |  |  | March - April | September - November |
+| Winter cauliflower | February - April | March - May | April - July | June - October |
 | Winter purslane |  | April - August |  | May - September |

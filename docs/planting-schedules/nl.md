@@ -113,6 +113,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | augustus - september |  | oktober - maart |
 | Waterkers |  | april - augustus |  | mei - oktober |
 | Watermeloen | april - mei |  | juni | augustus - september |
+| Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
 | Winterpostelein |  | augustus - september |  | oktober - maart |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | maart - juli |  | juni - november |
@@ -232,6 +233,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | augustus - september |  | maart, oktober - december |
 | Waterkers |  | april - augustus |  | mei - oktober |
 | Watermeloen | april - mei |  | juni | augustus - september |
+| Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
 | Winterpostelein |  | augustus - september |  | maart, oktober - december |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | maart - juli |  | juni - november |
@@ -350,6 +352,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | augustus |  | oktober - maart |
 | Waterkers |  | april - augustus |  | juni - oktober |
 | Watermeloen | mei |  | juni | september - oktober |
+| Winterbloemkool | juni - juli | juni - juli | juli - augustus | april - mei |
 | Winterpostelein |  | augustus |  | oktober - maart |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | april - juli |  | juli - november |
@@ -468,6 +471,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | augustus |  | oktober |
 | Waterkers |  | mei - augustus |  | juni - oktober |
 | Watermeloen | mei |  | juni | september |
+| Winterbloemkool | juni - juli | juni - juli | juli - augustus | mei |
 | Winterpostelein |  | augustus |  | oktober |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | mei - juli |  | juli - oktober |
@@ -587,6 +591,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | augustus - oktober |  | oktober - maart |
 | Waterkers |  | maart - september |  | april - november |
 | Watermeloen | maart - mei |  | mei - juni | juli - oktober |
+| Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
 | Winterpostelein |  | augustus - oktober |  | oktober - maart |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | februari - juli |  | mei - november |
@@ -706,6 +711,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | oktober - februari |  | november - april |
 | Waterkers |  | september - maart |  | oktober - mei |
 | Watermeloen | maart |  | april - mei | juli - augustus |
+| Winterbloemkool | augustus - oktober | september - oktober | oktober - januari | december - mei |
 | Winterpostelein |  | oktober - februari |  | november - april |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | september - maart |  | december - juni |
@@ -824,6 +830,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | oktober - februari |  | november - maart |
 | Waterkers |  | oktober - maart |  | november - april |
 | Watermeloen | november - januari |  | december - maart | maart - juni |
+| Winterbloemkool | augustus - oktober | september - november | oktober - januari | december - april |
 | Winterpostelein |  | oktober - februari |  | november - maart |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | september - maart |  | december - mei |
@@ -942,6 +949,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | februari |  | april - september |
 | Waterkers |  | oktober - februari |  | december - april |
 | Watermeloen | november |  | december | maart - april |
+| Winterbloemkool | december - januari | december - januari | januari - februari | oktober - november |
 | Winterpostelein |  | februari |  | april - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | oktober - januari |  | januari - mei |
@@ -1060,6 +1068,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | februari - maart |  | april - september |
 | Waterkers |  | oktober - februari |  | november - april |
 | Watermeloen | oktober - november |  | december | februari - maart |
+| Winterbloemkool | december - januari | december - januari | januari - februari | september - november |
 | Winterpostelein |  | februari - maart |  | april - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | september - januari |  | december - mei |
@@ -1178,6 +1187,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | februari - april |  | april - september |
 | Waterkers |  | september - maart |  | oktober - mei |
 | Watermeloen | september - november |  | november - december | januari - april |
+| Winterbloemkool | december - januari | december - januari | januari - februari | september - november |
 | Winterpostelein |  | februari - april |  | april - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | augustus - januari |  | november - mei |
@@ -1296,6 +1306,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | april - augustus |  | mei - oktober |
 | Waterkers |  | maart - september |  | april - november |
 | Watermeloen | september |  | oktober - november | januari - februari |
+| Winterbloemkool | februari - april | maart - april | april - juli | juni - november |
 | Winterpostelein |  | april - augustus |  | mei - oktober |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | maart - september |  | juni - december |
@@ -1414,6 +1425,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | maart - juli |  | mei - september |
 | Waterkers |  | maart - september |  | april - oktober |
 | Watermeloen | augustus |  | september - oktober | november - februari |
+| Winterbloemkool | februari - mei | maart - april | maart - juli | mei - oktober |
 | Winterpostelein |  | maart - juli |  | mei - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | februari - september |  | april - december |
@@ -1531,6 +1543,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | april - augustus |  | mei - september |
 | Waterkers |  | april - september |  | mei - oktober |
 | Watermeloen | mei - juli |  | juni - september | september - december |
+| Winterbloemkool | februari - april | maart - mei | april - juli | juni - oktober |
 | Winterpostelein |  | april - augustus |  | mei - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | maart - september |  | juni - november |

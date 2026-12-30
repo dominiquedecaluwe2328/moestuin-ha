@@ -606,6 +606,44 @@
    "aliases": []
   },
   {
+   "id": "winter_cauliflower",
+   "name": {
+    "nl": "Winterbloemkool",
+    "en": "Winter cauliflower"
+   },
+   "kind": "seed",
+   "family": "brassicaceae",
+   "sow_indoors": [
+    6,
+    7
+   ],
+   "sow_outdoors": [
+    6,
+    7
+   ],
+   "plant_out": [
+    7,
+    8
+   ],
+   "harvest": [
+    3,
+    4,
+    5
+   ],
+   "sun": "full_sun",
+   "water": "medium",
+   "feeding": "heavy",
+   "soil": "rich",
+   "min_temp_c": -5,
+   "spacing_cm": 60,
+   "days_to_harvest": 270,
+   "aliases": [
+    "Overwinterende bloemkool",
+    "Overwintering cauliflower",
+    "Winter-heading cauliflower"
+   ]
+  },
+  {
    "id": "cabbage",
    "name": {
     "nl": "Sluitkool",

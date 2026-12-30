@@ -3,9 +3,16 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.73.0";
+const CARD_VERSION = "0.82.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
+// The same variety in more than one bed.
+const TOGETHER = {
+  nl: { plants: (n) => `${n} ${n === 1 ? "plant" : "planten"}`, total: (n) => `Samen ${n} planten`, no_bed: "Nog geen bed", count: "Aantal planten", drop: (b) => `Weghalen uit je tuin: ${b}`, where: "Waar?", all: "In alle bedden", hint: "De oogst wordt over de bedden verdeeld naar het aantal planten." },
+  en: { plants: (n) => `${n} ${n === 1 ? "plant" : "plants"}`, total: (n) => `${n} plants in total`, no_bed: "No bed yet", count: "Number of plants", drop: (b) => `Remove from your garden: ${b}`, where: "Where?", all: "In all beds", hint: "The harvest is shared out over the beds by number of plants." },
+  fr: { plants: (n) => `${n} ${n === 1 ? "plante" : "plantes"}`, total: (n) => `${n} plantes au total`, no_bed: "Pas encore de planche", count: "Nombre de plantes", drop: (b) => `Enlever de votre potager : ${b}`, where: "Où ?", all: "Dans toutes les planches", hint: "La récolte est répartie entre les planches selon le nombre de plantes." },
+  de: { plants: (n) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"}`, total: (n) => `Zusammen ${n} Pflanzen`, no_bed: "Noch kein Beet", count: "Anzahl Pflanzen", drop: (b) => `Aus deinem Garten entfernen: ${b}`, where: "Wo?", all: "In allen Beeten", hint: "Die Ernte wird nach Pflanzenzahl auf die Beete verteilt." },
+};
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
 const I18N = {
@@ -103,20 +110,6 @@ const I18N = {
     today_word: "vandaag",
     tomorrow_word: "morgen",
     harvest_empty: "Nog geen oogst vastgelegd. Kies Geoogst en vul in hoeveel, dan zie je hier je oogst groeien.",
-    seed_add_title: "Zaad toevoegen",
-    seed_crop: "Gewas, bijv. Wortel",
-    seed_variety: "Ras (optioneel)",
-    seed_year: "Jaar",
-    seed_amount: "Hoeveel, bijv. 1 zakje",
-    seed_now: "Nu zaaien uit je voorraad",
-    seed_now_none: "Van je zaden hoeft deze maand niets gezaaid te worden.",
-    seed_all: "Je voorraad",
-    seed_empty: "Nog geen zaden. Voeg je zakjes toe, dan zie je wanneer je ze kunt zaaien en hoe lang ze goed blijven.",
-    seed_status: { ok: (y) => `goed tot ${y}`, use_this_year: () => "dit jaar opmaken", old: (y) => `over datum (${y})` },
-    seed_bought: (y) => `uit ${y}`,
-    seed_sown: "Gezaaid",
-    seed_done: "Op",
-    seed_buy: "Nieuw zaad",
     water_title: "Water",
     water_reason: {
       empty: () => "Er staat nog niets in dit bed.",
@@ -288,20 +281,6 @@ const I18N = {
     today_word: "today",
     tomorrow_word: "tomorrow",
     harvest_empty: "No harvest recorded yet. Choose Harvested and fill in how much to see your harvest grow here.",
-    seed_add_title: "Add seeds",
-    seed_crop: "Crop, e.g. Carrot",
-    seed_variety: "Variety (optional)",
-    seed_year: "Year",
-    seed_amount: "How much, e.g. 1 packet",
-    seed_now: "Sow now from your stock",
-    seed_now_none: "None of your seeds need sowing this month.",
-    seed_all: "Your stock",
-    seed_empty: "No seeds yet. Add your packets to see when to sow them and how long they keep.",
-    seed_status: { ok: (y) => `good until ${y}`, use_this_year: () => "use this year", old: (y) => `past date (${y})` },
-    seed_bought: (y) => `from ${y}`,
-    seed_sown: "Sown",
-    seed_done: "Used up",
-    seed_buy: "New seeds",
     water_title: "Water",
     water_reason: {
       empty: () => "Nothing in this bed yet.",
@@ -473,20 +452,6 @@ const I18N = {
     today_word: "aujourd'hui",
     tomorrow_word: "demain",
     harvest_empty: "Aucune récolte notée. Choisissez Récolté et indiquez la quantité pour voir votre récolte grandir ici.",
-    seed_add_title: "Ajouter des graines",
-    seed_crop: "Culture, par ex. Carotte",
-    seed_variety: "Variété (facultatif)",
-    seed_year: "Année",
-    seed_amount: "Quantité, par ex. 1 sachet",
-    seed_now: "À semer maintenant dans votre stock",
-    seed_now_none: "Aucune de vos graines n'est à semer ce mois-ci.",
-    seed_all: "Votre stock",
-    seed_empty: "Pas encore de graines. Ajoutez vos sachets pour savoir quand les semer et combien de temps ils se gardent.",
-    seed_status: { ok: (y) => `bon jusqu'en ${y}`, use_this_year: () => "à utiliser cette année", old: (y) => `périmé (${y})` },
-    seed_bought: (y) => `de ${y}`,
-    seed_sown: "Semé",
-    seed_done: "Terminé",
-    seed_buy: "Nouvelles graines",
     water_title: "Arrosage",
     water_reason: {
       empty: () => "Rien dans cette planche pour l'instant.",
@@ -658,20 +623,6 @@ const I18N = {
     today_word: "heute",
     tomorrow_word: "morgen",
     harvest_empty: "Noch keine Ernte eingetragen. Wähle Geerntet und gib die Menge ein, dann wächst deine Ernte hier mit.",
-    seed_add_title: "Saatgut hinzufügen",
-    seed_crop: "Kultur, z. B. Möhre",
-    seed_variety: "Sorte (optional)",
-    seed_year: "Jahr",
-    seed_amount: "Wie viel, z. B. 1 Tütchen",
-    seed_now: "Jetzt aus deinem Vorrat säen",
-    seed_now_none: "Aus deinem Vorrat muss diesen Monat nichts gesät werden.",
-    seed_all: "Dein Vorrat",
-    seed_empty: "Noch kein Saatgut. Füge deine Tütchen hinzu, dann siehst du, wann du sie säen kannst und wie lange sie halten.",
-    seed_status: { ok: (y) => `gut bis ${y}`, use_this_year: () => "dieses Jahr verbrauchen", old: (y) => `abgelaufen (${y})` },
-    seed_bought: (y) => `von ${y}`,
-    seed_sown: "Ausgesät",
-    seed_done: "Aufgebraucht",
-    seed_buy: "Neues Saatgut",
     water_title: "Gießen",
     water_reason: {
       empty: () => "In diesem Beet ist noch nichts.",
@@ -896,7 +847,7 @@ const ICON_BASE = "/moestuin_static/icons";
 const CROP_ICONS = new Set([
   "tomato", "cucumber", "courgette", "pumpkin", "bell_pepper", "chili_pepper", "eggplant", "lettuce",
   "endive", "spinach", "rocket", "lambs_lettuce", "swiss_chard", "kale", "brussels_sprouts", "broccoli",
-  "cauliflower", "cabbage", "kohlrabi", "radish", "carrot", "beetroot", "parsnip", "celeriac", "leek",
+  "cauliflower", "winter_cauliflower", "cabbage", "kohlrabi", "radish", "carrot", "beetroot", "parsnip", "celeriac", "leek",
   "onion", "shallot", "garlic", "potato", "pea", "snow_pea", "broad_bean", "green_bean", "runner_bean",
   "sweet_corn", "strawberry", "rhubarb", "asparagus", "basil", "parsley", "chives", "dill", "coriander",
   "thyme", "gherkin", "melon", "ground_cherry", "summer_purslane", "winter_purslane", "turnip", "salsify",
@@ -909,6 +860,8 @@ const CROP_ICONS = new Set([
   "horseradish", "oca", "radicchio", "nz_spinach", "red_onion", "salad_burnet", "hyssop", "watercress",
   "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
+
+const TOUR_NAMES = { nl: "Rondleiding", en: "Tour", fr: "Visite guidée", de: "Rundgang" };
 
 const loadWizard = () => import(`/moestuin_static/moestuin-wizard.js?v=${CARD_VERSION}`);
 
@@ -1009,6 +962,51 @@ const unitsOf = (preferences, language) => {
 // What the user chose; kept for the moments that the sensor is away, such as while saving.
 let lastPreferences = null;
 
+// ---------- people who can only look (who.py refuses their changes; here the buttons go) ----------
+
+const LOOK_TEXT = {
+  nl: { note: "Je kijkt mee in deze moestuin.", refused: "Jij kunt hier alleen kijken. Een beheerder van Home Assistant kan dat veranderen." },
+  en: { note: "You are looking along in this garden.", refused: "You can only look here. An administrator of Home Assistant can change that." },
+  fr: { note: "Vous consultez ce potager.", refused: "Vous pouvez seulement consulter. Un administrateur de Home Assistant peut changer cela." },
+  de: { note: "Du schaust in diesem Garten mit.", refused: "Du kannst hier nur schauen. Ein Administrator von Home Assistant kann das ändern." },
+};
+
+// What changes the garden, per part of Harvestino. A button that is missing here still does nothing but explain.
+const LOOK_HIDES = {
+  "moestuin-card": "[data-start], [data-picked], [data-harvest], .photo-pill, [data-note], [data-remove], #wizard-open, .box:has(#log-plant), [data-feed], .rv-note, [data-verdict]:not(.on), [data-unlog], [data-unbed], .bed-form, .place-row .pill:not(.on), #bed-water, .add, .box-title:has(+ .add), #bed-tip, #plant-tip, [data-tobed], .plan-bar, .box:has(#h-plant)",
+  "moestuin-checkups": ":host",
+  "moestuin-activities": ".tick, .move, moestuin-later",
+  "moestuin-tasks": "#form, #message, [data-edit], [data-delete], [data-later], [data-done], moestuin-later",
+  "moestuin-microgreens": "#start label, #start .primary, [data-amount], [data-harvest], [data-remove], [data-again]",
+  "moestuin-notebook": "#write, [data-edit], [data-delete]",
+  "moestuin-soil": "[data-soil]:not([aria-pressed=true])",
+  "moestuin-guide": "#add",
+  "moestuin-examples": "#use",
+  "moestuin-support": "[data-add]",
+  "moestuin-pests": "[data-add]",
+  "moestuin-seeds": "#form, [data-sow], [data-edit], [data-done]",
+  "moestuin-harvests": "details",
+  "moestuin-pruning": ".own .row, form, [data-remove], [data-undo]",
+  "moestuin-garden-advice": "[data-apply], [data-add]",
+  "moestuin-year-plan": "#edit, .box:has(#make), [data-done], [data-idea]",
+};
+const LOOK_STILL = "[data-count], [data-rate], [data-verdict], [data-place], [data-bed-soil], [data-bed-sun], [data-suggest], [data-move], [data-soil]";
+const lookSheets = {};
+
+// Hide the buttons in a part of Harvestino, or bring them back. A sheet stays when the part draws itself again.
+const lookOnly = (el, on) => {
+  const tag = el.localName;
+  if (!LOOK_HIDES[tag] || (!on && !lookSheets[tag])) return;
+  customElements.whenDefined(tag).then(() => {
+    if (!lookSheets[tag]) {
+      lookSheets[tag] = new CSSStyleSheet();
+      lookSheets[tag].replaceSync(`${LOOK_HIDES[tag]} { display: none !important; } ${LOOK_STILL} { pointer-events: none; }`);
+    }
+    const sheets = el.shadowRoot.adoptedStyleSheets.filter((sheet) => sheet !== lookSheets[tag]);
+    el.shadowRoot.adoptedStyleSheets = on ? [...sheets, lookSheets[tag]] : sheets;
+  });
+};
+
 class MoestuinCard extends HTMLElement {
   constructor() {
     super();
@@ -1058,6 +1056,7 @@ class MoestuinCard extends HTMLElement {
   set hass(hass) {
     this._hass = hass;
     this._findEntities();
+    if (this._looking) this._hass = this._withoutChanges(hass);
     // Only re-render when one of our entities changed, so typing is never interrupted.
     const key =
       Object.values(this._ids || {})
@@ -1091,6 +1090,22 @@ class MoestuinCard extends HTMLElement {
     const found = this._state("garden")?.attributes.preferences;
     if (found) lastPreferences = found;
     return lastPreferences;
+  }
+
+  // True for someone an administrator chose "only look" for.
+  get _looking() {
+    const { user } = this._hass;
+    return Boolean(user && !user.is_admin && this._state("garden")?.attributes.viewers?.includes(user.id));
+  }
+
+  // The same Home Assistant, but a change to the garden only gives an explanation.
+  _withoutChanges(hass) {
+    const callService = (domain, service, data, target, ...rest) => {
+      if (domain !== "moestuin" && target?.entity_id !== this._ids.my_garden) return hass.callService(domain, service, data, target, ...rest);
+      this._toast(LOOK_TEXT[this._lang].refused);
+      return Promise.reject(new Error(LOOK_TEXT[this._lang].refused));
+    };
+    return Object.create(hass, { callService: { value: callService, enumerable: true } });
   }
 
   get _units() {
@@ -1252,6 +1267,7 @@ class MoestuinCard extends HTMLElement {
 
   // Show the wizard instead of the card while the garden is empty. Returns whether it did.
   _showWizard() {
+    if (this._looking) return false;
     if (!this._wizardAsked && (this._config.wizard === false || !this._config.tabs.includes("garden"))) return false;
     if (!customElements.get("moestuin-wizard")) {
       loadWizard().then(() => this._render(), (err) => console.error("Harvestino: wizard not loaded", err));
@@ -1300,9 +1316,20 @@ class MoestuinCard extends HTMLElement {
       this._lastKey = null;
       return;
     }
+    // Nor a number of plants while it is being typed; leaving the field catches up.
+    if (this.shadowRoot.activeElement?.matches("[data-count]")) {
+      this._lastKey = null;
+      return;
+    }
     // And for the activity calendar, which loads itself again when the garden changes.
     if (this._tab === "activities" && this._activities?.isConnected && this.shadowRoot.activeElement === this._activities) {
       this._updateActivities();
+      return;
+    }
+    // And for the own tasks, where someone may be writing.
+    if (["activities", "today"].includes(this._tab) && this._tasks?.isConnected && this.shadowRoot.activeElement === this._tasks) {
+      this._updateTasks();
+      if (this._tab === "activities" && this._activities) this._updateActivities();
       return;
     }
     // And for the weather history.
@@ -1320,6 +1347,17 @@ class MoestuinCard extends HTMLElement {
     if (this._tab === "notebook" && this._notebook?.isConnected) {
       this._updateNotebook();
       this._updateTabNames();
+      return;
+    }
+    // And for the seed stock, where someone may be filling in a packet.
+    if (this._tab === "seeds" && this._seeds?.isConnected) {
+      this._updateSeeds();
+      this._updateTabNames();
+      return;
+    }
+    // And for the number of plants in the harvest comparison.
+    if (this._tab === "agenda" && this._harvests?.isConnected && this.shadowRoot.activeElement === this._harvests) {
+      this._updateHarvests();
       return;
     }
     // And for the questions on the Today page.
@@ -1355,7 +1393,7 @@ class MoestuinCard extends HTMLElement {
     const focused = input && this.shadowRoot.activeElement === input;
 
     const header = single && !this._config.hero
-      ? `<div class="header small"><span class="badge"><ha-icon icon="${TAB_ICONS[tabs[0]]}"></ha-icon></span><span>${esc(this._config.title || t.tabs[tabs[0]])}</span></div>`
+      ? `<div class="header small"><span class="badge"><ha-icon icon="${TAB_ICONS[tabs[0]]}"></ha-icon></span><span>${esc(this._config.title || t.tabs[tabs[0]])}</span>${this._tourButton()}</div>`
       : this._config.hero === false ? "" : this._hero();
 
     const scrolled = [...this.shadowRoot.querySelectorAll(".planner, .bed-detail")].map((box) => box.scrollTop);
@@ -1367,20 +1405,24 @@ class MoestuinCard extends HTMLElement {
         ${!single ? `<nav>${tabs
           .map((tab) => `<button class="tab ${tab === this._tab ? "active" : ""}" data-tab="${tab}"><ha-icon icon="${TAB_ICONS[tab]}"></ha-icon>${esc(t.tabs[tab])}</button>`)
           .join("")}</nav>` : ""}
-        <div class="body">${body}</div>
+        <div class="body">${found && !header.includes("data-tour") ? `<div class="tour-row">${this._tourButton()}</div>` : ""}${this._looking && (!single || this._config.hero) ? `<p class="looking"><ha-icon icon="mdi:eye-outline"></ha-icon>${esc(LOOK_TEXT[this._lang].note)}</p>` : ""}${body}</div>
       </ha-card>`;
     this._mountGuide();
     this._mountMicrogreens();
     this._mountActivities();
+    this._mountTasks();
     this._mountHistory();
     this._mountPreferences();
     this._mountCheckups();
     this._mountPests();
     this._mountSupport();
     this._mountNotebook();
+    this._mountSeeds();
+    this._mountHarvests();
     this._mountSoil();
     this._mountExamples();
     this._wireAdvice();
+    this._wireTour();
 
     this.shadowRoot.querySelectorAll(".planner, .bed-detail").forEach((box, i) => (box.scrollTop = scrolled[i] || 0));
 
@@ -1416,11 +1458,13 @@ class MoestuinCard extends HTMLElement {
     }
     this.shadowRoot.querySelectorAll("[data-start]").forEach((btn) => btn.addEventListener("click", () => this._changeStart(btn.dataset.start)));
     this.shadowRoot.querySelectorAll("[data-harvest]").forEach((btn) =>
-      btn.addEventListener("click", () => this._todo("update_item", { item: btn.dataset.harvest, status: "completed" }))
+      btn.addEventListener("click", () => btn.dataset.harvest.split(" ").forEach((item) => this._todo("update_item", { item, status: "completed" })))
     );
     // Plants that come back every year stay in the garden after a harvest.
     this.shadowRoot.querySelectorAll("[data-picked]").forEach((btn) =>
-      btn.addEventListener("click", () => this._log(btn.dataset.picked, "harvest", this._isoToday(), true))
+      btn.addEventListener("click", async () => {
+        for (const uid of btn.dataset.picked.split(" ")) await this._log(uid, "harvest", this._isoToday(), true);
+      })
     );
     this.shadowRoot.querySelectorAll("[data-photo]").forEach((input) =>
       input.addEventListener("change", () => input.files?.[0] && this._addPhoto(input.dataset.photo, input.files[0]))
@@ -1435,6 +1479,11 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("[data-note]").forEach((btn) =>
       btn.addEventListener("click", () => this._openNote(btn.dataset.note))
     );
+    this.shadowRoot.querySelectorAll("[data-count]").forEach((input) =>
+      input.addEventListener("change", () => {
+        if (input.reportValidity()) this._hass.callService("moestuin", "set_plant_count", { plant: input.dataset.count, count: input.value ? Number(input.value) : null });
+      })
+    );
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
       btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
     );
@@ -1447,9 +1496,9 @@ class MoestuinCard extends HTMLElement {
     });
     this._wireAgenda();
     this._wirePlan();
-    this._wireSeeds();
     this._wireHealth();
     this._mountYearPlan();
+    [this, ...this.shadowRoot.querySelectorAll(Object.keys(LOOK_HIDES).join())].forEach((el) => lookOnly(el, this._looking));
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) =>
       el.addEventListener("click", () => this._moreInfo(el.dataset.more))
     );
@@ -1461,8 +1510,13 @@ class MoestuinCard extends HTMLElement {
     this.shadowRoot.querySelectorAll("nav [data-tab]").forEach((btn) => {
       btn.lastChild.textContent = t.tabs[btn.dataset.tab];
     });
-    const small = this.shadowRoot.querySelector(".header.small > span:last-child");
+    const small = this.shadowRoot.querySelector(".header.small > span:nth-child(2)");
     if (small) small.textContent = this._config.title || t.tabs[this._tab];
+    const tour = this.shadowRoot.querySelector("[data-tour]");
+    if (tour) {
+      tour.outerHTML = this._tourButton();
+      this._wireTour();
+    }
     const hero = this.shadowRoot.querySelector(".hero");
     if (hero) hero.outerHTML = this._hero();
     this.shadowRoot.querySelector("ha-card").classList.toggle("dark", Boolean(this._hass.themes?.darkMode));
@@ -1565,7 +1619,7 @@ class MoestuinCard extends HTMLElement {
         ? `<button class="alert pests" data-go="health">${inner}<span class="go" aria-hidden="true">›</span></button>`
         : `<div class="alert pests">${inner}</div>`);
     }
-    html += `<div class="alerts">${warnings.join("")}</div><div id="checkups-slot"></div>`;
+    html += `<div class="alerts">${warnings.join("")}</div><div id="tasks-slot"></div><div id="checkups-slot"></div>`;
 
     if (tip && tip.state && tip.state !== "unavailable") {
       html += `<div class="tip"><span class="tip-icon">💡</span><div><div class="label">${esc(t.tip)}</div>${esc(tip.state)}</div></div>`;
@@ -1657,9 +1711,30 @@ class MoestuinCard extends HTMLElement {
       const list = photosOf(p);
       return list.length ? this._mediaUrl(list[(this._photoIdx[p.uid] || 0) % list.length]) : null;
     };
-    const card = (p) => {
+    const beds = this._plan().beds;
+    const bedName = (p) => beds.find((b) => b.id === p.bed_id)?.name || TOGETHER[this._lang].no_bed;
+    // The same variety that began on the same day is one card, with a line per bed.
+    const grouped = (list) => {
+      const groups = new Map();
+      for (const p of list) {
+        const key = JSON.stringify([p.name.toLowerCase(), p.crop_id, p.variety, p.planted_on, p.planned, p.harvest_state, this._inGround(p)]);
+        groups.set(key, [...(groups.get(key) || []), p]);
+      }
+      return [...groups.values()];
+    };
+    const bedLines = (group) => {
+      const w = TOGETHER[this._lang], total = group.reduce((sum, p) => sum + (p.count || 0), 0);
+      return `<div class="in-beds">${group.map((p) => `<div class="in-bed"><span>${esc(bedName(p))}</span>
+          ${p.harvested ? (p.count ? `<span class="muted small">${esc(w.plants(p.count))}</span>` : "") : `<label><input type="number" inputmode="numeric" min="1" max="10000" step="1" data-count="${esc(p.uid)}" value="${esc(p.count ?? "")}" aria-label="${esc(`${w.count}, ${bedName(p)}`)}"> ${esc(w.plants(p.count || 2).replace(/^\d+ /, ""))}</label>`}
+          ${group.length > 1 ? `<button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(w.drop(bedName(p)))}" aria-label="${esc(w.drop(bedName(p)))}"><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
+        </div>`).join("")}${group.length > 1 && group.every((p) => p.count) ? `<div class="muted small">${esc(w.total(total))}</div>` : ""}</div>`;
+    };
+    const card = (group) => {
+      // The photos and notes of all beds together; for the rest they are the same.
+      const p = { ...group[0], log: group.flatMap((x) => x.log || []) }, uids = group.map((x) => x.uid).join(" ");
+      p.rotation_warning = group.flatMap((x) => x.rotation_warning || []);
       const prog = p.harvested ? null : progress(p);
-      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => near(p, id)).map((id) => this._cropById(id)?.name);
+      const foes = p.harvested || !p.crop_id ? [] : (this._cropById(p.crop_id)?.enemies || []).filter((id) => group.some((x) => near(x, id))).map((id) => this._cropById(id)?.name);
       return `
       <div class="plant ${p.harvested ? "done" : ""}">
         <div class="photo ${photosOf(p).length > 1 ? "more" : ""} ${photoOf(p) ? "" : "painted"}" ${photosOf(p).length > 1 ? `data-cycle="${esc(p.uid)}"` : ""} style="${photoOf(p) ? `background-image:url('${esc(photoOf(p))}')` : ""}">
@@ -1677,13 +1752,14 @@ class MoestuinCard extends HTMLElement {
             ${p.germination_min_c !== null && p.germination_min_c !== undefined ? `<span class="fact germ">🌱 ${esc(t.germ)} ${this._degrees(p.germination_min_c)}</span>` : ""}
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
+          ${bedLines(group)}
           ${p.harvested ? "" : this._soilFit(p)}
           ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "bolting", "expert"], t.tips_title)}
           ${this._tipBlock(p.tips, ["after"], t.tip_labels.after)}
           ${p.eaten === false ? "" : this._tipBlock(p.tips, ["taste", "cooking", "dishes", "flower"], t.kitchen_title, "kitchen")}
           ${p.tips?.caution ? `<div class="caution"><b>${esc(t.tip_labels.caution)}</b> ${esc(p.tips.caution)}</div>` : ""}
           ${foes.length ? `<div class="foe">⚠️ ${esc(t.bad_neighbour)}: ${esc(foes.join(", "))}</div>` : ""}
-          ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
+          ${(p.rotation_warning || []).length && !p.harvested ? `<div class="foe">🔄 ${esc(t.rotation_short([...new Set(p.rotation_warning.map((w) => w.year))].join(", ")))}</div>` : ""}
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           ${!p.harvested && t.harvest_states[p.harvest_state] ? `<div class="p-text state-${esc(p.harvest_state)}">${esc(p.eaten === false && p.harvest_state === "pick" ? t.not_eaten : t.harvest_states[p.harvest_state])}</div>` : ""}
           <div class="muted small">
@@ -1695,11 +1771,11 @@ class MoestuinCard extends HTMLElement {
           </div>
           <div class="actions">
             ${p.shop_url ? `<a class="pill" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.buy)}</a>` : ""}
-            ${p.harvested || this._inGround(p) ? "" : `<button class="pill date" data-start="${esc(p.uid)}"><ha-icon icon="mdi:calendar-edit"></ha-icon>${esc(p.planned ? t.change_date : t.pick_date)}</button>`}
-            ${p.harvested || p.harvest_state === "pick" || (!this._inGround(p) && !p.planted_on) ? "" : `<button class="pill harvest" ${p.lasting ? "data-picked" : "data-harvest"}="${esc(p.uid)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
+            ${p.harvested || this._inGround(p) ? "" : `<button class="pill date" data-start="${esc(uids)}"><ha-icon icon="mdi:calendar-edit"></ha-icon>${esc(p.planned ? t.change_date : t.pick_date)}</button>`}
+            ${p.harvested || p.harvest_state === "pick" || (!this._inGround(p) && !p.planted_on) ? "" : `<button class="pill harvest" ${p.lasting ? "data-picked" : "data-harvest"}="${esc(uids)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
             <label class="pill photo-pill" title="${esc(t.add_photo_title)}"><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${esc(this._photoBusy === p.uid ? t.photo_busy : t.add_photo)}<input type="file" accept="image/*" data-photo="${esc(p.uid)}" hidden></label>
             ${this._config.wizard === false || this._config.tabs.includes("notebook") ? `<button class="pill" data-note="${esc(p.uid)}"><ha-icon icon="mdi:notebook-plus-outline"></ha-icon>${esc(t.write_note)}</button>` : ""}
-            <button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
+            ${group.length > 1 ? "" : `<button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>`}
           </div>
         </div>
       </div>`;
@@ -1714,7 +1790,7 @@ class MoestuinCard extends HTMLElement {
       <div id="plant-tip" class="tip-slot"></div>
       ${this._adviceButtons()}
       ${growing.length || harvested.length
-        ? `<div class="plants">${growing.map(card).join("")}${harvested.map(card).join("")}</div>`
+        ? `<div class="plants">${grouped(growing).map(card).join("")}${grouped(harvested).map(card).join("")}</div>`
         : `<div class="empty"><div class="empty-art">🪴</div>${esc(t.empty_garden)}<div style="margin-top:14px"><button class="primary" id="wizard-open">${esc(t.wizard)}</button></div></div>`}
       <div data-year-plan="suggest"></div>`;
   }
@@ -1762,6 +1838,7 @@ class MoestuinCard extends HTMLElement {
             <input id="log-photo" type="file" accept="image/*" capture="environment" hidden>
           </label>
         </div>
+        <div id="log-where">${this._logWhere()}</div>
         <div id="log-tip" class="tip-slot">${this._companionHtml(this._logPlant)}</div>
         <div class="log-buttons">${LOG_ACTIONS.map((a) => {
           const st = LOG_STYLE[a];
@@ -1892,9 +1969,20 @@ class MoestuinCard extends HTMLElement {
       </section>`;
 
     // 6. Diary, newest first, grouped by month.
+    // What was recorded for several beds in one go is one line.
+    const batches = new Map();
     const entries = plants
-      .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p })))
-      .filter((e) => inYear(e.date))
+      .flatMap((p) => (p.log || []).map((e) => ({ ...e, plant: p, beds: [p.bed_id] })))
+      .filter((e) => {
+        if (!inYear(e.date)) return false;
+        const first = batches.get(e.batch);
+        if (!e.batch || !first) return batches.set(e.batch, e);
+        if (first.amount != null) first.amount = Math.round((first.amount + (e.amount || 0)) * 1000) / 1000;
+        first.note ||= e.note;
+        first.photo ||= e.photo;
+        first.beds.push(e.plant.bed_id);
+        return false;
+      })
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     // Names only matter once more than one person works in the garden.
     const together = new Set(plants.flatMap((p) => (p.log || []).map((e) => e.by)).filter(Boolean)).size > 1;
@@ -1907,7 +1995,7 @@ class MoestuinCard extends HTMLElement {
       return `${head}<div class="d-row">
         <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
         <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
-        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.beds.length > 1 ? `<div class="muted small">${esc(e.beds.map((id) => this._plan().beds.find((b) => b.id === id)?.name || TOGETHER[this._lang].no_bed).join(", "))}</div>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
         ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
         <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>`;
@@ -1918,7 +2006,25 @@ class MoestuinCard extends HTMLElement {
         ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
       </section>`;
 
-    return `<div class="agenda">${form}${overview}${feeding}${harvest}${season}${diary}</div>`;
+    return `<div class="agenda">${form}${overview}${feeding}${harvest}<div id="harvests-slot"></div>${season}${diary}</div>`;
+  }
+
+  // The plants in the garden with this name.
+  _sameName(name) {
+    const wanted = name.trim().toLowerCase();
+    return (this._state("garden")?.attributes.plants || []).filter((p) => !p.harvested && p.name.toLowerCase() === wanted);
+  }
+
+  // Which bed it was about, when the plant grows in more than one.
+  _logWhere() {
+    const same = this._sameName(this._logPlant || "");
+    if (same.length < 2) return "";
+    const w = TOGETHER[this._lang], beds = this._plan().beds;
+    const name = (p) => [beds.find((b) => b.id === p.bed_id)?.name || w.no_bed, p.count && w.plants(p.count), p.planted_on && this._fmtDate(p.planted_on)].filter(Boolean).join(", ");
+    return `<label class="where"><b>${esc(w.where)}</b><select>
+        <option value="">${esc(w.all)}</option>
+        ${same.map((p) => `<option value="${esc(p.uid)}" ${p.uid === this._logBed ? "selected" : ""}>${esc(name(p))}</option>`).join("")}</select></label>
+      <div class="muted small where-hint">${esc(w.hint)}</div>`;
   }
 
   _wireAgenda() {
@@ -1927,9 +2033,12 @@ class MoestuinCard extends HTMLElement {
     const day = root.querySelector("#log-date");
     plant?.addEventListener("input", () => {
       this._logPlant = plant.value;
+      this._logBed = "";
+      root.querySelector("#log-where").innerHTML = this._logWhere();
       root.querySelector("#log-tip").innerHTML = this._companionHtml(plant.value);
     });
     day?.addEventListener("input", () => (this._logDate = day.value));
+    root.querySelector("#log-where")?.addEventListener("change", (ev) => (this._logBed = ev.target.value));
     const amount = root.querySelector("#log-amount");
     amount?.addEventListener("input", () => (this._amount = amount.value));
     const unit = root.querySelector("#log-unit");
@@ -1983,11 +2092,15 @@ class MoestuinCard extends HTMLElement {
       return;
     }
     if (this._busy) return;
+    let saved = false;
     this._busy = true;
     this._render();
     try {
       const data = { plant, action, date };
       if (!quiet) {
+        // More beds with this plant: the one that was chosen, or all of them.
+        const same = this._sameName(plant);
+        if (same.length > 1) Object.assign(data, same.some((p) => p.uid === this._logBed) ? { plant: this._logBed } : { everywhere: true });
         if (this._amount !== "" && Number(this._amount) > 0) {
           data.amount = Number(this._amount);
           data.unit = this._unit;
@@ -1997,8 +2110,10 @@ class MoestuinCard extends HTMLElement {
       const res = await this._hass.callService("moestuin", "log_action", data, undefined, true, true);
       const name = res?.response?.plant?.name || plant;
       this._logMessage = quiet ? "" : t.log_saved(t.log[action], name);
+      saved = true;
       if (!quiet) {
         this._logPlant = "";
+        this._logBed = "";
         this._amount = "";
         this._photoFile = null;
       }
@@ -2010,6 +2125,7 @@ class MoestuinCard extends HTMLElement {
       this._lastKey = null;
       this._render();
     }
+    return saved;
   }
 
   // Turn a media-source id into a signed URL (cached); re-render once it is known.
@@ -2098,7 +2214,7 @@ class MoestuinCard extends HTMLElement {
       };
       const row = (p) => `<div class="bed-row ${p.harvested ? "done" : ""}">
         ${this._icon(p)}
-        <div class="feed-name"><b>${esc(p.name)}</b>${p.year ? ` <span class="muted small">${p.year}</span>` : ""}
+        <div class="feed-name"><b>${esc(p.name)}</b> <span class="muted small">${esc([p.count && TOGETHER[this._lang].plants(p.count), p.year].filter(Boolean).join(", "))}</span>
           ${(p.rotation_warning || []).length ? `<div class="foe">🔄 ${esc(t.rotation_short(p.rotation_warning.map((w) => w.year).join(", ")))}</div>` : ""}
           ${!p.harvested && p.soils?.[p.ground] === "poor" ? `<div class="foe">${esc(SOIL_TEXT[this._lang].poor(p.name, SOIL_TEXT[this._lang].name[p.ground]))} ${esc(p.ground_help)}</div>` : ""}${wait(p)}</div>
         ${p.harvested ? `<span class="muted small">${esc(t.harvested)}</span>` : `<button class="pill ghost" data-unbed="${esc(p.uid)}" title="${esc(t.take_out)}"><ha-icon icon="mdi:close"></ha-icon></button>`}
@@ -2318,73 +2434,64 @@ class MoestuinCard extends HTMLElement {
     root.querySelectorAll("[data-unbed]").forEach((btn) => btn.addEventListener("click", () => call("move_plant", { plant: btn.dataset.unbed })));
   }
 
+  // ---------- seed stock (moestuin-seeds.js) ----------
+
   _render_seeds() {
-    const t = this._t;
-    const seeds = this._state("seeds")?.attributes.seeds || [];
-    const crops = this._state("crop_database")?.attributes.crops || [];
-    const year = new Date().getFullYear();
-    const now = seeds.filter((x) => x.sow_now && x.status !== "old");
-    const card = (x) => `<div class="seed ${x.status}">
-      <span class="seed-pack">${this._icon(x.crop_id ? { crop_id: x.crop_id } : x.name, "ci pack")}</span>
-      <div class="feed-name"><b>${esc(x.name)}</b>${x.variety ? ` <span class="muted">· ${esc(x.variety)}</span>` : ""}
-        <div class="muted small">${[x.year ? t.seed_bought(x.year) : "", x.amount || ""].filter(Boolean).map(esc).join(" · ")}</div></div>
-      ${x.last_good_year ? `<span class="due ${x.status === "ok" ? "" : x.status === "old" ? "late" : "soon"}">${esc(t.seed_status[x.status](x.last_good_year))}</span>` : ""}
-      <div class="actions">
-        ${x.sow_now && x.status !== "old" ? `<button class="pill" data-sow="${esc(x.name)}" data-crop="${esc(x.crop_id || "")}"><ha-icon icon="mdi:seed"></ha-icon>${esc(t.seed_sown)}</button>` : ""}
-        ${x.shop_url && x.status !== "ok" ? `<a class="pill buy" href="${esc(x.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.seed_buy)}</a>` : ""}
-        <button class="pill ghost" data-seed-done="${esc(x.id)}" title="${esc(t.seed_done)}"><ha-icon icon="mdi:check"></ha-icon>${esc(t.seed_done)}</button>
-      </div>
-    </div>`;
-    return `<div class="agenda">
-      <section class="box">
-        <div class="box-title">🌰 ${esc(t.seed_add_title)}</div>
-        <div class="log-form">
-          <input id="seed-crop" list="seed-list" placeholder="${esc(t.seed_crop)}">
-          <datalist id="seed-list">${crops.map((c) => `<option value="${esc(c.name)}"></option>`).join("")}</datalist>
-          <input id="seed-variety" placeholder="${esc(t.seed_variety)}">
-          <input id="seed-year" type="number" min="1990" max="${year}" value="${year}" title="${esc(t.seed_year)}">
-          <input id="seed-amount" placeholder="${esc(t.seed_amount)}">
-          <button class="primary" id="seed-add">${esc(t.add)}</button>
-        </div>
-      </section>
-      <section class="box">
-        <div class="box-title">🌱 ${esc(t.seed_now)}</div>
-        ${now.length ? `<div class="feed-list">${now.map(card).join("")}</div>` : `<div class="muted small">${esc(seeds.length ? t.seed_now_none : t.seed_empty)}</div>`}
-      </section>
-      ${seeds.length ? `<section class="box"><div class="box-title">📦 ${esc(t.seed_all)} (${seeds.length})</div><div class="feed-list">${seeds.map(card).join("")}</div></section>` : ""}
-    </div>`;
+    return `<div id="seeds-slot"></div>`;
   }
 
-  _wireSeeds() {
-    const root = this.shadowRoot;
-    const add = root.querySelector("#seed-add");
-    if (!add) return;
-    const save = () => {
-      const crop = root.querySelector("#seed-crop").value.trim();
-      if (!crop) return;
-      const data = { crop };
-      const variety = root.querySelector("#seed-variety").value.trim();
-      const year = Number(root.querySelector("#seed-year").value);
-      const amount = root.querySelector("#seed-amount").value.trim();
-      if (variety) data.variety = variety;
-      if (year) data.year = year;
-      if (amount) data.amount = amount;
-      this._hass.callService("moestuin", "save_seed", data);
-      ["#seed-crop", "#seed-variety", "#seed-amount"].forEach((sel) => (root.querySelector(sel).value = ""));
+  _mountSeeds() {
+    const slot = this.shadowRoot.querySelector("#seeds-slot");
+    if (!slot) return;
+    if (!this._seeds) {
+      this._seeds = document.createElement("moestuin-seeds");
+      if (!customElements.get("moestuin-seeds")) {
+        import(new URL(`./moestuin-seeds.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the seed stock", err)
+        );
+      }
+    }
+    slot.replaceWith(this._seeds);
+    this._updateSeeds();
+  }
+
+  _updateSeeds() {
+    this._seeds.context = {
+      hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode),
+      state: this._state("seeds"), crops: this._state("crop_database")?.attributes.crops || [], today: this._isoToday(),
+      icon: (item) => this._icon(item),
+      sow: (seed) => {
+        const outside = this._cropById(seed.crop_id)?.months?.sow_outdoors?.includes(new Date().getMonth() + 1);
+        // A known variety goes into the garden as that variety, so its harvest can be compared later.
+        const variety = `${seed.name} '${seed.variety}'`;
+        const known = this._state("crop_database")?.attributes.varieties?.some((v) => v.name === variety);
+        return this._log(known ? variety : seed.name, outside ? "sow_outdoors" : "sow_indoors", this._isoToday(), true);
+      },
     };
-    add.addEventListener("click", save);
-    root.querySelector("#seed-crop").addEventListener("keydown", (ev) => ev.key === "Enter" && save());
-    root.querySelectorAll("[data-seed-done]").forEach((btn) =>
-      btn.addEventListener("click", () => this._hass.callService("moestuin", "delete_seed", { seed_id: btn.dataset.seedDone }))
-    );
-    root.querySelectorAll("[data-sow]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const month = new Date().getMonth() + 1;
-        const crop = this._cropById(btn.dataset.crop);
-        const action = crop?.months?.sow_outdoors?.includes(month) ? "sow_outdoors" : "sow_indoors";
-        this._log(btn.dataset.sow, action, this._isoToday());
-      })
-    );
+  }
+
+  // ---------- comparing harvests (moestuin-harvests.js) ----------
+
+  _mountHarvests() {
+    const slot = this.shadowRoot.querySelector("#harvests-slot");
+    if (!slot) return;
+    if (!this._harvests) {
+      this._harvests = document.createElement("moestuin-harvests");
+      if (!customElements.get("moestuin-harvests")) {
+        import(new URL(`./moestuin-harvests.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the harvest comparison", err)
+        );
+      }
+    }
+    slot.replaceWith(this._harvests);
+    this._updateHarvests();
+  }
+
+  _updateHarvests() {
+    this._harvests.context = {
+      hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode),
+      state: this._state("garden"), icon: (item) => this._icon(item),
+    };
   }
 
   _render_health() {
@@ -2568,7 +2675,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   _updateGuide() {
-    this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, units: this._units };
+    this._guide.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION, units: this._units, pruning: (what) => this._pruning(what) };
   }
 
   // ---------- microgreens (moestuin-microgreens.js) ----------
@@ -2625,6 +2732,11 @@ class MoestuinCard extends HTMLElement {
           this._render();
         });
         view.addEventListener("garden-move", (ev) => save("save_bed", { bed_id: ev.detail.id, x: ev.detail.x, y: ev.detail.y }));
+        view.addEventListener("garden-shape", async (ev) => {
+          const { id, bed, plants } = ev.detail;
+          await save("save_bed", { bed_id: id, ...bed });
+          if (plants.length) await save("arrange_bed", { bed: id, plants });
+        });
         view.addEventListener("garden-area", (ev) => save("arrange_bed", { bed: ev.detail.bed, plants: ev.detail.plants }));
         view.addEventListener("garden-screen", (ev) => this._fullScreen(ev.detail.full));
         this._lastKey = null;
@@ -2642,6 +2754,7 @@ class MoestuinCard extends HTMLElement {
       dark: Boolean(this._hass.themes?.darkMode),
       today: this._isoToday(),
       full: this.hasAttribute("full"),
+      look: this._looking,
       south: Boolean(this._state("crop_database")?.attributes.climate?.endsWith("_south")),
       bed: this._bedSel,
       size,
@@ -2654,7 +2767,7 @@ class MoestuinCard extends HTMLElement {
       plants: plants.filter((p) => p.bed_id && !p.harvested).map((p) => {
         const crop = this._cropById(p.crop_id);
         return {
-          id: p.uid, name: p.name, crop_id: p.crop_id, icon: p.icon, bed_id: p.bed_id, area: p.area, months: p.months, state: p.harvest_state,
+          id: p.uid, name: p.name, crop_id: p.crop_id, icon: p.icon, bed_id: p.bed_id, area: p.area, spots: p.spots, count: p.count, months: p.months, state: p.harvest_state,
           spacing: p.spacing_cm, row: p.row_spacing_cm, days: p.days_to_harvest,
           start: this._groundDay(p), friends: crop?.friends, enemies: crop?.enemies,
           good: names(crop?.friends), bad: names(crop?.enemies),
@@ -2722,6 +2835,7 @@ class MoestuinCard extends HTMLElement {
     }
     this._updateAdvice();
     document.body.append(this._advice);
+    lookOnly(this._advice, this._looking);
     this._advice.open(tab);
   }
 
@@ -2734,7 +2848,7 @@ class MoestuinCard extends HTMLElement {
       icon: (crop) => this._iconUrl(crop),
       load: () => this._hass.connection.sendMessagePromise({ type: "moestuin/planting", language }),
       apply: async ({ crops, arrange }) => {
-        await this._hass.callService("moestuin", "place_crops", { crops: crops.map((c) => ({ crop: c.crop_id, bed: c.bed_id, area: c.area })) });
+        await this._hass.callService("moestuin", "place_crops", { crops: crops.map((c) => ({ crop: c.crop_id, bed: c.bed_id, area: c.area, ...(c.count ? { count: c.count } : {}) })) });
         // Plants without a spot stay where the advice counted on them.
         for (const { bed, plants } of arrange) await this._hass.callService("moestuin", "arrange_bed", { bed, plants });
       },
@@ -2745,7 +2859,7 @@ class MoestuinCard extends HTMLElement {
   // ---------- activity calendar (moestuin-activities.js) ----------
 
   _render_activities() {
-    return `<div id="activities-slot"></div>`;
+    return `<div id="tasks-slot"></div><div id="activities-slot"></div>`;
   }
 
   _mountActivities() {
@@ -2768,8 +2882,79 @@ class MoestuinCard extends HTMLElement {
       hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION,
       // The calendar changes with the garden, the year plan, the climate and dry beds.
       states: ["garden", "year_plan", "crop_database", "water_warning"].map((key) => this._state(key)),
+      icon: (item) => this._icon(item), today: this._isoToday(),
+      pruning: (what) => this._pruning(what),
+    };
+  }
+
+  // ---------- own tasks, on the Today page and with the activities (moestuin-tasks.js) ----------
+
+  _mountTasks() {
+    const slot = this.shadowRoot.querySelector("#tasks-slot");
+    if (!slot) return;
+    if (!this._tasks) {
+      this._tasks = document.createElement("moestuin-tasks");
+      if (!customElements.get("moestuin-tasks")) {
+        import(new URL(`./moestuin-tasks.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the tasks", err)
+        );
+      }
+    }
+    slot.replaceWith(this._tasks);
+    this._updateTasks();
+  }
+
+  _updateTasks() {
+    this._tasks.context = {
+      hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode),
+      state: this._state("garden"), today: this._isoToday(), compact: this._tab === "today",
       icon: (item) => this._icon(item),
     };
+  }
+
+  // ---------- tour of a screen (moestuin-tour.js, texts in moestuin-tours.js) ----------
+
+  _tourButton() {
+    const name = TOUR_NAMES[this._lang] || TOUR_NAMES.en;
+    // Next to other cards the icon is enough.
+    return `<button class="tour" data-tour title="${esc(name)}" aria-label="${esc(name)}"><ha-icon icon="mdi:help-circle-outline"></ha-icon>${this._config.tour === "icon" ? "" : esc(name)}</button>`;
+  }
+
+  _wireTour() {
+    this.shadowRoot.querySelector("[data-tour]")?.addEventListener("click", () => this._startTour());
+  }
+
+  async _startTour() {
+    const load = (part) => import(new URL(`./moestuin-${part}.js?v=${CARD_VERSION}`, import.meta.url).href);
+    try {
+      const [{ startTour }, { tourSteps }] = await Promise.all([load("tour"), load("tours")]);
+      await startTour({ steps: tourSteps(this._tab, this._lang, this.shadowRoot), language: this._lang, dark: Boolean(this._hass.themes?.darkMode) });
+      // The screen can have been drawn again meanwhile, with a new button.
+      this.shadowRoot.querySelector("[data-tour]")?.focus({ preventScroll: true });
+    } catch (err) {
+      console.error("Harvestino: could not start the tour", err);
+    }
+  }
+
+  // ---------- pruning pictures (moestuin-pruning.js) ----------
+
+  // The element for { crops, job }. It is kept, so a redraw never loses a picture that is being added.
+  _pruning({ crops, job }) {
+    const key = `${job || ""}|${crops.join()}`;
+    this._prunings ??= new Map();
+    if (!this._prunings.has(key)) {
+      this._prunings.set(key, document.createElement("moestuin-pruning"));
+      import(new URL(`./moestuin-pruning.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+        console.error("Harvestino: could not load the pruning pictures", err)
+      );
+    }
+    const element = this._prunings.get(key);
+    lookOnly(element, this._looking); // it lives inside other parts of the card
+    element.context = {
+      hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode), version: CARD_VERSION,
+      crops, job, upload: (file) => this._uploadPhoto(file),
+    };
+    return element;
   }
 
   // ---------- example gardens (moestuin-examples.js) ----------
@@ -3046,6 +3231,7 @@ class MoestuinCard extends HTMLElement {
         icon: (item) => this._icon(item),
       };
       slot.replaceChildren(el);
+      lookOnly(el, this._looking); // the first time, it comes after the redraw
     });
   }
 
@@ -3083,11 +3269,11 @@ class MoestuinCard extends HTMLElement {
     return { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
-  async _changeStart(uid) {
-    const plant = (this._state("garden")?.attributes.plants || []).find((p) => p.uid === uid);
+  async _changeStart(uids) {
+    const plants = (this._state("garden")?.attributes.plants || []).filter((p) => uids.split(" ").includes(p.uid)), [plant] = plants;
     if (!plant) return;
     try {
-      await (await this._startWindow()).changeStart({ ...this._startContext(), plant });
+      await (await this._startWindow()).changeStart({ ...this._startContext(), plant, plants });
     } catch (err) {
       console.error("Harvestino: could not change the date", err);
     }
@@ -3137,6 +3323,7 @@ const STYLES = `
   }
   ha-icon { --mdc-icon-size: 18px; }
   .muted { color: var(--mt-muted); }
+  .looking { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--mt-leaf-soft); color: var(--mt-green-dark); font-weight: 600; }
   .plan-line { margin-top: 4px; line-height: 1.4; }
   .plan-line b { color: var(--mt-text); }
   .small { font-size: 0.8rem; }
@@ -3153,6 +3340,13 @@ const STYLES = `
   .hero-cheer { font-size: 0.95rem; opacity: 0.95; line-height: 1.35; }
   .hero-art { font-size: 3.2rem; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15)); }
   .header.small { display: flex; align-items: center; gap: 10px; padding: 16px 16px 2px; font-size: 1.15rem; font-weight: 800; }
+  .tour {
+    margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; flex: none;
+    font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--green-dark); background: none; border: none; border-radius: 999px; cursor: pointer; --mdc-icon-size: 21px;
+  }
+  .tour:hover { background: var(--chip-bg, rgba(120,150,90,0.15)); }
+  .tour:focus-visible { outline: 3px solid var(--green); outline-offset: -2px; }
+  .tour-row { display: flex; margin: -8px 0 0; }
   .badge {
     width: 34px; height: 34px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
     background: var(--mt-green); color: #fff;
@@ -3294,6 +3488,16 @@ const STYLES = `
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
   .p-text { font-size: 0.8rem; color: var(--mt-green-dark); font-weight: 700; margin-top: 3px; }
   .dark .p-text { color: var(--mt-green); }
+  .in-beds { display: grid; gap: 4px; }
+  .in-bed { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+  .in-bed > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+  .in-bed label { display: flex; align-items: center; gap: 6px; color: var(--mt-muted); white-space: nowrap; }
+  .in-bed input { width: 64px; font: inherit; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--mt-line, rgba(120,130,100,0.35)); background: var(--mt-bg); color: var(--mt-text); }
+  .in-bed .pill.ghost { margin: 0; padding: 4px; }
+  .where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .where-hint { margin-bottom: 12px; }
+  .dark .in-bed input, .dark .where select { color-scheme: dark; }
+  .where select { flex: 1; min-width: 180px; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--mt-line, rgba(120,130,100,0.35)); background: var(--mt-bg); color: var(--mt-text); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 0.82rem; font-weight: 700; border: none;
@@ -3460,18 +3664,6 @@ const STYLES = `
   ul.remedies { margin: 4px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
   ul.remedies li::before { content: "✓ "; color: var(--mt-green); font-weight: 800; }
   #h-plant { flex: 1; min-width: 140px; }
-
-  /* Seeds */
-  .seed { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--mt-bg); flex-wrap: wrap; }
-  .seed.old { background: #fbe9e4; }
-  .dark .seed.old { background: #3c2a25; }
-  .seed-pack { width: 38px; height: 44px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #f3e3c3, #e2c99a); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: inset 0 6px 0 rgba(0,0,0,0.06); }
-  .seed-pack .pack { width: 30px; height: 30px; }
-  .seed .actions { margin: 0; }
-  .pill.buy { background: #fdf0c8; color: #7a5a00; }
-  #seed-crop { flex: 2; min-width: 140px; }
-  #seed-variety, #seed-amount { flex: 1; min-width: 110px; }
-  #seed-year { width: 80px; }
 
   /* Planting diary */
   .agenda { display: flex; flex-direction: column; gap: 14px; }

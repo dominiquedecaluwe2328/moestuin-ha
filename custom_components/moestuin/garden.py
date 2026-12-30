@@ -46,6 +46,7 @@ from .locations import OPEN, place_months
 from .notebook import Note
 from .seeds import Seed
 from .soils import bed_soil, feed_days
+from .tasks import Task, is_put_off
 from .texts import month_ranges, text
 from .units import METRIC, Units
 from .who import LOGGED_BY
@@ -88,6 +89,10 @@ class GardenPlant:
     # Will be sown or planted on a day that is still to come: {"date", "action"}.
     # It moves to the diary once the user says that it is done.
     planned: dict[str, str] | None = None
+    count: int | None = None  # how many plants stand here; None: not filled in
+    # Every plant on a spot of its own: [[x, y], ...] in cm from the top left corner of the bed.
+    # The area is then the box around them. None: they stand in rows in the area.
+    spots: list[list[int]] | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str, variety: Variety | None = None) -> GardenPlant:
@@ -122,7 +127,7 @@ class GardenPlant:
     def put_in(self, bed_id: str | None) -> None:
         """Put the plant in a bed (None: in no bed). In another bed its old spot means nothing."""
         if bed_id != self.bed_id:
-            self.area = None
+            self.area = self.spots = None
         self.bed_id = bed_id
 
     @property
@@ -146,8 +151,9 @@ class GardenPlant:
         unit: str | None = None,
         photo: str | None = None,
         job: str | None = None,
+        batch: str | None = None,
     ) -> dict[str, Any]:
-        """Record something done with this plant."""
+        """Record something done with this plant. Entries with the same batch were recorded in one go."""
         entry: dict[str, Any] = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
         if amount is not None:
             entry["amount"] = amount
@@ -156,6 +162,8 @@ class GardenPlant:
             entry["photo"] = photo
         if job:
             entry["job"] = job
+        if batch:
+            entry["batch"] = batch
         if by := LOGGED_BY.get():
             entry["by"] = by
         self.log.append(entry)
@@ -286,10 +294,10 @@ class GardenPlant:
         """Return the feeding season in the climate of the garden."""
         return tuple(self.details.get("feed_months") or FERTILIZE_MONTHS)
 
-    def fertilize_dates(self, until: date) -> list[date]:
+    def fertilize_dates(self, until: date, first: date | None = None) -> list[date]:
         """Return the planned feeding dates from the next one up to a date."""
         interval = self.fertilize_interval
-        upcoming = self.next_fertilize()
+        upcoming = first or self.next_fertilize()
         dates: list[date] = []
         while upcoming is not None and interval and upcoming <= until and len(dates) < 60:
             dates.append(upcoming)
@@ -402,6 +410,11 @@ class GardenPlant:
         if action == ACTION_PLANT_OUT:
             days = max(days - INDOOR_START_DAYS, 0)
         return start + timedelta(days=days)
+
+    def ready_by(self, day: date) -> bool:
+        """Return True when this plant stands long enough to have given a harvest."""
+        starts = self._starts()
+        return not starts or self._ready_on(*starts[0]) <= day
 
     def ready_to_harvest(self, today: date, location: str = OPEN) -> bool:
         """Return True for a plant that was sown or planted long enough ago, in its harvest months."""
@@ -582,9 +595,11 @@ class GardenPlant:
             "family": self.family,
             "bed_id": self.bed_id,
             "area": dict(self.area) if self.area else None,
+            "spots": [list(spot) for spot in self.spots] if self.spots else None,
             "year": self.season_year,
             "review": dict(self.review) if self.review else None,
             "harvest_totals": self.harvest_totals,
+            "count": self.count,
             "own_photo": next(
                 (item["photo"] for item in reversed(self.log) if item.get("photo")), None
             ),
@@ -703,6 +718,9 @@ class Bed:
     location: str = OPEN  # open, raised, greenhouse, cold_frame or pot
     soil: str | None = None  # sand, loam, clay, peat, mixed or potting; None: that of the garden
     sun: str | None = None  # full_sun, partial_shade or shade; None: not known
+    # What of the box is soil, see shapes.py. None: all of it, "round", or corners in thousandths of the box.
+    outline: str | list[list[int]] | None = None
+    cutouts: list[dict[str, Any]] = field(default_factory=list)  # holes: x, y, width, length (cm) and round
 
     def as_attributes(self) -> dict[str, Any]:
         """Return the bed for the dashboard."""
@@ -721,6 +739,9 @@ class Garden:
         self._seeds: dict[str, Seed] = {}
         self._notes: dict[str, Note] = {}
         self.notebook_changed: str | None = None  # tells the screens to fetch the notes again
+        self._tasks: dict[str, Task] = {}
+        self.tasks_changed: str | None = None  # the same, for the tasks
+        self.put_off: dict[str, str] = {}  # jobs to do later: "job:plant uid" -> date, see tasks.py
         self.rain: dict[str, float] = {}
         # Severe weather: [{"date", "kind", "value", "sent", "answered"}], see checkups.py.
         self.weather_events: list[dict[str, Any]] = []
@@ -733,7 +754,12 @@ class Garden:
 
     async def async_load(self, crops: CropDatabase | None = None, language: str | None = None) -> None:
         """Load the plants from storage, with the names from the list in the given language."""
-        data = await self._store.async_load() or {}
+        await self.async_fill(await self._store.async_load() or {}, crops, language)
+
+    async def async_fill(
+        self, data: dict[str, Any], crops: CropDatabase | None = None, language: str | None = None
+    ) -> None:
+        """Take over a garden as it was stored, or as it is in a backup. Does not save it."""
         self.zone = crops.zone if crops else TEMPERATE
         self.soil = data.get("soil")
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
@@ -751,6 +777,8 @@ class Garden:
             self._keep(plant)
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
         self._notes = {item["id"]: Note(**item) for item in data.get("notes", [])}
+        self._tasks = {item["id"]: Task(**item) for item in data.get("tasks", [])}
+        self.put_off = dict(data.get("put_off") or {})
         if crops and language:
             named = [*(p for p in self._plants.values() if p.source == "database"), *self._seeds.values()]
             await self._hass.async_add_executor_job(crops.translate_names, named, language)
@@ -834,10 +862,38 @@ class Garden:
         growing = [p for p in matches if not p.harvested]
         return (growing or matches or [None])[-1]
 
-    async def async_add(self, plant: GardenPlant) -> None:
-        """Add a plant."""
-        plant.added_on = plant.added_on or dt_util.now().date().isoformat()
-        self._keep(plant)
+    def together(self, plant: GardenPlant, harvest_on: date | None = None) -> list[GardenPlant]:
+        """Return a plant and the same variety in the other beds, in the order they were added.
+
+        With harvest_on: only where something can have been picked on that day.
+        """
+        def same(other: GardenPlant) -> bool:
+            return (other.crop_id, other.variety, other.name.casefold()) == (plant.crop_id, plant.variety, plant.name.casefold())
+
+        found = [p for p in self.growing if same(p)]
+        if plant not in found:
+            return [plant]
+        if harvest_on:
+            # A second sowing that has only just begun gave nothing yet, and what is finished gives no more.
+            for test in (
+                lambda p: p.in_ground,
+                lambda p: p.ready_by(harvest_on),
+                lambda p: p.harvest_state(harvest_on, self.location_of(p)) not in ("picked", "over"),
+            ):
+                found = [p for p in found if test(p)] or found
+        return found
+
+    async def async_add(self, *plants: GardenPlant) -> None:
+        """Add one or more plants."""
+        for plant in plants:
+            plant.added_on = plant.added_on or dt_util.now().date().isoformat()
+            self._keep(plant)
+        await self._async_save()
+
+    async def async_remove_batch(self, batch: str) -> None:
+        """Remove diary entries that were recorded in one go."""
+        for plant in self._plants.values():
+            plant.log = [item for item in plant.log if item.get("batch") != batch]
         await self._async_save()
 
     async def async_update(self, *plants: GardenPlant) -> None:
@@ -851,6 +907,7 @@ class Garden:
         for uid in uids:
             if plant := self._plants.pop(uid, None):
                 self._forget_in_notes("plant_id", uid, plant.name)
+                self._forget_in_tasks("plant_id", uid)
         await self._async_save()
 
     async def async_move(self, uid: str, previous_uid: str | None) -> None:
@@ -951,6 +1008,52 @@ class Garden:
             if getattr(note, key) == ref:
                 note.forget(key, name)
 
+    # ---------- tasks ----------
+
+    @property
+    def tasks(self) -> list[Task]:
+        """Return the tasks of the user, in the order they were made."""
+        return list(self._tasks.values())
+
+    def get_task(self, task_id: str) -> Task | None:
+        """Return one task."""
+        return self._tasks.get(task_id)
+
+    async def async_save_task(self, task: Task) -> None:
+        """Add or update a task."""
+        self._tasks[task.id] = task
+        self.tasks_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    async def async_delete_task(self, task_id: str) -> None:
+        """Remove a task."""
+        self._tasks.pop(task_id, None)
+        self.tasks_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    def _forget_in_tasks(self, key: str, ref: str) -> None:
+        """Keep the tasks about a plant or bed that is removed."""
+        for task in self._tasks.values():
+            if getattr(task, key) == ref:
+                task.forget(key)
+                self.tasks_changed = dt_util.utcnow().isoformat()
+
+    async def async_put_off(self, key: str, until: date | None) -> None:
+        """Do a job of Harvestino later, or at its own time again."""
+        today = dt_util.now().date().isoformat()
+        self.put_off = {k: v for k, v in self.put_off.items() if v >= today and k != key}
+        if until:
+            self.put_off[key] = until.isoformat()
+        self.tasks_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    def next_feed(self, plant: GardenPlant, today: date) -> date | None:
+        """Return when to feed a plant, not before the day the user put it off to."""
+        upcoming = plant.next_fertilize(today)
+        if upcoming and is_put_off(self, LOG_FERTILIZE, plant.uid, upcoming):
+            return date.fromisoformat(self.put_off[f"{LOG_FERTILIZE}:{plant.uid}"])
+        return upcoming
+
     # ---------- beds ----------
 
     @property
@@ -976,6 +1079,7 @@ class Garden:
         """Remove a bed. Its plants stay in the garden, without a bed."""
         if bed := self._beds.pop(bed_id, None):
             self._forget_in_notes("bed_id", bed_id, bed.name)
+            self._forget_in_tasks("bed_id", bed_id)
         for plant in self._plants.values():
             if plant.bed_id == bed_id:
                 plant.put_in(None)
@@ -1040,21 +1144,29 @@ class Garden:
         self._listeners.append(listener)
         return lambda: self._listeners.remove(listener)
 
+    def as_stored(self) -> dict[str, Any]:
+        """Return the whole garden, as it is stored and as it goes in a backup."""
+        return {
+            "plants": [asdict(p) for p in self._plants.values()],
+            "beds": [asdict(b) for b in self._beds.values()],
+            "seeds": [asdict(s) for s in self._seeds.values()],
+            "notes": [asdict(n) for n in self._notes.values()],
+            "tasks": [asdict(t) for t in self._tasks.values()],
+            "put_off": self.put_off,
+            "rain": self.rain,
+            "weather_events": self.weather_events,
+            "snoozed": self.snoozed,
+            "plan": {"width": self.plan_width, "length": self.plan_length},
+            "soil": self.soil,
+        }
+
+    async def async_replace(self, data: dict[str, Any]) -> None:
+        """Store another garden instead of this one. It is there once Harvestino loads again."""
+        await self._store.async_save(data)
+
     async def _async_save(self) -> None:
         for plant in self._plants.values():
             self._put_ground(plant)  # a bed may have changed
-        await self._store.async_save(
-            {
-                "plants": [asdict(p) for p in self._plants.values()],
-                "beds": [asdict(b) for b in self._beds.values()],
-                "seeds": [asdict(s) for s in self._seeds.values()],
-                "notes": [asdict(n) for n in self._notes.values()],
-                "rain": self.rain,
-                "weather_events": self.weather_events,
-                "snoozed": self.snoozed,
-                "plan": {"width": self.plan_width, "length": self.plan_length},
-                "soil": self.soil,
-            }
-        )
+        await self._store.async_save(self.as_stored())
         for listener in list(self._listeners):
             listener()

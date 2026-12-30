@@ -36,10 +36,12 @@ from .const import (
     CONF_LOCATION,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_CHECKUPS,
+    CONF_NOTIFY_EMAIL,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
+    CONF_NOTIFY_TASKS,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
@@ -47,6 +49,7 @@ from .const import (
     CONF_SHOP_LINKS,
     CONF_SHARE_PLANTS,
     CONF_SIDEBAR,
+    CONF_VIEWERS,
     CONF_WEATHER_ENTITY,
     NAME,
     PLUS_URL,
@@ -62,7 +65,7 @@ from .const import (
     RAIN_UNITS,
     TEMPERATURE_UNITS,
 )
-from .notifications import notify_services
+from .notifications import email_targets, notify_services
 from .plans import Account, AccountError
 
 ACCOUNT_ERRORS = {"too_many", "not_invited", "mail_unavailable", "wrong_code", "code_expired", "terms_required", "blocked"}
@@ -127,6 +130,10 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
         schema[_optional(CONF_NOTIFY_SERVICE, current)] = SelectSelector(
             SelectSelectorConfig(options=notify, mode=SelectSelectorMode.DROPDOWN)
         )
+    if email := email_targets(hass):
+        schema[_optional(CONF_NOTIFY_EMAIL, current)] = SelectSelector(
+            SelectSelectorConfig(options=email, mode=SelectSelectorMode.DROPDOWN)
+        )
     schema.update(
         {
             vol.Required(CONF_NOTIFY_WEEKLY, default=current.get(CONF_NOTIFY_WEEKLY, True)): BooleanSelector(),
@@ -136,6 +143,7 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
             vol.Required(CONF_NOTIFY_FERTILIZE, default=current.get(CONF_NOTIFY_FERTILIZE, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_MICROGREENS, default=current.get(CONF_NOTIFY_MICROGREENS, True)): BooleanSelector(),
             vol.Required(CONF_NOTIFY_CHECKUPS, default=current.get(CONF_NOTIFY_CHECKUPS, True)): BooleanSelector(),
+            vol.Required(CONF_NOTIFY_TASKS, default=current.get(CONF_NOTIFY_TASKS, True)): BooleanSelector(),
             vol.Required(
                 CONF_NOTIFY_TIME, default=current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)
             ): TimeSelector(),
@@ -219,6 +227,8 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                 place.update({key: current[key] for key in (CONF_PLACE_NAME, CONF_ELEVATION) if key in current})
             link = user_input.pop(CONF_PLUS, account.linked)
             self._settings = {**user_input, **place}
+            if CONF_VIEWERS in current:  # chosen in the preferences, see who.py
+                self._settings[CONF_VIEWERS] = current[CONF_VIEWERS]
             if link and not account.linked:
                 return await self.async_step_account()
             if account.linked and not link:

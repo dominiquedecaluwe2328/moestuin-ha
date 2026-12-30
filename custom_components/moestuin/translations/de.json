@@ -16,6 +16,7 @@
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
+          "notify_email": "Auch per E-Mail senden mit",
           "notify_weekly": "Wochenendübersicht am Samstagmorgen",
           "notify_frost": "Bei Nachtfrost benachrichtigen",
           "notify_water": "Bei Trockenheit benachrichtigen",
@@ -23,6 +24,7 @@
           "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
           "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
+          "notify_tasks": "Mitteilung am Tag deiner eigenen Aufgaben",
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Harvestino in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen"
@@ -35,6 +37,7 @@
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
+          "notify_email": "Alle Mitteilungen eines Tages in einer E-Mail. Richte dafür zuerst die SMTP-Integration von Home Assistant mit deiner eigenen Mailadresse ein. Leer lassen schaltet E-Mail aus.",
           "sidebar": "Fügt dem Menü von Home Assistant eine Harvestino-App hinzu.",
           "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Harvestino eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "notify_weekly": "Eine Nachricht mit allem, was du an diesem Wochenende tun kannst, passend zum Wetter. Ersetzt die einzelnen Nachrichten zum Gießen, Düngen und die Monatsübersicht. Nur echter Frost und Trockenheit bei warmem Wetter werden auch an anderen Tagen gemeldet.",
@@ -57,6 +60,7 @@
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
+          "notify_email": "Auch per E-Mail senden mit",
           "notify_weekly": "Wochenendübersicht am Samstagmorgen",
           "notify_frost": "Bei Nachtfrost benachrichtigen",
           "notify_water": "Bei Trockenheit benachrichtigen",
@@ -64,6 +68,7 @@
           "notify_fertilize": "Benachrichtigen, wenn gedüngt werden sollte",
           "notify_microgreens": "Benachrichtigen, wenn Microgreens ins Licht können oder fertig sind",
           "notify_checkups": "Fragen, wie es deinen Pflanzen geht, auch nach Unwetter",
+          "notify_tasks": "Mitteilung am Tag deiner eigenen Aufgaben",
           "notify_time": "Uhrzeit der Benachrichtigungen",
           "sidebar": "Harvestino in der Seitenleiste anzeigen",
           "shop_links": "Links zu Saatgut-Shops anzeigen",
@@ -78,6 +83,7 @@
           "weather_entity": "Das Wetter an deinem Standort, zum Beispiel von Met.no.",
           "ai_task_entity": "Ergänzt Daten für Pflanzen, die nicht in der eingebauten Liste stehen. Leer lassen, um die Standard-KI von Home Assistant zu verwenden.",
           "notify_service": "Zum Beispiel die Home-Assistant-App auf deinem Handy. Leer lassen, um Benachrichtigungen auszuschalten.",
+          "notify_email": "Alle Mitteilungen eines Tages in einer E-Mail. Richte dafür zuerst die SMTP-Integration von Home Assistant mit deiner eigenen Mailadresse ein. Leer lassen schaltet E-Mail aus.",
           "sidebar": "Fügt dem Menü von Home Assistant eine Harvestino-App hinzu.",
           "shop_links": "Zeigt neben den Kulturen einen Link zum Saatgutkauf. Über diese Links kann der Entwickler von Harvestino eine kleine Provision erhalten, ohne Mehrkosten für dich.",
           "share_new_plants": "Sendet den Namen und die von der KI ergänzten Anbaudaten von Pflanzen, die nicht in der Liste stehen, an die Entwickler von Harvestino, damit sie später aufgenommen werden können. Über dich und deinen Garten wird nichts gesendet.",
@@ -466,6 +472,14 @@
         "partial_shade": "Halbschatten",
         "shade": "Schatten"
       }
+    },
+    "task_unit": {
+      "options": {
+        "day": "Tage",
+        "week": "Wochen",
+        "month": "Monate",
+        "year": "Jahre"
+      }
     }
   },
   "entity": {
@@ -529,6 +543,9 @@
     "todo": {
       "my_garden": {
         "name": "Mein Garten"
+      },
+      "tasks": {
+        "name": "Eigene Aufgaben"
       }
     }
   },
@@ -589,6 +606,27 @@
     },
     "empty_note": {
       "message": "Schreib zuerst etwas oder füge ein Foto hinzu."
+    },
+    "only_look": {
+      "message": "Du kannst diesen Garten nur ansehen. Frag einen Administrator von Home Assistant, wenn du auch etwas ändern möchtest."
+    },
+    "task_not_found": {
+      "message": "Diese Aufgabe steht nicht mehr in deiner Liste."
+    },
+    "task_needs_title": {
+      "message": "Gib ein, was du tun möchtest."
+    },
+    "task_ends_early": {
+      "message": "Das Enddatum liegt vor dem ersten Mal."
+    },
+    "task_done": {
+      "message": "Diese Aufgabe ist schon erledigt."
+    },
+    "postpone_to_past": {
+      "message": "Wähle einen späteren Tag."
+    },
+    "job_not_found": {
+      "message": "Diese Aufgabe kann nicht verschoben werden."
     }
   },
   "services": {
@@ -615,6 +653,14 @@
         "bed": {
           "name": "Beet",
           "description": "Name oder ID des Beets auf deinem Gartenplan."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Wie viele Pflanzen es sind."
+        },
+        "beds": {
+          "name": "Beete",
+          "description": "Für mehrere Beete auf einmal: eine Liste mit Name oder ID (bed) und Pflanzenzahl (count) je Beet. Lass Beet und Anzahl dann leer."
         }
       }
     },
@@ -657,6 +703,10 @@
         "job": {
           "name": "Aufgabe",
           "description": "Welche Aufgabe es war, zum Beispiel earth_up. Der Aktivitätenkalender füllt das selbst aus."
+        },
+        "everywhere": {
+          "name": "In allen Beeten",
+          "description": "Das für diese Sorte in allen Beeten eintragen, in denen sie steht. Eine Ernte wird dann auf die Beete verteilt. Bei einer Ernte nach Name passiert das von selbst."
         }
       }
     },
@@ -713,6 +763,14 @@
         "length": {
           "name": "Länge",
           "description": "In Zentimetern."
+        },
+        "outline": {
+          "name": "Form",
+          "description": "Welcher Teil des Beets Erde ist. Leer ist das ganze Rechteck, round ist rund, oder Ecken in Tausendsteln der Breite und Länge. In der Zeichnung geht es einfacher."
+        },
+        "cutouts": {
+          "name": "Aussparungen",
+          "description": "Stellen ohne Erde, zum Beispiel ein Weg, in cm von der linken oberen Ecke des Beets."
         },
         "moisture_entity": {
           "name": "Bodenfeuchtesensor",
@@ -831,6 +889,18 @@
         "notes": {
           "name": "Notizen",
           "description": "Zum Beispiel die Sorte oder die Stelle im Garten."
+        },
+        "germination": {
+          "name": "Keimfähigkeit",
+          "description": "Wie viel Prozent der Samen aufgehen, laut Tütchen oder aus deiner eigenen Keimprobe."
+        },
+        "tested_on": {
+          "name": "Getestet am",
+          "description": "Tag deiner eigenen Keimprobe. Leer lassen, wenn die Zahl auf dem Tütchen steht."
+        },
+        "storage": {
+          "name": "Aufbewahrungsort",
+          "description": "Wo du das Tütchen aufbewahrst, zum Beispiel in einer Dose im Schuppen."
         }
       }
     },
@@ -882,7 +952,7 @@
         },
         "plants": {
           "name": "Pflanzen",
-          "description": "Liste mit Name oder ID jeder Pflanze und einer Fläche (area): x, y, width und length in cm ab der linken oberen Ecke des Beets. Ohne Fläche wählt die Zeichnung selbst einen Platz."
+          "description": "Liste mit Name oder ID jeder Pflanze und einer Fläche (area): x, y, width und length in cm ab der linken oberen Ecke des Beets. Ohne Fläche wählt die Zeichnung selbst einen Platz. Mit Plätzen (spots) steht jede Pflanze einzeln: eine Liste mit x und y je Pflanze."
         }
       }
     },
@@ -1129,6 +1199,10 @@
         "pinned": {
           "name": "Anheften",
           "description": "Hält die Notiz ganz oben."
+        },
+        "pruning": {
+          "name": "Schnitthilfe",
+          "description": "Zeigt das Foto bei den Bildern dieser Schnitthilfe, zum Beispiel pome (Apfel und Birne). Darf leer bleiben."
         }
       }
     },
@@ -1139,6 +1213,122 @@
         "note_id": {
           "name": "Notiz-ID",
           "description": "Notiz-ID"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Anzahl Pflanzen festlegen",
+      "description": "Hält fest, wie viele Pflanzen es sind, damit du die Ernte pro Pflanze vergleichen kannst.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name oder ID einer Pflanze in deinem Garten."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Wie viele Pflanzen es sind."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Aufgabe speichern",
+      "description": "Fügt dem Garten eine eigene Aufgabe hinzu oder ändert sie.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Leer lassen erstellt eine neue Aufgabe."
+        },
+        "title": {
+          "name": "Aufgabe",
+          "description": "Was du tun möchtest."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Das erste Mal. Leer lassen für heute."
+        },
+        "every": {
+          "name": "Wiederholen alle",
+          "description": "Anzahl Tage, Wochen, Monate oder Jahre. Leer oder 0 bedeutet einmal."
+        },
+        "unit": {
+          "name": "Einheit",
+          "description": "Tage, Wochen, Monate oder Jahre."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Nach diesem Tag kommt die Aufgabe nicht wieder. Darf leer bleiben."
+        },
+        "notes": {
+          "name": "Notiz",
+          "description": "Darf leer bleiben."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name oder ID einer Pflanze in deinem Garten. Darf leer bleiben."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID eines Beets. Darf leer bleiben."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Aufgabe abhaken",
+      "description": "Eine wiederholte Aufgabe springt zum nächsten Mal.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Welche Aufgabe."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Wann sie erledigt wurde. Leer lassen für heute."
+        },
+        "undo": {
+          "name": "Rückgängig",
+          "description": "Nimmt den letzten Haken weg."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Aufgabe verschieben",
+      "description": "Verschiebt eine Aufgabe auf einen späteren Tag. Die Male danach ändern sich nicht.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Welche Aufgabe."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der neue Tag."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Aufgabe löschen",
+      "description": "Entfernt eine eigene Aufgabe.",
+      "fields": {
+        "task_id": {
+          "name": "Aufgaben-ID",
+          "description": "Welche Aufgabe."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Gartenarbeit verschieben",
+      "description": "Verschiebt eine Arbeit aus dem Aktivitätenkalender. Bis dahin bekommst du keine Mitteilung darüber.",
+      "fields": {
+        "job": {
+          "name": "Arbeit",
+          "description": "Zum Beispiel fertilize oder harvest."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name oder ID einer Pflanze in deinem Garten."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der neue Tag. Leer lassen setzt die Arbeit wieder auf ihren eigenen Zeitpunkt."
         }
       }
     }

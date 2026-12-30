@@ -16,6 +16,7 @@
 "Brussels sprouts": "Rosenkohl",
 "Broccoli": "Brokkoli",
 "Cauliflower": "Blumenkohl",
+"Winter cauliflower": "Winterblumenkohl",
 "Cabbage": "Weißkohl",
 "Radish": "Radieschen",
 "Carrot": "Möhre",
@@ -191,6 +192,12 @@
 "Mild and slightly sweet.": "Mild und leicht süß.",
 "Boil, roast, purée or raw.": "Kochen, rösten, pürieren oder roh.",
 "Cauliflower cheese, roast cauliflower, cauliflower rice.": "Überbackener Blumenkohl, gerösteter Blumenkohl, Blumenkohlreis.",
+"Sow in pots or in a seedbed from late May into July. Plant out after 5 to 7 weeks, 60 cm apart and 70 cm between rows, and firm the soil well.": "Von Ende Mai bis in den Juli in Töpfe oder in ein Saatbeet säen. Nach 5 bis 7 Wochen mit 60 cm Abstand auspflanzen, 70 cm zwischen den Reihen, und die Erde gut andrücken.",
+"Water mainly in the first weeks after planting and again in spring: about 15 l/m² per week in dry weather. In winter, soil that is too wet is a bigger risk than drought.": "Vor allem in den ersten Wochen nach dem Pflanzen und wieder im Frühjahr gießen: etwa 15 l/m² pro Woche bei Trockenheit. Im Winter ist zu nasser Boden ein größeres Risiko als Trockenheit.",
+"Heavy feeder: give compost when planting, but little nitrogen in autumn, as soft leaves freeze sooner. Feed again between late January and March.": "Starkzehrer: beim Pflanzen Kompost geben, im Herbst aber wenig Stickstoff, denn weiches Laub erfriert schneller. Zwischen Ende Januar und März nachdüngen.",
+"Choose a sheltered spot with free-draining soil, and preferably a late, hardy variety. Cover with fleece in hard frost, fold the inner leaves over the curd and net against pigeons. A severe winter can still kill the plant.": "Einen geschützten Platz mit durchlässigem Boden und am besten eine späte, winterharte Sorte wählen. Bei strengem Frost mit Vlies abdecken, die inneren Blätter über den Kopf falten und ein Netz gegen Tauben spannen. Ein strenger Winter kann die Pflanze trotzdem töten.",
+"Roast, in soup, in curry or as a gratin. You can eat the stalk and young leaves too.": "Rösten, in Suppe, in Curry oder als Gratin. Strunk und junge Blätter kann man auch essen.",
+"Roast cauliflower, cauliflower soup, cauliflower curry.": "Gerösteter Blumenkohl, Blumenkohlsuppe, Blumenkohlcurry.",
 "Plant deep and firm. Even watering prevents splitting. Net against cabbage fly and cabbage whites.": "Tief und fest pflanzen. Gleichmäßiges Gießen verhindert Platzen. Netz gegen Kohlfliege und Kohlweißling.",
 "Fresh, sweetish and crunchy.": "Frisch, leicht süß und knackig.",
 "Raw as coleslaw, braised, fermented.": "Roh als Krautsalat, geschmort, fermentiert.",
@@ -9309,6 +9316,9 @@
 ],
 "cauliflower": [
 "Karfiol"
+],
+"winter_cauliflower": [
+"Winterkarfiol"
 ],
 "cabbage": [
 "Weißkraut",

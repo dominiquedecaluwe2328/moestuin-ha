@@ -38,17 +38,20 @@ from .const import (
     AUTO_UNIT,
     CONF_LANGUAGE,
     CONF_NOTIFY_CHECKUPS,
+    CONF_NOTIFY_EMAIL,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
+    CONF_NOTIFY_TASKS,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
     CONF_PLACE_NAME,
     CONF_RAIN_UNIT,
     CONF_TEMPERATURE_UNIT,
+    CONF_VIEWERS,
     CONF_WEATHER_ENTITY,
     DEFAULT_LANGUAGE,
     DEFAULT_NOTIFY_TIME,
@@ -59,7 +62,7 @@ from .const import (
     TEMPERATURE_UNITS,
 )
 from .frontend import async_remove_app_panel
-from .notifications import notify_services
+from .notifications import email_targets, notify_services
 from .soils import ATTR_SOIL, GARDEN_SOILS, UNKNOWN
 from .units import garden_units
 
@@ -69,7 +72,7 @@ PLACES_URL: Final = "https://geocoding-api.open-meteo.com/v1/search"
 MAX_PLACES: Final = 8
 NOTIFY_KINDS: Final = (
     CONF_NOTIFY_WEEKLY, CONF_NOTIFY_FROST, CONF_NOTIFY_WATER, CONF_NOTIFY_FERTILIZE,
-    CONF_NOTIFY_MONTHLY, CONF_NOTIFY_CHECKUPS, CONF_NOTIFY_MICROGREENS,
+    CONF_NOTIFY_MONTHLY, CONF_NOTIFY_CHECKUPS, CONF_NOTIFY_MICROGREENS, CONF_NOTIFY_TASKS,
 )
 
 
@@ -99,7 +102,9 @@ CHANGES_SCHEMA: Final = {
     vol.Optional(CONF_RAIN_UNIT): vol.In(RAIN_UNITS),
     vol.Optional(CONF_WEATHER_ENTITY): cv.entity_domain("weather"),
     vol.Optional(CONF_NOTIFY_SERVICE): vol.Any(None, vol.Match(r"^notify\.\w+$")),
+    vol.Optional(CONF_NOTIFY_EMAIL): vol.Any(None, vol.Match(r"^notify\.\w+$")),
     vol.Optional(CONF_NOTIFY_TIME): _time,
+    vol.Optional(CONF_VIEWERS): [cv.string],
     **{vol.Optional(kind): bool for kind in NOTIFY_KINDS},
 }
 
@@ -133,6 +138,13 @@ def _regions(names: dict[str, str], latitude: float, longitude: float) -> list[d
     return found
 
 
+async def _async_people(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """Return the people with an account in this Home Assistant, administrators first."""
+    users = [user for user in await hass.auth.async_get_users() if user.is_active and not user.system_generated]
+    users.sort(key=lambda user: (not user.is_admin, (user.name or "").casefold()))
+    return [{"id": user.id, "name": user.name or "?", "admin": user.is_admin} for user in users]
+
+
 async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: bool) -> dict[str, Any]:
     """Return the preferences with everything there is to choose from."""
     current = {**entry.data, **entry.options}
@@ -142,6 +154,9 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
     notify = notify_services(hass)
     if (chosen := current.get(CONF_NOTIFY_SERVICE)) and chosen not in notify:
         notify.append(chosen)  # a phone that is not there right now must not get lost
+    email = email_targets(hass)
+    if (mailbox := current.get(CONF_NOTIFY_EMAIL)) and mailbox not in email:
+        email.append(mailbox)
     weather = {
         state.entity_id: state.name for state in sorted(hass.states.async_all("weather"), key=lambda s: s.name)
     }
@@ -150,8 +165,10 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
     names = await hass.async_add_executor_job(partial(_climate_names, language))
     region = chosen_region(current.get(CONF_CLIMATE, AUTO), latitude, longitude)
     zone = garden_zone(hass, entry)
+    people = await _async_people(hass) if admin else []
     return {
         "can_edit": admin,
+        "people": people,
         "place": {
             "name": current.get(CONF_PLACE_NAME) or (hass.config.location_name if at_home else None),
             # About a kilometre; everybody who can open Harvestino sees this.
@@ -167,8 +184,10 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
             CONF_RAIN_UNIT: current.get(CONF_RAIN_UNIT, AUTO_UNIT),
             CONF_WEATHER_ENTITY: source,
             CONF_NOTIFY_SERVICE: chosen or None,
+            CONF_NOTIFY_EMAIL: mailbox or None,
             CONF_NOTIFY_TIME: str(current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME))[:5],
             **{kind: bool(current.get(kind, True)) for kind in NOTIFY_KINDS},
+            CONF_VIEWERS: [p["id"] for p in people if not p["admin"] and p["id"] in current.get(CONF_VIEWERS, [])],
         },
         "climate_in_use": _split(names[region if region != AUTO else region_name_key(zone, latitude, longitude)])[1],
         "units_in_use": garden_units(hass, entry).as_dict(),
@@ -176,6 +195,7 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
             "climate": [{"id": AUTO, "name": names[AUTO], "group": None}, *_regions(names, latitude, longitude)],
             "weather": [{"id": key, "name": name} for key, name in weather.items()],
             "notify": notify,
+            "email": email,
         },
     }
 

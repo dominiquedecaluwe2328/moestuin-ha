@@ -117,6 +117,7 @@ def ws_start(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
             outlook = start_outlook(
                 plant, data.garden.location_of(plant), dt_util.now().date(), msg.get("action"), msg.get("date")
             )
-            connection.send_result(msg["id"], {"name": plant.name, "planned": plant.planned, **outlook})
+            beds = [{"id": bed.id, "name": bed.name} for bed in data.garden.beds]
+            connection.send_result(msg["id"], {"name": plant.name, "planned": plant.planned, "beds": beds, **outlook})
             return
     connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "This plant was not found")

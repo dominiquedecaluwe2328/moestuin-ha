@@ -17,7 +17,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.core import CALLBACK_TYPE, Context, HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv, intent
 from homeassistant.helpers.script import ScriptRunResult
 from homeassistant.helpers.trigger import async_initialize_triggers, async_validate_trigger_config
@@ -40,7 +40,7 @@ from .garden import GardenPlant
 from .texts import MONTHS
 from .voice_parser import FERTILIZE, HARVEST, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
 from .plans import PlusNeeded
-from .who import async_acting_as
+from .who import async_acting_as, async_check_may_change
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -146,6 +146,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "no_plant": "Ik heb niet verstaan om welke plant het gaat. Er is niets genoteerd.",
         "one_action": "Dat waren meerdere dingen tegelijk. Vertel ze me een voor een, dan noteer ik ze goed.",
         "negated": "Goed, dan noteer ik niets.",
+        "only_look": "Jij kunt in deze moestuin alleen kijken. Er is niets genoteerd.",
         "failed": "Het is niet gelukt om dat te noteren.",
         "all_beds": "alle bedden",
         "all_plants": "alle planten",
@@ -196,6 +197,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "no_plant": "I did not catch which plant you mean. Nothing was noted.",
         "one_action": "Those were several things at once. Tell me one at a time and I will note them properly.",
         "negated": "All right, I will not note anything.",
+        "only_look": "You can only look at this garden. Nothing was noted.",
         "failed": "I could not note that.",
         "all_beds": "all beds",
         "all_plants": "all plants",
@@ -314,21 +316,21 @@ class GardenVoice:
 
     # ---------- sentences ----------
 
-    async def async_handle(self, sentence: str, language: str) -> str:
+    async def async_handle(self, sentence: str, language: str, may_change: bool = True) -> str:
         """Do what a sentence says and return the answer to speak."""
         try:
-            return await self._async_handle(sentence, language)
+            return await self._async_handle(sentence, language, may_change)
         except PlusNeeded as err:
             return str(err)
         except HomeAssistantError as err:
             _LOGGER.warning("Could not handle '%s': %s", sentence, err)
             return _say(language, "failed")
 
-    async def _async_handle(self, sentence: str, language: str) -> str:
+    async def _async_handle(self, sentence: str, language: str, may_change: bool) -> str:
         words = tokenize(sentence)
         first = words[0] if words else ""
         if first in ("vergeet", "verwijder", "wis", "schrap", "draai", "undo", "delete", "remove", "forget"):
-            return await self.async_undo(language)
+            return await self.async_undo(language) if may_change else _say(language, "only_look")
         garden = self.data.garden
         today = dt_util.now().date()
         parsed = parse(sentence, self.names(), {bed.id: bed.name for bed in garden.beds}, today)
@@ -340,6 +342,8 @@ class GardenVoice:
             return _say(language, "negated")
         if len(parsed.actions) != 1:
             return _say(language, "one_action" if parsed.actions else "no_plant")
+        if not may_change:
+            return _say(language, "only_look")
         return await self._async_log(parsed, today, language)
 
     async def _async_log(self, parsed: Parsed, today: date, language: str) -> str:
@@ -369,7 +373,9 @@ class GardenVoice:
                 if is_new:
                     added.append(_plant_name(plant))
                 hints += [hint for hint in extra_hint if hint not in hints]
-            if action == HARVEST and len(self._growing(item)) > 1 and not parsed.bed_id:
+            growing = self._growing(item)
+            # The same variety in several beds is one harvest; only another variety or sort is a question.
+            if action == HARVEST and not parsed.bed_id and growing and len(growing) > len(self.data.garden.together(growing[0])):
                 hints.append(_say(language, "several", plant=item.spoken))
         self._undo = undo
         undo.done = " ".join(
@@ -470,17 +476,21 @@ class GardenVoice:
         bed = bed_id if plant.bed_id is None else None
         if action == LOG_WATER and (watered := garden.find_bed(bed or plant.bed_id)):
             undo.beds.setdefault(watered.id, watered.last_watered)
-        _, entry = await self.data.async_log_action(
-            self.hass, plant.uid, action, day, note, bed=bed, amount=amount, unit=unit
+        # "Two kilos of Roma" without a bed comes from all the beds with Roma.
+        everywhere = action == ACTION_HARVEST and not bed_id and not is_new
+        logged = await self.data.async_log_action(
+            self.hass, plant.uid, action, day, note, bed=bed, amount=amount, unit=unit, everywhere=everywhere
         )
-        undo.entries.append((plant.uid, str(entry["id"]), *before, is_new))
+        plant = logged[0][0]
+        for other, entry in logged:
+            undo.entries.append((other.uid, str(entry["id"]), *(before if len(logged) == 1 else (other.planted_on, other.bed_id)), is_new))
         if action != ACTION_HARVEST or amount is None:
             return []
         entries = [
-            e for e in plant.log
+            e for other, _ in logged for e in other.log
             if e["action"] == ACTION_HARVEST and e.get("amount") is not None and e["date"][:4] == str(day.year)
         ]
-        if len(entries) < 2 or day.year != dt_util.now().year:
+        if len({e.get("batch") or e["id"] for e in entries}) < 2 or day.year != dt_util.now().year:
             return []
         return [_say(language, "total", total=_join(language, _totals(entries, language)), plant=_plant_name(plant))]
 
@@ -693,6 +703,7 @@ class LogIntentHandler(intent.IntentHandler):
         language = "en" if intent_obj.language.startswith("en") else "nl"
         response = intent_obj.create_response()
         try:
+            await async_check_may_change(intent_obj.hass, intent_obj.context)
             async with async_acting_as(intent_obj.hass, intent_obj.context):
                 response.async_set_speech(await self.voice.async_handle_intent(slots, language))
         except HomeAssistantError as err:
@@ -720,8 +731,16 @@ async def _async_listen(
     """Answer these sentences, using the same trigger as automations do."""
 
     async def answer(variables: dict[str, Any], context: Context | None = None) -> ScriptRunResult:
+        if context is None:  # who spoke comes with the sentence
+            spoken = (variables["trigger"].get("user_input") or {}).get("context") or {}
+            context = Context(user_id=spoken.get("user_id"))
+        try:
+            await async_check_may_change(hass, context)
+            may_change = True
+        except ServiceValidationError:
+            may_change = False  # questions still get an answer
         async with async_acting_as(hass, context):
-            speech = await voice.async_handle(variables["trigger"]["sentence"], language)
+            speech = await voice.async_handle(variables["trigger"]["sentence"], language, may_change)
         return ScriptRunResult(conversation_response=speech, service_response=None, variables={})
 
     @callback

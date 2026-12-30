@@ -5,7 +5,8 @@
 // Months count from the first month of the garden year of today, so 13 is a year later.
 // Sizes are in cm from the top left corner of a bed; rows run from left to right.
 
-const EDGE = 5; // the plank around a bed, as in moestuin-garden-view.js
+import { EDGE, countOn, emptySpots, soilShare, soilSpots } from "./moestuin-garden-shape.js";
+
 const NEAR = 40; // closer than this, plants are neighbours
 const MIN_ROW = 20; // rows are never closer, unless the crop data know better
 const ROTATION_YEARS = 3;
@@ -36,10 +37,10 @@ export function needed(crop, persons) {
   return Math.max(1, Math.ceil(total / (crop.need.batches || 1)));
 }
 
-/** Columns and rows of a crop in an area. */
-export function grid(crop, area) {
+/** Columns and rows of a crop in an area. In a bed of another shape some of them may fall beside the soil. */
+export function grid(crop, area, bed) {
   const columns = Math.max(1, Math.floor((area.width + 0.5) / crop.spacing_cm)), rows = Math.max(1, Math.floor((area.length + 0.5) / rowOf(crop)));
-  return { columns, rows, count: columns * rows };
+  return { columns, rows, count: bed ? countOn(bed, area, columns, rows) : columns * rows };
 }
 
 // The part of a free spot that this many plants take. A big plant may lean over the edge a little.
@@ -55,24 +56,6 @@ function shape(crop, count, free) {
   if (free.width - width < Math.min(25, spacing) || columns === across) width = free.width;
   if (free.length - length < Math.min(15, row)) length = free.length;
   return { width, length, count: columns * rows };
-}
-
-// The largest empty rectangles that are left between things.
-function emptySpots(room, things) {
-  let free = [room];
-  for (const t of things) {
-    const next = [];
-    for (const r of free) {
-      if (!touching(r, t)) { next.push(r); continue; }
-      if (t.y > r.y) next.push({ ...r, length: t.y - r.y });
-      if (t.y + t.length < r.y + r.length) next.push({ ...r, y: t.y + t.length, length: r.y + r.length - t.y - t.length });
-      if (t.x > r.x) next.push({ ...r, width: t.x - r.x });
-      if (t.x + t.width < r.x + r.width) next.push({ ...r, x: t.x + t.width, width: r.x + r.width - t.x - t.width });
-    }
-    const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.length <= b.y + b.length;
-    free = next.filter((a, i) => a.width >= 10 && a.length >= 10 && !next.some((b, j) => j !== i && inside(a, b) && (!inside(b, a) || j < i)));
-  }
-  return free;
 }
 
 /** Everything that stands in the beds, with its months and its spot. Without a spot of its own it gets one that is likely. */
@@ -97,8 +80,10 @@ function standing(facts, byId, persons) {
       from: done ? facts.now - 1 : (start?.ground ?? facts.now), start,
       until: done ? facts.now - 1 : (start ? start.end : plant.until && Math.max(facts.now, plant.until)) ?? FOREVER,
     };
-    if (plant.area) {
-      const room = { x: 0, y: 0, width: bed.width, length: bed.length };
+    const room = { x: 0, y: 0, width: bed.width, length: bed.length };
+    // When the bed got another shape, a plant may have lost its spot.
+    const kept = plant.area && grid({ spacing_cm: plant.spacing_cm || crop?.spacing_cm || 30, row_spacing_cm: plant.row_spacing_cm ?? crop?.row_spacing_cm }, plant.area, bed).count > 0;
+    if (kept) {
       const width = Math.min(plant.area.width, room.width), length = Math.min(plant.area.length, room.length);
       Object.assign(thing, { x: Math.min(plant.area.x, room.width - width), y: Math.min(plant.area.y, room.length - length), width, length });
       list.push(thing);
@@ -108,13 +93,13 @@ function standing(facts, byId, persons) {
     const { plant, crop } = thing, room = roomOf(bed);
     const crowd = open.filter(([b]) => b === bed).length;
     const kind = { spacing_cm: plant.spacing_cm || crop?.spacing_cm || 30, row_spacing_cm: plant.row_spacing_cm ?? crop?.row_spacing_cm };
-    // Without a chosen spot nobody knows how many there are: a normal amount, but never more than an equal share of the bed.
-    const wanted = Math.min(crop ? needed(crop, persons) : 4, Math.max(1, Math.floor(size(room) / crowd / (kind.spacing_cm * rowOf(kind)))));
+    // Not filled in how many there are: a normal amount, but never more than an equal share of the bed.
+    const wanted = plant.count || Math.min(crop ? needed(crop, persons) : 4, Math.max(1, Math.floor((size(room) * soilShare(bed)) / crowd / (kind.spacing_cm * rowOf(kind)))));
     let best = null;
     // What was harvested still stood here together with what grows now, so those never share a spot.
     const beside = (o) => together(o, thing) || (plant.state !== "planned" && o.plant.state !== "planned" && (o.done || thing.done));
     for (const test of [beside, (o) => together(o, thing)]) {
-      for (const free of emptySpots(room, list.filter(test))) {
+      for (const free of emptySpots(soilSpots(bed), list.filter(test))) {
         const s = shape(kind, wanted, free);
         if (s && (!best || s.count > best.count || (s.count === best.count && (free.y < best.y || (free.y === best.y && free.x < best.x))))) best = { ...s, x: free.x, y: free.y };
       }
@@ -194,7 +179,7 @@ function place(facts, beds, crop, count) {
     const things = beds.get(bed.id), options = crop.options[bed.location] ?? [];
     for (const option of options) {
       const months = { from: option.ground, until: option.end ?? FOREVER };
-      const free = emptySpots(roomOf(bed), things.filter((o) => together(o, months)));
+      const free = emptySpots(soilSpots(bed), things.filter((o) => together(o, months)));
       for (const spot of free) {
         const s = shape(crop, count, spot);
         if (!s) continue;
@@ -283,10 +268,10 @@ export function advise(facts, ids, persons = 2) {
     const spots = things.filter((o) => o.fresh).sort((a, b) => a.y - b.y || a.x - b.x).map((spot) => {
       // Look again at the neighbours: a later crop may have come next to it.
       const { reasons, cautions } = rate(facts, bed, things.filter((o) => o !== spot), spot.crop, spot.option, spot);
-      return { crop_id: spot.crop_id, name: spot.name, bed_id: bed.id, area: whole(spot), ...grid(spot.crop, spot), option: spot.option, batches: spot.crop.need?.batches ?? 1, tall: TALL.has(spot.crop_id), reasons, cautions, next: spot.lasting ? null : after(facts, bed, things, spot, 3) };
+      return { crop_id: spot.crop_id, name: spot.name, bed_id: bed.id, area: whole(spot), ...grid(spot.crop, spot, bed), option: spot.option, batches: spot.crop.need?.batches ?? 1, tall: TALL.has(spot.crop_id), reasons, cautions, next: spot.lasting ? null : after(facts, bed, things, spot, 3) };
     });
     result.spots.push(...spots);
-    result.beds.push({ id: bed.id, name: bed.name, width: bed.width, length: bed.length, location: bed.location, things: things.map(drawn) });
+    result.beds.push({ id: bed.id, name: bed.name, width: bed.width, length: bed.length, location: bed.location, outline: bed.outline, cutouts: bed.cutouts, things: things.map(drawn) });
   }
   return result;
 }
@@ -356,7 +341,7 @@ export function followUps(facts, persons = 2) {
     const things = present.get(bed.id), busy = things.map((o) => (o.done ? { ...o, from: facts.now, until: facts.now + 2 } : o));
     // Empty ground, at most two spots per bed.
     for (let i = 0; i < 2; i++) {
-      const [spot] = emptySpots(roomOf(bed), busy.filter((o) => together(o, { from: facts.now, until: facts.now + 2 }))).filter((r) => size(r) >= SMALLEST && Math.min(r.width, r.length) >= 20).sort((a, b) => size(b) - size(a));
+      const [spot] = emptySpots(soilSpots(bed), busy.filter((o) => together(o, { from: facts.now, until: facts.now + 2 }))).filter((r) => size(r) >= SMALLEST && Math.min(r.width, r.length) >= 20).sort((a, b) => size(b) - size(a));
       if (!spot) break;
       busy.push({ ...spot, from: facts.now, until: FOREVER });
       const next = candidates(facts, bed, things, whole(spot), facts.now, null, 4);
@@ -384,7 +369,7 @@ export function guide(facts, persons = 2) {
       const names = (list, test = () => true) => [...new Set(others.filter((o) => list?.includes(o.crop_id) && test(o)).map((o) => o.name))];
       const kind = { spacing_cm: plant.spacing_cm || crop?.spacing_cm || 30, row_spacing_cm: plant.row_spacing_cm ?? crop?.row_spacing_cm };
       return {
-        plant, crop, area: whole(thing), guessed: Boolean(thing.guessed), start: thing.start, row_cm: rowOf(kind), spacing_cm: kind.spacing_cm, ...grid(kind, thing),
+        plant, crop, area: whole(thing), guessed: Boolean(thing.guessed), start: thing.start, row_cm: rowOf(kind), spacing_cm: kind.spacing_cm, ...grid(kind, thing, bed),
         soil: (bed.ground && crop?.soils[bed.ground]) || null, sun: crop || plant.sun ? sunFit({ sun: plant.sun ?? crop.sun }, bed) : null,
         // Next to it, or only in the same bed.
         friends: names(crop?.friends), enemies: names(crop?.enemies, (o) => near(o, thing)), apart: names(crop?.enemies, (o) => !near(o, thing)),

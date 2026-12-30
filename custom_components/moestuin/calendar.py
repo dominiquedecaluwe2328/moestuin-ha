@@ -128,7 +128,7 @@ def diary_events(data: MoestuinData, start: date, end: date) -> list[CalendarEve
                 )
             )
         today = dt_util.now().date()
-        for day in plant.fertilize_dates(end - timedelta(days=1)):
+        for day in plant.fertilize_dates(end - timedelta(days=1), data.garden.next_feed(plant, today)):
             if day >= start:
                 events.append(
                     CalendarEvent(
@@ -205,6 +205,15 @@ def activity_events(hass: HomeAssistant, data: MoestuinData, today: date) -> lis
                         summary=f"{job['title']}: {', '.join(unique)}" if unique else job["title"],
                         description=job["tip"],
                         uid=f"{uid}-{day.isoformat()}" if day else uid,
+                    )
+                )
+        for item in month["tasks"]:
+            for iso in item["dates"]:
+                day = max(date.fromisoformat(iso), today)  # what was missed is still to do today
+                events.append(
+                    CalendarEvent(
+                        start=day, end=day + timedelta(days=1), summary=item["title"],
+                        description=item["notes"], uid=f"{item['id']}-{iso}",
                     )
                 )
     events.sort(key=lambda event: event.start)

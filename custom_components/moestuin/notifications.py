@@ -8,6 +8,7 @@ from typing import Any
 
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.util import dt as dt_util
 
@@ -20,11 +21,13 @@ from .const import (
     ACTION_PLANT_OUT,
     ACTION_SOW_OUTDOORS,
     CONF_NOTIFY_CHECKUPS,
+    CONF_NOTIFY_EMAIL,
     CONF_NOTIFY_FERTILIZE,
     CONF_NOTIFY_FROST,
     CONF_NOTIFY_MICROGREENS,
     CONF_NOTIFY_MONTHLY,
     CONF_NOTIFY_SERVICE,
+    CONF_NOTIFY_TASKS,
     CONF_NOTIFY_TIME,
     CONF_NOTIFY_WATER,
     CONF_NOTIFY_WEEKLY,
@@ -35,6 +38,7 @@ from .const import (
 from .data import MoestuinConfigEntry, MoestuinData
 from .locations import early_crops, place_text
 from .soils import bed_soil
+from .tasks import task_lines
 from .texts import day_text, text
 from .water import bed_water_status
 from .weekly import SATURDAY, cannot_wait, weekly_message
@@ -82,6 +86,10 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
     language = data.language
     messages: list[str] = []
     weather = data.weather.data
+
+    # The user chose the day, so this does not wait for the weekend overview.
+    if data.option(CONF_NOTIFY_TASKS, True) and (lines := task_lines(data, now.date())):
+        messages.append("\n".join(lines))
 
     if data.option(CONF_NOTIFY_FROST, True) and weather:
         risky, info = frost_risk(data)
@@ -140,7 +148,7 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
             {
                 seed.name
                 for seed in data.garden.seeds
-                if seed.as_attributes(data.crops, now.year, now.month)["sow_now"]
+                if seed.as_attributes(data.crops, now.date())["sow_now"]
             }
         )
         if in_stock:
@@ -155,7 +163,7 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
         today = now.date()
         due = []
         for plant in data.garden.outside(today):
-            upcoming = plant.next_fertilize(today)
+            upcoming = data.garden.next_feed(plant, today)
             # On the day itself, and once a week (Monday) while it is overdue.
             if upcoming and (upcoming == today or (upcoming < today and today.weekday() == 0)):
                 due.append(plant.name)
@@ -165,15 +173,34 @@ def garden_messages(data: MoestuinData, now: datetime) -> list[str]:
     return messages
 
 
+def email_targets(hass: HomeAssistant) -> list[str]:
+    """Return what can send an email: a notify action or a notify entity, but no phones."""
+    registry = er.async_get(hass)
+    entities = [
+        entity_id
+        for entity_id in hass.states.async_entity_ids("notify")
+        if (known := registry.async_get(entity_id)) is None or known.platform != "mobile_app"
+    ]
+    services = [name for name in notify_services(hass) if not name.startswith("notify.mobile_app_")]
+    return sorted({*entities, *services} - {"notify.persistent_notification"})
+
+
 async def async_send(
-    hass: HomeAssistant, data: MoestuinData, message: str, extra: dict[str, Any] | None = None
+    hass: HomeAssistant,
+    data: MoestuinData,
+    message: str,
+    extra: dict[str, Any] | None = None,
+    to: str = CONF_NOTIFY_SERVICE,
 ) -> bool:
-    """Send one notification with the configured notify action. Return whether that worked."""
-    service = data.option(CONF_NOTIFY_SERVICE)
+    """Send one notification with a configured notify action. Return whether that worked."""
+    service = data.option(to)
     if not service:
         return False
     domain, _, name = str(service).partition(".")
     content: dict[str, Any] = {"title": text(data.language, "notify.title"), "message": message}
+    if not hass.services.has_service(domain, name) and hass.states.get(str(service)):
+        name = "send_message"  # a notify entity
+        content["entity_id"] = service
     # Buttons are only known to the Home Assistant app on a phone.
     if extra and name.startswith("mobile_app_"):
         content["data"] = extra
@@ -197,34 +224,44 @@ def _weather_buttons(data: MoestuinData, found: dict[str, Any]) -> dict[str, Any
     return extra
 
 
-async def async_ask_about_weather(hass: HomeAssistant, data: MoestuinData, now: datetime) -> None:
-    """Ask how the plants are after severe weather. On Saturday the question is in the weekend overview."""
+async def async_ask_about_weather(hass: HomeAssistant, data: MoestuinData, now: datetime) -> str | None:
+    """Ask how the plants are after severe weather. On Saturday the question is in the weekend overview.
+
+    Returns the question when it was asked, for the email.
+    """
     if not data.option(CONF_NOTIFY_CHECKUPS, True):
-        return
+        return None
     found = weather_to_send(data, now.date())
     if found is None:
-        return
+        return None
+    question = weather_message(data, found)
     in_overview = now.weekday() == SATURDAY and data.option(CONF_NOTIFY_WEEKLY, True)
-    if in_overview or await async_send(hass, data, weather_message(data, found), _weather_buttons(data, found)):
+    sent = in_overview or await async_send(hass, data, question, _weather_buttons(data, found))
+    if sent or data.option(CONF_NOTIFY_EMAIL):
         for event in found["events"]:
             event["sent"] = True
         await data.garden.async_save_changes()
+    return None if in_overview else question
 
 
 @callback
 def async_setup_notifications(hass: HomeAssistant, entry: MoestuinConfigEntry) -> None:
     """Check once a day, at the chosen time, which notifications to send."""
     data = entry.runtime_data
-    if not data.option(CONF_NOTIFY_SERVICE):
+    if not data.option(CONF_NOTIFY_SERVICE) and not data.option(CONF_NOTIFY_EMAIL):
         return
     at = time.fromisoformat(str(data.option(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)))
 
     async def _daily(now: datetime) -> None:
         await data.weather.async_request_refresh()
         now = dt_util.as_local(now)
-        for message in build_messages(data, now):
+        messages = build_messages(data, now)
+        for message in messages:
             await async_send(hass, data, message)
-        await async_ask_about_weather(hass, data, now)
+        if question := await async_ask_about_weather(hass, data, now):
+            messages.append(question)
+        if messages:  # at most one email a day
+            await async_send(hass, data, "\n\n".join(messages), to=CONF_NOTIFY_EMAIL)
 
     async def _button(event: Event) -> None:
         """All is well, tapped in the notification itself."""

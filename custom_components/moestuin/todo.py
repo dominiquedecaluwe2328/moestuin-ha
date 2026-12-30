@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
+import uuid
 
 from homeassistant.components.todo import (
     TodoItem,
@@ -18,7 +19,8 @@ from .const import ACTION_HARVEST
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
 from .garden import GardenPlant
-from .who import async_acting_as
+from .tasks import MAX_TITLE, Task, async_complete, async_undo
+from .who import LOGGED_BY, async_acting_as, async_check_may_change, check_connection
 
 
 async def async_setup_entry(
@@ -27,7 +29,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the garden list."""
-    async_add_entities([GardenTodoList(entry)])
+    async_add_entities([GardenTodoList(entry), TaskTodoList(entry)])
 
 
 class GardenTodoList(MoestuinEntity, TodoListEntity):
@@ -67,12 +69,14 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add a plant. Details come from the built-in list or from AI. Without a date it has not begun."""
+        await async_check_may_change(self.hass, self._context)
         planted = item.due if isinstance(item.due, date) else None
         async with async_acting_as(self.hass, self._context):
             await self.data.async_add_plant(self.hass, item.summary or "", planted, item.description)
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         """Rename a plant, change its date or notes, or mark it harvested."""
+        await async_check_may_change(self.hass, self._context)
         plant = self.data.garden.get(item.uid or "")
         if plant is None:
             return
@@ -112,8 +116,89 @@ class GardenTodoList(MoestuinEntity, TodoListEntity):
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
         """Remove plants."""
+        await async_check_may_change(self.hass, self._context)
         await self.data.garden.async_remove(uids)
 
     async def async_move_todo_item(self, uid: str, previous_uid: str | None = None) -> None:
         """Reorder plants."""
+        check_connection(self.hass)
         await self.data.garden.async_move(uid, previous_uid)
+
+
+class TaskTodoList(MoestuinEntity, TodoListEntity):
+    """The user's own tasks. Ticking a repeating one off moves it to its next day."""
+
+    _attr_icon = "mdi:clipboard-check-outline"
+    _attr_supported_features = (
+        TodoListEntityFeature.CREATE_TODO_ITEM
+        | TodoListEntityFeature.DELETE_TODO_ITEM
+        | TodoListEntityFeature.UPDATE_TODO_ITEM
+        | TodoListEntityFeature.SET_DUE_DATE_ON_ITEM
+        | TodoListEntityFeature.SET_DESCRIPTION_ON_ITEM
+    )
+
+    def __init__(self, entry: MoestuinConfigEntry) -> None:
+        """Initialize the list."""
+        super().__init__(entry, "tasks")
+
+    async def async_added_to_hass(self) -> None:
+        """Update whenever the garden changes."""
+        self.async_on_remove(self.data.garden.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def todo_items(self) -> list[TodoItem]:
+        """Return the tasks, the first one to do on top."""
+        return [
+            TodoItem(
+                uid=task.id,
+                summary=task.title,
+                status=TodoItemStatus.COMPLETED if task.done_on else TodoItemStatus.NEEDS_ACTION,
+                due=task.day,
+                description=task.notes,
+            )
+            for task in sorted(self.data.garden.tasks, key=lambda task: (bool(task.done_on), task.date))
+        ]
+
+    @staticmethod
+    def _day(item: TodoItem) -> date | None:
+        return item.due.date() if isinstance(item.due, datetime) else item.due
+
+    async def async_create_todo_item(self, item: TodoItem) -> None:
+        """Add a task that is done once. Without a date it is for today."""
+        await async_check_may_change(self.hass, self._context)
+        day = (self._day(item) or dt_util.now().date()).isoformat()
+        async with async_acting_as(self.hass, self._context):
+            task = Task(
+                id=uuid.uuid4().hex, title=(item.summary or "").strip()[:MAX_TITLE], date=day, start=day,
+                notes=item.description or None, by=LOGGED_BY.get(),
+            )
+        await self.data.garden.async_save_task(task)
+
+    async def async_update_todo_item(self, item: TodoItem) -> None:
+        """Change a task or tick it off."""
+        await async_check_may_change(self.hass, self._context)
+        garden = self.data.garden
+        if (task := garden.get_task(item.uid or "")) is None:
+            return
+        if item.summary:
+            task.title = item.summary.strip()[:MAX_TITLE]
+        task.notes = item.description or None
+        day = self._day(item)
+        if day and day != task.day:
+            task.date, task.before = day.isoformat(), None
+            if not task.every:
+                task.start = task.date
+        async with async_acting_as(self.hass, self._context):
+            if item.status == TodoItemStatus.COMPLETED and not task.done_on:
+                return await async_complete(garden, task, dt_util.now().date())
+            if item.status == TodoItemStatus.NEEDS_ACTION and task.done_on:
+                if task.before:
+                    return await async_undo(garden, task)
+                task.done_on = None
+        await garden.async_save_task(task)
+
+    async def async_delete_todo_items(self, uids: list[str]) -> None:
+        """Remove tasks."""
+        await async_check_may_change(self.hass, self._context)
+        for uid in uids:
+            await self.data.garden.async_delete_task(uid)
