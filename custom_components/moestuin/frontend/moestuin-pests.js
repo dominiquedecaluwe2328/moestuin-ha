@@ -5,6 +5,8 @@
  * What is active when is worked out in pests.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     title: "Let op per maand", intro: "Plagen en ziektes die bij jouw planten voorkomen. Tik op een maand.",
@@ -53,6 +55,54 @@ const TEXTS = {
     tested: "Untersucht", tradition: "Gärtnererfahrung", tradition_hint: "Gärtner machen das schon lange, aber die Wirkung ist nicht gut belegt.",
     in_garden: "steht in deinem Garten", can_now: "kann jetzt nach draußen", from: (m) => `draußen im ${m}`, add: "Hinzufügen", added: "Hinzugefügt", add_failed: "Hinzufügen hat nicht geklappt. Bitte versuche es noch einmal.",
     count: (n) => `${n} Mal aufpassen`,
+  },
+  it: {
+    title: "Da tenere d'occhio ogni mese", intro: "Parassiti e malattie che colpiscono le tue piante. Tocca un mese.", loading: "Carico…", failed: "Non è stato possibile caricare parassiti e malattie.", retry: "Riprova",
+    empty: "Nei prossimi dodici mesi non ci sono ancora piante nel tuo orto. Aggiungi piante o crea un piano annuale per vedere a che cosa stare attenti.", quiet: "Questo mese nessun parassita o malattia nota per le tue piante. Bene!",
+    now: "Ora", active: "Attenzione adesso", active_other: "Attenzione in questo mese", upcoming: "In arrivo: previeni ora", upcoming_other: "Il mese dopo: previeni ora",
+    kinds: { pest: "parassita", disease: "malattia", disorder: "problema di crescita" }, on: "Su", symptoms: "Come si riconosce", prevent: "Come prevenire", remedies: "Se ce l'hai",
+    helpers: "Piante che aiutano", tested: "Provato", tradition: "Tradizione degli orticoltori", tradition_hint: "Si fa da tanto tempo, ma l'effetto non è ben dimostrato.", in_garden: "nel tuo orto", can_now: "può andare fuori ora", from: (m) => `fuori in ${m}`, add: "Aggiungi", added: "Aggiunta", add_failed: "Non è stato possibile aggiungerla. Riprova.",
+    count: (n) => `${n} da tenere d'occhio`,
+  },
+  pl: {
+    title: "Na co uważać w każdym miesiącu", intro: "Szkodniki i choroby, które atakują Twoje rośliny. Dotknij miesiąca.", loading: "Wczytuję…", failed: "Nie udało się wczytać szkodników i chorób.", retry: "Spróbuj ponownie",
+    empty: "W najbliższych dwunastu miesiącach nie ma jeszcze roślin w Twoim ogrodzie. Dodaj rośliny lub utwórz plan roczny, aby zobaczyć, na co uważać.", quiet: "W tym miesiącu nie są znane szkodniki ani choroby Twoich roślin. Świetnie!",
+    now: "Teraz", active: "Uważaj teraz", active_other: "Uważaj w tym miesiącu", upcoming: "Nadchodzi: zapobiegaj już teraz", upcoming_other: "Miesiąc później: zapobiegaj już teraz",
+    kinds: { pest: "szkodnik", disease: "choroba", disorder: "zaburzenie wzrostu" }, on: "Na", symptoms: "Jak rozpoznać", prevent: "Jak zapobiegać", remedies: "Gdy już jest",
+    helpers: "Rośliny, które pomagają", tested: "Sprawdzone", tradition: "Tradycja ogrodników", tradition_hint: "Ogrodnicy robią to od dawna, ale działanie nie jest dobrze potwierdzone.", in_garden: "w Twoim ogrodzie", can_now: "może już trafić na zewnątrz", from: (m) => `na zewnątrz: ${m}`, add: "Dodaj", added: "Dodano", add_failed: "Nie udało się dodać. Spróbuj ponownie.",
+    count: (n) => `uwaga na ${n}`,
+  },
+  pt: {
+    title: "A que estar atento em cada mês", intro: "Pragas e doenças que afetam as suas plantas. Toque num mês.", loading: "A carregar…", failed: "Não foi possível carregar as pragas e doenças.", retry: "Tentar de novo",
+    empty: "Nos próximos doze meses ainda não há plantas na sua horta. Adicione plantas ou faça um plano anual para ver a que estar atento.", quiet: "Este mês não há pragas nem doenças conhecidas para as suas plantas. Ótimo!",
+    now: "Agora", active: "Atenção agora", active_other: "Atenção neste mês", upcoming: "A caminho: previna já", upcoming_other: "No mês seguinte: previna já",
+    kinds: { pest: "praga", disease: "doença", disorder: "problema de crescimento" }, on: "Em", symptoms: "Como reconhecer", prevent: "Como prevenir", remedies: "Se já tem",
+    helpers: "Plantas que ajudam", tested: "Comprovado", tradition: "Tradição dos hortelãos", tradition_hint: "Faz-se há muito tempo, mas o efeito não está bem provado.", in_garden: "na sua horta", can_now: "já pode ir lá para fora", from: (m) => `lá fora em ${m}`, add: "Adicionar", added: "Adicionada", add_failed: "Não foi possível adicionar. Tente de novo.",
+    count: (n) => `${n} a vigiar`,
+  },
+  es: {
+    title: "A qué estar atento cada mes", intro: "Plagas y enfermedades que afectan a tus plantas. Toca un mes.",
+    loading: "Cargando…", failed: "No se han podido cargar las plagas y enfermedades.", retry: "Reintentar",
+    empty: "Aún no hay plantas en tu huerto para los próximos doce meses. Añade plantas o haz un plan anual para ver qué vigilar.",
+    quiet: "Este mes no hay plagas ni enfermedades conocidas para tus plantas. ¡Bien!",
+    now: "Ahora", active: "Atención ahora", active_other: "Atención este mes", upcoming: "Lo que viene: prevenlo ya", upcoming_other: "El mes siguiente: prevenlo ya",
+    kinds: { pest: "plaga", disease: "enfermedad", disorder: "problema de cultivo" },
+    on: "En", symptoms: "Cómo reconocerlo", prevent: "Cómo evitarlo", remedies: "Si ya lo tienes", helpers: "Plantas que ayudan",
+    tested: "Comprobado", tradition: "Tradición hortelana", tradition_hint: "Se hace desde hace mucho en los huertos, pero el efecto no está bien demostrado.",
+    in_garden: "en tu huerto", can_now: "ya puede salir fuera", from: (m) => `fuera en ${m}`, add: "Añadir", added: "Añadida", add_failed: "No se ha podido añadir. Inténtalo de nuevo.",
+    count: (n) => `${n} por vigilar`,
+  },
+  gl: {
+    title: "A que estar atento cada mes", intro: "Pragas e enfermidades que afectan ás túas plantas. Toca un mes.",
+    loading: "Cargando…", failed: "Non se puideron cargar as pragas e enfermidades.", retry: "Tentar de novo",
+    empty: "Aínda non hai plantas na túa horta para os próximos doce meses. Engade plantas ou fai un plan anual para ver que vixiar.",
+    quiet: "Este mes non hai pragas nin enfermidades coñecidas para as túas plantas. Ben!",
+    now: "Agora", active: "Atención agora", active_other: "Atención este mes", upcoming: "O que vén: prevéno xa", upcoming_other: "O mes seguinte: prevéno xa",
+    kinds: { pest: "praga", disease: "enfermidade", disorder: "problema de cultivo" },
+    on: "En", symptoms: "Como recoñecelo", prevent: "Como evitalo", remedies: "Se xa o tes", helpers: "Plantas que axudan",
+    tested: "Comprobado", tradition: "Tradición hortelá", tradition_hint: "Faise desde hai moito nas hortas, pero o efecto non está ben demostrado.",
+    in_garden: "na túa horta", can_now: "xa pode saír fóra", from: (m) => `fóra en ${m}`, add: "Engadir", added: "Engadida", add_failed: "Non se puido engadir. Téntao de novo.",
+    count: (n) => `${n} por vixiar`,
   },
 };
 
@@ -121,7 +171,7 @@ class MoestuinPests extends HTMLElement {
   }
 
   _name(month, options, year = 2027) {
-    return new Date(year, month - 1, 15).toLocaleDateString(this._lang === "en" ? "en-GB" : this._lang, options);
+    return inWords(new Date(year, month - 1, 15).toLocaleDateString(localeFor(this._lang === "en" ? "en-GB" : this._lang), options), this._lang === "en" ? "en-GB" : this._lang);
   }
 
   // [4, 5, 6] becomes "apr–jun"; months that run across the new year stay together.

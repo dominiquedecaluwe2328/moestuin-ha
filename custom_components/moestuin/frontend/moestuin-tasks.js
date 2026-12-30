@@ -6,6 +6,11 @@
  * The tasks are kept in tasks.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const TEXTS = {
   nl: {
     title: "Eigen taken", now: "Vandaag te doen", add: "Taak toevoegen", new_title: "Nieuwe taak", edit_title: "Taak aanpassen",
@@ -62,6 +67,55 @@ const TEXTS = {
     rhythm: (n, unit) => (n === 1 ? { Tag: "jeden Tag", Woche: "jede Woche", Monat: "jeden Monat", Jahr: "jedes Jahr" }[unit[0]] : `alle ${n} ${unit[1]}`),
     choose: "Verschieben auf", days: { 1: "Morgen", 7: "In einer Woche", 14: "In zwei Wochen" }, other: "Anderer Tag", ok: "Wählen",
     failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.", ends_early: "Das Enddatum liegt vor dem ersten Mal.", load_failed: "Deine Aufgaben konnten nicht geladen werden.", retry: "Erneut versuchen",
+  },
+  it: {
+    title: "Le mie attività", now: "Da fare oggi", add: "Aggiungi attività", new_title: "Nuova attività", edit_title: "Modifica attività", empty: "Metti qui quello che vuoi ricordare, come tagliare l'erba ogni sabato o pulire una volta la serra. Il giorno stesso ricevi una notifica.",
+    what: "Che cosa vuoi fare?", what_hint: "Per esempio tagliare l'erba", date: "Quando?", first: "Prima volta", next: "Prossima volta", repeat: "Ripeti", once: "Una volta", every: "Ogni", units: { day: ["giorno", "giorni"], week: ["settimana", "settimane"], month: ["mese", "mesi"], year: ["anno", "anni"] },
+    until: "Fino al", optional: "Facoltativo", about: "Riguarda", whole: "Tutto l'orto", beds: "Aiuole", plants: "Piante", note: "Nota", save: "Salva", saving: "Salvo…", cancel: "Annulla", edit: "Modifica", remove: "Elimina", done: "Fatto", later: "Rimanda", finished: "Finite", again: "Di nuovo",
+    ticked: (name) => `${name}: fatto.`, ticked_next: (name, day) => `${name}: fatto. La prossima volta: ${day}.`, moved: (name, day) => `${name}: rimandato a ${day}.`, removed: "Attività eliminata.", undo: "Annulla", today: "oggi", tomorrow: "domani", since: (day) => `da ${day}`, last: (day) => `ultima volta ${day}`, till: (day) => `fino a ${day}`, rhythm: (n, unit) => (n === 1 ? `ogni ${unit[0]}` : `ogni ${n} ${unit[1]}`),
+    choose: "Rimanda a", days: { 1: "Domani", 7: "Tra una settimana", 14: "Tra due settimane" }, other: "Un altro giorno", ok: "Scegli", failed: "Non ha funzionato. Riprova.", ends_early: "La data finale è prima della prima volta.", load_failed: "Non è stato possibile caricare le attività.", retry: "Riprova",
+  },
+  pl: {
+    title: "Własne zadania", now: "Do zrobienia dzisiaj", add: "Dodaj zadanie", new_title: "Nowe zadanie", edit_title: "Zmień zadanie", empty: "Wpisz tu to, o czym chcesz pamiętać, na przykład koszenie trawnika w każdą sobotę albo jednorazowe mycie szklarni. Tego dnia dostaniesz powiadomienie.",
+    what: "Co chcesz zrobić?", what_hint: "Na przykład skosić trawnik", date: "Kiedy?", first: "Pierwszy raz", next: "Następny raz", repeat: "Powtarzaj", once: "Raz", every: "Co", units: { day: ["dzień", "dni", "dni"], week: ["tydzień", "tygodni", "tygodnie"], month: ["miesiąc", "miesięcy", "miesiące"], year: ["rok", "lat", "lata"] },
+    until: "Do", optional: "Opcjonalnie", about: "Dotyczy", whole: "Cały ogród", beds: "Grządki", plants: "Rośliny", note: "Notatka", save: "Zapisz", saving: "Zapisuję…", cancel: "Anuluj", edit: "Zmień", remove: "Usuń", done: "Zrobione", later: "Odłóż", finished: "Zakończone", again: "Ponownie",
+    ticked: (name) => `${name}: zrobione.`, ticked_next: (name, day) => `${name}: zrobione. Następny raz: ${day}.`, moved: (name, day) => `${name}: odłożone, nowy termin: ${day}.`, removed: "Usunięto zadanie.", undo: "Cofnij", today: "dzisiaj", tomorrow: "jutro", since: (day) => `od: ${day}`, last: (day) => `ostatnio: ${day}`, till: (day) => `do: ${day}`, rhythm: (n, unit) => (n === 1 ? `co ${unit[0]}` : `co ${n} ${plural(n, unit[0], unit[2], unit[1])}`),
+    choose: "Odłóż do", days: { 1: "Jutro", 7: "Za tydzień", 14: "Za dwa tygodnie" }, other: "Inny dzień", ok: "Wybierz", failed: "Nie udało się. Spróbuj ponownie.", ends_early: "Data końcowa jest wcześniejsza niż pierwszy termin.", load_failed: "Nie udało się wczytać zadań.", retry: "Spróbuj ponownie",
+  },
+  pt: {
+    title: "As minhas tarefas", now: "Para fazer hoje", add: "Adicionar tarefa", new_title: "Nova tarefa", edit_title: "Alterar tarefa", empty: "Ponha aqui o que quer lembrar, como cortar a relva todos os sábados ou limpar a estufa uma vez. No próprio dia recebe uma notificação.",
+    what: "O que quer fazer?", what_hint: "Por exemplo cortar a relva", date: "Quando?", first: "Primeira vez", next: "Próxima vez", repeat: "Repetir", once: "Uma vez", every: "A cada", units: { day: ["dia", "dias"], week: ["semana", "semanas"], month: ["mês", "meses"], year: ["ano", "anos"] },
+    until: "Até", optional: "Opcional", about: "Diz respeito a", whole: "A horta toda", beds: "Canteiros", plants: "Plantas", note: "Nota", save: "Guardar", saving: "A guardar…", cancel: "Cancelar", edit: "Alterar", remove: "Eliminar", done: "Feito", later: "Adiar", finished: "Terminadas", again: "Outra vez",
+    ticked: (name) => `${name}: feito.`, ticked_next: (name, day) => `${name}: feito. Próxima vez: ${day}.`, moved: (name, day) => `${name}: adiado para ${day}.`, removed: "Tarefa eliminada.", undo: "Anular", today: "hoje", tomorrow: "amanhã", since: (day) => `desde ${day}`, last: (day) => `última vez ${day}`, till: (day) => `até ${day}`, rhythm: (n, unit) => (n === 1 ? `a cada ${unit[0]}` : `a cada ${n} ${unit[1]}`),
+    choose: "Adiar para", days: { 1: "Amanhã", 7: "Daqui a uma semana", 14: "Daqui a duas semanas" }, other: "Outro dia", ok: "Escolher", failed: "Não resultou. Tente de novo.", ends_early: "A data final é anterior à primeira vez.", load_failed: "Não foi possível carregar as suas tarefas.", retry: "Tentar de novo",
+  },
+  es: {
+    title: "Tareas propias", now: "Para hacer hoy", add: "Añadir tarea", new_title: "Tarea nueva", edit_title: "Cambiar la tarea",
+    empty: "Pon aquí lo que quieras recordar, como cortar el césped cada sábado o limpiar una vez el invernadero. Recibirás un aviso ese mismo día.",
+    what: "¿Qué quieres hacer?", what_hint: "Por ejemplo cortar el césped", date: "¿Cuándo?", first: "Primera vez", next: "Próxima vez",
+    repeat: "Repetir", once: "Una vez", every: "Cada", units: { day: ["día", "días"], week: ["semana", "semanas"], month: ["mes", "meses"], year: ["año", "años"] },
+    until: "Hasta", optional: "Opcional", about: "Relacionada con", whole: "Todo el huerto", beds: "Bancales", plants: "Plantas", note: "Nota",
+    save: "Guardar", saving: "Guardando…", cancel: "Cancelar", edit: "Cambiar", remove: "Eliminar",
+    done: "Hecho", later: "Aplazar", finished: "Terminadas", again: "Otra vez",
+    ticked: (name) => `${name}: hecho.`, ticked_next: (name, day) => `${name}: hecho. Próxima vez: ${day}.`, moved: (name, day) => `${name}: aplazado hasta ${day}.`, removed: "Tarea eliminada.", undo: "Deshacer",
+    today: "hoy", tomorrow: "mañana", since: (day) => `desde ${day}`, last: (day) => `última vez: ${day}`, till: (day) => `hasta ${day}`,
+    rhythm: (n, unit) => (n === 1 ? `cada ${unit[0]}` : `cada ${n} ${unit[1]}`),
+    choose: "Aplazar hasta", days: { 1: "Mañana", 7: "Dentro de una semana", 14: "Dentro de dos semanas" }, other: "Otro día", ok: "Elegir",
+    failed: "No ha funcionado. Inténtalo de nuevo.", ends_early: "La fecha final es anterior a la primera vez.", load_failed: "No se han podido cargar tus tareas.", retry: "Reintentar",
+  },
+  gl: {
+    title: "Tarefas propias", now: "Para facer hoxe", add: "Engadir tarefa", new_title: "Tarefa nova", edit_title: "Cambiar a tarefa",
+    empty: "Pon aquí o que queiras lembrar, como cortar a herba cada sábado ou limpar unha vez o invernadoiro. Recibirás un aviso ese mesmo día.",
+    what: "Que queres facer?", what_hint: "Por exemplo cortar a herba", date: "Cando?", first: "Primeira vez", next: "Próxima vez",
+    repeat: "Repetir", once: "Unha vez", every: "Cada", units: { day: ["día", "días"], week: ["semana", "semanas"], month: ["mes", "meses"], year: ["ano", "anos"] },
+    until: "Ata", optional: "Opcional", about: "Relacionada con", whole: "Toda a horta", beds: "Bancais", plants: "Plantas", note: "Nota",
+    save: "Gardar", saving: "Gardando…", cancel: "Cancelar", edit: "Cambiar", remove: "Eliminar",
+    done: "Feito", later: "Aprazar", finished: "Rematadas", again: "Outra vez",
+    ticked: (name) => `${name}: feito.`, ticked_next: (name, day) => `${name}: feito. Próxima vez: ${day}.`, moved: (name, day) => `${name}: aprazado ata ${day}.`, removed: "Tarefa eliminada.", undo: "Desfacer",
+    today: "hoxe", tomorrow: "mañá", since: (day) => `desde ${day}`, last: (day) => `última vez: ${day}`, till: (day) => `ata ${day}`,
+    rhythm: (n, unit) => (n === 1 ? `cada ${unit[0]}` : `cada ${n} ${unit[1]}`),
+    choose: "Aprazar ata", days: { 1: "Mañá", 7: "Dentro dunha semana", 14: "Dentro de dúas semanas" }, other: "Outro día", ok: "Escoller",
+    failed: "Non funcionou. Téntao de novo.", ends_early: "A data final é anterior á primeira vez.", load_failed: "Non se puideron cargar as túas tarefas.", retry: "Tentar de novo",
   },
 };
 const UNITS = ["day", "week", "month", "year"];
@@ -179,7 +233,7 @@ class MoestuinTasks extends HTMLElement {
     const { today, locale } = this._context;
     if (iso === today) return this._t.today;
     if (iso === addDays(today, 1)) return this._t.tomorrow;
-    return new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", ...(iso.slice(0, 4) !== today.slice(0, 4) && { year: "numeric" }) });
+    return inWords(new Date(`${iso}T12:00:00`).toLocaleDateString(localeFor(locale), { weekday: "short", day: "numeric", month: "short", ...(iso.slice(0, 4) !== today.slice(0, 4) && { year: "numeric" }) }), locale);
   }
 
   // Nothing to do now: then the Today page stays as it was.
@@ -287,7 +341,7 @@ class MoestuinTasks extends HTMLElement {
       <div class="duo">
         <label>${esc(!d.repeat ? t.date : d.task_id ? t.next : t.first)}<input name="date" type="date" required value="${esc(d.date)}"></label>
         <label>${esc(t.repeat)}<span class="every"><select name="repeat" aria-label="${esc(t.repeat)}">${option("", t.once, d.repeat ? "yes" : "")}${option("yes", t.every, d.repeat ? "yes" : "")}</select>
-          ${d.repeat ? `<input name="every" type="number" min="1" max="365" required value="${esc(d.every)}" aria-label="${esc(t.every)}"><select name="unit" aria-label="${esc(t.units[d.unit][1])}">${UNITS.map((unit) => option(unit, t.units[unit][Number(d.every) === 1 ? 0 : 1], d.unit)).join("")}</select>` : ""}</span></label>
+          ${d.repeat ? `<input name="every" type="number" min="1" max="365" required value="${esc(d.every)}" aria-label="${esc(t.every)}"><select name="unit" aria-label="${esc(t.units[d.unit][1])}">${UNITS.map((unit) => option(unit, plural(Number(d.every), t.units[unit][0], t.units[unit][2] || t.units[unit][1], t.units[unit][1]), d.unit)).join("")}</select>` : ""}</span></label>
         ${d.repeat ? `<label>${esc(t.until)}<input name="until" type="date" value="${esc(d.until)}" aria-describedby="hint"><small id="hint">${esc(t.optional)}</small></label>` : ""}
         <label>${esc(t.about)}<select name="about">${option("", t.whole, d.about)}${group(t.plants, plants.map((p) => option(`plant:${p.uid}`, [p.name, beds.find((b) => b.id === p.bed_id)?.name].filter(Boolean).join(", "), d.about)))}${group(t.beds, beds.map((b) => option(`bed:${b.id}`, b.name, d.about)))}</select></label>
       </div>

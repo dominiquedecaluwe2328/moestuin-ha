@@ -19,7 +19,7 @@ from collections.abc import Iterable
 import re
 from typing import Final
 
-from .const import COOL, MILD, SOUTH, SUBTROPICAL, TEMPERATE, TROPICAL, WARM
+from .const import CONTINENTAL, COOL, INLAND, MILD, OCEANIC, PLAINS, SOUTH, SUBTROPICAL, TEMPERATE, TROPICAL, WARM
 
 # Name, latitude, longitude, zone as if it were in the north, height in metres.
 SOUTHERN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
@@ -27,13 +27,13 @@ SOUTHERN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Hobart", -42.9, 147.3, TEMPERATE, 50), ("Launceston", -41.4, 147.1, TEMPERATE, 20),
     ("Burnie", -41.1, 145.9, TEMPERATE, 20), ("Liawenee", -41.9, 146.7, COOL, 1050),
     ("Melbourne", -37.8, 145.0, MILD, 30), ("Geelong", -38.1, 144.4, MILD, 20),
-    ("Ballarat", -37.6, 143.9, TEMPERATE, 435), ("Bendigo", -36.8, 144.3, MILD, 225),
+    ("Ballarat", -37.6, 143.9, TEMPERATE, 435), ("Bendigo", -36.8, 144.3, INLAND, 225),
     ("Traralgon", -38.2, 146.5, MILD, 50), ("Warrnambool", -38.4, 142.5, MILD, 20),
-    ("Horsham", -36.7, 142.2, MILD, 130), ("Mildura", -34.2, 142.1, MILD, 50),
-    ("Shepparton", -36.4, 145.4, MILD, 115),
+    ("Horsham", -36.7, 142.2, INLAND, 130), ("Mildura", -34.2, 142.1, INLAND, 50),
+    ("Shepparton", -36.4, 145.4, INLAND, 115),
     # New South Wales, Canberra
-    ("Albury", -36.1, 146.9, MILD, 165), ("Wagga Wagga", -35.1, 147.4, MILD, 180),
-    ("Griffith", -34.3, 146.0, MILD, 130), ("Broken Hill", -31.9, 141.5, MILD, 300),
+    ("Albury", -36.1, 146.9, INLAND, 165), ("Wagga Wagga", -35.1, 147.4, INLAND, 180),
+    ("Griffith", -34.3, 146.0, INLAND, 130), ("Broken Hill", -31.9, 141.5, INLAND, 300),
     ("Dubbo", -32.2, 148.6, MILD, 275), ("Tamworth", -31.1, 150.9, MILD, 400),
     ("Canberra", -35.3, 149.1, TEMPERATE, 580), ("Cooma", -36.2, 149.1, COOL, 800),
     ("Jindabyne", -36.4, 148.6, COOL, 930), ("Goulburn", -34.7, 149.7, TEMPERATE, 640),
@@ -57,11 +57,11 @@ SOUTHERN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Tennant Creek", -19.6, 134.2, TROPICAL, 375), ("Alice Springs", -23.7, 133.9, WARM, 545),
     # South Australia, Western Australia
     ("Adelaide", -34.9, 138.6, WARM, 50), ("Mount Barker", -35.1, 138.9, MILD, 360),
-    ("Victor Harbor", -35.5, 138.6, WARM, 10), ("Murray Bridge", -35.1, 139.3, MILD, 20),
-    ("Mount Gambier", -37.8, 140.8, MILD, 60), ("Clare", -33.8, 138.6, MILD, 400),
+    ("Victor Harbor", -35.5, 138.6, WARM, 10), ("Murray Bridge", -35.1, 139.3, INLAND, 20),
+    ("Mount Gambier", -37.8, 140.8, MILD, 60), ("Clare", -33.8, 138.6, INLAND, 400),
     ("Port Augusta", -32.5, 137.8, WARM, 10), ("Port Lincoln", -34.7, 135.9, WARM, 10),
     ("Ceduna", -32.1, 133.7, WARM, 20), ("Coober Pedy", -29.0, 134.8, WARM, 215),
-    ("Perth", -31.9, 115.9, WARM, 20), ("Bunbury", -33.3, 115.6, WARM, 5), ("Northam", -31.7, 116.7, MILD, 170),
+    ("Perth", -31.9, 115.9, WARM, 20), ("Bunbury", -33.3, 115.6, WARM, 5), ("Northam", -31.7, 116.7, INLAND, 170),
     ("Katanning", -33.7, 117.6, MILD, 310), ("Albany", -35.0, 117.9, MILD, 10),
     ("Esperance", -33.9, 121.9, WARM, 10), ("Kalgoorlie", -30.7, 121.5, WARM, 370),
     ("Geraldton", -28.8, 114.6, WARM, 10), ("Carnarvon", -24.9, 113.7, SUBTROPICAL, 5),
@@ -69,7 +69,7 @@ SOUTHERN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Kununurra", -15.8, 128.7, TROPICAL, 45),
     # Western and Northern Cape
     ("Cape Town", -33.9, 18.4, WARM, 20), ("Stellenbosch", -33.9, 18.9, WARM, 130),
-    ("Hermanus", -34.4, 19.2, WARM, 20), ("Worcester", -33.6, 19.4, MILD, 220), ("Ceres", -33.4, 19.3, MILD, 450),
+    ("Hermanus", -34.4, 19.2, WARM, 20), ("Worcester", -33.6, 19.4, INLAND, 220), ("Ceres", -33.4, 19.3, MILD, 450),
     ("Vredendal", -31.7, 18.5, WARM, 40), ("Mossel Bay", -34.2, 22.1, WARM, 60), ("George", -34.0, 22.5, WARM, 200),
     ("Oudtshoorn", -33.6, 22.2, MILD, 300), ("Beaufort West", -32.3, 22.6, MILD, 900),
     ("Sutherland", -32.4, 20.7, COOL, 1450), ("Springbok", -29.7, 17.9, WARM, 1000),
@@ -96,7 +96,7 @@ SOUTHERN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
 )
 MAX_DISTANCE_SOUTH_KM: Final = 800
 HIGHER_SOUTH: Final[dict[str, str]] = {
-    TROPICAL: SUBTROPICAL, SUBTROPICAL: WARM, WARM: MILD, MILD: TEMPERATE, TEMPERATE: COOL, COOL: COOL,
+    TROPICAL: SUBTROPICAL, SUBTROPICAL: WARM, WARM: MILD, MILD: TEMPERATE, INLAND: TEMPERATE, TEMPERATE: COOL, COOL: COOL,
 }
 
 
@@ -108,6 +108,16 @@ def is_southern(zone: str) -> bool:
 def base_zone(zone: str) -> str:
     """Return the northern zone whose rules a zone follows."""
     return zone.removesuffix(SOUTH)
+
+
+# Climates that differ from another one in their calendar, but share its jobs and monthly tips.
+_FAMILY: Final[dict[str, str]] = {OCEANIC: TEMPERATE, PLAINS: CONTINENTAL, INLAND: MILD, SUBTROPICAL: WARM}
+
+
+def family(zone: str) -> str:
+    """Return the northern zone whose jobs and monthly tips a zone shares."""
+    base = base_zone(zone)
+    return _FAMILY.get(base, base)
 
 
 def turn_month(month: int, zone: str) -> int:
@@ -129,7 +139,23 @@ _MONTHS: Final[dict[str, list[str]]] = {
     "en": "January February March April May June July August September October November December".split(),
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
     "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
+    "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(),
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+    "gl": "xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro".split(),
 }
+# Polish months change with the word before them: "maj", "od maja", "w maju", "przed majem".
+_POLISH_MONTHS: Final = [
+    forms.split("/")
+    for forms in (
+        "styczeń/stycznia/styczniu/styczniem luty/lutego/lutym/lutym marzec/marca/marcu/marcem "
+        "kwiecień/kwietnia/kwietniu/kwietniem maj/maja/maju/majem czerwiec/czerwca/czerwcu/czerwcem "
+        "lipiec/lipca/lipcu/lipcem sierpień/sierpnia/sierpniu/sierpniem wrzesień/września/wrześniu/wrześniem "
+        "październik/października/październiku/październikiem listopad/listopada/listopadzie/listopadem "
+        "grudzień/grudnia/grudniu/grudniem"
+    ).split()
+]
+_POLISH: Final = {form: (month, case) for month, forms in enumerate(_POLISH_MONTHS) for case, form in enumerate(forms)}
 # "May" can also be a verb: it is a month after these words.
 _MAY: Final = "|".join(
     f"(?<={before})May"
@@ -142,25 +168,46 @@ _MONTH_PATTERNS: Final = {
     )
     for language, names in _MONTHS.items()
 }
+# The word before the month can change with it: "ad agosto", "we wrześniu".
+_MONTH_PATTERNS["it"] = re.compile(rf"\b(?P<a>[Aa]d? )?(?P<month>{'|'.join(_MONTHS['it'])})\b")
+_MONTH_PATTERNS["pl"] = re.compile(rf"\b(?P<w>[Ww]e? )?(?P<month>{'|'.join(sorted(_POLISH, key=len, reverse=True))})\b")
 # The sun is in the north at noon: a warm wall faces north, and tall plants stand on the south side.
 _DIRECTIONS: Final = {
     "nl": (re.compile(r"\b(zuid|noord)(?=(?:en|muur|kant|zijde|gevel)?\b)"), {"zuid": "noord", "noord": "zuid"}),
     "en": (re.compile(r"\b(south|north)(?=(?:-facing)?\b)"), {"south": "north", "north": "south"}),
     "fr": (re.compile(r"\b(sud|nord)\b"), {"sud": "nord", "nord": "sud"}),
     "de": (re.compile(r"\b(Süd|Nord)(?=(?:en|wand|seite)?\b)"), {"Süd": "Nord", "Nord": "Süd"}),
+    "it": (re.compile(r"\b(sud|nord)\b"), {"sud": "nord", "nord": "sud"}),
+    # "Po południu" is in the afternoon, so only "od północy" and the adjectives are turned.
+    "pl": (
+        re.compile(r"\b(południow|północn|od północy|od strony południa)(?=\w*\b)"),
+        {"południow": "północn", "północn": "południow", "od północy": "od południa", "od strony południa": "od północy"},
+    ),
+    "pt": (re.compile(r"\b(sul|norte)\b"), {"sul": "norte", "norte": "sul"}),
+    "es": (re.compile(r"\b(sur|norte)\b"), {"sur": "norte", "norte": "sur"}),
+    "gl": (re.compile(r"\b(sur|norte)\b"), {"sur": "norte", "norte": "sur"}),
 }
 
 
 def turn_text(text: str, language: str) -> str:
     """Return a text written for the north with its months and directions turned around."""
-    if language not in _MONTHS:
+    if language not in _DIRECTIONS:
         return text
-    names = _MONTHS[language]
+    names = _MONTHS.get(language, [])
     if language == "nl":  # the Ice Saints are only in May
         text = text.replace("Na IJsheiligen", "Na de laatste nachtvorst")
 
     def other(match: re.Match[str]) -> str:
+        if language == "pl":
+            month, case = _POLISH[match["month"]]
+            # "lutym" is both "in February" and "before February".
+            if match["month"] == "lutym" and not text[: match.start()].endswith("przed "):
+                case = 2
+            name = _POLISH_MONTHS[(month + 6) % 12][case]
+            return f"{match['w'][0]}{'e' if name.startswith('wrz') else ''} {name}" if match["w"] else name
         name = names[(names.index(match["month"]) + 6) % 12]
+        if language == "it" and match["a"]:
+            return f"{match['a'][0]}{'d' if name[0] == 'a' else ''} {name}"
         if language != "fr" or not match["de"]:
             return name
         return f"d'{name}" if name[0] in "ao" else f"de {name}"

@@ -1,0 +1,1354 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "O Harvestino já está configurado."
+    },
+    "step": {
+      "user": {
+        "title": "Configure a sua horta",
+        "description": "Escolha a língua, a localização da horta e a fonte do tempo. As notificações e a IA também podem ser configuradas mais tarde.",
+        "data": {
+          "language": "Língua",
+          "location": "Localização da horta",
+          "climate": "Clima",
+          "temperature_unit": "Temperatura em",
+          "rain_unit": "Chuva em",
+          "weather_entity": "Fonte do tempo",
+          "ai_task_entity": "IA para os dados das plantas",
+          "notify_service": "Enviar notificações para",
+          "notify_email": "Enviar também por e-mail com",
+          "notify_weekly": "Resumo do fim de semana ao sábado de manhã",
+          "notify_frost": "Avisar em caso de geada noturna",
+          "notify_water": "Avisar em caso de tempo seco",
+          "notify_monthly": "Resumo mensal no dia 1 (sem o resumo do fim de semana)",
+          "notify_fertilize": "Avisar quando for altura de adubar",
+          "notify_microgreens": "Avisar quando os microverdes podem ir para a luz ou estão prontos",
+          "notify_checkups": "Perguntar como estão as plantas, também depois de mau tempo",
+          "notify_tasks": "Notificação no dia das suas tarefas",
+          "notify_time": "Hora das notificações",
+          "sidebar": "Mostrar o Harvestino na barra lateral",
+          "shop_links": "Mostrar ligações para lojas de sementes"
+        },
+        "data_description": {
+          "language": "Língua dos nomes das plantas, dicas e notificações.",
+          "location": "Por norma, a localização da casa no Home Assistant.",
+          "climate": "Decide quando pode semear, plantar e colher. Em automático, conta a localização e a altitude da sua horta.",
+          "temperature_unit": "Automático usa a definição do Home Assistant.",
+          "weather_entity": "O tempo na sua zona, por exemplo do Met.no.",
+          "ai_task_entity": "Preenche os dados das plantas que não estão na lista. Deixe vazio para usar a IA predefinida do Home Assistant.",
+          "notify_service": "Por exemplo a app do Home Assistant no telemóvel. Deixe vazio para desligar as notificações.",
+          "notify_email": "Todas as notificações do dia num só e-mail. Configure primeiro a integração SMTP do Home Assistant com o seu endereço. Deixe vazio para desligar o e-mail.",
+          "sidebar": "Acrescenta o Harvestino ao menu do Home Assistant.",
+          "shop_links": "Mostra junto às plantas uma ligação para comprar sementes. O criador do Harvestino pode receber uma pequena comissão, sem custos adicionais para si.",
+          "notify_weekly": "Uma mensagem com o que pode fazer nesse fim de semana, de acordo com o tempo. Substitui os avisos separados de rega e adubação e o resumo mensal. Só a geada a sério e a seca com calor são também comunicadas nos outros dias.",
+          "notify_time": "Também se aplica ao resumo de sábado. Escolha uma hora da manhã.",
+          "notify_checkups": "Ao sábado há perguntas sobre a germinação, o pegamento e o crescimento. Depois de chuva forte, temporal, granizo, muito calor ou geada, o Harvestino pergunta na manhã seguinte se há danos."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Definições da horta",
+        "data": {
+          "language": "Língua",
+          "location": "Localização da horta",
+          "climate": "Clima",
+          "temperature_unit": "Temperatura em",
+          "rain_unit": "Chuva em",
+          "weather_entity": "Fonte do tempo",
+          "ai_task_entity": "IA para os dados das plantas",
+          "notify_service": "Enviar notificações para",
+          "notify_email": "Enviar também por e-mail com",
+          "notify_weekly": "Resumo do fim de semana ao sábado de manhã",
+          "notify_frost": "Avisar em caso de geada noturna",
+          "notify_water": "Avisar em caso de tempo seco",
+          "notify_monthly": "Resumo mensal no dia 1 (sem o resumo do fim de semana)",
+          "notify_fertilize": "Avisar quando for altura de adubar",
+          "notify_microgreens": "Avisar quando os microverdes podem ir para a luz ou estão prontos",
+          "notify_checkups": "Perguntar como estão as plantas, também depois de mau tempo",
+          "notify_tasks": "Notificação no dia das suas tarefas",
+          "notify_time": "Hora das notificações",
+          "sidebar": "Mostrar o Harvestino na barra lateral",
+          "shop_links": "Mostrar ligações para lojas de sementes",
+          "share_new_plants": "Partilhar plantas novas para a lista",
+          "plus_account": "Harvestino Plus: associar a minha conta"
+        },
+        "data_description": {
+          "language": "Língua dos nomes das plantas, dicas e notificações.",
+          "location": "Usada para o clima e para o histórico do tempo.",
+          "climate": "Decide quando pode semear, plantar e colher. Em automático, conta a localização e a altitude da sua horta.",
+          "temperature_unit": "Automático usa a definição do Home Assistant.",
+          "weather_entity": "O tempo na sua zona, por exemplo do Met.no.",
+          "ai_task_entity": "Preenche os dados das plantas que não estão na lista. Deixe vazio para usar a IA predefinida do Home Assistant.",
+          "notify_service": "Por exemplo a app do Home Assistant no telemóvel. Deixe vazio para desligar as notificações.",
+          "notify_email": "Todas as notificações do dia num só e-mail. Configure primeiro a integração SMTP do Home Assistant com o seu endereço. Deixe vazio para desligar o e-mail.",
+          "sidebar": "Acrescenta o Harvestino ao menu do Home Assistant.",
+          "shop_links": "Mostra junto às plantas uma ligação para comprar sementes. O criador do Harvestino pode receber uma pequena comissão, sem custos adicionais para si.",
+          "share_new_plants": "Envia aos criadores do Harvestino o nome e os dados preenchidos por IA das plantas que não estão na lista, para as poderem acrescentar numa versão futura. Nada sobre si ou sobre a sua horta é enviado.",
+          "notify_weekly": "Uma mensagem com o que pode fazer nesse fim de semana, de acordo com o tempo. Substitui os avisos separados de rega e adubação e o resumo mensal. Só a geada a sério e a seca com calor são também comunicadas nos outros dias.",
+          "notify_time": "Também se aplica ao resumo de sábado. Escolha uma hora da manhã.",
+          "notify_checkups": "Ao sábado há perguntas sobre a germinação, o pegamento e o crescimento. Depois de chuva forte, temporal, granizo, muito calor ou geada, o Harvestino pergunta na manhã seguinte se há danos.",
+          "plus_account": "Sem conta usa a versão gratuita: 10 plantas e todas as funções básicas. Desligue para desassociar a conta; a sua horta fica como está."
+        }
+      },
+      "account": {
+        "title": "A sua conta Harvestino",
+        "description": "Indique o endereço de e-mail da sua conta Harvestino. Vai receber um código por e-mail.",
+        "data": {
+          "email": "Endereço de e-mail"
+        }
+      },
+      "code": {
+        "title": "Introduza o código",
+        "description": "Introduza o código enviado para {email}.",
+        "data": {
+          "code": "Código"
+        }
+      }
+    },
+    "error": {
+      "too_many": "Demasiadas tentativas. Espere um momento e tente de novo.",
+      "not_invited": "Este endereço de e-mail ainda não pode usar uma conta aqui.",
+      "mail_unavailable": "Não foi possível enviar o código. Tente mais tarde.",
+      "wrong_code": "Este código não está certo.",
+      "code_expired": "Este código já não é válido. Comece de novo para receber outro.",
+      "cannot_connect": "Não é possível contactar o Harvestino neste momento. Tente mais tarde.",
+      "terms_required": "Ainda não existe uma conta com este endereço. Crie primeiro uma no site do Harvestino.",
+      "blocked": "Esta conta está bloqueada. Contacte o Harvestino."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "pl": "Polski",
+        "pt": "Português",
+        "es": "Español",
+        "gl": "Galego"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automático, a partir da localização",
+        "europe_temperate": "Europa: Europa Ocidental, marítimo (Países Baixos, Bélgica, Inglaterra, Irlanda, quase toda a França)",
+        "europe_oceanic": "Europa: costa atlântica, inverno ameno e verão fresco (Galiza, Astúrias, Bretanha, Cornualha, sudoeste da Irlanda)",
+        "europe_continental": "Europa: Europa Central, continental (leste e sul da Alemanha, Polónia, Áustria, planaltos do norte de Espanha)",
+        "europe_plains": "Europa: planícies com verão longo e quente (vale do Pó, sudoeste de França, Hungria, planície do Danúbio)",
+        "europe_cool": "Europa: Norte da Europa, fresco (Escócia, Dinamarca, sul da Noruega e da Suécia, terras altas)",
+        "europe_nordic": "Europa: extremo norte, verão curto (norte da Escandinávia, Finlândia, Islândia)",
+        "europe_mild": "Europa: Sul da Europa, ameno (Provença, centro de Itália, costa leste de Espanha, Baleares, costa de Portugal, Açores)",
+        "europe_inland": "Europa: interior seco, verão quente e geada ligeira (interior de Espanha e Portugal, Apúlia, Tessália)",
+        "europe_warm": "Europa: extremo sul, quase sem geada (baixa Andaluzia, Múrcia, ilhas Canárias, Algarve, Sicília, Creta)",
+        "north_america_temperate": "América do Norte: noroeste do Pacífico, marítimo (Seattle, Portland, Vancouver)",
+        "north_america_oceanic": "América do Norte: costa oeste, inverno ameno e verão fresco (São Francisco, Eureka, Victoria)",
+        "north_america_continental": "América do Norte: nordeste e Midwest, continental (Boston, Chicago, Denver, sul do Ontário e do Quebeque)",
+        "north_america_plains": "América do Norte: centro e leste com verão longo e quente (Nova Iorque, Washington, St. Louis, Kansas City)",
+        "north_america_cool": "América do Norte: Canadá atlântico, fresco (Halifax, Fredericton, cidade do Quebeque, norte da Nova Inglaterra)",
+        "north_america_nordic": "América do Norte: extremo norte, verão curto (pradarias canadianas, Alasca)",
+        "north_america_mild": "América do Norte: interior do sudeste, ameno (Atlanta, Dallas, Nashville)",
+        "north_america_inland": "América do Norte: centro da Califórnia, seco e quente (Sacramento, Fresno, Redding)",
+        "north_america_warm": "América do Norte: extremo sul, quase sem geada (costa do Golfo, quase toda a Florida, sul da Califórnia)",
+        "north_america_tropical": "América do Norte: sem geada, tropical (sul da Florida, Porto Rico)",
+        "asia_continental": "Ásia: Jordânia, terras mais altas (Shoubak)",
+        "asia_mild": "Ásia: ameno, com alguma geada no inverno",
+        "asia_inland": "Ásia: Jordânia, planalto e deserto, seco e quente (Amã, Irbid, Ma'an)",
+        "asia_warm": "Ásia: Jordânia, vale, quase sem geada (vale do Jordão, mar Morto, Aqaba)",
+        "africa_cool_south": "África: África Austral, planaltos frescos (Sutherland, Dullstroom, Lesoto)",
+        "africa_temperate_south": "África: África do Sul, temperado com geada (leste do Estado Livre, sopé do Drakensberg)",
+        "africa_mild_south": "África: África do Sul, ameno com geada ligeira (Joanesburgo, Pretória, Bloemfontein)",
+        "africa_inland_south": "África: África do Sul, interior seco com geada ligeira (Worcester, vale do Breede)",
+        "africa_warm_south": "África: África do Sul, quase sem geada (Cidade do Cabo, Gqeberha)",
+        "africa_subtropical_south": "África: África do Sul, subtropical (Durban, Lowveld)",
+        "oceania_cool_south": "Austrália e Oceânia: Austrália, planaltos frescos (Snowy Mountains)",
+        "oceania_temperate_south": "Austrália e Oceânia: Austrália, temperado com geada (Tasmânia, Camberra, Ballarat)",
+        "oceania_mild_south": "Austrália e Oceânia: Austrália, ameno com geada ligeira (Melbourne, Gippsland, Dubbo)",
+        "oceania_inland_south": "Austrália e Oceânia: Austrália, interior seco com geada ligeira (Mildura, Wagga Wagga, Bendigo, Northam)",
+        "oceania_warm_south": "Austrália e Oceânia: Austrália, quase sem geada (Sydney, Adelaide, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Austrália e Oceânia: Austrália, subtropical (Brisbane, Gold Coast, costa norte de Nova Gales do Sul)",
+        "oceania_tropical_south": "Austrália e Oceânia: Austrália, tropical (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Austrália e Oceânia: Havai, tropical (Honolulu, Hilo)",
+        "temperate": "Temperado, marítimo",
+        "oceanic": "Costa amena",
+        "continental": "Continental",
+        "plains": "Verão longo e quente",
+        "cool": "Fresco",
+        "nordic": "Verão curto",
+        "mild": "Ameno",
+        "inland": "Interior seco",
+        "warm": "Quase sem geada",
+        "tropical": "Sem geada, tropical",
+        "cool_south": "Hemisfério sul, planaltos frescos",
+        "temperate_south": "Hemisfério sul, temperado com geada",
+        "mild_south": "Hemisfério sul, ameno com geada ligeira",
+        "inland_south": "Hemisfério sul, interior seco",
+        "warm_south": "Hemisfério sul, quase sem geada",
+        "subtropical_south": "Hemisfério sul, subtropical",
+        "tropical_south": "Hemisfério sul, tropical"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automático, como no Home Assistant",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automático, como no Home Assistant",
+        "mm": "Milímetros (mm)",
+        "inch": "Polegadas"
+      }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Tomate",
+        "cucumber": "Pepino",
+        "courgette": "Curgete",
+        "pumpkin": "Abóbora",
+        "bell_pepper": "Pimento",
+        "chili_pepper": "Malagueta",
+        "eggplant": "Beringela",
+        "lettuce": "Alface",
+        "endive": "Endívia",
+        "spinach": "Espinafre",
+        "rocket": "Rúcula",
+        "lambs_lettuce": "Canónigos",
+        "swiss_chard": "Acelga",
+        "kale": "Couve-frisada",
+        "brussels_sprouts": "Couve-de-bruxelas",
+        "broccoli": "Brócolo",
+        "cauliflower": "Couve-flor",
+        "cabbage": "Repolho",
+        "kohlrabi": "Couve-rábano",
+        "radish": "Rabanete",
+        "carrot": "Cenoura",
+        "beetroot": "Beterraba",
+        "parsnip": "Pastinaca",
+        "celeriac": "Aipo-rábano",
+        "leek": "Alho-francês",
+        "onion": "Cebola (bolbilhos)",
+        "shallot": "Chalota",
+        "garlic": "Alho",
+        "potato": "Batata",
+        "pea": "Ervilha",
+        "snow_pea": "Ervilha-torta",
+        "broad_bean": "Fava",
+        "green_bean": "Feijão-verde anão",
+        "runner_bean": "Feijão-verde de trepar",
+        "sweet_corn": "Milho-doce",
+        "strawberry": "Morango",
+        "rhubarb": "Ruibarbo",
+        "asparagus": "Espargo",
+        "basil": "Manjericão",
+        "parsley": "Salsa",
+        "chives": "Cebolinho",
+        "dill": "Endro",
+        "coriander": "Coentros",
+        "thyme": "Tomilho",
+        "gherkin": "Pepino para conserva",
+        "melon": "Melão",
+        "ground_cherry": "Fisális",
+        "summer_purslane": "Beldroega",
+        "winter_purslane": "Beldroega-de-inverno",
+        "turnip": "Nabo",
+        "salsify": "Escorcioneira",
+        "celery": "Aipo",
+        "leaf_celery": "Aipo de folha",
+        "cress": "Agrião-de-jardim",
+        "alfalfa": "Rebentos de alfafa",
+        "fennel": "Funcho-de-florença",
+        "chicory": "Endívia-belga",
+        "red_cabbage": "Couve-roxa",
+        "savoy_cabbage": "Couve-lombarda",
+        "chinese_cabbage": "Couve-chinesa",
+        "onion_seed": "Cebola (de semente)",
+        "spring_onion": "Cebola-nova",
+        "chervil": "Cerefólio",
+        "oregano": "Orégãos",
+        "sage": "Salva",
+        "rosemary": "Alecrim",
+        "mint": "Hortelã",
+        "mustard": "Mostarda-branca (adubo verde)",
+        "phacelia": "Facélia (adubo verde)",
+        "lovage": "Levístico",
+        "tarragon": "Estragão",
+        "lemon_balm": "Erva-cidreira",
+        "savory": "Segurelha",
+        "marjoram": "Manjerona",
+        "bay_laurel": "Loureiro",
+        "sorrel": "Azedas",
+        "borage": "Borragem",
+        "nasturtium": "Capuchinha",
+        "chamomile": "Camomila",
+        "lemongrass": "Erva-príncipe",
+        "lavender": "Alfazema",
+        "garlic_chives": "Cebolinho-chinês",
+        "stevia": "Estévia",
+        "calendula": "Calêndula",
+        "artichoke": "Alcachofra",
+        "jerusalem_artichoke": "Tupinambo",
+        "romanesco": "Couve-romanesca",
+        "pak_choi": "Pak choi",
+        "pointed_cabbage": "Couve-coração",
+        "cavolo_nero": "Couve-toscana",
+        "turnip_greens": "Nabiças",
+        "romaine": "Alface-romana",
+        "daikon": "Rabanete-daikon",
+        "hamburg_parsley": "Salsa de raiz",
+        "marrowfat_pea": "Ervilha seca",
+        "watermelon": "Melancia",
+        "mizuna": "Mizuna",
+        "horseradish": "Rábano-picante",
+        "oca": "Oca",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Espinafre-da-nova-zelândia",
+        "red_onion": "Cebola-roxa",
+        "salad_burnet": "Pimpinela",
+        "hyssop": "Hissopo",
+        "watercress": "Agrião",
+        "shiso": "Shiso",
+        "lemon_verbena": "Lúcia-lima",
+        "curry_plant": "Perpétua-das-areias",
+        "wild_garlic": "Alho-dos-ursos"
+      }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Semeado dentro de casa",
+        "sow_outdoors": "Semeado lá fora",
+        "plant_out": "Plantado lá fora",
+        "set_out": "Plantado",
+        "fertilize": "Adubado",
+        "water": "Regado",
+        "problem": "Problema detetado",
+        "photo": "Foto",
+        "prick_out": "Repicado",
+        "thin": "Desbastado",
+        "cuttings": "Estacas feitas",
+        "care": "Cuidado",
+        "harvest": "Colhido"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "Outra vez",
+        "maybe": "Talvez",
+        "avoid": "Nunca mais"
+      }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "gramas",
+        "pieces": "unidades",
+        "bunches": "molhos"
+      }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Plena terra",
+        "raised": "Canteiro elevado",
+        "greenhouse": "Estufa",
+        "cold_frame": "Estufim",
+        "pot": "Vaso"
+      }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Jardim",
+        "raised": "Canteiros elevados",
+        "balcony": "Varanda ou terraço"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Pequeno",
+        "medium": "Médio",
+        "large": "Grande"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Areia",
+        "clay": "Argila",
+        "loam": "Terra franca",
+        "peat": "Turfa",
+        "mixed": "Mistura própria",
+        "unknown": "Não sei"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Pleno sol",
+        "partial_shade": "Meia-sombra",
+        "shade": "Sombra"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Principiante",
+        "experienced": "Experiente"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Saladas",
+        "fruiting": "Legumes de fruto",
+        "roots": "Raízes e batatas",
+        "legumes": "Feijões e ervilhas",
+        "cabbages": "Couves",
+        "leafy": "Verduras de folha",
+        "onions": "Cebolas, alho-francês e alho",
+        "herbs": "Ervas aromáticas",
+        "fruit": "Fruta"
+      }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Agrião-de-jardim",
+        "radish": "Rabanete",
+        "daikon": "Rabanete-daikon",
+        "broccoli": "Brócolo",
+        "red_cabbage": "Couve-roxa",
+        "kohlrabi": "Couve-rábano roxa",
+        "mustard": "Mostarda",
+        "rocket": "Rúcula",
+        "mizuna": "Mizuna",
+        "pea": "Rebentos de ervilha",
+        "sunflower": "Girassol",
+        "alfalfa": "Alfafa",
+        "red_clover": "Trevo-violeta",
+        "fenugreek": "Feno-grego",
+        "lentil": "Lentilhas",
+        "mung_bean": "Rebentos de soja (feijão-mungo)",
+        "wheatgrass": "Erva de trigo",
+        "buckwheat": "Trigo-sarraceno",
+        "amaranth": "Amaranto-vermelho",
+        "beetroot": "Beterraba",
+        "basil": "Manjericão",
+        "coriander": "Coentros",
+        "shiso": "Shiso-vermelho",
+        "leek": "Alho-francês",
+        "popcorn": "Rebentos de milho"
+      }
+    },
+    "example_garden": {
+      "options": {
+        "first_garden": "A minha primeira horta",
+        "square_metre": "Uma caixa, onze culturas",
+        "family": "Horta familiar com rotação de culturas",
+        "balcony": "Varanda ao sol",
+        "half_shade": "Horta de meia-sombra",
+        "pizza": "Horta da pizza",
+        "children": "Horta de petiscos para crianças",
+        "herbs": "Floreira de ervas junto à cozinha",
+        "greenhouse": "Estufa cheia de culturas de verão",
+        "winter": "Colheita no inverno",
+        "easy_care": "Horta de pouca manutenção",
+        "bees": "Horta cheia de abelhas e flores"
+      }
+    },
+    "checkup_question": {
+      "options": {
+        "begun": "Foi semeada ou plantada como previsto?",
+        "sprouted": "Está a nascer?",
+        "settled": "Já pegou?",
+        "growing": "Como está a crescer?",
+        "standing": "Ainda está na horta?",
+        "recovered": "Já recuperou?",
+        "weather": "Danos do mau tempo"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Bem",
+        "partly": "Mais ou menos",
+        "bad": "Mal",
+        "later": "Perguntar mais tarde"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Areia",
+        "loam": "Terra franca",
+        "clay": "Argila",
+        "peat": "Turfa",
+        "mixed": "Mistura própria",
+        "potting": "Substrato"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Pleno sol",
+        "partial_shade": "Meia-sombra",
+        "shade": "Sombra"
+      }
+    },
+    "task_unit": {
+      "options": {
+        "day": "dias",
+        "week": "semanas",
+        "month": "meses",
+        "year": "anos"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Base de dados de plantas"
+      },
+      "garden": {
+        "name": "A minha horta"
+      },
+      "weather_today": {
+        "name": "Tempo hoje"
+      },
+      "this_month_sow_indoors": {
+        "name": "Semear dentro de casa este mês"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Semear lá fora este mês"
+      },
+      "this_month_plant_out": {
+        "name": "Plantar lá fora este mês"
+      },
+      "this_month_harvest": {
+        "name": "Colher este mês"
+      },
+      "seeds": {
+        "name": "Sementes guardadas"
+      },
+      "pests": {
+        "name": "Pragas e doenças deste mês"
+      },
+      "tip": {
+        "name": "Dica do dia"
+      },
+      "year_plan": {
+        "name": "Plano anual"
+      },
+      "microgreens": {
+        "name": "Microverdes"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Geada noturna"
+      },
+      "water_warning": {
+        "name": "Precisa de rega"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Calendário de sementeira e colheita"
+      },
+      "planting_diary": {
+        "name": "Diário da horta"
+      },
+      "activities": {
+        "name": "Calendário de trabalhos"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "A minha horta"
+      },
+      "tasks": {
+        "name": "As minhas tarefas"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "O Harvestino não está configurado."
+    },
+    "entry_not_found": {
+      "message": "Este registo não está no diário da horta."
+    },
+    "bed_not_found": {
+      "message": "Este canteiro não está na planta da sua horta."
+    },
+    "seed_needs_crop": {
+      "message": "Indique de que planta são as sementes."
+    },
+    "ai_failed": {
+      "message": "A IA não conseguiu analisar a foto: {error}"
+    },
+    "plant_not_found": {
+      "message": "Esta planta não está na sua horta."
+    },
+    "garden_not_empty": {
+      "message": "A sua horta já está montada. O assistente só funciona numa horta sem plantas."
+    },
+    "example_not_found": {
+      "message": "Esta horta de exemplo não existe."
+    },
+    "plan_year_past": {
+      "message": "Escolha este ano ou um ano posterior."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop} não está na lista ou não pode entrar num plano anual."
+    },
+    "plan_block_not_found": {
+      "message": "Esta tarefa já não está no seu plano anual."
+    },
+    "microgreen_unknown": {
+      "message": "{crop} não está na lista de microverdes."
+    },
+    "tray_not_found": {
+      "message": "Este tabuleiro já não existe."
+    },
+    "microgreens_future": {
+      "message": "Escolha hoje ou um dia anterior."
+    },
+    "microgreens_too_early": {
+      "message": "Não pode colher antes de semear."
+    },
+    "checkup_closed": {
+      "message": "Esta pergunta já foi respondida."
+    },
+    "checkup_needs_plants": {
+      "message": "Escolha de que planta se trata."
+    },
+    "note_not_found": {
+      "message": "Esta nota não está no seu caderno."
+    },
+    "empty_note": {
+      "message": "Escreva primeiro alguma coisa ou junte uma foto."
+    },
+    "only_look": {
+      "message": "Só pode ver esta horta. Se também quiser fazer alterações, peça a um administrador do Home Assistant."
+    },
+    "task_not_found": {
+      "message": "Esta tarefa já não está na sua lista."
+    },
+    "task_needs_title": {
+      "message": "Indique o que quer fazer."
+    },
+    "task_ends_early": {
+      "message": "A data final é anterior à primeira vez."
+    },
+    "task_done": {
+      "message": "Esta tarefa já está feita."
+    },
+    "postpone_to_past": {
+      "message": "Escolha um dia mais tarde."
+    },
+    "job_not_found": {
+      "message": "Este trabalho não pode ser adiado."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Adicionar planta",
+      "description": "Acrescenta uma planta à sua horta. Se não estiver na lista, a IA preenche os dados.",
+      "fields": {
+        "crop": {
+          "name": "Cultura",
+          "description": "Escolha da lista ou escreva um nome."
+        },
+        "planted_on": {
+          "name": "Plantada ou semeada em",
+          "description": "O dia em que a semeou ou plantou. Também pode ser um dia futuro: nesse caso é um plano."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "Por exemplo a variedade ou o sítio na horta."
+        },
+        "action": {
+          "name": "O que fez",
+          "description": "É acrescentado ao diário da horta na data acima."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        },
+        "count": {
+          "name": "Quantidade",
+          "description": "Quantas plantas são."
+        },
+        "beds": {
+          "name": "Canteiros",
+          "description": "Para vários canteiros de uma vez: uma lista com o nome ou id de cada canteiro (bed) e o número de plantas (count). Nesse caso deixe Canteiro e Quantidade vazios."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Acrescentar ao diário da horta",
+      "description": "Regista quando semeou, plantou, adubou ou colheu uma planta. As plantas que ainda não estão na horta são acrescentadas.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta na sua horta, por exemplo Tomate."
+        },
+        "action": {
+          "name": "O que fez",
+          "description": "É acrescentado ao diário da horta na data acima."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Deixe vazio para hoje."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "Por exemplo que adubo ou quanto."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        },
+        "amount": {
+          "name": "Quantidade",
+          "description": "Na colheita: quanto colheu."
+        },
+        "unit": {
+          "name": "Unidade",
+          "description": "Quilos, gramas, unidades ou molhos."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Uma foto dos Média (media-source://...). Passa a ser a foto da planta."
+        },
+        "job": {
+          "name": "Trabalho",
+          "description": "Que trabalho foi, por exemplo earth_up. É o calendário de trabalhos que o preenche."
+        },
+        "everywhere": {
+          "name": "Em todos os canteiros",
+          "description": "Regista o mesmo para esta variedade em todos os canteiros onde cresce. A colheita é depois repartida pelos canteiros. Numa colheita por nome isto acontece automaticamente."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Retirar do diário da horta",
+      "description": "Retira um registo do diário da horta.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta na sua horta, por exemplo Tomate."
+        },
+        "entry_id": {
+          "name": "Registo",
+          "description": "O id do registo no diário da horta."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Guardar canteiro",
+      "description": "Acrescenta ou altera um canteiro na planta da horta. Medidas em centímetros.",
+      "fields": {
+        "bed_id": {
+          "name": "Id do canteiro",
+          "description": "Deixe vazio para criar um canteiro novo."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Por exemplo Canteiro 1 ou Estufa."
+        },
+        "location": {
+          "name": "Local",
+          "description": "Plena terra, canteiro elevado, estufa, estufim ou vaso. Adapta o calendário, a rega e os avisos de geada."
+        },
+        "soil": {
+          "name": "Solo",
+          "description": "Só se o solo aqui for diferente do resto da horta."
+        },
+        "sun": {
+          "name": "Sol",
+          "description": "Quanto sol apanha este canteiro. Deixe vazio se não souber."
+        },
+        "x": {
+          "name": "A partir da esquerda",
+          "description": "Distância ao lado esquerdo da horta em cm."
+        },
+        "y": {
+          "name": "A partir de cima",
+          "description": "Distância ao topo da horta em cm."
+        },
+        "width": {
+          "name": "Largura",
+          "description": "Em centímetros."
+        },
+        "length": {
+          "name": "Comprimento",
+          "description": "Em centímetros."
+        },
+        "outline": {
+          "name": "Forma",
+          "description": "Que parte do canteiro é terra. Vazio é o retângulo todo, round é um círculo, ou cantos em milésimos da largura e do comprimento. É mais fácil no desenho."
+        },
+        "cutouts": {
+          "name": "Recortes",
+          "description": "Sítios sem terra, por exemplo um caminho, em cm a partir do canto superior esquerdo do canteiro."
+        },
+        "moisture_entity": {
+          "name": "Sensor de humidade do solo",
+          "description": "Opcional: um sensor que mede a humidade deste canteiro (em %)."
+        },
+        "moisture_min": {
+          "name": "Seco abaixo de",
+          "description": "Abaixo desta percentagem o canteiro precisa de água (por norma 30%)."
+        },
+        "valve_entity": {
+          "name": "Válvula inteligente",
+          "description": "Opcional: uma válvula ou um interruptor que rega este canteiro."
+        },
+        "water_minutes": {
+          "name": "Minutos de rega",
+          "description": "Quanto tempo a válvula fica aberta (por norma 15 minutos)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Regar canteiro",
+      "description": "Regista que um canteiro foi regado. Se tiver uma válvula inteligente, ela abre e fecha ao fim dos minutos.",
+      "fields": {
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        },
+        "minutes": {
+          "name": "Minutos",
+          "description": "Quanto tempo a válvula fica aberta. Deixe vazio para usar a definição do canteiro."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Deixe vazio para hoje. Com uma data a válvula não abre."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Eliminar canteiro",
+      "description": "Retira um canteiro da planta. As plantas continuam na sua horta.",
+      "fields": {
+        "bed_id": {
+          "name": "Id do canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Avaliar planta",
+      "description": "Depois da época: como correu esta planta e quere-a outra vez no próximo ano?",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta na sua horta, por exemplo Tomate."
+        },
+        "rating": {
+          "name": "Estrelas",
+          "description": "De 1 a 5 estrelas."
+        },
+        "verdict": {
+          "name": "Próximo ano",
+          "description": "Outra vez, talvez ou nunca mais."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "O que correu bem ou mal? Por exemplo: semeada demasiado junta."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Reconhecer problema",
+      "description": "A IA do Home Assistant analisa a foto de uma planta: que praga ou doença é, com soluções naturais.",
+      "fields": {
+        "photo": {
+          "name": "Foto",
+          "description": "Foto dos Média (media-source://...)."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta na sua horta, por exemplo Tomate."
+        },
+        "log": {
+          "name": "Acrescentar ao diário da horta",
+          "description": "Acrescenta o problema com a foto ao diário da horta."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Guardar sementes",
+      "description": "Acrescenta sementes às suas ou altera-as.",
+      "fields": {
+        "seed_id": {
+          "name": "Id das sementes",
+          "description": "Deixe vazio para acrescentar sementes novas."
+        },
+        "crop": {
+          "name": "Cultura",
+          "description": "Cultura, por exemplo Cenoura."
+        },
+        "variety": {
+          "name": "Variedade",
+          "description": "Por exemplo Nantes."
+        },
+        "year": {
+          "name": "Ano",
+          "description": "Ano em que as comprou ou guardou."
+        },
+        "use_by": {
+          "name": "Boas até",
+          "description": "Último ano bom. Deixe vazio para calcular a partir da família da planta."
+        },
+        "amount": {
+          "name": "Quantidade",
+          "description": "Por exemplo 1 pacote ou 50 sementes."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "Por exemplo a variedade ou o sítio na horta."
+        },
+        "germination": {
+          "name": "Germinação",
+          "description": "Que percentagem das sementes nasce, segundo o pacote ou o seu próprio teste."
+        },
+        "tested_on": {
+          "name": "Testadas em",
+          "description": "Dia do seu teste de germinação. Deixe vazio se o número estiver no pacote."
+        },
+        "storage": {
+          "name": "Onde estão guardadas",
+          "description": "Onde guarda o pacote, por exemplo numa lata no barracão."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Eliminar sementes",
+      "description": "Retira sementes (gastas ou deitadas fora).",
+      "fields": {
+        "seed_id": {
+          "name": "Id das sementes",
+          "description": "Id das sementes"
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Definir o tamanho da horta",
+      "description": "O tamanho da sua horta, em centímetros.",
+      "fields": {
+        "width": {
+          "name": "Largura",
+          "description": "Em centímetros."
+        },
+        "length": {
+          "name": "Comprimento",
+          "description": "Em centímetros."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Mudar planta de lugar",
+      "description": "Põe uma planta num canteiro. Deixe o canteiro vazio para a tirar de lá.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta na sua horta, por exemplo Tomate."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        }
+      }
+    },
+    "arrange_bed": {
+      "name": "Organizar canteiro",
+      "description": "Dá às plantas o seu lugar no canteiro, para o desenho da sua horta.",
+      "fields": {
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        },
+        "plants": {
+          "name": "Plantas",
+          "description": "Lista com o nome ou id de cada planta e uma área: x, y, largura e comprimento em cm a partir do canto superior esquerdo do canteiro. Sem área, o desenho escolhe um lugar. Com spots cada planta fica por si: uma lista com x e y para cada planta."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Pôr culturas nos canteiros",
+      "description": "Põe as culturas no seu lugar nos canteiros, como nos conselhos de sementeira. Ainda não recebem data de plantação.",
+      "fields": {
+        "crops": {
+          "name": "Culturas",
+          "description": "Lista com o nome ou id de cada cultura (crop), o canteiro (bed) e uma área (area): x, y, largura e comprimento em cm a partir do canto superior esquerdo do canteiro."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Montar a horta",
+      "description": "Cria canteiros com culturas adequadas a partir de algumas respostas (o assistente). Enche os canteiros que já tem. Só funciona enquanto a horta não tiver plantas.",
+      "fields": {
+        "place": {
+          "name": "Local",
+          "description": "Onde vai cultivar."
+        },
+        "size": {
+          "name": "Tamanho",
+          "description": "Quanto espaço tem."
+        },
+        "soil": {
+          "name": "Solo",
+          "description": "Só conta em plena terra."
+        },
+        "sun": {
+          "name": "Sol",
+          "description": "Quanto sol apanha o local."
+        },
+        "experience": {
+          "name": "Experiência",
+          "description": "Quem está a começar recebe culturas fáceis."
+        },
+        "foods": {
+          "name": "O que gosta de comer?",
+          "description": "Deixe vazio para um pouco de tudo."
+        },
+        "leave_out": {
+          "name": "Deixar de fora",
+          "description": "Culturas da sugestão que não quer."
+        },
+        "preview": {
+          "name": "Só sugestão",
+          "description": "Mostrar a sugestão sem guardar nada."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Usar uma horta de exemplo",
+      "description": "Põe na sua horta os canteiros e as plantas de uma horta de exemplo. O que já lá está fica.",
+      "fields": {
+        "garden": {
+          "name": "Horta de exemplo",
+          "description": "Que horta usar."
+        },
+        "leave_out": {
+          "name": "Deixar de fora",
+          "description": "Culturas que não quer."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Fazer plano anual",
+      "description": "Calcula de quantas plantas precisa e distribui-as pelos canteiros, com rotação e bons vizinhos.",
+      "fields": {
+        "crops": {
+          "name": "Culturas",
+          "description": "O que quer comer? Uma lista de culturas, se quiser com a quantidade: little, normal ou lots."
+        },
+        "persons": {
+          "name": "Número de pessoas",
+          "description": "Para quantas pessoas cultiva."
+        },
+        "year": {
+          "name": "Ano",
+          "description": "Deixe vazio para a próxima época."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Eliminar plano anual",
+      "description": "Elimina o plano de um ano. As plantas da sua horta ficam.",
+      "fields": {
+        "year": {
+          "name": "Ano",
+          "description": "O ano do plano."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Mudar cultura planeada",
+      "description": "Põe uma cultura do plano anual noutro canteiro.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "O id da parte do plano."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou id do canteiro na planta da horta."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Concluir tarefa do plano anual",
+      "description": "Regista no diário uma tarefa do plano anual e acrescenta a planta a A minha horta.",
+      "fields": {
+        "block_id": {
+          "name": "Id",
+          "description": "O id da parte do plano."
+        },
+        "action": {
+          "name": "O que fez",
+          "description": "Semear, plantar lá fora ou plantar."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Deixe vazio para hoje."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Semear microverdes",
+      "description": "Começa um tabuleiro de microverdes. O Harvestino controla quando vai para a luz e quando pode colher.",
+      "fields": {
+        "crop": {
+          "name": "Tipo",
+          "description": "Que microverdes semeia."
+        },
+        "date": {
+          "name": "Semeados em",
+          "description": "Por norma, hoje."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Colher microverdes",
+      "description": "Regista que colheu um tabuleiro.",
+      "fields": {
+        "tray": {
+          "name": "Tabuleiro",
+          "description": "O id do tabuleiro ou o nome dos microverdes."
+        },
+        "date": {
+          "name": "Colhidos em",
+          "description": "Por norma, hoje."
+        },
+        "amount": {
+          "name": "Quantidade",
+          "description": "Em gramas."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Eliminar um tabuleiro",
+      "description": "Retira um tabuleiro, por exemplo quando correu mal.",
+      "fields": {
+        "tray": {
+          "name": "Tabuleiro",
+          "description": "O id do tabuleiro ou o nome dos microverdes."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Responder à verificação",
+      "description": "Responde a uma pergunta sobre o estado de uma planta ou sobre danos depois de mau tempo.",
+      "fields": {
+        "question": {
+          "name": "Pergunta",
+          "description": "Germinação, pegamento, crescimento, recuperação ou danos do tempo."
+        },
+        "answer": {
+          "name": "Resposta",
+          "description": "Bem, mais ou menos, mal ou perguntar mais tarde."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Nome da planta. Não é preciso na pergunta sobre o tempo."
+        },
+        "damaged": {
+          "name": "Plantas danificadas",
+          "description": "Para a pergunta sobre o tempo: que plantas estão danificadas."
+        },
+        "until": {
+          "name": "Até ao dia, inclusive",
+          "description": "Para a pergunta sobre o tempo: o último dia a que a resposta se refere."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "O que viu, por exemplo: folhas rasgadas do lado oeste."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "Uma foto da biblioteca de média do Home Assistant."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Definir o solo da horta",
+      "description": "Adapta a rega e a adubação e mostra que culturas se dão bem aqui.",
+      "fields": {
+        "soil": {
+          "name": "Solo",
+          "description": "Areia, terra franca, argila, turfa, mistura própria ou desconhecido."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Guardar nota",
+      "description": "Escreve algo no caderno ou altera uma nota.",
+      "fields": {
+        "note_id": {
+          "name": "ID da nota",
+          "description": "Deixe vazio para uma nota nova."
+        },
+        "title": {
+          "name": "Título",
+          "description": "Opcional."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "O que quer recordar."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Deixe vazio para hoje."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou ID de uma planta da sua horta. Opcional."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou ID de um canteiro. Opcional."
+        },
+        "photo": {
+          "name": "Foto",
+          "description": "ID de média de uma foto."
+        },
+        "pinned": {
+          "name": "Afixar",
+          "description": "Mantém a nota no topo."
+        },
+        "pruning": {
+          "name": "Guia de poda",
+          "description": "Mostra a foto junto às imagens deste guia de poda, por exemplo pome (macieira e pereira). Opcional."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Eliminar nota",
+      "description": "Retira uma nota do caderno.",
+      "fields": {
+        "note_id": {
+          "name": "ID da nota",
+          "description": "ID da nota"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Definir o número de plantas",
+      "description": "Regista quantas plantas são, para poder comparar a colheita por planta.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou id de uma planta da sua horta."
+        },
+        "count": {
+          "name": "Quantidade",
+          "description": "Quantas plantas são."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Guardar tarefa",
+      "description": "Acrescenta uma tarefa sua à horta ou altera-a.",
+      "fields": {
+        "task_id": {
+          "name": "ID da tarefa",
+          "description": "Deixe vazio para criar uma tarefa nova."
+        },
+        "title": {
+          "name": "Tarefa",
+          "description": "O que quer fazer."
+        },
+        "date": {
+          "name": "Data",
+          "description": "A primeira vez. Deixe vazio para hoje."
+        },
+        "every": {
+          "name": "Repetir a cada",
+          "description": "Número de dias, semanas, meses ou anos. Vazio ou 0 significa uma só vez."
+        },
+        "unit": {
+          "name": "Unidade",
+          "description": "Dias, semanas, meses ou anos."
+        },
+        "until": {
+          "name": "Até",
+          "description": "Depois deste dia a tarefa não volta. Opcional."
+        },
+        "notes": {
+          "name": "Nota",
+          "description": "Opcional."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou ID de uma planta da sua horta. Opcional."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou ID de um canteiro. Opcional."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Assinalar tarefa",
+      "description": "Uma tarefa repetida passa para a vez seguinte.",
+      "fields": {
+        "task_id": {
+          "name": "ID da tarefa",
+          "description": "Que tarefa."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Quando foi feita. Deixe vazio para hoje."
+        },
+        "undo": {
+          "name": "Anular",
+          "description": "Retira o último visto."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Adiar tarefa",
+      "description": "Passa uma tarefa para um dia mais tarde. As vezes seguintes não mudam.",
+      "fields": {
+        "task_id": {
+          "name": "ID da tarefa",
+          "description": "Que tarefa."
+        },
+        "date": {
+          "name": "Data",
+          "description": "O novo dia."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Eliminar tarefa",
+      "description": "Retira uma tarefa sua.",
+      "fields": {
+        "task_id": {
+          "name": "ID da tarefa",
+          "description": "Que tarefa."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Adiar trabalho",
+      "description": "Adia um trabalho do calendário. Até esse dia não recebe notificações sobre ele.",
+      "fields": {
+        "job": {
+          "name": "Trabalho",
+          "description": "Por exemplo fertilize ou harvest."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou ID de uma planta da sua horta."
+        },
+        "date": {
+          "name": "Data",
+          "description": "O novo dia. Deixe vazio para o trabalho voltar ao seu dia."
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,11 @@
 //   icon({crop_id, icon}) -> address of a picture, load() -> facts, apply({crops, arrange}) -> saves the layout,
 //   planner() -> optional, opens the garden planner. The host may put el.rules in place before opening.
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
 import { corners, cutoutsOf, holeCorners, isShaped } from "./moestuin-garden-shape.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
 
 const TEXTS = {
   nl: {
@@ -181,6 +185,179 @@ const TEXTS = {
     rotation: (y) => `Dieselbe Familie stand hier ${y}. Wähle nächstes Jahr ein anderes Beet.`, places: { open: "Freiland", raised: "Hochbeet", greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
     drawing: (n) => `Plan von ${n}`, or: "oder",
   },
+  it: {
+    title: "Consigli per seminare e piantare", close: "Chiudi", loading: "Sto calcolando…", failed: "Non ha funzionato. Riprova.", tabs: { advice: "Consigli di semina", next: "Dopo il raccolto", guide: "Guida alla messa a dimora" },
+    based: (parts) => `Calcolato con ${parts}.`, region: (r) => `la tua zona (${r})`, soil: (s) => `il terreno del tuo orto (${s})`, no_soil: "un normale terreno da giardino, perché non hai ancora scelto il tuo", and: "e",
+    choose: "Che cosa vuoi seminare o piantare?", choose_hint: "Scegli le tue colture. Vedrai che cosa va meglio e dove, e quali sono buoni e cattivi vicini.", search: "Cerca una coltura", now_only: "Possibili questo mese", persons: "Per quante persone?", fewer: "Meno", more: "Più",
+    chosen: "Scelte", none: "Non hai ancora scelto niente.", nothing: "Nessun risultato.", go: (n) => (n ? `Chiedi consiglio per ${n} ${n === 1 ? "coltura" : "colture"}` : "Prima scegli una coltura"), remove: (n) => `Togli ${n}`,
+    no_beds: "Non hai ancora aiuole. Prima disegnale nel pianificatore, poi possiamo dirti che cosa va dove.", planner: "Vai al pianificatore",
+    result: "Così stanno meglio", friends: "Buoni vicini", enemies: "Meglio separati", no_pairs: "Queste colture non si danno fastidio.",
+    scale: "Le quantità abituali non ci stanno tutte. Per questo qui ci sono meno piante per coltura.", unplaced: { room: "Non c'è più posto per", place: "Non adatte a nessuna delle tue aiuole:" }, again: "Scegli di nuovo", apply: "Metti tutto nel mio orto", applied: "È nel tuo orto. Puoi ancora spostare tutto nel pianificatore.", to_guide: "Leggi la guida",
+    now_there: "C'è già", order: "Stesso posto, più avanti nell'anno", amount: (s) => `${s.count} ${s.count === 1 ? "pianta" : "piante"}: ${s.rows} ${s.rows === 1 ? "fila" : "file"} da ${s.count < s.rows * s.columns ? "al massimo " : ""}${s.columns}`,
+    where: (a) => `Zona di ${a.width} × ${a.length} cm, a ${a.x} cm da sinistra e ${a.y} cm dall'alto.`, space: (p, r) => `${p} cm tra le piante e ${r} cm tra le file.`,
+    when: { sow_indoors: (m) => `Semina al chiuso (${m})`, sow_bed: (m) => `Semina in semenzaio (${m})`, sow_outdoors: (m) => `Semina qui (${m})`, plant_out: (m) => `Pianta qui (${m})`, set_out: (m) => `Pianta qui (${m})`, buy: (m) => `Compra le piantine e mettile qui (${m})`, harvest: (m) => `Raccogli da ${m}` }, batches: (n) => `Semina più volte, a due-tre settimane di distanza (${n} volte). Così raccogli più a lungo.`,
+    reasons: { friends: (r) => `Buoni vicini: ${r.list}`, soil: (r) => `Cresce bene su ${r.soil}`, sun: () => "Qui il sole è giusto", glass: () => "Va meglio in serra", green: () => "Sovescio: arricchisce di nuovo il terreno" },
+    cautions: {
+      rotation: (c) => `Qui nel ${c.year} c'era la stessa famiglia. Meglio quattro anni di distanza, ma non c'è un posto migliore.`, after_family: (c) => `Viene dopo ${c.name}, della stessa famiglia. Attenzione alle malattie.`, enemies: (c) => `Non sta bene vicino a ${c.list}. Se puoi, metti qualcos'altro in mezzo.`,
+      soil_ok: (c) => c.help, soil_poor: (c) => c.help, small: () => "Qui lo spazio è poco. Mettine meno.", sun_less: (c) => `Vuole ${c.wants}, questa aiuola ha ${c.sun}. Il raccolto sarà più scarso.`, sun_poor: (c) => `Vuole ${c.wants}, questa aiuola ha ${c.sun}. Di solito va male.`,
+    },
+    tall: "Cresce alta. Mettila sul lato nord dell'aiuola, così non toglie il sole.", tall_south: "Cresce alta. Mettila sul lato sud dell'aiuola, così non toglie il sole.",
+    then: (m) => `Poi, da ${m}`, stays: "Resta per anni. Qui non segue niente.", rest: "Fino ad allora: copri il terreno con compost o foglie.", no_next: "In quel periodo non può andarci niente. Copri il terreno con compost o foglie.",
+    next_title: "Che cosa può seguire il raccolto?", next_hint: "Dove raccogli presto, spesso ci sta ancora una coltura tardiva. Qui vedi per ogni posto che cosa va bene.", next_none: "Prima metti piante nelle tue aiuole. Poi vedrai qui che cosa può seguire il raccolto.", free_now: "Libero ora", free_from: (m) => `Libero da ${m}`, empty: "Posto vuoto", behind: (n) => `Dopo ${n}`, clear: (n) => `${n}: finito. Togli i resti prima di seminare qualcosa di nuovo.`, add: "Metti qui", winter: "Ora non può andare in terra niente.",
+    guide_title: "Come mettere tutto nell'orto", guide_none: "Nelle tue aiuole non ci sono ancora piante. Comincia dai consigli di semina, poi la guida apparirà qui.", print: "Stampa", guessed: "Nel disegno questa pianta non ha ancora un posto suo. Questa è una proposta.",
+    labels: { place: "Posto nell'aiuola", when: "Quando", depth: "Profondità", sun: "Sole", soil: "Terreno", water: "Acqua", feeding: "Concime", thinning: "Diradamento", care: "Cura", friends: "Buoni vicini", enemies: "Cattivi vicini", rotation: "Rotazione", next: "Dopo il raccolto" },
+    calendar: { sow_indoors: "semina al chiuso", sow_outdoors: "semina in terra", plant_out: "trapianto", harvest: "raccolto" }, calendar_now: "Nella tua zona", through: "-", standing: "C'è già.", ready: "Pronto da raccogliere.", over: "Finita. Toglila e c'è di nuovo posto.",
+    depth: (d) => (d ? `Semina a ${d} cm di profondità.` : "Semina in superficie e premi leggermente."), plant_depth: (d) => `Pianta a ${d} cm di profondità.`, sprouts: (a, b) => `Le prime piantine spuntano dopo ${a}-${b} giorni`, warm: (c) => `con almeno ${c}`,
+    sun: { full_sun: "pieno sole", partial_shade: "mezz'ombra", shade: "ombra" }, sun_text: { full_sun: "Pieno sole, almeno 6 ore al giorno.", partial_shade: "Va bene la mezz'ombra: bastano poche ore di sole al giorno.", shade: "Può crescere all'ombra." }, sun_fit: { good: "Adatto a questa aiuola.", ok: "Questa aiuola ha più sole. Va bene, se annaffi nei giorni caldi.", less: (s) => `Questa aiuola ha ${s}. Il raccolto sarà più scarso.`, poor: (s) => `Questa aiuola ha ${s}. Meglio sceglierne un'altra.` }, sun_unknown: "Scegli quanto sole prende l'aiuola e ne terremo conto.",
+    ground: { sand: "sabbia", loam: "medio impasto", clay: "argilla", peat: "torba", mixed: "miscela propria", potting: "terriccio" }, soil_good: (g) => `Cresce bene su ${g}.`, soil_none: "Va bene un terreno sciolto con compost.", feeding: { light: "Vuole poco concime.", medium: "Vuole una concimazione normale.", heavy: "Vuole molto concime." }, feed_days: (d) => `Nella stagione di crescita concima ogni ${d} giorni circa.`,
+    water: { low: "Vuole poca acqua.", medium: "Vuole una quantità normale d'acqua.", high: "Vuole molta acqua." }, litres: (l) => `Circa ${l} litri per metro quadro a settimana, pioggia compresa.`,
+    no_friends: "Ora in questa aiuola non ci sono veri buoni vicini.", good_ideas: (l) => `Puoi aggiungere per esempio: ${l}.`, apart: (l) => `Nella stessa aiuola, ma abbastanza lontano: ${l}.`, no_enemies: "Nessun cattivo vicino in questa aiuola.", keep_away: (l) => `Tieni lontano da: ${l}.`, rotation: (y) => `Qui nel ${y} c'era la stessa famiglia. L'anno prossimo scegli un'altra aiuola.`,
+    places: { open: "piena terra", raised: "aiuola rialzata", greenhouse: "serra", cold_frame: "cassone", pot: "vaso" }, drawing: (n) => `Pianta di ${n}`, or: "o",
+  },
+  pl: {
+    title: "Porady siewu i sadzenia", close: "Zamknij", loading: "Liczę…", failed: "Nie udało się. Spróbuj ponownie.", tabs: { advice: "Porady siewu", next: "Po zbiorach", guide: "Przewodnik sadzenia" },
+    based: (parts) => `Uwzględniono: ${parts}.`, region: (r) => `Twój region (${r})`, soil: (s) => `glebę w ogrodzie (${s})`, no_soil: "zwykłą ziemię ogrodową, bo nie wybrano jeszcze gleby", and: "i",
+    choose: "Co chcesz wysiać lub posadzić?", choose_hint: "Wybierz rośliny. Zobaczysz, co gdzie rośnie najlepiej i które są dobrymi, a które złymi sąsiadami.", search: "Znajdź roślinę", now_only: "Możliwe w tym miesiącu", persons: "Dla ilu osób?", fewer: "Mniej", more: "Więcej",
+    chosen: "Wybrane", none: "Nic jeszcze nie wybrano.", nothing: "Nic nie znaleziono.", go: (n) => (n ? `Pokaż porady: ${n} ${plural(n, "roślina", "rośliny", "roślin")}` : "Najpierw wybierz roślinę"), remove: (n) => `Usuń: ${n}`,
+    no_beds: "Nie masz jeszcze grządek. Najpierw narysuj je w planerze ogrodu, wtedy podpowiemy, co gdzie posadzić.", planner: "Do planera ogrodu",
+    result: "Tak będzie im najlepiej", friends: "Dobrzy sąsiedzi", enemies: "Lepiej osobno", no_pairs: "Te rośliny sobie nie przeszkadzają.",
+    scale: "Zwykłe ilości nie zmieszczą się w całości. Dlatego jest tu mniej roślin każdego gatunku.", unplaced: { room: "Zabrakło miejsca dla:", place: "Nie pasuje do żadnej grządki:" }, again: "Wybierz ponownie", apply: "Umieść w moim ogrodzie", applied: "Jest w Twoim ogrodzie. W planerze nadal możesz wszystko przesunąć.", to_guide: "Przeczytaj przewodnik",
+    now_there: "Już tam rośnie", order: "To samo miejsce, później w roku", amount: (s) => `${s.count} ${plural(s.count, "roślina", "rośliny", "roślin")}: ${s.rows} ${plural(s.rows, "rząd", "rzędy", "rzędów")} po ${s.count < s.rows * s.columns ? "najwyżej " : ""}${s.columns}`,
+    where: (a) => `Pole ${a.width} × ${a.length} cm, ${a.x} cm od lewej i ${a.y} cm od góry.`, space: (p, r) => `${p} cm między roślinami i ${r} cm między rzędami.`,
+    when: { sow_indoors: (m) => `Siew w domu: ${m}`, sow_bed: (m) => `Siew na rozsadniku: ${m}`, sow_outdoors: (m) => `Siew w tym miejscu: ${m}`, plant_out: (m) => `Sadzenie w tym miejscu: ${m}`, set_out: (m) => `Sadzenie w tym miejscu: ${m}`, buy: (m) => `Kup sadzonki i posadź tutaj: ${m}`, harvest: (m) => `Zbiory od: ${m}` }, batches: (n) => `Siej partiami co dwa do trzech tygodni (liczba siewów: ${n}). Zbiory potrwają wtedy dłużej.`,
+    reasons: { friends: (r) => `Dobrzy sąsiedzi: ${r.list}`, soil: (r) => `Dobra gleba: ${r.soil}`, sun: () => "Słońca jest tu w sam raz", glass: () => "Lepiej rośnie w szklarni", green: () => "Nawóz zielony: znów wzbogaca ziemię" },
+    cautions: {
+      rotation: (c) => `W ${c.year} rosła tu ta sama rodzina. Lepsze są cztery lata przerwy, ale nie ma lepszego miejsca.`, after_family: (c) => `Następuje po roślinie z tej samej rodziny (${c.name}). Uważaj na choroby.`, enemies: (c) => `Zły sąsiad: ${c.list}. Jeśli możesz, posadź coś pomiędzy.`,
+      soil_ok: (c) => c.help, soil_poor: (c) => c.help, small: () => "Miejsca jest tu mało. Posadź mniej.", sun_less: (c) => `Potrzebuje: ${c.wants}, a ta grządka ma: ${c.sun}. Zbiory będą mniejsze.`, sun_poor: (c) => `Potrzebuje: ${c.wants}, a ta grządka ma: ${c.sun}. Zwykle się to nie udaje.`,
+    },
+    tall: "Rośnie wysoko. Posadź od północnej strony grządki, żeby nie zabierała słońca.", tall_south: "Rośnie wysoko. Posadź od południowej strony grządki, żeby nie zabierała słońca.",
+    then: (m) => `Potem, od: ${m}`, stays: "Zostaje na lata. Nic tu nie następuje.", rest: "Do tego czasu: przykryj ziemię kompostem lub liśćmi.", no_next: "W tym czasie nic nie można posadzić. Przykryj ziemię kompostem lub liśćmi.",
+    next_title: "Co może rosnąć po zbiorach?", next_hint: "Tam, gdzie zbierasz wcześnie, często zmieści się jeszcze późna roślina. Tu zobaczysz, co pasuje w każdym miejscu.", next_none: "Najpierw umieść rośliny na grządkach. Potem zobaczysz tu, co może rosnąć po zbiorach.", free_now: "Wolne teraz", free_from: (m) => `Wolne od: ${m}`, empty: "Puste miejsce", behind: (n) => `Następne po: ${n}`, clear: (n) => `${n}: koniec sezonu. Usuń resztki, zanim posiejesz coś nowego.`, add: "Umieść tutaj", winter: "Teraz nic nie może trafić do ziemi.",
+    guide_title: "Jak posadzić wszystko w ogrodzie", guide_none: "Na grządkach nie ma jeszcze roślin. Zacznij od porad siewu, a przewodnik pojawi się tutaj.", print: "Drukuj", guessed: "Ta roślina nie ma jeszcze własnego miejsca na rysunku. To propozycja.",
+    labels: { place: "Miejsce na grządce", when: "Kiedy", depth: "Głębokość", sun: "Słońce", soil: "Gleba", water: "Woda", feeding: "Nawożenie", thinning: "Przerywanie", care: "Pielęgnacja", friends: "Dobrzy sąsiedzi", enemies: "Źli sąsiedzi", rotation: "Płodozmian", next: "Po zbiorach" },
+    calendar: { sow_indoors: "siew w domu", sow_outdoors: "siew do gruntu", plant_out: "sadzenie", harvest: "zbiory" }, calendar_now: "W Twoim regionie", through: "-", standing: "Już tu rośnie.", ready: "Gotowe do zbioru.", over: "Koniec sezonu. Usuń ją, a znów będzie miejsce.",
+    depth: (d) => (d ? `Siej na głębokość ${d} cm.` : "Siej na powierzchni i lekko dociśnij."), plant_depth: (d) => `Sadź na głębokość ${d} cm.`, sprouts: (a, b) => `Pierwsze siewki pojawią się po ${a}-${b} dniach`, warm: (c) => `przy co najmniej ${c}`,
+    sun: { full_sun: "pełne słońce", partial_shade: "półcień", shade: "cień" }, sun_text: { full_sun: "Pełne słońce, co najmniej 6 godzin dziennie.", partial_shade: "Półcień wystarczy: kilka godzin słońca dziennie.", shade: "Może rosnąć w cieniu." }, sun_fit: { good: "To pasuje do tej grządki.", ok: "Ta grządka ma więcej słońca. To w porządku, jeśli podlewasz w ciepłe dni.", less: (s) => `Ta grządka ma: ${s}. Zbiory będą mniejsze.`, poor: (s) => `Ta grządka ma: ${s}. Lepiej wybierz inną.` }, sun_unknown: "Wybierz, ile słońca ma grządka, a weźmiemy to pod uwagę.",
+    ground: { sand: "piasek", loam: "glina uprawna", clay: "ił", peat: "torf", mixed: "własna mieszanka", potting: "podłoże do donic" }, soil_good: (g) => `Dobra gleba: ${g}.`, soil_none: "Wystarczy luźna ziemia z kompostem.", feeding: { light: "Potrzebuje mało nawozu.", medium: "Potrzebuje zwykłego nawożenia.", heavy: "Potrzebuje dużo nawozu." }, feed_days: (d) => `W sezonie nawoź mniej więcej co ${d} dni.`,
+    water: { low: "Potrzebuje mało wody.", medium: "Potrzebuje zwykłej ilości wody.", high: "Potrzebuje dużo wody." }, litres: (l) => `Około ${l} litrów na metr kwadratowy tygodniowo, razem z deszczem.`,
+    no_friends: "Na tej grządce nie ma teraz naprawdę dobrych sąsiadów.", good_ideas: (l) => `Możesz dodać na przykład: ${l}.`, apart: (l) => `Na tej samej grządce, ale wystarczająco daleko: ${l}.`, no_enemies: "Na tej grządce nie ma złych sąsiadów.", keep_away: (l) => `Trzymaj z dala od: ${l}.`, rotation: (y) => `W ${y} rosła tu ta sama rodzina. Za rok wybierz inną grządkę.`,
+    places: { open: "grunt", raised: "grządka podwyższona", greenhouse: "szklarnia", cold_frame: "inspekt", pot: "donica" }, drawing: (n) => `Plan: ${n}`, or: "lub",
+  },
+  pt: {
+    title: "Conselhos para semear e plantar", close: "Fechar", loading: "A calcular…", failed: "Não resultou. Tente de novo.", tabs: { advice: "Conselhos de sementeira", next: "Depois da colheita", guide: "Guia de plantação" },
+    based: (parts) => `Calculado com ${parts}.`, region: (r) => `a sua região (${r})`, soil: (s) => `o solo da sua horta (${s})`, no_soil: "terra de jardim normal, porque ainda não escolheu o solo", and: "e",
+    choose: "O que quer semear ou plantar?", choose_hint: "Escolha as suas culturas. Depois vê o que se dá melhor e onde, e quais são bons e maus vizinhos.", search: "Procurar uma cultura", now_only: "Possível este mês", persons: "Para quantas pessoas?", fewer: "Menos", more: "Mais",
+    chosen: "Escolhidas", none: "Ainda não escolheu nada.", nothing: "Nada encontrado.", go: (n) => (n ? `Pedir conselho para ${n} ${n === 1 ? "cultura" : "culturas"}` : "Escolha primeiro uma cultura"), remove: (n) => `Retirar ${n}`,
+    no_beds: "Ainda não tem canteiros. Desenhe-os primeiro no planeador, para podermos dizer o que vai onde.", planner: "Ir para o planeador",
+    result: "É assim que ficam melhor", friends: "Bons vizinhos", enemies: "Melhor separados", no_pairs: "Estas culturas não se incomodam.",
+    scale: "As quantidades habituais não cabem todas. Por isso há aqui menos plantas por cultura.", unplaced: { room: "Já não há lugar para", place: "Não serve para nenhum dos seus canteiros:" }, again: "Escolher de novo", apply: "Pôr isto na minha horta", applied: "Está na sua horta. Ainda pode mover tudo no planeador.", to_guide: "Ler o guia de plantação",
+    now_there: "Já lá está", order: "Mesmo sítio, mais tarde no ano", amount: (s) => `${s.count} ${s.count === 1 ? "planta" : "plantas"}: ${s.rows} ${s.rows === 1 ? "fila" : "filas"} de ${s.count < s.rows * s.columns ? "no máximo " : ""}${s.columns}`,
+    where: (a) => `Zona de ${a.width} × ${a.length} cm, a ${a.x} cm da esquerda e ${a.y} cm de cima.`, space: (p, r) => `${p} cm entre plantas e ${r} cm entre filas.`,
+    when: { sow_indoors: (m) => `Semear dentro de casa (${m})`, sow_bed: (m) => `Semear em alfobre (${m})`, sow_outdoors: (m) => `Semear aqui (${m})`, plant_out: (m) => `Plantar aqui (${m})`, set_out: (m) => `Plantar aqui (${m})`, buy: (m) => `Comprar plantas novas e pô-las aqui (${m})`, harvest: (m) => `Colher a partir de ${m}` }, batches: (n) => `Semeie várias vezes, com duas a três semanas de intervalo (${n} vezes). Assim colhe durante mais tempo.`,
+    reasons: { friends: (r) => `Bons vizinhos: ${r.list}`, soil: (r) => `Cresce bem em ${r.soil}`, sun: () => "Aqui o sol é o certo", glass: () => "Dá-se melhor na estufa", green: () => "Adubo verde: volta a enriquecer a terra" },
+    cautions: {
+      rotation: (c) => `A mesma família cresceu aqui em ${c.year}. É melhor deixar quatro anos, mas não há sítio melhor.`, after_family: (c) => `Vem depois de ${c.name}, da mesma família. Atenção às doenças.`, enemies: (c) => `Não se dá bem com ${c.list}. Se puder, ponha outra coisa pelo meio.`,
+      soil_ok: (c) => c.help, soil_poor: (c) => c.help, small: () => "Aqui há pouco espaço. Ponha menos.", sun_less: (c) => `Quer ${c.wants}, este canteiro tem ${c.sun}. A colheita será menor.`, sun_poor: (c) => `Quer ${c.wants}, este canteiro tem ${c.sun}. Normalmente corre mal.`,
+    },
+    tall: "Cresce muito. Ponha-a no lado norte do canteiro, para não tirar o sol.", tall_south: "Cresce muito. Ponha-a no lado sul do canteiro, para não tirar o sol.",
+    then: (m) => `Depois, a partir de ${m}`, stays: "Fica durante anos. Aqui não vem nada a seguir.", rest: "Até lá: cubra a terra com composto ou folhas.", no_next: "Nessa altura não pode entrar nada. Cubra a terra com composto ou folhas.",
+    next_title: "O que pode vir depois da colheita?", next_hint: "Onde colhe cedo, muitas vezes ainda cabe uma cultura tardia. Aqui vê, para cada sítio, o que se dá bem.", next_none: "Ponha primeiro plantas nos seus canteiros. Depois vê aqui o que pode seguir-se à colheita.", free_now: "Livre agora", free_from: (m) => `Livre a partir de ${m}`, empty: "Lugar vazio", behind: (n) => `Depois de ${n}`, clear: (n) => `${n}: acabou. Retire os restos antes de semear algo novo.`, add: "Pôr aqui", winter: "Agora nada pode ir para a terra.",
+    guide_title: "Como pôr tudo na horta", guide_none: "Ainda não há plantas nos seus canteiros. Comece pelos conselhos de sementeira e o guia aparece aqui.", print: "Imprimir", guessed: "Esta planta ainda não tem lugar próprio no desenho. Isto é uma sugestão.",
+    labels: { place: "Lugar no canteiro", when: "Quando", depth: "Profundidade", sun: "Sol", soil: "Solo", water: "Água", feeding: "Adubo", thinning: "Desbaste", care: "Cuidados", friends: "Bons vizinhos", enemies: "Maus vizinhos", rotation: "Rotação", next: "Depois da colheita" },
+    calendar: { sow_indoors: "semear dentro de casa", sow_outdoors: "semear na terra", plant_out: "plantar", harvest: "colher" }, calendar_now: "Na sua região", through: "a", standing: "Já lá está.", ready: "Pronto a colher.", over: "Acabou. Retire-a e volta a haver lugar.",
+    depth: (d) => (d ? `Semeie a ${d} cm de profundidade.` : "Semeie à superfície e calque ligeiramente."), plant_depth: (d) => `Plante a ${d} cm de profundidade.`, sprouts: (a, b) => `As primeiras plantinhas surgem ao fim de ${a} a ${b} dias`, warm: (c) => `com ${c} ou mais`,
+    sun: { full_sun: "pleno sol", partial_shade: "meia-sombra", shade: "sombra" }, sun_text: { full_sun: "Pleno sol, pelo menos 6 horas por dia.", partial_shade: "A meia-sombra serve: bastam umas horas de sol por dia.", shade: "Pode crescer à sombra." }, sun_fit: { good: "Serve para este canteiro.", ok: "Este canteiro tem mais sol. Não faz mal, se regar nos dias quentes.", less: (s) => `Este canteiro tem ${s}. A colheita será menor.`, poor: (s) => `Este canteiro tem ${s}. É melhor escolher outro.` }, sun_unknown: "Escolha quanto sol apanha o canteiro, para termos isso em conta.",
+    ground: { sand: "areia", loam: "terra franca", clay: "argila", peat: "turfa", mixed: "mistura própria", potting: "substrato" }, soil_good: (g) => `Cresce bem em ${g}.`, soil_none: "Serve terra solta com composto.", feeding: { light: "Precisa de pouco adubo.", medium: "Precisa de adubação normal.", heavy: "Precisa de muito adubo." }, feed_days: (d) => `Na época de crescimento, adube mais ou menos a cada ${d} dias.`,
+    water: { low: "Precisa de pouca água.", medium: "Precisa de uma quantidade normal de água.", high: "Precisa de muita água." }, litres: (l) => `Cerca de ${l} litros por metro quadrado por semana, contando com a chuva.`,
+    no_friends: "Agora não há verdadeiros bons vizinhos neste canteiro.", good_ideas: (l) => `Pode acrescentar, por exemplo: ${l}.`, apart: (l) => `No mesmo canteiro, mas longe o suficiente: ${l}.`, no_enemies: "Não há maus vizinhos neste canteiro.", keep_away: (l) => `Mantenha longe de: ${l}.`, rotation: (y) => `A mesma família cresceu aqui em ${y}. No próximo ano escolha outro canteiro.`,
+    places: { open: "plena terra", raised: "canteiro elevado", greenhouse: "estufa", cold_frame: "estufim", pot: "vaso" }, drawing: (n) => `Planta de ${n}`, or: "ou",
+  },
+  es: {
+    title: "Consejos de siembra y plantación", close: "Cerrar", loading: "Calculando…", failed: "No ha funcionado. Inténtalo de nuevo.",
+    tabs: { advice: "Consejo de siembra", next: "Tras la cosecha", guide: "Guía de plantación" },
+    based: (parts) => `Según ${parts}.`, region: (r) => `tu región (${r})`, soil: (s) => `el suelo de tu huerto (${s})`, no_soil: "un suelo de huerto normal, porque aún no has elegido el tuyo", and: "y",
+    choose: "¿Qué te gustaría sembrar o plantar?", choose_hint: "Elige tus cultivos. Verás dónde se da mejor cada uno y cuáles son buenos y malos vecinos.",
+    search: "Buscar un cultivo", now_only: "Posible este mes", persons: "¿Para cuántas personas?", fewer: "Menos", more: "Más", chosen: "Elegidos", none: "Aún no has elegido nada.", nothing: "No se ha encontrado nada.",
+    go: (n) => (n ? `Pedir consejo para ${n} ${n === 1 ? "cultivo" : "cultivos"}` : "Elige antes un cultivo"), remove: (n) => `Quitar ${n}`,
+    no_beds: "Aún no tienes bancales. Dibújalos antes en el plano del huerto y te diremos qué va en cada sitio.", planner: "Ir al plano del huerto",
+    result: "Así encajan mejor", friends: "Buenos vecinos", enemies: "Mejor separados", no_pairs: "Estos cultivos no se molestan entre sí.",
+    scale: "Las cantidades habituales no caben todas, así que se usan menos plantas de cada cultivo.",
+    unplaced: { room: "No queda sitio para", place: "No le va ninguno de tus bancales:" },
+    again: "Elegir otra vez", apply: "Poner esto en mi huerto", applied: "Ya está en tu huerto. Aún puedes moverlo todo en el plano.", to_guide: "Leer la guía de plantación",
+    now_there: "Ya está ahí", order: "Mismo sitio, más adelante en el año",
+    amount: (s) => `${s.count} ${s.count === 1 ? "planta" : "plantas"}: ${s.rows} ${s.rows === 1 ? "línea" : "líneas"} de ${s.count < s.rows * s.columns ? "como mucho " : ""}${s.columns}`,
+    where: (a) => `Parcela de ${a.width} × ${a.length} cm, a ${a.x} cm de la izquierda y ${a.y} cm de arriba.`,
+    space: (p, r) => `${p} cm entre plantas y ${r} cm entre líneas.`,
+    when: { sow_indoors: (m) => `Siembra en semillero en ${m}`, sow_bed: (m) => `Siembra en un almácigo en ${m}`, sow_outdoors: (m) => `Siembra en este sitio en ${m}`, plant_out: (m) => `Planta en este sitio en ${m}`, set_out: (m) => `Planta en este sitio en ${m}`, buy: (m) => `Compra plantones y ponlos aquí en ${m}`, harvest: (m) => `Cosecha desde ${m}` },
+    batches: (n) => `Siembra varias veces, con dos o tres semanas de separación (${n} veces). Así cosechas durante más tiempo.`,
+    reasons: { friends: (r) => `Buenos vecinos: ${r.list}`, soil: (r) => `Crece bien en ${r.soil}`, sun: () => "Aquí tiene el sol que necesita", glass: () => "Se da mejor en el invernadero", green: () => "Abono verde: vuelve a enriquecer la tierra" },
+    cautions: {
+      rotation: (c) => `Aquí hubo la misma familia en ${c.year}. Es mejor dejar cuatro años, pero no hay un sitio mejor.`, after_family: (c) => `Va después de ${c.name}, de la misma familia. Vigila las enfermedades.`,
+      enemies: (c) => `No es buen vecino de ${c.list}. Pon otra cosa en medio si puedes.`, soil_ok: (c) => c.help, soil_poor: (c) => c.help, small: () => "Aquí hay poco sitio. Pon menos.",
+      sun_less: (c) => `Necesita ${c.wants} y este bancal tiene ${c.sun}. La cosecha será menor.`, sun_poor: (c) => `Necesita ${c.wants} y este bancal tiene ${c.sun}. Suele salir mal.`,
+    },
+    tall: "Crece mucho. Ponla en el lado norte del bancal, para que no quite el sol.", tall_south: "Crece mucho. Ponla en el lado sur del bancal, para que no quite el sol.",
+    then: (m) => `Después, desde ${m}`, stays: "Se queda varios años. Aquí no va nada después.", rest: "Hasta entonces: cubre la tierra con compost u hojas.", no_next: "En esa época no se puede poner nada. Cubre la tierra con compost u hojas.",
+    next_title: "¿Qué puede ir tras la cosecha?", next_hint: "Donde cosechas pronto suele caber un cultivo tardío. Aquí ves, sitio por sitio, qué se da bien entonces.",
+    next_none: "Pon antes plantas en tus bancales. Después verás aquí qué puede ir tras la cosecha.", free_now: "Libre ahora", free_from: (m) => `Libre desde ${m}`, empty: "Sitio vacío", behind: (n) => `Después de ${n}`, clear: (n) => `${n}: ha terminado. Retira los restos antes de sembrar algo nuevo.`,
+    add: "Poner aquí", winter: "Ahora no se puede poner nada en la tierra.",
+    guide_title: "Cómo poner todo en el huerto", guide_none: "Aún no hay plantas en tus bancales. Empieza por el consejo de siembra y la guía aparecerá aquí.", print: "Imprimir",
+    guessed: "Esta planta aún no tiene sitio propio en el plano. Esto es una sugerencia.",
+    labels: { place: "Sitio en el bancal", when: "Cuándo", depth: "Profundidad", sun: "Sol", soil: "Suelo", water: "Riego", feeding: "Abonado", thinning: "Aclareo", care: "Cuidados", friends: "Buenos vecinos", enemies: "Malos vecinos", rotation: "Rotación de cultivos", next: "Tras la cosecha" },
+    calendar: { sow_indoors: "sembrar en semillero", sow_outdoors: "sembrar en la tierra", plant_out: "plantar", harvest: "cosechar" }, calendar_now: "En tu región", through: "a", standing: "Ya está ahí.", ready: "Ya se puede cosechar.", over: "Ha terminado. Quítala y volverá a haber sitio.",
+    depth: (d) => (d ? `Siembra a ${d} cm de profundidad.` : "Siembra sobre la tierra y presiona un poco."), plant_depth: (d) => `Planta a ${d} cm de profundidad.`, sprouts: (a, b) => `Los primeros brotes salen a los ${a}-${b} días`, warm: (c) => `con ${c} o más`,
+    sun: { full_sun: "pleno sol", partial_shade: "semisombra", shade: "sombra" }, sun_text: { full_sun: "Pleno sol, al menos 6 horas al día.", partial_shade: "Le vale la semisombra: bastan unas horas de sol al día.", shade: "Puede crecer a la sombra." },
+    sun_fit: { good: "Este bancal le va bien.", ok: "Este bancal tiene más sol. No pasa nada si riegas los días de calor.", less: (s) => `Este bancal tiene ${s}. La cosecha será menor.`, poor: (s) => `Este bancal tiene ${s}. Mejor elige otro.` }, sun_unknown: "Indica cuánto sol tiene el bancal y lo tendremos en cuenta.",
+    ground: { sand: "suelo arenoso", loam: "suelo franco", clay: "suelo arcilloso", peat: "suelo turboso", mixed: "mezcla propia", potting: "sustrato" }, soil_good: (g) => `Crece bien en ${g}.`, soil_none: "Le va bien una tierra suelta con compost.",
+    feeding: { light: "Necesita poco abono.", medium: "Necesita un abonado normal.", heavy: "Necesita mucho abono." }, feed_days: (d) => `En época de crecimiento, abona cada ${d} días más o menos.`,
+    water: { low: "Necesita poca agua.", medium: "Necesita una cantidad normal de agua.", high: "Necesita mucha agua." }, litres: (l) => `Unos ${l} litros por metro cuadrado a la semana, contando la lluvia.`,
+    no_friends: "Ahora no hay buenos vecinos claros en este bancal.", good_ideas: (l) => `Podrías añadir ${l}.`, apart: (l) => `En el mismo bancal, pero lo bastante lejos: ${l}.`, no_enemies: "No hay malos vecinos en este bancal.", keep_away: (l) => `Mantén esto lejos de ${l}.`,
+    rotation: (y) => `Aquí hubo la misma familia en ${y}. El año que viene elige otro bancal.`, places: { open: "tierra", raised: "bancal elevado", greenhouse: "invernadero", cold_frame: "cajonera", pot: "maceta" },
+    drawing: (n) => `Plano de ${n}`, or: "o",
+  },
+  gl: {
+    title: "Consellos de sementeira e plantación", close: "Pechar", loading: "Calculando…", failed: "Non funcionou. Téntao de novo.",
+    tabs: { advice: "Consello de sementeira", next: "Tras a colleita", guide: "Guía de plantación" },
+    based: (parts) => `Segundo ${parts}.`, region: (r) => `a túa rexión (${r})`, soil: (s) => `o solo da túa horta (${s})`, no_soil: "un solo de horta normal, porque aínda non escolliches o teu", and: "e",
+    choose: "Que che gustaría sementar ou plantar?", choose_hint: "Escolle os teus cultivos. Verás onde se dá mellor cada un e cales son bos e malos veciños.",
+    search: "Buscar un cultivo", now_only: "Posible este mes", persons: "Para cantas persoas?", fewer: "Menos", more: "Máis", chosen: "Escollidos", none: "Aínda non escolliches nada.", nothing: "Non se atopou nada.",
+    go: (n) => (n ? `Pedir consello para ${n} ${n === 1 ? "cultivo" : "cultivos"}` : "Escolle antes un cultivo"), remove: (n) => `Quitar ${n}`,
+    no_beds: "Aínda non tes bancais. Debúxaos antes no plano da horta e dirémosche que vai en cada sitio.", planner: "Ir ao plano da horta",
+    result: "Así encaixan mellor", friends: "Bos veciños", enemies: "Mellor separados", no_pairs: "Estes cultivos non se molestan entre si.",
+    scale: "As cantidades habituais non caben todas, así que se usan menos plantas de cada cultivo.",
+    unplaced: { room: "Non queda sitio para", place: "Non lle vai ningún dos teus bancais:" },
+    again: "Escoller outra vez", apply: "Poñer isto na miña horta", applied: "Xa está na túa horta. Aínda podes movelo todo no plano.", to_guide: "Ler a guía de plantación",
+    now_there: "Xa está aí", order: "Mesmo sitio, máis adiante no ano",
+    amount: (s) => `${s.count} ${s.count === 1 ? "planta" : "plantas"}: ${s.rows} ${s.rows === 1 ? "liña" : "liñas"} de ${s.count < s.rows * s.columns ? "como moito " : ""}${s.columns}`,
+    where: (a) => `Parcela de ${a.width} × ${a.length} cm, a ${a.x} cm da esquerda e ${a.y} cm de arriba.`,
+    space: (p, r) => `${p} cm entre plantas e ${r} cm entre liñas.`,
+    when: { sow_indoors: (m) => `Sementa en sementeiro en ${m}`, sow_bed: (m) => `Sementa nun viveiro en ${m}`, sow_outdoors: (m) => `Sementa neste sitio en ${m}`, plant_out: (m) => `Planta neste sitio en ${m}`, set_out: (m) => `Planta neste sitio en ${m}`, buy: (m) => `Merca plantóns e ponos aquí en ${m}`, harvest: (m) => `Colleita desde ${m}` },
+    batches: (n) => `Sementa varias veces, con dúas ou tres semanas de separación (${n} veces). Así colleitas durante máis tempo.`,
+    reasons: { friends: (r) => `Bos veciños: ${r.list}`, soil: (r) => `Medra ben en ${r.soil}`, sun: () => "Aquí ten o sol que precisa", glass: () => "Dáse mellor no invernadoiro", green: () => "Abono verde: volve enriquecer a terra" },
+    cautions: {
+      rotation: (c) => `Aquí houbo a mesma familia en ${c.year}. É mellor deixar catro anos, pero non hai un sitio mellor.`, after_family: (c) => `Vai despois de ${c.name}, da mesma familia. Vixía as enfermidades.`,
+      enemies: (c) => `Non é bo veciño de ${c.list}. Pon outra cousa no medio se podes.`, soil_ok: (c) => c.help, soil_poor: (c) => c.help, small: () => "Aquí hai pouco sitio. Pon menos.",
+      sun_less: (c) => `Precisa ${c.wants} e este bancal ten ${c.sun}. A colleita será menor.`, sun_poor: (c) => `Precisa ${c.wants} e este bancal ten ${c.sun}. Adoita saír mal.`,
+    },
+    tall: "Medra moito. Ponna no lado norte do bancal, para que non quite o sol.", tall_south: "Medra moito. Ponna no lado sur do bancal, para que non quite o sol.",
+    then: (m) => `Despois, desde ${m}`, stays: "Queda varios anos. Aquí non vai nada despois.", rest: "Ata entón: cubre a terra con compost ou follas.", no_next: "Nesa época non se pode poñer nada. Cubre a terra con compost ou follas.",
+    next_title: "Que pode ir tras a colleita?", next_hint: "Onde colleitas cedo adoita caber un cultivo tardío. Aquí ves, sitio por sitio, que se dá ben entón.",
+    next_none: "Pon antes plantas nos teus bancais. Despois verás aquí que pode ir tras a colleita.", free_now: "Libre agora", free_from: (m) => `Libre desde ${m}`, empty: "Sitio baleiro", behind: (n) => `Despois de ${n}`, clear: (n) => `${n}: rematou. Retira os restos antes de sementar algo novo.`,
+    add: "Poñer aquí", winter: "Agora non se pode poñer nada na terra.",
+    guide_title: "Como poñer todo na horta", guide_none: "Aínda non hai plantas nos teus bancais. Empeza polo consello de sementeira e a guía aparecerá aquí.", print: "Imprimir",
+    guessed: "Esta planta aínda non ten sitio propio no plano. Isto é unha suxestión.",
+    labels: { place: "Sitio no bancal", when: "Cando", depth: "Profundidade", sun: "Sol", soil: "Solo", water: "Rega", feeding: "Aboamento", thinning: "Rareo", care: "Coidados", friends: "Bos veciños", enemies: "Malos veciños", rotation: "Rotación de cultivos", next: "Tras a colleita" },
+    calendar: { sow_indoors: "sementar en sementeiro", sow_outdoors: "sementar na terra", plant_out: "plantar", harvest: "colleitar" }, calendar_now: "Na túa rexión", through: "a", standing: "Xa está aí.", ready: "Xa se pode colleitar.", over: "Rematou. Quítaa e volverá haber sitio.",
+    depth: (d) => (d ? `Sementa a ${d} cm de profundidade.` : "Sementa sobre a terra e preme un pouco."), plant_depth: (d) => `Planta a ${d} cm de profundidade.`, sprouts: (a, b) => `Os primeiros brotes saen aos ${a}-${b} días`, warm: (c) => `con ${c} ou máis`,
+    sun: { full_sun: "pleno sol", partial_shade: "media sombra", shade: "sombra" }, sun_text: { full_sun: "Pleno sol, polo menos 6 horas ao día.", partial_shade: "Válelle a media sombra: abondan unhas horas de sol ao día.", shade: "Pode medrar á sombra." },
+    sun_fit: { good: "Este bancal vaille ben.", ok: "Este bancal ten máis sol. Non pasa nada se regas os días de calor.", less: (s) => `Este bancal ten ${s}. A colleita será menor.`, poor: (s) => `Este bancal ten ${s}. Mellor escolle outro.` }, sun_unknown: "Indica canto sol ten o bancal e terémolo en conta.",
+    ground: { sand: "solo areoso", loam: "solo franco", clay: "solo arxiloso", peat: "solo turboso", mixed: "mestura propia", potting: "substrato" }, soil_good: (g) => `Medra ben en ${g}.`, soil_none: "Vaille ben unha terra solta con compost.",
+    feeding: { light: "Precisa pouco abono.", medium: "Precisa un aboamento normal.", heavy: "Precisa moito abono." }, feed_days: (d) => `En época de crecemento, aboa cada ${d} días máis ou menos.`,
+    water: { low: "Precisa pouca auga.", medium: "Precisa unha cantidade normal de auga.", high: "Precisa moita auga." }, litres: (l) => `Uns ${l} litros por metro cadrado á semana, contando a chuvia.`,
+    no_friends: "Agora non hai bos veciños claros neste bancal.", good_ideas: (l) => `Poderías engadir ${l}.`, apart: (l) => `No mesmo bancal, pero lonxe abondo: ${l}.`, no_enemies: "Non hai malos veciños neste bancal.", keep_away: (l) => `Mantén isto lonxe de ${l}.`,
+    rotation: (y) => `Aquí houbo a mesma familia en ${y}. O ano que vén escolle outro bancal.`, places: { open: "terra", raised: "bancal elevado", greenhouse: "invernadoiro", cold_frame: "caixoeira", pot: "testo" },
+    drawing: (n) => `Plano de ${n}`, or: "ou",
+  },
 };
 
 const TABS = ["advice", "next", "guide"];
@@ -333,7 +510,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
   // A month of the garden year, with the year when it is not this one.
   _month(month) {
     const { start, year, now } = this._facts, calendar = (m) => year + Math.floor((m + start - 2) / 12);
-    const name = new Intl.DateTimeFormat(this._context.language, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2027, (month + start - 2) % 12, 1)));
+    const name = inWords(new Intl.DateTimeFormat(localeFor(this._context.language), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2027, (month + start - 2) % 12, 1))), this._context.language);
     return calendar(month) === calendar(now) ? name : `${name} ${calendar(month)}`;
   }
 
@@ -341,7 +518,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
 
   _range(months) {
     if (months.length === 12) return "";
-    const name = (m) => new Intl.DateTimeFormat(this._context.language, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2027, m - 1, 1)));
+    const name = (m) => inWords(new Intl.DateTimeFormat(localeFor(this._context.language), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2027, m - 1, 1))), this._context.language);
     return months.filter((m) => !months.includes(((m + 10) % 12) + 1)).map((first) => {
       let last = first;
       while (months.includes((last % 12) + 1)) last = (last % 12) + 1;
@@ -402,7 +579,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
   _img(id) { const src = this._src(id); return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : "<span></span>"; }
 
   _bedLine(bed) {
-    const t = this._t, metres = (cm) => (cm / 100).toLocaleString(this._context.language);
+    const t = this._t, metres = (cm) => (cm / 100).toLocaleString(localeFor(this._context.language));
     return [t.places[bed.location], `${metres(bed.width)} × ${metres(bed.length)} m`, bed.ground && t.ground[bed.ground], bed.sun && t.sun[bed.sun]].filter(Boolean).join(" · ");
   }
 
@@ -528,7 +705,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
     const t = this._t, { plant, crop } = p, tips = plant.tips ?? {}, done = plant.state === "over" || plant.state === "picked";
     const names = (ids) => ids.map((id) => this._crops.get(id)).filter((c) => c && !c.extended).slice(0, 4).map((c) => c.name);
     const months = ACTIONS.filter((a) => plant.months?.[a]?.length && this._range(plant.months[a])).map((a) => `${t.calendar[a]}: ${this._range(plant.months[a])}`);
-    const depth = crop && [crop.depth != null && t.depth(crop.depth.toLocaleString(this._context.language) === "0" ? 0 : crop.depth.toLocaleString(this._context.language)), crop.sprouts && `${t.sprouts(...crop.sprouts)}${plant.germination_min_c != null ? `, ${t.warm(this._degrees(plant.germination_min_c))}` : ""}.`, crop.plant_depth && t.plant_depth(crop.plant_depth)].filter(Boolean).join(" ");
+    const depth = crop && [crop.depth != null && t.depth(crop.depth.toLocaleString(localeFor(this._context.language)) === "0" ? 0 : crop.depth.toLocaleString(localeFor(this._context.language))), crop.sprouts && `${t.sprouts(...crop.sprouts)}${plant.germination_min_c != null ? `, ${t.warm(this._degrees(plant.germination_min_c))}` : ""}.`, crop.plant_depth && t.plant_depth(crop.plant_depth)].filter(Boolean).join(" ");
     const fit = p.sun && t.sun_fit[p.sun], sun = plant.sun && [t.sun_text[plant.sun], fit ? (typeof fit === "function" ? fit(t.sun[bed.sun]) : fit) : bed.sun ? "" : t.sun_unknown].filter(Boolean).join(" ");
     const ideas = crop ? names(crop.friends) : [], foes = crop ? names(crop.enemies) : [];
     const rows = [

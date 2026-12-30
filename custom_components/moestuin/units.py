@@ -17,7 +17,7 @@ from homeassistant.core import HomeAssistant
 from .const import AUTO_UNIT, CONF_RAIN_UNIT, CONF_TEMPERATURE_UNIT, FAHRENHEIT, INCH
 
 MM_PER_INCH: Final = 25.4
-INCH_NAMES: Final = {"nl": "inch", "en": "in", "fr": "po", "de": "Zoll"}
+INCH_NAMES: Final = {"nl": "inch", "en": "in", "fr": "po", "de": "Zoll", "it": "in", "pl": "cala", "pt": "pol.", "es": "pulg.", "gl": "pol."}
 # "20 to 28°C", "5 à 10 °C" or "12°C" in the growing advice.
 IN_TEXT: Final = re.compile(r"(-?\d+)(?:(\s*-\s*|\s\w+\s)(-?\d+))?(\s?)°C")
 
@@ -85,7 +85,7 @@ def _short(value: float, decimals: int) -> str:
 
 
 def _space(language: str) -> str:
-    return " " if language in ("fr", "de") else ""
+    return "" if language in ("nl", "en") else " "
 
 
 def garden_units(hass: HomeAssistant, entry: ConfigEntry) -> Units:

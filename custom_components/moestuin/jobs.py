@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .const import SUBTROPICAL, TEMPERATE, WARM
-from .south import base_zone, turn_months
+from .const import TEMPERATE
+from .south import family, turn_months
 
 DATA_FILE = Path(__file__).parent / "data" / "activities.json"
 
@@ -38,8 +38,7 @@ class Jobs:
 
     def season(self, name: str, zone: str) -> list[int]:
         """Return the months of a season in a climate zone. Empty where it does not exist."""
-        base = base_zone(zone)
-        months = self.seasons[name].get(WARM if base == SUBTROPICAL else base, self.seasons[name][TEMPERATE])
+        months = self.seasons[name].get(family(zone), self.seasons[name][TEMPERATE])
         return list(turn_months(months, zone))
 
     def rules_for(self, crop_id: str | None) -> list[tuple[str, dict[str, Any]]]:

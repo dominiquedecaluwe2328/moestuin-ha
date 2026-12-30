@@ -53,6 +53,19 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
     "en": {"today": "To do today: {tasks}.", "late": "Still to do: {tasks}.", "again": "Put off until today: {tasks}."},
     "fr": {"today": "À faire aujourd'hui : {tasks}.", "late": "Encore à faire : {tasks}.", "again": "Reporté à aujourd'hui : {tasks}."},
     "de": {"today": "Heute zu tun: {tasks}.", "late": "Noch zu tun: {tasks}.", "again": "Auf heute verschoben: {tasks}."},
+    "it": {"today": "Da fare oggi: {tasks}.", "late": "Ancora da fare: {tasks}.", "again": "Rimandato a oggi: {tasks}."},
+    "pl": {"today": "Do zrobienia dziś: {tasks}.", "late": "Nadal do zrobienia: {tasks}.", "again": "Przełożone na dziś: {tasks}."},
+    "pt": {"today": "Para fazer hoje: {tasks}.", "late": "Ainda por fazer: {tasks}.", "again": "Adiado para hoje: {tasks}."},
+    "es": {
+        "today": "Para hacer hoy: {tasks}.",
+        "late": "Aún por hacer: {tasks}.",
+        "again": "Aplazado hasta hoy: {tasks}.",
+    },
+    "gl": {
+        "today": "Para facer hoxe: {tasks}.",
+        "late": "Aínda por facer: {tasks}.",
+        "again": "Aprazado ata hoxe: {tasks}.",
+    },
 }
 
 

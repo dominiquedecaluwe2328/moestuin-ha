@@ -5,6 +5,8 @@
  * nothing is blocked. Home Assistant and the website use this same file.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     sow_outdoors: "zaaien", plant_out: "planten", to: "t/m", or: "of",
@@ -70,6 +72,65 @@ const TEXTS = {
     plan: "Einplanen kannst du sie schon jetzt.",
     cover: "Steht sie schon? Dann decke sie mit Vlies ab.",
   },
+  it: {
+    sow_outdoors: "seminare", plant_out: "piantare", to: "-", or: "o",
+    now: (what) => `È il momento giusto: ora puoi ${what}.`,
+    inside: (from) => `Per ora semina solo al chiuso. Nella tua zona può andare fuori da ${from}.`, inside_short: (from) => `Per ora al chiuso, fuori da ${from}`,
+    wait: (when) => `Non è il momento migliore. Nella tua zona il periodo giusto è: ${when}.`, wait_short: (from) => `Meglio da ${from}`,
+    tender: "Ora fa troppo freddo: questa pianta non sopporta il gelo.", half: (temp) => `Ora fa troppo freddo: le piante giovani possono gelare. Qui questa pianta regge al massimo ${temp} circa.`,
+    hardy: "Questa pianta sopporta il freddo, ma ora cresce poco perché il terreno è troppo freddo.", cool: "Ora è troppo fresco per crescere bene.", hot: "Ora fa troppo caldo per crescere bene.", late: "Per questa stagione è troppo tardi.",
+    plan: "Puoi già metterla in programma.", cover: "È già in terra? Coprila con il tessuto non tessuto.",
+  },
+  pl: {
+    sow_outdoors: "siać", plant_out: "sadzić", to: "-", or: "lub",
+    now: (what) => `Dobry moment: teraz można ${what}.`,
+    inside: (from) => `Na razie siej tylko w domu. W Twoim regionie na zewnątrz może trafić od miesiąca: ${from}.`, inside_short: (from) => `Na razie w domu, na zewnątrz od: ${from}`,
+    wait: (when) => `To nie jest najlepszy czas. W Twoim regionie właściwa pora to: ${when}.`, wait_short: (from) => `Lepiej od: ${from}`,
+    tender: "Teraz jest za zimno: ta roślina nie znosi mrozu.", half: (temp) => `Teraz jest za zimno: młode rośliny mogą przemarznąć. Tutaj ta roślina wytrzymuje najwyżej około ${temp}.`,
+    hardy: "Ta roślina znosi zimno, ale teraz prawie nie rośnie, bo ziemia jest za zimna.", cool: "Teraz jest za chłodno, żeby dobrze rosła.", hot: "Teraz jest za gorąco, żeby dobrze rosła.", late: "W tym sezonie jest już za późno.",
+    plan: "Możesz ją już zaplanować.", cover: "Już rośnie w ziemi? Okryj ją włókniną.",
+  },
+  pt: {
+    sow_outdoors: "semear", plant_out: "plantar", to: "a", or: "ou",
+    now: (what) => `É a altura certa: já pode ${what}.`,
+    inside: (from) => `Por agora semeie só dentro de casa. Na sua região pode ir lá para fora a partir de ${from}.`, inside_short: (from) => `Por agora dentro de casa, lá fora a partir de ${from}`,
+    wait: (when) => `Não é a melhor altura. Na sua região a época certa é: ${when}.`, wait_short: (from) => `Melhor a partir de ${from}`,
+    tender: "Está frio demais: esta planta não aguenta geada.", half: (temp) => `Está frio demais: as plantas novas podem gelar. Aqui esta planta aguenta no máximo cerca de ${temp}.`,
+    hardy: "Esta planta aguenta o frio, mas agora quase não cresce porque a terra está fria demais.", cool: "Está fresco demais para crescer bem.", hot: "Está quente demais para crescer bem.", late: "Já é tarde para esta época.",
+    plan: "Já a pode planear.", cover: "Já está na terra? Cubra-a com manta térmica.",
+  },
+  es: {
+    sow_outdoors: "sembrarla", plant_out: "plantarla", to: "a", or: "o",
+    now: (what) => `Buen momento: ahora puedes ${what}.`,
+    inside: (from) => `De momento, siémbrala solo en semillero. En tu región puede salir fuera desde ${from}.`,
+    inside_short: (from) => `De momento en semillero, fuera desde ${from}`,
+    wait: (when) => `No es el mejor momento. En tu región la época buena es: ${when}.`,
+    wait_short: (from) => `Mejor desde ${from}`,
+    tender: "Ahora hace demasiado frío: esta planta no aguanta las heladas.",
+    half: (temp) => `Ahora hace demasiado frío: las plantas jóvenes pueden helarse. Aquí esta planta aguanta como mínimo unos ${temp}.`,
+    hardy: "Esta planta aguanta el frío, pero ahora apenas crece porque la tierra está demasiado fría.",
+    cool: "Ahora hace demasiado fresco para que crezca bien.",
+    hot: "Ahora hace demasiado calor para que crezca bien.",
+    late: "Ya es tarde para esta temporada.",
+    plan: "Ya puedes planearla.",
+    cover: "¿Ya está en la tierra? Cúbrela con velo de hibernación.",
+  },
+  gl: {
+    sow_outdoors: "sementala", plant_out: "plantala", to: "a", or: "ou",
+    now: (what) => `Bo momento: agora podes ${what}.`,
+    inside: (from) => `Polo de agora, seméntaa só en sementeiro. Na túa rexión pode saír fóra desde ${from}.`,
+    inside_short: (from) => `Polo de agora en sementeiro, fóra desde ${from}`,
+    wait: (when) => `Non é o mellor momento. Na túa rexión a época boa é: ${when}.`,
+    wait_short: (from) => `Mellor desde ${from}`,
+    tender: "Agora vai demasiado frío: esta planta non aguanta as xeadas.",
+    half: (temp) => `Agora vai demasiado frío: as plantas novas poden xearse. Aquí esta planta aguanta como mínimo uns ${temp}.`,
+    hardy: "Esta planta aguanta o frío, pero agora apenas medra porque a terra está demasiado fría.",
+    cool: "Agora vai demasiado fresco para que medre ben.",
+    hot: "Agora vai demasiada calor para que medre ben.",
+    late: "Xa é tarde para esta tempada.",
+    plan: "Xa podes planeala.",
+    cover: "Xa está na terra? Cúbrea con veo de hibernación.",
+  },
 };
 
 const HOT_SUMMER = ["warm", "subtropical", "tropical"]; // here winter is the growing season
@@ -78,7 +139,7 @@ const POT_LOSS = 5;
 const RECENT = 45; // days in which a plant still counts as just put in the ground
 
 const cycle = (month) => ((month - 1 + 12) % 12) + 1;
-const monthName = (month, language) => new Intl.DateTimeFormat(language, { month: "long", timeZone: "UTC" }).format(Date.UTC(2027, month - 1, 1));
+const monthName = (month, language) => inWords(new Intl.DateTimeFormat(localeFor(language), { month: "long", timeZone: "UTC" }).format(Date.UTC(2027, month - 1, 1)), language);
 
 function ranges(months, t, language) {
   if (months.length > 11) return [1, 12].map((m) => monthName(m, language)).join(` ${t.to} `);
@@ -119,7 +180,8 @@ export function seasonTip({ months, min_temp_c: lowest, month, place = "open", z
     if (place === "pot" && limit < 0) limit = Math.min(0, limit + POT_LOSS);
     if (limit <= 0) limit -= WARMTH[place] || 0;
     parts.push(limit > 0 ? t.tender : limit > -10 ? t.half(fahrenheit ? `${Math.round(limit * 1.8 + 32)} °F` : `${Math.round(limit)} °C`) : t.hardy);
-  } else if (season >= 7 && wait >= 6) parts.push(t.late);
+  } else if (zone.startsWith("inland") && season >= 6 && season <= 8 && wait < 6) parts.push(t.hot); // autumn is the second season
+  else if (season >= 7 && wait >= 6) parts.push(t.late);
   parts.push(planted ? (cold && !turned ? t.cover : "") : t.plan);
   return { level: "wait", cold: cold && !turned, short: t.wait_short(from), text: parts.filter(Boolean).join(" ") };
 }

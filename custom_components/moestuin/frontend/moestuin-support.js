@@ -5,6 +5,11 @@
  * Which plant helps against what is worked out in support.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const TEXTS = {
   nl: {
     title: "Ondersteunende planten", intro: "Bloemen die je niet voor het eten zet maar voor hun werk, en gewassen die elkaar helpen.",
@@ -53,6 +58,51 @@ const TEXTS = {
     tested: "Untersucht", tradition: "Gärtnererfahrung", proof_note: "Untersucht: In Versuchen wurde eine Wirkung gemessen. Gärtnererfahrung: Gärtner machen das schon lange, aber die Wirkung ist nicht gut belegt. Eine helfende Pflanze senkt das Risiko, hält einen Schädling aber nie ganz fern.",
     in_garden: "steht in deinem Garten", can_now: "kann jetzt nach draußen", from: (m) => `draußen im ${m}`, add: "Hinzufügen", added: "Hinzugefügt", add_failed: "Hinzufügen hat nicht geklappt. Bitte versuche es noch einmal.",
     not_eaten: "Nicht zum Essen", where: "Wohin damit", avoid: "Nicht neben", caution: "Achtung:", open: "Im Pflanzenlexikon öffnen", plants: (n) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"}`,
+  },
+  it: {
+    title: "Piante alleate", intro: "Fiori che coltivi per il lavoro che fanno e non per mangiarli, e colture che si aiutano a vicenda.", loading: "Carico…", failed: "Non è stato possibile caricare le piante alleate.", retry: "Riprova", view: "Mostra per", views: { goals: "A che cosa servono", plants: "Per pianta" },
+    filter: "Quali piante", filters: { all: "Tutte", support: "Fiori e aiutanti", crop: "Ortaggi ed erbe" }, own: "Per il tuo orto", other: "Altre nell'elenco", all_goals: "In che cosa aiutano le piante", kinds: { pest: "parassita", disease: "malattia", disorder: "problema di crescita", garden: "per l'orto" },
+    protects: "Protegge", helps: "Utile per", every: "tutto l'orto", most: "quasi tutte le piante", tested: "Provato", tradition: "Tradizione degli orticoltori",
+    proof_note: "Provato: delle prove hanno misurato un effetto. Tradizione degli orticoltori: si fa da tanto tempo, ma l'effetto non è ben dimostrato. Una pianta alleata riduce il rischio, ma non tiene mai lontano del tutto un parassita.",
+    in_garden: "nel tuo orto", can_now: "può andare fuori ora", from: (m) => `fuori in ${m}`, add: "Aggiungi", added: "Aggiunta", add_failed: "Non è stato possibile aggiungerla. Riprova.", not_eaten: "Non si mangia", where: "Dove metterla", avoid: "Non vicino a", caution: "Attenzione:", open: "Apri nell'enciclopedia", plants: (n) => `${n} ${n === 1 ? "pianta" : "piante"}`,
+  },
+  pl: {
+    title: "Rośliny pomocne", intro: "Kwiaty, które sadzi się dla pożytku, a nie do jedzenia, oraz warzywa, które sobie pomagają.", loading: "Wczytuję…", failed: "Nie udało się wczytać roślin pomocnych.", retry: "Spróbuj ponownie", view: "Pokaż według", views: { goals: "W czym pomagają", plants: "Według roślin" },
+    filter: "Które rośliny", filters: { all: "Wszystkie", support: "Kwiaty i pomocnicy", crop: "Warzywa i zioła" }, own: "Dla Twojego ogrodu", other: "Więcej na liście", all_goals: "W czym pomagają rośliny", kinds: { pest: "szkodnik", disease: "choroba", disorder: "zaburzenie wzrostu", garden: "dla ogrodu" },
+    protects: "Chroni", helps: "Dobre dla", every: "całego ogrodu", most: "prawie wszystkich roślin", tested: "Sprawdzone", tradition: "Tradycja ogrodników",
+    proof_note: "Sprawdzone: w próbach zmierzono działanie. Tradycja ogrodników: robi się to od dawna, ale działanie nie jest dobrze potwierdzone. Roślina pomocna zmniejsza ryzyko, ale nigdy nie odstraszy szkodnika całkowicie.",
+    in_garden: "w Twoim ogrodzie", can_now: "może już trafić na zewnątrz", from: (m) => `na zewnątrz: ${m}`, add: "Dodaj", added: "Dodano", add_failed: "Nie udało się dodać. Spróbuj ponownie.", not_eaten: "Nie do jedzenia", where: "Gdzie ją posadzić", avoid: "Nie obok", caution: "Uwaga:", open: "Otwórz w encyklopedii", plants: (n) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}`,
+  },
+  pt: {
+    title: "Plantas companheiras", intro: "Flores que se cultivam pelo trabalho que fazem e não para comer, e culturas que se ajudam umas às outras.", loading: "A carregar…", failed: "Não foi possível carregar as plantas companheiras.", retry: "Tentar de novo", view: "Mostrar por", views: { goals: "Em que ajudam", plants: "Por planta" },
+    filter: "Que plantas", filters: { all: "Todas", support: "Flores e ajudantes", crop: "Legumes e ervas" }, own: "Para a sua horta", other: "Mais na lista", all_goals: "Em que ajudam as plantas", kinds: { pest: "praga", disease: "doença", disorder: "problema de crescimento", garden: "para a horta" },
+    protects: "Protege", helps: "Bom para", every: "a horta toda", most: "quase todas as plantas", tested: "Comprovado", tradition: "Tradição dos hortelãos",
+    proof_note: "Comprovado: houve ensaios que mediram um efeito. Tradição dos hortelãos: faz-se há muito tempo, mas o efeito não está bem provado. Uma planta companheira reduz o risco, mas nunca afasta uma praga por completo.",
+    in_garden: "na sua horta", can_now: "já pode ir lá para fora", from: (m) => `lá fora em ${m}`, add: "Adicionar", added: "Adicionada", add_failed: "Não foi possível adicionar. Tente de novo.", not_eaten: "Não é para comer", where: "Onde a pôr", avoid: "Não ao lado de", caution: "Cuidado:", open: "Abrir na enciclopédia", plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
+  },
+  es: {
+    title: "Plantas auxiliares", intro: "Flores que se cultivan por el trabajo que hacen y no para comer, y cultivos que se ayudan entre sí.",
+    loading: "Cargando…", failed: "No se han podido cargar las plantas auxiliares.", retry: "Reintentar",
+    view: "Ver por", views: { goals: "Para qué sirven", plants: "Por planta" },
+    filter: "Qué plantas", filters: { all: "Todas", support: "Flores y auxiliares", crop: "Hortalizas y aromáticas" },
+    own: "Para tu huerto", other: "Más en la lista", all_goals: "En qué ayudan las plantas",
+    kinds: { pest: "plaga", disease: "enfermedad", disorder: "problema de cultivo", garden: "para el huerto" },
+    protects: "Protege", helps: "Sirve para", every: "todo el huerto", most: "casi todas las plantas",
+    tested: "Comprobado", tradition: "Tradición hortelana", proof_note: "Comprobado: hay ensayos que han medido el efecto. Tradición hortelana: se hace desde hace mucho en los huertos, pero el efecto no está bien demostrado. Una planta auxiliar reduce el riesgo, pero nunca aleja del todo una plaga.",
+    in_garden: "en tu huerto", can_now: "ya puede salir fuera", from: (m) => `fuera en ${m}`, add: "Añadir", added: "Añadida", add_failed: "No se ha podido añadir. Inténtalo de nuevo.",
+    not_eaten: "No se come", where: "Dónde ponerla", avoid: "No junto a", caution: "Cuidado:", open: "Abrir en la guía de plantas", plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
+  },
+  gl: {
+    title: "Plantas auxiliares", intro: "Flores que se cultivan polo traballo que fan e non para comer, e cultivos que se axudan entre si.",
+    loading: "Cargando…", failed: "Non se puideron cargar as plantas auxiliares.", retry: "Tentar de novo",
+    view: "Ver por", views: { goals: "Para que serven", plants: "Por planta" },
+    filter: "Que plantas", filters: { all: "Todas", support: "Flores e auxiliares", crop: "Hortalizas e aromáticas" },
+    own: "Para a túa horta", other: "Máis na lista", all_goals: "En que axudan as plantas",
+    kinds: { pest: "praga", disease: "enfermidade", disorder: "problema de cultivo", garden: "para a horta" },
+    protects: "Protexe", helps: "Serve para", every: "toda a horta", most: "case todas as plantas",
+    tested: "Comprobado", tradition: "Tradición hortelá", proof_note: "Comprobado: hai ensaios que mediron o efecto. Tradición hortelá: faise desde hai moito nas hortas, pero o efecto non está ben demostrado. Unha planta auxiliar reduce o risco, pero nunca afasta de todo unha praga.",
+    in_garden: "na túa horta", can_now: "xa pode saír fóra", from: (m) => `fóra en ${m}`, add: "Engadir", added: "Engadida", add_failed: "Non se puido engadir. Téntao de novo.",
+    not_eaten: "Non se come", where: "Onde poñela", avoid: "Non a carón de", caution: "Coidado:", open: "Abrir na guía de plantas", plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
   },
 };
 
@@ -120,7 +170,7 @@ class MoestuinSupport extends HTMLElement {
 
   // [4, 5, 6] becomes "apr–jun"; months that run across the new year stay together.
   _range(months) {
-    const name = (month) => new Date(2027, month - 1, 15).toLocaleDateString(this._lang === "en" ? "en-GB" : this._lang, { month: "short" });
+    const name = (month) => inWords(new Date(2027, month - 1, 15).toLocaleDateString(localeFor(this._lang === "en" ? "en-GB" : this._lang), { month: "short" }), this._lang === "en" ? "en-GB" : this._lang);
     const has = new Set(months);
     const starts = months.filter((m) => !has.has(((m + 10) % 12) + 1));
     if (!starts.length) return `${name(1)}–${name(12)}`;

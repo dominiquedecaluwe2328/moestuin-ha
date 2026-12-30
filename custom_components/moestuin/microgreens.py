@@ -85,6 +85,46 @@ TEXTS = {
         "notify_light": "Deine Microgreens können heute ins Licht: {names}.",
         "notify_harvest": "Deine Microgreens sind erntereif: {names}.",
     },
+    "it": {
+        "sown": "Microgreens seminati: {name}",
+        "light": "Metti alla luce i microgreens: {name}",
+        "harvest": "Raccogli i microgreens: {name}",
+        "harvested": "Microgreens raccolti: {name}",
+        "notify_light": "Oggi i tuoi microgreens possono andare alla luce: {names}.",
+        "notify_harvest": "I tuoi microgreens sono pronti da raccogliere: {names}.",
+    },
+    "pl": {
+        "sown": "Wysiano mikroliście: {name}",
+        "light": "Przestaw mikroliście na światło: {name}",
+        "harvest": "Zbierz mikroliście: {name}",
+        "harvested": "Zebrano mikroliście: {name}",
+        "notify_light": "Twoje mikroliście mogą dziś trafić na światło: {names}.",
+        "notify_harvest": "Twoje mikroliście są gotowe do zbioru: {names}.",
+    },
+    "pt": {
+        "sown": "Microverdes semeados: {name}",
+        "light": "Pôr os microverdes à luz: {name}",
+        "harvest": "Colher os microverdes: {name}",
+        "harvested": "Microverdes colhidos: {name}",
+        "notify_light": "Os seus microverdes já podem ir para a luz hoje: {names}.",
+        "notify_harvest": "Os seus microverdes estão prontos a colher: {names}.",
+    },
+    "es": {
+        "sown": "Microbrotes sembrados: {name}",
+        "light": "Pasar los microbrotes a la luz: {name}",
+        "harvest": "Cosechar microbrotes: {name}",
+        "harvested": "Microbrotes cosechados: {name}",
+        "notify_light": "Hoy tus microbrotes pueden pasar a la luz: {names}.",
+        "notify_harvest": "Tus microbrotes están listos para cosechar: {names}.",
+    },
+    "gl": {
+        "sown": "Microbrotes sementados: {name}",
+        "light": "Pasar os microbrotes á luz: {name}",
+        "harvest": "Colleitar microbrotes: {name}",
+        "harvested": "Microbrotes colleitados: {name}",
+        "notify_light": "Hoxe os teus microbrotes poden pasar á luz: {names}.",
+        "notify_harvest": "Os teus microbrotes están listos para colleitar: {names}.",
+    },
 }
 
 

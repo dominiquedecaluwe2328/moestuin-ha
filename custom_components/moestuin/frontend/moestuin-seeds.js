@@ -4,6 +4,8 @@
  * The seeds are kept in seeds.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     add: "Zakje toevoegen", new_title: "Zakje toevoegen", edit_title: "Zakje aanpassen",
@@ -64,6 +66,60 @@ const TEXTS = {
     bought: (y) => `von ${y}`, germ: (p) => `Keimfähigkeit ${p} %`, germ_tested: (p, d) => `Keimfähigkeit ${p} %, getestet am ${d}`,
     advice: { thicker: "säe etwas dichter", double: "säe doppelt so dicht", replace: "keimt kaum noch, kauf neues Saatgut" },
     sown: "Ausgesät", done: "Aufgebraucht", buy: "Neues Saatgut", failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+  },
+  it: {
+    add: "Aggiungi una bustina", new_title: "Aggiungi una bustina", edit_title: "Modifica bustina", crop: "Coltura", crop_hint: "Per esempio Carota", variety: "Varietà", optional: "Facoltativo", year: "Comprata nel", use_by: "Buona fino a fine", computed: "Lo calcoliamo noi",
+    amount: "Quanto", amount_hint: "Per esempio 1 bustina", storage: "Dove sta", storage_hint: "Per esempio scatola nel capanno", germination: "Germinabilità in %", germination_hint: "A volte è sulla bustina",
+    test: "Prova tu la germinabilità", test_how: "Metti 10 semi su carta da cucina umida in un sacchetto, al caldo. Dopo una-tre settimane conta quanti sono germogliati.", came_up: "Germogliati", out_of: "Su", tested: (p) => `Germinabilità: ${p}%, provata oggi`,
+    save: "Salva", cancel: "Annulla", edit: "Modifica", now: "Da seminare ora dalla tua scorta", now_none: "Questo mese nessuno dei tuoi semi va seminato.", all: "La tua scorta", place: "Dove sta", everywhere: "Ovunque", empty: "Ancora nessun seme. Aggiungi le tue bustine per vedere quando seminarle e quanto durano.",
+    status: { ok: (y) => `buona fino al ${y}`, use_this_year: () => "da usare quest'anno", old: (y) => `scaduta (${y})` }, bought: (y) => `del ${y}`, germ: (p) => `Germinabilità ${p}%`, germ_tested: (p, d) => `Germinabilità ${p}%, provata il ${d}`,
+    advice: { thicker: "semina un po' più fitto", double: "semina fitto il doppio", replace: "quasi non germina, compra semi nuovi" }, sown: "Seminata", done: "Finita", buy: "Semi nuovi", failed: "Non ha funzionato. Riprova.",
+  },
+  pl: {
+    add: "Dodaj torebkę", new_title: "Dodaj torebkę", edit_title: "Zmień torebkę", crop: "Roślina", crop_hint: "Na przykład Marchew", variety: "Odmiana", optional: "Opcjonalnie", year: "Rok zakupu", use_by: "Dobre do końca roku", computed: "Obliczymy to",
+    amount: "Ile", amount_hint: "Na przykład 1 torebka", storage: "Miejsce przechowywania", storage_hint: "Na przykład puszka w altanie", germination: "Zdolność kiełkowania w %", germination_hint: "Czasem podana na torebce",
+    test: "Sprawdź kiełkowanie samodzielnie", test_how: "Połóż 10 nasion na wilgotnym ręczniku papierowym w woreczku, w ciepłym miejscu. Po tygodniu do trzech policz, ile wykiełkowało.", came_up: "Wykiełkowało", out_of: "Z", tested: (p) => `Kiełkowanie: ${p}%, sprawdzone dzisiaj`,
+    save: "Zapisz", cancel: "Anuluj", edit: "Zmień", now: "Do wysiewu teraz z Twojego zapasu", now_none: "W tym miesiącu żadne z Twoich nasion nie wymagają wysiewu.", all: "Twój zapas", place: "Miejsce przechowywania", everywhere: "Wszędzie", empty: "Nie masz jeszcze nasion. Dodaj torebki, aby zobaczyć, kiedy je wysiać i jak długo są dobre.",
+    status: { ok: (y) => `dobre do ${y}`, use_this_year: () => "zużyj w tym roku", old: (y) => `po terminie (${y})` }, bought: (y) => `z ${y}`, germ: (p) => `Kiełkowanie ${p}%`, germ_tested: (p, d) => `Kiełkowanie ${p}%, sprawdzone ${d}`,
+    advice: { thicker: "siej trochę gęściej", double: "siej dwa razy gęściej", replace: "prawie nie kiełkuje, kup nowe nasiona" }, sown: "Wysiane", done: "Zużyte", buy: "Nowe nasiona", failed: "Nie udało się. Spróbuj ponownie.",
+  },
+  pt: {
+    add: "Acrescentar um pacote", new_title: "Acrescentar um pacote", edit_title: "Alterar pacote", crop: "Cultura", crop_hint: "Por exemplo Cenoura", variety: "Variedade", optional: "Opcional", year: "Comprado em", use_by: "Bom até ao fim de", computed: "Nós calculamos",
+    amount: "Quanto", amount_hint: "Por exemplo 1 pacote", storage: "Onde está guardado", storage_hint: "Por exemplo lata no barracão", germination: "Germinação em %", germination_hint: "Às vezes vem no pacote",
+    test: "Teste a germinação em casa", test_how: "Ponha 10 sementes em papel de cozinha húmido dentro de um saco, num sítio quente. Ao fim de uma a três semanas conte quantas germinaram.", came_up: "Germinaram", out_of: "De", tested: (p) => `Germinação: ${p}%, testada hoje`,
+    save: "Guardar", cancel: "Cancelar", edit: "Alterar", now: "Para semear agora, das suas sementes", now_none: "Este mês não há sementes suas para semear.", all: "As suas sementes", place: "Onde está guardado", everywhere: "Em todo o lado", empty: "Ainda não há sementes. Acrescente os seus pacotes para ver quando os semear e quanto tempo duram.",
+    status: { ok: (y) => `bom até ${y}`, use_this_year: () => "usar este ano", old: (y) => `fora de prazo (${y})` }, bought: (y) => `de ${y}`, germ: (p) => `Germinação ${p}%`, germ_tested: (p, d) => `Germinação ${p}%, testada em ${d}`,
+    advice: { thicker: "semeie um pouco mais junto", double: "semeie o dobro", replace: "quase não nasce, compre sementes novas" }, sown: "Semeado", done: "Gasto", buy: "Sementes novas", failed: "Não resultou. Tente de novo.",
+  },
+  es: {
+    add: "Añadir un sobre", new_title: "Añadir un sobre", edit_title: "Cambiar el sobre",
+    crop: "Cultivo", crop_hint: "Por ejemplo Zanahoria", variety: "Variedad", optional: "Opcional",
+    year: "Comprado en", use_by: "Bueno hasta finales de", computed: "Lo calculamos nosotros", amount: "Cantidad", amount_hint: "Por ejemplo 1 sobre",
+    storage: "Dónde se guarda", storage_hint: "Por ejemplo lata del cobertizo", germination: "Germinación en %", germination_hint: "A veces lo pone en el sobre",
+    test: "Prueba tú la germinación", test_how: "Pon 10 semillas en papel de cocina húmedo dentro de una bolsa, en un sitio cálido. Cuenta cuántas brotan entre una y tres semanas después.",
+    came_up: "Han brotado", out_of: "De", tested: (p) => `Germinación: ${p} %, probada hoy`,
+    save: "Guardar", cancel: "Cancelar", edit: "Cambiar",
+    now: "Sembrar ahora de lo que tienes", now_none: "Este mes no toca sembrar ninguna de tus semillas.", all: "Tus semillas", place: "Dónde se guarda", everywhere: "En todas partes",
+    empty: "Aún no hay semillas. Añade tus sobres para ver cuándo sembrarlos y cuánto aguantan.",
+    status: { ok: (y) => `buenas hasta ${y}`, use_this_year: () => "úsalas este año", old: (y) => `caducadas (${y})` },
+    bought: (y) => `de ${y}`, germ: (p) => `Germinación ${p} %`, germ_tested: (p, d) => `Germinación ${p} %, probada el ${d}`,
+    advice: { thicker: "siembra algo más denso", double: "siembra el doble de denso", replace: "casi no brotan, compra semillas nuevas" },
+    sown: "Sembrado", done: "Gastado", buy: "Semillas nuevas", failed: "No ha funcionado. Inténtalo de nuevo.",
+  },
+  gl: {
+    add: "Engadir un sobre", new_title: "Engadir un sobre", edit_title: "Cambiar o sobre",
+    crop: "Cultivo", crop_hint: "Por exemplo Cenoria", variety: "Variedade", optional: "Opcional",
+    year: "Mercado en", use_by: "Bo ata finais de", computed: "Calculámolo nós", amount: "Cantidade", amount_hint: "Por exemplo 1 sobre",
+    storage: "Onde se garda", storage_hint: "Por exemplo lata do alpendre", germination: "Xerminación en %", germination_hint: "Ás veces ponno no sobre",
+    test: "Proba ti a xerminación", test_how: "Pon 10 sementes en papel de cociña húmido dentro dunha bolsa, nun sitio cálido. Conta cantas brotan entre unha e tres semanas despois.",
+    came_up: "Brotaron", out_of: "De", tested: (p) => `Xerminación: ${p} %, probada hoxe`,
+    save: "Gardar", cancel: "Cancelar", edit: "Cambiar",
+    now: "Sementar agora do que tes", now_none: "Este mes non toca sementar ningunha das túas sementes.", all: "As túas sementes", place: "Onde se garda", everywhere: "En todas partes",
+    empty: "Aínda non hai sementes. Engade os teus sobres para ver cando sementalos e canto aguantan.",
+    status: { ok: (y) => `boas ata ${y}`, use_this_year: () => "úsaas este ano", old: (y) => `caducadas (${y})` },
+    bought: (y) => `de ${y}`, germ: (p) => `Xerminación ${p} %`, germ_tested: (p, d) => `Xerminación ${p} %, probada o ${d}`,
+    advice: { thicker: "sementa algo máis mesto", double: "sementa o dobre de mesto", replace: "case non brotan, merca sementes novas" },
+    sown: "Sementado", done: "Gastado", buy: "Sementes novas", failed: "Non funcionou. Téntao de novo.",
   },
 };
 
@@ -238,7 +294,7 @@ class MoestuinSeeds extends HTMLElement {
     const t = this._t;
     const usable = seed.sow_now && seed.status !== "old";
     const facts = [seed.year && t.bought(seed.year), seed.amount].filter(Boolean).join(" · ");
-    const date = seed.tested_on && new Date(`${seed.tested_on}T12:00:00`).toLocaleDateString(this._context.locale, { day: "numeric", month: "short", year: "numeric" });
+    const date = seed.tested_on && inWords(new Date(`${seed.tested_on}T12:00:00`).toLocaleDateString(localeFor(this._context.locale), { day: "numeric", month: "short", year: "numeric" }), this._context.locale);
     const advice = t.advice[seed.sow_advice];
     const germ = seed.germination === null || seed.germination === undefined ? ""
       : `<div class="small ${seed.sow_advice === "replace" ? "warn" : ""}">🌱 ${esc((date ? t.germ_tested(seed.germination, date) : t.germ(seed.germination)) + (advice ? `: ${advice}` : ""))}</div>`;

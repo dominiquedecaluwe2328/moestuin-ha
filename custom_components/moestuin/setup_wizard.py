@@ -58,6 +58,11 @@ BED_NAMES = {
     "en": {PLACE_GARDEN: "Bed", PLACE_RAISED: "Raised bed", PLACE_BALCONY: "Pot"},
     "fr": {PLACE_GARDEN: "Planche", PLACE_RAISED: "Bac", PLACE_BALCONY: "Pot"},
     "de": {PLACE_GARDEN: "Beet", PLACE_RAISED: "Hochbeet", PLACE_BALCONY: "Topf"},
+    "it": {PLACE_GARDEN: "Aiuola", PLACE_RAISED: "Aiuola rialzata", PLACE_BALCONY: "Vaso"},
+    "pl": {PLACE_GARDEN: "Grządka", PLACE_RAISED: "Grządka podwyższona", PLACE_BALCONY: "Donica"},
+    "pt": {PLACE_GARDEN: "Canteiro", PLACE_RAISED: "Canteiro elevado", PLACE_BALCONY: "Vaso"},
+    "es": {PLACE_GARDEN: "Bancal", PLACE_RAISED: "Bancal elevado", PLACE_BALCONY: "Maceta"},
+    "gl": {PLACE_GARDEN: "Bancal", PLACE_RAISED: "Bancal elevado", PLACE_BALCONY: "Testo"},
 }
 
 # How much a soil that suits a crop counts.
