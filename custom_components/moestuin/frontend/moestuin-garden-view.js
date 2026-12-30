@@ -19,10 +19,15 @@ import {
   tidied, turned,
 } from "./moestuin-garden-shape.js";
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const INK = "#5b4632";
 const BOX = 16; // height of a raised edge in cm
 const RAISED = 45; // the same for a raised bed
 const LEAST = 900; // cm² of soil that a bed keeps
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
 
 const TEXT = {
   nl: {
@@ -100,6 +105,95 @@ const TEXT = {
     screen: "Vollbild", close: "Schließen", friends: "Gute Nachbarn", enemies: "Nicht neben",
     planned: (d) => `ab ${d}`, grows: "wächst", ripe: "ernten", bloom: "blüht", over: "vorbei",
     early: "Anfang", half: "Mitte", late: "Ende",
+  },
+  it: {
+    top: "Dall'alto", angle: "In prospettiva", view: "Vista", all: "Tutto l'orto", move: "Sposta aiuole", undo: "Annulla", play: "Fai scorrere la stagione", stop: "Ferma", today: "Oggi", moment: "Momento dell'anno",
+    drawing: "Disegno del tuo orto", pick: "Tocca un'aiuola per ingrandirla.", drag: "Trascina un'aiuola in un altro punto.", hint: "Trascina la zona per spostarla, o tira il punto giallo per cambiarne la misura.", empty: "Qui non c'è ancora niente.",
+    taken: "Lì cresce già qualcosa. La zona è tornata al suo posto.", noroom: "Non c'è spazio.", full: "Questo non entra più nell'aiuola.",
+    shape: "Cambia forma", form: "Forma", box: "Rettangolo", round: "Tondo", triangle: "Triangolo", corner: "Angolo smussato", l: "A L", u: "A U", free: "Disegna tu", turn: "Un quarto di giro",
+    holes: "Aggiungi un ritaglio", path: "Vialetto", hole: "Quadrato", roundhole: "Cerchio", picked: "Ritaglio scelto", gone: "Togli", less: "Togli angolo",
+    corners: "Trascina un punto giallo per cambiare la forma. Un punto bianco aggiunge un angolo.", cuts: "Un ritaglio è un punto senza terra, come un vialetto o un albero. Trascinalo dove serve.",
+    pen: "Traccia il contorno dell'aiuola in un solo gesto, con il dito o il mouse.", stop_pen: "Non disegnare", nopen: "Non è venuta una forma chiusa. Fai una sola linea tutto intorno.",
+    noshape: "L'aiuola non può essere così. La forma è tornata com'era.", beside: "Questa zona è tutta fuori dalla terra.",
+    loose: "Metti una per una", inrows: "Metti in fila", more: "Aggiungi una pianta", fewer: "Togli una pianta", apart: (n) => `${n} ${n === 1 ? "pianta" : "piante"}, messe una per una.`,
+    looseHint: "Trascina ogni pianta dove vuoi. Possono stare anche tra altre piante.", close_by: "Lì c'è già una pianta o non c'è terra. La pianta è tornata al suo posto.",
+    some: (n, m) => `${n} ${n === 1 ? "pianta" : "piante"}. In questa zona ce ne stanno ${m}.`, toomany: (n, m) => `Hai indicato ${n} piante, in questa zona ce ne stanno ${m}.`,
+    wider: "Più larga", narrower: "Più stretta", longer: "Più lunga", shorter: "Più corta", done: "Fatto",
+    plants: (n, r) => `${n} ${n === 1 ? "pianta" : "piante"} in ${r} ${r === 1 ? "fila" : "file"}`, spacing: (a, b) => `${a} cm tra le piante, file a ${b} cm`,
+    good: (l) => `Sta bene vicino a: ${l}.`, bad: (l) => `Meglio lontano da: ${l}.`, and: "e", screen: "Schermo intero", close: "Chiudi", friends: "Buoni vicini", enemies: "Da tenere lontani",
+    planned: (d) => `dal ${d}`, grows: "cresce", ripe: "da raccogliere", bloom: "in fiore", over: "finita", early: "inizio", half: "metà", late: "fine",
+  },
+  pl: {
+    top: "Z góry", angle: "Pod kątem", view: "Widok", all: "Cały ogród", move: "Przesuń grządki", undo: "Cofnij", play: "Odtwórz sezon", stop: "Zatrzymaj", today: "Dzisiaj", moment: "Pora roku",
+    drawing: "Rysunek Twojego ogrodu", pick: "Dotknij grządki, aby ją powiększyć.", drag: "Przeciągnij grządkę w inne miejsce.", hint: "Przeciągnij pole, aby je przesunąć, lub pociągnij żółtą kropkę, aby zmienić wielkość.", empty: "Tu jeszcze nic nie ma.",
+    taken: "Tam już coś rośnie. Pole wróciło na miejsce.", noroom: "Nie ma na to miejsca.", full: "To już nie zmieści się na grządce.",
+    shape: "Zmień kształt", form: "Kształt", box: "Prostokąt", round: "Koło", triangle: "Trójkąt", corner: "Ścięty róg", l: "Kształt L", u: "Kształt U", free: "Narysuj własny", turn: "Ćwierć obrotu",
+    holes: "Dodaj wycięcie", path: "Ścieżka", hole: "Kwadrat", roundhole: "Koło", picked: "Wybrane wycięcie", gone: "Usuń", less: "Usuń róg",
+    corners: "Przeciągnij żółtą kropkę, aby zmienić kształt. Biała kropka dodaje róg.", cuts: "Wycięcie to miejsce bez ziemi, na przykład ścieżka lub drzewo. Przeciągnij je tam, gdzie trzeba.",
+    pen: "Obrysuj grządkę jednym ruchem, palcem lub myszą.", stop_pen: "Nie rysuj", nopen: "Kształt nie został zamknięty. Narysuj jedną linię dookoła.",
+    noshape: "Grządka nie może tak wyglądać. Kształt wrócił do poprzedniego.", beside: "To pole leży całe poza ziemią.",
+    loose: "Rozmieść pojedynczo", inrows: "Ustaw w rzędach", more: "Dodaj roślinę", fewer: "Usuń roślinę", apart: (n) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}, rozmieszczone pojedynczo.`,
+    looseHint: "Przeciągnij każdą roślinę w wybrane miejsce. Mogą stać między innymi roślinami.", close_by: "Tam już stoi roślina albo nie ma ziemi. Roślina wróciła na miejsce.",
+    some: (n, m) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}. Na tym polu mieści się: ${m}.`, toomany: (n, m) => `Podana liczba roślin: ${n}, a na tym polu mieści się: ${m}.`,
+    wider: "Szersze", narrower: "Węższe", longer: "Dłuższe", shorter: "Krótsze", done: "Gotowe",
+    plants: (n, r) => `${n} ${plural(n, "roślina", "rośliny", "roślin")} w ${r} ${r === 1 ? "rzędzie" : "rzędach"}`, spacing: (a, b) => `co ${a} cm, rzędy co ${b} cm`,
+    good: (l) => `Dobre sąsiedztwo: ${l}.`, bad: (l) => `Lepiej nie obok: ${l}.`, and: "i", screen: "Pełny ekran", close: "Zamknij", friends: "Dobrzy sąsiedzi", enemies: "Trzymaj z dala",
+    planned: (d) => `od ${d}`, grows: "rośnie", ripe: "do zbioru", bloom: "kwitnie", over: "po sezonie", early: "początek", half: "połowa", late: "koniec",
+  },
+  pt: {
+    top: "De cima", angle: "Em perspetiva", view: "Vista", all: "A horta toda", move: "Mover canteiros", undo: "Anular", play: "Ver passar a época", stop: "Parar", today: "Hoje", moment: "Altura do ano",
+    drawing: "Desenho da sua horta", pick: "Toque num canteiro para o aumentar.", drag: "Arraste um canteiro para outro sítio.", hint: "Arraste a zona para a mover, ou puxe o ponto amarelo para mudar o tamanho.", empty: "Ainda não há nada aqui.",
+    taken: "Já cresce ali alguma coisa. A zona voltou ao seu lugar.", noroom: "Não há espaço para isso.", full: "Isto já não cabe no canteiro.",
+    shape: "Mudar a forma", form: "Forma", box: "Retângulo", round: "Redondo", triangle: "Triângulo", corner: "Canto cortado", l: "Em L", u: "Em U", free: "Desenhar à mão", turn: "Um quarto de volta",
+    holes: "Acrescentar um recorte", path: "Caminho", hole: "Quadrado", roundhole: "Círculo", picked: "Recorte escolhido", gone: "Retirar", less: "Retirar canto",
+    corners: "Arraste um ponto amarelo para mudar a forma. Um ponto branco acrescenta um canto.", cuts: "Um recorte é um sítio sem terra, como um caminho ou uma árvore. Arraste-o para o lugar certo.",
+    pen: "Desenhe o contorno do canteiro de uma só vez, com o dedo ou o rato.", stop_pen: "Não desenhar", nopen: "Não ficou uma forma fechada. Faça uma só linha a toda a volta.",
+    noshape: "O canteiro não pode ficar assim. A forma voltou ao que era.", beside: "Esta zona está toda fora da terra.",
+    loose: "Pôr uma a uma", inrows: "Pôr em filas", more: "Acrescentar uma planta", fewer: "Retirar uma planta", apart: (n) => `${n} ${n === 1 ? "planta" : "plantas"}, postas uma a uma.`,
+    looseHint: "Arraste cada planta para onde quiser. Podem ficar entre outras plantas.", close_by: "Já há ali uma planta, ou não há terra. A planta voltou ao seu lugar.",
+    some: (n, m) => `${n} ${n === 1 ? "planta" : "plantas"}. Nesta zona cabem ${m}.`, toomany: (n, m) => `Indicou ${n} plantas, nesta zona cabem ${m}.`,
+    wider: "Mais larga", narrower: "Mais estreita", longer: "Mais comprida", shorter: "Mais curta", done: "Pronto",
+    plants: (n, r) => `${n} ${n === 1 ? "planta" : "plantas"} em ${r} ${r === 1 ? "fila" : "filas"}`, spacing: (a, b) => `a ${a} cm, filas a ${b} cm`,
+    good: (l) => `Dá-se bem ao lado de: ${l}.`, bad: (l) => `Melhor longe de: ${l}.`, and: "e", screen: "Ecrã inteiro", close: "Fechar", friends: "Bons vizinhos", enemies: "Manter longe de",
+    planned: (d) => `a partir de ${d}`, grows: "a crescer", ripe: "a colher", bloom: "em flor", over: "terminada", early: "início", half: "meados", late: "fim",
+  },
+  es: {
+    top: "Desde arriba", angle: "En ángulo", view: "Vista", all: "Todo el huerto", move: "Mover bancales", undo: "Deshacer",
+    play: "Ver la temporada", stop: "Parar", today: "Hoy", moment: "Momento del año", drawing: "Dibujo de tu huerto",
+    pick: "Toca un bancal para acercarte.", drag: "Arrastra un bancal a otro sitio.", hint: "Arrastra la parcela para moverla o tira del punto amarillo para cambiar su tamaño.",
+    empty: "Aún no hay nada aquí.", taken: "Ahí ya crece algo. La parcela ha vuelto a su sitio.", noroom: "Ahí no hay sitio.", full: "Esto ya no cabe en el bancal.",
+    shape: "Cambiar la forma", form: "Forma", box: "Rectángulo", round: "Redondo", triangle: "Triángulo", corner: "Esquina cortada", l: "En L", u: "En U", free: "Dibújalo tú", turn: "Cuarto de vuelta",
+    holes: "Añadir un hueco", path: "Camino", hole: "Cuadrado", roundhole: "Círculo", picked: "Hueco elegido", gone: "Quitar", less: "Quitar esquina",
+    corners: "Arrastra un punto amarillo para cambiar la forma. Un punto blanco añade una esquina.", cuts: "Un hueco es un sitio sin tierra, como un camino o un árbol. Arrástralo a su sitio.",
+    pen: "Dibuja el contorno del bancal de una vez, con el dedo o el ratón.", stop_pen: "No dibujar", nopen: "No ha quedado una forma cerrada. Dibuja una sola línea todo alrededor.", noshape: "El bancal no puede quedar así. Se ha recuperado la forma anterior.", beside: "Esta parcela queda entera fuera de la tierra.",
+    loose: "Colocar una a una", inrows: "Poner en líneas", more: "Añadir una planta", fewer: "Quitar una planta", apart: (n) => `${n} ${n === 1 ? "planta colocada" : "plantas colocadas"} una a una.`,
+    looseHint: "Arrastra cada planta al sitio que quieras. Pueden estar entre otras plantas.", close_by: "Ahí ya hay una planta o no hay tierra. La planta ha vuelto a su sitio.",
+    some: (n, m) => `${n} ${n === 1 ? "planta" : "plantas"}. En esta parcela caben ${m}.`, toomany: (n, m) => `Has puesto ${n} plantas y en esta parcela caben ${m}.`,
+    wider: "Más ancha", narrower: "Más estrecha", longer: "Más larga", shorter: "Más corta", done: "Listo",
+    plants: (n, r) => `${n} ${n === 1 ? "planta" : "plantas"} en ${r} ${r === 1 ? "línea" : "líneas"}`, spacing: (a, b) => `a ${a} cm, líneas a ${b} cm`,
+    good: (l) => `Crece bien junto a ${l}.`, bad: (l) => `Mejor no junto a ${l}.`, and: "y",
+    screen: "Pantalla completa", close: "Cerrar", friends: "Buenas vecinas", enemies: "Lejos de",
+    planned: (d) => `desde ${d}`, grows: "creciendo", ripe: "cosecha", bloom: "en flor", over: "terminada",
+    early: "principios de", half: "mediados de", late: "finales de",
+  },
+  gl: {
+    top: "Desde arriba", angle: "En ángulo", view: "Vista", all: "Toda a horta", move: "Mover bancais", undo: "Desfacer",
+    play: "Ver a tempada", stop: "Parar", today: "Hoxe", moment: "Momento do ano", drawing: "Debuxo da túa horta",
+    pick: "Toca un bancal para achegarte.", drag: "Arrastra un bancal a outro sitio.", hint: "Arrastra a parcela para movela ou tira do punto amarelo para cambiar o seu tamaño.",
+    empty: "Aínda non hai nada aquí.", taken: "Aí xa medra algo. A parcela volveu ao seu sitio.", noroom: "Aí non hai sitio.", full: "Isto xa non cabe no bancal.",
+    shape: "Cambiar a forma", form: "Forma", box: "Rectángulo", round: "Redondo", triangle: "Triángulo", corner: "Esquina cortada", l: "En L", u: "En U", free: "Debúxao ti", turn: "Cuarto de volta",
+    holes: "Engadir un oco", path: "Camiño", hole: "Cadrado", roundhole: "Círculo", picked: "Oco escollido", gone: "Quitar", less: "Quitar esquina",
+    corners: "Arrastra un punto amarelo para cambiar a forma. Un punto branco engade unha esquina.", cuts: "Un oco é un sitio sen terra, como un camiño ou unha árbore. Arrástrao ao seu sitio.",
+    pen: "Debuxa o contorno do bancal dunha vez, co dedo ou o rato.", stop_pen: "Non debuxar", nopen: "Non quedou unha forma pechada. Debuxa unha soa liña todo arredor.", noshape: "O bancal non pode quedar así. Recuperouse a forma anterior.", beside: "Esta parcela queda enteira fóra da terra.",
+    loose: "Colocar unha a unha", inrows: "Poñer en liñas", more: "Engadir unha planta", fewer: "Quitar unha planta", apart: (n) => `${n} ${n === 1 ? "planta colocada" : "plantas colocadas"} unha a unha.`,
+    looseHint: "Arrastra cada planta ao sitio que queiras. Poden estar entre outras plantas.", close_by: "Aí xa hai unha planta ou non hai terra. A planta volveu ao seu sitio.",
+    some: (n, m) => `${n} ${n === 1 ? "planta" : "plantas"}. Nesta parcela caben ${m}.`, toomany: (n, m) => `Puxeches ${n} plantas e nesta parcela caben ${m}.`,
+    wider: "Máis ancha", narrower: "Máis estreita", longer: "Máis longa", shorter: "Máis curta", done: "Listo",
+    plants: (n, r) => `${n} ${n === 1 ? "planta" : "plantas"} en ${r} ${r === 1 ? "liña" : "liñas"}`, spacing: (a, b) => `a ${a} cm, liñas a ${b} cm`,
+    good: (l) => `Medra ben a carón de ${l}.`, bad: (l) => `Mellor non a carón de ${l}.`, and: "e",
+    screen: "Pantalla completa", close: "Pechar", friends: "Boas veciñas", enemies: "Lonxe de",
+    planned: (d) => `desde ${d}`, grows: "medrando", ripe: "colleita", bloom: "en flor", over: "rematada",
+    early: "principios de", half: "mediados de", late: "finais de",
   },
 };
 
@@ -903,7 +997,7 @@ export class MoestuinGardenView extends HTMLElement {
   }
 
   _say(day) {
-    const d = new Date(day * DAY), name = new Intl.DateTimeFormat(this._lang, { month: "long", timeZone: "UTC" }).format(d), n = d.getUTCDate(), part = n < 11 ? this._t.early : n < 21 ? this._t.half : this._t.late;
+    const d = new Date(day * DAY), name = inWords(new Intl.DateTimeFormat(localeFor(this._lang), { month: "long", timeZone: "UTC" }).format(d), this._lang), n = d.getUTCDate(), part = n < 11 ? this._t.early : n < 21 ? this._t.half : this._t.late;
     return `${part}${part.endsWith("-") ? "" : " "}${name}`;
   }
 
@@ -1252,7 +1346,7 @@ export class MoestuinGardenView extends HTMLElement {
     $(".seg").setAttribute("aria-label", t.view); this._cv.setAttribute("aria-label", t.drawing); $("#now").disabled = this._day === this._today;
     const say = this._day === this._today ? t.today : this._say(this._day), full = `${say[0].toUpperCase()}${say.slice(1)}${yearOf(this._day) !== yearOf(this._today) ? ` ${yearOf(this._day)}` : ""}`;
     set("output", full); const when = $("#when"); when.max = this._to - this._from; when.value = this._day - this._from; when.setAttribute("aria-label", t.moment); when.setAttribute("aria-valuetext", full);
-    const months = Math.round((this._to + 1 - this._from) / 30.4), ticks = Array.from({ length: months }, (_, i) => new Intl.DateTimeFormat(this._lang, { month: months > 12 || this._W < 480 ? "narrow" : "short", timeZone: "UTC" }).format(new Date(at(yearOf(this._from), monthOf(this._from) + i) * DAY)));
+    const months = Math.round((this._to + 1 - this._from) / 30.4), ticks = Array.from({ length: months }, (_, i) => inWords(new Intl.DateTimeFormat(localeFor(this._lang), { month: months > 12 || this._W < 480 ? "narrow" : "short", timeZone: "UTC" }).format(new Date(at(yearOf(this._from), monthOf(this._from) + i) * DAY)), this._lang));
     if ($("#ticks").textContent !== ticks.join("")) $("#ticks").replaceChildren(...ticks.map((m) => el("span", {}, m)));
     if (!this._drag?.on) this._info(b, q);
     this._kick();

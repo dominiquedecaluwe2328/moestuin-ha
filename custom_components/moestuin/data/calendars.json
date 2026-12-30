@@ -201,6 +201,391 @@
     ]
    }
   },
+  "inland": {
+   "lettuce": {
+    "sow_indoors": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     9,
+     10
+    ],
+    "plant_out": [
+     3,
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    "harvest": [
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "endive": {
+    "sow_indoors": [
+     7,
+     8
+    ],
+    "sow_outdoors": [
+     7,
+     8,
+     9
+    ],
+    "plant_out": [
+     8,
+     9,
+     10
+    ],
+    "harvest": [
+     1,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "spinach": {
+    "sow_indoors": [
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     9,
+     10,
+     11
+    ],
+    "plant_out": [
+     10
+    ],
+    "harvest": [
+     1,
+     2,
+     4,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   "greens": {
+    "sow_indoors": [
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     9,
+     10,
+     11
+    ],
+    "plant_out": [
+     9,
+     10
+    ],
+    "harvest": [
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "beet": {
+    "sow_indoors": [
+     3
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9
+    ],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   "chard": {
+    "sow_indoors": [
+     3
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9
+    ],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "kale": {
+    "sow_indoors": [
+     2,
+     6,
+     7,
+     8
+    ],
+    "sow_outdoors": [
+     3,
+     7,
+     8
+    ],
+    "plant_out": [
+     3,
+     8,
+     9
+    ],
+    "harvest": [
+     1,
+     2,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "carrot": {
+    "sow_indoors": [
+     3
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9
+    ],
+    "plant_out": [
+     4
+    ],
+    "harvest": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   "turnip": {
+    "sow_indoors": [
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     8,
+     9,
+     10
+    ],
+    "plant_out": [
+     10
+    ],
+    "harvest": [
+     1,
+     2,
+     4,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   "radish": {
+    "sow_indoors": [
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    "plant_out": [
+     10
+    ],
+    "harvest": [
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "leek": {
+    "sow_indoors": [
+     2,
+     3
+    ],
+    "sow_outdoors": [
+     3,
+     4
+    ],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     1,
+     2,
+     3,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "onion_seed": {
+    "sow_indoors": [
+     1,
+     2,
+     9
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     8,
+     9
+    ],
+    "plant_out": [
+     3,
+     10,
+     11
+    ],
+    "harvest": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "potato": {
+    "sow_indoors": [
+     2
+    ],
+    "sow_outdoors": [
+     2,
+     3,
+     4
+    ],
+    "plant_out": [
+     2,
+     3,
+     4
+    ],
+    "harvest": [
+     6,
+     7,
+     8
+    ]
+   },
+   "pea": {
+    "sow_indoors": [
+     2
+    ],
+    "sow_outdoors": [
+     1,
+     2,
+     3,
+     10,
+     11
+    ],
+    "plant_out": [
+     3
+    ],
+    "harvest": [
+     4,
+     5,
+     6
+    ]
+   },
+   "broad_bean": {
+    "sow_indoors": [
+     10
+    ],
+    "sow_outdoors": [
+     1,
+     2,
+     3,
+     10,
+     11,
+     12
+    ],
+    "plant_out": [
+     2
+    ],
+    "harvest": [
+     4,
+     5,
+     6
+    ]
+   },
+   "strawberry": {
+    "sow_indoors": [
+     9
+    ],
+    "sow_outdoors": [
+     9
+    ],
+    "plant_out": [
+     3,
+     9,
+     10
+    ],
+    "harvest": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
   "warm": {
    "tomato": {
     "sow_indoors": [
@@ -2868,6 +3253,140 @@
  },
  "extra": {
   "mild": {
+   "broccoli": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "cauliflower": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "cabbage": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "red_cabbage": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "savoy_cabbage": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "romanesco": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "broccolini": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     7
+    ],
+    "plant_out": [
+     8,
+     9
+    ],
+    "harvest": [
+     10,
+     11,
+     12
+    ]
+   },
+   "broad_bean": {
+    "sow_outdoors": [
+     10,
+     11
+    ]
+   }
+  },
+  "inland": {
    "broccoli": {
     "sow_indoors": [
      6,

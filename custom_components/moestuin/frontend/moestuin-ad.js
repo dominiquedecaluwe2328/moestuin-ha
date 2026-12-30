@@ -11,6 +11,11 @@ const TEXTS = {
   en: { label: "Advertisement", plus: "Harvestino Plus has no advertising." },
   fr: { label: "Publicité", plus: "Avec Harvestino Plus, il n'y a pas de publicité." },
   de: { label: "Anzeige", plus: "Mit Harvestino Plus gibt es keine Werbung." },
+  it: { label: "Pubblicità", plus: "Con Harvestino Plus non c'è pubblicità." },
+  pl: { label: "Reklama", plus: "W Harvestino Plus nie ma reklam." },
+  pt: { label: "Publicidade", plus: "O Harvestino Plus não tem publicidade." },
+  es: { label: "Publicidad", plus: "Harvestino Plus no tiene publicidad." },
+  gl: { label: "Publicidade", plus: "Harvestino Plus non ten publicidade." },
 };
 
 const HOUR = 3600_000;

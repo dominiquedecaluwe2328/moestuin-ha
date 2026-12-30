@@ -6,6 +6,11 @@
  * The questions themselves are worked out in checkups.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const TEXTS = {
   nl: {
     title: "Hoe staat je moestuin erbij?",
@@ -54,6 +59,48 @@ const TEXTS = {
     previous: (date) => `Voriges Foto: ${date}`,
     health: "Du weißt nicht, was los ist? Mach ein Foto unter Gesundheit, dann schaut die KI es sich an.",
     done: "Fertig", failed: "Speichern hat nicht geklappt. Bitte versuche es noch einmal.", photo_failed: "Das Foto konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
+  },
+  it: {
+    title: "Come sta il tuo orto?", weather: "Maltempo", tap: "Tocca le piante danneggiate.", all_good: "Tutto a posto", save: (n) => `Salva danni a ${n} ${n === 1 ? "pianta" : "piante"}`,
+    later: "Più tardi", more: (n) => (n === 1 ? "un'altra domanda" : `altre ${n} domande`), saved: "Salvato", great: "Che bello! È nel tuo diario.", safe: "Bene, nessun danno.",
+    photo: "Aggiungi foto", photo_of: (name) => `Foto di ${name}`, uploading: "Carico la foto…", photo_saved: "Foto aggiunta", photo_hint: "Aggiungi una foto: più avanti vedrai quanto è cresciuta la pianta.", previous: (date) => `Foto precedente: ${date}`,
+    health: "Non sai che cosa non va? Fai una foto in Salute e l'IA la guarderà.", done: "Fatto", failed: "Salvataggio non riuscito. Riprova.", photo_failed: "Non è stato possibile salvare la foto. Riprova.",
+  },
+  pl: {
+    title: "Jak się ma Twój ogród?", weather: "Niepogoda", tap: "Dotknij uszkodzonych roślin.", all_good: "Wszystko w porządku", save: (n) => `Zapisz szkody: ${n} ${plural(n, "roślina", "rośliny", "roślin")}`,
+    later: "Później", more: (n) => `jeszcze ${n} ${plural(n, "pytanie", "pytania", "pytań")}`, saved: "Zapisano", great: "Świetnie! Zapisano w dzienniku ogrodu.", safe: "Dobrze, bez szkód.",
+    photo: "Dodaj zdjęcie", photo_of: (name) => `Zdjęcie: ${name}`, uploading: "Przesyłam zdjęcie…", photo_saved: "Dodano zdjęcie", photo_hint: "Dodaj zdjęcie, a później zobaczysz, jak roślina urosła.", previous: (date) => `Poprzednie zdjęcie: ${date}`,
+    health: "Nie wiesz, co jej dolega? Zrób zdjęcie w części Zdrowie, a SI je obejrzy.", done: "Gotowe", failed: "Nie udało się zapisać. Spróbuj ponownie.", photo_failed: "Nie udało się zapisać zdjęcia. Spróbuj ponownie.",
+  },
+  pt: {
+    title: "Como está a sua horta?", weather: "Mau tempo", tap: "Toque nas plantas danificadas.", all_good: "Está tudo bem", save: (n) => `Guardar danos em ${n} ${n === 1 ? "planta" : "plantas"}`,
+    later: "Mais tarde", more: (n) => `mais ${n} ${n === 1 ? "pergunta" : "perguntas"}`, saved: "Guardado", great: "Que bom! Está no seu diário.", safe: "Ainda bem, sem danos.",
+    photo: "Juntar foto", photo_of: (name) => `Foto de ${name}`, uploading: "A enviar a foto…", photo_saved: "Foto adicionada", photo_hint: "Junte uma foto, para mais tarde ver como a planta cresceu.", previous: (date) => `Foto anterior: ${date}`,
+    health: "Não sabe o que se passa? Tire uma foto em Saúde e a IA dá uma vista de olhos.", done: "Pronto", failed: "Não foi possível guardar. Tente de novo.", photo_failed: "Não foi possível guardar a foto. Tente de novo.",
+  },
+  es: {
+    title: "¿Cómo va tu huerto?",
+    weather: "Mal tiempo", tap: "Toca las plantas dañadas.",
+    all_good: "Todo parece estar bien", save: (n) => `Guardar daños en ${n} ${n === 1 ? "planta" : "plantas"}`,
+    later: "Más tarde", more: (n) => `${n} ${n === 1 ? "pregunta más" : "preguntas más"}`,
+    saved: "Guardado", great: "¡Estupendo! Queda en tu diario de cultivo.", safe: "Bien, sin daños.",
+    photo: "Añadir foto", photo_of: (name) => `Foto de ${name}`, uploading: "Subiendo la foto…", photo_saved: "Foto añadida",
+    photo_hint: "Añade una foto para ver más adelante cómo ha crecido tu planta.",
+    previous: (date) => `Foto anterior: ${date}`,
+    health: "¿No sabes qué le pasa? Haz una foto en Salud y la IA la mirará.",
+    done: "Hecho", failed: "No se ha podido guardar. Inténtalo de nuevo.", photo_failed: "No se ha podido guardar la foto. Inténtalo de nuevo.",
+  },
+  gl: {
+    title: "Como vai a túa horta?",
+    weather: "Mal tempo", tap: "Toca as plantas danadas.",
+    all_good: "Todo parece estar ben", save: (n) => `Gardar danos en ${n} ${n === 1 ? "planta" : "plantas"}`,
+    later: "Máis tarde", more: (n) => `${n} ${n === 1 ? "pregunta máis" : "preguntas máis"}`,
+    saved: "Gardado", great: "Estupendo! Queda no teu diario de cultivo.", safe: "Ben, sen danos.",
+    photo: "Engadir foto", photo_of: (name) => `Foto de ${name}`, uploading: "Subindo a foto…", photo_saved: "Foto engadida",
+    photo_hint: "Engade unha foto para ver máis adiante como medrou a túa planta.",
+    previous: (date) => `Foto anterior: ${date}`,
+    health: "Non sabes que lle pasa? Fai unha foto en Saúde e a IA mirará que ten.",
+    done: "Feito", failed: "Non se puido gardar. Téntao de novo.", photo_failed: "Non se puido gardar a foto. Téntao de novo.",
   },
 };
 
@@ -136,7 +183,7 @@ class MoestuinCheckups extends HTMLElement {
   _question(t, item, index) {
     const photo = item.last_photo && this._url(item.last_photo.photo);
     const locale = this._lang === "en" ? "en-GB" : this._lang;
-    const date = item.last_photo && new Date(`${item.last_photo.date}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" });
+    const date = item.last_photo && inWords(new Date(`${item.last_photo.date}T12:00:00`).toLocaleDateString(localeFor(locale), { day: "numeric", month: "long" }), locale);
     return `<section class="card">
       <div class="ask">${this._context.icon(item)}<b>${esc(item.text)}</b>
         <button class="quiet" data-answer="later" data-index="${index}" ${this._off} aria-label="${esc(`${t.later}: ${item.text}`)}">${esc(t.later)}</button></div>

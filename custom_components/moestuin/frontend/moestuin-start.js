@@ -41,7 +41,42 @@ const TEXTS = {
     failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.", year: "das ganze Jahr", range: (a, b) => `${a} bis ${b}`,
     where: "Wo und wie viele?", bed: "Beet", no_bed: "Noch kein Beet", count: "Anzahl Pflanzen", more: "Noch ein Beet", drop: (b) => `${b} entfernen`,
   },
+  it: {
+    title: "Quando la semini o la pianti?", today: "Oggi", date: "In una data", none: "Non lo so ancora", day: "Data", actions: { sow_indoors: "Seminare al chiuso", sow_outdoors: "Seminare all'aperto", plant_out: "Trapiantare fuori", set_out: "Piantare bulbi o tuberi" }, how: "Come", when: "Quando",
+    unknown: "Nessun problema. Ti chiederemo come sta solo quando avrai scelto una data. Puoi farlo più tardi, dalla pianta stessa.", fits: (m) => `Qui il periodo giusto è ${m}.`, late: (m) => `Questa data è fuori stagione. Il periodo giusto qui: ${m}.`, harvest: (d) => `Raccolto dal ${d} circa.`,
+    add: "Aggiungi", save: "Salva", cancel: "Annulla", busy: "Un attimo…", failed: "Non ha funzionato. Riprova.", year: "tutto l'anno", range: (a, b) => `${a}-${b}`, where: "Dove e quante?", bed: "Aiuola", no_bed: "Ancora senza aiuola", count: "Numero di piante", more: "Un'altra aiuola", drop: (b) => `Togli ${b}`,
+  },
+  pl: {
+    title: "Kiedy to wysiejesz lub posadzisz?", today: "Dzisiaj", date: "W wybranym dniu", none: "Jeszcze nie wiem", day: "Data", actions: { sow_indoors: "Siew w domu", sow_outdoors: "Siew do gruntu", plant_out: "Wysadzanie", set_out: "Sadzenie cebul lub bulw" }, how: "Jak", when: "Kiedy",
+    unknown: "Nic nie szkodzi. O to, jak rośnie, zapytamy dopiero po wybraniu daty. Możesz to zrobić później, przy samej roślinie.", fits: (m) => `Właściwa pora tutaj: ${m}.`, late: (m) => `Ta data jest poza sezonem. Właściwa pora tutaj: ${m}.`, harvest: (d) => `Zbiory od około ${d}.`,
+    add: "Dodaj", save: "Zapisz", cancel: "Anuluj", busy: "Chwileczkę…", failed: "Nie udało się. Spróbuj ponownie.", year: "cały rok", range: (a, b) => `${a}-${b}`, where: "Gdzie i ile?", bed: "Grządka", no_bed: "Jeszcze bez grządki", count: "Liczba roślin", more: "Kolejna grządka", drop: (b) => `Usuń: ${b}`,
+  },
+  pt: {
+    title: "Quando a semeia ou planta?", today: "Hoje", date: "Numa data", none: "Ainda não sei", day: "Data", actions: { sow_indoors: "Semear dentro de casa", sow_outdoors: "Semear lá fora", plant_out: "Plantar lá fora", set_out: "Plantar bolbos ou tubérculos" }, how: "Como", when: "Quando",
+    unknown: "Não faz mal. Só perguntamos como está depois de escolher uma data. Pode fazê-lo mais tarde, na própria planta.", fits: (m) => `Aqui a época certa é ${m}.`, late: (m) => `Esta data está fora de época. A época certa aqui: ${m}.`, harvest: (d) => `Colheita a partir de cerca de ${d}.`,
+    add: "Adicionar", save: "Guardar", cancel: "Cancelar", busy: "Um momento…", failed: "Não resultou. Tente de novo.", year: "todo o ano", range: (a, b) => `${a} a ${b}`, where: "Onde e quantas?", bed: "Canteiro", no_bed: "Ainda sem canteiro", count: "Número de plantas", more: "Outro canteiro", drop: (b) => `Retirar ${b}`,
+  },
+  es: {
+    title: "¿Cuándo siembras o plantas esto?", today: "Hoy", date: "En una fecha", none: "Aún no lo sé", day: "Fecha",
+    actions: { sow_indoors: "Sembrar en semillero", sow_outdoors: "Sembrar fuera", plant_out: "Trasplantar", set_out: "Plantar bulbos o tubérculos" },
+    how: "Cómo", when: "Cuándo", unknown: "No pasa nada. Solo preguntaremos cómo va cuando elijas una fecha. Puedes hacerlo más tarde, en la propia planta.",
+    fits: (m) => `Aquí la época para esto es: ${m}.`, late: (m) => `Esta fecha está fuera de temporada. La época buena aquí: ${m}.`,
+    harvest: (d) => `Cosecha a partir del ${d}, más o menos.`, add: "Añadir", save: "Guardar", cancel: "Cancelar", busy: "Un momento…",
+    failed: "No ha funcionado. Inténtalo de nuevo.", year: "todo el año", range: (a, b) => `de ${a} a ${b}`,
+    where: "¿Dónde y cuántas?", bed: "Bancal", no_bed: "Aún sin bancal", count: "Número de plantas", more: "Otro bancal", drop: (b) => `Quitar ${b}`,
+  },
+  gl: {
+    title: "Cando sementas ou plantas isto?", today: "Hoxe", date: "Nunha data", none: "Aínda non o sei", day: "Data",
+    actions: { sow_indoors: "Sementar en sementeiro", sow_outdoors: "Sementar fóra", plant_out: "Transplantar", set_out: "Plantar bulbos ou tubérculos" },
+    how: "Como", when: "Cando", unknown: "Non pasa nada. Só preguntaremos como vai cando escollas unha data. Podes facelo máis tarde, na propia planta.",
+    fits: (m) => `Aquí a época para isto é: ${m}.`, late: (m) => `Esta data está fóra de tempada. A época boa aquí: ${m}.`,
+    harvest: (d) => `Colleita a partir do ${d}, máis ou menos.`, add: "Engadir", save: "Gardar", cancel: "Cancelar", busy: "Un momento…",
+    failed: "Non funcionou. Téntao de novo.", year: "todo o ano", range: (a, b) => `de ${a} a ${b}`,
+    where: "Onde e cantas?", bed: "Bancal", no_bed: "Aínda sen bancal", count: "Número de plantas", more: "Outro bancal", drop: (b) => `Quitar ${b}`,
+  },
 };
+
+import { inWords, localeFor } from "./moestuin-garden-words.js";
 
 const esc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -130,7 +165,7 @@ class MoestuinStart extends HTMLElement {
   _months(months) {
     const t = TEXTS[this._lang];
     if (months.length === 12) return t.year;
-    const name = (m) => new Date(2027, m - 1, 1).toLocaleDateString(this._locale, { month: "long" });
+    const name = (m) => inWords(new Date(2027, m - 1, 1).toLocaleDateString(localeFor(this._locale), { month: "long" }), this._locale);
     const has = (m) => months.includes(((m + 11) % 12) + 1);
     const runs = months.filter((m) => !has(m - 1)).sort((a, b) => a - b).flatMap((first) => {
       let last = first;
@@ -138,7 +173,7 @@ class MoestuinStart extends HTMLElement {
       if (last === first + 1) return [name(first), name((first % 12) + 1)];
       return last === first ? name(first) : t.range(name(first), name(((last - 1) % 12) + 1));
     });
-    return new Intl.ListFormat(this._locale, { type: "conjunction" }).format(runs);
+    return inWords(new Intl.ListFormat(localeFor(this._locale), { type: "conjunction" }).format(runs), this._locale);
   }
 
   _segments(label, key, options, value) {
@@ -164,7 +199,7 @@ class MoestuinStart extends HTMLElement {
     const t = TEXTS[this._lang];
     const info = this._info;
     const months = info.options.find((o) => o.action === info.action)?.months || [];
-    const harvest = info.harvest_from && new Date(`${info.harvest_from}T12:00:00`).toLocaleDateString(this._locale, { day: "numeric", month: "long", year: "numeric" });
+    const harvest = info.harvest_from && inWords(new Date(`${info.harvest_from}T12:00:00`).toLocaleDateString(localeFor(this._locale), { day: "numeric", month: "long", year: "numeric" }), this._locale);
     const details = this._mode === "none" ? `<p class="muted">${esc(t.unknown)}</p>` : `
       ${info.options.length > 1 ? this._segments(t.how, "action", info.options.map((o) => [o.action, t.actions[o.action]]), info.action) : ""}
       ${this._mode === "date" ? `<label>${esc(t.day)}<input type="date" id="date" required value="${esc(info.date)}" ${this._busy ? "disabled" : ""}></label>` : ""}

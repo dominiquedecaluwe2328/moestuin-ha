@@ -13,6 +13,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from .const import ACTION_HARVEST, ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
+from .barometer import trend_of
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
 from .entity import MoestuinEntity
@@ -290,6 +291,9 @@ class WeatherTodaySensor(MoestuinEntity, CoordinatorEntity[WeatherCoordinator], 
             "low": today.low if today else None,
             "precipitation": today.precipitation if today else None,
             "forecast": [day.as_dict() for day in weather.days[1:]],
+            "pressure": weather.pressure,
+            "pressure_change": weather.pressure_change,
+            "pressure_trend": trend_of(weather.pressure_change),
             "weather_entity": self.coordinator.weather_entity,
             "best_days": best_days(
                 weather, self.data.garden, dt_util.now().date(), self.hass, sow_season(self.data.crops.zone)

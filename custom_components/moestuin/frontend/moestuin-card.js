@@ -3,22 +3,34 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
-const CARD_VERSION = "0.82.0";
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+const CARD_VERSION = "0.88.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 // The same variety in more than one bed.
 const TOGETHER = {
   nl: { plants: (n) => `${n} ${n === 1 ? "plant" : "planten"}`, total: (n) => `Samen ${n} planten`, no_bed: "Nog geen bed", count: "Aantal planten", drop: (b) => `Weghalen uit je tuin: ${b}`, where: "Waar?", all: "In alle bedden", hint: "De oogst wordt over de bedden verdeeld naar het aantal planten." },
   en: { plants: (n) => `${n} ${n === 1 ? "plant" : "plants"}`, total: (n) => `${n} plants in total`, no_bed: "No bed yet", count: "Number of plants", drop: (b) => `Remove from your garden: ${b}`, where: "Where?", all: "In all beds", hint: "The harvest is shared out over the beds by number of plants." },
   fr: { plants: (n) => `${n} ${n === 1 ? "plante" : "plantes"}`, total: (n) => `${n} plantes au total`, no_bed: "Pas encore de planche", count: "Nombre de plantes", drop: (b) => `Enlever de votre potager : ${b}`, where: "Où ?", all: "Dans toutes les planches", hint: "La récolte est répartie entre les planches selon le nombre de plantes." },
   de: { plants: (n) => `${n} ${n === 1 ? "Pflanze" : "Pflanzen"}`, total: (n) => `Zusammen ${n} Pflanzen`, no_bed: "Noch kein Beet", count: "Anzahl Pflanzen", drop: (b) => `Aus deinem Garten entfernen: ${b}`, where: "Wo?", all: "In allen Beeten", hint: "Die Ernte wird nach Pflanzenzahl auf die Beete verteilt." },
+  it: { plants: (n) => `${n} ${n === 1 ? "pianta" : "piante"}`, total: (n) => `${n} piante in tutto`, no_bed: "Ancora senza aiuola", count: "Numero di piante", drop: (b) => `Togli dal tuo orto: ${b}`, where: "Dove?", all: "In tutte le aiuole", hint: "Il raccolto viene diviso tra le aiuole in base al numero di piante." },
+  pl: { plants: (n) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}`, total: (n) => `Razem ${n} ${plural(n, "roślina", "rośliny", "roślin")}`, no_bed: "Jeszcze bez grządki", count: "Liczba roślin", drop: (b) => `Usuń z ogrodu: ${b}`, where: "Gdzie?", all: "Na wszystkich grządkach", hint: "Zbiór zostanie podzielony między grządki według liczby roślin." },
+  pt: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas no total`, no_bed: "Ainda sem canteiro", count: "Número de plantas", drop: (b) => `Retirar da sua horta: ${b}`, where: "Onde?", all: "Em todos os canteiros", hint: "A colheita é repartida pelos canteiros conforme o número de plantas." },
+  es: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas en total`, no_bed: "Aún sin bancal", count: "Número de plantas", drop: (b) => `Quitar de tu huerto: ${b}`, where: "¿Dónde?", all: "En todos los bancales", hint: "La cosecha se reparte entre los bancales según el número de plantas." },
+  gl: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas en total`, no_bed: "Aínda sen bancal", count: "Número de plantas", drop: (b) => `Quitar da túa horta: ${b}`, where: "Onde?", all: "En todos os bancais", hint: "A colleita repártese entre os bancais segundo o número de plantas." },
 };
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
 const I18N = {
   nl: {
     title: "Harvestino",
-    tabs: { today: "Vandaag", activities: "Activiteiten", notebook: "Notitieboek", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Tuinplanner", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", support: "Ondersteunende planten", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen", preferences: "Voorkeuren" },
+    tabs: { today: "Vandaag", activities: "Activiteiten", notebook: "Notitieboek", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Tuinplanner", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", support: "Ondersteunende planten", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen", faq: "Veelgestelde vragen", preferences: "Voorkeuren" },
+    pressure: "Luchtdruk",
+    trends: { steady: "stabiel", rising: "stijgt", rising_fast: "stijgt snel", falling: "daalt", falling_fast: "daalt snel" },
     weather_link: "Bekijk het weer van eerder",
     log: { sow_indoors: "Binnen gezaaid", sow_outdoors: "Buiten gezaaid", plant_out: "Uitgeplant", set_out: "Gepoot", fertilize: "Bemest", water: "Water gegeven", problem: "Probleem gezien", photo: "Foto toegevoegd", checkup: "Tussenstand", prick_out: "Verspeend", thin: "Uitgedund", cuttings: "Gestekt", care: "Verzorgd", harvest: "Geoogst" },
     add_photo: "Foto", write_note: "Notitie",
@@ -175,8 +187,8 @@ const I18N = {
     not_setup: "Harvestino is niet gevonden. Installeer en stel de Harvestino-integratie in.",
     no_weather: "Geen weergegevens. Kies een weerbron in de instellingen van Harvestino.",
     climate: {
-      temperate: "Gematigd zeeklimaat", continental: "Landklimaat", cool: "Koel klimaat", nordic: "Korte zomer", mild: "Mild klimaat", warm: "Bijna geen vorst", tropical: "Zonder vorst, tropisch",
-      cool_south: "Zuidelijk halfrond, koel hoogland", temperate_south: "Zuidelijk halfrond, gematigd met vorst", mild_south: "Zuidelijk halfrond, mild, lichte vorst", warm_south: "Zuidelijk halfrond, bijna geen vorst", subtropical_south: "Zuidelijk halfrond, subtropisch", tropical_south: "Zuidelijk halfrond, tropisch",
+      temperate: "Gematigd zeeklimaat", oceanic: "Zachte zeekust", continental: "Landklimaat", plains: "Lange, hete zomer", cool: "Koel klimaat", nordic: "Korte zomer", mild: "Mild klimaat", inland: "Droog binnenland", warm: "Bijna geen vorst", tropical: "Zonder vorst, tropisch",
+      cool_south: "Zuidelijk halfrond, koel hoogland", temperate_south: "Zuidelijk halfrond, gematigd met vorst", mild_south: "Zuidelijk halfrond, mild, lichte vorst", inland_south: "Zuidelijk halfrond, droog binnenland", warm_south: "Zuidelijk halfrond, bijna geen vorst", subtropical_south: "Zuidelijk halfrond, subtropisch", tropical_south: "Zuidelijk halfrond, tropisch",
       auto: "op basis van je locatie", chosen: "zelf gekozen",
     },
     all_crops: "Alle gewassen. Voeg planten toe aan je moestuin om alleen die te zien.",
@@ -189,7 +201,9 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", activities: "Activities", notebook: "Notebook", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden planner", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", support: "Supporting plants", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens", preferences: "Preferences" },
+    tabs: { today: "Today", activities: "Activities", notebook: "Notebook", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden planner", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", support: "Supporting plants", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens", faq: "FAQ", preferences: "Preferences" },
+    pressure: "Air pressure",
+    trends: { steady: "steady", rising: "rising", rising_fast: "rising fast", falling: "falling", falling_fast: "falling fast" },
     weather_link: "See the weather of the past",
     log: { sow_indoors: "Sown indoors", sow_outdoors: "Sown outdoors", plant_out: "Planted out", set_out: "Set out", fertilize: "Fed", water: "Watered", problem: "Problem spotted", photo: "Photo added", checkup: "Check-up", prick_out: "Pricked out", thin: "Thinned", cuttings: "Cuttings taken", care: "Cared for", harvest: "Harvested" },
     add_photo: "Photo", write_note: "Note",
@@ -346,8 +360,8 @@ const I18N = {
     not_setup: "Harvestino was not found. Install and set up the Harvestino integration.",
     no_weather: "No weather data. Choose a weather source in the Harvestino settings.",
     climate: {
-      temperate: "Temperate, maritime", continental: "Continental", cool: "Cool", nordic: "Short summer", mild: "Mild", warm: "Almost no frost", tropical: "No frost, tropical",
-      cool_south: "Southern hemisphere, cool high country", temperate_south: "Southern hemisphere, temperate with frost", mild_south: "Southern hemisphere, mild, light frost", warm_south: "Southern hemisphere, almost no frost", subtropical_south: "Southern hemisphere, subtropical", tropical_south: "Southern hemisphere, tropical",
+      temperate: "Temperate, maritime", oceanic: "Mild sea coast", continental: "Continental", plains: "Long, hot summer", cool: "Cool", nordic: "Short summer", mild: "Mild", inland: "Dry inland", warm: "Almost no frost", tropical: "No frost, tropical",
+      cool_south: "Southern hemisphere, cool high country", temperate_south: "Southern hemisphere, temperate with frost", mild_south: "Southern hemisphere, mild, light frost", inland_south: "Southern hemisphere, dry inland", warm_south: "Southern hemisphere, almost no frost", subtropical_south: "Southern hemisphere, subtropical", tropical_south: "Southern hemisphere, tropical",
       auto: "from your location", chosen: "your choice",
     },
     all_crops: "All crops. Add plants to your garden to see only those.",
@@ -360,7 +374,9 @@ const I18N = {
   },
   fr: {
     title: "Potager",
-    tabs: { today: "Aujourd'hui", activities: "Activités", notebook: "Carnet", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Planificateur", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", support: "Plantes compagnes", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles", preferences: "Préférences" },
+    tabs: { today: "Aujourd'hui", activities: "Activités", notebook: "Carnet", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Planificateur", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", support: "Plantes compagnes", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles", faq: "Questions fréquentes", preferences: "Préférences" },
+    pressure: "Pression atmosphérique",
+    trends: { steady: "stable", rising: "en hausse", rising_fast: "en forte hausse", falling: "en baisse", falling_fast: "en forte baisse" },
     weather_link: "Voir la météo passée",
     log: { sow_indoors: "Semé à l'intérieur", sow_outdoors: "Semé dehors", plant_out: "Repiqué dehors", set_out: "Planté", fertilize: "Fertilisé", water: "Arrosé", problem: "Problème repéré", photo: "Photo ajoutée", checkup: "Suivi", prick_out: "Repiqué en godets", thin: "Éclairci", cuttings: "Bouturé", care: "Entretenu", harvest: "Récolté" },
     add_photo: "Photo", write_note: "Note",
@@ -517,8 +533,8 @@ const I18N = {
     not_setup: "Harvestino est introuvable. Installez et configurez l'intégration Harvestino.",
     no_weather: "Pas de données météo. Choisissez une source météo dans les réglages de Harvestino.",
     climate: {
-      temperate: "Tempéré océanique", continental: "Continental", cool: "Frais", nordic: "Été court", mild: "Doux", warm: "Presque sans gel", tropical: "Sans gel, tropical",
-      cool_south: "Hémisphère sud, hauteurs fraîches", temperate_south: "Hémisphère sud, tempéré avec gel", mild_south: "Hémisphère sud, doux, gelées légères", warm_south: "Hémisphère sud, presque sans gel", subtropical_south: "Hémisphère sud, subtropical", tropical_south: "Hémisphère sud, tropical",
+      temperate: "Tempéré océanique", oceanic: "Côte océanique douce", continental: "Continental", plains: "Été long et chaud", cool: "Frais", nordic: "Été court", mild: "Doux", inland: "Intérieur sec", warm: "Presque sans gel", tropical: "Sans gel, tropical",
+      cool_south: "Hémisphère sud, hauteurs fraîches", temperate_south: "Hémisphère sud, tempéré avec gel", mild_south: "Hémisphère sud, doux, gelées légères", inland_south: "Hémisphère sud, intérieur sec", warm_south: "Hémisphère sud, presque sans gel", subtropical_south: "Hémisphère sud, subtropical", tropical_south: "Hémisphère sud, tropical",
       auto: "d'après votre emplacement", chosen: "votre choix",
     },
     all_crops: "Toutes les cultures. Ajoutez des plantes à votre potager pour ne voir que celles-ci.",
@@ -531,7 +547,9 @@ const I18N = {
   },
   de: {
     title: "Gemüsegarten",
-    tabs: { today: "Heute", activities: "Aktivitäten", notebook: "Notizbuch", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplaner", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", support: "Helferpflanzen", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten", preferences: "Einstellungen" },
+    tabs: { today: "Heute", activities: "Aktivitäten", notebook: "Notizbuch", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplaner", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", support: "Helferpflanzen", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten", faq: "Häufige Fragen", preferences: "Einstellungen" },
+    pressure: "Luftdruck",
+    trends: { steady: "stabil", rising: "steigt", rising_fast: "steigt schnell", falling: "fällt", falling_fast: "fällt schnell" },
     weather_link: "Wetter der Vergangenheit ansehen",
     log: { sow_indoors: "Drinnen ausgesät", sow_outdoors: "Draußen ausgesät", plant_out: "Ausgepflanzt", set_out: "Gesteckt", fertilize: "Gedüngt", water: "Gegossen", problem: "Problem entdeckt", photo: "Foto hinzugefügt", checkup: "Zwischenstand", prick_out: "Pikiert", thin: "Ausgedünnt", cuttings: "Stecklinge geschnitten", care: "Gepflegt", harvest: "Geerntet" },
     add_photo: "Foto", write_note: "Notiz",
@@ -688,8 +706,8 @@ const I18N = {
     not_setup: "Harvestino wurde nicht gefunden. Installiere die Integration Harvestino und richte sie ein.",
     no_weather: "Keine Wetterdaten. Wähle in den Harvestino-Einstellungen eine Wetterquelle.",
     climate: {
-      temperate: "Gemäßigtes Seeklima", continental: "Kontinental", cool: "Kühl", nordic: "Kurzer Sommer", mild: "Mild", warm: "Fast kein Frost", tropical: "Ohne Frost, tropisch",
-      cool_south: "Südhalbkugel, kühles Hochland", temperate_south: "Südhalbkugel, gemäßigt mit Frost", mild_south: "Südhalbkugel, mild, leichter Frost", warm_south: "Südhalbkugel, fast kein Frost", subtropical_south: "Südhalbkugel, subtropisch", tropical_south: "Südhalbkugel, tropisch",
+      temperate: "Gemäßigtes Seeklima", oceanic: "Milde Meeresküste", continental: "Kontinental", plains: "Langer, heißer Sommer", cool: "Kühl", nordic: "Kurzer Sommer", mild: "Mild", inland: "Trockenes Binnenland", warm: "Fast kein Frost", tropical: "Ohne Frost, tropisch",
+      cool_south: "Südhalbkugel, kühles Hochland", temperate_south: "Südhalbkugel, gemäßigt mit Frost", mild_south: "Südhalbkugel, mild, leichter Frost", inland_south: "Südhalbkugel, trockenes Binnenland", warm_south: "Südhalbkugel, fast kein Frost", subtropical_south: "Südhalbkugel, subtropisch", tropical_south: "Südhalbkugel, tropisch",
       auto: "nach deinem Standort", chosen: "selbst gewählt",
     },
     all_crops: "Alle Kulturen. Füge Pflanzen zu deinem Garten hinzu, um nur diese zu sehen.",
@@ -699,6 +717,496 @@ const I18N = {
     days: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
     today: "Heute",
     buy: "Saatgut kaufen",
+  },
+  it: {
+    title: "Orto",
+    pressure: "Pressione atmosferica",
+    trends: { steady: "stabile", rising: "in aumento", rising_fast: "in rapido aumento", falling: "in calo", falling_fast: "in rapido calo" },
+    tabs: { today: "Oggi", activities: "Lavori", notebook: "Quaderno", month: "Questo mese", garden: "Il mio orto", agenda: "Diario", plan: "Pianificatore", yearplan: "Piano annuale", seeds: "Semi", health: "Salute", calendar: "Calendario", guide: "Enciclopedia", support: "Piante alleate", microgreens: "Microgreens", weather: "Storico del meteo", examples: "Orti di esempio", faq: "Domande frequenti", preferences: "Preferenze" },
+    weather_link: "Guarda il meteo del passato",
+    log: { sow_indoors: "Seminato al chiuso", sow_outdoors: "Seminato all'aperto", plant_out: "Trapiantato fuori", set_out: "Piantato", fertilize: "Concimato", water: "Annaffiato", problem: "Problema visto", photo: "Foto aggiunta", checkup: "Controllo", prick_out: "Ripicchettato", thin: "Diradato", cuttings: "Fatte talee", care: "Curato", harvest: "Raccolto" },
+    add_photo: "Foto", write_note: "Nota", add_photo_title: "Aggiungi una tua foto", photos: (n) => `${n} foto`, photo_busy: "Carico la foto…",
+    log_do: { sow_indoors: "Seminato al chiuso", sow_outdoors: "Seminato all'aperto", plant_out: "Trapiantato fuori", set_out: "Piantato", fertilize: "Concimato", water: "Annaffiato", problem: "Problema visto", harvest: "Raccolto" },
+    log_title: "Che cosa hai fatto?", log_plant: "Quale pianta? Per es. Pomodoro", log_saved: (a, p) => `Salvato: ${p}, ${a.toLowerCase()}. Ottimo lavoro!`, log_need_plant: "Prima scegli una pianta.",
+    year_title: (y) => `Panoramica del ${y}`, year_empty: "Quest'anno non c'è ancora niente. Annota qui sopra che cosa semini o pianti e lo vedrai tutto insieme.",
+    planned: "Concimazione prevista", feed_title: "Calendario di concimazione", feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "ogni settimana" : `ogni ${d / 7} settimane`) : `ogni ${d} giorni`),
+    feed_due: (n) => (n < 0 ? `${-n} ${n === -1 ? "giorno" : "giorni"} di ritardo` : n === 0 ? "oggi" : n === 1 ? "domani" : `tra ${n} giorni`), feed_now: "Concimato", feed_wait: "dopo il trapianto",
+    feed_none: "Ancora nessuna pianta da concimare. Si comincia quando una pianta è in terra all'aperto.", diary_title: "Diario", diary_empty: "Il tuo diario è ancora vuoto.",
+    friends: "Buoni vicini", enemies: "Da tenere lontani", clash: (names) => `Attenzione: nel tuo orto c'è già ${names}. Non metterli uno accanto all'altro.`, good_match: (names) => `Bene: ${names} nel tuo orto ci sta volentieri accanto.`, bad_neighbour: "Cattivo vicino", germ: "germina da",
+    plan_actions: { sow_indoors: "Seminare al chiuso", sow_outdoors: "Seminare all'aperto", plant_out: "Trapiantare fuori", set_out: "Piantare bulbi o tuberi" }, harvest_from: (d) => `Raccolto dal ${d} circa`,
+    no_date: "Ancora senza data di semina o trapianto", pick_date: "Scegli una data", change_date: "Cambia data", week: "settimana", water_amount_title: "Indicazione: litri d'acqua per m² a settimana, meno se piove", spacing_title: "Distanza sulla fila × tra le file",
+    tips_title: "Come si coltiva", tip_labels: { about: "Su questa varietà", thinning: "Semina e diradamento", water: "Annaffiatura", fertilizer: "Concimazione", care: "Da tenere d'occhio", bolting: "Fioritura e montata a seme", after: "Dopo il raccolto", expert: "Consiglio in più", taste: "Sapore", cooking: "In cucina", dishes: "Piatti", flower: "Mangiare i fiori", caution: "Attenzione" }, kitchen_title: "In cucina",
+    plan_new_bed: "Nuova aiuola", plan_size: "Orto", plan_save: "Salva", plan_empty: "Disegna il tuo orto: crea la prima aiuola e trascinala al posto giusto.",
+    bed_name: "Nome", bed_width: "Larghezza (cm)", bed_length: "Lunghezza (cm)", bed_delete: "Elimina aiuola", bed_plants: "In questa aiuola", bed_none: "Qui non c'è ancora niente. Aggiungi una pianta qui sotto.",
+    bed_add: "Metti una pianta in questa aiuola", bed_add_placeholder: "Per es. Carota", bed_put: "Metti", no_bed: "Ancora senza aiuola",
+    rotation: (names) => `Rotazione: qui di recente è cresciuto ${names}. Per 3 anni è meglio mettere questa famiglia altrove.`, rotation_short: (y) => `Rotazione: stessa famiglia qui nel ${y}`,
+    bed_friend: (names) => `Buon vicino in questa aiuola: ${names}.`, bed_enemy: (names) => `Cattivo vicino in questa aiuola: ${names}.`, take_out: "Togli dall'aiuola", meters: "m",
+    next_title: "Che cosa ci metto dopo?", next_hint: "Adatte ora a questa aiuola: non della famiglia della coltura precedente e senza cattivi vicini.", between_title: "Negli spazi", between_hint: "Colture veloci che stanno tra le piante di questa aiuola.",
+    amount: "Quanto? (per il raccolto)", units: { kg: "kg", g: "grammi", pieces: "pezzi", bunches: "mazzi" }, photo: "Foto", photo_added: "Foto aggiunta",
+    harvest_title: (y) => `Raccolto ${y}`, harvest_total: (kg) => `${kg} kg raccolti in tutto. Buon appetito!`,
+    review_title: (y) => `Uno sguardo al ${y}`, review_hint: "Come sono andate le tue piante? Dai le stelle e scegli se le vuoi ancora l'anno prossimo.", review_empty: "Quest'anno ancora nessuna pianta. Dopo la stagione potrai valutarle qui.", review_note: "Che cosa è andato bene o male?",
+    verdicts: { repeat: "Di nuovo", maybe: "Forse", avoid: "Mai più" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Di nuovo l'anno prossimo", never_again: "Meglio di no", your_review: (v, y) => `Il tuo giudizio (${y}): ${v}`,
+    best_title: "Il giorno migliore per…", best_task: { sow: "Seminare e piantare", fertilize: "Concimare", water: "Annaffiare" }, best_reason: { rain_after: "asciutto, poi un po' di pioggia", mild: "mite e asciutto", dry: "tempo asciutto", none: "nessun giorno adatto nei prossimi giorni", rain_coming: "arriva la pioggia, aspetta", hot: "caldo: annaffia la sera" }, today_word: "oggi", tomorrow_word: "domani",
+    harvest_empty: "Ancora nessun raccolto. Scegli Raccolto e indica quanto: lo vedrai crescere qui.",
+    water_title: "Acqua", water_reason: { empty: () => "In questa aiuola non c'è ancora niente.", ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} ${w.dry_days === 1 ? "giorno" : "giorni"} dall'ultima acqua. Va ancora bene.` : "Va ancora bene."), dry_days: (w) => `${w.dry_days} giorni asciutti. È ora di annaffiare!`, dry_weather: () => "Tempo asciutto e caldo: annaffia.", rain_coming: (w) => `Arriva la pioggia (${w.rain_coming}). Aspetta ancora.`, sensor_dry: (w) => `Umidità del terreno ${Math.round(w.moisture)}%: troppo asciutto, annaffia.`, sensor_ok: (w) => `Umidità del terreno ${Math.round(w.moisture)}%: abbastanza umido.` },
+    water_done: "Annaffiato", water_valve: (m) => `Apri la valvola (${m} min)`, water_last: (d) => `Ultima annaffiatura: ${d}`, water_beds: (b) => `Annaffia queste aiuole: ${b}`,
+    moisture: "Sensore di umidità del terreno", valve: "Valvola intelligente", optional: "facoltativo",
+    health_check: "Che cos'ha la mia pianta?", health_hint: "Fotografa la foglia o il frutto. L'IA di Home Assistant guarda la foto e propone rimedi naturali.", health_go: "Fai guardare all'IA", health_busy: "L'IA sta guardando…", health_need_photo: "Prima scegli una foto.",
+    health_healthy: "La tua pianta sembra sana! 💚", confidence: { low: "non sicuro", medium: "abbastanza sicuro", high: "sicuro" }, remedies: "Rimedi naturali", health_log: "Aggiungi al diario", health_logged: "Aggiunto al tuo diario.",
+    by: "da", watch_title: "Attenzione in questo mese", prevent_next: "Come evitarlo la prossima volta",
+    greet: { morning: "Buongiorno!", afternoon: "Buon pomeriggio!", evening: "Buonasera!", night: "Buonanotte!" },
+    cheer_sow: (n) => `Questo mese puoi seminare ${n} colture. Si comincia!`, cheer_harvest: (n) => (n === 1 ? "Una tua pianta è pronta da raccogliere. Buon appetito!" : `${n} tue piante sono pronte da raccogliere. Buon appetito!`), cheer_rest: "Un mese tranquillo nell'orto: il momento di pensare alla nuova stagione.", cheer_garden: (n) => `Nel tuo orto crescono ${n} piante.`,
+    sow_indoors: "Seminare al chiuso", sow_outdoors: "Seminare all'aperto", plant_out: "Trapiantare fuori", harvest: "Raccogliere",
+    frost: "Possibile gelo notturno", frost_plants: "Copri", cold: "Notte fredda", cold_plants: "Troppo freddo per", water: "Asciutto e caldo: annaffia l'orto", no_warnings: "Tutto bene nell'orto", tip: "Consiglio del giorno",
+    add_placeholder: "Che cosa pianti? Per es. Pomodoro", add: "Aggiungi", adding: "Aggiungo…", harvested: "Raccolto", mark_harvested: "Raccolto", remove: "Togli",
+    planted: "Piantato", days_left: (n) => (n <= 0 ? "Quasi pronto da raccogliere" : `Circa ${n} ${n === 1 ? "giorno" : "giorni"} al raccolto`), not_eaten: "Questa pianta non si mangia: aiuta le altre", harvest_states: { ready: "Pronto da raccogliere!", pick: "Cogli quello che ti serve", picked: "Raccolto", over: "La stagione del raccolto è finita" }, none_ripe: "Ora nel tuo orto non c'è niente di maturo",
+    empty_garden: "Il tuo orto è ancora vuoto. Aggiungi qui sopra la prima pianta e guardala crescere!", wizard: "Avvia la procedura guidata", ai_note: "Compilato dall'IA", yours: "nel tuo orto", nothing: "Niente questo mese",
+    not_setup: "Harvestino non è stato trovato. Installa e configura l'integrazione Harvestino.", no_weather: "Nessun dato meteo. Scegli una fonte nelle impostazioni di Harvestino.",
+    climate: { temperate: "Temperato, marittimo", oceanic: "Costa dal clima mite", continental: "Continentale", plains: "Estate lunga e calda", cool: "Fresco", nordic: "Estate corta", mild: "Mite", inland: "Interno asciutto", warm: "Quasi senza gelo", tropical: "Senza gelo, tropicale", cool_south: "Emisfero sud, altopiani freschi", temperate_south: "Emisfero sud, temperato con gelo", mild_south: "Emisfero sud, mite, gelo leggero", inland_south: "Emisfero sud, interno asciutto", warm_south: "Emisfero sud, quasi senza gelo", subtropical_south: "Emisfero sud, subtropicale", tropical_south: "Emisfero sud, tropicale", auto: "in base alla posizione", chosen: "scelto da te" },
+    all_crops: "Tutte le colture. Aggiungi piante al tuo orto per vedere solo quelle.", now: "ora",
+    months: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], months_long: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"], days: ["dom", "lun", "mar", "mer", "gio", "ven", "sab"], today: "Oggi", buy: "Compra i semi",
+  },
+  pl: {
+    title: "Ogród warzywny",
+    pressure: "Ciśnienie powietrza",
+    trends: { steady: "stabilne", rising: "rośnie", rising_fast: "szybko rośnie", falling: "spada", falling_fast: "szybko spada" },
+    tabs: { today: "Dzisiaj", activities: "Prace", notebook: "Notatnik", month: "Ten miesiąc", garden: "Mój ogród", agenda: "Dziennik ogrodu", plan: "Planer ogrodu", yearplan: "Plan roczny", seeds: "Nasiona", health: "Zdrowie roślin", calendar: "Kalendarz", guide: "Encyklopedia", support: "Rośliny pomocne", microgreens: "Mikroliście", weather: "Historia pogody", examples: "Przykładowe ogrody", faq: "Częste pytania", preferences: "Ustawienia" },
+    weather_link: "Zobacz pogodę z przeszłości",
+    log: { sow_indoors: "Wysiano w domu", sow_outdoors: "Wysiano do gruntu", plant_out: "Wysadzono", set_out: "Posadzono", fertilize: "Nawieziono", water: "Podlano", problem: "Zauważono problem", photo: "Dodano zdjęcie", checkup: "Kontrola", prick_out: "Przepikowano", thin: "Przerwano siewki", cuttings: "Pobrano sadzonki", care: "Wykonano pielęgnację", harvest: "Zebrano" },
+    add_photo: "Zdjęcie", write_note: "Notatka", add_photo_title: "Dodaj własne zdjęcie", photos: (n) => `${n} ${plural(n, "zdjęcie", "zdjęcia", "zdjęć")}`, photo_busy: "Przesyłam zdjęcie…",
+    log_do: { sow_indoors: "Wysiano w domu", sow_outdoors: "Wysiano do gruntu", plant_out: "Wysadzono", set_out: "Posadzono", fertilize: "Nawieziono", water: "Podlano", problem: "Zauważono problem", harvest: "Zebrano" },
+    log_title: "Co zrobiono?", log_plant: "Która roślina? Np. Pomidor", log_saved: (a, p) => `Zapisano: ${p}, ${a.toLowerCase()}. Dobra robota!`, log_need_plant: "Najpierw wybierz roślinę.",
+    year_title: (y) => `Przegląd roku ${y}`, year_empty: "W tym roku nic jeszcze nie zapisano. Zapisz powyżej, co siejesz lub sadzisz, a zobaczysz tu wszystko naraz.",
+    planned: "Planowane nawożenie", feed_title: "Plan nawożenia", feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "co tydzień" : `co ${d / 7} ${plural(d / 7, "tydzień", "tygodnie", "tygodni")}`) : `co ${d} dni`),
+    feed_due: (n) => (n < 0 ? `${-n} ${n === -1 ? "dzień" : "dni"} po terminie` : n === 0 ? "dzisiaj" : n === 1 ? "jutro" : `za ${n} dni`), feed_now: "Nawieziono", feed_wait: "po wysadzeniu",
+    feed_none: "Nie ma jeszcze roślin do nawożenia. Zaczyna się, gdy roślina rośnie na zewnątrz w ziemi.", diary_title: "Dziennik", diary_empty: "Twój dziennik jest jeszcze pusty.",
+    friends: "Dobrzy sąsiedzi", enemies: "Trzymaj z dala", clash: (names) => `Uwaga: w Twoim ogrodzie jest już ${names}. Nie sadź ich obok siebie.`, good_match: (names) => `Dobrze: ${names} w Twoim ogrodzie to dobre sąsiedztwo.`, bad_neighbour: "Zły sąsiad", germ: "kiełkuje od",
+    plan_actions: { sow_indoors: "Siew w domu", sow_outdoors: "Siew do gruntu", plant_out: "Wysadzanie", set_out: "Sadzenie cebul lub bulw" }, harvest_from: (d) => `Zbiory od około ${d}`,
+    no_date: "Bez daty siewu lub sadzenia", pick_date: "Wybierz datę", change_date: "Zmień datę", week: "tydzień", water_amount_title: "Wskazówka: litry wody na m² tygodniowo, mniej, gdy pada", spacing_title: "Odstęp w rzędzie × między rzędami",
+    tips_title: "Uprawa", tip_labels: { about: "O tej odmianie", thinning: "Siew i przerywanie", water: "Podlewanie", fertilizer: "Nawożenie", care: "Na co uważać", bolting: "Kwitnienie i wybijanie w pęd", after: "Po zbiorach", expert: "Dodatkowa wskazówka", taste: "Smak", cooking: "W kuchni", dishes: "Potrawy", flower: "Jadalne kwiaty", caution: "Uwaga" }, kitchen_title: "W kuchni",
+    plan_new_bed: "Nowa grządka", plan_size: "Ogród", plan_save: "Zapisz", plan_empty: "Narysuj swój ogród: utwórz pierwszą grządkę i przeciągnij ją na właściwe miejsce.",
+    bed_name: "Nazwa", bed_width: "Szerokość (cm)", bed_length: "Długość (cm)", bed_delete: "Usuń grządkę", bed_plants: "Na tej grządce", bed_none: "Na tej grządce nic jeszcze nie ma. Dodaj roślinę poniżej.",
+    bed_add: "Umieść roślinę na tej grządce", bed_add_placeholder: "Np. Marchew", bed_put: "Umieść", no_bed: "Jeszcze bez grządki",
+    rotation: (names) => `Płodozmian: niedawno rosło tu: ${names}. Przez 3 lata lepiej sadzić tę rodzinę gdzie indziej.`, rotation_short: (y) => `Płodozmian: ta sama rodzina tutaj w ${y}`,
+    bed_friend: (names) => `Dobry sąsiad na tej grządce: ${names}.`, bed_enemy: (names) => `Zły sąsiad na tej grządce: ${names}.`, take_out: "Zabierz z grządki", meters: "m",
+    next_title: "Co może być następne?", next_hint: "Pasuje teraz do tej grządki: inna rodzina niż poprzednio i bez złych sąsiadów.", between_title: "Między rośliny", between_hint: "Szybkie rośliny, które zmieszczą się między innymi na tej grządce.",
+    amount: "Ile? (przy zbiorach)", units: { kg: "kg", g: "g", pieces: "szt.", bunches: "pęczki" }, photo: "Zdjęcie", photo_added: "Dodano zdjęcie",
+    harvest_title: (y) => `Zbiory ${y}`, harvest_total: (kg) => `Zebrano razem ${kg} kg. Smacznego!`,
+    review_title: (y) => `Podsumowanie roku ${y}`, review_hint: "Jak poradziły sobie rośliny? Przyznaj gwiazdki i wybierz, czy chcesz je znów za rok.", review_empty: "W tym roku nie ma jeszcze roślin. Po sezonie ocenisz je tutaj.", review_note: "Co się udało, a co nie?",
+    verdicts: { repeat: "Znowu", maybe: "Może", avoid: "Nigdy więcej" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Znowu za rok", never_again: "Raczej już nie", your_review: (v, y) => `Twoja ocena (${y}): ${v}`,
+    best_title: "Najlepszy dzień na…", best_task: { sow: "Siew i sadzenie", fertilize: "Nawożenie", water: "Podlewanie" }, best_reason: { rain_after: "sucho, potem deszcz", mild: "łagodnie i sucho", dry: "sucha pogoda", none: "w najbliższych dniach brak dobrego dnia", rain_coming: "nadchodzi deszcz, poczekaj", hot: "ciepło: podlewaj wieczorem" }, today_word: "dzisiaj", tomorrow_word: "jutro",
+    harvest_empty: "Nie zapisano jeszcze zbiorów. Wybierz Zebrano i podaj ilość, a zobaczysz tu swoje plony.",
+    water_title: "Woda", water_reason: { empty: () => "Na tej grządce nic jeszcze nie ma.", ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} ${w.dry_days === 1 ? "dzień" : "dni"} od deszczu lub podlania. Jeszcze w porządku.` : "Jeszcze w porządku."), dry_days: (w) => `Suche dni: ${w.dry_days}. Pora podlać!`, dry_weather: () => "Sucho i ciepło: podlej.", rain_coming: (w) => `Nadchodzi deszcz (${w.rain_coming}). Jeszcze poczekaj.`, sensor_dry: (w) => `Wilgotność gleby ${Math.round(w.moisture)}%: za sucho, podlej.`, sensor_ok: (w) => `Wilgotność gleby ${Math.round(w.moisture)}%: wystarczy.` },
+    water_done: "Podlano", water_valve: (m) => `Otwórz zawór (${m} min)`, water_last: (d) => `Ostatnie podlewanie: ${d}`, water_beds: (b) => `Podlej te grządki: ${b}`,
+    moisture: "Czujnik wilgotności gleby", valve: "Inteligentny zawór", optional: "opcjonalnie",
+    health_check: "Co dolega mojej roślinie?", health_hint: "Zrób zdjęcie liścia lub owocu. SI z Home Assistant obejrzy je i podpowie naturalne sposoby.", health_go: "Pokaż SI", health_busy: "SI ogląda zdjęcie…", health_need_photo: "Najpierw wybierz zdjęcie.",
+    health_healthy: "Twoja roślina wygląda zdrowo! 💚", confidence: { low: "niepewne", medium: "dość pewne", high: "pewne" }, remedies: "Naturalne sposoby", health_log: "Dodaj do dziennika", health_logged: "Dodano do dziennika.",
+    by: "przez", watch_title: "Uważaj w tym miesiącu", prevent_next: "Jak temu zapobiec następnym razem",
+    greet: { morning: "Dzień dobry!", afternoon: "Dzień dobry!", evening: "Dobry wieczór!", night: "Dobranoc!" },
+    cheer_sow: (n) => `W tym miesiącu możesz wysiać ${n} ${plural(n, "gatunek", "gatunki", "gatunków")}. Do dzieła!`, cheer_harvest: (n) => `Do zbioru: ${n} ${plural(n, "roślina", "rośliny", "roślin")}. Smacznego!`, cheer_rest: "Spokojny miesiąc w ogrodzie: pora zaplanować nowy sezon.", cheer_garden: (n) => `W Twoim ogrodzie: ${n} ${plural(n, "roślina", "rośliny", "roślin")}.`,
+    sow_indoors: "Siew w domu", sow_outdoors: "Siew do gruntu", plant_out: "Wysadzanie", harvest: "Zbiory",
+    frost: "Możliwy nocny przymrozek", frost_plants: "Okryj", cold: "Zimna noc", cold_plants: "Za zimno dla", water: "Sucho i ciepło: podlej ogród", no_warnings: "W ogrodzie wszystko dobrze", tip: "Wskazówka dnia",
+    add_placeholder: "Co sadzisz? Np. Pomidor", add: "Dodaj", adding: "Dodaję…", harvested: "Zebrano", mark_harvested: "Zebrano", remove: "Usuń",
+    planted: "Posadzono", days_left: (n) => (n <= 0 ? "Prawie gotowe do zbioru" : `Do zbiorów około ${n} ${n === 1 ? "dzień" : "dni"}`), not_eaten: "Tej rośliny się nie je, pomaga innym Twoim roślinom", harvest_states: { ready: "Gotowe do zbioru!", pick: "Zrywaj, ile potrzebujesz", picked: "Zebrano", over: "Pora zbiorów minęła" }, none_ripe: "Nic w Twoim ogrodzie nie jest teraz dojrzałe",
+    empty_garden: "Twój ogród jest jeszcze pusty. Dodaj powyżej pierwszą roślinę i patrz, jak rośnie!", wizard: "Uruchom kreator", ai_note: "Uzupełnione przez SI", yours: "w Twoim ogrodzie", nothing: "Nic w tym miesiącu",
+    not_setup: "Nie znaleziono Harvestino. Zainstaluj i skonfiguruj integrację Harvestino.", no_weather: "Brak danych pogodowych. Wybierz źródło pogody w ustawieniach Harvestino.",
+    climate: { temperate: "Umiarkowany, morski", oceanic: "Łagodne wybrzeże", continental: "Kontynentalny", plains: "Długie, gorące lato", cool: "Chłodny", nordic: "Krótkie lato", mild: "Łagodny", inland: "Suche wnętrze lądu", warm: "Prawie bez mrozu", tropical: "Bez mrozu, tropikalny", cool_south: "Półkula południowa, chłodne wyżyny", temperate_south: "Półkula południowa, umiarkowany z mrozem", mild_south: "Półkula południowa, łagodny, lekki mróz", inland_south: "Półkula południowa, suche wnętrze lądu", warm_south: "Półkula południowa, prawie bez mrozu", subtropical_south: "Półkula południowa, subtropikalny", tropical_south: "Półkula południowa, tropikalny", auto: "według położenia", chosen: "własny wybór" },
+    all_crops: "Wszystkie rośliny. Dodaj rośliny do ogrodu, aby widzieć tylko je.", now: "teraz",
+    months: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"], months_long: ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"], days: ["nd", "pn", "wt", "śr", "cz", "pt", "sb"], today: "Dzisiaj", buy: "Kup nasiona",
+  },
+  pt: {
+    title: "Horta",
+    pressure: "Pressão atmosférica",
+    trends: { steady: "estável", rising: "a subir", rising_fast: "a subir depressa", falling: "a descer", falling_fast: "a descer depressa" },
+    tabs: { today: "Hoje", activities: "Trabalhos", notebook: "Caderno", month: "Este mês", garden: "A minha horta", agenda: "Diário", plan: "Planeador", yearplan: "Plano anual", seeds: "Sementes", health: "Saúde", calendar: "Calendário", guide: "Enciclopédia", support: "Plantas companheiras", microgreens: "Microverdes", weather: "Histórico do tempo", examples: "Hortas de exemplo", faq: "Perguntas frequentes", preferences: "Preferências" },
+    weather_link: "Ver o tempo do passado",
+    log: { sow_indoors: "Semeado dentro de casa", sow_outdoors: "Semeado lá fora", plant_out: "Plantado lá fora", set_out: "Plantado", fertilize: "Adubado", water: "Regado", problem: "Problema detetado", photo: "Foto adicionada", checkup: "Verificação", prick_out: "Repicado", thin: "Desbastado", cuttings: "Estacas feitas", care: "Cuidado", harvest: "Colhido" },
+    add_photo: "Foto", write_note: "Nota", add_photo_title: "Juntar uma foto sua", photos: (n) => `${n} ${n === 1 ? "foto" : "fotos"}`, photo_busy: "A enviar a foto…",
+    log_do: { sow_indoors: "Semeado dentro de casa", sow_outdoors: "Semeado lá fora", plant_out: "Plantado lá fora", set_out: "Plantado", fertilize: "Adubado", water: "Regado", problem: "Problema detetado", harvest: "Colhido" },
+    log_title: "O que fez?", log_plant: "Que planta? Por ex. Tomate", log_saved: (a, p) => `Guardado: ${p}, ${a.toLowerCase()}. Bom trabalho!`, log_need_plant: "Escolha primeiro uma planta.",
+    year_title: (y) => `Resumo de ${y}`, year_empty: "Este ano ainda não há registos. Registe em cima o que semeia ou planta e veja aqui tudo de uma vez.",
+    planned: "Adubação prevista", feed_title: "Plano de adubação", feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "todas as semanas" : `a cada ${d / 7} semanas`) : `a cada ${d} dias`),
+    feed_due: (n) => (n < 0 ? `${-n} ${n === -1 ? "dia" : "dias"} de atraso` : n === 0 ? "hoje" : n === 1 ? "amanhã" : `daqui a ${n} dias`), feed_now: "Adubado", feed_wait: "depois de plantar lá fora",
+    feed_none: "Ainda não há plantas para adubar. Começa quando uma planta está na terra, lá fora.", diary_title: "Diário", diary_empty: "O seu diário ainda está vazio.",
+    friends: "Bons vizinhos", enemies: "Manter longe de", clash: (names) => `Cuidado: já tem ${names} na sua horta. Não os plante lado a lado.`, good_match: (names) => `Boa escolha: ${names}, que já tem na horta, gosta de crescer ao lado.`, bad_neighbour: "Mau vizinho", germ: "germina a partir de",
+    plan_actions: { sow_indoors: "Semear dentro de casa", sow_outdoors: "Semear lá fora", plant_out: "Plantar lá fora", set_out: "Plantar bolbos ou tubérculos" }, harvest_from: (d) => `Colheita a partir de cerca de ${d}`,
+    no_date: "Ainda sem data de sementeira ou plantação", pick_date: "Escolher data", change_date: "Mudar data", week: "semana", water_amount_title: "Orientação: litros de água por m² por semana, menos quando chove", spacing_title: "Distância na fila × entre filas",
+    tips_title: "Cultivo", tip_labels: { about: "Sobre esta variedade", thinning: "Sementeira e desbaste", water: "Rega", fertilizer: "Adubação", care: "Atenção especial", bolting: "Floração e espigamento", after: "Depois da colheita", expert: "Dica extra", taste: "Sabor", cooking: "Na cozinha", dishes: "Pratos", flower: "Comer as flores", caution: "Cuidado" }, kitchen_title: "Na cozinha",
+    plan_new_bed: "Novo canteiro", plan_size: "Horta", plan_save: "Guardar", plan_empty: "Desenhe a sua horta: crie o primeiro canteiro e arraste-o para o sítio certo.",
+    bed_name: "Nome", bed_width: "Largura (cm)", bed_length: "Comprimento (cm)", bed_delete: "Eliminar canteiro", bed_plants: "Neste canteiro", bed_none: "Ainda não há nada neste canteiro. Adicione uma planta em baixo.",
+    bed_add: "Pôr uma planta neste canteiro", bed_add_placeholder: "Por ex. Cenoura", bed_put: "Pôr", no_bed: "Ainda sem canteiro",
+    rotation: (names) => `Rotação: ${names} cresceu aqui há pouco tempo. Durante 3 anos é melhor pôr esta família noutro sítio.`, rotation_short: (y) => `Rotação: mesma família aqui em ${y}`,
+    bed_friend: (names) => `Bom vizinho neste canteiro: ${names}.`, bed_enemy: (names) => `Mau vizinho neste canteiro: ${names}.`, take_out: "Tirar do canteiro", meters: "m",
+    next_title: "O que pode vir a seguir?", next_hint: "Serve agora para este canteiro: não é da família da cultura anterior nem tem maus vizinhos.", between_title: "Pelo meio", between_hint: "Culturas rápidas que cabem entre as plantas deste canteiro.",
+    amount: "Quanto? (na colheita)", units: { kg: "kg", g: "gramas", pieces: "unidades", bunches: "molhos" }, photo: "Foto", photo_added: "Foto adicionada",
+    harvest_title: (y) => `Colheita de ${y}`, harvest_total: (kg) => `${kg} kg colhidos no total. Bom proveito!`,
+    review_title: (y) => `Balanço de ${y}`, review_hint: "Como correram as suas plantas? Dê estrelas e escolha se as quer outra vez no próximo ano.", review_empty: "Ainda não há plantas este ano. Depois da época pode avaliá-las aqui.", review_note: "O que correu bem ou mal?",
+    verdicts: { repeat: "Outra vez", maybe: "Talvez", avoid: "Nunca mais" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Outra vez no próximo ano", never_again: "É melhor não repetir", your_review: (v, y) => `A sua avaliação (${y}): ${v}`,
+    best_title: "Melhor dia para…", best_task: { sow: "Semear e plantar", fertilize: "Adubar", water: "Regar" }, best_reason: { rain_after: "seco, depois um aguaceiro", mild: "ameno e seco", dry: "tempo seco", none: "nenhum dia bom nos próximos dias", rain_coming: "vem aí chuva, espere", hot: "calor: regue ao fim do dia" }, today_word: "hoje", tomorrow_word: "amanhã",
+    harvest_empty: "Ainda não há colheitas registadas. Escolha Colhido e indique quanto, para ver aqui a sua colheita crescer.",
+    water_title: "Água", water_reason: { empty: () => "Ainda não há nada neste canteiro.", ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} ${w.dry_days === 1 ? "dia" : "dias"} desde a última chuva ou rega. Ainda está bem.` : "Ainda está bem."), dry_days: (w) => `${w.dry_days} dias secos. Está na hora de regar!`, dry_weather: () => "Tempo seco e quente: regue.", rain_coming: (w) => `Vem aí chuva (${w.rain_coming}). Espere um pouco.`, sensor_dry: (w) => `Humidade do solo ${Math.round(w.moisture)}%: seco demais, regue.`, sensor_ok: (w) => `Humidade do solo ${Math.round(w.moisture)}%: chega.` },
+    water_done: "Regado", water_valve: (m) => `Abrir a válvula (${m} min)`, water_last: (d) => `Última rega: ${d}`, water_beds: (b) => `Regue estes canteiros: ${b}`,
+    moisture: "Sensor de humidade do solo", valve: "Válvula inteligente", optional: "opcional",
+    health_check: "O que tem a minha planta?", health_hint: "Tire uma foto da folha ou do fruto. A IA do Home Assistant analisa-a e sugere soluções naturais.", health_go: "Pedir à IA", health_busy: "A IA está a analisar…", health_need_photo: "Escolha primeiro uma foto.",
+    health_healthy: "A sua planta parece saudável! 💚", confidence: { low: "sem certeza", medium: "com alguma certeza", high: "com certeza" }, remedies: "Soluções naturais", health_log: "Acrescentar ao diário", health_logged: "Acrescentado ao seu diário.",
+    by: "por", watch_title: "Atenção neste mês", prevent_next: "Como evitar da próxima vez",
+    greet: { morning: "Bom dia!", afternoon: "Boa tarde!", evening: "Boa noite!", night: "Boa noite!" },
+    cheer_sow: (n) => `Este mês pode semear ${n} culturas. Mãos à obra!`, cheer_harvest: (n) => (n === 1 ? "Uma das suas plantas está pronta a colher. Bom proveito!" : `${n} das suas plantas estão prontas a colher. Bom proveito!`), cheer_rest: "Um mês calmo na horta: altura de planear a nova época.", cheer_garden: (n) => `Na sua horta crescem ${n} plantas.`,
+    sow_indoors: "Semear dentro de casa", sow_outdoors: "Semear lá fora", plant_out: "Plantar lá fora", harvest: "Colher",
+    frost: "Possível geada noturna", frost_plants: "Cubra", cold: "Noite fria", cold_plants: "Frio demais para", water: "Seco e quente: regue a horta", no_warnings: "Está tudo bem na horta", tip: "Dica do dia",
+    add_placeholder: "O que vai plantar? Por ex. Tomate", add: "Adicionar", adding: "A adicionar…", harvested: "Colhido", mark_harvested: "Colhido", remove: "Retirar",
+    planted: "Plantado", days_left: (n) => (n <= 0 ? "Quase pronto a colher" : `Cerca de ${n} ${n === 1 ? "dia" : "dias"} até à colheita`), not_eaten: "Esta planta não se come, ajuda as suas outras plantas", harvest_states: { ready: "Pronto a colher!", pick: "Colha o que precisar", picked: "Colhido", over: "A época de colheita acabou" }, none_ripe: "Agora não há nada maduro na sua horta",
+    empty_garden: "A sua horta ainda está vazia. Adicione em cima a primeira planta e veja-a crescer!", wizard: "Abrir o assistente", ai_note: "Preenchido por IA", yours: "na sua horta", nothing: "Nada este mês",
+    not_setup: "O Harvestino não foi encontrado. Instale e configure a integração Harvestino.", no_weather: "Sem dados do tempo. Escolha uma fonte nas definições do Harvestino.",
+    climate: { temperate: "Temperado, marítimo", oceanic: "Costa amena", continental: "Continental", plains: "Verão longo e quente", cool: "Fresco", nordic: "Verão curto", mild: "Ameno", inland: "Interior seco", warm: "Quase sem geada", tropical: "Sem geada, tropical", cool_south: "Hemisfério sul, planaltos frescos", temperate_south: "Hemisfério sul, temperado com geada", mild_south: "Hemisfério sul, ameno, geada ligeira", inland_south: "Hemisfério sul, interior seco", warm_south: "Hemisfério sul, quase sem geada", subtropical_south: "Hemisfério sul, subtropical", tropical_south: "Hemisfério sul, tropical", auto: "a partir da localização", chosen: "escolhido por si" },
+    all_crops: "Todas as culturas. Adicione plantas à sua horta para ver só essas.", now: "agora",
+    months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], months_long: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], days: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], today: "Hoje", buy: "Comprar sementes",
+  },
+  es: {
+    pressure: "Presión atmosférica",
+    trends: { steady: "estable", rising: "subiendo", rising_fast: "subiendo rápido", falling: "bajando", falling_fast: "bajando rápido" },
+    title: "Huerto",
+    tabs: { today: "Hoy", activities: "Labores", notebook: "Cuaderno", month: "Este mes", garden: "Mi huerto", agenda: "Diario de cultivo", plan: "Plano del huerto", yearplan: "Plan anual", seeds: "Semillas", health: "Salud", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial del tiempo", examples: "Huertos de ejemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
+    weather_link: "Ver el tiempo de años anteriores",
+    log: { sow_indoors: "Sembrado en semillero", sow_outdoors: "Sembrado fuera", plant_out: "Trasplantado", set_out: "Plantado", fertilize: "Abonado", water: "Regado", problem: "Problema detectado", photo: "Foto añadida", checkup: "Revisión", prick_out: "Repicado", thin: "Aclarado", cuttings: "Esquejes hechos", care: "Cuidado", harvest: "Cosechado" },
+    add_photo: "Foto", write_note: "Nota",
+    add_photo_title: "Añade tu propia foto",
+    photos: (n) => `${n} fotos`,
+    photo_busy: "Subiendo la foto…",
+    log_do: { sow_indoors: "Sembrado en semillero", sow_outdoors: "Sembrado fuera", plant_out: "Trasplantado", set_out: "Plantado", fertilize: "Abonado", water: "Regado", problem: "Problema detectado", harvest: "Cosechado" },
+    log_title: "¿Qué has hecho?",
+    log_plant: "¿Qué planta? P. ej. Tomate",
+    log_saved: (a, p) => `Guardado: ${p}, ${a.toLowerCase()}. ¡Bien hecho!`,
+    log_need_plant: "Elige antes una planta.",
+    year_title: (y) => `Resumen del año ${y}`,
+    year_empty: "Este año aún no hay nada apuntado. Anota arriba lo que siembras o plantas y lo verás aquí de un vistazo.",
+    planned: "Abonado previsto",
+    feed_title: "Calendario de abonado",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "cada semana" : `cada ${d / 7} semanas`) : `cada ${d} días`),
+    feed_due: (n) => (n < 0 ? `${-n} ${n === -1 ? "día" : "días"} de retraso` : n === 0 ? "hoy" : n === 1 ? "mañana" : `dentro de ${n} días`),
+    feed_now: "Abonado",
+    feed_wait: "después del trasplante",
+    feed_none: "Todavía no hay plantas que abonar. El abonado empieza cuando una planta está fuera, en la tierra.",
+    diary_title: "Diario",
+    diary_empty: "Tu diario todavía está vacío.",
+    friends: "Buenas vecinas",
+    enemies: "Lejos de",
+    clash: (names) => `Cuidado: ya tienes ${names} en el huerto. No las plantes juntas.`,
+    good_match: (names) => `Bien: crece a gusto junto a ${names}, que ya tienes en el huerto.`,
+    bad_neighbour: "Mala vecina",
+    germ: "germina desde",
+    plan_actions: { sow_indoors: "Sembrar en semillero", sow_outdoors: "Sembrar fuera", plant_out: "Trasplantar", set_out: "Plantar bulbos o tubérculos" },
+    harvest_from: (d) => `Cosecha a partir del ${d}, más o menos`,
+    no_date: "Aún sin fecha de siembra o plantación",
+    pick_date: "Elegir fecha",
+    change_date: "Cambiar fecha",
+    week: "semana",
+    water_amount_title: "Orientativo: litros de agua por m² a la semana, menos si llueve",
+    spacing_title: "Distancia en la línea × entre líneas",
+    tips_title: "Información de cultivo",
+    tip_labels: { about: "Sobre esta variedad", thinning: "Siembra y aclareo", water: "Riego", fertilizer: "Abonado", care: "Atención especial", bolting: "Floración y espigado", after: "Después de la cosecha", expert: "Consejo extra", taste: "Sabor", cooking: "Preparación", dishes: "Platos", flower: "Comer las flores", caution: "Precaución" },
+    kitchen_title: "En la cocina",
+    plan_new_bed: "Nuevo bancal",
+    plan_size: "Huerto",
+    plan_save: "Guardar",
+    plan_empty: "Dibuja tu huerto: crea el primer bancal y arrástralo a su sitio.",
+    bed_name: "Nombre",
+    bed_width: "Ancho (cm)",
+    bed_length: "Largo (cm)",
+    bed_delete: "Eliminar bancal",
+    bed_plants: "En este bancal",
+    bed_none: "Todavía no hay nada en este bancal. Añade una planta abajo.",
+    bed_add: "Poner una planta en este bancal",
+    bed_add_placeholder: "P. ej. Zanahoria",
+    bed_put: "Poner",
+    no_bed: "Aún sin bancal",
+    rotation: (names) => `Rotación de cultivos: aquí hubo ${names} hace poco. Es mejor poner esta familia en otro sitio durante 3 años.`,
+    rotation_short: (y) => `Rotación: misma familia aquí en ${y}`,
+    bed_friend: (names) => `Buena vecina en este bancal: ${names}.`,
+    bed_enemy: (names) => `Mala vecina en este bancal: ${names}.`,
+    take_out: "Sacar del bancal",
+    meters: "m",
+    next_title: "¿Qué puede ir después?",
+    next_hint: "Encaja ahora en este bancal: no es de la familia del cultivo anterior y no tiene malas vecinas.",
+    between_title: "Entre medias",
+    between_hint: "Cultivos rápidos que caben entre las plantas de este bancal.",
+    amount: "¿Cuánto? (al cosechar)",
+    units: { kg: "kg", g: "gramos", pieces: "piezas", bunches: "manojos" },
+    photo: "Foto",
+    photo_added: "Foto añadida",
+    harvest_title: (y) => `Cosecha ${y}`,
+    harvest_total: (kg) => `${kg} kg cosechados en total. ¡Que aproveche!`,
+    review_title: (y) => `Repaso de ${y}`,
+    review_hint: "¿Qué tal han ido tus plantas? Ponles estrellas y elige si las quieres otra vez el año que viene.",
+    review_empty: "Aún no hay plantas este año. Al acabar la temporada podrás valorarlas aquí.",
+    review_note: "¿Qué ha ido bien o mal?",
+    verdicts: { repeat: "Repetir", maybe: "Quizá", avoid: "Nunca más" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Repetir el año que viene",
+    never_again: "Mejor no repetir",
+    your_review: (v, y) => `Tu valoración (${y}): ${v}`,
+    best_title: "Mejor día para…",
+    best_task: { sow: "Sembrar y plantar", fertilize: "Abonar", water: "Regar" },
+    best_reason: {
+      rain_after: "seco y luego un chaparrón",
+      mild: "suave y seco",
+      dry: "tiempo seco",
+      none: "ningún día bueno en los próximos días",
+      rain_coming: "viene lluvia, espera",
+      hot: "calor: riega al atardecer",
+    },
+    today_word: "hoy",
+    tomorrow_word: "mañana",
+    harvest_empty: "Aún no hay cosechas apuntadas. Elige «Cosechado» y pon la cantidad para ver aquí cómo crece tu cosecha.",
+    water_title: "Riego",
+    water_reason: {
+      empty: () => "Todavía no hay nada en este bancal.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} ${w.dry_days === 1 ? "día" : "días"} desde la última lluvia o riego. Aún está bien.` : "Aún está bien."),
+      dry_days: (w) => `${w.dry_days} ${w.dry_days === 1 ? "día seco" : "días secos"}. ¡Toca regar!`,
+      dry_weather: () => "Tiempo seco y caluroso: riega.",
+      rain_coming: (w) => `Viene lluvia (${w.rain_coming}). Espera un poco.`,
+      sensor_dry: (w) => `Humedad del suelo ${Math.round(w.moisture)} %: demasiado seco, riega.`,
+      sensor_ok: (w) => `Humedad del suelo ${Math.round(w.moisture)} %: suficiente.`,
+    },
+    water_done: "Regado",
+    water_valve: (m) => `Abrir válvula (${m} min)`,
+    water_last: (d) => `Último riego: ${d}`,
+    water_beds: (b) => `Riega estos bancales: ${b}`,
+    moisture: "Sensor de humedad del suelo",
+    valve: "Válvula inteligente",
+    optional: "opcional",
+    health_check: "¿Qué le pasa a mi planta?",
+    health_hint: "Haz una foto de la hoja o del fruto. La IA de Home Assistant la mira y propone remedios naturales.",
+    health_go: "Que la mire la IA",
+    health_busy: "La IA está mirando…",
+    health_need_photo: "Elige antes una foto.",
+    health_healthy: "¡Tu planta parece sana! 💚",
+    confidence: { low: "poco seguro", medium: "bastante seguro", high: "seguro" },
+    remedies: "Remedios naturales",
+    health_log: "Añadir al diario",
+    health_logged: "Añadido a tu diario.",
+    by: "por",
+    watch_title: "Atención este mes",
+    prevent_next: "Cómo evitarlo la próxima vez",
+    greet: { morning: "¡Buenos días en el huerto!", afternoon: "¡Buenas tardes en el huerto!", evening: "¡Buenas noches en el huerto!", night: "¡Buenas noches en el huerto!" },
+    cheer_sow: (n) => `Este mes puedes sembrar ${n} cultivos. ¡Manos a la obra!`,
+    cheer_harvest: (n) => (n === 1 ? "1 de tus plantas está lista para cosechar. ¡Que aproveche!" : `${n} de tus plantas están listas para cosechar. ¡Que aproveche!`),
+    cheer_rest: "Un mes tranquilo en el huerto: buen momento para planear la nueva temporada.",
+    cheer_garden: (n) => (n === 1 ? "En tu huerto crece 1 planta." : `En tu huerto crecen ${n} plantas.`),
+    sow_indoors: "Sembrar en semillero",
+    sow_outdoors: "Sembrar fuera",
+    plant_out: "Trasplantar",
+    harvest: "Cosechar",
+    frost: "Posible helada nocturna",
+    frost_plants: "Protege",
+    cold: "Noche fría",
+    cold_plants: "Demasiado frío para",
+    water: "Seco y caluroso: riega el huerto",
+    no_warnings: "Todo bien en el huerto",
+    tip: "Consejo del día",
+    add_placeholder: "¿Qué vas a plantar? P. ej. Tomate",
+    add: "Añadir",
+    adding: "Añadiendo…",
+    harvested: "Cosechado",
+    mark_harvested: "Cosechado",
+    remove: "Quitar",
+    planted: "Plantado",
+    days_left: (n) => (n <= 0 ? "Casi listo para cosechar" : n === 1 ? "Falta 1 día, más o menos, para cosechar" : `Faltan unos ${n} días para cosechar`),
+    not_eaten: "Esta planta no se come: ayuda a las demás",
+    harvest_states: { ready: "¡Listo para cosechar!", pick: "Coge lo que necesites", picked: "Cosechado", over: "Ha terminado la temporada de cosecha" },
+    none_ripe: "Ahora mismo no hay nada maduro en tu huerto",
+    empty_garden: "Tu huerto todavía está vacío. ¡Añade arriba tu primera planta y mírala crecer!",
+    wizard: "Abrir el asistente",
+    ai_note: "Completado por la IA",
+    yours: "en tu huerto",
+    nothing: "Nada este mes",
+    not_setup: "No se ha encontrado Harvestino. Instala y configura la integración Harvestino.",
+    no_weather: "No hay datos del tiempo. Elige una fuente en los ajustes de Harvestino.",
+    climate: {
+      temperate: "Templado, marítimo", oceanic: "Costa suave", continental: "Continental", plains: "Verano largo y caluroso", cool: "Fresco", nordic: "Verano corto", mild: "Suave", inland: "Interior seco", warm: "Casi sin heladas", tropical: "Sin heladas, tropical",
+      cool_south: "Hemisferio sur, tierras altas frescas", temperate_south: "Hemisferio sur, templado con heladas", mild_south: "Hemisferio sur, suave, heladas débiles", inland_south: "Hemisferio sur, interior seco", warm_south: "Hemisferio sur, casi sin heladas", subtropical_south: "Hemisferio sur, subtropical", tropical_south: "Hemisferio sur, tropical",
+      auto: "según tu ubicación", chosen: "elegido por ti",
+    },
+    all_crops: "Todos los cultivos. Añade plantas a tu huerto para ver solo esas.",
+    now: "ahora",
+    months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    months_long: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    days: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
+    today: "Hoy",
+    buy: "Comprar semillas",
+  },
+  gl: {
+    pressure: "Presión atmosférica",
+    trends: { steady: "estable", rising: "subindo", rising_fast: "subindo rápido", falling: "baixando", falling_fast: "baixando rápido" },
+    title: "Horta",
+    tabs: { today: "Hoxe", activities: "Labores", notebook: "Caderno", month: "Este mes", garden: "A miña horta", agenda: "Diario de cultivo", plan: "Plano da horta", yearplan: "Plan anual", seeds: "Sementes", health: "Saúde", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial do tempo", examples: "Hortas de exemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
+    weather_link: "Ver o tempo de anos anteriores",
+    log: { sow_indoors: "Sementado en sementeiro", sow_outdoors: "Sementado fóra", plant_out: "Transplantado", set_out: "Plantado", fertilize: "Aboado", water: "Regado", problem: "Problema detectado", photo: "Foto engadida", checkup: "Revisión", prick_out: "Repicado", thin: "Rareado", cuttings: "Gallos feitos", care: "Coidado", harvest: "Colleitado" },
+    add_photo: "Foto", write_note: "Nota",
+    add_photo_title: "Engade a túa propia foto",
+    photos: (n) => `${n} fotos`,
+    photo_busy: "Subindo a foto…",
+    log_do: { sow_indoors: "Sementado en sementeiro", sow_outdoors: "Sementado fóra", plant_out: "Transplantado", set_out: "Plantado", fertilize: "Aboado", water: "Regado", problem: "Problema detectado", harvest: "Colleitado" },
+    log_title: "Que fixeches?",
+    log_plant: "Que planta? P. ex. Tomate",
+    log_saved: (a, p) => `Gardado: ${p}, ${a.toLowerCase()}. Ben feito!`,
+    log_need_plant: "Escolle antes unha planta.",
+    year_title: (y) => `Resumo do ano ${y}`,
+    year_empty: "Este ano aínda non hai nada apuntado. Anota arriba o que sementas ou plantas e veralo aquí dunha ollada.",
+    planned: "Aboamento previsto",
+    feed_title: "Calendario de aboamento",
+    feed_every: (d) => (d % 7 === 0 ? (d === 7 ? "cada semana" : `cada ${d / 7} semanas`) : `cada ${d} días`),
+    feed_due: (n) => (n < 0 ? `${-n} ${n === -1 ? "día" : "días"} de atraso` : n === 0 ? "hoxe" : n === 1 ? "mañá" : `dentro de ${n} días`),
+    feed_now: "Aboado",
+    feed_wait: "despois do transplante",
+    feed_none: "Aínda non hai plantas que aboar. O aboamento empeza cando unha planta está fóra, na terra.",
+    diary_title: "Diario",
+    diary_empty: "O teu diario aínda está baleiro.",
+    friends: "Boas veciñas",
+    enemies: "Lonxe de",
+    clash: (names) => `Coidado: xa tes ${names} na horta. Non as plantes xuntas.`,
+    good_match: (names) => `Ben: medra a gusto a carón de ${names}, que xa tes na horta.`,
+    bad_neighbour: "Mala veciña",
+    germ: "xermina desde",
+    plan_actions: { sow_indoors: "Sementar en sementeiro", sow_outdoors: "Sementar fóra", plant_out: "Transplantar", set_out: "Plantar bulbos ou tubérculos" },
+    harvest_from: (d) => `Colleita a partir do ${d}, máis ou menos`,
+    no_date: "Aínda sen data de sementeira ou plantación",
+    pick_date: "Escoller data",
+    change_date: "Cambiar data",
+    week: "semana",
+    water_amount_title: "Orientativo: litros de auga por m² á semana, menos se chove",
+    spacing_title: "Distancia na liña × entre liñas",
+    tips_title: "Información de cultivo",
+    tip_labels: { about: "Sobre esta variedade", thinning: "Sementeira e rareo", water: "Rega", fertilizer: "Aboamento", care: "Atención especial", bolting: "Floración e espigado", after: "Despois da colleita", expert: "Consello extra", taste: "Sabor", cooking: "Preparación", dishes: "Pratos", flower: "Comer as flores", caution: "Precaución" },
+    kitchen_title: "Na cociña",
+    plan_new_bed: "Novo bancal",
+    plan_size: "Horta",
+    plan_save: "Gardar",
+    plan_empty: "Debuxa a túa horta: crea o primeiro bancal e arrástrao ao seu sitio.",
+    bed_name: "Nome",
+    bed_width: "Ancho (cm)",
+    bed_length: "Longo (cm)",
+    bed_delete: "Eliminar bancal",
+    bed_plants: "Neste bancal",
+    bed_none: "Aínda non hai nada neste bancal. Engade unha planta abaixo.",
+    bed_add: "Poñer unha planta neste bancal",
+    bed_add_placeholder: "P. ex. Cenoria",
+    bed_put: "Poñer",
+    no_bed: "Aínda sen bancal",
+    rotation: (names) => `Rotación de cultivos: aquí houbo ${names} hai pouco. É mellor poñer esta familia noutro sitio durante 3 anos.`,
+    rotation_short: (y) => `Rotación: mesma familia aquí en ${y}`,
+    bed_friend: (names) => `Boa veciña neste bancal: ${names}.`,
+    bed_enemy: (names) => `Mala veciña neste bancal: ${names}.`,
+    take_out: "Sacar do bancal",
+    meters: "m",
+    next_title: "Que pode ir despois?",
+    next_hint: "Encaixa agora neste bancal: non é da familia do cultivo anterior e non ten malas veciñas.",
+    between_title: "Polo medio",
+    between_hint: "Cultivos rápidos que caben entre as plantas deste bancal.",
+    amount: "Canto? (ao colleitar)",
+    units: { kg: "kg", g: "gramos", pieces: "pezas", bunches: "mollos" },
+    photo: "Foto",
+    photo_added: "Foto engadida",
+    harvest_title: (y) => `Colleita ${y}`,
+    harvest_total: (kg) => `${kg} kg colleitados en total. Bo proveito!`,
+    review_title: (y) => `Repaso de ${y}`,
+    review_hint: "Que tal foron as túas plantas? Ponlles estrelas e escolle se as queres outra vez o ano que vén.",
+    review_empty: "Aínda non hai plantas este ano. Ao acabar a tempada poderás valoralas aquí.",
+    review_note: "Que foi ben ou mal?",
+    verdicts: { repeat: "Repetir", maybe: "Quizais", avoid: "Nunca máis" },
+    verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" },
+    next_year: "Repetir o ano que vén",
+    never_again: "Mellor non repetir",
+    your_review: (v, y) => `A túa valoración (${y}): ${v}`,
+    best_title: "Mellor día para…",
+    best_task: { sow: "Sementar e plantar", fertilize: "Aboar", water: "Regar" },
+    best_reason: {
+      rain_after: "seco e logo un chaparrón",
+      mild: "suave e seco",
+      dry: "tempo seco",
+      none: "ningún día bo nos próximos días",
+      rain_coming: "vén chuvia, agarda",
+      hot: "calor: rega ao serán",
+    },
+    today_word: "hoxe",
+    tomorrow_word: "mañá",
+    harvest_empty: "Aínda non hai colleitas apuntadas. Escolle «Colleitado» e pon a cantidade para ver aquí como medra a túa colleita.",
+    water_title: "Rega",
+    water_reason: {
+      empty: () => "Aínda non hai nada neste bancal.",
+      ok: (w) => (w.dry_days !== null && w.dry_days !== undefined ? `${w.dry_days} ${w.dry_days === 1 ? "día" : "días"} desde a última chuvia ou rega. Aínda está ben.` : "Aínda está ben."),
+      dry_days: (w) => `${w.dry_days} ${w.dry_days === 1 ? "día seco" : "días secos"}. Toca regar!`,
+      dry_weather: () => "Tempo seco e caloroso: rega.",
+      rain_coming: (w) => `Vén chuvia (${w.rain_coming}). Agarda un pouco.`,
+      sensor_dry: (w) => `Humidade do solo ${Math.round(w.moisture)} %: demasiado seco, rega.`,
+      sensor_ok: (w) => `Humidade do solo ${Math.round(w.moisture)} %: suficiente.`,
+    },
+    water_done: "Regado",
+    water_valve: (m) => `Abrir a válvula (${m} min)`,
+    water_last: (d) => `Última rega: ${d}`,
+    water_beds: (b) => `Rega estes bancais: ${b}`,
+    moisture: "Sensor de humidade do solo",
+    valve: "Válvula intelixente",
+    optional: "opcional",
+    health_check: "Que lle pasa á miña planta?",
+    health_hint: "Fai unha foto da folla ou do froito. A IA de Home Assistant míraa e propón remedios naturais.",
+    health_go: "Que a mire a IA",
+    health_busy: "A IA está mirando…",
+    health_need_photo: "Escolle antes unha foto.",
+    health_healthy: "A túa planta parece sa! 💚",
+    confidence: { low: "pouco seguro", medium: "bastante seguro", high: "seguro" },
+    remedies: "Remedios naturais",
+    health_log: "Engadir ao diario",
+    health_logged: "Engadido ao teu diario.",
+    by: "por",
+    watch_title: "Atención este mes",
+    prevent_next: "Como evitalo a próxima vez",
+    greet: { morning: "Bos días na horta!", afternoon: "Boas tardes na horta!", evening: "Boas noites na horta!", night: "Boas noites na horta!" },
+    cheer_sow: (n) => `Este mes podes sementar ${n} cultivos. Mans á obra!`,
+    cheer_harvest: (n) => (n === 1 ? "1 das túas plantas está lista para colleitar. Bo proveito!" : `${n} das túas plantas están listas para colleitar. Bo proveito!`),
+    cheer_rest: "Un mes tranquilo na horta: bo momento para planear a nova tempada.",
+    cheer_garden: (n) => (n === 1 ? "Na túa horta medra 1 planta." : `Na túa horta medran ${n} plantas.`),
+    sow_indoors: "Sementar en sementeiro",
+    sow_outdoors: "Sementar fóra",
+    plant_out: "Transplantar",
+    harvest: "Colleitar",
+    frost: "Posible xeada nocturna",
+    frost_plants: "Protexe",
+    cold: "Noite fría",
+    cold_plants: "Demasiado frío para",
+    water: "Seco e caloroso: rega a horta",
+    no_warnings: "Todo ben na horta",
+    tip: "Consello do día",
+    add_placeholder: "Que vas plantar? P. ex. Tomate",
+    add: "Engadir",
+    adding: "Engadindo…",
+    harvested: "Colleitado",
+    mark_harvested: "Colleitado",
+    remove: "Quitar",
+    planted: "Plantado",
+    days_left: (n) => (n <= 0 ? "Case listo para colleitar" : n === 1 ? "Falta 1 día, máis ou menos, para colleitar" : `Faltan uns ${n} días para colleitar`),
+    not_eaten: "Esta planta non se come: axuda ás demais",
+    harvest_states: { ready: "Listo para colleitar!", pick: "Colle o que precises", picked: "Colleitado", over: "Rematou a tempada de colleita" },
+    none_ripe: "Agora mesmo non hai nada maduro na túa horta",
+    empty_garden: "A túa horta aínda está baleira. Engade arriba a túa primeira planta e míraa medrar!",
+    wizard: "Abrir o asistente",
+    ai_note: "Completado pola IA",
+    yours: "na túa horta",
+    nothing: "Nada este mes",
+    not_setup: "Non se atopou Harvestino. Instala e configura a integración Harvestino.",
+    no_weather: "Non hai datos do tempo. Escolle unha fonte nos axustes de Harvestino.",
+    climate: {
+      temperate: "Temperado, marítimo", oceanic: "Costa suave", continental: "Continental", plains: "Verán longo e caloroso", cool: "Fresco", nordic: "Verán curto", mild: "Suave", inland: "Interior seco", warm: "Case sen xeadas", tropical: "Sen xeadas, tropical",
+      cool_south: "Hemisferio sur, terras altas frescas", temperate_south: "Hemisferio sur, temperado con xeadas", mild_south: "Hemisferio sur, suave, xeadas febles", inland_south: "Hemisferio sur, interior seco", warm_south: "Hemisferio sur, case sen xeadas", subtropical_south: "Hemisferio sur, subtropical", tropical_south: "Hemisferio sur, tropical",
+      auto: "segundo a túa localización", chosen: "escollido por ti",
+    },
+    all_crops: "Todos os cultivos. Engade plantas á túa horta para ver só esas.",
+    now: "agora",
+    months: ["xan", "feb", "mar", "abr", "mai", "xuñ", "xul", "ago", "set", "out", "nov", "dec"],
+    months_long: ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"],
+    days: ["dom", "lun", "mar", "mér", "xov", "ven", "sáb"],
+    today: "Hoxe",
+    buy: "Mercar sementes",
   },
 };
 
@@ -712,6 +1220,11 @@ const SOIL_TEXT = {
   en: { title: "Soil", own: "Same as the garden", name: { sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", mixed: "Own mix", potting: "Potting soil" }, poor: (plant, soil) => `${plant} does not suit ${soil.toLowerCase()}.`, ok: (plant, soil) => `${plant} on ${soil.toLowerCase()}:` },
   fr: { title: "Sol", own: "Comme le potager", name: { sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", mixed: "Mélange maison", potting: "Terreau" }, poor: (plant, soil) => `${plant} ne convient pas à ce sol (${soil.toLowerCase()}).`, ok: (plant, soil) => `${plant} (${soil.toLowerCase()}) :` },
   de: { title: "Boden", own: "Wie der Garten", name: { sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", mixed: "Eigene Mischung", potting: "Pflanzerde" }, poor: (plant, soil) => `${plant} passt nicht zu ${soil}.`, ok: (plant, soil) => `${plant} auf ${soil}:` },
+  it: { title: "Terreno", own: "Come il resto dell'orto", name: { sand: "Sabbia", loam: "Medio impasto", clay: "Argilla", peat: "Torba", mixed: "Miscela propria", potting: "Terriccio" }, poor: (plant, soil) => `${plant}: ${soil.toLowerCase()} non va bene.`, ok: (plant, soil) => `${plant} su ${soil.toLowerCase()}:` },
+  pl: { title: "Gleba", own: "Jak w reszcie ogrodu", name: { sand: "Piasek", loam: "Glina uprawna", clay: "Ił", peat: "Torf", mixed: "Własna mieszanka", potting: "Podłoże do donic" }, poor: (plant, soil) => `${plant}: nie pasuje tu ${soil.toLowerCase()}.`, ok: (plant, soil) => `${plant}, ${soil.toLowerCase()}:` },
+  pt: { title: "Solo", own: "Como o resto da horta", name: { sand: "Areia", loam: "Terra franca", clay: "Argila", peat: "Turfa", mixed: "Mistura própria", potting: "Substrato" }, poor: (plant, soil) => `${plant}: ${soil.toLowerCase()} não serve.`, ok: (plant, soil) => `${plant} em ${soil.toLowerCase()}:` },
+  es: { title: "Suelo", own: "Igual que el huerto", name: { sand: "Suelo arenoso", loam: "Suelo franco", clay: "Suelo arcilloso", peat: "Suelo turboso", mixed: "Mezcla propia", potting: "Sustrato" }, poor: (plant, soil) => `${plant}: no le va bien este suelo (${soil.toLowerCase()}).`, ok: (plant, soil) => `${plant} en ${soil.toLowerCase()}:` },
+  gl: { title: "Solo", own: "Igual que a horta", name: { sand: "Solo areoso", loam: "Solo franco", clay: "Solo arxiloso", peat: "Solo turboso", mixed: "Mestura propia", potting: "Substrato" }, poor: (plant, soil) => `${plant}: non lle vai ben este solo (${soil.toLowerCase()}).`, ok: (plant, soil) => `${plant} en ${soil.toLowerCase()}:` },
 };
 // How much sun a bed gets.
 const SUNS = ["", "full_sun", "partial_shade", "shade"];
@@ -720,12 +1233,22 @@ const SUN_TEXT = {
   en: { title: "Sun", "": "Not sure", full_sun: "Full sun", partial_shade: "Partial shade", shade: "Shade" },
   fr: { title: "Soleil", "": "Je ne sais pas", full_sun: "Plein soleil", partial_shade: "Mi-ombre", shade: "Ombre" },
   de: { title: "Sonne", "": "Weiß ich nicht", full_sun: "Volle Sonne", partial_shade: "Halbschatten", shade: "Schatten" },
+  it: { title: "Sole", "": "Non lo so", full_sun: "Pieno sole", partial_shade: "Mezz'ombra", shade: "Ombra" },
+  pl: { title: "Słońce", "": "Nie wiem", full_sun: "Pełne słońce", partial_shade: "Półcień", shade: "Cień" },
+  pt: { title: "Sol", "": "Não sei", full_sun: "Pleno sol", partial_shade: "Meia-sombra", shade: "Sombra" },
+  es: { title: "Sol", "": "No lo sé", full_sun: "Pleno sol", partial_shade: "Semisombra", shade: "Sombra" },
+  gl: { title: "Sol", "": "Non o sei", full_sun: "Pleno sol", partial_shade: "Media sombra", shade: "Sombra" },
 };
 const ADVICE_TEXT = {
   nl: { advice: "Zaaiadvies", next: "Wat na de oogst?", guide: "Plantbeschrijving" },
   en: { advice: "Sowing advice", next: "After the harvest?", guide: "Planting guide" },
   fr: { advice: "Conseil de semis", next: "Après la récolte ?", guide: "Guide de plantation" },
   de: { advice: "Aussaatberatung", next: "Nach der Ernte?", guide: "Pflanzanleitung" },
+  it: { advice: "Consigli di semina", next: "Dopo il raccolto?", guide: "Guida alla messa a dimora" },
+  pl: { advice: "Porady siewu", next: "Po zbiorach?", guide: "Przewodnik sadzenia" },
+  pt: { advice: "Conselhos de sementeira", next: "Depois da colheita?", guide: "Guia de plantação" },
+  es: { advice: "Consejo de siembra", next: "¿Y tras la cosecha?", guide: "Guía de plantación" },
+  gl: { advice: "Consello de sementeira", next: "E tras a colleita?", guide: "Guía de plantación" },
 };
 const PLACE_TEXT = {
   nl: {
@@ -796,6 +1319,61 @@ const PLACE_TEXT = {
     dry_days: (d) => `${d} ${d === 1 ? "Tag" : "Tage"} ohne Wasser. Zeit zum Gießen!`,
     ok: (d) => (d === 0 ? "Heute gegossen." : `Vor ${d} ${d === 1 ? "Tag" : "Tagen"} gegossen. Noch in Ordnung.`),
   },
+  it: {
+    title: "Luogo", sow_here: "Semina qui", name: { open: "Piena terra", raised: "Aiuola rialzata", greenhouse: "Serra", cold_frame: "Cassone", pot: "Vaso" },
+    hot_glass: "Nel tuo clima si coltiva soprattutto in inverno. Sotto vetro fa presto troppo caldo: tieni aperto e metti una rete ombreggiante. La pioggia non arriva, quindi annaffia tu.",
+    hint: { raised: "In un'aiuola rialzata il terreno in primavera si scalda prima e scola meglio. Si asciuga anche più in fretta: per questo il promemoria per annaffiare arriva un giorno prima.", greenhouse: "In serra la stagione inizia circa un mese prima e dura di più. La pioggia non arriva, quindi annaffia tu. Gli avvisi di gelo contano 3 gradi in più.", cold_frame: "Nel cassone le colture resistenti possono partire circa un mese prima. Quelle delicate aspettano di poter andare fuori. La pioggia non arriva, quindi annaffia tu.", pot: "Un vaso si asciuga e gela prima della piena terra: per questo gli avvisi su acqua e gelo arrivano prima." },
+    under_glass: { greenhouse: "Già possibile nella tua serra", cold_frame: "Già possibile nel tuo cassone" }, calendar: { greenhouse: "In serra", cold_frame: "Nel cassone" }, dry_inside: "Qui la pioggia non arriva. Annaffia e tocca il pulsante: terrò il conto io.",
+    dry_days: (d) => `Senz'acqua da ${d} ${d === 1 ? "giorno" : "giorni"}. È ora di annaffiare!`, ok: (d) => (d === 0 ? "Annaffiato oggi." : `Annaffiato ${d} ${d === 1 ? "giorno" : "giorni"} fa. Va ancora bene.`),
+  },
+  pl: {
+    title: "Miejsce", sow_here: "Siej tutaj", name: { open: "Grunt", raised: "Grządka podwyższona", greenhouse: "Szklarnia", cold_frame: "Inspekt", pot: "Donica" },
+    hot_glass: "W Twoim klimacie uprawia się głównie zimą. Pod szkłem szybko robi się za gorąco: zostaw otwarte i powieś siatkę cieniującą. Deszcz tu nie pada, więc podlewaj samodzielnie.",
+    hint: { raised: "Na podwyższonej grządce ziemia wiosną szybciej się nagrzewa i lepiej odprowadza wodę. Szybciej też wysycha, dlatego przypomnienie o podlewaniu przyjdzie dzień wcześniej.", greenhouse: "W szklarni sezon zaczyna się mniej więcej miesiąc wcześniej i trwa dłużej. Deszcz tu nie pada, więc podlewaj samodzielnie. Ostrzeżenia o mrozie uwzględniają 3 stopnie więcej.", cold_frame: "W inspekcie odporne rośliny mogą zacząć mniej więcej miesiąc wcześniej. Wrażliwe czekają, aż będą mogły rosnąć na zewnątrz. Deszcz tu nie pada, więc podlewaj samodzielnie.", pot: "Donica szybciej wysycha i zamarza niż grunt, dlatego ostrzeżenia o wodzie i mrozie przychodzą wcześniej." },
+    under_glass: { greenhouse: "Już możliwe w szklarni", cold_frame: "Już możliwe w inspekcie" }, calendar: { greenhouse: "W szklarni", cold_frame: "W inspekcie" }, dry_inside: "Deszcz tu nie dociera. Podlej i dotknij przycisku, a ja będę liczyć dni.",
+    dry_days: (d) => `Bez wody od ${d} ${d === 1 ? "dnia" : "dni"}. Pora podlać!`, ok: (d) => (d === 0 ? "Podlano dzisiaj." : `Podlano ${d} ${d === 1 ? "dzień" : "dni"} temu. Jeszcze w porządku.`),
+  },
+  pt: {
+    title: "Local", sow_here: "Semear aqui", name: { open: "Plena terra", raised: "Canteiro elevado", greenhouse: "Estufa", cold_frame: "Estufim", pot: "Vaso" },
+    hot_glass: "No seu clima cultiva-se sobretudo no inverno. Debaixo de vidro depressa fica quente demais: mantenha aberto e pendure uma rede de sombra. A chuva não chega, por isso regue.",
+    hint: { raised: "Num canteiro elevado a terra aquece mais cedo na primavera e escoa melhor. Também seca mais depressa, por isso o lembrete de rega chega um dia antes.", greenhouse: "Na estufa a época começa cerca de um mês antes e dura mais. A chuva não chega, por isso regue. Os avisos de geada contam com mais 3 graus.", cold_frame: "Num estufim as culturas resistentes podem começar cerca de um mês antes. As sensíveis esperam até poderem ir lá para fora. A chuva não chega, por isso regue.", pot: "Um vaso seca e gela mais depressa do que a plena terra, por isso os avisos de rega e geada chegam mais cedo." },
+    under_glass: { greenhouse: "Já possível na sua estufa", cold_frame: "Já possível no seu estufim" }, calendar: { greenhouse: "Na estufa", cold_frame: "No estufim" }, dry_inside: "Aqui a chuva não chega. Regue e toque no botão, que eu faço a conta.",
+    dry_days: (d) => `Sem água há ${d} ${d === 1 ? "dia" : "dias"}. Está na hora de regar!`, ok: (d) => (d === 0 ? "Regado hoje." : `Regado há ${d} ${d === 1 ? "dia" : "dias"}. Ainda está bem.`),
+  },
+  es: {
+    title: "Lugar",
+    sow_here: "Sembrar aquí",
+    name: { open: "Tierra", raised: "Bancal elevado", greenhouse: "Invernadero", cold_frame: "Cajonera", pot: "Maceta" },
+    hot_glass: "En tu clima la época de cultivo es el invierno. Bajo cristal hace enseguida demasiado calor: déjalo abierto y pon una malla de sombreo. La lluvia no cuenta, así que riega tú.",
+    hint: {
+      raised: "En un bancal elevado la tierra se calienta antes en primavera y drena mejor. También se seca antes, así que recibirás el aviso de riego un día antes.",
+      greenhouse: "En el invernadero la temporada empieza alrededor de un mes antes y dura más. La lluvia no cuenta, así que riega tú. Los avisos de helada tienen en cuenta 3 grados más de calor.",
+      cold_frame: "En una cajonera los cultivos resistentes pueden empezar alrededor de un mes antes. Las plantas delicadas esperan hasta poder salir fuera. La lluvia no cuenta, así que riega tú.",
+      pot: "Una maceta se seca y se hiela antes que la tierra, así que recibirás antes los avisos de riego y de helada.",
+    },
+    under_glass: { greenhouse: "Ya se puede en tu invernadero", cold_frame: "Ya se puede en tu cajonera" },
+    calendar: { greenhouse: "En el invernadero", cold_frame: "En la cajonera" },
+    dry_inside: "Aquí no entra la lluvia. Riega y pulsa el botón, y yo llevo la cuenta.",
+    dry_days: (d) => `${d} ${d === 1 ? "día" : "días"} sin agua. ¡Toca regar!`,
+    ok: (d) => (d === 0 ? "Regado hoy." : `Regado hace ${d} ${d === 1 ? "día" : "días"}. Aún está bien.`),
+  },
+  gl: {
+    title: "Lugar",
+    sow_here: "Sementar aquí",
+    name: { open: "Terra", raised: "Bancal elevado", greenhouse: "Invernadoiro", cold_frame: "Caixoeira", pot: "Testo" },
+    hot_glass: "No teu clima a época de cultivo é o inverno. Baixo cristal vai axiña demasiada calor: déixao aberto e pon unha malla de sombreo. A chuvia non conta, así que rega ti.",
+    hint: {
+      raised: "Nun bancal elevado a terra quéntase antes na primavera e drena mellor. Tamén seca antes, así que recibirás o aviso de rega un día antes.",
+      greenhouse: "No invernadoiro a tempada empeza arredor dun mes antes e dura máis. A chuvia non conta, así que rega ti. Os avisos de xeada teñen en conta 3 graos máis de calor.",
+      cold_frame: "Nunha caixoeira os cultivos resistentes poden empezar arredor dun mes antes. As plantas delicadas agardan ata poder saír fóra. A chuvia non conta, así que rega ti.",
+      pot: "Un testo seca e xéase antes ca a terra, así que recibirás antes os avisos de rega e de xeada.",
+    },
+    under_glass: { greenhouse: "Xa se pode no teu invernadoiro", cold_frame: "Xa se pode na túa caixoeira" },
+    calendar: { greenhouse: "No invernadoiro", cold_frame: "Na caixoeira" },
+    dry_inside: "Aquí non entra a chuvia. Rega e preme o botón, e eu levo a conta.",
+    dry_days: (d) => `${d} ${d === 1 ? "día" : "días"} sen auga. Toca regar!`,
+    ok: (d) => (d === 0 ? "Regado hoxe." : `Regado hai ${d} ${d === 1 ? "día" : "días"}. Aínda está ben.`),
+  },
 };
 
 const TAB_ICONS = {
@@ -815,6 +1393,7 @@ const TAB_ICONS = {
   microgreens: "mdi:grass",
   examples: "mdi:land-plots",
   weather: "mdi:weather-partly-rainy",
+  faq: "mdi:frequently-asked-questions",
   preferences: "mdi:cog-outline",
 };
 
@@ -861,7 +1440,7 @@ const CROP_ICONS = new Set([
   "shiso", "lemon_verbena", "curry_plant", "wild_garlic", "iceberg_lettuce", "frisee",
 ]);
 
-const TOUR_NAMES = { nl: "Rondleiding", en: "Tour", fr: "Visite guidée", de: "Rundgang" };
+const TOUR_NAMES = { nl: "Rondleiding", en: "Tour", fr: "Visite guidée", de: "Rundgang", it: "Tour", pl: "Przewodnik", pt: "Visita guiada", es: "Visita guiada", gl: "Visita guiada" };
 
 const loadWizard = () => import(`/moestuin_static/moestuin-wizard.js?v=${CARD_VERSION}`);
 
@@ -916,6 +1495,26 @@ const WEATHER_BANNER = {
 const weatherIcon = (condition, cls = "") =>
   `<ha-icon class="${cls}" icon="${WEATHER_ICONS[condition] || "mdi:weather-partly-cloudy"}" style="color:${WEATHER_COLORS[condition] || "#e8a317"}"></ha-icon>`;
 
+// A dial from 970 to 1050 hPa, with 1010 at the top; the arrow shows where the pressure is going.
+const TREND_TURN = { steady: 0, rising: -45, rising_fast: -90, falling: 45, falling_fast: 90 };
+const barometer = (hpa, trend, inch, t, locale) => {
+  const at = (value) => (Math.min(1050, Math.max(970, value)) - 1010) * 3;
+  const digits = inch ? 2 : 0;
+  const shown = (inch ? hpa / 33.8639 : hpa).toLocaleString(localeFor(locale), { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false });
+  const unit = inch ? "inHg" : "hPa";
+  const word = t.trends[trend] || "";
+  const ticks = [970, 990, 1010, 1030, 1050].map((v) => `<path d="M50 9v7" transform="rotate(${at(v)} 50 50)"/>`).join("");
+  return `<div class="baro" role="img" aria-label="${esc(`${t.pressure}: ${shown} ${unit}${word ? `, ${word}` : ""}`)}" title="${esc(t.pressure)}">
+    <svg viewBox="0 0 100 74" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" class="b-face"/>
+      <g class="b-ticks">${ticks}</g>
+      <path d="M50 14L54 50H46Z" class="b-hand" transform="rotate(${at(hpa).toFixed(1)} 50 50)"/><circle cx="50" cy="50" r="6" class="b-hand"/>
+    </svg>
+    <b>${esc(shown)} <small>${unit}</small></b>
+    ${word ? `<span><svg viewBox="0 0 24 24" class="b-arrow" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" transform="rotate(${TREND_TURN[trend]} 12 12)"/></svg>${esc(word)}</span>` : ""}
+  </div>`;
+};
+
 const KEYS = [
   "garden",
   "crop_database",
@@ -940,7 +1539,7 @@ const esc = (value) =>
 const round = (value) => (value === null || value === undefined || value === "" || Number.isNaN(Number(value)) ? "–" : Math.round(Number(value))); // "unknown" is a state too
 
 // The name of an inch on the screens.
-const INCH_NAMES = { nl: "inch", en: "in", fr: "po", de: "Zoll" };
+const INCH_NAMES = { nl: "inch", en: "in", fr: "po", de: "Zoll", it: "in", pl: "cala", pt: "pol.", es: "pulg.", gl: "pol." };
 
 // How temperatures (kept in °C) and rain (kept in mm) are shown; the same as units.py.
 const unitsOf = (preferences, language) => {
@@ -950,6 +1549,7 @@ const unitsOf = (preferences, language) => {
   return {
     key: `${fahrenheit}|${inch}`,
     fahrenheit,
+    inch,
     sign: fahrenheit ? "°F" : "°C",
     // A difference in temperature has no 32 degrees on top.
     degrees: (celsius, difference = false) => (!known(celsius) || !fahrenheit ? celsius : celsius * 1.8 + (difference ? 0 : 32)),
@@ -969,6 +1569,11 @@ const LOOK_TEXT = {
   en: { note: "You are looking along in this garden.", refused: "You can only look here. An administrator of Home Assistant can change that." },
   fr: { note: "Vous consultez ce potager.", refused: "Vous pouvez seulement consulter. Un administrateur de Home Assistant peut changer cela." },
   de: { note: "Du schaust in diesem Garten mit.", refused: "Du kannst hier nur schauen. Ein Administrator von Home Assistant kann das ändern." },
+  it: { note: "Stai guardando questo orto.", refused: "Qui puoi solo guardare. Un amministratore di Home Assistant può cambiarlo." },
+  pl: { note: "Oglądasz ten ogród.", refused: "Możesz tu tylko oglądać. Może to zmienić administrator Home Assistant." },
+  pt: { note: "Está a ver esta horta.", refused: "Aqui só pode ver. Um administrador do Home Assistant pode mudar isso." },
+  es: { note: "Estás viendo este huerto.", refused: "Aquí solo puedes mirar. Un administrador de Home Assistant puede cambiarlo." },
+  gl: { note: "Estás a ver esta horta.", refused: "Aquí só podes mirar. Un administrador de Home Assistant pode cambialo." },
 };
 
 // What changes the garden, per part of Harvestino. A button that is missing here still does nothing but explain.
@@ -1043,9 +1648,9 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "activities", "month", "garden", "examples", "support", "microgreens", "guide", "weather", "agenda", "notebook", "plan", "yearplan", "seeds", "health", "calendar", "preferences"], ...config };
-    // The sidebar app has a button for the preferences, so the card there goes without the tab.
-    if (config.preferences === false) this._config.tabs = this._config.tabs.filter((tab) => tab !== "preferences");
+    this._config = { tabs: ["today", "activities", "month", "garden", "examples", "support", "microgreens", "guide", "weather", "agenda", "notebook", "plan", "yearplan", "seeds", "health", "calendar", "faq", "preferences"], ...config };
+    // The sidebar app has buttons for the preferences and the questions, so the card there goes without those tabs.
+    if (config.preferences === false) this._config.tabs = this._config.tabs.filter((tab) => !["preferences", "faq"].includes(tab));
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
       this._tab = this._config.default_tab || this._config.tabs[0];
     }
@@ -1125,7 +1730,7 @@ class MoestuinCard extends HTMLElement {
   _rain(millimetres) {
     const { mmPerUnit, rainDigits, rainName } = this._units;
     const known = millimetres !== null && millimetres !== undefined;
-    return `${known ? (millimetres / mmPerUnit).toLocaleString(this._locale, { maximumFractionDigits: rainDigits }) : "–"} ${rainName}`;
+    return `${known ? (millimetres / mmPerUnit).toLocaleString(localeFor(this._locale), { maximumFractionDigits: rainDigits }) : "–"} ${rainName}`;
   }
 
   get _t() {
@@ -1375,6 +1980,12 @@ class MoestuinCard extends HTMLElement {
       this._updateSupport();
       return;
     }
+    // And for the questions, which do not depend on the garden.
+    if (this._tab === "faq" && this._faq?.isConnected) {
+      this._updateFaq();
+      this._updateTabNames();
+      return;
+    }
     // And for the example gardens, where someone may be choosing crops.
     if (this._tab === "examples" && this._examples?.isConnected && this.shadowRoot.activeElement === this._examples) {
       this._updateExamples();
@@ -1416,6 +2027,7 @@ class MoestuinCard extends HTMLElement {
     this._mountCheckups();
     this._mountPests();
     this._mountSupport();
+    this._mountFaq();
     this._mountNotebook();
     this._mountSeeds();
     this._mountHarvests();
@@ -1569,8 +2181,9 @@ class MoestuinCard extends HTMLElement {
             <div>
               <div class="w-label">${esc(t.today)}</div>
               <div class="temp">${this._degrees(now)}</div>
-              <div class="w-sub">↑ ${this._degrees(a.high)}  ↓ ${this._degrees(a.low)}  ·  ${esc(this._rain(a.precipitation))}</div>
+              <div class="w-sub"><span>↑ ${this._degrees(a.high)}  ↓ ${this._degrees(a.low)}</span>  ·  <span>${esc(this._rain(a.precipitation))}</span></div>
             </div>
+            ${a.pressure ? barometer(a.pressure, a.pressure_trend, this._units.inch, t, this._locale) : ""}
           </div>
           <div class="forecast">${(a.forecast || [])
             .map((day) => {
@@ -1763,7 +2376,7 @@ class MoestuinCard extends HTMLElement {
           ${prog ? `<div class="progress"><div class="bar"><i style="width:${prog.pct}%"></i></div><div class="p-text">${esc(t.days_left(prog.left))}</div></div>` : ""}
           ${!p.harvested && t.harvest_states[p.harvest_state] ? `<div class="p-text state-${esc(p.harvest_state)}">${esc(p.eaten === false && p.harvest_state === "pick" ? t.not_eaten : t.harvest_states[p.harvest_state])}</div>` : ""}
           <div class="muted small">
-            ${p.planted_on ? `${esc(t.planted)}: ${esc(new Date(p.planted_on + "T12:00:00").toLocaleDateString(this._locale))}` : ""}
+            ${p.planted_on ? `${esc(t.planted)}: ${esc(inWords(new Date(p.planted_on + "T12:00:00").toLocaleDateString(localeFor(this._locale)), this._locale))}` : ""}
             ${p.planned && !p.harvested ? `<div class="plan-line">🗓️ <b>${esc(t.plan_actions[p.planned.action])}: ${esc(this._fmtDate(p.planned.date, { weekday: "short", day: "numeric", month: "long" }))}</b></div>` : ""}
             ${!p.harvested && p.harvest_from > this._isoToday() ? `<div class="plan-line">🧺 ${esc(t.harvest_from(this._fmtDate(p.harvest_from, { day: "numeric", month: "long" })))}</div>` : ""}
             ${!p.harvested && p.harvest_state === "planned" && !p.planned && !p.planted_on ? `<div class="plan-line">${esc(t.no_date)}</div>` : ""}
@@ -1809,7 +2422,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   _fmtDate(iso, opts = { day: "numeric", month: "short" }) {
-    return new Date(iso + "T12:00:00").toLocaleDateString(this._locale, opts);
+    return inWords(new Date(iso + "T12:00:00").toLocaleDateString(localeFor(this._locale), opts), this._locale);
   }
 
   _render_agenda() {
@@ -1932,7 +2545,7 @@ class MoestuinCard extends HTMLElement {
     const rowsH = Object.values(totals).sort((a, b) => b.kg - a.kg);
     const maxKg = Math.max(0.001, ...rowsH.map((r) => r.kg));
     const sumKg = rowsH.reduce((s, r) => s + r.kg, 0);
-    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(this._locale);
+    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(localeFor(this._locale));
     const harvest = `
       <section class="box">
         <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
@@ -3200,6 +3813,31 @@ class MoestuinCard extends HTMLElement {
     };
   }
 
+  // ---------- frequently asked questions (moestuin-faq.js) ----------
+
+  _render_faq() {
+    return `<div id="faq-slot"></div>`;
+  }
+
+  _mountFaq() {
+    const slot = this.shadowRoot.querySelector("#faq-slot");
+    if (!slot) return;
+    if (!this._faq) {
+      this._faq = document.createElement("moestuin-faq");
+      if (!customElements.get("moestuin-faq")) {
+        import(new URL(`./moestuin-faq.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load the questions", err)
+        );
+      }
+    }
+    slot.replaceWith(this._faq);
+    this._updateFaq();
+  }
+
+  _updateFaq() {
+    this._faq.context = { language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
+  }
+
   // ---------- year plan (moestuin-yearplan.js) ----------
 
   _render_yearplan() {
@@ -3371,6 +4009,16 @@ const STYLES = `
   .w-label { font-weight: 700; opacity: 0.75; }
   .temp { font-size: 2.8rem; font-weight: 800; line-height: 1; }
   .w-sub { opacity: 0.85; margin-top: 2px; }
+  .w-sub span { white-space: nowrap; }
+  .baro { margin-left: auto; flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.25; }
+  .baro > svg { width: 84px; overflow: hidden; }
+  .b-face { fill: rgba(255,255,255,0.6); }
+  .b-ticks { stroke: #2b2a20; stroke-width: 3; stroke-linecap: round; opacity: 0.45; }
+  .b-hand { fill: #2b2a20; }
+  .baro b { font-size: 0.95rem; white-space: nowrap; margin-top: 2px; }
+  .baro small { font-weight: 400; font-size: 0.75rem; }
+  .baro span { display: inline-flex; align-items: center; gap: 3px; font-size: 0.78rem; }
+  .b-arrow { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .forecast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
   .day {
     background: rgba(255,255,255,0.78); border-radius: 14px; text-align: center; padding: 8px 2px;

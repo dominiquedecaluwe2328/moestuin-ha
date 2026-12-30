@@ -1,7 +1,7 @@
 """Texts from the data files in more languages than Dutch and English.
 
-The data files hold every text in Dutch and English. For French and German the English
-text is looked up in data/i18n/<language>.json, made by tools/gen_i18n.py. A text that
+The data files hold every text in Dutch and English. For every other language the
+English text is looked up in data/i18n/<language>.json, made by tools/gen_i18n.py. A text that
 has no translation is shown in English.
 """
 
@@ -16,7 +16,9 @@ from .const import DEFAULT_LANGUAGE
 
 FOLDER = Path(__file__).parent / "data" / "i18n"
 # How the languages are called in the questions for the AI.
-LANGUAGE_NAMES = {"nl": "Dutch", "en": "English", "fr": "French", "de": "German"}
+LANGUAGE_NAMES = {"nl": "Dutch", "en": "English", "fr": "French", "de": "German",
+                  "it": "Italian", "pl": "Polish", "pt": "European Portuguese",
+                  "es": "European Spanish", "gl": "Galician"}
 BUILT_IN = ("nl", "en")  # these are in the data files themselves
 
 

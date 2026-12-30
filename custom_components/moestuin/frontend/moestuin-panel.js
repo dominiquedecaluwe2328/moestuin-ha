@@ -3,16 +3,24 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.82.0";
+const PANEL_VERSION = "0.88.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "microgreens", "guide", "weather"];
 
+// Parts with a button at the top right, on every screen: the element of the button and its icon.
+const BUTTONS = { faq: "mdi:frequently-asked-questions", preferences: "mdi:cog" };
+
 const NAMES = {
-  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", preferences: "Voorkeuren", close: "Sluiten" },
-  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", preferences: "Preferences", close: "Close" },
-  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", preferences: "Préférences", close: "Fermer" },
-  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", preferences: "Einstellungen", close: "Schließen" },
+  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", faq: "Veelgestelde vragen", preferences: "Voorkeuren", close: "Sluiten" },
+  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", faq: "Frequently asked questions", preferences: "Preferences", close: "Close" },
+  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", faq: "Questions fréquentes", preferences: "Préférences", close: "Fermer" },
+  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", faq: "Häufige Fragen", preferences: "Einstellungen", close: "Schließen" },
+  it: { garden: "Il mio orto", plan: "Pianificatore", activities: "Lavori", notebook: "Quaderno", examples: "Orti di esempio", support: "Piante alleate", microgreens: "Microgreens", guide: "Enciclopedia", weather: "Storico del meteo", faq: "Domande frequenti", preferences: "Preferenze", close: "Chiudi" },
+  pl: { garden: "Mój ogród", plan: "Planer ogrodu", activities: "Prace", notebook: "Notatnik", examples: "Przykładowe ogrody", support: "Rośliny pomocne", microgreens: "Mikroliście", guide: "Encyklopedia", weather: "Historia pogody", faq: "Częste pytania", preferences: "Ustawienia", close: "Zamknij" },
+  pt: { garden: "A minha horta", plan: "Planeador", activities: "Trabalhos", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas companheiras", microgreens: "Microverdes", guide: "Enciclopédia", weather: "Histórico do tempo", faq: "Perguntas frequentes", preferences: "Preferências", close: "Fechar" },
+  es: { garden: "Mi huerto", plan: "Plano del huerto", activities: "Labores", notebook: "Cuaderno", examples: "Huertos de ejemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial del tiempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Cerrar" },
+  gl: { garden: "A miña horta", plan: "Plano da horta", activities: "Labores", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial do tempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Pechar" },
 };
 
 const loadCard = () =>
@@ -72,7 +80,7 @@ class MoestuinPanel extends HTMLElement {
     // From the weather history: change the location.
     this._onPreferences = (ev) => {
       ev.preventDefault();
-      this._showPreferences(true);
+      this._showButtonPage("preferences");
       this.scrollTop = 0;
     };
     this.addEventListener("moestuin-open-preferences", this._onPreferences);
@@ -97,7 +105,7 @@ class MoestuinPanel extends HTMLElement {
       // Only the names: building again would throw away what someone is doing.
       this._shownLanguage = this._language;
       this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => (b.textContent = this._words[b.dataset.view]));
-      this._updateGear();
+      this._updateButtons();
     }
     for (const card of this._cards) card.hass = this._hass;
     this._updateWizard();
@@ -137,7 +145,7 @@ class MoestuinPanel extends HTMLElement {
       if (this._wizard.parentNode !== slot) slot.appendChild(this._wizard);
     }
     // The planner, activities, notebook, example gardens, supporting plants, microgreens, encyclopedia and weather history also work while the garden is still empty.
-    const full = this._view === "preferences" || (this._layout === "wide" && FULL_VIEWS.includes(this._view));
+    const full = this._view in BUTTONS || (this._layout === "wide" && FULL_VIEWS.includes(this._view));
     slot.hidden = !show || full;
     this.shadowRoot.querySelector(".grid").hidden = show || full;
     this.shadowRoot.querySelector("moestuin-ad").hidden = show || full;
@@ -178,12 +186,13 @@ class MoestuinPanel extends HTMLElement {
         .views button[aria-selected="true"] { background: #fff; color: #2f6f38; font-weight: 700; }
         .content { padding: 16px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
         .grid { display: grid; gap: 16px; }
-        #gear {
-          margin-left: auto; width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+        .buttons { margin-left: auto; display: flex; flex: none; }
+        .buttons button {
+          width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
           color: #fff; background: none; border: none; border-radius: 50%; cursor: pointer;
         }
-        #gear:hover { background: rgba(255,255,255,0.16); }
-        #gear:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+        .buttons button:hover { background: rgba(255,255,255,0.16); }
+        .buttons button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
         [hidden] { display: none !important; }
         #wizard { padding: 8px 0 24px; }
         .grid.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
@@ -201,11 +210,11 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="guide">${words.guide}</button>
           <button role="tab" data-view="weather">${words.weather}</button>
         </div>` : ""}
-        <button id="gear"><ha-icon></ha-icon></button>
+        <div class="buttons">${Object.keys(BUTTONS).map((page) => `<button data-page="${page}"><ha-icon></ha-icon></button>`).join("")}</div>
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
-      </div><moestuin-ad></moestuin-ad>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}<div id="preferences" hidden></div><moestuin-kofi></moestuin-kofi></div>`;
+      </div><moestuin-ad></moestuin-ad>${wide ? FULL_VIEWS.map((view) => `<div id="${view}" hidden></div>`).join("") : ""}${Object.keys(BUTTONS).map((page) => `<div id="${page}" hidden></div>`).join("")}<moestuin-kofi></moestuin-kofi></div>`;
     const make = (config) => {
       const card = document.createElement("moestuin-card");
       card.setConfig(config);
@@ -226,45 +235,48 @@ class MoestuinPanel extends HTMLElement {
         ].map(([col, card]) => (col.appendChild(card), card))
       : [left.appendChild(make({ wizard: false, preferences: false }))];
     if (wide) this._wireViews(make);
-    this._wirePreferences(make);
+    this._wireButtons(make);
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
   }
 
-  // The gear opens the preferences on every screen, and closes them again.
-  _wirePreferences(make) {
-    const page = this.shadowRoot.getElementById("preferences");
-    this._showPreferences = (open) => {
-      if (open && this._view !== "preferences") this._before = this._view;
-      this._view = open ? "preferences" : this._before === "preferences" ? undefined : this._before;
-      if (open && !page.firstChild) {
-        const card = make({ tabs: ["preferences"], wizard: false });
+  // The questions and the preferences open with a button on every screen, and close again with it.
+  _wireButtons(make) {
+    // Without a page: back to where someone was.
+    this._showButtonPage = (view) => {
+      if (view && !(this._view in BUTTONS)) this._before = this._view;
+      this._view = view || this._before;
+      const page = view && this.shadowRoot.getElementById(view);
+      if (page && !page.firstChild) {
+        const card = make({ tabs: [view], wizard: false });
         page.appendChild(card);
         this._cards.push(card);
         card.hass = this._hass;
       }
-      page.hidden = !open;
-      this._updateGear();
+      for (const id of Object.keys(BUTTONS)) this.shadowRoot.getElementById(id).hidden = id !== view;
+      this._updateButtons();
       this._updateWizard();
     };
-    this.shadowRoot.getElementById("gear").addEventListener("click", () => {
-      const open = this._view !== "preferences";
-      this._showPreferences(open);
+    this.shadowRoot.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => {
+      const open = this._view !== button.dataset.page;
+      this._showButtonPage(open ? button.dataset.page : undefined);
       if (!open && this._layout === "wide") this._showView(this._view || "garden");
       this.scrollTop = 0;
-    });
-    if (this._view === "preferences") this._showPreferences(true);
-    else this._updateGear();
+    }));
+    if (this._view in BUTTONS) this._showButtonPage(this._view);
+    else this._updateButtons();
   }
 
-  _updateGear() {
-    const open = this._view === "preferences";
-    const gear = this.shadowRoot.getElementById("gear");
-    const label = open ? this._words.close : this._words.preferences;
-    gear.title = label;
-    gear.setAttribute("aria-label", label);
-    gear.querySelector("ha-icon").setAttribute("icon", open ? "mdi:close" : "mdi:cog");
-    if (open) for (const id of FULL_VIEWS) this.shadowRoot.getElementById(id)?.toggleAttribute("hidden", true);
-    if (open) this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-selected", "false"));
+  _updateButtons() {
+    this.shadowRoot.querySelectorAll("[data-page]").forEach((button) => {
+      const { page } = button.dataset;
+      const label = page === this._view ? this._words.close : this._words[page];
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.querySelector("ha-icon").setAttribute("icon", page === this._view ? "mdi:close" : BUTTONS[page]);
+    });
+    if (!(this._view in BUTTONS)) return;
+    for (const id of FULL_VIEWS) this.shadowRoot.getElementById(id)?.toggleAttribute("hidden", true);
+    this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-selected", "false"));
   }
 
   // A plant that was tapped in one of the cards opens on the encyclopedia page.
@@ -282,7 +294,7 @@ class MoestuinPanel extends HTMLElement {
     const buttons = [...this.shadowRoot.querySelectorAll("[data-view]")];
     const show = (view) => {
       this._view = view;
-      this.shadowRoot.getElementById("preferences").hidden = true;
+      for (const id of Object.keys(BUTTONS)) this.shadowRoot.getElementById(id).hidden = true;
       this._back = null;
       const page = FULL_VIEWS.includes(view) && this.shadowRoot.getElementById(view);
       if (page && !page.firstChild) {
@@ -297,7 +309,7 @@ class MoestuinPanel extends HTMLElement {
     buttons.forEach((b) =>
       b.addEventListener("click", () => {
         show(b.dataset.view);
-        this._updateGear();
+        this._updateButtons();
         this._updateWizard();
       })
     );
@@ -322,7 +334,7 @@ class MoestuinPanel extends HTMLElement {
       back.card.focusPlant(back.id);
     });
     this._showView = show;
-    show(this._view === "preferences" ? this._before || "garden" : this._view || "garden");
+    show(this._view in BUTTONS ? this._before || "garden" : this._view || "garden");
   }
 }
 

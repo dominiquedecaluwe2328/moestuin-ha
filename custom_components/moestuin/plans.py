@@ -82,6 +82,46 @@ TEXTS: Final[dict[str, dict[str, str]]] = {
         "weather_history": "Das Wetter der letzten zehn Jahre gehört zu Harvestino Plus.",
         "photos": "Fotos deiner Pflanzen gehören zu Harvestino Plus.",
     },
+    "it": {
+        "full": "La versione gratuita ha posto per {limit} piante. Togli una pianta, spunta quella già raccolta o passa a Harvestino Plus.",
+        "too_many": "Queste sono {count} piante e hai ancora posto per {left}. Lasciane fuori qualcuna o passa a Harvestino Plus.",
+        "left_out": "La versione gratuita ha posto per {limit} piante. Queste non ci stanno più: {crops}.",
+        "year_plan": "Il piano annuale fa parte di Harvestino Plus.",
+        "weather_history": "Il meteo degli ultimi dieci anni fa parte di Harvestino Plus.",
+        "photos": "Le foto delle tue piante fanno parte di Harvestino Plus.",
+    },
+    "pl": {
+        "full": "Wersja bezpłatna mieści {limit} roślin. Usuń roślinę, odhacz zebraną albo wybierz Harvestino Plus.",
+        "too_many": "Liczba tych roślin: {count}, a wolnych miejsc: {left}. Pomiń kilka albo wybierz Harvestino Plus.",
+        "left_out": "Wersja bezpłatna mieści {limit} roślin. Te już się nie mieszczą: {crops}.",
+        "year_plan": "Plan roczny jest częścią Harvestino Plus.",
+        "weather_history": "Pogoda z ostatnich dziesięciu lat jest częścią Harvestino Plus.",
+        "photos": "Zdjęcia Twoich roślin są częścią Harvestino Plus.",
+    },
+    "pt": {
+        "full": "A versão gratuita tem lugar para {limit} plantas. Retire uma planta, assinale uma já colhida ou adira ao Harvestino Plus.",
+        "too_many": "São {count} plantas e ainda tem lugar para {left}. Deixe algumas de fora ou adira ao Harvestino Plus.",
+        "left_out": "A versão gratuita tem lugar para {limit} plantas. Estas já não cabem: {crops}.",
+        "year_plan": "O plano anual faz parte do Harvestino Plus.",
+        "weather_history": "O tempo dos últimos dez anos faz parte do Harvestino Plus.",
+        "photos": "As fotos das suas plantas fazem parte do Harvestino Plus.",
+    },
+    "es": {
+        "full": "La versión gratuita admite {limit} plantas. Quita una planta, marca una ya cosechada o consigue Harvestino Plus.",
+        "too_many": "Son {count} plantas y te queda sitio para {left} más. Deja alguna fuera o consigue Harvestino Plus.",
+        "left_out": "La versión gratuita admite {limit} plantas. Ya no caben estas: {crops}.",
+        "year_plan": "El plan anual es parte de Harvestino Plus.",
+        "weather_history": "El tiempo de los últimos diez años es parte de Harvestino Plus.",
+        "photos": "Las fotos de tus plantas son parte de Harvestino Plus.",
+    },
+    "gl": {
+        "full": "A versión de balde admite {limit} plantas. Quita unha planta, marca unha xa colleitada ou consegue Harvestino Plus.",
+        "too_many": "Son {count} plantas e quédache sitio para {left} máis. Deixa algunha fóra ou consegue Harvestino Plus.",
+        "left_out": "A versión de balde admite {limit} plantas. Xa non caben estas: {crops}.",
+        "year_plan": "O plan anual é parte de Harvestino Plus.",
+        "weather_history": "O tempo dos últimos dez anos é parte de Harvestino Plus.",
+        "photos": "As fotos das túas plantas son parte de Harvestino Plus.",
+    },
 }
 
 

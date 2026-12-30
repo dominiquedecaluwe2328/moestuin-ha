@@ -3,19 +3,35 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 import logging
 from typing import Any
 
+from homeassistant.components.weather import DOMAIN as WEATHER_DOMAIN, WeatherEntityFeature
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import STATE_UNAVAILABLE, UnitOfPrecipitationDepth, UnitOfTemperature
-from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant
+from homeassistant.const import (
+    CONF_LATITUDE,
+    CONF_LONGITUDE,
+    STATE_UNAVAILABLE,
+    UnitOfPrecipitationDepth,
+    UnitOfPressure,
+    UnitOfTemperature,
+)
+from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
-from homeassistant.util.unit_conversion import BaseUnitConverter, DistanceConverter, TemperatureConverter
+from homeassistant.util.unit_conversion import (
+    BaseUnitConverter,
+    DistanceConverter,
+    PressureConverter,
+    TemperatureConverter,
+)
 
+from .barometer import Barometer
+from .climate import garden_location, is_near
 from .const import (
     CONF_WEATHER_ENTITY,
     DOMAIN,
@@ -60,6 +76,9 @@ class GardenWeather:
     condition: str | None
     temperature: float | None
     days: list[ForecastDay] = field(default_factory=list)
+    # In hPa, and the change over the last three hours.
+    pressure: float | None = None
+    pressure_change: float | None = None
 
     @property
     def today(self) -> ForecastDay | None:
@@ -94,6 +113,14 @@ def to_float(value: Any) -> float | None:
         return float(value)
     except (TypeError, ValueError):
         return None
+
+
+def pressure_of(state: State | None) -> float | None:
+    """Return the air pressure of a weather entity in hPa."""
+    if state is None:
+        return None
+    unit = state.attributes.get("pressure_unit")
+    return convert_value(to_float(state.attributes.get("pressure")), unit, UnitOfPressure.HPA, PressureConverter)
 
 
 def parse_forecast(state_attributes: dict[str, Any], condition: str | None, forecast: list[dict[str, Any]]) -> GardenWeather:
@@ -150,6 +177,7 @@ class WeatherCoordinator(DataUpdateCoordinator[GardenWeather]):
             name=f"{DOMAIN} weather",
             update_interval=WEATHER_UPDATE_INTERVAL,
         )
+        self._barometer = Barometer(hass)
 
     @property
     def weather_entity(self) -> str | None:
@@ -157,30 +185,89 @@ class WeatherCoordinator(DataUpdateCoordinator[GardenWeather]):
         entry = self.config_entry
         return entry.options.get(CONF_WEATHER_ENTITY, entry.data.get(CONF_WEATHER_ENTITY))
 
+    def _other_sources(self) -> list[str]:
+        """Return the other weather entities that are surely about the place of the garden."""
+        garden = garden_location(self.hass, self.config_entry)
+        home = (self.hass.config.latitude, self.hass.config.longitude)
+        found = []
+        for entity in er.async_get(self.hass).entities.values():
+            if entity.domain != WEATHER_DOMAIN or entity.disabled or entity.entity_id == self.weather_entity:
+                continue
+            if (source := self.hass.config_entries.async_get_entry(entity.config_entry_id or "")) is None:
+                continue
+            settings = {**source.data, **source.options}
+            place = home if settings.get("track_home") else (settings.get(CONF_LATITUDE), settings.get(CONF_LONGITUDE))
+            if None not in place and is_near(*garden, *place):
+                found.append(entity.entity_id)
+        return found
+
     def async_refresh_when_available(self) -> CALLBACK_TYPE:
-        """Fetch as soon as the weather entity appears: after a restart it often starts later than we do."""
+        """Fetch as soon as a weather entity appears: after a restart it often starts later than we do."""
 
         async def _state_changed(event: Event[EventStateChangedData]) -> None:
             old, new = event.data["old_state"], event.data["new_state"]
             was_away = old is None or old.state == STATE_UNAVAILABLE
-            if was_away and new is not None and new.state != STATE_UNAVAILABLE:
+            if not was_away or new is None or new.state == STATE_UNAVAILABLE:
+                return
+            # Another source only matters while something is missing.
+            if new.entity_id == self.weather_entity or (
+                self.last_update_success
+                and self.data
+                and (len(self.data.days) < FORECAST_DAYS or self.data.pressure is None)
+            ):
                 await self.async_refresh()
 
-        return async_track_state_change_event(self.hass, self.weather_entity or [], _state_changed)
+        sources = [self.weather_entity, *self._other_sources()] if self.weather_entity else []
+        return async_track_state_change_event(self.hass, sources, _state_changed)
+
+    async def _async_forecast(self, entity_id: str) -> list[dict[str, Any]]:
+        response = await self.hass.services.async_call(
+            "weather",
+            "get_forecasts",
+            {"entity_id": entity_id, "type": "daily"},
+            blocking=True,
+            return_response=True,
+        )
+        return ((response or {}).get(entity_id) or {}).get("forecast") or []
+
+    async def _async_complete(self, weather: GardenWeather) -> None:
+        """Add the last days from another source when the chosen one does not look far enough ahead."""
+        today = dt_util.now().date()
+        for entity_id in self._other_sources():
+            if not weather.days or len(weather.days) >= FORECAST_DAYS:
+                return
+            state = self.hass.states.get(entity_id)
+            if state is None or state.state == STATE_UNAVAILABLE:
+                continue
+            if not state.attributes.get("supported_features", 0) & WeatherEntityFeature.FORECAST_DAILY:
+                continue
+            try:
+                forecast = await self._async_forecast(entity_id)
+            except HomeAssistantError as err:
+                _LOGGER.debug("Could not get the forecast of %s: %s", entity_id, err)
+                continue
+            for day in parse_forecast(dict(state.attributes), state.state, forecast).days:
+                # Only the days that follow on, without a gap.
+                follows = day.day == weather.days[-1].day + timedelta(days=1)
+                if follows and day.high is not None and (day.day - today).days < FORECAST_DAYS:
+                    weather.days.append(day)
+
+    async def _async_add_pressure(self, weather: GardenWeather) -> None:
+        for entity_id in (self.weather_entity, *self._other_sources()):
+            if entity_id and (pressure := pressure_of(self.hass.states.get(entity_id))) is not None:
+                weather.pressure = pressure
+                weather.pressure_change = await self._barometer.async_add(entity_id, pressure)
+                return
 
     async def _async_update_data(self) -> GardenWeather:
         entity_id = self.weather_entity
         if not entity_id or (state := self.hass.states.get(entity_id)) is None or state.state == STATE_UNAVAILABLE:
             raise UpdateFailed(f"Weather entity {entity_id} is not available")
         try:
-            response = await self.hass.services.async_call(
-                "weather",
-                "get_forecasts",
-                {"entity_id": entity_id, "type": "daily"},
-                blocking=True,
-                return_response=True,
-            )
+            forecast = await self._async_forecast(entity_id)
         except HomeAssistantError as err:
             raise UpdateFailed(f"Could not get the forecast: {err}") from err
-        forecast = ((response or {}).get(entity_id) or {}).get("forecast") or []
-        return parse_forecast(dict(state.attributes), state.state, forecast)
+        weather = parse_forecast(dict(state.attributes), state.state, forecast)
+        await self._async_complete(weather)
+        await self._async_add_pressure(weather)
+        return weather

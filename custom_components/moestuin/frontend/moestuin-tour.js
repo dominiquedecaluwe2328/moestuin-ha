@@ -12,6 +12,11 @@ const TEXTS = {
   en: { next: "Next", back: "Back", done: "Done", close: "Close the tour", label: "Tour", count: (i, n) => `${i} of ${n}` },
   fr: { next: "Suivant", back: "Précédent", done: "Terminé", close: "Fermer la visite", label: "Visite guidée", count: (i, n) => `${i} sur ${n}` },
   de: { next: "Weiter", back: "Zurück", done: "Fertig", close: "Rundgang schließen", label: "Rundgang", count: (i, n) => `${i} von ${n}` },
+  it: { next: "Avanti", back: "Indietro", done: "Fatto", close: "Chiudi il tour", label: "Tour", count: (i, n) => `${i} di ${n}` },
+  pl: { next: "Dalej", back: "Wstecz", done: "Gotowe", close: "Zamknij przewodnik", label: "Przewodnik", count: (i, n) => `${i} z ${n}` },
+  pt: { next: "Seguinte", back: "Voltar", done: "Pronto", close: "Fechar a visita", label: "Visita guiada", count: (i, n) => `${i} de ${n}` },
+  es: { next: "Siguiente", back: "Atrás", done: "Listo", close: "Cerrar la visita", label: "Visita guiada", count: (i, n) => `${i} de ${n}` },
+  gl: { next: "Seguinte", back: "Atrás", done: "Listo", close: "Pechar a visita", label: "Visita guiada", count: (i, n) => `${i} de ${n}` },
 };
 
 const GAP = 10; // between the part and the text

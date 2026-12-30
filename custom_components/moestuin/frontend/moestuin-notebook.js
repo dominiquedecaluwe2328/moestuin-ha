@@ -5,6 +5,8 @@
  * The notes are kept in notebook.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     write: "Notitie schrijven", new_title: "Nieuwe notitie", edit_title: "Notitie aanpassen",
@@ -69,6 +71,56 @@ const TEXTS = {
     diary: "Aus deinem Gartentagebuch", plant: "Bei der Pflanze", review: "Rückblick",
     need: "Schreib zuerst etwas oder füge ein Foto hinzu.", failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
     load_failed: "Deine Notizen konnten nicht geladen werden.", again: "Noch einmal versuchen",
+  },
+  it: {
+    write: "Scrivi una nota", new_title: "Nuova nota", edit_title: "Modifica nota", title: "Titolo", optional: "Facoltativo", text: "Nota", text_hint: "Un'idea, qualcosa che hai notato o qualcosa per l'anno prossimo", date: "Data", about: "Di che cosa parla?", whole: "Tutto l'orto", beds: "Aiuole", plants: "Piante", past: "Piante di prima",
+    pin: "Tieni in alto", pinned: "In evidenza", photo: "Aggiungi foto", other_photo: "Altra foto", no_photo: "Togli foto", photo_alt: "Foto della nota", save: "Salva", saving: "Salvo…", cancel: "Annulla", edit: "Modifica", remove: "Elimina", removed: "Nota eliminata.", undo: "Annulla",
+    search: "Cerca nelle tue note", show: "Mostra", all: "Tutto", own: "Solo il quaderno", empty: "Il tuo quaderno è ancora vuoto. Scrivi quello che vuoi ricordare: quale varietà era buona, dove batte il sole o che cosa farai diversamente l'anno prossimo.", nothing: "Nessuna nota trovata.", more: "Mostra altro",
+    diary: "Dal tuo diario", plant: "Con la pianta", review: "Valutazione", need: "Prima scrivi qualcosa o aggiungi una foto.", failed: "Non ha funzionato. Riprova.", load_failed: "Non è stato possibile caricare le note.", again: "Riprova",
+  },
+  pl: {
+    write: "Napisz notatkę", new_title: "Nowa notatka", edit_title: "Zmień notatkę", title: "Tytuł", optional: "Opcjonalnie", text: "Notatka", text_hint: "Pomysł, spostrzeżenie albo coś na przyszły rok", date: "Data", about: "Czego dotyczy?", whole: "Cały ogród", beds: "Grządki", plants: "Rośliny", past: "Dawne rośliny",
+    pin: "Trzymaj na górze", pinned: "Przypięte", photo: "Dodaj zdjęcie", other_photo: "Inne zdjęcie", no_photo: "Usuń zdjęcie", photo_alt: "Zdjęcie do notatki", save: "Zapisz", saving: "Zapisuję…", cancel: "Anuluj", edit: "Zmień", remove: "Usuń", removed: "Usunięto notatkę.", undo: "Cofnij",
+    search: "Szukaj w notatkach", show: "Pokaż", all: "Wszystko", own: "Tylko notatnik", empty: "Twój notatnik jest jeszcze pusty. Zapisz to, co chcesz zapamiętać: która odmiana smakowała, gdzie pada słońce albo co zrobisz inaczej za rok.", nothing: "Nie znaleziono notatek.", more: "Pokaż więcej",
+    diary: "Z dziennika ogrodu", plant: "Przy roślinie", review: "Ocena", need: "Najpierw coś napisz lub dodaj zdjęcie.", failed: "Nie udało się. Spróbuj ponownie.", load_failed: "Nie udało się wczytać notatek.", again: "Spróbuj ponownie",
+  },
+  pt: {
+    write: "Escrever uma nota", new_title: "Nova nota", edit_title: "Alterar nota", title: "Título", optional: "Opcional", text: "Nota", text_hint: "Uma ideia, algo em que reparou ou algo para o próximo ano", date: "Data", about: "É sobre o quê?", whole: "A horta toda", beds: "Canteiros", plants: "Plantas", past: "Plantas anteriores",
+    pin: "Manter no topo", pinned: "Afixadas", photo: "Juntar foto", other_photo: "Outra foto", no_photo: "Retirar foto", photo_alt: "Foto da nota", save: "Guardar", saving: "A guardar…", cancel: "Cancelar", edit: "Alterar", remove: "Eliminar", removed: "Nota eliminada.", undo: "Anular",
+    search: "Procurar nas suas notas", show: "Mostrar", all: "Tudo", own: "Só o caderno", empty: "O seu caderno ainda está vazio. Escreva o que quer recordar: que variedade era boa, onde bate o sol ou o que vai fazer de outra forma no próximo ano.", nothing: "Nenhuma nota encontrada.", more: "Mostrar mais",
+    diary: "Do seu diário", plant: "Junto à planta", review: "Avaliação", need: "Escreva primeiro alguma coisa ou junte uma foto.", failed: "Não resultou. Tente de novo.", load_failed: "Não foi possível carregar as suas notas.", again: "Tentar de novo",
+  },
+  es: {
+    write: "Escribir una nota", new_title: "Nota nueva", edit_title: "Cambiar la nota",
+    title: "Título", optional: "Opcional", text: "Nota",
+    text_hint: "Una idea, algo que has visto o algo para el año que viene", date: "Fecha",
+    about: "¿De qué trata?", whole: "Todo el huerto", beds: "Bancales", plants: "Plantas", past: "Plantas anteriores",
+    pin: "Mantener arriba", pinned: "Fijada",
+    photo: "Añadir foto", other_photo: "Otra foto", no_photo: "Quitar foto", photo_alt: "Foto de la nota",
+    save: "Guardar", saving: "Guardando…", cancel: "Cancelar", edit: "Cambiar", remove: "Eliminar",
+    removed: "Nota eliminada.", undo: "Deshacer",
+    search: "Buscar en tus notas", show: "Mostrar", all: "Todo", own: "Solo el cuaderno",
+    empty: "Tu cuaderno todavía está vacío. Apunta lo que quieras recordar: qué variedad estaba rica, dónde da el sol o qué harás distinto el año que viene.",
+    nothing: "No se han encontrado notas.", more: "Ver más",
+    diary: "De tu diario de cultivo", plant: "De la planta", review: "Valoración",
+    need: "Escribe algo antes o añade una foto.", failed: "No ha funcionado. Inténtalo de nuevo.",
+    load_failed: "No se han podido cargar tus notas.", again: "Reintentar",
+  },
+  gl: {
+    write: "Escribir unha nota", new_title: "Nota nova", edit_title: "Cambiar a nota",
+    title: "Título", optional: "Opcional", text: "Nota",
+    text_hint: "Unha idea, algo que viches ou algo para o ano que vén", date: "Data",
+    about: "De que trata?", whole: "Toda a horta", beds: "Bancais", plants: "Plantas", past: "Plantas anteriores",
+    pin: "Manter arriba", pinned: "Fixada",
+    photo: "Engadir foto", other_photo: "Outra foto", no_photo: "Quitar foto", photo_alt: "Foto da nota",
+    save: "Gardar", saving: "Gardando…", cancel: "Cancelar", edit: "Cambiar", remove: "Eliminar",
+    removed: "Nota eliminada.", undo: "Desfacer",
+    search: "Buscar nas túas notas", show: "Mostrar", all: "Todo", own: "Só o caderno",
+    empty: "O teu caderno aínda está baleiro. Apunta o que queiras lembrar: que variedade estaba rica, onde dá o sol ou que farás distinto o ano que vén.",
+    nothing: "Non se atoparon notas.", more: "Ver máis",
+    diary: "Do teu diario de cultivo", plant: "Da planta", review: "Valoración",
+    need: "Escribe algo antes ou engade unha foto.", failed: "Non funcionou. Téntao de novo.",
+    load_failed: "Non se puideron cargar as túas notas.", again: "Tentar de novo",
   },
 };
 const PAGE = 30; // notes at a time
@@ -315,7 +367,7 @@ class MoestuinNotebook extends HTMLElement {
   }
 
   _date(iso, options) {
-    return new Date(`${iso}T12:00:00`).toLocaleDateString(this._context.locale, options);
+    return inWords(new Date(`${iso}T12:00:00`).toLocaleDateString(localeFor(this._context.locale), options), this._context.locale);
   }
 
   // Turn a media-source id into a signed URL, and draw again once it is known.

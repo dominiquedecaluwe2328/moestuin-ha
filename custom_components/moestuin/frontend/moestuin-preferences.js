@@ -4,6 +4,8 @@
  * Reading and saving happens in preferences.py; it writes the same options as the integration settings.
  */
 
+import { localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     intro: "Stel Harvestino in zoals jij het prettig vindt.", loading: "Voorkeuren ophalen…", failed: "De voorkeuren konden niet geladen worden.", retry: "Opnieuw proberen",
@@ -85,9 +87,85 @@ const TEXTS = {
     save: "Speichern", saving: "Wird gespeichert…", saved: "Gespeichert", cancel: "Änderungen verwerfen", save_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
     more: "Weitere Einstellungen (KI, Seitenleiste, Saatgutshop)",
   },
+  it: {
+    intro: "Imposta Harvestino come piace a te.", loading: "Carico le tue preferenze…", failed: "Non è stato possibile caricare le preferenze.", retry: "Riprova", only_admin: "Solo un amministratore di Home Assistant può cambiare le preferenze.",
+    place: "Dov'è il tuo orto", place_help: "Decide la tua zona e il meteo del passato.", no_name: "Posizione propria", search: "Cerca un altro luogo", search_button: "Cerca", searching: "Cerco…", not_found: "Non trovato. Prova con una città più grande nei dintorni.", search_failed: "Ora la ricerca non funziona. Controlla la connessione a internet.", use_home: "Usa la posizione di Home Assistant", new_place: (p) => `Diventerà: ${p}`,
+    climate: "Zona", climate_help: "Decide quando puoi seminare, piantare e raccogliere.", in_use: "In uso ora",
+    soil: "Terreno", soil_help: "Decide ogni quanto annaffiare e concimare. Il pianificatore spiega come riconoscere il tuo terreno.", soils: { unknown: "Non lo so", sand: "Sabbia", loam: "Medio impasto", clay: "Argilla", peat: "Torba", mixed: "Miscela propria" },
+    language: "Lingua", language_help: "Per tutto Harvestino: schermate, nomi delle piante, consigli e notifiche.", units: "Unità", temperature: "Temperatura", rain: "Pioggia", auto: "Automatico", auto_help: "Automatico usa le unità di Home Assistant.", inch: "pollici",
+    weather: "Meteo", weather_entity: "Fonte del meteo", weather_help: "Per il meteo di oggi, i prossimi giorni e gli avvisi.",
+    notifications: "Notifiche", notify_service: "Invia a", nobody: "Nessuno (notifiche spente)", notify_time: "Orario", notify_weekly: "Riepilogo del fine settimana il sabato", notify_frost: "Gelo notturno", notify_water: "Siccità", notify_fertilize: "Concimazione", notify_monthly: "Riepilogo mensile il giorno 1", notify_checkups: "Domande su come stanno le piante", notify_microgreens: "Microgreens pronti", notify_tasks: "Le tue attività", notify_email: "Invia anche per e-mail con", no_email: "Niente e-mail",
+    email_help: "Tutte le notifiche del giorno in una sola e-mail, dal tuo indirizzo. È gratis.", email_missing: "L'e-mail non è ancora configurata in Home Assistant.", email_how: "Come si configura", weekly_help: "Con il riepilogo del fine settimana attivo non arrivano messaggi separati su concimazione e nuovo mese.",
+    people: "Chi può fare cosa", people_help: "Chiunque abbia un account in questo Home Assistant può aprire Harvestino. Scegli chi può anche modificare.", look: "Guardare", change: "Modificare", admin: "Amministratore, può sempre fare tutto", alone: "Nessun altro ha ancora un account. Aggiungi persone in Impostazioni > Persone.",
+    save: "Salva", saving: "Salvo…", saved: "Salvato", cancel: "Annulla le modifiche", save_failed: "Salvataggio non riuscito. Riprova.", more: "Altre impostazioni (IA, barra laterale, negozio di semi)",
+  },
+  pl: {
+    intro: "Ustaw Harvestino po swojemu.", loading: "Wczytuję ustawienia…", failed: "Nie udało się wczytać ustawień.", retry: "Spróbuj ponownie", only_admin: "Ustawienia może zmieniać tylko administrator Home Assistant.",
+    place: "Gdzie jest Twój ogród", place_help: "Decyduje o regionie i o pogodzie z przeszłości.", no_name: "Własne położenie", search: "Szukaj innej miejscowości", search_button: "Szukaj", searching: "Szukam…", not_found: "Nie znaleziono. Spróbuj większej miejscowości w pobliżu.", search_failed: "Wyszukiwanie teraz nie działa. Sprawdź połączenie z internetem.", use_home: "Użyj położenia z Home Assistant", new_place: (p) => `Nowe położenie: ${p}`,
+    climate: "Region", climate_help: "Decyduje, kiedy możesz siać, sadzić i zbierać.", in_use: "Teraz w użyciu",
+    soil: "Gleba", soil_help: "Decyduje, jak często podlewać i nawozić. Planer ogrodu pokazuje, jak rozpoznać glebę.", soils: { unknown: "Nie wiem", sand: "Piasek", loam: "Glina uprawna", clay: "Ił", peat: "Torf", mixed: "Własna mieszanka" },
+    language: "Język", language_help: "Dla całego Harvestino: ekrany, nazwy roślin, wskazówki i powiadomienia.", units: "Jednostki", temperature: "Temperatura", rain: "Opady", auto: "Automatycznie", auto_help: "Automatycznie używa jednostek z Home Assistant.", inch: "cale",
+    weather: "Pogoda", weather_entity: "Źródło pogody", weather_help: "Do dzisiejszej pogody, najbliższych dni i ostrzeżeń.",
+    notifications: "Powiadomienia", notify_service: "Wysyłaj do", nobody: "Nikt (powiadomienia wyłączone)", notify_time: "Godzina", notify_weekly: "Przegląd weekendu w sobotę", notify_frost: "Nocny przymrozek", notify_water: "Susza", notify_fertilize: "Nawożenie", notify_monthly: "Przegląd miesiąca pierwszego dnia", notify_checkups: "Pytania o stan roślin", notify_microgreens: "Gotowe mikroliście", notify_tasks: "Własne zadania", notify_email: "Wysyłaj też e-mailem przez", no_email: "Bez e-maila",
+    email_help: "Wszystkie powiadomienia dnia w jednym e-mailu, z Twojego adresu. To nic nie kosztuje.", email_missing: "E-mail nie jest jeszcze skonfigurowany w Home Assistant.", email_how: "Jak to skonfigurować", weekly_help: "Przy włączonym przeglądzie weekendu nie ma osobnych wiadomości o nawożeniu i nowym miesiącu.",
+    people: "Kto co może", people_help: "Każda osoba z kontem w tym Home Assistant może otworzyć Harvestino. Wybierz, kto może też wprowadzać zmiany.", look: "Oglądać", change: "Zmieniać", admin: "Administrator, zawsze może wszystko", alone: "Nikt inny nie ma jeszcze konta. Osoby dodasz w Ustawienia > Osoby.",
+    save: "Zapisz", saving: "Zapisuję…", saved: "Zapisano", cancel: "Odrzuć zmiany", save_failed: "Nie udało się zapisać. Spróbuj ponownie.", more: "Więcej ustawień (SI, pasek boczny, sklep z nasionami)",
+  },
+  pt: {
+    intro: "Configure o Harvestino a seu gosto.", loading: "A carregar as suas preferências…", failed: "Não foi possível carregar as preferências.", retry: "Tentar de novo", only_admin: "Só um administrador do Home Assistant pode alterar as preferências.",
+    place: "Onde é a sua horta", place_help: "Decide a sua região e o tempo do passado.", no_name: "Localização própria", search: "Procurar outra localidade", search_button: "Procurar", searching: "A procurar…", not_found: "Não encontrado. Tente uma localidade maior por perto.", search_failed: "A pesquisa não está a funcionar. Verifique a ligação à internet.", use_home: "Usar a localização do Home Assistant", new_place: (p) => `Passa a ser: ${p}`,
+    climate: "Região", climate_help: "Decide quando pode semear, plantar e colher.", in_use: "Em uso agora",
+    soil: "Solo", soil_help: "Decide com que frequência rega e aduba. O planeador mostra como reconhecer o seu solo.", soils: { unknown: "Não sei", sand: "Areia", loam: "Terra franca", clay: "Argila", peat: "Turfa", mixed: "Mistura própria" },
+    language: "Língua", language_help: "Para tudo no Harvestino: ecrãs, nomes das plantas, dicas e notificações.", units: "Unidades", temperature: "Temperatura", rain: "Chuva", auto: "Automático", auto_help: "Automático usa as unidades do Home Assistant.", inch: "polegadas",
+    weather: "Tempo", weather_entity: "Fonte do tempo", weather_help: "Para o tempo de hoje, os próximos dias e os avisos.",
+    notifications: "Notificações", notify_service: "Enviar para", nobody: "Ninguém (notificações desligadas)", notify_time: "Hora", notify_weekly: "Resumo do fim de semana ao sábado", notify_frost: "Geada noturna", notify_water: "Tempo seco", notify_fertilize: "Adubação", notify_monthly: "Resumo mensal no dia 1", notify_checkups: "Perguntas sobre como estão as plantas", notify_microgreens: "Microverdes prontos", notify_tasks: "As suas tarefas", notify_email: "Enviar também por e-mail com", no_email: "Sem e-mail",
+    email_help: "Todas as notificações do dia num só e-mail, a partir do seu endereço. É grátis.", email_missing: "O e-mail ainda não está configurado no Home Assistant.", email_how: "Como configurar", weekly_help: "Com o resumo do fim de semana ligado, não há mensagens separadas sobre adubação e o novo mês.",
+    people: "Quem pode fazer o quê", people_help: "Qualquer pessoa com conta neste Home Assistant pode abrir o Harvestino. Escolha quem também pode fazer alterações.", look: "Ver", change: "Alterar", admin: "Administrador, pode sempre fazer tudo", alone: "Mais ninguém tem conta por agora. Pode acrescentar pessoas em Definições > Pessoas.",
+    save: "Guardar", saving: "A guardar…", saved: "Guardado", cancel: "Descartar alterações", save_failed: "Não foi possível guardar. Tente de novo.", more: "Mais definições (IA, barra lateral, loja de sementes)",
+  },
+  es: {
+    intro: "Ajusta Harvestino a tu gusto.", loading: "Cargando tus preferencias…", failed: "No se han podido cargar las preferencias.", retry: "Reintentar",
+    only_admin: "Solo un administrador de Home Assistant puede cambiar las preferencias.",
+    place: "Dónde está tu huerto", place_help: "Determina tu región y el tiempo de años anteriores.", no_name: "Ubicación propia", search: "Buscar otra localidad", search_button: "Buscar",
+    searching: "Buscando…", not_found: "No se ha encontrado. Prueba con una localidad más grande cercana.", search_failed: "Ahora mismo la búsqueda no funciona. Comprueba la conexión a internet.", use_home: "Usar la ubicación de Home Assistant", new_place: (p) => `Pasará a ser: ${p}`,
+    climate: "Región", climate_help: "Determina cuándo puedes sembrar, plantar y cosechar.", in_use: "En uso ahora",
+    soil: "Suelo", soil_help: "Determina cada cuánto riegas y abonas. El plano del huerto explica cómo reconocer tu suelo.",
+    soils: { unknown: "No lo sé", sand: "Arenoso", loam: "Franco", clay: "Arcilloso", peat: "Turboso", mixed: "Mezcla propia" },
+    language: "Idioma", language_help: "Para todo Harvestino: pantallas, nombres de plantas, consejos y avisos.",
+    units: "Unidades", temperature: "Temperatura", rain: "Lluvia", auto: "Automático", auto_help: "Automático usa las unidades de Home Assistant.", inch: "pulgadas",
+    weather: "Tiempo", weather_entity: "Fuente del tiempo", weather_help: "Para el tiempo de hoy, los próximos días y los avisos.",
+    notifications: "Avisos", notify_service: "Enviar a", nobody: "Nadie (sin avisos)", notify_time: "Hora",
+    notify_weekly: "Resumen del fin de semana, los sábados", notify_frost: "Helada nocturna", notify_water: "Tiempo seco", notify_fertilize: "Abonado", notify_monthly: "Resumen mensual, el día 1", notify_checkups: "Preguntas sobre cómo van tus plantas", notify_microgreens: "Microbrotes listos",
+    notify_tasks: "Tus propias tareas", notify_email: "También por correo con", no_email: "Sin correo", email_help: "Todos los avisos del día en un solo correo, desde tu propia dirección. Es gratis.",
+    email_missing: "El correo aún no está configurado en Home Assistant.", email_how: "Cómo configurarlo",
+    weekly_help: "Con el resumen del fin de semana activado no hay mensajes aparte sobre el abonado y el nuevo mes.",
+    people: "Quién puede hacer qué", people_help: "Cualquiera con una cuenta en este Home Assistant puede abrir Harvestino. Elige quién puede además hacer cambios.", look: "Ver", change: "Cambiar", admin: "Administrador, siempre puede hacer todo", alone: "Nadie más tiene cuenta todavía. Puedes añadir personas en Ajustes > Personas.",
+    save: "Guardar", saving: "Guardando…", saved: "Guardado", cancel: "Descartar cambios", save_failed: "No se ha podido guardar. Inténtalo de nuevo.",
+    more: "Más ajustes (IA, barra lateral, tienda de semillas)",
+  },
+  gl: {
+    intro: "Axusta Harvestino ao teu gusto.", loading: "Cargando as túas preferencias…", failed: "Non se puideron cargar as preferencias.", retry: "Tentar de novo",
+    only_admin: "Só un administrador de Home Assistant pode cambiar as preferencias.",
+    place: "Onde está a túa horta", place_help: "Determina a túa rexión e o tempo de anos anteriores.", no_name: "Localización propia", search: "Buscar outra localidade", search_button: "Buscar",
+    searching: "Buscando…", not_found: "Non se atopou. Proba cunha localidade máis grande próxima.", search_failed: "Agora mesmo a busca non funciona. Comproba a conexión a internet.", use_home: "Usar a localización de Home Assistant", new_place: (p) => `Pasará a ser: ${p}`,
+    climate: "Rexión", climate_help: "Determina cando podes sementar, plantar e colleitar.", in_use: "En uso agora",
+    soil: "Solo", soil_help: "Determina cada canto regas e aboas. O plano da horta explica como recoñecer o teu solo.",
+    soils: { unknown: "Non o sei", sand: "Areoso", loam: "Franco", clay: "Arxiloso", peat: "Turboso", mixed: "Mestura propia" },
+    language: "Idioma", language_help: "Para todo Harvestino: pantallas, nomes de plantas, consellos e avisos.",
+    units: "Unidades", temperature: "Temperatura", rain: "Chuvia", auto: "Automático", auto_help: "Automático usa as unidades de Home Assistant.", inch: "polgadas",
+    weather: "Tempo", weather_entity: "Fonte do tempo", weather_help: "Para o tempo de hoxe, os próximos días e os avisos.",
+    notifications: "Avisos", notify_service: "Enviar a", nobody: "Ninguén (sen avisos)", notify_time: "Hora",
+    notify_weekly: "Resumo da fin de semana, os sábados", notify_frost: "Xeada nocturna", notify_water: "Tempo seco", notify_fertilize: "Aboamento", notify_monthly: "Resumo mensual, o día 1", notify_checkups: "Preguntas sobre como van as túas plantas", notify_microgreens: "Microbrotes listos",
+    notify_tasks: "As túas propias tarefas", notify_email: "Tamén por correo con", no_email: "Sen correo", email_help: "Todos os avisos do día nun só correo, desde o teu propio enderezo. É de balde.",
+    email_missing: "O correo aínda non está configurado en Home Assistant.", email_how: "Como configuralo",
+    weekly_help: "Co resumo da fin de semana activado non hai mensaxes á parte sobre o aboamento e o novo mes.",
+    people: "Quen pode facer que", people_help: "Calquera cunha conta neste Home Assistant pode abrir Harvestino. Escolle quen pode ademais facer cambios.", look: "Ver", change: "Cambiar", admin: "Administrador, sempre pode facer todo", alone: "Ninguén máis ten conta aínda. Podes engadir persoas en Axustes > Persoas.",
+    save: "Gardar", saving: "Gardando…", saved: "Gardado", cancel: "Descartar cambios", save_failed: "Non se puido gardar. Téntao de novo.",
+    more: "Máis axustes (IA, barra lateral, tenda de sementes)",
+  },
 };
 
-const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch" };
+const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch", it: "Italiano", pl: "Polski", pt: "Português", es: "Español", gl: "Galego" };
 const NOTIFY = ["notify_weekly", "notify_tasks", "notify_frost", "notify_water", "notify_checkups", "notify_microgreens", "notify_fertilize", "notify_monthly"];
 // The weekend overview has these in it; see garden_messages in notifications.py.
 const IN_WEEKLY = ["notify_fertilize", "notify_monthly"];
@@ -251,7 +329,7 @@ class MoestuinPreferences extends HTMLElement {
     const { place, can_edit } = this._data;
     const next = this._changes.place;
     const name = place.name || t.no_name;
-    const spot = [place.latitude, place.longitude].map((n) => n.toLocaleString(this._context.language === "en" ? "en-GB" : this._context.language)).join(" · ");
+    const spot = [place.latitude, place.longitude].map((n) => n.toLocaleString(localeFor(this._context.language === "en" ? "en-GB" : this._context.language))).join(" · ");
     let results = "";
     if (this._found?.busy) results = `<p class="muted" role="status">${esc(t.searching)}</p>`;
     else if (this._found?.failed) results = `<p class="warn" role="alert">${esc(t.search_failed)}</p>`;

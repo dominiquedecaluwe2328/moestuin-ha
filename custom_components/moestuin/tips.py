@@ -7,9 +7,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from .const import SUBTROPICAL, TEMPERATE, WARM, ZONES
+from .const import TEMPERATE
 from .i18n import Translations, load_data, pick
-from .south import base_zone, is_southern, turn_month, turn_text
+from .south import base_zone, family, is_southern, turn_month, turn_text
 
 TIPS_FILE = Path(__file__).parent / "data" / "tips.json"
 
@@ -17,6 +17,13 @@ TIPS_FILE = Path(__file__).parent / "data" / "tips.json"
 def _fits(tip: dict[str, Any], growing: Collection[str] | None) -> bool:
     """Return whether a tip is about something in the garden, or about no crop in particular."""
     return growing is None or "crops" not in tip or any(crop_id in growing for crop_id in tip["crops"])
+
+
+def _for_zone(tip: dict[str, Any], base: str) -> bool:
+    """Return whether a tip is for a climate, or for the climate it shares its tips with."""
+    if base in tip.get("not_zones", ()):
+        return False
+    return "zones" not in tip or base in tip["zones"] or family(base) in tip["zones"]
 
 
 class Tips:
@@ -42,10 +49,7 @@ class Tips:
         such as harvesting onions that are not there. None: every tip.
         """
         tips = self._monthly.get(turn_month(month, zone), []) + self._general
-        base = base_zone(zone)
-        # The tips for warm climates also fit where summer is humid.
-        base = WARM if base == SUBTROPICAL else base
-        texts = [pick(tip, language) for tip in tips if base in tip.get("zones", ZONES) and _fits(tip, growing)]
+        texts = [pick(tip, language) for tip in tips if _for_zone(tip, base_zone(zone)) and _fits(tip, growing)]
         return [turn_text(text, language) for text in texts] if is_southern(zone) else texts
 
     def of_the_day(self, day: date, language: str, zone: str = TEMPERATE, growing: Collection[str] | None = None) -> str:

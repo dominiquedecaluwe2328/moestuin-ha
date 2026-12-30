@@ -16,13 +16,23 @@
     "nl": "Appel en peer snoeien",
     "en": "Pruning apple and pear",
     "fr": "Tailler pommiers et poiriers",
-    "de": "Apfel und Birne schneiden"
+    "de": "Apfel und Birne schneiden",
+    "it": "Potare melo e pero",
+    "pl": "Przycinanie jabłoni i gruszy",
+    "pt": "Podar macieira e pereira",
+    "es": "Podar manzanos y perales",
+    "gl": "Podar maceiras e pereiras"
    },
    "when": {
     "nl": "Aan het eind van de winter, op een droge dag zonder vorst.",
     "en": "In late winter, on a dry day without frost.",
     "fr": "À la fin de l'hiver, par temps sec et sans gel.",
-    "de": "Im Spätwinter, an einem trockenen, frostfreien Tag."
+    "de": "Im Spätwinter, an einem trockenen, frostfreien Tag.",
+    "it": "A fine inverno, in un giorno asciutto senza gelo.",
+    "pl": "Pod koniec zimy, w suchy dzień bez mrozu.",
+    "pt": "No fim do inverno, num dia seco e sem geada.",
+    "es": "A finales de invierno, en un día seco y sin heladas.",
+    "gl": "A finais do inverno, nun día seco e sen xeadas."
    },
    "steps": [
     {
@@ -31,7 +41,12 @@
       "nl": "Haal eerst dode takken weg. Daarna takken die elkaar kruisen en takken die recht omhoog groeien.",
       "en": "Take out dead branches first. Then branches that cross each other and branches that grow straight up.",
       "fr": "Retirez d'abord le bois mort, puis les branches qui se croisent et celles qui poussent tout droit vers le haut.",
-      "de": "Entferne zuerst tote Äste. Danach Äste, die sich kreuzen, und Triebe, die steil nach oben wachsen."
+      "de": "Entferne zuerst tote Äste. Danach Äste, die sich kreuzen, und Triebe, die steil nach oben wachsen.",
+      "it": "Prima togli i rami secchi. Poi quelli che si incrociano e quelli che crescono dritti verso l'alto.",
+      "pl": "Najpierw usuń suche gałęzie. Potem te, które się krzyżują, i te, które rosną prosto w górę.",
+      "pt": "Primeiro retire os ramos secos. Depois os que se cruzam e os que crescem a direito para cima.",
+      "es": "Quita primero las ramas secas. Después, las que se cruzan y las que crecen hacia arriba.",
+      "gl": "Quita primeiro as pólas secas. Despois, as que se cruzan e as que medran cara arriba."
      }
     },
     {
@@ -40,7 +55,12 @@
       "nl": "Zo komt er licht en lucht tussen de takken. Takken die bijna plat liggen, geven het meeste fruit.",
       "en": "Now light and air can get in between the branches. Branches that are almost level bear the most fruit.",
       "fr": "La lumière et l'air circulent entre les branches. Celles qui sont presque à l'horizontale donnent le plus de fruits.",
-      "de": "So kommen Licht und Luft zwischen die Äste. Fast waagerechte Äste tragen am meisten."
+      "de": "So kommen Licht und Luft zwischen die Äste. Fast waagerechte Äste tragen am meisten.",
+      "it": "Ora luce e aria passano tra i rami. I rami quasi orizzontali danno più frutti.",
+      "pl": "Teraz między gałęzie dociera światło i powietrze. Najwięcej owoców dają gałęzie prawie poziome.",
+      "pt": "Agora entra luz e ar entre os ramos. Os ramos quase horizontais dão mais fruto.",
+      "es": "Ahora entran luz y aire entre las ramas. Las ramas casi horizontales son las que más fruta dan.",
+      "gl": "Agora entran luz e aire entre as pólas. As pólas case horizontais son as que máis froita dan."
      }
     },
     {
@@ -49,7 +69,12 @@
       "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
       "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
       "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
-      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus.",
+      "it": "Taglia in obliquo, appena sopra una gemma rivolta verso l'esterno. A sinistra è giusto. Al centro resta un moncone che seccherà, a destra la gemma si secca.",
+      "pl": "Tnij skośnie, tuż nad pąkiem skierowanym na zewnątrz. Po lewej jest dobrze. W środku zostaje czop, który zaschnie, po prawej wyschnie pąk.",
+      "pt": "Corte em diagonal, logo acima de um gomo virado para fora. À esquerda está certo. No meio fica um toco que vai secar, à direita o gomo seca.",
+      "es": "Corta en diagonal, justo por encima de una yema que mire hacia fuera. A la izquierda está bien. En el centro queda un tocón que se secará; a la derecha se secará la yema.",
+      "gl": "Corta en diagonal, xusto por riba dunha xema que mire cara fóra. Á esquerda está ben. No centro queda un toco que secará; á dereita secará a xema."
      }
     }
    ],
@@ -57,7 +82,12 @@
     "nl": "Haal per jaar niet meer dan een kwart van de takken weg. Snoei je te veel, dan maakt de boom vooral nieuwe takken en weinig fruit.",
     "en": "Don't remove more than a quarter of the branches in a year. Prune too much and the tree makes new wood instead of fruit.",
     "fr": "Ne retirez pas plus d'un quart des branches par an. Une taille trop forte donne du bois et peu de fruits.",
-    "de": "Entferne pro Jahr höchstens ein Viertel der Äste. Schneidest du zu viel, bildet der Baum vor allem neue Triebe und wenig Obst."
+    "de": "Entferne pro Jahr höchstens ein Viertel der Äste. Schneidest du zu viel, bildet der Baum vor allem neue Triebe und wenig Obst.",
+    "it": "Non togliere più di un quarto dei rami all'anno. Se poti troppo, l'albero fa legno nuovo invece di frutti.",
+    "pl": "Nie usuwaj więcej niż ćwierć gałęzi rocznie. Przy zbyt mocnym cięciu drzewo tworzy nowe drewno zamiast owoców.",
+    "pt": "Não retire mais de um quarto dos ramos por ano. Se podar demais, a árvore faz madeira nova em vez de fruto.",
+    "es": "No quites más de una cuarta parte de las ramas al año. Si podas demasiado, el árbol hace madera nueva en vez de fruta.",
+    "gl": "Non quites máis dunha cuarta parte das pólas ao ano. Se podas demasiado, a árbore fai madeira nova en vez de froita."
    }
   },
   {
@@ -77,13 +107,23 @@
     "nl": "Pruim, kers en perzik snoeien",
     "en": "Pruning plum, cherry and peach",
     "fr": "Tailler pruniers, cerisiers et pêchers",
-    "de": "Pflaume, Kirsche und Pfirsich schneiden"
+    "de": "Pflaume, Kirsche und Pfirsich schneiden",
+    "it": "Potare susino, ciliegio e pesco",
+    "pl": "Przycinanie śliwy, wiśni i brzoskwini",
+    "pt": "Podar ameixeira, cerejeira e pessegueiro",
+    "es": "Podar ciruelos, cerezos y melocotoneros",
+    "gl": "Podar ameixeiras, cerdeiras e pexegueiros"
    },
    "when": {
     "nl": "In de zomer, na de oogst en bij droog weer.",
     "en": "In summer, after the harvest and in dry weather.",
     "fr": "En été, après la récolte et par temps sec.",
-    "de": "Im Sommer, nach der Ernte und bei trockenem Wetter."
+    "de": "Im Sommer, nach der Ernte und bei trockenem Wetter.",
+    "it": "In estate, dopo il raccolto e con tempo asciutto.",
+    "pl": "Latem, po zbiorach i przy suchej pogodzie.",
+    "pt": "No verão, depois da colheita e com tempo seco.",
+    "es": "En verano, después de la cosecha y con tiempo seco.",
+    "gl": "No verán, despois da colleita e con tempo seco."
    },
    "steps": [
     {
@@ -92,7 +132,12 @@
       "nl": "Haal takken weg die recht omhoog of door het midden groeien.",
       "en": "Take out branches that grow straight up or through the middle.",
       "fr": "Retirez les branches qui poussent tout droit ou qui traversent le centre.",
-      "de": "Entferne Triebe, die steil nach oben oder durch die Mitte wachsen."
+      "de": "Entferne Triebe, die steil nach oben oder durch die Mitte wachsen.",
+      "it": "Togli i rami che crescono dritti verso l'alto o attraverso il centro.",
+      "pl": "Usuń gałęzie rosnące prosto w górę lub przez środek korony.",
+      "pt": "Retire os ramos que crescem a direito para cima ou pelo meio.",
+      "es": "Quita las ramas que crecen hacia arriba o por el centro.",
+      "gl": "Quita as pólas que medran cara arriba ou polo centro."
      }
     },
     {
@@ -101,7 +146,12 @@
       "nl": "Er blijft een open boom over. Na regen droogt hij snel, en dat scheelt ziektes.",
       "en": "What is left is an open tree. It dries quickly after rain, which means less disease.",
       "fr": "Il reste un arbre aéré. Il sèche vite après la pluie, ce qui limite les maladies.",
-      "de": "Übrig bleibt ein lichter Baum. Er trocknet nach Regen schnell ab, das beugt Krankheiten vor."
+      "de": "Übrig bleibt ein lichter Baum. Er trocknet nach Regen schnell ab, das beugt Krankheiten vor.",
+      "it": "Resta un albero aperto. Dopo la pioggia si asciuga in fretta, quindi si ammala meno.",
+      "pl": "Zostaje przewiewne drzewo. Po deszczu szybko schnie, więc jest mniej chorób.",
+      "pt": "Fica uma árvore aberta. Seca depressa depois da chuva, por isso há menos doenças.",
+      "es": "Queda un árbol abierto. Se seca rápido tras la lluvia y así hay menos enfermedades.",
+      "gl": "Queda unha árbore aberta. Seca rápido tras a chuvia e así hai menos enfermidades."
      }
     },
     {
@@ -110,7 +160,12 @@
       "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
       "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
       "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
-      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus.",
+      "it": "Taglia in obliquo, appena sopra una gemma rivolta verso l'esterno. A sinistra è giusto. Al centro resta un moncone che seccherà, a destra la gemma si secca.",
+      "pl": "Tnij skośnie, tuż nad pąkiem skierowanym na zewnątrz. Po lewej jest dobrze. W środku zostaje czop, który zaschnie, po prawej wyschnie pąk.",
+      "pt": "Corte em diagonal, logo acima de um gomo virado para fora. À esquerda está certo. No meio fica um toco que vai secar, à direita o gomo seca.",
+      "es": "Corta en diagonal, justo por encima de una yema que mire hacia fuera. A la izquierda está bien. En el centro queda un tocón que se secará; a la derecha se secará la yema.",
+      "gl": "Corta en diagonal, xusto por riba dunha xema que mire cara fóra. Á esquerda está ben. No centro queda un toco que secará; á dereita secará a xema."
      }
     }
    ],
@@ -118,7 +173,12 @@
     "nl": "Snoei niet in de winter: door de wonden komen dan makkelijk schimmels binnen. Een perzik draagt op takken van vorig jaar. Knip takken die vrucht gaven daar terug tot een jonge scheut.",
     "en": "Don't prune in winter, when fungi easily get in through the cuts. Peaches fruit on last year's shoots, so cut branches that have fruited back to a young shoot.",
     "fr": "Ne taillez pas en hiver : les champignons entrent facilement par les plaies. Le pêcher fructifie sur les rameaux de l'an dernier ; rabattez ceux qui ont donné sur une jeune pousse.",
-    "de": "Schneide nicht im Winter, denn dann dringen leicht Pilze in die Wunden ein. Pfirsiche tragen an Trieben vom Vorjahr. Kürze abgetragene Triebe dort bis zu einem jungen Trieb ein."
+    "de": "Schneide nicht im Winter, denn dann dringen leicht Pilze in die Wunden ein. Pfirsiche tragen an Trieben vom Vorjahr. Kürze abgetragene Triebe dort bis zu einem jungen Trieb ein.",
+    "it": "Non potare in inverno, quando i funghi entrano facilmente dai tagli. Il pesco fruttifica sui rami dell'anno scorso: accorcia fino a un getto giovane quelli che hanno già dato frutti.",
+    "pl": "Nie tnij zimą, gdy grzyby łatwo wnikają przez rany. Brzoskwinia owocuje na zeszłorocznych pędach, więc gałęzie, które już owocowały, skróć do młodego pędu.",
+    "pt": "Não pode no inverno, quando os fungos entram facilmente pelos cortes. O pessegueiro dá fruto nos ramos do ano passado: corte os que já deram até um rebento novo.",
+    "es": "No podes en invierno, cuando los hongos entran fácilmente por los cortes. El melocotonero da fruta en los brotes del año pasado: corta las ramas que ya han dado fruta hasta un brote joven.",
+    "gl": "Non podes no inverno, cando os fungos entran facilmente polos cortes. O pexegueiro dá froita nos brotes do ano pasado: corta as pólas que xa deron froita ata un brote novo."
    }
   },
   {
@@ -134,13 +194,23 @@
     "nl": "Rode bes en kruisbes snoeien",
     "en": "Pruning redcurrant and gooseberry",
     "fr": "Tailler groseilliers rouges et à maquereau",
-    "de": "Rote Johannisbeere und Stachelbeere schneiden"
+    "de": "Rote Johannisbeere und Stachelbeere schneiden",
+    "it": "Potare ribes rosso e uva spina",
+    "pl": "Przycinanie porzeczki czerwonej i agrestu",
+    "pt": "Podar groselheira-vermelha e groselheira-espinhosa",
+    "es": "Podar grosellero rojo y espinoso",
+    "gl": "Podar groselleira vermella e espiñenta"
    },
    "when": {
     "nl": "Aan het eind van de winter, voor de knoppen uitlopen.",
     "en": "In late winter, before the buds open.",
     "fr": "À la fin de l'hiver, avant le départ des bourgeons.",
-    "de": "Im Spätwinter, bevor die Knospen austreiben."
+    "de": "Im Spätwinter, bevor die Knospen austreiben.",
+    "it": "A fine inverno, prima che si aprano le gemme.",
+    "pl": "Pod koniec zimy, zanim rozwiną się pąki.",
+    "pt": "No fim do inverno, antes de os gomos abrirem.",
+    "es": "A finales de invierno, antes de que se abran las yemas.",
+    "gl": "A finais do inverno, antes de que abran as xemas."
    },
    "steps": [
     {
@@ -149,7 +219,12 @@
       "nl": "Maak het midden leeg. Kort de hoofdtakken een derde in en laat aan de zijtakken een paar knoppen zitten.",
       "en": "Clear the middle. Shorten the main branches by a third and leave a few buds on the side shoots.",
       "fr": "Dégagez le centre. Raccourcissez les branches principales d'un tiers et gardez quelques bourgeons sur les rameaux latéraux.",
-      "de": "Mach die Mitte frei. Kürze die Haupttriebe um ein Drittel und lass an den Seitentrieben ein paar Knospen stehen."
+      "de": "Mach die Mitte frei. Kürze die Haupttriebe um ein Drittel und lass an den Seitentrieben ein paar Knospen stehen.",
+      "it": "Libera il centro. Accorcia di un terzo i rami principali e lascia qualche gemma sui rametti laterali.",
+      "pl": "Oczyść środek. Skróć główne gałęzie o jedną trzecią i zostaw kilka pąków na pędach bocznych.",
+      "pt": "Limpe o centro. Encurte os ramos principais um terço e deixe alguns gomos nos ramos laterais.",
+      "es": "Despeja el centro. Acorta un tercio las ramas principales y deja unas pocas yemas en los brotes laterales.",
+      "gl": "Despexa o centro. Acurta un terzo as pólas principais e deixa unhas poucas xemas nos brotes laterais."
      }
     },
     {
@@ -158,7 +233,12 @@
       "nl": "De struik lijkt nu op een open kom. De bessen krijgen zon en je kunt er goed bij om te plukken.",
       "en": "The bush now looks like an open bowl. The berries get sun and are easy to pick.",
       "fr": "L'arbuste a maintenant la forme d'une coupe ouverte. Les fruits sont au soleil et faciles à cueillir.",
-      "de": "Der Strauch sieht jetzt aus wie eine offene Schale. Die Beeren bekommen Sonne und lassen sich gut pflücken."
+      "de": "Der Strauch sieht jetzt aus wie eine offene Schale. Die Beeren bekommen Sonne und lassen sich gut pflücken.",
+      "it": "Ora il cespuglio sembra una ciotola aperta. Le bacche prendono sole e si colgono facilmente.",
+      "pl": "Krzew wygląda teraz jak otwarta misa. Jagody mają słońce i łatwo je zrywać.",
+      "pt": "O arbusto parece agora uma taça aberta. As bagas apanham sol e colhem-se bem.",
+      "es": "El arbusto parece ahora un cuenco abierto. A las bayas les da el sol y se recogen bien.",
+      "gl": "O arbusto parece agora unha cunca aberta. Ás bagas dálles o sol e recóllense ben."
      }
     },
     {
@@ -167,7 +247,12 @@
       "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
       "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
       "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
-      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus.",
+      "it": "Taglia in obliquo, appena sopra una gemma rivolta verso l'esterno. A sinistra è giusto. Al centro resta un moncone che seccherà, a destra la gemma si secca.",
+      "pl": "Tnij skośnie, tuż nad pąkiem skierowanym na zewnątrz. Po lewej jest dobrze. W środku zostaje czop, który zaschnie, po prawej wyschnie pąk.",
+      "pt": "Corte em diagonal, logo acima de um gomo virado para fora. À esquerda está certo. No meio fica um toco que vai secar, à direita o gomo seca.",
+      "es": "Corta en diagonal, justo por encima de una yema que mire hacia fuera. A la izquierda está bien. En el centro queda un tocón que se secará; a la derecha se secará la yema.",
+      "gl": "Corta en diagonal, xusto por riba dunha xema que mire cara fóra. Á esquerda está ben. No centro queda un toco que secará; á dereita secará a xema."
      }
     }
    ],
@@ -175,7 +260,12 @@
     "nl": "Deze struiken dragen op oudere takken. Laat dus acht tot tien hoofdtakken staan en vervang elk jaar de oudste.",
     "en": "These bushes fruit on older wood. Keep eight to ten main branches and replace the oldest each year.",
     "fr": "Ces arbustes fructifient sur le vieux bois. Gardez huit à dix branches principales et remplacez chaque année la plus vieille.",
-    "de": "Diese Sträucher tragen an älterem Holz. Lass acht bis zehn Haupttriebe stehen und ersetze jedes Jahr den ältesten."
+    "de": "Diese Sträucher tragen an älterem Holz. Lass acht bis zehn Haupttriebe stehen und ersetze jedes Jahr den ältesten.",
+    "it": "Questi cespugli fruttificano sul legno vecchio. Tieni da otto a dieci rami principali e sostituisci ogni anno i più vecchi.",
+    "pl": "Te krzewy owocują na starszym drewnie. Zostaw osiem do dziesięciu głównych gałęzi i co roku wymieniaj najstarsze.",
+    "pt": "Estes arbustos dão fruto em madeira mais velha. Mantenha oito a dez ramos principais e substitua os mais velhos todos os anos.",
+    "es": "Estos arbustos dan fruta en madera vieja. Deja de ocho a diez ramas principales y renueva las más viejas cada año.",
+    "gl": "Estes arbustos dan froita en madeira vella. Deixa de oito a dez pólas principais e renova as máis vellas cada ano."
    }
   },
   {
@@ -198,13 +288,23 @@
     "nl": "Struiken verjongen",
     "en": "Renewing shrubs",
     "fr": "Rajeunir les arbustes",
-    "de": "Sträucher verjüngen"
+    "de": "Sträucher verjüngen",
+    "it": "Ringiovanire gli arbusti",
+    "pl": "Odmładzanie krzewów",
+    "pt": "Renovar arbustos",
+    "es": "Renovar arbustos",
+    "gl": "Renovar arbustos"
    },
    "when": {
     "nl": "Aan het eind van de winter, voor de knoppen uitlopen.",
     "en": "In late winter, before the buds open.",
     "fr": "À la fin de l'hiver, avant le départ des bourgeons.",
-    "de": "Im Spätwinter, bevor die Knospen austreiben."
+    "de": "Im Spätwinter, bevor die Knospen austreiben.",
+    "it": "A fine inverno, prima che si aprano le gemme.",
+    "pl": "Pod koniec zimy, zanim rozwiną się pąki.",
+    "pt": "No fim do inverno, antes de os gomos abrirem.",
+    "es": "A finales de invierno, antes de que se abran las yemas.",
+    "gl": "A finais do inverno, antes de que abran as xemas."
    },
    "steps": [
     {
@@ -213,7 +313,12 @@
       "nl": "Knip de dikste, donkerste takken vlak boven de grond af. Dat zijn de oudste.",
       "en": "Cut the thickest, darkest stems just above the ground. Those are the oldest.",
       "fr": "Coupez au ras du sol les tiges les plus grosses et les plus foncées : ce sont les plus vieilles.",
-      "de": "Schneide die dicksten, dunkelsten Triebe knapp über dem Boden ab. Das sind die ältesten."
+      "de": "Schneide die dicksten, dunkelsten Triebe knapp über dem Boden ab. Das sind die ältesten.",
+      "it": "Taglia poco sopra terra i fusti più grossi e scuri. Sono i più vecchi.",
+      "pl": "Zetnij tuż nad ziemią najgrubsze, najciemniejsze pędy. To te najstarsze.",
+      "pt": "Corte logo acima do chão os caules mais grossos e escuros. São os mais velhos.",
+      "es": "Corta los tallos más gruesos y oscuros justo por encima del suelo. Son los más viejos.",
+      "gl": "Corta os talos máis grosos e escuros xusto por riba do chan. Son os máis vellos."
      }
     },
     {
@@ -222,7 +327,12 @@
       "nl": "De jonge takken blijven staan en krijgen de ruimte. Van onderaf groeien er nieuwe bij.",
       "en": "The young stems stay and get more room. New ones grow from the base.",
       "fr": "Les jeunes tiges restent et ont plus de place. De nouvelles repartent de la base.",
-      "de": "Die jungen Triebe bleiben stehen und bekommen Platz. Von unten wachsen neue nach."
+      "de": "Die jungen Triebe bleiben stehen und bekommen Platz. Von unten wachsen neue nach.",
+      "it": "I fusti giovani restano e hanno più spazio. Dalla base ne crescono di nuovi.",
+      "pl": "Młode pędy zostają i mają więcej miejsca. Od podstawy wyrosną nowe.",
+      "pt": "Os caules novos ficam e ganham espaço. Da base nascem outros.",
+      "es": "Los tallos jóvenes se quedan y tienen más sitio. De la base salen otros nuevos.",
+      "gl": "Os talos novos quedan e teñen máis sitio. Da base saen outros novos."
      }
     },
     {
@@ -231,7 +341,12 @@
       "nl": "Knip schuin, vlak boven een knop die naar buiten wijst. Links is goed. In het midden blijft een stomp staan die afsterft, rechts droogt de knop uit.",
       "en": "Cut at a slant, just above a bud that points outwards. Left is right. In the middle a stub is left that will die back, on the right the bud will dry out.",
       "fr": "Coupez en biais, juste au-dessus d'un bourgeon tourné vers l'extérieur. À gauche, c'est bien. Au milieu, il reste un chicot qui va mourir ; à droite, le bourgeon va sécher.",
-      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus."
+      "de": "Schneide schräg, knapp über einer Knospe, die nach außen zeigt. Links ist es richtig. In der Mitte bleibt ein Stummel stehen, der abstirbt, rechts trocknet die Knospe aus.",
+      "it": "Taglia in obliquo, appena sopra una gemma rivolta verso l'esterno. A sinistra è giusto. Al centro resta un moncone che seccherà, a destra la gemma si secca.",
+      "pl": "Tnij skośnie, tuż nad pąkiem skierowanym na zewnątrz. Po lewej jest dobrze. W środku zostaje czop, który zaschnie, po prawej wyschnie pąk.",
+      "pt": "Corte em diagonal, logo acima de um gomo virado para fora. À esquerda está certo. No meio fica um toco que vai secar, à direita o gomo seca.",
+      "es": "Corta en diagonal, justo por encima de una yema que mire hacia fuera. A la izquierda está bien. En el centro queda un tocón que se secará; a la derecha se secará la yema.",
+      "gl": "Corta en diagonal, xusto por riba dunha xema que mire cara fóra. Á esquerda está ben. No centro queda un toco que secará; á dereita secará a xema."
      }
     }
    ],
@@ -239,7 +354,12 @@
     "nl": "Haal elk jaar hoogstens een derde van de takken weg. Een struik die pas een paar jaar staat, hoef je nog niet te snoeien.",
     "en": "Remove no more than a third of the stems each year. A shrub that is only a few years old doesn't need pruning yet.",
     "fr": "Retirez au plus un tiers des tiges par an. Un arbuste planté depuis peu n'a pas encore besoin de taille.",
-    "de": "Entferne jedes Jahr höchstens ein Drittel der Triebe. Ein Strauch, der erst wenige Jahre steht, braucht noch keinen Schnitt."
+    "de": "Entferne jedes Jahr höchstens ein Drittel der Triebe. Ein Strauch, der erst wenige Jahre steht, braucht noch keinen Schnitt.",
+    "it": "Togli al massimo un terzo dei fusti all'anno. Un arbusto di pochi anni non ha ancora bisogno di potatura.",
+    "pl": "Usuwaj najwyżej jedną trzecią pędów rocznie. Kilkuletni krzew nie wymaga jeszcze cięcia.",
+    "pt": "Retire no máximo um terço dos caules por ano. Um arbusto com poucos anos ainda não precisa de poda.",
+    "es": "No quites más de un tercio de los tallos al año. Un arbusto de pocos años todavía no necesita poda.",
+    "gl": "Non quites máis dun terzo dos talos ao ano. Un arbusto de poucos anos aínda non precisa poda."
    }
   },
   {
@@ -256,13 +376,23 @@
     "nl": "Druif en kiwi snoeien",
     "en": "Pruning grape and kiwi",
     "fr": "Tailler la vigne et le kiwi",
-    "de": "Weinrebe und Kiwi schneiden"
+    "de": "Weinrebe und Kiwi schneiden",
+    "it": "Potare vite e kiwi",
+    "pl": "Przycinanie winorośli i kiwi",
+    "pt": "Podar videira e kiwi",
+    "es": "Podar vid y kiwi",
+    "gl": "Podar vide e kiwi"
    },
    "when": {
     "nl": "Midden in de winter, als de plant in rust is. Later gaan de wonden bloeden.",
     "en": "In midwinter, while the plant is dormant. Later on the cuts will bleed sap.",
     "fr": "En plein hiver, pendant le repos de la plante. Plus tard, les plaies pleurent.",
-    "de": "Mitten im Winter, in der Ruhezeit. Später bluten die Wunden."
+    "de": "Mitten im Winter, in der Ruhezeit. Später bluten die Wunden.",
+    "it": "In pieno inverno, quando la pianta è a riposo. Più tardi dai tagli esce linfa.",
+    "pl": "W środku zimy, gdy roślina jest w spoczynku. Później z ran wycieka sok.",
+    "pt": "Em pleno inverno, com a planta em repouso. Mais tarde os cortes deitam seiva.",
+    "es": "En pleno invierno, cuando la planta está en reposo. Más tarde los cortes sueltan savia.",
+    "gl": "En pleno inverno, cando a planta está en repouso. Máis tarde os cortes soltan zume."
    },
    "steps": [
     {
@@ -271,7 +401,12 @@
       "nl": "Laat de dikke takken langs de draad zitten. Knip bij een druif elke scheut van vorig jaar af boven de tweede knop.",
       "en": "Leave the thick arms along the wire. On a grape, cut every shoot from last year above the second bud.",
       "fr": "Gardez les gros bras le long du fil. Sur la vigne, coupez chaque sarment de l'an dernier au-dessus du deuxième bourgeon.",
-      "de": "Lass die dicken Arme am Draht. Schneide bei der Weinrebe jeden Trieb vom Vorjahr über der zweiten Knospe ab."
+      "de": "Lass die dicken Arme am Draht. Schneide bei der Weinrebe jeden Trieb vom Vorjahr über der zweiten Knospe ab.",
+      "it": "Lascia i bracci grossi lungo il filo. Sulla vite taglia ogni tralcio dell'anno scorso sopra la seconda gemma.",
+      "pl": "Zostaw grube ramiona wzdłuż drutu. U winorośli każdy zeszłoroczny pęd przytnij nad drugim pąkiem.",
+      "pt": "Deixe os braços grossos ao longo do arame. Na videira corte cada vara do ano passado acima do segundo gomo.",
+      "es": "Deja los brazos gruesos a lo largo del alambre. En la vid, corta cada brote del año pasado por encima de la segunda yema.",
+      "gl": "Deixa os brazos grosos ao longo do arame. Na vide, corta cada brote do ano pasado por riba da segunda xema."
      }
     },
     {
@@ -280,7 +415,12 @@
       "nl": "Uit de knoppen die overblijven groeien in het voorjaar nieuwe scheuten, met de trossen eraan.",
       "en": "In spring new shoots grow from the buds that are left, and they carry the bunches.",
       "fr": "Au printemps, de nouvelles pousses partent des bourgeons restants et portent les grappes.",
-      "de": "Aus den übrigen Knospen wachsen im Frühjahr neue Triebe, an denen die Trauben hängen."
+      "de": "Aus den übrigen Knospen wachsen im Frühjahr neue Triebe, an denen die Trauben hängen.",
+      "it": "In primavera dalle gemme rimaste nascono nuovi tralci, che portano i grappoli.",
+      "pl": "Wiosną z pozostawionych pąków wyrosną nowe pędy z gronami.",
+      "pt": "Na primavera nascem rebentos novos dos gomos que ficaram, e são eles que dão os cachos.",
+      "es": "En primavera salen brotes nuevos de las yemas que quedan, y esos llevan los racimos.",
+      "gl": "Na primavera saen brotes novos das xemas que quedan, e eses levan os acios."
      }
     }
    ],
@@ -288,7 +428,12 @@
     "nl": "Een kiwi snoei je minder kort: laat aan een zijtak nog een knop of vier zitten na de plek waar de laatste vruchten hingen.",
     "en": "Prune a kiwi less hard: leave about four buds on a side shoot beyond the place where the last fruit hung.",
     "fr": "Le kiwi se taille moins court : gardez environ quatre bourgeons après l'emplacement des derniers fruits.",
-    "de": "Eine Kiwi schneidest du weniger stark: Lass am Seitentrieb nach der Stelle der letzten Früchte noch etwa vier Knospen stehen."
+    "de": "Eine Kiwi schneidest du weniger stark: Lass am Seitentrieb nach der Stelle der letzten Früchte noch etwa vier Knospen stehen.",
+    "it": "Pota meno il kiwi: su un ramo laterale lascia circa quattro gemme oltre il punto dell'ultimo frutto.",
+    "pl": "Kiwi tnij słabiej: na pędzie bocznym zostaw około czterech pąków za miejscem, gdzie wisiał ostatni owoc.",
+    "pt": "Pode menos o kiwi: num ramo lateral deixe cerca de quatro gomos depois do sítio do último fruto.",
+    "es": "El kiwi pódalo menos: deja unas cuatro yemas en el brote lateral más allá de donde colgó la última fruta.",
+    "gl": "O kiwi pódao menos: deixa unhas catro xemas no brote lateral máis alá de onde colgou a última froita."
    }
   },
   {
@@ -307,13 +452,23 @@
     "nl": "Framboos en braam snoeien",
     "en": "Pruning raspberry and blackberry",
     "fr": "Tailler framboisiers et ronces",
-    "de": "Himbeere und Brombeere schneiden"
+    "de": "Himbeere und Brombeere schneiden",
+    "it": "Potare lampone e mora",
+    "pl": "Przycinanie malin i jeżyn",
+    "pt": "Podar framboeseira e amoreira",
+    "es": "Podar frambuesos y zarzamoras",
+    "gl": "Podar framboeseiras e amoreiras"
    },
    "when": {
     "nl": "In de herfst, als de oogst voorbij is.",
     "en": "In autumn, once the harvest is over.",
     "fr": "En automne, une fois la récolte terminée.",
-    "de": "Im Herbst, wenn die Ernte vorbei ist."
+    "de": "Im Herbst, wenn die Ernte vorbei ist.",
+    "it": "In autunno, finito il raccolto.",
+    "pl": "Jesienią, po zakończeniu zbiorów.",
+    "pt": "No outono, depois de terminada a colheita.",
+    "es": "En otoño, cuando ha acabado la cosecha.",
+    "gl": "No outono, cando rematou a colleita."
    },
    "steps": [
     {
@@ -322,7 +477,12 @@
       "nl": "Knip de stengels die vrucht gaven bij de grond af. Ze zijn bruin en houtig, en dragen niet nog een keer.",
       "en": "Cut the canes that bore fruit down to the ground. They are brown and woody, and won't fruit again.",
       "fr": "Coupez au ras du sol les cannes qui ont porté des fruits. Brunes et ligneuses, elles ne donneront plus rien.",
-      "de": "Schneide die Ruten, die getragen haben, am Boden ab. Sie sind braun und verholzt und tragen nicht noch einmal."
+      "de": "Schneide die Ruten, die getragen haben, am Boden ab. Sie sind braun und verholzt und tragen nicht noch einmal.",
+      "it": "Taglia a terra i tralci che hanno fruttificato. Sono marroni e legnosi e non daranno più frutti.",
+      "pl": "Zetnij przy ziemi pędy, które owocowały. Są brązowe i zdrewniałe i już nie zaowocują.",
+      "pt": "Corte rente ao chão as canas que deram fruto. São castanhas e lenhosas e não voltam a dar.",
+      "es": "Corta a ras de suelo los tallos que han dado fruta. Son marrones y leñosos y no volverán a dar.",
+      "gl": "Corta a ras de chan os talos que deron froita. Son marróns e leñosos e non volverán dar."
      }
     },
     {
@@ -331,7 +491,12 @@
       "nl": "Bind de jonge groene stengels aan de draad. Daar hangt volgend jaar het fruit aan.",
       "en": "Tie the young green canes to the wire. They will carry next year's fruit.",
       "fr": "Attachez les jeunes cannes vertes au fil. Elles porteront les fruits l'an prochain.",
-      "de": "Binde die jungen grünen Ruten an den Draht. An ihnen hängen nächstes Jahr die Früchte."
+      "de": "Binde die jungen grünen Ruten an den Draht. An ihnen hängen nächstes Jahr die Früchte.",
+      "it": "Lega al filo i giovani tralci verdi. Porteranno i frutti dell'anno prossimo.",
+      "pl": "Przywiąż do drutu młode, zielone pędy. To one zaowocują za rok.",
+      "pt": "Ate ao arame as canas novas e verdes. São elas que dão fruto no próximo ano.",
+      "es": "Ata los tallos jóvenes y verdes al alambre. Llevarán la fruta del año que viene.",
+      "gl": "Ata os talos novos e verdes ao arame. Levarán a froita do ano que vén."
      }
     }
    ],
@@ -339,7 +504,12 @@
     "nl": "Herfstframbozen dragen op stengels van hetzelfde jaar. Die knip je aan het eind van de winter allemaal af.",
     "en": "Autumn raspberries fruit on canes of the same year. Cut all of those down in late winter.",
     "fr": "Les framboisiers remontants fructifient sur les cannes de l'année. Coupez-les toutes à la fin de l'hiver.",
-    "de": "Herbsthimbeeren tragen an den Ruten desselben Jahres. Schneide sie im Spätwinter alle ab."
+    "de": "Herbsthimbeeren tragen an den Ruten desselben Jahres. Schneide sie im Spätwinter alle ab.",
+    "it": "I lamponi autunnali fruttificano sui tralci dello stesso anno. Tagliali tutti a fine inverno.",
+    "pl": "Maliny jesienne owocują na tegorocznych pędach. Pod koniec zimy zetnij wszystkie.",
+    "pt": "As framboeseiras de outono dão fruto em canas do mesmo ano. Corte-as todas no fim do inverno.",
+    "es": "Las frambuesas de otoño salen en tallos del mismo año. Córtalos todos a finales de invierno.",
+    "gl": "As framboesas de outono saen en talos do mesmo ano. Córtaos todos a finais do inverno."
    }
   },
   {
@@ -368,13 +538,23 @@
     "nl": "Lavendel en kruiden snoeien",
     "en": "Trimming lavender and herbs",
     "fr": "Tailler la lavande et les aromatiques",
-    "de": "Lavendel und Kräuter schneiden"
+    "de": "Lavendel und Kräuter schneiden",
+    "it": "Accorciare lavanda ed erbe aromatiche",
+    "pl": "Przycinanie lawendy i ziół",
+    "pt": "Aparar alfazema e ervas aromáticas",
+    "es": "Recortar lavanda y aromáticas",
+    "gl": "Recortar lavanda e aromáticas"
    },
    "when": {
     "nl": "Meteen na de bloei. Salie, citroenkruid en citroenverbena in het voorjaar, als er nieuwe blaadjes komen.",
     "en": "Right after flowering. Sage, southernwood and lemon verbena in spring, when new leaves appear.",
     "fr": "Juste après la floraison. La sauge, l'aurone et la verveine citronnelle au printemps, quand les nouvelles feuilles apparaissent.",
-    "de": "Gleich nach der Blüte. Salbei, Eberraute und Zitronenverbene im Frühjahr, wenn neue Blätter kommen."
+    "de": "Gleich nach der Blüte. Salbei, Eberraute und Zitronenverbene im Frühjahr, wenn neue Blätter kommen.",
+    "it": "Subito dopo la fioritura. Salvia, abrotano ed erba luigia in primavera, quando spuntano le foglie nuove.",
+    "pl": "Zaraz po kwitnieniu. Szałwię, bylicę boże drzewko i lipię trójlistną wiosną, gdy pojawią się nowe liście.",
+    "pt": "Logo depois da floração. Salva, abrótano e lúcia-lima na primavera, quando surgem folhas novas.",
+    "es": "Justo después de la floración. La salvia, el abrótano y la hierba luisa, en primavera, cuando salgan hojas nuevas.",
+    "gl": "Xusto despois da floración. A xarxa, o abrótano e a herba luísa, na primavera, cando saian follas novas."
    },
    "steps": [
     {
@@ -383,7 +563,12 @@
       "nl": "Knip de uitgebloeide bloemen weg, met een klein stukje groen erbij. Maak er meteen een mooie bol van.",
       "en": "Cut off the faded flowers with a little of the green. Shape the plant into a neat dome as you go.",
       "fr": "Coupez les fleurs fanées avec un peu de vert. Profitez-en pour donner à la plante une belle forme arrondie.",
-      "de": "Schneide die verblühten Blüten mit einem kleinen Stück Grün ab. Gib der Pflanze dabei gleich eine schöne runde Form."
+      "de": "Schneide die verblühten Blüten mit einem kleinen Stück Grün ab. Gib der Pflanze dabei gleich eine schöne runde Form.",
+      "it": "Taglia i fiori appassiti con un po' di verde. Intanto dai alla pianta una bella forma tonda.",
+      "pl": "Zetnij przekwitłe kwiaty z odrobiną zielonego. Przy okazji nadaj roślinie kształt zgrabnej kopuły.",
+      "pt": "Corte as flores murchas com um pouco de verde. Aproveite para dar à planta uma forma arredondada.",
+      "es": "Corta las flores marchitas con un poco de verde. De paso, da a la planta forma de cúpula.",
+      "gl": "Corta as flores murchas cun pouco de verde. De paso, dálle á planta forma de cúpula."
      }
     },
     {
@@ -392,7 +577,12 @@
       "nl": "Er blijft overal groen blad staan. Daaruit loopt de plant weer uit.",
       "en": "There is green leaf left all over. That is where the plant grows back from.",
       "fr": "Il reste du feuillage vert partout. C'est de là que la plante repart.",
-      "de": "Überall bleibt grünes Laub stehen. Daraus treibt die Pflanze wieder aus."
+      "de": "Überall bleibt grünes Laub stehen. Daraus treibt die Pflanze wieder aus.",
+      "it": "Restano foglie verdi dappertutto. È da lì che la pianta ricresce.",
+      "pl": "Wszędzie zostały zielone liście. To z nich roślina odrasta.",
+      "pt": "Ficam folhas verdes por todo o lado. É daí que a planta volta a crescer.",
+      "es": "Queda hoja verde por todas partes. De ahí vuelve a brotar la planta.",
+      "gl": "Queda folla verde por todas partes. De aí volve brotar a planta."
      }
     }
    ],
@@ -400,7 +590,12 @@
     "nl": "Knip niet tot in het kale, bruine hout onderaan. Daar groeit meestal niets meer uit.",
     "en": "Don't cut into the bare, brown wood at the bottom. It rarely grows back.",
     "fr": "Ne coupez pas dans le bois brun et nu de la base : il ne repart presque jamais.",
-    "de": "Schneide nicht bis ins kahle, braune Holz unten. Dort wächst meist nichts mehr nach."
+    "de": "Schneide nicht bis ins kahle, braune Holz unten. Dort wächst meist nichts mehr nach.",
+    "it": "Non tagliare nel legno marrone e nudo in basso. Di rado ricaccia.",
+    "pl": "Nie tnij w gołe, brązowe drewno u dołu. Rzadko odrasta.",
+    "pt": "Não corte na madeira castanha e nua de baixo. Raramente rebenta.",
+    "es": "No cortes en la madera marrón y desnuda de abajo. Casi nunca vuelve a brotar.",
+    "gl": "Non cortes na madeira marrón e espida de abaixo. Case nunca volve brotar."
    }
   },
   {
@@ -415,13 +610,23 @@
     "nl": "Tomaten dieven",
     "en": "Pinching out tomatoes",
     "fr": "Retirer les gourmands des tomates",
-    "de": "Tomaten ausgeizen"
+    "de": "Tomaten ausgeizen",
+    "it": "Togliere le femminelle ai pomodori",
+    "pl": "Usuwanie wilków u pomidorów",
+    "pt": "Retirar os ladrões aos tomateiros",
+    "es": "Quitar brotes laterales a los tomates",
+    "gl": "Quitar brotes laterais aos tomates"
    },
    "when": {
     "nl": "Elke week, zolang de plant groeit. Liefst 's ochtends op een droge dag.",
     "en": "Every week while the plant is growing, ideally on a dry morning.",
     "fr": "Chaque semaine pendant la croissance, de préférence un matin sec.",
-    "de": "Jede Woche, solange die Pflanze wächst. Am besten an einem trockenen Morgen."
+    "de": "Jede Woche, solange die Pflanze wächst. Am besten an einem trockenen Morgen.",
+    "it": "Ogni settimana durante la crescita, meglio in una mattina asciutta.",
+    "pl": "Co tydzień w okresie wzrostu, najlepiej w suchy poranek.",
+    "pt": "Todas as semanas durante o crescimento, de preferência numa manhã seca.",
+    "es": "Cada semana mientras crezca la planta, mejor en una mañana seca.",
+    "gl": "Cada semana mentres medre a planta, mellor nunha mañá seca."
    },
    "steps": [
     {
@@ -430,7 +635,12 @@
       "nl": "Zoek de scheutjes die tussen de stengel en een blad groeien. Breek ze met je vingers weg als ze nog klein zijn.",
       "en": "Look for the shoots growing between the stem and a leaf. Snap them off with your fingers while they are small.",
       "fr": "Cherchez les pousses entre la tige et une feuille. Cassez-les avec les doigts tant qu'elles sont petites.",
-      "de": "Suche die kleinen Triebe zwischen Stängel und Blatt. Brich sie mit den Fingern aus, solange sie klein sind."
+      "de": "Suche die kleinen Triebe zwischen Stängel und Blatt. Brich sie mit den Fingern aus, solange sie klein sind.",
+      "it": "Cerca i germogli che crescono tra fusto e foglia. Staccali con le dita quando sono piccoli.",
+      "pl": "Szukaj pędów między łodygą a liściem. Wyłamuj je palcami, póki są małe.",
+      "pt": "Procure os rebentos entre o caule e uma folha. Parta-os com os dedos enquanto são pequenos.",
+      "es": "Busca los brotes que salen entre el tallo y una hoja. Arráncalos con los dedos cuando son pequeños.",
+      "gl": "Busca os brotes que saen entre o talo e unha folla. Arríncaos cos dedos cando son pequenos."
      }
     },
     {
@@ -439,7 +649,12 @@
       "nl": "Eén stevige stengel blijft over. De bladeren en de trossen laat je zitten.",
       "en": "One strong stem is left. Leave the leaves and the trusses alone.",
       "fr": "Il reste une seule tige solide. Gardez les feuilles et les grappes.",
-      "de": "Ein kräftiger Stängel bleibt übrig. Blätter und Fruchtstände lässt du stehen."
+      "de": "Ein kräftiger Stängel bleibt übrig. Blätter und Fruchtstände lässt du stehen.",
+      "it": "Resta un solo fusto robusto. Non toccare foglie e grappoli.",
+      "pl": "Zostaje jedna mocna łodyga. Liście i grona zostaw w spokoju.",
+      "pt": "Fica um caule forte. Não mexa nas folhas nem nos cachos.",
+      "es": "Queda un solo tallo fuerte. No toques las hojas ni los racimos.",
+      "gl": "Queda un só talo forte. Non toques as follas nin os acios."
      }
     }
    ],
@@ -447,7 +662,12 @@
     "nl": "Struiktomaten hoef je niet te dieven. Die maken hun vruchten juist aan de zijscheuten.",
     "en": "Bush tomatoes don't need this. They set their fruit on the side shoots.",
     "fr": "Inutile pour les tomates buissonnantes : elles fructifient justement sur les pousses latérales.",
-    "de": "Buschtomaten musst du nicht ausgeizen. Sie tragen gerade an den Seitentrieben."
+    "de": "Buschtomaten musst du nicht ausgeizen. Sie tragen gerade an den Seitentrieben.",
+    "it": "Per i pomodori a cespuglio non serve. Fanno i frutti sui rami laterali.",
+    "pl": "Pomidory krzaczaste tego nie potrzebują. Owocują na pędach bocznych.",
+    "pt": "Os tomateiros de moita não precisam. Dão fruto nos ramos laterais.",
+    "es": "Los tomates de mata no lo necesitan. Dan los frutos en los brotes laterales.",
+    "gl": "Os tomates de mata non o precisan. Dan os froitos nos brotes laterais."
    }
   },
   {
@@ -471,13 +691,23 @@
     "nl": "De top eruit knijpen",
     "en": "Pinching out the top",
     "fr": "Pincer la tête",
-    "de": "Die Spitze auskneifen"
+    "de": "Die Spitze auskneifen",
+    "it": "Cimare la punta",
+    "pl": "Uszczykiwanie wierzchołka",
+    "pt": "Capar a ponta",
+    "es": "Despuntar la planta",
+    "gl": "Despuntar a planta"
    },
    "when": {
     "nl": "Als de plant goed aan de groei is. Bij basilicum mag het vaker, bij tuinbonen als de onderste peulen er zijn.",
     "en": "When the plant is growing well. Basil can be pinched often, broad beans once the lowest pods have formed.",
     "fr": "Quand la plante pousse bien. Le basilic se pince souvent, la fève dès que les premières gousses sont là.",
-    "de": "Wenn die Pflanze gut wächst. Basilikum darfst du öfter entspitzen, Dicke Bohnen, sobald die untersten Hülsen da sind."
+    "de": "Wenn die Pflanze gut wächst. Basilikum darfst du öfter entspitzen, Dicke Bohnen, sobald die untersten Hülsen da sind.",
+    "it": "Quando la pianta cresce bene. Il basilico si cima spesso, le fave quando si sono formati i baccelli più bassi.",
+    "pl": "Gdy roślina dobrze rośnie. Bazylię można uszczykiwać często, bób, gdy zawiążą się najniższe strąki.",
+    "pt": "Quando a planta está a crescer bem. O manjericão pode capar-se com frequência, as favas quando já se formaram as vagens de baixo.",
+    "es": "Cuando la planta crece bien. La albahaca se puede despuntar a menudo; las habas, cuando ya tienen las vainas de abajo.",
+    "gl": "Cando a planta medra ben. O asubiote pódese despuntar a miúdo; as fabas, cando xa teñen as vaíñas de abaixo."
    },
    "steps": [
     {
@@ -486,7 +716,12 @@
       "nl": "Knijp of knip het topje eraf, net boven een paar bladeren.",
       "en": "Pinch or cut off the tip, just above a pair of leaves.",
       "fr": "Pincez ou coupez l'extrémité, juste au-dessus d'une paire de feuilles.",
-      "de": "Kneife oder schneide die Spitze knapp über einem Blattpaar ab."
+      "de": "Kneife oder schneide die Spitze knapp über einem Blattpaar ab.",
+      "it": "Stacca o taglia la punta, appena sopra una coppia di foglie.",
+      "pl": "Uszczknij lub utnij wierzchołek tuż nad parą liści.",
+      "pt": "Parta ou corte a ponta, logo acima de um par de folhas.",
+      "es": "Pellizca o corta la punta, justo por encima de un par de hojas.",
+      "gl": "Belisca ou corta a punta, xusto por riba dun par de follas."
      }
     },
     {
@@ -495,7 +730,12 @@
       "nl": "Bij basilicum en meloen groeien er vanaf die plek twee nieuwe scheuten. Zo wordt de plant voller.",
       "en": "Basil and melon grow two new shoots from that point, so the plant fills out.",
       "fr": "Chez le basilic et le melon, deux nouvelles pousses partent de là et la plante s'étoffe.",
-      "de": "Bei Basilikum und Melone wachsen an dieser Stelle zwei neue Triebe. So wird die Pflanze buschiger."
+      "de": "Bei Basilikum und Melone wachsen an dieser Stelle zwei neue Triebe. So wird die Pflanze buschiger.",
+      "it": "Da quel punto basilico e melone fanno due nuovi getti, così la pianta si infoltisce.",
+      "pl": "Bazylia i melon wypuszczają w tym miejscu dwa nowe pędy, więc roślina się zagęszcza.",
+      "pt": "A partir daí o manjericão e o melão fazem dois rebentos novos, e a planta fica mais cheia.",
+      "es": "La albahaca y el melón sacan dos brotes nuevos desde ahí, y la planta se vuelve más frondosa.",
+      "gl": "O asubiote e o melón botan dous brotes novos desde aí, e a planta faise máis mesta."
      }
     }
    ],
@@ -503,7 +743,12 @@
     "nl": "Tuinbonen steken hun kracht daarna in de peulen, en je hebt minder last van zwarte luis. Bij spruitkool haal je aan het eind van de zomer het bovenste roosje weg.",
     "en": "Broad beans then put their energy into the pods, and get fewer blackfly. On Brussels sprouts, remove the top cluster of leaves at the end of summer.",
     "fr": "La fève consacre alors sa force aux gousses et attire moins de pucerons noirs. Sur le chou de Bruxelles, retirez le bouquet de feuilles du sommet à la fin de l'été.",
-    "de": "Dicke Bohnen stecken ihre Kraft danach in die Hülsen und haben weniger Schwarze Läuse. Beim Rosenkohl entfernst du Ende des Sommers die oberste Blattrosette."
+    "de": "Dicke Bohnen stecken ihre Kraft danach in die Hülsen und haben weniger Schwarze Läuse. Beim Rosenkohl entfernst du Ende des Sommers die oberste Blattrosette.",
+    "it": "Le fave mettono così le forze nei baccelli e attirano meno afidi neri. Ai cavoletti di Bruxelles togli il ciuffo di foglie in cima a fine estate.",
+    "pl": "Bób kieruje wtedy siły w strąki i ma mniej czarnych mszyc. U brukselki pod koniec lata usuń górny pęk liści.",
+    "pt": "As favas põem então a energia nas vagens e têm menos piolho-preto. Nas couves-de-bruxelas retire o tufo de folhas do topo no fim do verão.",
+    "es": "Las habas ponen entonces su energía en las vainas y tienen menos pulgón negro. En las coles de Bruselas, quita el cogollo de arriba a finales de verano.",
+    "gl": "As fabas poñen entón a súa enerxía nas vaíñas e teñen menos pulgón negro. Nas coles de Bruxelas, quita o cogolo de arriba a finais do verán."
    }
   },
   {
@@ -531,13 +776,23 @@
     "nl": "Dood loof afknippen",
     "en": "Cutting back dead growth",
     "fr": "Couper le feuillage fané",
-    "de": "Abgestorbenes Laub abschneiden"
+    "de": "Abgestorbenes Laub abschneiden",
+    "it": "Tagliare la vegetazione secca",
+    "pl": "Ścinanie zaschniętych roślin",
+    "pt": "Cortar a rama seca do outono",
+    "es": "Cortar la parte seca",
+    "gl": "Cortar a parte seca"
    },
    "when": {
     "nl": "In de herfst, als het loof helemaal geel of bruin is.",
     "en": "In autumn, when the growth is completely yellow or brown.",
     "fr": "En automne, quand le feuillage est entièrement jaune ou brun.",
-    "de": "Im Herbst, wenn das Laub ganz gelb oder braun ist."
+    "de": "Im Herbst, wenn das Laub ganz gelb oder braun ist.",
+    "it": "In autunno, quando la parte aerea è tutta gialla o marrone.",
+    "pl": "Jesienią, gdy część nadziemna całkiem zżółknie lub zbrązowieje.",
+    "pt": "No outono, quando a rama está toda amarela ou castanha.",
+    "es": "En otoño, cuando la parte verde esté del todo amarilla o marrón.",
+    "gl": "No outono, cando a parte verde estea de todo amarela ou marrón."
    },
    "steps": [
     {
@@ -546,7 +801,12 @@
       "nl": "Wacht tot alles verkleurd is. Knip de stengels dan een paar centimeter boven de grond af.",
       "en": "Wait until everything has changed colour. Then cut the stems a few centimetres above the ground.",
       "fr": "Attendez que tout ait jauni, puis coupez les tiges à quelques centimètres du sol.",
-      "de": "Warte, bis alles verfärbt ist. Schneide die Stängel dann ein paar Zentimeter über dem Boden ab."
+      "de": "Warte, bis alles verfärbt ist. Schneide die Stängel dann ein paar Zentimeter über dem Boden ab.",
+      "it": "Aspetta che tutto abbia cambiato colore. Poi taglia i fusti qualche centimetro sopra terra.",
+      "pl": "Poczekaj, aż wszystko zmieni kolor. Potem zetnij łodygi kilka centymetrów nad ziemią.",
+      "pt": "Espere que tudo mude de cor. Depois corte os caules uns centímetros acima do chão.",
+      "es": "Espera a que todo haya cambiado de color. Después corta los tallos unos centímetros por encima del suelo.",
+      "gl": "Espera a que todo cambie de cor. Despois corta os talos uns centímetros por riba do chan."
      }
     },
     {
@@ -555,7 +815,12 @@
       "nl": "De wortels leven gewoon door. In het voorjaar komt de plant vanzelf terug.",
       "en": "The roots live on. In spring the plant comes back by itself.",
       "fr": "Les racines restent vivantes. Au printemps, la plante revient d'elle-même.",
-      "de": "Die Wurzeln leben weiter. Im Frühjahr kommt die Pflanze von selbst zurück."
+      "de": "Die Wurzeln leben weiter. Im Frühjahr kommt die Pflanze von selbst zurück.",
+      "it": "Le radici restano vive. In primavera la pianta torna da sola.",
+      "pl": "Korzenie żyją dalej. Wiosną roślina sama wróci.",
+      "pt": "As raízes continuam vivas. Na primavera a planta volta sozinha.",
+      "es": "Las raíces siguen vivas. En primavera la planta vuelve sola.",
+      "gl": "As raíces seguen vivas. Na primavera a planta volve soa."
      }
     }
    ],
@@ -563,7 +828,12 @@
     "nl": "Knip niet te vroeg. Zolang het loof groen is, slaat de plant voedsel op in de wortels voor volgend jaar.",
     "en": "Don't cut too early. While the growth is green, the plant stores food in its roots for next year.",
     "fr": "Ne coupez pas trop tôt : tant qu'il est vert, le feuillage nourrit les racines pour l'année suivante.",
-    "de": "Schneide nicht zu früh. Solange das Laub grün ist, speichert die Pflanze Nahrung für das nächste Jahr in den Wurzeln."
+    "de": "Schneide nicht zu früh. Solange das Laub grün ist, speichert die Pflanze Nahrung für das nächste Jahr in den Wurzeln.",
+    "it": "Non tagliare troppo presto. Finché è verde, la pianta mette da parte riserve nelle radici per l'anno dopo.",
+    "pl": "Nie ścinaj za wcześnie. Dopóki jest zielona, roślina gromadzi w korzeniach zapasy na przyszły rok.",
+    "pt": "Não corte cedo demais. Enquanto está verde, a planta guarda reservas nas raízes para o próximo ano.",
+    "es": "No cortes demasiado pronto. Mientras está verde, la planta guarda reservas en las raíces para el año que viene.",
+    "gl": "Non cortes demasiado cedo. Mentres está verde, a planta garda reservas nas raíces para o ano que vén."
    }
   }
  ]

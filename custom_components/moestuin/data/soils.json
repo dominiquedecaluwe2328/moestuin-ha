@@ -5,31 +5,56 @@
     "nl": "Zand",
     "en": "Sand",
     "fr": "Sable",
-    "de": "Sand"
+    "de": "Sand",
+    "it": "Sabbia",
+    "pl": "Piasek",
+    "pt": "Areia",
+    "es": "Arena",
+    "gl": "Area"
    },
    "look": {
     "nl": "Los en korrelig. Een vochtig handje valt meteen uit elkaar.",
     "en": "Loose and gritty. A moist handful falls apart at once.",
     "fr": "Léger et granuleux. Une poignée humide s'effrite tout de suite.",
-    "de": "Locker und körnig. Eine feuchte Handvoll zerfällt sofort."
+    "de": "Locker und körnig. Eine feuchte Handvoll zerfällt sofort.",
+    "it": "Sciolta e granulosa. Un pugno umido si sbriciola subito.",
+    "pl": "Luźna i ziarnista. Wilgotna garść od razu się rozsypuje.",
+    "pt": "Solta e granulosa. Um punhado húmido desfaz-se logo.",
+    "es": "Suelta y áspera. Un puñado húmedo se deshace enseguida.",
+    "gl": "Solta e áspera. Un puñado húmido desfaise axiña."
    },
    "water": {
     "nl": "Water zakt snel weg. Geef vaker water, met kleinere beetjes.",
     "en": "Water drains away fast. Water more often, a little at a time.",
     "fr": "L'eau s'écoule vite. Arrosez plus souvent, par petites quantités.",
-    "de": "Wasser versickert schnell. Gieße öfter, aber in kleinen Mengen."
+    "de": "Wasser versickert schnell. Gieße öfter, aber in kleinen Mengen.",
+    "it": "L'acqua scende in fretta. Annaffia più spesso, poco alla volta.",
+    "pl": "Woda szybko ucieka. Podlewaj częściej, mniejszymi porcjami.",
+    "pt": "A água escoa depressa. Regue mais vezes, um pouco de cada vez.",
+    "es": "El agua se va rápido. Riega más a menudo, poca cantidad cada vez.",
+    "gl": "A auga vaise rápido. Rega máis a miúdo, pouca cantidade cada vez."
    },
    "feeding": {
     "nl": "Voeding spoelt snel uit. Geef vaker mest, met kleinere giften.",
     "en": "Nutrients wash out quickly. Feed more often, in smaller amounts.",
     "fr": "Les nutriments sont vite lessivés. Fertilisez plus souvent, à petites doses.",
-    "de": "Nährstoffe werden schnell ausgewaschen. Dünge öfter, aber mit kleineren Gaben."
+    "de": "Nährstoffe werden schnell ausgewaschen. Dünge öfter, aber mit kleineren Gaben.",
+    "it": "I nutrienti si dilavano presto. Concima più spesso, in piccole dosi.",
+    "pl": "Składniki odżywcze szybko się wypłukują. Nawoź częściej, mniejszymi dawkami.",
+    "pt": "Os nutrientes perdem-se depressa. Adube mais vezes, em doses pequenas.",
+    "es": "Los nutrientes se pierden pronto. Abona más a menudo, en cantidades pequeñas.",
+    "gl": "Os nutrientes pérdense axiña. Aboa máis a miúdo, en cantidades pequenas."
    },
    "improve": {
     "nl": "Werk elk voorjaar compost door de bovenste laag en houd de grond bedekt met mulch.",
     "en": "Work compost into the top layer every spring and keep the soil covered with mulch.",
     "fr": "Incorporez du compost en surface chaque printemps et gardez le sol paillé.",
-    "de": "Arbeite jedes Frühjahr Kompost in die obere Schicht ein und halte den Boden mit Mulch bedeckt."
+    "de": "Arbeite jedes Frühjahr Kompost in die obere Schicht ein und halte den Boden mit Mulch bedeckt.",
+    "it": "Ogni primavera mescola compost nello strato superiore e tieni il terreno coperto con pacciamatura.",
+    "pl": "Każdej wiosny wmieszaj kompost w wierzchnią warstwę i utrzymuj ziemię pod ściółką.",
+    "pt": "Todas as primaveras misture composto na camada de cima e mantenha a terra coberta.",
+    "es": "Mezcla compost en la capa de arriba cada primavera y mantén la tierra cubierta con acolchado.",
+    "gl": "Mestura compost na capa de arriba cada primavera e mantén a terra cuberta con palla ou follas."
    }
   },
   "loam": {
@@ -37,31 +62,56 @@
     "nl": "Leem",
     "en": "Loam",
     "fr": "Limon",
-    "de": "Lehm"
+    "de": "Lehm",
+    "it": "Medio impasto",
+    "pl": "Glina uprawna",
+    "pt": "Terra franca",
+    "es": "Franco",
+    "gl": "Franco"
    },
    "look": {
     "nl": "Zacht en kruimelig. Je kunt er een balletje van maken dat makkelijk breekt.",
     "en": "Soft and crumbly. You can roll it into a ball that breaks easily.",
     "fr": "Doux et friable. On peut en faire une boule qui se casse facilement.",
-    "de": "Weich und krümelig. Du kannst eine Kugel formen, die leicht zerbricht."
+    "de": "Weich und krümelig. Du kannst eine Kugel formen, die leicht zerbricht.",
+    "it": "Morbida e friabile. Ne fai una pallina che si rompe facilmente.",
+    "pl": "Miękka i krucha. Da się ulepić kulkę, która łatwo pęka.",
+    "pt": "Macia e friável. Faz-se uma bola que se parte facilmente.",
+    "es": "Blanda y desmenuzable. Puedes hacer una bola que se rompe con facilidad.",
+    "gl": "Branda e esfareladiza. Podes facer unha bóla que rompe con facilidade."
    },
    "water": {
     "nl": "Houdt water goed vast en laat genoeg door. Het gewone waterschema past hier.",
     "en": "Holds water well and still drains. The normal watering schedule fits.",
     "fr": "Retient bien l'eau tout en la laissant passer. Le rythme d'arrosage normal convient.",
-    "de": "Hält Wasser gut und lässt genug durch. Der normale Gießrhythmus passt."
+    "de": "Hält Wasser gut und lässt genug durch. Der normale Gießrhythmus passt.",
+    "it": "Trattiene bene l'acqua e drena comunque. Va bene il normale programma di annaffiatura.",
+    "pl": "Dobrze trzyma wodę, a mimo to ją przepuszcza. Pasuje zwykły plan podlewania.",
+    "pt": "Retém bem a água e mesmo assim drena. O plano de rega normal serve.",
+    "es": "Retiene bien el agua y aun así drena. Vale el plan de riego normal.",
+    "gl": "Retén ben a auga e aínda así drena. Vale o plan de rega normal."
    },
    "feeding": {
     "nl": "Van nature vruchtbaar. Het gewone bemestingsschema past hier.",
     "en": "Naturally fertile. The normal feeding schedule fits.",
     "fr": "Naturellement fertile. Le rythme de fertilisation normal convient.",
-    "de": "Von Natur aus fruchtbar. Der normale Düngerhythmus passt."
+    "de": "Von Natur aus fruchtbar. Der normale Düngerhythmus passt.",
+    "it": "Fertile per natura. Va bene il normale programma di concimazione.",
+    "pl": "Z natury żyzna. Pasuje zwykły plan nawożenia.",
+    "pt": "Fértil por natureza. O plano de adubação normal serve.",
+    "es": "Fértil por naturaleza. Vale el plan de abonado normal.",
+    "gl": "Fértil por natureza. Vale o plan de abonado normal."
    },
    "improve": {
     "nl": "Een laagje compost per jaar is genoeg. Loop er niet op als de grond nat is.",
     "en": "One layer of compost a year is enough. Keep off it when it is wet.",
     "fr": "Une couche de compost par an suffit. Ne marchez pas dessus quand il est mouillé.",
-    "de": "Eine Schicht Kompost im Jahr genügt. Betritt ihn nicht, wenn er nass ist."
+    "de": "Eine Schicht Kompost im Jahr genügt. Betritt ihn nicht, wenn er nass ist.",
+    "it": "Basta uno strato di compost all'anno. Non calpestarlo quando è bagnato.",
+    "pl": "Wystarczy jedna warstwa kompostu rocznie. Nie chodź po niej, gdy jest mokra.",
+    "pt": "Basta uma camada de composto por ano. Não a pise quando está molhada.",
+    "es": "Basta con una capa de compost al año. No la pises cuando esté mojada.",
+    "gl": "Abonda cunha capa de compost ao ano. Non a pises cando estea mollada."
    }
   },
   "clay": {
@@ -69,31 +119,56 @@
     "nl": "Klei",
     "en": "Clay",
     "fr": "Argile",
-    "de": "Ton"
+    "de": "Ton",
+    "it": "Argilla",
+    "pl": "Ił",
+    "pt": "Argila",
+    "es": "Arcilla",
+    "gl": "Arxila"
    },
    "look": {
     "nl": "Zwaar en plakkerig. Je kunt er een lange, gladde rol van maken.",
     "en": "Heavy and sticky. You can roll it into a long, smooth sausage.",
     "fr": "Lourd et collant. On peut en faire un long boudin lisse.",
-    "de": "Schwer und klebrig. Du kannst eine lange, glatte Rolle formen."
+    "de": "Schwer und klebrig. Du kannst eine lange, glatte Rolle formen.",
+    "it": "Pesante e appiccicosa. Ne fai un cilindro lungo e liscio.",
+    "pl": "Ciężka i lepka. Da się z niej zrobić długi, gładki wałeczek.",
+    "pt": "Pesada e pegajosa. Faz-se um rolo comprido e liso.",
+    "es": "Pesada y pegajosa. Puedes hacer un rollo largo y liso.",
+    "gl": "Pesada e pegañenta. Podes facer un rolo longo e liso."
    },
    "water": {
     "nl": "Houdt lang water vast. Geef minder vaak water, maar dan wel ruim en langzaam.",
     "en": "Holds water for a long time. Water less often, but slowly and well.",
     "fr": "Retient l'eau longtemps. Arrosez moins souvent, mais lentement et généreusement.",
-    "de": "Hält Wasser lange. Gieße seltener, dafür langsam und reichlich."
+    "de": "Hält Wasser lange. Gieße seltener, dafür langsam und reichlich.",
+    "it": "Trattiene l'acqua a lungo. Annaffia meno spesso, ma piano e a fondo.",
+    "pl": "Długo trzyma wodę. Podlewaj rzadziej, ale powoli i obficie.",
+    "pt": "Retém a água muito tempo. Regue menos vezes, mas devagar e bem.",
+    "es": "Retiene el agua mucho tiempo. Riega menos a menudo, pero despacio y bien.",
+    "gl": "Retén a auga moito tempo. Rega menos a miúdo, pero amodo e ben."
    },
    "feeding": {
     "nl": "Houdt voeding goed vast. Er is minder vaak mest nodig.",
     "en": "Holds on to nutrients. It needs feeding less often.",
     "fr": "Retient bien les nutriments. Il faut fertiliser moins souvent.",
-    "de": "Hält Nährstoffe gut fest. Du musst seltener düngen."
+    "de": "Hält Nährstoffe gut fest. Du musst seltener düngen.",
+    "it": "Trattiene i nutrienti. Va concimata meno spesso.",
+    "pl": "Zatrzymuje składniki odżywcze. Wymaga rzadszego nawożenia.",
+    "pt": "Retém os nutrientes. Precisa de adubo menos vezes.",
+    "es": "Retiene los nutrientes. Necesita abono con menos frecuencia.",
+    "gl": "Retén os nutrientes. Precisa abono con menos frecuencia."
    },
    "improve": {
     "nl": "Leg elk najaar compost op de grond. Spit of betreed natte klei niet.",
     "en": "Spread compost on top every autumn. Do not dig or walk on wet clay.",
     "fr": "Étalez du compost chaque automne. Ne bêchez pas et ne marchez pas sur l'argile mouillée.",
-    "de": "Verteile jeden Herbst Kompost auf dem Boden. Nassen Ton nicht umgraben oder betreten."
+    "de": "Verteile jeden Herbst Kompost auf dem Boden. Nassen Ton nicht umgraben oder betreten.",
+    "it": "Ogni autunno stendi compost in superficie. Non vangare e non calpestare l'argilla bagnata.",
+    "pl": "Każdej jesieni rozłóż kompost na wierzchu. Nie kop w mokrej ziemi i po niej nie chodź.",
+    "pt": "Todos os outonos espalhe composto por cima. Não cave nem pise argila molhada.",
+    "es": "Extiende compost por encima cada otoño. No caves ni pises la arcilla mojada.",
+    "gl": "Estende compost por riba cada outono. Non caves nin pises a arxila mollada."
    }
   },
   "peat": {
@@ -101,31 +176,56 @@
     "nl": "Veen",
     "en": "Peat",
     "fr": "Tourbe",
-    "de": "Moorboden"
+    "de": "Moorboden",
+    "it": "Torba",
+    "pl": "Torf",
+    "pt": "Turfa",
+    "es": "Turba",
+    "gl": "Turba"
    },
    "look": {
     "nl": "Donker, licht en sponzig. Knijp je erin, dan komt er vaak water uit.",
     "en": "Dark, light and spongy. Squeeze it and water often comes out.",
     "fr": "Sombre, léger et spongieux. Si on le presse, il en sort souvent de l'eau.",
-    "de": "Dunkel, leicht und schwammig. Beim Zusammendrücken tritt oft Wasser aus."
+    "de": "Dunkel, leicht und schwammig. Beim Zusammendrücken tritt oft Wasser aus.",
+    "it": "Scura, leggera e spugnosa. Se la strizzi, spesso esce acqua.",
+    "pl": "Ciemna, lekka i gąbczasta. Po ściśnięciu często wypływa woda.",
+    "pt": "Escura, leve e esponjosa. Ao apertar, muitas vezes sai água.",
+    "es": "Oscura, ligera y esponjosa. Al apretarla suele soltar agua.",
+    "gl": "Escura, lixeira e esponxosa. Ao apertala adoita soltar auga."
    },
    "water": {
     "nl": "Houdt veel water vast. Geef minder vaak water, maar laat veen nooit helemaal uitdrogen.",
     "en": "Holds a lot of water. Water less often, but never let peat dry out completely.",
     "fr": "Retient beaucoup d'eau. Arrosez moins souvent, mais ne laissez jamais la tourbe sécher complètement.",
-    "de": "Hält viel Wasser. Gieße seltener, aber lass Moorboden nie ganz austrocknen."
+    "de": "Hält viel Wasser. Gieße seltener, aber lass Moorboden nie ganz austrocknen.",
+    "it": "Trattiene molta acqua. Annaffia meno spesso, ma non lasciar mai seccare del tutto la torba.",
+    "pl": "Zatrzymuje dużo wody. Podlewaj rzadziej, ale nigdy nie dopuść do całkowitego wyschnięcia torfu.",
+    "pt": "Retém muita água. Regue menos vezes, mas nunca deixe a turfa secar por completo.",
+    "es": "Retiene mucha agua. Riega menos a menudo, pero no dejes nunca que la turba se seque del todo.",
+    "gl": "Retén moita auga. Rega menos a miúdo, pero non deixes nunca que a turba seque de todo."
    },
    "feeding": {
     "nl": "Geeft zelf stikstof af, maar bevat vaak weinig kalium. Geef minder vaak mest en kies er een met kalium.",
     "en": "Releases nitrogen by itself, but is often low in potassium. Feed less often and choose a feed with potassium.",
     "fr": "Libère de l'azote, mais contient souvent peu de potassium. Fertilisez moins souvent, avec un engrais contenant du potassium.",
-    "de": "Gibt selbst Stickstoff ab, enthält aber oft wenig Kalium. Dünge seltener und wähle einen Dünger mit Kalium."
+    "de": "Gibt selbst Stickstoff ab, enthält aber oft wenig Kalium. Dünge seltener und wähle einen Dünger mit Kalium.",
+    "it": "Libera azoto da sola, ma spesso è povera di potassio. Concima meno spesso e scegli un concime con potassio.",
+    "pl": "Sam uwalnia azot, ale często ma mało potasu. Nawoź rzadziej i wybierz nawóz z potasem.",
+    "pt": "Liberta azoto por si, mas tem muitas vezes pouco potássio. Adube menos vezes e escolha um adubo com potássio.",
+    "es": "Libera nitrógeno por sí sola, pero suele tener poco potasio. Abona menos a menudo y elige un abono con potasio.",
+    "gl": "Libera nitróxeno por si soa, pero adoita ter pouco potasio. Aboa menos a miúdo e escolle un abono con potasio."
    },
    "improve": {
     "nl": "Veen is vaak zuur. Meet de zuurgraad en strooi alleen kalk als dat nodig is, liefst in het najaar.",
     "en": "Peat is often acidic. Test the pH and only add lime if needed, preferably in autumn.",
     "fr": "La tourbe est souvent acide. Mesurez le pH et ne chaulez que si nécessaire, de préférence en automne.",
-    "de": "Moorboden ist oft sauer. Miss den pH-Wert und kalke nur bei Bedarf, am besten im Herbst."
+    "de": "Moorboden ist oft sauer. Miss den pH-Wert und kalke nur bei Bedarf, am besten im Herbst.",
+    "it": "La torba è spesso acida. Misura il pH e dai calce solo se serve, meglio in autunno.",
+    "pl": "Torf jest często kwaśny. Zmierz pH i wapnuj tylko w razie potrzeby, najlepiej jesienią.",
+    "pt": "A turfa é muitas vezes ácida. Meça o pH e dê cal só se for preciso, de preferência no outono.",
+    "es": "La turba suele ser ácida. Mide el pH y echa cal solo si hace falta, mejor en otoño.",
+    "gl": "A turba adoita ser ácida. Mide o pH e bota cal só se fai falta, mellor no outono."
    }
   },
   "mixed": {
@@ -133,31 +233,56 @@
     "nl": "Zelf gemengd",
     "en": "Own mix",
     "fr": "Mélange maison",
-    "de": "Eigene Mischung"
+    "de": "Eigene Mischung",
+    "it": "Miscela propria",
+    "pl": "Własna mieszanka",
+    "pt": "Mistura própria",
+    "es": "Mezcla propia",
+    "gl": "Mestura propia"
    },
    "look": {
     "nl": "Grond die je zelf hebt gemengd, bijvoorbeeld zand met tuinaarde, potgrond of compost.",
     "en": "Soil you mixed yourself, such as sand with topsoil, potting soil or compost.",
     "fr": "Une terre que vous avez mélangée vous-même, par exemple du sable avec de la terre de jardin, du terreau ou du compost.",
-    "de": "Erde, die du selbst gemischt hast, zum Beispiel Sand mit Gartenerde, Pflanzerde oder Kompost."
+    "de": "Erde, die du selbst gemischt hast, zum Beispiel Sand mit Gartenerde, Pflanzerde oder Kompost.",
+    "it": "Terra che hai mescolato tu, per esempio sabbia con terra da giardino, terriccio o compost.",
+    "pl": "Ziemia wymieszana samodzielnie, na przykład piasek z ziemią ogrodową, podłożem lub kompostem.",
+    "pt": "Terra misturada por si, por exemplo areia com terra de jardim, substrato ou composto.",
+    "es": "Tierra que has mezclado tú, por ejemplo arena con tierra vegetal, sustrato o compost.",
+    "gl": "Terra que mesturaches ti, por exemplo area con terra vexetal, substrato ou compost."
    },
    "water": {
     "nl": "Het gewone waterschema geldt. Zit er veel zand in, voel dan bij droog weer wat vaker of de grond nog vochtig is.",
     "en": "The normal watering schedule applies. If there is a lot of sand in it, check more often in dry weather whether the soil is still moist.",
     "fr": "Le rythme d'arrosage normal s'applique. S'il contient beaucoup de sable, vérifiez plus souvent par temps sec si la terre est encore humide.",
-    "de": "Der normale Gießrhythmus gilt. Ist viel Sand darin, prüfe bei trockenem Wetter öfter, ob die Erde noch feucht ist."
+    "de": "Der normale Gießrhythmus gilt. Ist viel Sand darin, prüfe bei trockenem Wetter öfter, ob die Erde noch feucht ist.",
+    "it": "Vale il normale programma di annaffiatura. Se contiene molta sabbia, con il secco controlla più spesso se il terreno è ancora umido.",
+    "pl": "Obowiązuje zwykły plan podlewania. Jeśli jest w niej dużo piasku, w suche dni częściej sprawdzaj, czy ziemia jest jeszcze wilgotna.",
+    "pt": "Aplica-se o plano de rega normal. Se tiver muita areia, em tempo seco verifique mais vezes se a terra ainda está húmida.",
+    "es": "Vale el plan de riego normal. Si lleva mucha arena, mira más a menudo con tiempo seco si la tierra sigue húmeda.",
+    "gl": "Vale o plan de rega normal. Se leva moita area, mira máis a miúdo con tempo seco se a terra segue húmida."
    },
    "feeding": {
     "nl": "Het gewone bemestingsschema geldt. In verse potgrond zit vaak al voeding voor de eerste weken.",
     "en": "The normal feeding schedule applies. Fresh potting soil often holds enough food for the first weeks.",
     "fr": "Le rythme de fertilisation normal s'applique. Un terreau neuf contient souvent de quoi nourrir les premières semaines.",
-    "de": "Der normale Düngerhythmus gilt. Frische Pflanzerde enthält oft schon Nährstoffe für die ersten Wochen."
+    "de": "Der normale Düngerhythmus gilt. Frische Pflanzerde enthält oft schon Nährstoffe für die ersten Wochen.",
+    "it": "Vale il normale programma di concimazione. Il terriccio fresco spesso basta per le prime settimane.",
+    "pl": "Obowiązuje zwykły plan nawożenia. Świeże podłoże często wystarcza na pierwsze tygodnie.",
+    "pt": "Aplica-se o plano de adubação normal. Um substrato novo costuma ter alimento para as primeiras semanas.",
+    "es": "Vale el plan de abonado normal. El sustrato nuevo suele tener alimento de sobra para las primeras semanas.",
+    "gl": "Vale o plan de abonado normal. O substrato novo adoita ter alimento de sobra para as primeiras semanas."
    },
    "improve": {
     "nl": "Een mengsel met potgrond of compost zakt elk jaar wat in. Vul het in het voorjaar aan met compost.",
     "en": "A mix with potting soil or compost sinks a little every year. Top it up with compost in spring.",
     "fr": "Un mélange avec du terreau ou du compost se tasse un peu chaque année. Complétez-le avec du compost au printemps.",
-    "de": "Eine Mischung mit Pflanzerde oder Kompost sackt jedes Jahr etwas zusammen. Fülle sie im Frühjahr mit Kompost auf."
+    "de": "Eine Mischung mit Pflanzerde oder Kompost sackt jedes Jahr etwas zusammen. Fülle sie im Frühjahr mit Kompost auf.",
+    "it": "Una miscela con terriccio o compost si abbassa un po' ogni anno. In primavera rabboccala con compost.",
+    "pl": "Mieszanka z podłożem lub kompostem co roku trochę osiada. Wiosną uzupełnij ją kompostem.",
+    "pt": "Uma mistura com substrato ou composto abate um pouco todos os anos. Na primavera complete com composto.",
+    "es": "Una mezcla con sustrato o compost baja un poco cada año. Rellénala con compost en primavera.",
+    "gl": "Unha mestura con substrato ou compost baixa un pouco cada ano. Énchea con compost na primavera."
    }
   }
  },
@@ -166,73 +291,133 @@
    "nl": "Werk voor het planten ruim compost door het zand en laat het niet uitdrogen.",
    "en": "Work plenty of compost into the sand before planting and do not let it dry out.",
    "fr": "Incorporez beaucoup de compost au sable avant de planter et ne le laissez pas sécher.",
-   "de": "Arbeite vor dem Pflanzen reichlich Kompost in den Sand ein und lass ihn nicht austrocknen."
+   "de": "Arbeite vor dem Pflanzen reichlich Kompost in den Sand ein und lass ihn nicht austrocknen.",
+   "it": "Prima di piantare mescola molto compost alla sabbia e non lasciarla seccare.",
+   "pl": "Przed sadzeniem wmieszaj w piasek dużo kompostu i nie dopuść do przesuszenia.",
+   "pt": "Antes de plantar misture bastante composto na areia e não a deixe secar.",
+   "es": "Mezcla mucho compost con la arena antes de plantar y no dejes que se seque.",
+   "gl": "Mestura moito compost coa area antes de plantar e non deixes que seque."
   },
   "sand_dry": {
    "nl": "Zand droogt te snel uit voor deze plant. Kies liever een bak of pot met voedzame grond.",
    "en": "Sand dries out too fast for this plant. A container with rich soil is a better choice.",
    "fr": "Le sable sèche trop vite pour cette plante. Préférez un bac ou un pot avec une terre riche.",
-   "de": "Sand trocknet für diese Pflanze zu schnell aus. Besser ist ein Kübel oder Topf mit nährstoffreicher Erde."
+   "de": "Sand trocknet für diese Pflanze zu schnell aus. Besser ist ein Kübel oder Topf mit nährstoffreicher Erde.",
+   "it": "La sabbia si asciuga troppo in fretta per questa pianta. Meglio un vaso con terra ricca.",
+   "pl": "Piasek wysycha dla tej rośliny zbyt szybko. Lepsza będzie donica z żyzną ziemią.",
+   "pt": "A areia seca depressa demais para esta planta. É melhor um vaso com terra rica.",
+   "es": "La arena se seca demasiado rápido para esta planta. Es mejor un recipiente con tierra rica.",
+   "gl": "A area seca demasiado rápido para esta planta. É mellor un recipiente con terra rica."
   },
   "clay_roots": {
    "nl": "In zware klei worden de wortels krom of vertakt. Kies een kort ras, of zaai in een bak met losse grond.",
    "en": "In heavy clay the roots become crooked or forked. Choose a short variety, or sow in a raised bed with loose soil.",
    "fr": "Dans l'argile lourde, les racines se tordent ou se divisent. Choisissez une variété courte ou semez dans un bac de terre légère.",
-   "de": "In schwerem Ton werden die Wurzeln krumm oder verzweigt. Wähle eine kurze Sorte oder säe in ein Hochbeet mit lockerer Erde."
+   "de": "In schwerem Ton werden die Wurzeln krumm oder verzweigt. Wähle eine kurze Sorte oder säe in ein Hochbeet mit lockerer Erde.",
+   "it": "Nell'argilla pesante le radici crescono storte o biforcute. Scegli una varietà corta o semina in un'aiuola rialzata con terra sciolta.",
+   "pl": "W ciężkiej ziemi korzenie rosną krzywe lub rozwidlone. Wybierz krótką odmianę albo siej na podwyższonej grządce z luźną ziemią.",
+   "pt": "Em argila pesada as raízes ficam tortas ou bifurcadas. Escolha uma variedade curta ou semeie num canteiro elevado com terra solta.",
+   "es": "En la arcilla pesada las raíces salen torcidas o bifurcadas. Elige una variedad corta o siembra en un bancal elevado con tierra suelta.",
+   "gl": "Na arxila pesada as raíces saen tortas ou bifurcadas. Escolle unha variedade curta ou sementa nun bancal elevado con terra solta."
   },
   "clay_loosen": {
    "nl": "Maak de klei los met compost en begin pas als hij kruimelt, niet als hij plakt.",
    "en": "Loosen the clay with compost and only start when it crumbles, not when it sticks.",
    "fr": "Ameublissez l'argile avec du compost et ne commencez que lorsqu'elle s'émiette, pas quand elle colle.",
-   "de": "Lockere den Ton mit Kompost und fang erst an, wenn er krümelt, nicht wenn er klebt."
+   "de": "Lockere den Ton mit Kompost und fang erst an, wenn er krümelt, nicht wenn er klebt.",
+   "it": "Alleggerisci l'argilla con il compost e comincia solo quando si sbriciola, non quando si appiccica.",
+   "pl": "Rozluźnij ciężką ziemię kompostem i zaczynaj dopiero, gdy się kruszy, a nie lepi.",
+   "pt": "Alivie a argila com composto e comece só quando ela se esfarela, não quando se cola.",
+   "es": "Suelta la arcilla con compost y empieza solo cuando se desmenuce, no cuando se pegue.",
+   "gl": "Solta a arxila con compost e empeza só cando se esfarele, non cando se pegue."
   },
   "clay_ridge": {
    "nl": "Natte klei laat de wortels rotten. Plant op een rug of heuvel, zodat het water weg kan.",
    "en": "Wet clay makes the roots rot. Plant on a ridge or mound so the water can drain.",
    "fr": "L'argile mouillée fait pourrir les racines. Plantez sur une butte pour que l'eau s'écoule.",
-   "de": "In nassem Ton faulen die Wurzeln. Pflanze auf einen Damm oder Hügel, damit das Wasser ablaufen kann."
+   "de": "In nassem Ton faulen die Wurzeln. Pflanze auf einen Damm oder Hügel, damit das Wasser ablaufen kann.",
+   "it": "L'argilla bagnata fa marcire le radici. Pianta su una porca o un cumulo, così l'acqua scola.",
+   "pl": "W mokrej, ciężkiej ziemi korzenie gniją. Sadź na redlinie lub kopczyku, żeby woda spływała.",
+   "pt": "A argila molhada apodrece as raízes. Plante num camalhão ou montinho, para a água escoar.",
+   "es": "La arcilla mojada pudre las raíces. Planta en un caballón o montículo para que drene el agua.",
+   "gl": "A arxila mollada podrece as raíces. Planta nun suco alto ou montículo para que drene a auga."
   },
   "clay_wet": {
    "nl": "Klei blijft te lang nat voor deze plant. Kweek hem in een pot of verhoogd bed met grof zand door de grond.",
    "en": "Clay stays wet too long for this plant. Grow it in a pot or raised bed with coarse sand mixed in.",
    "fr": "L'argile reste humide trop longtemps pour cette plante. Cultivez-la en pot ou en bac surélevé, avec du sable grossier.",
-   "de": "Ton bleibt für diese Pflanze zu lange nass. Zieh sie im Topf oder Hochbeet mit grobem Sand in der Erde."
+   "de": "Ton bleibt für diese Pflanze zu lange nass. Zieh sie im Topf oder Hochbeet mit grobem Sand in der Erde.",
+   "it": "L'argilla resta bagnata troppo a lungo per questa pianta. Coltivala in vaso o in un'aiuola rialzata con sabbia grossa.",
+   "pl": "Ciężka ziemia pozostaje dla tej rośliny zbyt długo mokra. Uprawiaj ją w donicy lub na podwyższonej grządce z dodatkiem grubego piasku.",
+   "pt": "A argila fica molhada tempo demais para esta planta. Cultive-a em vaso ou canteiro elevado com areia grossa misturada.",
+   "es": "La arcilla sigue mojada demasiado tiempo para esta planta. Cultívala en maceta o bancal elevado con arena gruesa mezclada.",
+   "gl": "A arxila segue mollada demasiado tempo para esta planta. Cultívaa en testo ou bancal elevado con area grosa mesturada."
   },
   "loam_grit": {
    "nl": "Meng wat grof zand of fijn grind door het plantgat, zodat water snel wegzakt.",
    "en": "Mix some coarse sand or fine gravel into the planting hole so water drains quickly.",
    "fr": "Mélangez du sable grossier ou du gravier fin au trou de plantation pour que l'eau s'écoule vite.",
-   "de": "Mische groben Sand oder feinen Kies in das Pflanzloch, damit Wasser schnell abläuft."
+   "de": "Mische groben Sand oder feinen Kies in das Pflanzloch, damit Wasser schnell abläuft.",
+   "it": "Mescola un po' di sabbia grossa o ghiaino nella buca, così l'acqua scola in fretta.",
+   "pl": "Wmieszaj w dołek trochę grubego piasku lub drobnego żwiru, żeby woda szybko odpływała.",
+   "pt": "Misture um pouco de areia grossa ou gravilha fina na cova, para a água escoar depressa.",
+   "es": "Mezcla algo de arena gruesa o grava fina en el hoyo de plantación para que el agua drene rápido.",
+   "gl": "Mestura algo de area grosa ou grava fina no burato de plantación para que a auga drene rápido."
   },
   "peat_lime": {
    "nl": "Deze plant groeit slecht in erg zure grond. Meet de zuurgraad en strooi zo nodig kalk, ruim voor het planten.",
    "en": "This plant grows poorly in very acidic soil. Test the pH and add lime if needed, well before planting.",
    "fr": "Cette plante pousse mal dans un sol très acide. Mesurez le pH et chaulez si nécessaire, bien avant de planter.",
-   "de": "Diese Pflanze wächst in sehr saurem Boden schlecht. Miss den pH-Wert und kalke bei Bedarf, lange vor dem Pflanzen."
+   "de": "Diese Pflanze wächst in sehr saurem Boden schlecht. Miss den pH-Wert und kalke bei Bedarf, lange vor dem Pflanzen.",
+   "it": "Questa pianta cresce male in un terreno molto acido. Misura il pH e, se serve, dai calce molto prima di piantare.",
+   "pl": "Ta roślina słabo rośnie w bardzo kwaśnej ziemi. Zmierz pH i w razie potrzeby wapnuj na długo przed sadzeniem.",
+   "pt": "Esta planta cresce mal em terra muito ácida. Meça o pH e, se for preciso, dê cal bastante antes de plantar.",
+   "es": "Esta planta crece mal en suelo muy ácido. Mide el pH y echa cal si hace falta, bastante antes de plantar.",
+   "gl": "Esta planta medra mal en solo moi ácido. Mide o pH e bota cal se fai falta, bastante antes de plantar."
   },
   "peat_ridge": {
    "nl": "Veen blijft lang nat. Kweek op een rug en geef weinig stikstof.",
    "en": "Peat stays wet for a long time. Grow on a ridge and give little nitrogen.",
    "fr": "La tourbe reste longtemps humide. Cultivez sur butte et apportez peu d'azote.",
-   "de": "Moorboden bleibt lange nass. Baue auf einem Damm an und gib wenig Stickstoff."
+   "de": "Moorboden bleibt lange nass. Baue auf einem Damm an und gib wenig Stickstoff.",
+   "it": "La torba resta bagnata a lungo. Coltiva su una porca e dai poco azoto.",
+   "pl": "Torf długo pozostaje mokry. Uprawiaj na redlinie i dawaj mało azotu.",
+   "pt": "A turfa fica molhada muito tempo. Cultive num camalhão e dê pouco azoto.",
+   "es": "La turba sigue mojada mucho tiempo. Cultiva en caballón y da poco nitrógeno.",
+   "gl": "A turba segue mollada moito tempo. Cultiva en suco alto e dá pouco nitróxeno."
   },
   "peat_wet": {
    "nl": "Veen is te nat en vaak te zuur voor deze plant. Kweek hem in een pot of verhoogd bed.",
    "en": "Peat is too wet and often too acidic for this plant. Grow it in a pot or raised bed.",
    "fr": "La tourbe est trop humide et souvent trop acide pour cette plante. Cultivez-la en pot ou en bac surélevé.",
-   "de": "Moorboden ist für diese Pflanze zu nass und oft zu sauer. Zieh sie im Topf oder Hochbeet."
+   "de": "Moorboden ist für diese Pflanze zu nass und oft zu sauer. Zieh sie im Topf oder Hochbeet.",
+   "it": "La torba è troppo bagnata e spesso troppo acida per questa pianta. Coltivala in vaso o in un'aiuola rialzata.",
+   "pl": "Torf jest dla tej rośliny zbyt mokry i często zbyt kwaśny. Uprawiaj ją w donicy lub na podwyższonej grządce.",
+   "pt": "A turfa é húmida demais e muitas vezes ácida demais para esta planta. Cultive-a em vaso ou canteiro elevado.",
+   "es": "La turba es demasiado húmeda y a menudo demasiado ácida para esta planta. Cultívala en maceta o bancal elevado.",
+   "gl": "A turba é demasiado húmida e a miúdo demasiado ácida para esta planta. Cultívaa en testo ou bancal elevado."
   },
   "acid_mix": {
    "nl": "Deze plant wil zure grond. Meet de zuurgraad en meng zo nodig grond voor zuurminnende planten door het plantgat.",
    "en": "This plant wants acidic soil. Test the pH and mix ericaceous compost into the planting hole if needed.",
    "fr": "Cette plante veut un sol acide. Mesurez le pH et ajoutez au besoin de la terre de bruyère au trou de plantation.",
-   "de": "Diese Pflanze will sauren Boden. Miss den pH-Wert und mische bei Bedarf Rhododendronerde in das Pflanzloch."
+   "de": "Diese Pflanze will sauren Boden. Miss den pH-Wert und mische bei Bedarf Rhododendronerde in das Pflanzloch.",
+   "it": "Questa pianta vuole un terreno acido. Misura il pH e, se serve, mescola terriccio per acidofile nella buca.",
+   "pl": "Ta roślina potrzebuje kwaśnej ziemi. Zmierz pH i w razie potrzeby wmieszaj w dołek podłoże do roślin kwasolubnych.",
+   "pt": "Esta planta quer terra ácida. Meça o pH e, se for preciso, misture substrato para plantas acidófilas na cova.",
+   "es": "Esta planta quiere suelo ácido. Mide el pH y mezcla sustrato para acidófilas en el hoyo si hace falta.",
+   "gl": "Esta planta quere solo ácido. Mide o pH e mestura substrato para acidófilas no burato se fai falta."
   },
   "acid_pot": {
    "nl": "Klei is te zwaar en meestal niet zuur genoeg. Kies een grote pot met grond voor zuurminnende planten.",
    "en": "Clay is too heavy and usually not acidic enough. Choose a large pot with ericaceous compost.",
    "fr": "L'argile est trop lourde et souvent pas assez acide. Choisissez un grand pot de terre de bruyère.",
-   "de": "Ton ist zu schwer und meist nicht sauer genug. Nimm einen großen Topf mit Rhododendronerde."
+   "de": "Ton ist zu schwer und meist nicht sauer genug. Nimm einen großen Topf mit Rhododendronerde.",
+   "it": "L'argilla è troppo pesante e di solito poco acida. Scegli un vaso grande con terriccio per acidofile.",
+   "pl": "Ciężka ziemia jest zbyt zbita i zwykle za mało kwaśna. Wybierz dużą donicę z podłożem do roślin kwasolubnych.",
+   "pt": "A argila é pesada demais e em geral pouco ácida. Escolha um vaso grande com substrato para plantas acidófilas.",
+   "es": "La arcilla es demasiado pesada y casi nunca lo bastante ácida. Elige una maceta grande con sustrato para acidófilas.",
+   "gl": "A arxila é demasiado pesada e case nunca o ácida que fai falta. Escolle un testo grande con substrato para acidófilas."
   }
  },
  "profiles": {

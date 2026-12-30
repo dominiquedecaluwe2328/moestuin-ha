@@ -52,6 +52,41 @@ const TEXTS = {
     bed_note: "Ist der Boden in einem Beet anders, zum Beispiel in einem Hochbeet? Tippe dieses Beet im Plan an und wähle dort den Boden.",
     failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
   },
+  it: {
+    title: "Il terreno del tuo orto", intro: "Harvestino adatta annaffiatura e concimazione al tuo terreno.", names: { sand: "Sabbia", loam: "Medio impasto", clay: "Argilla", peat: "Torba", mixed: "Miscela propria", potting: "Terriccio", unknown: "Non lo so" }, fit: { good: "cresce bene", ok: "ha bisogno di aiuto", poor: "non adatto" },
+    grows: "Cresce su", look: "Come riconoscere il terreno", look_hint: "Prendi un pugno di terra umida e stringilo.", water: "Acqua", feeding: "Concime", improve: "Come migliorarlo", help: "Piante che qui hanno bisogno di aiuto", all_good: "Tutte le piante del tuo orto stanno bene nel loro terreno.",
+    bed_note: "In un'aiuola il terreno è diverso, per esempio in una rialzata? Tocca quell'aiuola nella pianta e scegli lì il suo terreno.", failed: "Non ha funzionato. Riprova.",
+  },
+  pl: {
+    title: "Gleba w Twoim ogrodzie", intro: "Harvestino dopasowuje podlewanie i nawożenie do gleby.", names: { sand: "Piasek", loam: "Glina uprawna", clay: "Ił", peat: "Torf", mixed: "Własna mieszanka", potting: "Podłoże do donic", unknown: "Nie wiem" }, fit: { good: "rośnie dobrze", ok: "wymaga pomocy", poor: "nieodpowiednia" },
+    grows: "Rośnie na", look: "Jak rozpoznać glebę", look_hint: "Weź garść wilgotnej ziemi i ściśnij ją.", water: "Woda", feeding: "Nawożenie", improve: "Jak ją poprawić", help: "Rośliny, które potrzebują tu pomocy", all_good: "Wszystkie rośliny w ogrodzie dobrze czują się w swojej ziemi.",
+    bed_note: "Czy na którejś grządce ziemia jest inna, na przykład na podwyższonej? Dotknij jej na planie i tam wybierz glebę.", failed: "Nie udało się. Spróbuj ponownie.",
+  },
+  pt: {
+    title: "O solo da sua horta", intro: "O Harvestino adapta a rega e a adubação ao seu solo.", names: { sand: "Areia", loam: "Terra franca", clay: "Argila", peat: "Turfa", mixed: "Mistura própria", potting: "Substrato", unknown: "Não sei" }, fit: { good: "cresce bem", ok: "precisa de ajuda", poor: "não serve" },
+    grows: "Cresce em", look: "Como reconhecer o seu solo", look_hint: "Pegue num punhado de terra húmida e aperte-o.", water: "Água", feeding: "Adubo", improve: "Como melhorá-lo", help: "Plantas que aqui precisam de ajuda", all_good: "Todas as plantas da sua horta estão bem no seu solo.",
+    bed_note: "O solo de algum canteiro é diferente, por exemplo num elevado? Toque nesse canteiro na planta e escolha lá o solo.", failed: "Não resultou. Tente de novo.",
+  },
+  es: {
+    title: "El suelo de tu huerto", intro: "Harvestino adapta el riego y el abonado a tu suelo.",
+    names: { sand: "Arenoso", loam: "Franco", clay: "Arcilloso", peat: "Turboso", mixed: "Mezcla propia", potting: "Sustrato", unknown: "No lo sé" },
+    fit: { good: "crece bien", ok: "necesita algo de ayuda", poor: "no es adecuado" }, grows: "Crece en suelo",
+    look: "Cómo reconocer tu suelo", look_hint: "Coge un puñado de tierra húmeda y apriétalo.",
+    water: "Riego", feeding: "Abonado", improve: "Cómo mejorarlo",
+    help: "Plantas que aquí necesitan ayuda", all_good: "Todas las plantas de tu huerto van bien en su suelo.",
+    bed_note: "¿El suelo de algún bancal es distinto, por ejemplo en un bancal elevado? Toca ese bancal en el plano y elige allí su suelo.",
+    failed: "No ha funcionado. Inténtalo de nuevo.",
+  },
+  gl: {
+    title: "O solo da túa horta", intro: "Harvestino adapta a rega e o aboamento ao teu solo.",
+    names: { sand: "Areoso", loam: "Franco", clay: "Arxiloso", peat: "Turboso", mixed: "Mestura propia", potting: "Substrato", unknown: "Non o sei" },
+    fit: { good: "medra ben", ok: "precisa algo de axuda", poor: "non é axeitado" }, grows: "Medra en solo",
+    look: "Como recoñecer o teu solo", look_hint: "Colle un puñado de terra húmida e apértao.",
+    water: "Rega", feeding: "Aboamento", improve: "Como melloralo",
+    help: "Plantas que aquí precisan axuda", all_good: "Todas as plantas da túa horta van ben no seu solo.",
+    bed_note: "O solo dalgún bancal é distinto, por exemplo nun bancal elevado? Toca ese bancal no plano e escolle alí o seu solo.",
+    failed: "Non funcionou. Téntao de novo.",
+  },
 };
 
 const MARKS = { good: "✓", ok: "~", poor: "✕" };

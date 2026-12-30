@@ -5,6 +5,8 @@
  * The guides are in data/pruning.json. A picture of your own is a note in the notebook.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     own: "Jouw plaatjes", add: "Eigen plaatje toevoegen", hint: "Bijvoorbeeld een foto van jouw plant voor en na het snoeien.",
@@ -33,6 +35,23 @@ const TEXTS = {
     removed: "Bild gelöscht.", undo: "Rückgängig", alt: "Eigenes Bild zum Schnitt",
     failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.", load_failed: "Die Schnittbilder konnten nicht geladen werden.",
     marks: "Die roten Striche zeigen, wo du schneidest. Rötliches Holz kommt weg.",
+  },
+  it: { own: "Le tue immagini", add: "Aggiungi una tua immagine", hint: "Per esempio una foto della tua pianta prima e dopo la potatura.", caption: "Che cosa si vede? Facoltativo", save: "Salva", saving: "Salvo…", cancel: "Annulla", remove: "Elimina", removed: "Immagine eliminata.", undo: "Annulla", alt: "La tua immagine di potatura", failed: "Non ha funzionato. Riprova.", load_failed: "Non è stato possibile caricare le immagini di potatura.", marks: "I tratti rossi mostrano dove tagliare. Il legno rossastro va tolto.", },
+  pl: { own: "Twoje zdjęcia", add: "Dodaj własne zdjęcie", hint: "Na przykład zdjęcie rośliny przed przycięciem i po nim.", caption: "Co na nim widać? Opcjonalnie", save: "Zapisz", saving: "Zapisuję…", cancel: "Anuluj", remove: "Usuń", removed: "Usunięto zdjęcie.", undo: "Cofnij", alt: "Własne zdjęcie z przycinania", failed: "Nie udało się. Spróbuj ponownie.", load_failed: "Nie udało się wczytać obrazków przycinania.", marks: "Czerwone kreski pokazują, gdzie ciąć. Czerwonawe drewno się usuwa.", },
+  pt: { own: "As suas imagens", add: "Juntar uma imagem sua", hint: "Por exemplo uma foto da sua planta antes e depois da poda.", caption: "O que mostra? Opcional", save: "Guardar", saving: "A guardar…", cancel: "Cancelar", remove: "Eliminar", removed: "Imagem eliminada.", undo: "Anular", alt: "A sua imagem de poda", failed: "Não resultou. Tente de novo.", load_failed: "Não foi possível carregar as imagens de poda.", marks: "Os traços vermelhos mostram onde cortar. A madeira avermelhada sai.", },
+  es: {
+    own: "Tus imágenes", add: "Añadir una imagen propia", hint: "Por ejemplo, una foto de tu planta antes y después de podarla.",
+    caption: "¿Qué se ve? Opcional", save: "Guardar", saving: "Guardando…", cancel: "Cancelar", remove: "Eliminar",
+    removed: "Imagen eliminada.", undo: "Deshacer", alt: "Tu propia imagen de poda",
+    failed: "No ha funcionado. Inténtalo de nuevo.", load_failed: "No se han podido cargar las imágenes de poda.",
+    marks: "Las rayas rojas indican dónde cortar. La madera rojiza se quita.",
+  },
+  gl: {
+    own: "As túas imaxes", add: "Engadir unha imaxe propia", hint: "Por exemplo, unha foto da túa planta antes e despois de podala.",
+    caption: "Que se ve? Opcional", save: "Gardar", saving: "Gardando…", cancel: "Cancelar", remove: "Eliminar",
+    removed: "Imaxe eliminada.", undo: "Desfacer", alt: "A túa propia imaxe de poda",
+    failed: "Non funcionou. Téntao de novo.", load_failed: "Non se puideron cargar as imaxes de poda.",
+    marks: "As raias vermellas indican onde cortar. A madeira avermellada quítase.",
   },
 };
 
@@ -111,7 +130,7 @@ class MoestuinPruning extends HTMLElement {
     const pictures = this._data.pictures.filter((p) => p.guide === guide.id);
     const list = pictures.map((p) => {
       const url = this._url(p.photo);
-      const date = new Date(`${p.date}T12:00:00`).toLocaleDateString(this._context.locale, { day: "numeric", month: "long", year: "numeric" });
+      const date = inWords(new Date(`${p.date}T12:00:00`).toLocaleDateString(localeFor(this._context.locale), { day: "numeric", month: "long", year: "numeric" }), this._context.locale);
       return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="${esc(p.text || t.alt)}" loading="lazy"></a>` : ""}
         <p>${p.text ? `${esc(p.text)}<br>` : ""}<span class="muted">${esc(date)}</span></p>
         <button class="quiet" data-remove="${esc(p.id)}" aria-label="${esc(`${t.remove}: ${p.text || date}`)}">${esc(t.remove)}</button></li>`;

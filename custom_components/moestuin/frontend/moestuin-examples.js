@@ -3,8 +3,13 @@
  * Used by the card (a part of its own) and by the setup wizard.
  */
 
+import { localeFor } from "./moestuin-garden-words.js";
+
 const ICONS = "/moestuin_static/icons";
 const PLACES = ["garden", "raised", "balcony", "greenhouse"];
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
 
 const TEXTS = {
   nl: {
@@ -122,6 +127,91 @@ const TEXTS = {
     open: "Zu meinem Garten",
     undo: "Rückgängig machen",
     undone: "Der Garten wurde wieder entfernt.",
+  },
+  it: {
+    intro: "Copia un orto già pronto, con ogni pianta al suo posto.", filter: "Tipo di orto", all: "Tutti", places: { garden: "Piena terra", raised: "Aiuola rialzata", balcony: "Balcone", greenhouse: "Serra" },
+    sun: { full_sun: "Pieno sole", partial_shade: "Mezz'ombra" }, levels: { 1: "Facile", 2: "Un po' più di lavoro" }, crops: (n) => `${n} ${n === 1 ? "coltura" : "colture"}`,
+    loading: "Carico gli orti di esempio…", failed: "Non ha funzionato. Riprova.", back: "Tutti gli orti di esempio", size: (w, l) => `${w} per ${l} m`, plants_title: "Che cosa c'è", hint: "Tocca una coltura se non la vuoi.", plants: (n) => `${n} ${n === 1 ? "pianta" : "piante"}`,
+    actions: { sow_indoors: "semina al chiuso", sow_outdoors: "semina all'aperto", plant_out: "trapianta fuori", set_out: "pianta" }, now: "ora", months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    tip: "Consiglio", use: "Copia questo orto", saving: "Copio l'orto…", own: "Le tue aiuole restano. Quelle nuove vanno sotto, nella pianta dell'orto.", done: "L'orto è stato aggiunto al tuo",
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "coltura" : "colture"} in ${beds} ${beds === 1 ? "aiuola" : "aiuole"}. Annota nel diario quando semini o pianti.`,
+    first: "I primi lavori", open: "Vai al mio orto", undo: "Annulla", undone: "L'orto è stato tolto di nuovo.",
+  },
+  pl: {
+    intro: "Przejmij gotowy ogród, w którym każda roślina ma już swoje miejsce.", filter: "Rodzaj ogrodu", all: "Wszystkie", places: { garden: "Grunt", raised: "Podwyższona grządka", balcony: "Balkon", greenhouse: "Szklarnia" },
+    sun: { full_sun: "Pełne słońce", partial_shade: "Półcień" }, levels: { 1: "Łatwy", 2: "Trochę więcej pracy" }, crops: (n) => `${n} ${plural(n, "gatunek", "gatunki", "gatunków")}`,
+    loading: "Wczytuję przykładowe ogrody…", failed: "Nie udało się. Spróbuj ponownie.", back: "Wszystkie przykładowe ogrody", size: (w, l) => `${w} na ${l} m`, plants_title: "Co w nim rośnie", hint: "Dotknij rośliny, jeśli jej nie chcesz.", plants: (n) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}`,
+    actions: { sow_indoors: "siew w domu", sow_outdoors: "siew do gruntu", plant_out: "wysadzanie", set_out: "sadzenie" }, now: "teraz", months: ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"],
+    tip: "Wskazówka", use: "Przejmij ten ogród", saving: "Przejmuję ogród…", own: "Twoje grządki zostają. Nowe znajdą się pod nimi na planie ogrodu.", done: "Ogród dodano do Twojego",
+    done_text: (plants, beds) => `${plants} ${plural(plants, "gatunek", "gatunki", "gatunków")} na ${beds} ${beds === 1 ? "grządce" : "grządkach"}. Zapisuj w dzienniku ogrodu, kiedy siejesz lub sadzisz.`,
+    first: "Pierwsze prace", open: "Przejdź do mojego ogrodu", undo: "Cofnij", undone: "Ogród został usunięty.",
+  },
+  pt: {
+    intro: "Use uma horta já feita, com cada planta no seu lugar.", filter: "Tipo de horta", all: "Todas", places: { garden: "Plena terra", raised: "Canteiro elevado", balcony: "Varanda", greenhouse: "Estufa" },
+    sun: { full_sun: "Pleno sol", partial_shade: "Meia-sombra" }, levels: { 1: "Fácil", 2: "Um pouco mais de trabalho" }, crops: (n) => `${n} ${n === 1 ? "cultura" : "culturas"}`,
+    loading: "A carregar as hortas de exemplo…", failed: "Não resultou. Tente de novo.", back: "Todas as hortas de exemplo", size: (w, l) => `${w} por ${l} m`, plants_title: "O que tem", hint: "Toque numa cultura se não a quiser.", plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
+    actions: { sow_indoors: "semear dentro de casa", sow_outdoors: "semear lá fora", plant_out: "plantar lá fora", set_out: "plantar" }, now: "agora", months: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    tip: "Dica", use: "Usar esta horta", saving: "A copiar a horta…", own: "Os seus canteiros ficam. Os novos vão para baixo deles na planta da horta.", done: "A horta foi acrescentada à sua",
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "cultura" : "culturas"} em ${beds} ${beds === 1 ? "canteiro" : "canteiros"}. Registe no diário quando semear ou plantar.`,
+    first: "Os primeiros trabalhos", open: "Ir para a minha horta", undo: "Anular", undone: "A horta foi retirada.",
+  },
+  es: {
+    intro: "Copia un huerto ya preparado, con cada planta en su sitio.",
+    filter: "Tipo de huerto",
+    all: "Todos",
+    places: { garden: "Tierra", raised: "Bancal elevado", balcony: "Balcón", greenhouse: "Invernadero" },
+    sun: { full_sun: "Pleno sol", partial_shade: "Semisombra" },
+    levels: { 1: "Fácil", 2: "Algo más de trabajo" },
+    crops: (n) => `${n} ${n === 1 ? "cultivo" : "cultivos"}`,
+    loading: "Cargando los huertos de ejemplo…",
+    failed: "No ha funcionado. Inténtalo de nuevo.",
+    back: "Todos los huertos de ejemplo",
+    size: (w, l) => `${w} por ${l} m`,
+    plants_title: "Qué incluye",
+    hint: "Toca un cultivo si no lo quieres.",
+    plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
+    actions: { sow_indoors: "sembrar en semillero", sow_outdoors: "sembrar fuera", plant_out: "trasplantar", set_out: "plantar" },
+    now: "ahora",
+    months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    tip: "Consejo",
+    use: "Copiar este huerto",
+    saving: "Copiando el huerto…",
+    own: "Tus bancales se quedan. Los nuevos se colocan debajo en el plano.",
+    done: "El huerto se ha añadido al tuyo",
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "cultivo" : "cultivos"} en ${beds} ${beds === 1 ? "bancal" : "bancales"}. Apunta en el diario de cultivo cuándo siembras o plantas.`,
+    first: "Tus primeras labores",
+    open: "Ir a mi huerto",
+    undo: "Deshacer",
+    undone: "Se ha quitado el huerto.",
+  },
+  gl: {
+    intro: "Copia unha horta xa preparada, con cada planta no seu sitio.",
+    filter: "Tipo de horta",
+    all: "Todas",
+    places: { garden: "Terra", raised: "Bancal elevado", balcony: "Balcón", greenhouse: "Invernadoiro" },
+    sun: { full_sun: "Pleno sol", partial_shade: "Media sombra" },
+    levels: { 1: "Doada", 2: "Algo máis de traballo" },
+    crops: (n) => `${n} ${n === 1 ? "cultivo" : "cultivos"}`,
+    loading: "Cargando as hortas de exemplo…",
+    failed: "Non funcionou. Téntao de novo.",
+    back: "Todas as hortas de exemplo",
+    size: (w, l) => `${w} por ${l} m`,
+    plants_title: "Que inclúe",
+    hint: "Toca un cultivo se non o queres.",
+    plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`,
+    actions: { sow_indoors: "sementar en sementeiro", sow_outdoors: "sementar fóra", plant_out: "transplantar", set_out: "plantar" },
+    now: "agora",
+    months: ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"],
+    tip: "Consello",
+    use: "Copiar esta horta",
+    saving: "Copiando a horta…",
+    own: "Os teus bancais quedan. Os novos colócanse debaixo no plano.",
+    done: "A horta engadiuse á túa",
+    done_text: (plants, beds) => `${plants} ${plants === 1 ? "cultivo" : "cultivos"} en ${beds} ${beds === 1 ? "bancal" : "bancais"}. Apunta no diario de cultivo cando sementas ou plantas.`,
+    first: "As túas primeiras labores",
+    open: "Ir á miña horta",
+    undo: "Desfacer",
+    undone: "Quitouse a horta.",
   },
 };
 
@@ -293,7 +383,7 @@ class MoestuinExamples extends HTMLElement {
 
   _gardenHtml(t, garden) {
     const saving = this._step === "saving";
-    const metres = (cm) => (cm / 100).toLocaleString(this._context.language, { maximumFractionDigits: 1 });
+    const metres = (cm) => (cm / 100).toLocaleString(localeFor(this._context.language), { maximumFractionDigits: 1 });
     const left = garden.beds.some((b) => b.plants.some((p) => !this._leaveOut.has(p.crop_id)));
     const beds = garden.place === "balcony" ? [{ name: "", plants: garden.beds.flatMap((b) => b.plants) }] : garden.beds;
     const list = beds.map((bed) => `

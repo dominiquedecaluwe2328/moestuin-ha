@@ -22,7 +22,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Zaai- en oogstkalender** als Home Assistant-agenda, met per maand wat je binnen of buiten zaait, uitplant en oogst.
 - **Past bij jouw plek**: de kalender past zich aan het klimaat en de hoogte van je tuin aan, in heel Europa, de Verenigde Staten en Canada. Je kunt de streek ook zelf kiezen, en bij elke plant de kalender in andere streken bekijken. Alle [schema's per streek](docs/planting-schedules/nl.md) staan ook als tabel klaar.
 - **Deze maand**: vier sensoren met wat er nu gezaaid, geplant en geoogst kan worden.
-- **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met signalen voor **nachtvorst** en **droogte**.
+- **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met een **barometer** en signalen voor **nachtvorst** en **droogte**.
 - **Weerhistorie**: temperatuur en neerslag van de afgelopen tien jaar op de plek van je moestuin, per dag, maand en jaar, vergeleken met het gemiddelde. Met de laatste nachtvorst in het voorjaar en de eerste in het najaar.
 - **Grondsoort**: leg vast of je tuin op zand, leem, klei of veen ligt, of kies zelf gemengde grond, en per bed als de grond daar anders is. Harvestino past het water geven en bemesten daarop aan, stelt geen gewassen voor die er niet passen, en laat per plant zien op welke grond hij groeit.
 - **Encyclopedie**: zoek in bijna 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
@@ -55,9 +55,10 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - Acties `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.delete_bed`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.arrange_bed`, `moestuin.save_seed`, `moestuin.set_plant_count`, `moestuin.delete_seed`, `moestuin.water_bed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.answer_checkup`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens` en `moestuin.setup_garden` voor automatiseringen.
 - **Tip van de dag**, met tips die passen bij de maand.
 - **Rondleidingen**: elk scherm heeft een korte rondleiding die in een paar stappen laat zien wat waar zit.
+- **Veelgestelde vragen**: antwoorden op wat tuiniers vaak vragen, ook op GitHub, met een zoekveld. Je opent ze met de knop naast het tandwiel.
 - **Reservekopie met foto's**: download bij je voorkeuren je hele moestuin in één bestand en lees het later weer in. Je ziet eerst wat erin zit en kunt het terugzetten ongedaan maken.
 - **Kijken of aanpassen**: kies per persoon in huis wie de moestuin mag aanpassen en wie alleen meekijkt.
-- **Dashboardkaart** in natuurlijke kleuren met zeventien tabbladen: Vandaag, Activiteiten, Deze maand, Mijn moestuin, Voorbeeldtuinen, Ondersteunende planten, Kiemgroenten, Encyclopedie, Weerhistorie, Plantagenda, Notitieboek, Tuinplanner, Jaarplan, Zaden, Gezondheid, Kalender en Voorkeuren. Werkt in licht en donker thema.
+- **Dashboardkaart** in natuurlijke kleuren met achttien tabbladen: Vandaag, Activiteiten, Deze maand, Mijn moestuin, Voorbeeldtuinen, Ondersteunende planten, Kiemgroenten, Encyclopedie, Weerhistorie, Plantagenda, Notitieboek, Tuinplanner, Jaarplan, Zaden, Gezondheid, Kalender, Veelgestelde vragen en Voorkeuren. Werkt in licht en donker thema.
 
 ## Dashboardkaart toevoegen
 
@@ -66,7 +67,7 @@ De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen
 ```yaml
 type: custom:moestuin-card
 # optioneel:
-# tabs: [today, activities, month, garden, examples, support, microgreens, guide, weather, agenda, notebook, plan, yearplan, seeds, health, calendar, preferences]
+# tabs: [today, activities, month, garden, examples, support, microgreens, guide, weather, agenda, notebook, plan, yearplan, seeds, health, calendar, faq, preferences]
 # default_tab: garden
 # title: Onze moestuin
 ```
@@ -93,7 +94,7 @@ Je hebt Home Assistant 2026.11 of nieuwer nodig, met een gekoppeld GitHub-accoun
 
    Of ga naar **Instellingen → Marketplace**, kies rechtsboven *Toevoegen via link* en plak `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Kies **Harvestino** in de lijst, installeer en herstart Home Assistant. Ga daarna naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Harvestino**.
-3. Kies je taal (Nederlands, Engels, Frans of Duits) en controleer de locatie van je moestuin. Later wijzig je dit bij je voorkeuren: het tandwiel rechtsboven in Harvestino. Daar kies je ook Celsius of Fahrenheit, millimeters of inches en welke meldingen je krijgt.
+3. Kies je taal (Nederlands, Engels, Frans, Duits, Italiaans, Pools, Portugees, Spaans of Galicisch) en controleer de locatie van je moestuin. Later wijzig je dit bij je voorkeuren: het tandwiel rechtsboven in Harvestino. Daar kies je ook Celsius of Fahrenheit, millimeters of inches en welke meldingen je krijgt.
 
 ## Links naar zadenwinkels
 
@@ -139,7 +140,7 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Harvestino*, or `type: custom:moestuin-card`).
 
-Keep your garden safe with a backup: in your preferences you download everything, photos included, in one file, and you can read it back in later. You also choose for each person in your home who may change the garden and who only looks along.
+Keep your garden safe with a backup: in your preferences you download everything, photos included, in one file, and you can read it back in later. You also choose for each person in your home who may change the garden and who only looks along. The button next to the gear opens the frequently asked questions, with a search field.
 
 ### Installation
 
@@ -151,7 +152,7 @@ You need Home Assistant 2026.11 or newer, with a GitHub account connected in the
 
    Or go to **Settings → Marketplace**, select *Add from link* and paste `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Select **Harvestino** in the list, install it and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → Harvestino**.
-3. Choose your language (Dutch, English, French or German) and check your garden location. You can change this later in your preferences: the gear at the top right of Harvestino. There you also choose Celsius or Fahrenheit, millimetres or inches, and which notifications you get.
+3. Choose your language (Dutch, English, French, German, Italian, Polish, Portuguese, Spanish or Galician) and check your garden location. You can change this later in your preferences: the gear at the top right of Harvestino. There you also choose Celsius or Fahrenheit, millimetres or inches, and which notifications you get.
 
 ### Talk to your garden
 

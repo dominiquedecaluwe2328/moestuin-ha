@@ -108,6 +108,9 @@
     "en": "Sow tomatoes, peppers and aubergines indoors now, so they can go outside in mid-April.",
     "zones": [
      "mild"
+    ],
+    "not_zones": [
+     "inland"
     ]
    },
    {
@@ -136,6 +139,13 @@
     "en": "Plant melons and cucumbers now, so they ripen before the rainy season.",
     "zones": [
      "tropical"
+    ]
+   },
+   {
+    "nl": "Zaai nu tomaten, paprika en aubergine binnen, dan kunnen ze eind april naar buiten.",
+    "en": "Sow tomatoes, peppers and aubergines indoors now, so they can go outside in late April.",
+    "zones": [
+     "inland"
     ]
    }
   ],
@@ -246,6 +256,9 @@
     "en": "From mid-April the risk of frost is small and tomatoes, courgettes and beans can go outside.",
     "zones": [
      "mild"
+    ],
+    "not_zones": [
+     "inland"
     ]
    },
    {
@@ -324,6 +337,13 @@
      "sorrel",
      "chives"
     ]
+   },
+   {
+    "nl": "Vanaf eind april is de kans op vorst klein en mogen tomaten, courgettes en bonen naar buiten.",
+    "en": "From late April the risk of frost is small and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "inland"
+    ]
    }
   ],
   "5": [
@@ -333,6 +353,18 @@
     "zones": [
      "temperate",
      "continental"
+    ],
+    "not_zones": [
+     "plains",
+     "oceanic"
+    ]
+   },
+   {
+    "nl": "Vanaf begin mei is de kans op vorst klein en mogen tomaten, courgettes en bonen naar buiten.",
+    "en": "From early May the risk of frost is small and tomatoes, courgettes and beans can go outside.",
+    "zones": [
+     "plains",
+     "oceanic"
     ]
    },
    {
@@ -475,6 +507,20 @@
      "sorrel",
      "chives"
     ]
+   },
+   {
+    "nl": "Oogst sla, spinazie en erwten voordat de grote hitte komt: daarna schieten ze door.",
+    "en": "Harvest lettuce, spinach and peas before the great heat arrives: after that they bolt.",
+    "zones": [
+     "inland"
+    ],
+    "crops": [
+     "lettuce",
+     "spinach",
+     "pea",
+     "butterhead",
+     "romaine"
+    ]
    }
   ],
   "6": [
@@ -512,6 +558,9 @@
      "cool",
      "nordic",
      "mild"
+    ],
+    "not_zones": [
+     "inland"
     ]
    },
    {
@@ -612,6 +661,20 @@
      "cinnamon_basil",
      "shiso",
      "marjoram"
+    ]
+   },
+   {
+    "nl": "Leg een dikke laag stro of hooi om je planten. Zo blijft de grond koeler en hoef je minder vaak water te geven.",
+    "en": "Put a thick layer of straw or hay around your plants. It keeps the soil cooler and you need to water less often.",
+    "zones": [
+     "inland"
+    ]
+   },
+   {
+    "nl": "Zaai nu geen sla of radijs meer buiten: in de hitte schieten ze door. In september kan het weer.",
+    "en": "Stop sowing lettuce and radishes outside for now: they bolt in the heat. In September you can start again.",
+    "zones": [
+     "inland"
     ]
    }
   ],
@@ -780,6 +843,19 @@
      "sorrel",
      "chives"
     ]
+   },
+   {
+    "nl": "Hang op de heetste dagen schaduwdoek boven tomaten en paprika. Bij extreme hitte laten ze hun bloemen vallen en verbranden de vruchten.",
+    "en": "Hang shade cloth over tomatoes and peppers on the hottest days. In extreme heat they drop their flowers and the fruit gets sunburnt.",
+    "zones": [
+     "inland"
+    ],
+    "crops": [
+     "tomato",
+     "bell_pepper",
+     "chili_pepper",
+     "eggplant"
+    ]
    }
   ],
   "8": [
@@ -808,6 +884,9 @@
      "continental",
      "cool",
      "mild"
+    ],
+    "not_zones": [
+     "inland"
     ]
    },
    {
@@ -888,6 +967,13 @@
      "cinnamon_basil",
      "shiso",
      "marjoram"
+    ]
+   },
+   {
+    "nl": "Zaai nu alvast kool, sla en andijvie op een schaduwrijke plek. Na de ergste hitte plant je ze uit voor de herfst.",
+    "en": "Sow cabbages, lettuce and endive in a shady spot now. Plant them out for autumn once the worst heat is over.",
+    "zones": [
+     "inland"
     ]
    }
   ],
@@ -971,6 +1057,13 @@
     "zones": [
      "nordic"
     ]
+   },
+   {
+    "nl": "Het tweede seizoen begint: zaai spinazie, radijs, rucola en wortels nu de hitte voorbij is.",
+    "en": "The second season begins: sow spinach, radishes, rocket and carrots now that the heat is over.",
+    "zones": [
+     "inland"
+    ]
    }
   ],
   "10": [
@@ -1053,6 +1146,13 @@
      "carrot",
      "leek",
      "parsnip"
+    ]
+   },
+   {
+    "nl": "Zaai erwten en tuinbonen in oktober en november, dan oogst je voor de zomerhitte.",
+    "en": "Sow peas and broad beans in October and November, and you harvest before the summer heat.",
+    "zones": [
+     "inland"
     ]
    }
   ],

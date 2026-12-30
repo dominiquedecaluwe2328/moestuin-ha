@@ -434,13 +434,23 @@
     "nl": "Binnen zaaien",
     "en": "Sow indoors",
     "fr": "Semer à l'intérieur",
-    "de": "Drinnen säen"
+    "de": "Drinnen säen",
+    "it": "Seminare al chiuso",
+    "pl": "Siew w domu",
+    "pt": "Semear dentro de casa",
+    "es": "Sembrar en semillero",
+    "gl": "Sementar en sementeiro"
    },
    "tip": {
     "nl": "Zaai in een bakje of potje op een lichte, warme plek.",
     "en": "Sow in a tray or pot in a light, warm spot.",
     "fr": "Semez en terrine ou en pot, dans un endroit clair et chaud.",
-    "de": "In eine Schale oder einen Topf säen, hell und warm stellen."
+    "de": "In eine Schale oder einen Topf säen, hell und warm stellen.",
+    "it": "Semina in vassoio o vaso in un posto luminoso e caldo.",
+    "pl": "Siej w skrzynce lub doniczce w jasnym, ciepłym miejscu.",
+    "pt": "Semeie em tabuleiro ou vaso num local claro e quente.",
+    "es": "Siembra en bandeja o maceta en un sitio cálido y con luz.",
+    "gl": "Sementa en bandexa ou testo nun sitio cálido e con luz."
    }
   },
   "sow_outdoors": {
@@ -449,13 +459,23 @@
     "nl": "Buiten zaaien",
     "en": "Sow outdoors",
     "fr": "Semer dehors",
-    "de": "Draußen säen"
+    "de": "Draußen säen",
+    "it": "Seminare all'aperto",
+    "pl": "Siew do gruntu",
+    "pt": "Semear lá fora",
+    "es": "Sembrar fuera",
+    "gl": "Sementar fóra"
    },
    "tip": {
     "nl": "Zaai dun in rijen en houd de grond vochtig tot alles op is.",
     "en": "Sow thinly in rows and keep the soil moist until the seedlings are up.",
     "fr": "Semez clair en lignes et gardez la terre humide jusqu'à la levée.",
-    "de": "Dünn in Reihen säen und die Erde feucht halten, bis alles aufgegangen ist."
+    "de": "Dünn in Reihen säen und die Erde feucht halten, bis alles aufgegangen ist.",
+    "it": "Semina rado in file e tieni il terreno umido finché spuntano le piantine.",
+    "pl": "Siej rzadko w rzędach i utrzymuj wilgotną ziemię do wschodów.",
+    "pt": "Semeie ralo em filas e mantenha a terra húmida até as plantinhas nascerem.",
+    "es": "Siembra claro en líneas y mantén la tierra húmeda hasta que nazcan las plántulas.",
+    "gl": "Sementa ralo en liñas e mantén a terra húmida ata que nazan as plántulas."
    }
   },
   "plant_out": {
@@ -464,13 +484,23 @@
     "nl": "Uitplanten",
     "en": "Plant out",
     "fr": "Planter dehors",
-    "de": "Auspflanzen"
+    "de": "Auspflanzen",
+    "it": "Trapiantare fuori",
+    "pl": "Wysadzanie do gruntu",
+    "pt": "Plantar lá fora",
+    "es": "Trasplantar fuera",
+    "gl": "Transplantar fóra"
    },
    "tip": {
     "nl": "Laat jonge planten eerst een week wennen aan buiten en geef na het planten water.",
     "en": "Let young plants get used to the outdoors for a week first, and water them after planting.",
     "fr": "Habituez d'abord les jeunes plants à l'extérieur pendant une semaine, puis arrosez après la plantation.",
-    "de": "Jungpflanzen erst eine Woche an draußen gewöhnen und nach dem Pflanzen angießen."
+    "de": "Jungpflanzen erst eine Woche an draußen gewöhnen und nach dem Pflanzen angießen.",
+    "it": "Prima abitua le piantine all'aperto per una settimana, poi annaffiale dopo il trapianto.",
+    "pl": "Najpierw przez tydzień przyzwyczajaj młode rośliny do warunków na zewnątrz, a po posadzeniu podlej.",
+    "pt": "Primeiro habitue as plantas novas ao exterior durante uma semana e regue-as depois de plantar.",
+    "es": "Deja que las plantas jóvenes se acostumbren al exterior una semana y riégalas al plantarlas.",
+    "gl": "Deixa que as plantas novas se afagan ao exterior unha semana e régaas ao plantalas."
    }
   },
   "set_out": {
@@ -479,13 +509,23 @@
     "nl": "Poten",
     "en": "Set out bulbs and tubers",
     "fr": "Planter bulbes et tubercules",
-    "de": "Stecken und legen"
+    "de": "Stecken und legen",
+    "it": "Piantare bulbi e tuberi",
+    "pl": "Sadzenie cebul i bulw",
+    "pt": "Plantar bolbos e tubérculos",
+    "es": "Plantar bulbos y tubérculos",
+    "gl": "Plantar bulbos e tubérculos"
    },
    "tip": {
     "nl": "Poot in losse grond, met de punt of de ogen naar boven.",
     "en": "Plant in loose soil, with the tip or the eyes facing up.",
     "fr": "Plantez en terre meuble, la pointe ou les germes vers le haut.",
-    "de": "In lockere Erde setzen, Spitze oder Augen nach oben."
+    "de": "In lockere Erde setzen, Spitze oder Augen nach oben.",
+    "it": "Pianta in terreno sciolto, con la punta o gli occhi verso l'alto.",
+    "pl": "Sadź w luźnej ziemi, czubkiem lub oczkami do góry.",
+    "pt": "Plante em terra solta, com a ponta ou os olhos virados para cima.",
+    "es": "Planta en tierra suelta, con la punta o los ojos hacia arriba.",
+    "gl": "Planta en terra solta, coa punta ou os ollos cara arriba."
    }
   },
   "chit": {
@@ -494,13 +534,23 @@
     "nl": "Voorkiemen",
     "en": "Chit potatoes",
     "fr": "Faire germer",
-    "de": "Vorkeimen"
+    "de": "Vorkeimen",
+    "it": "Far germogliare le patate",
+    "pl": "Podkiełkowywanie ziemniaków",
+    "pt": "Grelar as batatas",
+    "es": "Pregerminar patatas",
+    "gl": "Gromar patacas"
    },
    "tip": {
     "nl": "Leg de pootaardappelen met de ogen omhoog in een eierdoos, licht en koel, tot er korte stevige scheuten op zitten.",
     "en": "Put seed potatoes in an egg box with the eyes up, light and cool, until they have short, sturdy shoots.",
     "fr": "Posez les plants dans une boîte à œufs, germes vers le haut, au frais et à la lumière, jusqu'à avoir des germes courts et trapus.",
-    "de": "Pflanzkartoffeln mit den Augen nach oben in einen Eierkarton legen, hell und kühl, bis kurze, kräftige Triebe da sind."
+    "de": "Pflanzkartoffeln mit den Augen nach oben in einen Eierkarton legen, hell und kühl, bis kurze, kräftige Triebe da sind.",
+    "it": "Metti le patate da seme in un cartone per uova con gli occhi in su, alla luce e al fresco, finché hanno germogli corti e robusti.",
+    "pl": "Ułóż sadzeniaki w wytłaczance po jajkach oczkami do góry, w jasnym i chłodnym miejscu, aż wypuszczą krótkie, mocne kiełki.",
+    "pt": "Ponha as batatas-semente numa caixa de ovos com os olhos para cima, em local claro e fresco, até terem grelos curtos e fortes.",
+    "es": "Pon las patatas de siembra en una huevera con los ojos hacia arriba, con luz y en fresco, hasta que tengan brotes cortos y fuertes.",
+    "gl": "Pon as patacas de semente nunha oveira cos ollos cara arriba, con luz e en fresco, ata que teñan gromos curtos e fortes."
    },
    "rules": [
     {
@@ -520,13 +570,23 @@
     "nl": "Verspenen",
     "en": "Prick out",
     "fr": "Repiquer en godets",
-    "de": "Pikieren"
+    "de": "Pikieren",
+    "it": "Ripicchettare",
+    "pl": "Pikowanie",
+    "pt": "Repicar",
+    "es": "Repicar",
+    "gl": "Repicar"
    },
    "tip": {
     "nl": "Zet zaailingen bij het eerste echte blad elk in een eigen potje.",
     "en": "Move seedlings to a pot of their own at the first true leaf.",
     "fr": "À la première vraie feuille, installez chaque semis dans son propre godet.",
-    "de": "Sämlinge beim ersten echten Blatt einzeln in Töpfchen setzen."
+    "de": "Sämlinge beim ersten echten Blatt einzeln in Töpfchen setzen.",
+    "it": "Alla prima foglia vera sposta ogni piantina in un vasetto tutto suo.",
+    "pl": "Przy pierwszym liściu właściwym przesadź każdą siewkę do osobnej doniczki.",
+    "pt": "Na primeira folha verdadeira mude cada plantinha para o seu próprio vaso.",
+    "es": "Pasa cada plántula a su propia maceta cuando salga la primera hoja verdadera.",
+    "gl": "Pasa cada plántula ao seu propio testo cando saia a primeira folla verdadeira."
    }
   },
   "thin": {
@@ -535,13 +595,23 @@
     "nl": "Uitdunnen",
     "en": "Thin out",
     "fr": "Éclaircir",
-    "de": "Ausdünnen"
+    "de": "Ausdünnen",
+    "it": "Diradare",
+    "pl": "Przerywanie",
+    "pt": "Desbastar",
+    "es": "Aclarar",
+    "gl": "Rarear"
    },
    "tip": {
     "nl": "Trek de zwakste plantjes weg zodra ze 2 à 3 echte blaadjes hebben, liefst als de grond vochtig is.",
     "en": "Pull out the weakest seedlings once they have 2 to 3 true leaves, preferably when the soil is moist.",
     "fr": "Arrachez les plants les plus faibles dès qu'ils ont 2 à 3 vraies feuilles, de préférence en terre humide.",
-    "de": "Die schwächsten Pflänzchen ziehen, sobald sie 2 bis 3 echte Blätter haben, am besten bei feuchter Erde."
+    "de": "Die schwächsten Pflänzchen ziehen, sobald sie 2 bis 3 echte Blätter haben, am besten bei feuchter Erde.",
+    "it": "Togli le piantine più deboli quando hanno 2-3 foglie vere, meglio se il terreno è umido.",
+    "pl": "Usuń najsłabsze siewki, gdy mają 2-3 liście właściwe, najlepiej z wilgotnej ziemi.",
+    "pt": "Arranque as plantinhas mais fracas quando tiverem 2 a 3 folhas verdadeiras, de preferência com a terra húmida.",
+    "es": "Arranca las plántulas más débiles cuando tengan 2 o 3 hojas verdaderas, mejor con la tierra húmeda.",
+    "gl": "Arrinca as plántulas máis febles cando teñan 2 ou 3 follas verdadeiras, mellor coa terra húmida."
    }
   },
   "cuttings_soft": {
@@ -550,13 +620,23 @@
     "nl": "Stekken",
     "en": "Take cuttings",
     "fr": "Bouturer",
-    "de": "Stecklinge schneiden"
+    "de": "Stecklinge schneiden",
+    "it": "Fare talee",
+    "pl": "Sadzonki pędowe",
+    "pt": "Fazer estacas",
+    "es": "Sacar esquejes",
+    "gl": "Sacar gallos"
    },
    "tip": {
     "nl": "Knip een jonge top van ongeveer 10 cm af, haal de onderste blaadjes weg en zet hem in water of vochtige stekgrond.",
     "en": "Cut a young tip of about 10 cm, remove the lower leaves and put it in water or moist cutting compost.",
     "fr": "Coupez une jeune tige d'environ 10 cm, retirez les feuilles du bas et placez-la dans l'eau ou un terreau à boutures humide.",
-    "de": "Eine junge Spitze von etwa 10 cm abschneiden, untere Blätter entfernen und in Wasser oder feuchte Anzuchterde stellen."
+    "de": "Eine junge Spitze von etwa 10 cm abschneiden, untere Blätter entfernen und in Wasser oder feuchte Anzuchterde stellen.",
+    "it": "Taglia una punta giovane di circa 10 cm, togli le foglie in basso e mettila in acqua o in terriccio da talea umido.",
+    "pl": "Utnij młody wierzchołek długości około 10 cm, usuń dolne liście i wstaw do wody lub wilgotnego podłoża do ukorzeniania.",
+    "pt": "Corte uma ponta nova de cerca de 10 cm, retire as folhas de baixo e ponha-a em água ou em substrato húmido para estacas.",
+    "es": "Corta una punta tierna de unos 10 cm, quita las hojas de abajo y ponla en agua o en sustrato húmedo para esquejes.",
+    "gl": "Corta unha punta tenra duns 10 cm, quita as follas de abaixo e pona en auga ou en substrato húmido para gallos."
    },
    "rules": [
     {
@@ -613,13 +693,23 @@
     "nl": "Zomerstekken nemen",
     "en": "Take summer cuttings",
     "fr": "Boutures d'été",
-    "de": "Sommerstecklinge schneiden"
+    "de": "Sommerstecklinge schneiden",
+    "it": "Fare talee estive",
+    "pl": "Sadzonki letnie",
+    "pt": "Fazer estacas de verão",
+    "es": "Sacar esquejes de verano",
+    "gl": "Sacar gallos de verán"
    },
    "tip": {
     "nl": "Neem scheuten van dit jaar die onderaan al wat stevig worden, ongeveer 10 cm. Zet ze in zanderige grond, uit de zon.",
     "en": "Take this year's shoots that are starting to firm up at the base, about 10 cm. Put them in sandy compost, out of the sun.",
     "fr": "Prélevez des pousses de l'année qui durcissent à la base, d'environ 10 cm. Installez-les dans un mélange sableux, à l'abri du soleil.",
-    "de": "Diesjährige Triebe nehmen, die unten schon fest werden, etwa 10 cm. In sandige Erde stecken, nicht in die Sonne."
+    "de": "Diesjährige Triebe nehmen, die unten schon fest werden, etwa 10 cm. In sandige Erde stecken, nicht in die Sonne.",
+    "it": "Prendi rametti di quest'anno, circa 10 cm, che alla base cominciano a indurirsi. Mettili in terriccio sabbioso, al riparo dal sole.",
+    "pl": "Weź tegoroczne pędy długości około 10 cm, które u podstawy zaczynają twardnieć. Włóż je do piaszczystego podłoża, z dala od słońca.",
+    "pt": "Use rebentos deste ano, com cerca de 10 cm, que começam a endurecer na base. Ponha-os em substrato arenoso, longe do sol.",
+    "es": "Coge brotes de este año que empiecen a endurecerse por la base, de unos 10 cm. Ponlos en sustrato arenoso, sin sol directo.",
+    "gl": "Colle brotes deste ano que empecen a endurecer pola base, duns 10 cm. Ponos en substrato areoso, sen sol directo."
    },
    "rules": [
     {
@@ -652,13 +742,23 @@
     "nl": "Winterstekken nemen",
     "en": "Take hardwood cuttings",
     "fr": "Boutures de bois sec",
-    "de": "Steckhölzer schneiden"
+    "de": "Steckhölzer schneiden",
+    "it": "Fare talee legnose",
+    "pl": "Sadzonki zdrewniałe",
+    "pt": "Fazer estacas lenhosas",
+    "es": "Sacar esquejes leñosos",
+    "gl": "Sacar gallos leñosos"
    },
    "tip": {
     "nl": "Knip na de bladval kale takken van dit jaar in stukken van 20 à 25 cm en steek ze voor twee derde in de grond.",
     "en": "After leaf fall, cut bare shoots of this year into pieces of 20 to 25 cm and push them two thirds into the soil.",
     "fr": "Après la chute des feuilles, coupez des rameaux nus de l'année en tronçons de 20 à 25 cm et enfoncez-les aux deux tiers en terre.",
-    "de": "Nach dem Laubfall kahle diesjährige Triebe in 20 bis 25 cm lange Stücke schneiden und zu zwei Dritteln in die Erde stecken."
+    "de": "Nach dem Laubfall kahle diesjährige Triebe in 20 bis 25 cm lange Stücke schneiden und zu zwei Dritteln in die Erde stecken.",
+    "it": "Dopo la caduta delle foglie taglia rami spogli di quest'anno in pezzi di 20-25 cm e infilali nel terreno per due terzi.",
+    "pl": "Po opadnięciu liści potnij bezlistne tegoroczne pędy na odcinki 20-25 cm i wciśnij je w ziemię na dwie trzecie długości.",
+    "pt": "Depois da queda das folhas corte ramos nus deste ano em pedaços de 20 a 25 cm e enterre-os dois terços.",
+    "es": "Tras la caída de las hojas, corta brotes desnudos de este año en trozos de 20 a 25 cm y entiérralos dos tercios.",
+    "gl": "Tras a caída das follas, corta brotes espidos deste ano en anacos de 20 a 25 cm e entérraos dous terzos."
    },
    "rules": [
     {
@@ -685,13 +785,23 @@
     "nl": "Uitlopers oppotten of weghalen",
     "en": "Pot up or remove runners",
     "fr": "Repiquer ou retirer les stolons",
-    "de": "Ausläufer eintopfen oder entfernen"
+    "de": "Ausläufer eintopfen oder entfernen",
+    "it": "Invasare o togliere gli stoloni",
+    "pl": "Ukorzenianie lub usuwanie rozłogów",
+    "pt": "Envasar ou retirar os estolhos",
+    "es": "Enmacetar o quitar estolones",
+    "gl": "Pasar a testo ou quitar estolóns"
    },
    "tip": {
     "nl": "Zet de eerste plantjes aan de uitlopers in een potje voor nieuwe planten. Knip de rest weg.",
     "en": "Root the first plantlets on the runners in a pot for new plants. Cut off the rest.",
     "fr": "Mettez en godet les premières plantules des stolons pour obtenir de nouveaux plants. Coupez le reste.",
-    "de": "Die ersten Pflänzchen an den Ausläufern für neue Pflanzen in Töpfe setzen. Den Rest abschneiden."
+    "de": "Die ersten Pflänzchen an den Ausläufern für neue Pflanzen in Töpfe setzen. Den Rest abschneiden.",
+    "it": "Per avere piante nuove fai radicare in vaso le prime piantine degli stoloni. Taglia il resto.",
+    "pl": "Jeśli chcesz nowych roślin, ukorzeń w doniczce pierwsze sadzonki z rozłogów. Resztę odetnij.",
+    "pt": "Para ter plantas novas, enraíze num vaso as primeiras plantinhas dos estolhos. Corte o resto.",
+    "es": "Enraíza en maceta las primeras plantitas de los estolones para tener plantas nuevas. Corta el resto.",
+    "gl": "Enraíza en testo as primeiras plantiñas dos estolóns para ter plantas novas. Corta o resto."
    },
    "rules": [
     {
@@ -713,13 +823,23 @@
     "nl": "Toppen afleggen",
     "en": "Tip layer",
     "fr": "Marcotter les extrémités",
-    "de": "Triebspitzen absenken"
+    "de": "Triebspitzen absenken",
+    "it": "Propagginare la punta",
+    "pl": "Odkłady wierzchołkowe",
+    "pt": "Mergulhia de ponta",
+    "es": "Acodar la punta",
+    "gl": "Amergullar a punta"
    },
    "tip": {
     "nl": "Buig een lange scheut naar de grond en bedek de top met aarde. In het voorjaar is het een nieuwe plant.",
     "en": "Bend a long shoot to the ground and cover the tip with soil. By spring it is a new plant.",
     "fr": "Courbez une longue tige jusqu'au sol et couvrez l'extrémité de terre. Au printemps, c'est un nouveau plant.",
-    "de": "Einen langen Trieb zum Boden biegen und die Spitze mit Erde bedecken. Im Frühjahr ist es eine neue Pflanze."
+    "de": "Einen langen Trieb zum Boden biegen und die Spitze mit Erde bedecken. Im Frühjahr ist es eine neue Pflanze.",
+    "it": "Piega a terra un ramo lungo e copri la punta di terra. In primavera sarà una pianta nuova.",
+    "pl": "Przygnij długi pęd do ziemi i przysyp wierzchołek. Wiosną będzie z niego nowa roślina.",
+    "pt": "Dobre um ramo comprido até ao chão e cubra a ponta com terra. Na primavera é uma planta nova.",
+    "es": "Dobla un brote largo hasta el suelo y cubre la punta con tierra. En primavera será una planta nueva.",
+    "gl": "Dobra un brote longo ata o chan e cobre a punta con terra. Na primavera será unha planta nova."
    },
    "rules": [
     {
@@ -740,13 +860,23 @@
     "nl": "Scheuren",
     "en": "Divide",
     "fr": "Diviser",
-    "de": "Teilen"
+    "de": "Teilen",
+    "it": "Dividere",
+    "pl": "Dzielenie kęp",
+    "pt": "Dividir",
+    "es": "Dividir",
+    "gl": "Dividir"
    },
    "tip": {
     "nl": "Schep een oude pol uit de grond, steek hem in stukken en plant die apart terug. Eens per 3 jaar is genoeg.",
     "en": "Lift an old clump, split it and replant the pieces. Once every 3 years is enough.",
     "fr": "Déterrez une vieille touffe, divisez-la et replantez les morceaux. Une fois tous les 3 ans suffit.",
-    "de": "Einen alten Horst ausgraben, teilen und die Stücke einzeln einpflanzen. Alle 3 Jahre reicht."
+    "de": "Einen alten Horst ausgraben, teilen und die Stücke einzeln einpflanzen. Alle 3 Jahre reicht.",
+    "it": "Dissotterra un vecchio cespo, dividilo e ripianta i pezzi. Basta una volta ogni 3 anni.",
+    "pl": "Wykop starą kępę, podziel ją i posadź części. Wystarczy raz na 3 lata.",
+    "pt": "Desenterre uma touceira velha, divida-a e volte a plantar os pedaços. Basta uma vez a cada 3 anos.",
+    "es": "Desentierra una mata vieja, divídela y replanta los trozos. Basta con hacerlo cada 3 años.",
+    "gl": "Desenterra unha mata vella, divídea e replanta os anacos. Abonda con facelo cada 3 anos."
    },
    "rules": [
     {
@@ -788,13 +918,23 @@
     "nl": "Water geven",
     "en": "Water",
     "fr": "Arroser",
-    "de": "Gießen"
+    "de": "Gießen",
+    "it": "Annaffiare",
+    "pl": "Podlewanie",
+    "pt": "Regar",
+    "es": "Regar",
+    "gl": "Regar"
    },
    "tip": {
     "nl": "Geef liever één of twee keer per week veel dan elke dag een beetje, 's ochtends en aan de voet. Regen telt mee.",
     "en": "Rather water well once or twice a week than a little every day, in the morning and at the base. Rain counts.",
     "fr": "Mieux vaut arroser copieusement une ou deux fois par semaine qu'un peu chaque jour, le matin et au pied. La pluie compte.",
-    "de": "Lieber ein- oder zweimal pro Woche kräftig gießen als täglich ein bisschen, morgens und am Boden. Regen zählt mit."
+    "de": "Lieber ein- oder zweimal pro Woche kräftig gießen als täglich ein bisschen, morgens und am Boden. Regen zählt mit.",
+    "it": "Meglio annaffiare a fondo una o due volte a settimana che un po' ogni giorno, al mattino e alla base. La pioggia conta.",
+    "pl": "Lepiej podlać obficie raz lub dwa razy w tygodniu niż codziennie po trochu, rano i przy samej ziemi. Deszcz też się liczy.",
+    "pt": "É melhor regar bem uma ou duas vezes por semana do que um pouco todos os dias, de manhã e junto ao pé. A chuva conta.",
+    "es": "Mejor regar bien una o dos veces por semana que un poco cada día, por la mañana y a pie de planta. La lluvia cuenta.",
+    "gl": "Mellor regar ben unha ou dúas veces por semana ca un pouco cada día, pola mañá e a pé de planta. A chuvia conta."
    }
   },
   "fertilize": {
@@ -803,13 +943,23 @@
     "nl": "Bemesten",
     "en": "Feed",
     "fr": "Fertiliser",
-    "de": "Düngen"
+    "de": "Düngen",
+    "it": "Concimare",
+    "pl": "Nawożenie",
+    "pt": "Adubar",
+    "es": "Abonar",
+    "gl": "Aboar"
    },
    "tip": {
     "nl": "Geef organische mest of compost op vochtige grond en hark het licht in.",
     "en": "Give organic fertiliser or compost on moist soil and rake it in lightly.",
     "fr": "Apportez un engrais organique ou du compost sur sol humide et griffez légèrement.",
-    "de": "Organischen Dünger oder Kompost auf feuchte Erde geben und leicht einharken."
+    "de": "Organischen Dünger oder Kompost auf feuchte Erde geben und leicht einharken.",
+    "it": "Dai concime organico o compost sul terreno umido e interralo leggermente con il rastrello.",
+    "pl": "Rozsyp nawóz organiczny lub kompost na wilgotną ziemię i lekko zagrab.",
+    "pt": "Dê adubo orgânico ou composto com a terra húmida e misture ligeiramente com o ancinho.",
+    "es": "Echa abono orgánico o compost sobre la tierra húmeda y rastríllalo un poco.",
+    "gl": "Bota abono orgánico ou compost sobre a terra húmida e pásalle un pouco o angazo."
    }
   },
   "support": {
@@ -818,13 +968,23 @@
     "nl": "Steun geven en opbinden",
     "en": "Support and tie in",
     "fr": "Tuteurer et attacher",
-    "de": "Stützen und anbinden"
+    "de": "Stützen und anbinden",
+    "it": "Sostenere e legare",
+    "pl": "Podpieranie i podwiązywanie",
+    "pt": "Tutorar e atar",
+    "es": "Entutorar y atar",
+    "gl": "Poñer titores e atar"
    },
    "tip": {
     "nl": "Zet stokken, gaas of een net en leid de planten erlangs.",
     "en": "Put up canes, mesh or a net and guide the plants along it.",
     "fr": "Installez des tuteurs, un grillage ou un filet et guidez les plantes.",
-    "de": "Stäbe, Gitter oder ein Netz aufstellen und die Pflanzen daran leiten."
+    "de": "Stäbe, Gitter oder ein Netz aufstellen und die Pflanzen daran leiten.",
+    "it": "Metti canne, rete metallica o una rete e guidaci sopra le piante.",
+    "pl": "Ustaw tyczki, kratkę lub siatkę i poprowadź po nich rośliny.",
+    "pt": "Ponha canas, malha ou uma rede e conduza as plantas por elas.",
+    "es": "Pon tutores, malla o una red y guía las plantas por ellos.",
+    "gl": "Pon titores, malla ou unha rede e guía as plantas por eles."
    },
    "rules": [
     {
@@ -880,13 +1040,23 @@
     "nl": "Dieven",
     "en": "Pinch out side shoots",
     "fr": "Pincer les gourmands",
-    "de": "Ausgeizen"
+    "de": "Ausgeizen",
+    "it": "Togliere le femminelle",
+    "pl": "Usuwanie wilków",
+    "pt": "Retirar os ladrões",
+    "es": "Quitar brotes laterales",
+    "gl": "Quitar brotes laterais"
    },
    "tip": {
     "nl": "Breek elke week de scheuten weg die tussen stengel en blad groeien. Bij struiktomaten hoeft het niet.",
     "en": "Every week, snap off the shoots between stem and leaf. Bush tomatoes don't need it.",
     "fr": "Chaque semaine, cassez les pousses entre la tige et les feuilles. Inutile pour les tomates buissonnantes.",
-    "de": "Jede Woche die Triebe zwischen Stängel und Blatt ausbrechen. Bei Buschtomaten ist das nicht nötig."
+    "de": "Jede Woche die Triebe zwischen Stängel und Blatt ausbrechen. Bei Buschtomaten ist das nicht nötig.",
+    "it": "Ogni settimana stacca i germogli tra fusto e foglia. Per i pomodori a cespuglio non serve.",
+    "pl": "Co tydzień wyłamuj pędy wyrastające między łodygą a liściem. Pomidory krzaczaste tego nie potrzebują.",
+    "pt": "Todas as semanas parta os rebentos entre o caule e a folha. Os tomateiros de moita não precisam.",
+    "es": "Cada semana, arranca los brotes que salen entre el tallo y la hoja. Los tomates de mata no lo necesitan.",
+    "gl": "Cada semana, arrinca os brotes que saen entre o talo e a folla. Os tomates de mata non o precisan."
    },
    "rules": [
     {
@@ -907,13 +1077,23 @@
     "nl": "Toppen",
     "en": "Pinch out the tops",
     "fr": "Pincer les têtes",
-    "de": "Entspitzen"
+    "de": "Entspitzen",
+    "it": "Cimare",
+    "pl": "Uszczykiwanie wierzchołków",
+    "pt": "Capar as pontas",
+    "es": "Despuntar",
+    "gl": "Despuntar"
    },
    "tip": {
     "nl": "Knijp de groeitop eruit. De plant steekt zijn kracht dan in vruchten, spruiten of zijscheuten.",
     "en": "Pinch out the growing tip, so the plant puts its energy into fruit, sprouts or side shoots.",
     "fr": "Pincez l'extrémité : la plante met alors son énergie dans les fruits, les choux ou les pousses latérales.",
-    "de": "Die Triebspitze auskneifen, dann steckt die Pflanze ihre Kraft in Früchte, Röschen oder Seitentriebe."
+    "de": "Die Triebspitze auskneifen, dann steckt die Pflanze ihre Kraft in Früchte, Röschen oder Seitentriebe.",
+    "it": "Togli la punta di crescita: la pianta mette le forze in frutti, germogli o rami laterali.",
+    "pl": "Uszczknij stożek wzrostu, a roślina skieruje siły na owoce, główki lub pędy boczne.",
+    "pt": "Corte a ponta de crescimento, para a planta pôr a energia nos frutos, nos rebentos ou nos ramos laterais.",
+    "es": "Quita la punta de crecimiento para que la planta ponga su energía en los frutos, las coles o los brotes laterales.",
+    "gl": "Quita a punta de crecemento para que a planta poña a súa enerxía nos froitos, nas coles ou nos brotes laterais."
    },
    "rules": [
     {
@@ -966,13 +1146,23 @@
     "nl": "Aanaarden",
     "en": "Earth up",
     "fr": "Butter",
-    "de": "Anhäufeln"
+    "de": "Anhäufeln",
+    "it": "Rincalzare",
+    "pl": "Obsypywanie",
+    "pt": "Amontoar",
+    "es": "Aporcar",
+    "gl": "Achegar terra"
    },
    "tip": {
     "nl": "Trek losse aarde tegen de stengels omhoog.",
     "en": "Draw loose soil up around the stems.",
     "fr": "Ramenez de la terre meuble autour des tiges.",
-    "de": "Lockere Erde an die Stängel ziehen."
+    "de": "Lockere Erde an die Stängel ziehen.",
+    "it": "Accosta terra sciolta attorno ai fusti.",
+    "pl": "Zgarnij luźną ziemię wokół łodyg.",
+    "pt": "Chegue terra solta para junto dos caules.",
+    "es": "Arrima tierra suelta alrededor de los tallos.",
+    "gl": "Achega terra solta arredor dos talos."
    },
    "rules": [
     {
@@ -1020,13 +1210,23 @@
     "nl": "Bleken",
     "en": "Blanch",
     "fr": "Blanchir",
-    "de": "Bleichen"
+    "de": "Bleichen",
+    "it": "Imbianchire",
+    "pl": "Bielenie",
+    "pt": "Branquear",
+    "es": "Blanquear",
+    "gl": "Branquear"
    },
    "tip": {
     "nl": "Bind de bladeren samen of vouw een blad over het hart, dan blijft het licht en mild. Doe dit bij droog weer.",
     "en": "Tie the leaves together or fold a leaf over the heart to keep it pale and mild. Do this in dry weather.",
     "fr": "Liez les feuilles ou repliez-en une sur le cœur pour le garder pâle et doux. À faire par temps sec.",
-    "de": "Blätter zusammenbinden oder ein Blatt über das Herz falten, dann bleibt es hell und mild. Bei trockenem Wetter machen."
+    "de": "Blätter zusammenbinden oder ein Blatt über das Herz falten, dann bleibt es hell und mild. Bei trockenem Wetter machen.",
+    "it": "Lega insieme le foglie o piegane una sul cuore, così resta chiaro e delicato. Fallo con tempo asciutto.",
+    "pl": "Zwiąż liście albo załóż jeden na środek, żeby pozostał jasny i łagodny. Rób to przy suchej pogodzie.",
+    "pt": "Ate as folhas ou dobre uma sobre o coração, para ficar claro e suave. Faça-o com tempo seco.",
+    "es": "Ata las hojas o dobla una sobre el corazón para que quede claro y suave. Hazlo con tiempo seco.",
+    "gl": "Ata as follas ou dobra unha sobre o corazón para que quede claro e suave. Faino con tempo seco."
    },
    "rules": [
     {
@@ -1075,13 +1275,23 @@
     "nl": "Insectengaas erover",
     "en": "Cover with insect mesh",
     "fr": "Poser un filet anti-insectes",
-    "de": "Insektennetz auflegen"
+    "de": "Insektennetz auflegen",
+    "it": "Coprire con rete anti-insetto",
+    "pl": "Przykrycie siatką na owady",
+    "pt": "Cobrir com rede anti-insetos",
+    "es": "Cubrir con malla antiinsectos",
+    "gl": "Cubrir con malla contra insectos"
    },
    "tip": {
     "nl": "Leg meteen na het zaaien of planten fijn gaas over het bed en maak de randen dicht.",
     "en": "Put fine mesh over the bed right after sowing or planting and close the edges.",
     "fr": "Posez un filet fin sur la planche juste après le semis ou la plantation et fermez bien les bords.",
-    "de": "Gleich nach dem Säen oder Pflanzen ein feines Netz über das Beet legen und die Ränder schließen."
+    "de": "Gleich nach dem Säen oder Pflanzen ein feines Netz über das Beet legen und die Ränder schließen.",
+    "it": "Metti una rete fine sull'aiuola subito dopo la semina o il trapianto e chiudi bene i bordi.",
+    "pl": "Zaraz po siewie lub sadzeniu przykryj grządkę drobną siatką i uszczelnij brzegi.",
+    "pt": "Ponha uma rede fina sobre o canteiro logo após semear ou plantar e feche bem as bordas.",
+    "es": "Pon malla fina sobre el bancal justo después de sembrar o plantar y cierra bien los bordes.",
+    "gl": "Pon malla fina sobre o bancal xusto despois de sementar ou plantar e pecha ben os bordos."
    },
    "rules": [
     {
@@ -1123,13 +1333,23 @@
     "nl": "Stro onder de vruchten",
     "en": "Straw under the fruit",
     "fr": "Pailler sous les fruits",
-    "de": "Stroh unterlegen"
+    "de": "Stroh unterlegen",
+    "it": "Paglia sotto i frutti",
+    "pl": "Słoma pod owoce",
+    "pt": "Palha debaixo dos frutos",
+    "es": "Poner paja bajo la fruta",
+    "gl": "Poñer palla baixo a froita"
    },
    "tip": {
     "nl": "Leg stro rond de planten, dan blijven de aardbeien schoon en droog.",
     "en": "Lay straw around the plants to keep the strawberries clean and dry.",
     "fr": "Étalez de la paille autour des plants pour garder les fraises propres et sèches.",
-    "de": "Stroh um die Pflanzen legen, dann bleiben die Erdbeeren sauber und trocken."
+    "de": "Stroh um die Pflanzen legen, dann bleiben die Erdbeeren sauber und trocken.",
+    "it": "Metti paglia attorno alle piante, così le fragole restano pulite e asciutte.",
+    "pl": "Rozłóż słomę wokół roślin, a truskawki będą czyste i suche.",
+    "pt": "Ponha palha à volta das plantas para os morangos ficarem limpos e secos.",
+    "es": "Pon paja alrededor de las plantas para que las fresas estén limpias y secas.",
+    "gl": "Pon palla arredor das plantas para que os amorodos estean limpos e secos."
    },
    "rules": [
     {
@@ -1150,13 +1370,23 @@
     "nl": "Bloemstengels weghalen",
     "en": "Remove flower stalks",
     "fr": "Retirer les hampes florales",
-    "de": "Blütenstängel entfernen"
+    "de": "Blütenstängel entfernen",
+    "it": "Togliere gli steli fiorali",
+    "pl": "Usuwanie pędów kwiatowych",
+    "pt": "Retirar as hastes florais",
+    "es": "Quitar tallos florales",
+    "gl": "Quitar talos florais"
    },
    "tip": {
     "nl": "Haal bloemstengels weg zodra je ze ziet, dan gaat de kracht naar blad, stengel of bol.",
     "en": "Remove flower stalks as soon as you see them, so the energy goes to the leaves, stems or bulb.",
     "fr": "Retirez les hampes dès qu'elles apparaissent : l'énergie va alors aux feuilles, aux tiges ou au bulbe.",
-    "de": "Blütenstängel entfernen, sobald sie erscheinen, dann geht die Kraft in Blätter, Stiele oder Zwiebel."
+    "de": "Blütenstängel entfernen, sobald sie erscheinen, dann geht die Kraft in Blätter, Stiele oder Zwiebel.",
+    "it": "Togli gli steli fiorali appena li vedi, così la forza va a foglie, gambi o bulbo.",
+    "pl": "Usuwaj pędy kwiatowe, gdy tylko je zobaczysz, żeby siły poszły w liście, łodygi lub cebulę.",
+    "pt": "Retire as hastes florais assim que as vir, para a energia ir para as folhas, os talos ou o bolbo.",
+    "es": "Quita los tallos florales en cuanto los veas, para que la energía vaya a las hojas, los tallos o el bulbo.",
+    "gl": "Quita os talos florais en canto os vexas, para que a enerxía vaia ás follas, aos talos ou ao bulbo."
    },
    "rules": [
     {
@@ -1288,13 +1518,23 @@
     "nl": "Snoeien",
     "en": "Prune",
     "fr": "Tailler",
-    "de": "Schneiden"
+    "de": "Schneiden",
+    "it": "Potare",
+    "pl": "Przycinanie",
+    "pt": "Podar",
+    "es": "Podar",
+    "gl": "Podar"
    },
    "tip": {
     "nl": "Haal dode, kruisende en te dichte takken weg op een droge, vorstvrije dag.",
     "en": "Remove dead, crossing and crowded branches on a dry day without frost.",
     "fr": "Retirez le bois mort et les branches qui se croisent ou sont trop serrées, par temps sec et sans gel.",
-    "de": "Tote, kreuzende und zu dichte Äste an einem trockenen, frostfreien Tag entfernen."
+    "de": "Tote, kreuzende und zu dichte Äste an einem trockenen, frostfreien Tag entfernen.",
+    "it": "Togli i rami secchi, incrociati o troppo fitti in un giorno asciutto senza gelo.",
+    "pl": "Usuń suche, krzyżujące się i zbyt gęste gałęzie w suchy dzień bez mrozu.",
+    "pt": "Retire ramos secos, cruzados ou demasiado juntos num dia seco e sem geada.",
+    "es": "Quita las ramas secas, cruzadas o amontonadas en un día seco y sin heladas.",
+    "gl": "Quita as pólas secas, cruzadas ou amoreadas nun día seco e sen xeadas."
    },
    "rules": [
     {
@@ -1336,13 +1576,23 @@
     "nl": "Zomersnoei",
     "en": "Summer pruning",
     "fr": "Taille d'été",
-    "de": "Sommerschnitt"
+    "de": "Sommerschnitt",
+    "it": "Potatura estiva",
+    "pl": "Cięcie letnie",
+    "pt": "Poda de verão",
+    "es": "Poda de verano",
+    "gl": "Poda de verán"
    },
    "tip": {
     "nl": "Snoei steenvruchten na de oogst bij droog weer. In de winter is de kans op ziektes groter.",
     "en": "Prune stone fruit after the harvest in dry weather. In winter there is more risk of disease.",
     "fr": "Taillez les arbres à noyau après la récolte, par temps sec. En hiver, le risque de maladie est plus grand.",
-    "de": "Steinobst nach der Ernte bei trockenem Wetter schneiden. Im Winter ist das Krankheitsrisiko größer."
+    "de": "Steinobst nach der Ernte bei trockenem Wetter schneiden. Im Winter ist das Krankheitsrisiko größer.",
+    "it": "Pota le drupacee dopo il raccolto con tempo asciutto. In inverno il rischio di malattie è maggiore.",
+    "pl": "Drzewa pestkowe tnij po zbiorach, przy suchej pogodzie. Zimą ryzyko chorób jest większe.",
+    "pt": "Pode as fruteiras de caroço depois da colheita, com tempo seco. No inverno há mais risco de doenças.",
+    "es": "Poda los frutales de hueso después de la cosecha con tiempo seco. En invierno hay más riesgo de enfermedades.",
+    "gl": "Poda as froiteiras de óso despois da colleita con tempo seco. No inverno hai máis risco de enfermidades."
    },
    "rules": [
     {
@@ -1365,13 +1615,23 @@
     "nl": "Oude takken wegknippen",
     "en": "Cut out old canes",
     "fr": "Couper les vieilles cannes",
-    "de": "Alte Ruten entfernen"
+    "de": "Alte Ruten entfernen",
+    "it": "Tagliare i tralci vecchi",
+    "pl": "Wycinanie starych pędów",
+    "pt": "Cortar as canas velhas",
+    "es": "Cortar los tallos viejos",
+    "gl": "Cortar os talos vellos"
    },
    "tip": {
     "nl": "Knip takken die vrucht gaven bij de grond af en bind de nieuwe aan. Bij herfstframbozen knip je pas laat in de winter alles af.",
     "en": "Cut canes that have fruited down to the ground and tie in the new ones. Autumn raspberries are cut down completely in late winter.",
     "fr": "Coupez au ras du sol les cannes qui ont fructifié et attachez les nouvelles. Les framboisiers remontants se rabattent entièrement à la fin de l'hiver.",
-    "de": "Abgetragene Ruten am Boden abschneiden und die neuen anbinden. Herbsthimbeeren erst im Spätwinter ganz abschneiden."
+    "de": "Abgetragene Ruten am Boden abschneiden und die neuen anbinden. Herbsthimbeeren erst im Spätwinter ganz abschneiden.",
+    "it": "Taglia a terra i tralci che hanno fruttificato e lega quelli nuovi. I lamponi autunnali si tagliano tutti a fine inverno.",
+    "pl": "Pędy, które owocowały, zetnij przy ziemi, a nowe podwiąż. Maliny jesienne ścina się w całości pod koniec zimy.",
+    "pt": "Corte rente ao chão as canas que deram fruto e ate as novas. As framboeseiras de outono cortam-se por inteiro no fim do inverno.",
+    "es": "Corta a ras de suelo los tallos que ya han dado fruta y ata los nuevos. Las frambuesas de otoño se cortan del todo a finales de invierno.",
+    "gl": "Corta a ras de chan os talos que xa deron froita e ata os novos. As framboesas de outono córtanse de todo a finais do inverno."
    },
    "rules": [
     {
@@ -1393,13 +1653,23 @@
     "nl": "Terugknippen na de bloei",
     "en": "Trim after flowering",
     "fr": "Rabattre après la floraison",
-    "de": "Nach der Blüte zurückschneiden"
+    "de": "Nach der Blüte zurückschneiden",
+    "it": "Accorciare dopo la fioritura",
+    "pl": "Przycinanie po kwitnieniu",
+    "pt": "Aparar depois da floração",
+    "es": "Recortar tras la floración",
+    "gl": "Recortar tras a floración"
    },
    "tip": {
     "nl": "Knip uitgebloeide stengels en een klein stukje groen weg. Knip niet in het kale, oude hout.",
     "en": "Cut off faded flowers and a little green growth. Don't cut into bare, old wood.",
     "fr": "Coupez les fleurs fanées et un peu de vert. Ne taillez pas dans le vieux bois nu.",
-    "de": "Verblühtes und ein kleines Stück Grün abschneiden. Nicht ins kahle, alte Holz schneiden."
+    "de": "Verblühtes und ein kleines Stück Grün abschneiden. Nicht ins kahle, alte Holz schneiden.",
+    "it": "Taglia i fiori appassiti con un po' di verde. Non tagliare nel legno vecchio e nudo.",
+    "pl": "Zetnij przekwitłe kwiaty z odrobiną zielonego. Nie tnij w gołe, stare drewno.",
+    "pt": "Corte as flores murchas com um pouco de verde. Não corte na madeira velha e nua.",
+    "es": "Corta las flores marchitas y un poco de verde. No cortes en la madera vieja y desnuda.",
+    "gl": "Corta as flores murchas e un pouco de verde. Non cortes na madeira vella e espida."
    },
    "rules": [
     {
@@ -1426,13 +1696,23 @@
     "nl": "Voorjaarssnoei",
     "en": "Spring trim",
     "fr": "Taille de printemps",
-    "de": "Frühjahrsschnitt"
+    "de": "Frühjahrsschnitt",
+    "it": "Potatura di primavera",
+    "pl": "Cięcie wiosenne",
+    "pt": "Poda de primavera",
+    "es": "Recorte de primavera",
+    "gl": "Recorte de primavera"
    },
    "tip": {
     "nl": "Knip de plant terug tot net boven het oude hout, zodra er nieuwe blaadjes komen.",
     "en": "Cut the plant back to just above the old wood as soon as new leaves appear.",
     "fr": "Rabattez la plante juste au-dessus du vieux bois dès l'apparition des nouvelles feuilles.",
-    "de": "Die Pflanze bis knapp über das alte Holz zurückschneiden, sobald neue Blätter kommen."
+    "de": "Die Pflanze bis knapp über das alte Holz zurückschneiden, sobald neue Blätter kommen.",
+    "it": "Appena spuntano foglie nuove, taglia la pianta poco sopra il legno vecchio.",
+    "pl": "Gdy tylko pojawią się nowe liście, przytnij roślinę tuż nad starym drewnem.",
+    "pt": "Assim que surgirem folhas novas, corte a planta logo acima da madeira velha.",
+    "es": "Corta la planta justo por encima de la madera vieja en cuanto salgan hojas nuevas.",
+    "gl": "Corta a planta xusto por riba da madeira vella en canto saian follas novas."
    },
    "rules": [
     {
@@ -1453,13 +1733,23 @@
     "nl": "Afgestorven loof afknippen",
     "en": "Cut back dead foliage",
     "fr": "Couper le feuillage fané",
-    "de": "Abgestorbenes Laub abschneiden"
+    "de": "Abgestorbenes Laub abschneiden",
+    "it": "Tagliare le parti secche",
+    "pl": "Ścinanie zaschniętych części",
+    "pt": "Cortar a rama seca",
+    "es": "Cortar la parte seca",
+    "gl": "Cortar a parte seca"
    },
    "tip": {
     "nl": "Wacht tot het loof geel of bruin is en knip het dan vlak boven de grond af.",
     "en": "Wait until the foliage is yellow or brown, then cut it just above the ground.",
     "fr": "Attendez que le feuillage soit jaune ou brun, puis coupez-le au ras du sol.",
-    "de": "Warten, bis das Laub gelb oder braun ist, dann knapp über dem Boden abschneiden."
+    "de": "Warten, bis das Laub gelb oder braun ist, dann knapp über dem Boden abschneiden.",
+    "it": "Aspetta che le foglie siano gialle o marroni, poi tagliale poco sopra terra.",
+    "pl": "Poczekaj, aż liście zżółkną lub zbrązowieją, i zetnij je tuż nad ziemią.",
+    "pt": "Espere que a rama fique amarela ou castanha e corte-a logo acima do chão.",
+    "es": "Espera a que las hojas estén amarillas o marrones y córtalas justo por encima del suelo.",
+    "gl": "Espera a que as follas estean amarelas ou marróns e córtaas xusto por riba do chan."
    },
    "rules": [
     {
@@ -1490,13 +1780,23 @@
     "nl": "Wortels rooien voor witlof",
     "en": "Lift roots for forcing",
     "fr": "Arracher les racines à forcer",
-    "de": "Wurzeln zum Treiben ausgraben"
+    "de": "Wurzeln zum Treiben ausgraben",
+    "it": "Estrarre le radici da forzare",
+    "pl": "Wykopywanie korzeni do pędzenia",
+    "pt": "Arrancar raízes para forçar",
+    "es": "Sacar raíces para forzar",
+    "gl": "Sacar raíces para forzar"
    },
    "tip": {
     "nl": "Rooi de wortels, knip het blad op 3 cm af en zet ze rechtop in een emmer aarde in het donker.",
     "en": "Lift the roots, trim the leaves to 3 cm and stand them upright in a bucket of soil in the dark.",
     "fr": "Arrachez les racines, coupez les feuilles à 3 cm et placez-les debout dans un seau de terre, à l'obscurité.",
-    "de": "Wurzeln ausgraben, Blätter auf 3 cm kürzen und aufrecht in einem Eimer Erde dunkel stellen."
+    "de": "Wurzeln ausgraben, Blätter auf 3 cm kürzen und aufrecht in einem Eimer Erde dunkel stellen.",
+    "it": "Estrai le radici, accorcia le foglie a 3 cm e mettile in piedi in un secchio di terra al buio.",
+    "pl": "Wykop korzenie, przytnij liście do 3 cm i ustaw pionowo w wiadrze z ziemią, w ciemności.",
+    "pt": "Arranque as raízes, corte as folhas a 3 cm e ponha-as em pé num balde com terra, no escuro.",
+    "es": "Saca las raíces, recorta las hojas a 3 cm y ponlas de pie en un cubo con tierra a oscuras.",
+    "gl": "Saca as raíces, recorta as follas a 3 cm e ponas de pé nun caldeiro con terra ás escuras."
    },
    "rules": [
     {
@@ -1516,13 +1816,23 @@
     "nl": "Beschermen tegen de winter",
     "en": "Protect for winter",
     "fr": "Protéger pour l'hiver",
-    "de": "Winterschutz"
+    "de": "Winterschutz",
+    "it": "Proteggere per l'inverno",
+    "pl": "Zabezpieczanie na zimę",
+    "pt": "Proteger para o inverno",
+    "es": "Proteger del invierno",
+    "gl": "Protexer do inverno"
    },
    "tip": {
     "nl": "Dek de voet af met blad of stro. Zet planten in pot vorstvrij en licht weg.",
     "en": "Cover the base with leaves or straw. Move potted plants to a light, frost-free place.",
     "fr": "Couvrez le pied de feuilles ou de paille. Rentrez les plantes en pot dans un endroit clair et hors gel.",
-    "de": "Den Fuß mit Laub oder Stroh abdecken. Topfpflanzen hell und frostfrei stellen."
+    "de": "Den Fuß mit Laub oder Stroh abdecken. Topfpflanzen hell und frostfrei stellen.",
+    "it": "Copri la base con foglie o paglia. Sposta i vasi in un posto luminoso e al riparo dal gelo.",
+    "pl": "Okryj podstawę liśćmi lub słomą. Rośliny w donicach przenieś do jasnego miejsca bez mrozu.",
+    "pt": "Cubra a base com folhas ou palha. Mude os vasos para um local claro e sem geada.",
+    "es": "Cubre la base con hojas o paja. Lleva las macetas a un sitio con luz y sin heladas.",
+    "gl": "Cobre a base con follas ou palla. Leva os testos a un sitio con luz e sen xeadas."
    },
    "rules": [
     {
@@ -1561,13 +1871,23 @@
     "nl": "Zaden nakijken en bestellen",
     "en": "Check and order seeds",
     "fr": "Vérifier et commander les graines",
-    "de": "Saatgut prüfen und bestellen"
+    "de": "Saatgut prüfen und bestellen",
+    "it": "Controllare e ordinare i semi",
+    "pl": "Sprawdzanie i zamawianie nasion",
+    "pt": "Verificar e encomendar sementes",
+    "es": "Revisar y pedir semillas",
+    "gl": "Revisar e pedir sementes"
    },
    "tip": {
     "nl": "Kijk wat je nog hebt en of het nog kiemt, en bestel wat ontbreekt.",
     "en": "See what you still have and whether it still germinates, and order what is missing.",
     "fr": "Regardez ce qu'il vous reste et si les graines germent encore, puis commandez ce qui manque.",
-    "de": "Nachsehen, was noch da ist und ob es noch keimt, und Fehlendes bestellen."
+    "de": "Nachsehen, was noch da ist und ob es noch keimt, und Fehlendes bestellen.",
+    "it": "Guarda che cosa hai ancora e se germina, poi ordina quello che manca.",
+    "pl": "Sprawdź, co jeszcze masz i czy kiełkuje, i zamów brakujące nasiona.",
+    "pt": "Veja o que ainda tem e se germina, e encomende o que falta.",
+    "es": "Mira qué te queda y si todavía germina, y pide lo que falte.",
+    "gl": "Mira que che queda e se aínda xermina, e pide o que falte."
    },
    "general": "order_seeds"
   },
@@ -1577,13 +1897,23 @@
     "nl": "Bedden klaarmaken",
     "en": "Prepare the beds",
     "fr": "Préparer les planches",
-    "de": "Beete vorbereiten"
+    "de": "Beete vorbereiten",
+    "it": "Preparare le aiuole",
+    "pl": "Przygotowanie grządek",
+    "pt": "Preparar os canteiros",
+    "es": "Preparar los bancales",
+    "gl": "Preparar os bancais"
    },
    "tip": {
     "nl": "Haal onkruid weg, maak de grond los zonder hem te keren en verdeel een laagje compost.",
     "en": "Remove weeds, loosen the soil without turning it and spread a layer of compost.",
     "fr": "Désherbez, ameublissez la terre sans la retourner et étalez une couche de compost.",
-    "de": "Unkraut entfernen, den Boden lockern, ohne ihn umzugraben, und eine Schicht Kompost verteilen."
+    "de": "Unkraut entfernen, den Boden lockern, ohne ihn umzugraben, und eine Schicht Kompost verteilen.",
+    "it": "Togli le erbacce, smuovi il terreno senza rivoltarlo e stendi uno strato di compost.",
+    "pl": "Usuń chwasty, spulchnij ziemię bez przekopywania i rozłóż warstwę kompostu.",
+    "pt": "Retire as ervas daninhas, solte a terra sem a virar e espalhe uma camada de composto.",
+    "es": "Quita las malas hierbas, suelta la tierra sin voltearla y extiende una capa de compost.",
+    "gl": "Quita as malas herbas, solta a terra sen virala e estende unha capa de compost."
    },
    "general": "prepare_beds"
   },
@@ -1593,13 +1923,23 @@
     "nl": "Wieden en schoffelen",
     "en": "Weed and hoe",
     "fr": "Désherber et biner",
-    "de": "Jäten und hacken"
+    "de": "Jäten und hacken",
+    "it": "Diserbare e zappettare",
+    "pl": "Pielenie i motyczkowanie",
+    "pt": "Mondar e sachar",
+    "es": "Desherbar y pasar la azada",
+    "gl": "Sachar e quitar malas herbas"
    },
    "tip": {
     "nl": "Schoffel elke week even op een droge dag, dan blijft het onkruid klein.",
     "en": "Hoe briefly every week on a dry day to keep weeds small.",
     "fr": "Binez un peu chaque semaine par temps sec pour garder les mauvaises herbes petites.",
-    "de": "Jede Woche kurz an einem trockenen Tag hacken, dann bleibt das Unkraut klein."
+    "de": "Jede Woche kurz an einem trockenen Tag hacken, dann bleibt das Unkraut klein.",
+    "it": "Zappetta poco ogni settimana in un giorno asciutto: le erbacce restano piccole.",
+    "pl": "Co tydzień w suchy dzień krótko przemotycz, a chwasty pozostaną małe.",
+    "pt": "Sache um pouco todas as semanas num dia seco, para as ervas não crescerem.",
+    "es": "Pasa la azada un momento cada semana, en un día seco, para que las malas hierbas no crezcan.",
+    "gl": "Pasa o sacho un momento cada semana, nun día seco, para que as malas herbas non medren."
    },
    "general": "weeding",
    "repeat": true
@@ -1610,13 +1950,23 @@
     "nl": "Mulchen",
     "en": "Mulch",
     "fr": "Pailler",
-    "de": "Mulchen"
+    "de": "Mulchen",
+    "it": "Pacciamare",
+    "pl": "Ściółkowanie",
+    "pt": "Cobrir o solo",
+    "es": "Acolchar",
+    "gl": "Cubrir o solo"
    },
    "tip": {
     "nl": "Leg een laag gemaaid gras of stro tussen de planten. De grond blijft vochtig en er komt minder onkruid.",
     "en": "Spread grass clippings or straw between the plants. The soil stays moist and there are fewer weeds.",
     "fr": "Étalez de la tonte ou de la paille entre les plantes. Le sol reste humide et il y a moins de mauvaises herbes.",
-    "de": "Rasenschnitt oder Stroh zwischen den Pflanzen verteilen. Der Boden bleibt feucht und es wächst weniger Unkraut."
+    "de": "Rasenschnitt oder Stroh zwischen den Pflanzen verteilen. Der Boden bleibt feucht und es wächst weniger Unkraut.",
+    "it": "Stendi erba tagliata o paglia tra le piante. Il terreno resta umido e crescono meno erbacce.",
+    "pl": "Rozłóż skoszoną trawę lub słomę między roślinami. Ziemia pozostanie wilgotna i będzie mniej chwastów.",
+    "pt": "Espalhe relva cortada ou palha entre as plantas. A terra mantém-se húmida e há menos ervas daninhas.",
+    "es": "Extiende césped cortado o paja entre las plantas. La tierra se mantiene húmeda y salen menos malas hierbas.",
+    "gl": "Estende herba cortada ou palla entre as plantas. A terra mantense húmida e saen menos malas herbas."
    },
    "general": "mulching"
   },
@@ -1626,13 +1976,23 @@
     "nl": "Tuin winterklaar maken",
     "en": "Get the garden ready for winter",
     "fr": "Préparer le jardin pour l'hiver",
-    "de": "Garten winterfest machen"
+    "de": "Garten winterfest machen",
+    "it": "Preparare l'orto all'inverno",
+    "pl": "Przygotowanie ogrodu do zimy",
+    "pt": "Preparar a horta para o inverno",
+    "es": "Preparar el huerto para el invierno",
+    "gl": "Preparar a horta para o inverno"
    },
    "tip": {
     "nl": "Dek lege bedden af met blad of compost en tap de buitenkraan af voor het gaat vriezen.",
     "en": "Cover empty beds with leaves or compost and drain the outdoor tap before it freezes.",
     "fr": "Couvrez les planches vides de feuilles ou de compost et vidangez le robinet extérieur avant le gel.",
-    "de": "Leere Beete mit Laub oder Kompost abdecken und den Außenhahn vor dem Frost entleeren."
+    "de": "Leere Beete mit Laub oder Kompost abdecken und den Außenhahn vor dem Frost entleeren.",
+    "it": "Copri le aiuole vuote con foglie o compost e svuota il rubinetto esterno prima che geli.",
+    "pl": "Przykryj puste grządki liśćmi lub kompostem i opróżnij zewnętrzny kran przed mrozem.",
+    "pt": "Cubra os canteiros vazios com folhas ou composto e esvazie a torneira exterior antes de gelar.",
+    "es": "Cubre los bancales vacíos con hojas o compost y vacía el grifo de fuera antes de que hiele.",
+    "gl": "Cobre os bancais baleiros con follas ou compost e baleira a billa de fóra antes de que xee."
    },
    "general": "before_frost"
   },
@@ -1642,13 +2002,23 @@
     "nl": "Oogsten",
     "en": "Harvest",
     "fr": "Récolter",
-    "de": "Ernten"
+    "de": "Ernten",
+    "it": "Raccogliere",
+    "pl": "Zbiory",
+    "pt": "Colher",
+    "es": "Cosechar",
+    "gl": "Colleitar"
    },
    "tip": {
     "nl": "Kijk of het rijp is. Vaak plukken houdt veel planten aan de groei.",
     "en": "Check if it is ready. Picking often keeps many plants producing.",
     "fr": "Vérifiez si c'est mûr. Cueillir souvent stimule beaucoup de plantes.",
-    "de": "Schau, ob es reif ist. Häufiges Ernten hält viele Pflanzen in Schwung."
+    "de": "Schau, ob es reif ist. Häufiges Ernten hält viele Pflanzen in Schwung.",
+    "it": "Guarda se è pronto. Cogliere spesso fa produrre più a lungo molte piante.",
+    "pl": "Sprawdź, czy już pora. Częste zbiory sprawiają, że wiele roślin dłużej plonuje.",
+    "pt": "Veja se está pronto. Colher com frequência mantém muitas plantas a produzir.",
+    "es": "Mira si está listo. Recoger a menudo hace que muchas plantas sigan produciendo.",
+    "gl": "Mira se está listo. Recoller a miúdo fai que moitas plantas sigan producindo."
    }
   },
   "dig_in": {
@@ -1657,13 +2027,23 @@
     "nl": "Groenbemester maaien",
     "en": "Mow green manure",
     "fr": "Faucher l'engrais vert",
-    "de": "Gründüngung mähen"
+    "de": "Gründüngung mähen",
+    "it": "Falciare il sovescio",
+    "pl": "Koszenie nawozu zielonego",
+    "pt": "Cortar o adubo verde",
+    "es": "Segar el abono verde",
+    "gl": "Segar o abono verde"
    },
    "tip": {
     "nl": "Maai voor er zaad komt, laat het een paar dagen liggen en werk het licht door de grond.",
     "en": "Mow before it sets seed, leave it for a few days and work it lightly into the soil.",
     "fr": "Fauchez avant la montée en graines, laissez sécher quelques jours et incorporez légèrement au sol.",
-    "de": "Vor der Samenbildung mähen, ein paar Tage liegen lassen und leicht einarbeiten."
+    "de": "Vor der Samenbildung mähen, ein paar Tage liegen lassen und leicht einarbeiten.",
+    "it": "Falcia prima che faccia i semi, lascialo lì qualche giorno e interralo in superficie.",
+    "pl": "Skoś, zanim zawiąże nasiona, zostaw na kilka dni i płytko wymieszaj z ziemią.",
+    "pt": "Corte antes de dar semente, deixe ficar uns dias e misture superficialmente na terra.",
+    "es": "Siega antes de que haga semilla, déjalo unos días y mézclalo un poco con la tierra.",
+    "gl": "Sega antes de que bote semente, déixao uns días e mestúrao un pouco coa terra."
    }
   }
  }

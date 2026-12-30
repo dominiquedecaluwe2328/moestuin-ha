@@ -4,6 +4,11 @@
  * looked at first, and only replaces the garden after the user said yes.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const TEXTS = {
   nl: {
     title: "Reservekopie", intro: "Bewaar je hele moestuin in één bestand: planten, bedden, plantagenda, notities, zaden, kiemgroenten, jaarplan en foto's.",
@@ -73,6 +78,82 @@ const TEXTS = {
       download: "Das Herunterladen hat nicht geklappt. Bitte versuche es noch einmal.",
     },
   },
+  it: {
+    title: "Copia di riserva", intro: "Conserva tutto il tuo orto in un unico file: piante, aiuole, diario, note, semi, microgreens, piano annuale e foto.", note: "Le tue preferenze non sono comprese. Harvestino è anche nei backup di Home Assistant.",
+    download: "Scarica il mio orto", preparing: "Preparo il file…", choose: "Apri una copia…", reading: "Guardo il file…", found: "Nel file c'è questo", made: (d) => `Creato il ${d}`,
+    replace: "Prende il posto del tuo orto com'è adesso. Dopo puoi ancora tornare indietro.", missing: (n) => (n === 1 ? "In questo file manca una foto." : `In questo file mancano ${n} foto.`),
+    yes: "Sì, ripristina questo orto", no: "Lascia stare", busy: "Ripristino…", done: "Il tuo orto è tornato.", previous: (d, what) => `Il tuo orto di prima del ${d} è stato conservato: ${what}.`,
+    back: "Torna a quell'orto", sure: "Vuoi davvero? Al suo posto viene conservato l'orto di adesso.", back_yes: "Sì, scambiali",
+    counts: { plants: ["pianta", "piante"], beds: ["aiuola", "aiuole"], diary: ["voce del diario", "voci del diario"], tasks: ["attività", "attività"], notes: ["nota", "note"], seeds: ["bustina di semi", "bustine di semi"], trays: ["vassoio", "vassoi"], plans: ["piano annuale", "piani annuali"], photos: ["foto", "foto"] },
+    empty: "un orto vuoto",
+    errors: {
+      not_a_backup: "Questa non è una copia di Harvestino. Scegli il file zip che hai scaricato qui.", other_app: "Questa copia viene dal sito di Harvestino. Si può aprire solo lì.", newer: "Questa copia viene da una versione più recente. Aggiorna prima Harvestino.",
+      damaged: "Il file è danneggiato. Non è cambiato niente.", too_large: "Il file è troppo grande.", photos_failed: "Non è stato possibile salvare le foto. C'è ancora spazio? Non è cambiato niente.",
+      expired: "Ci è voluto troppo tempo. Scegli di nuovo il file.", failed: "Non ha funzionato. Il tuo orto non è cambiato.", download: "Download non riuscito. Riprova.",
+    },
+  },
+  pl: {
+    title: "Kopia zapasowa", intro: "Zachowaj cały ogród w jednym pliku: rośliny, grządki, dziennik, notatki, nasiona, mikroliście, plan roczny i zdjęcia.", note: "Nie zawiera Twoich ustawień. Harvestino jest też w kopiach zapasowych samego Home Assistant.",
+    download: "Pobierz mój ogród", preparing: "Przygotowuję…", choose: "Wczytaj kopię…", reading: "Sprawdzam plik…", found: "W pliku jest", made: (d) => `Utworzono: ${d}`,
+    replace: "Zastąpi obecny ogród. Później nadal możesz do niego wrócić.", missing: (n) => (n === 1 ? "W tym pliku brakuje jednego zdjęcia." : `Liczba zdjęć, których brakuje w pliku: ${n}.`),
+    yes: "Tak, przywróć ten ogród", no: "Jednak nie", busy: "Przywracam…", done: "Twój ogród wrócił.", previous: (d, what) => `Zachowano ogród sprzed zmiany (${d}): ${what}.`,
+    back: "Wróć do tamtego ogrodu", sure: "Na pewno? Zamiast niego zachowamy obecny ogród.", back_yes: "Tak, zamień",
+    counts: { plants: ["roślina", "roślin", "rośliny"], beds: ["grządka", "grządek", "grządki"], diary: ["wpis w dzienniku", "wpisów w dzienniku", "wpisy w dzienniku"], tasks: ["własne zadanie", "własnych zadań", "własne zadania"], notes: ["notatka", "notatek", "notatki"], seeds: ["torebka nasion", "torebek nasion", "torebki nasion"], trays: ["tacka", "tacek", "tacki"], plans: ["plan roczny", "planów rocznych", "plany roczne"], photos: ["zdjęcie", "zdjęć", "zdjęcia"] },
+    empty: "pusty ogród",
+    errors: {
+      not_a_backup: "To nie jest kopia Harvestino. Wybierz pobrany tutaj plik zip.", other_app: "Ta kopia pochodzi ze strony Harvestino. Można ją wczytać tylko tam.", newer: "Ta kopia pochodzi z nowszej wersji. Najpierw zaktualizuj Harvestino.",
+      damaged: "Plik jest uszkodzony. Nic się nie zmieniło.", too_large: "Plik jest za duży.", photos_failed: "Nie udało się zapisać zdjęć. Czy jest jeszcze miejsce? Nic się nie zmieniło.",
+      expired: "Trwało to zbyt długo. Wybierz plik ponownie.", failed: "Nie udało się. Twój ogród pozostał bez zmian.", download: "Pobieranie się nie udało. Spróbuj ponownie.",
+    },
+  },
+  pt: {
+    title: "Cópia de segurança", intro: "Guarde a horta toda num só ficheiro: plantas, canteiros, diário, notas, sementes, microverdes, plano anual e fotos.", note: "As suas preferências não estão incluídas. O Harvestino também faz parte das cópias de segurança do próprio Home Assistant.",
+    download: "Transferir a minha horta", preparing: "A preparar…", choose: "Abrir uma cópia…", reading: "A ver o ficheiro…", found: "O ficheiro contém", made: (d) => `Feito em ${d}`,
+    replace: "Toma o lugar da sua horta atual. Depois ainda pode voltar atrás.", missing: (n) => (n === 1 ? "Falta uma foto neste ficheiro." : `Faltam ${n} fotos neste ficheiro.`),
+    yes: "Sim, repor esta horta", no: "Deixar estar", busy: "A repor…", done: "A sua horta está de volta.", previous: (d, what) => `A sua horta de antes de ${d} foi guardada: ${what}.`,
+    back: "Voltar a essa horta", sure: "Tem a certeza? A horta atual é guardada no lugar dela.", back_yes: "Sim, trocar",
+    counts: { plants: ["planta", "plantas"], beds: ["canteiro", "canteiros"], diary: ["registo no diário", "registos no diário"], tasks: ["tarefa", "tarefas"], notes: ["nota", "notas"], seeds: ["pacote de sementes", "pacotes de sementes"], trays: ["tabuleiro", "tabuleiros"], plans: ["plano anual", "planos anuais"], photos: ["foto", "fotos"] },
+    empty: "uma horta vazia",
+    errors: {
+      not_a_backup: "Isto não é uma cópia do Harvestino. Escolha o ficheiro zip que transferiu aqui.", other_app: "Esta cópia vem do site do Harvestino. Só a pode abrir lá.", newer: "Esta cópia vem de uma versão mais recente. Atualize primeiro o Harvestino.",
+      damaged: "O ficheiro está danificado. Nada foi alterado.", too_large: "O ficheiro é demasiado grande.", photos_failed: "Não foi possível guardar as fotos. Ainda há espaço? Nada foi alterado.",
+      expired: "Demorou demasiado tempo. Escolha o ficheiro outra vez.", failed: "Não resultou. A sua horta não foi alterada.", download: "A transferência não resultou. Tente de novo.",
+    },
+  },
+  es: {
+    title: "Copia de seguridad", intro: "Guarda todo tu huerto en un archivo: plantas, bancales, diario de cultivo, notas, semillas, microbrotes, plan anual y fotos.",
+    note: "Tus preferencias no se incluyen. Harvestino también forma parte de las copias de seguridad de Home Assistant.",
+    download: "Descargar mi huerto", preparing: "Preparando…", choose: "Leer una copia…", reading: "Revisando el archivo…",
+    found: "Esto es lo que hay en el archivo", made: (d) => `Creada el ${d}`, replace: "Sustituirá a tu huerto actual. Después podrás volver atrás.",
+    missing: (n) => (n === 1 ? "Falta una foto en este archivo." : `Faltan ${n} fotos en este archivo.`),
+    yes: "Sí, recuperar este huerto", no: "Déjalo", busy: "Recuperando…", done: "Tu huerto está de vuelta.",
+    previous: (d, what) => `Se ha guardado tu huerto anterior al ${d}: ${what}.`, back: "Volver a ese huerto", sure: "¿Seguro? Se guardará en su lugar tu huerto actual.", back_yes: "Sí, intercambiarlos",
+    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancales"], diary: ["anotación del diario", "anotaciones del diario"], tasks: ["tarea propia", "tareas propias"], notes: ["nota", "notas"], seeds: ["sobre de semillas", "sobres de semillas"], trays: ["bandeja", "bandejas"], plans: ["plan anual", "planes anuales"], photos: ["foto", "fotos"] },
+    empty: "un huerto vacío",
+    errors: {
+      not_a_backup: "Esto no es una copia de Harvestino. Elige el archivo zip que descargaste aquí.", other_app: "Esta copia es de la web de Harvestino. Solo se puede leer allí.",
+      newer: "Esta copia es de una versión más nueva. Actualiza antes Harvestino.", damaged: "Este archivo está dañado. No se ha cambiado nada.", too_large: "Este archivo es demasiado grande.",
+      photos_failed: "No se han podido guardar las fotos. ¿Queda espacio? No se ha cambiado nada.", expired: "Ha tardado demasiado. Vuelve a elegir el archivo.", failed: "No ha funcionado. Tu huerto no ha cambiado.",
+      download: "No se ha podido descargar. Inténtalo de nuevo.",
+    },
+  },
+  gl: {
+    title: "Copia de seguridade", intro: "Garda toda a túa horta nun ficheiro: plantas, bancais, diario de cultivo, notas, sementes, microbrotes, plan anual e fotos.",
+    note: "As túas preferencias non se inclúen. Harvestino tamén forma parte das copias de seguridade de Home Assistant.",
+    download: "Descargar a miña horta", preparing: "Preparando…", choose: "Ler unha copia…", reading: "Revisando o ficheiro…",
+    found: "Isto é o que hai no ficheiro", made: (d) => `Creada o ${d}`, replace: "Substituirá a túa horta actual. Despois poderás volver atrás.",
+    missing: (n) => (n === 1 ? "Falta unha foto neste ficheiro." : `Faltan ${n} fotos neste ficheiro.`),
+    yes: "Si, recuperar esta horta", no: "Déixao", busy: "Recuperando…", done: "A túa horta está de volta.",
+    previous: (d, what) => `Gardouse a túa horta anterior ao ${d}: ${what}.`, back: "Volver a esa horta", sure: "Seguro? Gardarase no seu lugar a túa horta actual.", back_yes: "Si, intercambialas",
+    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancais"], diary: ["anotación do diario", "anotacións do diario"], tasks: ["tarefa propia", "tarefas propias"], notes: ["nota", "notas"], seeds: ["sobre de sementes", "sobres de sementes"], trays: ["bandexa", "bandexas"], plans: ["plan anual", "plans anuais"], photos: ["foto", "fotos"] },
+    empty: "unha horta baleira",
+    errors: {
+      not_a_backup: "Isto non é unha copia de Harvestino. Escolle o ficheiro zip que descargaches aquí.", other_app: "Esta copia é da web de Harvestino. Só se pode ler alí.",
+      newer: "Esta copia é dunha versión máis nova. Actualiza antes Harvestino.", damaged: "Este ficheiro está danado. Non se cambiou nada.", too_large: "Este ficheiro é demasiado grande.",
+      photos_failed: "Non se puideron gardar as fotos. Queda espazo? Non se cambiou nada.", expired: "Tardou demasiado. Volve escoller o ficheiro.", failed: "Non funcionou. A túa horta non cambiou.",
+      download: "Non se puido descargar. Téntao de novo.",
+    },
+  },
 };
 
 const URL_PATH = "/api/moestuin/backup";
@@ -119,12 +200,12 @@ class MoestuinBackup extends HTMLElement {
   _date(iso) {
     const day = new Date(iso);
     const locale = this._context.language === "en" ? "en-GB" : this._context.language;
-    return isNaN(day) ? "" : day.toLocaleString(locale, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    return isNaN(day) ? "" : inWords(day.toLocaleString(localeFor(locale), { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }), locale);
   }
 
   _what(counts) {
     const names = this._t.counts;
-    return ORDER.filter((key) => counts[key]).map((key) => `${counts[key]} ${names[key][counts[key] === 1 ? 0 : 1]}`);
+    return ORDER.filter((key) => counts[key]).map((key) => `${counts[key]} ${plural(counts[key], names[key][0], names[key][2] || names[key][1], names[key][1])}`);
   }
 
   // ---------- actions ----------

@@ -3,6 +3,8 @@
  * Used by moestuin-card.js in the planting diary. The numbers come from harvests.py.
  */
 
+import { localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     title: "Opbrengst vergelijken", crop: "Gewas", by: { variety: "Ras", bed: "Bed", year: "Jaar" }, compare: "Vergelijk per",
@@ -39,6 +41,42 @@ const TEXTS = {
     single: { variety: "Du hast bisher nur eine Sorte dieser Kultur geerntet.", bed: "Du hast diese Kultur bisher nur in einem Beet geerntet.", year: "Du hast diese Kultur bisher nur in einem Jahr geerntet." },
     counts: "Anzahl Pflanzen", counts_hint: "Trag ein, wie viele Pflanzen es waren. Dann lässt sich ein kleines Beet fair mit einem großen vergleichen.",
     units: { pieces: "Stück", bunches: "Bund" }, failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+  },
+  it: {
+    title: "Confronta i raccolti", crop: "Coltura", by: { variety: "Varietà", bed: "Aiuola", year: "Anno" }, compare: "Confronta per", none: { variety: "Varietà non indicata", bed: "Senza aiuola" }, per_plant: (a) => `${a} per pianta`,
+    from: (a, n) => `${a} da ${n} ${n === 1 ? "pianta" : "piante"}`, uncounted: (a) => `${a}, numero di piante non indicato`, partly: (a) => `${a} in tutto, il numero di piante non è indicato ovunque`,
+    single: { variety: "Finora hai raccolto una sola varietà di questa coltura.", bed: "Finora hai raccolto questa coltura da una sola aiuola.", year: "Finora hai raccolto questa coltura in un solo anno." },
+    counts: "Numero di piante", counts_hint: "Indica quante piante c'erano. Così il confronto tra un'aiuola piccola e una grande è alla pari.", units: { pieces: "pezzi", bunches: "mazzi" }, failed: "Non ha funzionato. Riprova.",
+  },
+  pl: {
+    title: "Porównaj zbiory", crop: "Roślina", by: { variety: "Odmiana", bed: "Grządka", year: "Rok" }, compare: "Porównaj według", none: { variety: "Nie podano odmiany", bed: "Bez grządki" }, per_plant: (a) => `${a} z rośliny`,
+    from: (a, n) => `${a} z ${n} ${n === 1 ? "rośliny" : "roślin"}`, uncounted: (a) => `${a}, nie podano liczby roślin`, partly: (a) => `razem ${a}, liczbę roślin podano nie wszędzie`,
+    single: { variety: "Na razie zebrano tylko jedną odmianę tej rośliny.", bed: "Na razie zebrano tę roślinę tylko z jednej grządki.", year: "Na razie zebrano tę roślinę tylko w jednym roku." },
+    counts: "Liczba roślin", counts_hint: "Podaj, ile było roślin. Wtedy można uczciwie porównać małą grządkę z dużą.", units: { pieces: "szt.", bunches: "pęczki" }, failed: "Nie udało się. Spróbuj ponownie.",
+  },
+  pt: {
+    title: "Comparar colheitas", crop: "Cultura", by: { variety: "Variedade", bed: "Canteiro", year: "Ano" }, compare: "Comparar por", none: { variety: "Variedade não indicada", bed: "Sem canteiro" }, per_plant: (a) => `${a} por planta`,
+    from: (a, n) => `${a} de ${n} ${n === 1 ? "planta" : "plantas"}`, uncounted: (a) => `${a}, número de plantas não indicado`, partly: (a) => `${a} no total, o número de plantas não está indicado em todo o lado`,
+    single: { variety: "Até agora só colheu uma variedade desta cultura.", bed: "Até agora só colheu esta cultura num canteiro.", year: "Até agora só colheu esta cultura num ano." },
+    counts: "Número de plantas", counts_hint: "Indique quantas plantas havia. Assim compara de forma justa um canteiro pequeno com um grande.", units: { pieces: "unidades", bunches: "molhos" }, failed: "Não resultou. Tente de novo.",
+  },
+  es: {
+    title: "Comparar cosechas", crop: "Cultivo", by: { variety: "Variedad", bed: "Bancal", year: "Año" }, compare: "Comparar por",
+    none: { variety: "Variedad sin indicar", bed: "Sin bancal" }, per_plant: (a) => `${a} por planta`,
+    from: (a, n) => `${a} de ${n} ${n === 1 ? "planta" : "plantas"}`, uncounted: (a) => `${a}, sin indicar el número de plantas`,
+    partly: (a) => `${a} en total; el número de plantas no está indicado en todas`,
+    single: { variety: "De momento solo has cosechado una variedad de este cultivo.", bed: "De momento solo has cosechado este cultivo en un bancal.", year: "De momento solo has cosechado este cultivo un año." },
+    counts: "Número de plantas", counts_hint: "Indica cuántas plantas había. Así podrás comparar con justicia un bancal pequeño y uno grande.",
+    units: { pieces: "piezas", bunches: "manojos" }, failed: "No ha funcionado. Inténtalo de nuevo.",
+  },
+  gl: {
+    title: "Comparar colleitas", crop: "Cultivo", by: { variety: "Variedade", bed: "Bancal", year: "Ano" }, compare: "Comparar por",
+    none: { variety: "Variedade sen indicar", bed: "Sen bancal" }, per_plant: (a) => `${a} por planta`,
+    from: (a, n) => `${a} de ${n} ${n === 1 ? "planta" : "plantas"}`, uncounted: (a) => `${a}, sen indicar o número de plantas`,
+    partly: (a) => `${a} en total; o número de plantas non está indicado en todas`,
+    single: { variety: "Polo de agora só colleitaches unha variedade deste cultivo.", bed: "Polo de agora só colleitaches este cultivo nun bancal.", year: "Polo de agora só colleitaches este cultivo un ano." },
+    counts: "Número de plantas", counts_hint: "Indica cantas plantas había. Así poderás comparar con xustiza un bancal pequeno e un grande.",
+    units: { pieces: "pezas", bunches: "mollos" }, failed: "Non funcionou. Téntao de novo.",
   },
 };
 const GROUPS = ["variety", "bed", "year"];
@@ -92,7 +130,7 @@ class MoestuinHarvests extends HTMLElement {
   }
 
   _amount(value, unit) {
-    const number = (n, digits) => n.toLocaleString(this._context.locale, { maximumFractionDigits: digits });
+    const number = (n, digits) => n.toLocaleString(localeFor(this._context.locale), { maximumFractionDigits: digits });
     if (unit !== "kg") return `${number(value, 1)} ${this._t.units[unit] || unit}`;
     return value < 1 ? `${number(value * 1000, 0)} g` : `${number(value, 2)} kg`;
   }

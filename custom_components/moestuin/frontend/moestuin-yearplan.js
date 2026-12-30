@@ -4,6 +4,11 @@
  * mode "plan" shows the whole plan, mode "suggest" only the crop suggestions.
  */
 
+import { localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const T = {
   nl: {
     title: "Wat wil je eten?",
@@ -137,6 +142,111 @@ const T = {
     months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
     letters: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
   },
+  it: {
+    title: "Che cosa vuoi mangiare?", intro: "Scegli le colture e per quante persone. Harvestino calcola quante piante servono, quando cominciare e in quale aiuola stanno.", persons: "Persone", year: "Anno", pick: "Cerca una coltura, per es. Porro", popular: "Le più scelte", chosen: (n) => `La tua scelta (${n})`,
+    amount: { little: "poco", normal: "normale", lots: "molto" }, amount_hint: "Tocca poco, normale o molto per cambiare la quantità.", make: "Crea il mio piano annuale", remake: "Rifai il piano", making: "Sto calcolando…", cancel: "Annulla", edit: "Modifica", from_garden: "Copia dal mio orto", unknown: (n) => `${n} non è nell'elenco.`, failed: "Non è stato possibile creare il piano.",
+    heading: (y) => `Piano annuale ${y}`, summary: (p, c) => `${p} ${p === 1 ? "persona" : "persone"} · ${c} ${c === 1 ? "coltura" : "colture"}`,
+    no_beds: (m) => `Non hai ancora disegnato aiuole. Questo piano richiede circa ${m} m². Disegnale nel pianificatore e rifai il piano, così ogni coltura avrà il suo posto.`, scaled: (pct, need, have) => `Non ci sta tutto: nel momento più pieno servono circa ${need} m² e le tue aiuole insieme sono ${have} m². Il piano ha circa il ${pct}% delle quantità.`,
+    unplaced: (n) => `Nessun posto trovato per: ${n}. Scegli meno colture o aggiungi un'aiuola.`, present: (n) => `Già nel tuo orto, quindi non previsti di nuovo: ${n}.`, too_late: (n) => `Quest'anno è troppo tardi per iniziare: ${n}.`,
+    tasks: "Che cosa fare e quando", beds: "Che cosa cresce e dove", shopping: "Lista della spesa", action: { sow_indoors: "semina al chiuso", sow_outdoors: "semina all'aperto", plant_out: "trapianta fuori", set_out: "pianta" }, plants: (n) => `${n} ${n === 1 ? "pianta" : "piante"}`, row: (m) => `${m} m di fila`, seedlings: "compra le piantine", done: "Fatto", is_done: "Fatto", harvest: "Raccolto", no_bed: "Ancora senza aiuola", move: "Altra aiuola",
+    friends: (n) => `buoni vicini: ${n}`, enemies: (n) => `cattivo vicino in questa aiuola: ${n}`, rotation: (n) => `qui c'era già la stessa famiglia: ${n}`, stays: "resta", first_harvest: (n) => (n === 1 ? "primo raccolto l'anno prossimo" : `primo raccolto tra ${n} anni`),
+    legend: { raise: "in crescita al chiuso", grow: "nell'aiuola", pick: "raccolto" }, show_all: "Mostra tutto l'anno", show_less: "Mostra meno", empty_bed: "Questa aiuola resta libera. C'è posto per un'altra coltura o per il sovescio.", in_stock: "semi in casa", buy: "Compra", all_there: "Hai già tutto in casa o in terra.", kind: { seed: "semi", bulb: "bulbilli", tuber: "tuberi", plant: "piantine" }, for_n: (n) => `per ${n} ${n === 1 ? "pianta" : "piante"}`,
+    suggest: "Sta bene nel tuo orto", suggest_hint: "Suggerimenti in base a quello che coltivi o hai nel piano.", why: { friends: (r) => `buon vicino di: ${r.names.join(", ")}`, repeat: () => "volevi rifarlo", rotation: () => "una famiglia nuova, utile per la rotazione", soil: (r) => `va bene su ${{ sand: "sabbia", loam: "medio impasto", clay: "argilla", peat: "torba" }[r.soil]}`, soon: (r, t) => `${t.action[r.action]}: ${t.months[r.month - 1]}` },
+    add_plan: "Metti nel piano", add_garden: "Aggiungi", added: "Aggiunto", pending: (n) => `${n}: aggiunto alla tua scelta. Rifai il piano per dargli un posto.`,
+    months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"], letters: ["G", "F", "M", "A", "M", "G", "L", "A", "S", "O", "N", "D"],
+  },
+  pl: {
+    title: "Co chcesz jeść?", intro: "Wybierz rośliny i liczbę osób. Harvestino obliczy, ile roślin potrzebujesz, kiedy zacząć i na której grządce się zmieszczą.", persons: "Osoby", year: "Rok", pick: "Znajdź roślinę, np. Por", popular: "Często wybierane", chosen: (n) => `Twój wybór (${n})`,
+    amount: { little: "mało", normal: "normalnie", lots: "dużo" }, amount_hint: "Dotknij mało, normalnie lub dużo, aby zmienić ilość.", make: "Utwórz mój plan roczny", remake: "Utwórz plan ponownie", making: "Liczę…", cancel: "Anuluj", edit: "Zmień", from_garden: "Skopiuj z mojego ogrodu", unknown: (n) => `${n}: nie ma na liście.`, failed: "Nie udało się utworzyć planu.",
+    heading: (y) => `Plan roczny ${y}`, summary: (p, c) => `${p} ${plural(p, "osoba", "osoby", "osób")} · ${c} ${plural(c, "roślina", "rośliny", "roślin")}`,
+    no_beds: (m) => `Nie narysowano jeszcze grządek. Ten plan wymaga około ${m} m². Narysuj grządki w planerze ogrodu i utwórz plan ponownie, aby każda roślina miała miejsce.`, scaled: (pct, need, have) => `Nie wszystko się zmieści: w najpełniejszym momencie potrzeba około ${need} m², a Twoje grządki mają razem ${have} m². Plan obejmuje około ${pct}% ilości.`,
+    unplaced: (n) => `Nie znaleziono miejsca dla: ${n}. Wybierz mniej roślin lub dodaj grządkę.`, present: (n) => `Już w Twoim ogrodzie, więc nie planujemy ponownie: ${n}.`, too_late: (n) => `W tym roku za późno, żeby zacząć: ${n}.`,
+    tasks: "Co i kiedy zrobić", beds: "Co gdzie rośnie", shopping: "Lista zakupów", action: { sow_indoors: "siew w domu", sow_outdoors: "siew do gruntu", plant_out: "wysadzanie", set_out: "sadzenie" }, plants: (n) => `${n} ${plural(n, "roślina", "rośliny", "roślin")}`, row: (m) => `${m} m rzędu`, seedlings: "kup sadzonki", done: "Zrobione", is_done: "Zrobione", harvest: "Zbiory", no_bed: "Jeszcze bez grządki", move: "Inna grządka",
+    friends: (n) => `dobrzy sąsiedzi: ${n}`, enemies: (n) => `zły sąsiad na tej grządce: ${n}`, rotation: (n) => `rosła tu już ta sama rodzina: ${n}`, stays: "zostaje", first_harvest: (n) => (n === 1 ? "pierwsze zbiory za rok" : `pierwsze zbiory za ${n} ${plural(n, "rok", "lata", "lat")}`),
+    legend: { raise: "rozsada", grow: "na grządce", pick: "zbiory" }, show_all: "Pokaż cały rok", show_less: "Pokaż mniej", empty_bed: "Ta grządka pozostaje wolna. Jest miejsce na inną roślinę lub nawóz zielony.", in_stock: "nasiona w zapasie", buy: "Kup", all_there: "Masz już wszystko w zapasie lub w ziemi.", kind: { seed: "nasiona", bulb: "dymka", tuber: "bulwy", plant: "sadzonki" }, for_n: (n) => `na ${n} ${plural(n, "roślinę", "rośliny", "roślin")}`,
+    suggest: "Pasuje do Twojego ogrodu", suggest_hint: "Propozycje na podstawie tego, co uprawiasz lub masz w planie.", why: { friends: (r) => `dobry sąsiad dla: ${r.names.join(", ")}`, repeat: () => "miało być znowu", rotation: () => "nowa rodzina, dobra dla płodozmianu", soil: (r) => `dobra gleba: ${{ sand: "piasek", loam: "glina uprawna", clay: "ił", peat: "torf" }[r.soil]}`, soon: (r, t) => `${t.action[r.action]}: ${t.months[r.month - 1]}` },
+    add_plan: "Zaplanuj", add_garden: "Dodaj", added: "Dodano", pending: (n) => `${n}: dodano do wyboru. Utwórz plan ponownie, aby znaleźć miejsce.`,
+    months: ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"], letters: ["S", "L", "M", "K", "M", "C", "L", "S", "W", "P", "L", "G"],
+  },
+  pt: {
+    title: "O que quer comer?", intro: "Escolha as culturas e para quantas pessoas. O Harvestino calcula de quantas plantas precisa, quando começar e em que canteiro cabem.", persons: "Pessoas", year: "Ano", pick: "Procurar uma cultura, por ex. Alho-francês", popular: "Mais escolhidas", chosen: (n) => `A sua escolha (${n})`,
+    amount: { little: "pouco", normal: "normal", lots: "muito" }, amount_hint: "Toque em pouco, normal ou muito para mudar a quantidade.", make: "Fazer o meu plano anual", remake: "Fazer o plano de novo", making: "A calcular…", cancel: "Cancelar", edit: "Alterar", from_garden: "Copiar da minha horta", unknown: (n) => `${n} não está na lista.`, failed: "Não foi possível fazer o plano.",
+    heading: (y) => `Plano anual ${y}`, summary: (p, c) => `${p} ${p === 1 ? "pessoa" : "pessoas"} · ${c} ${c === 1 ? "cultura" : "culturas"}`,
+    no_beds: (m) => `Ainda não desenhou canteiros. Este plano precisa de cerca de ${m} m². Desenhe os canteiros no planeador e faça o plano de novo, para cada cultura ter o seu lugar.`, scaled: (pct, need, have) => `Não cabe tudo: no momento mais cheio são precisos cerca de ${need} m² e os seus canteiros somam ${have} m². O plano tem cerca de ${pct}% das quantidades.`,
+    unplaced: (n) => `Sem lugar para: ${n}. Escolha menos culturas ou acrescente um canteiro.`, present: (n) => `Já na sua horta, por isso não planeado de novo: ${n}.`, too_late: (n) => `Este ano já é tarde para começar: ${n}.`,
+    tasks: "O que fazer e quando", beds: "O que cresce onde", shopping: "Lista de compras", action: { sow_indoors: "semear dentro de casa", sow_outdoors: "semear lá fora", plant_out: "plantar lá fora", set_out: "plantar" }, plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, row: (m) => `${m} m de fila`, seedlings: "comprar plantas novas", done: "Feito", is_done: "Feito", harvest: "Colheita", no_bed: "Ainda sem canteiro", move: "Outro canteiro",
+    friends: (n) => `bons vizinhos: ${n}`, enemies: (n) => `mau vizinho neste canteiro: ${n}`, rotation: (n) => `a mesma família já cresceu aqui: ${n}`, stays: "fica", first_harvest: (n) => (n === 1 ? "primeira colheita no próximo ano" : `primeira colheita daqui a ${n} anos`),
+    legend: { raise: "a germinar em casa", grow: "no canteiro", pick: "colheita" }, show_all: "Mostrar o ano todo", show_less: "Mostrar menos", empty_bed: "Este canteiro fica livre. Há lugar para outra cultura ou adubo verde.", in_stock: "sementes em casa", buy: "Comprar", all_there: "Já tem tudo em casa ou na terra.", kind: { seed: "sementes", bulb: "bolbilhos", tuber: "tubérculos", plant: "plantas novas" }, for_n: (n) => `para ${n} ${n === 1 ? "planta" : "plantas"}`,
+    suggest: "Fica bem na sua horta", suggest_hint: "Sugestões com base no que cultiva ou tem no plano.", why: { friends: (r) => `bom vizinho de: ${r.names.join(", ")}`, repeat: () => "queria repetir", rotation: () => "uma família nova, boa para a rotação", soil: (r) => `dá-se bem em ${{ sand: "areia", loam: "terra franca", clay: "argila", peat: "turfa" }[r.soil]}`, soon: (r, t) => `${t.action[r.action]}: ${t.months[r.month - 1]}` },
+    add_plan: "Planear", add_garden: "Adicionar", added: "Adicionado", pending: (n) => `${n}: acrescentado à sua escolha. Faça o plano de novo para lhe dar um lugar.`,
+    months: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], letters: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+  },
+  es: {
+    title: "¿Qué quieres comer?",
+    intro: "Elige tus cultivos y para cuántas personas. Harvestino calcula cuántas plantas necesitas, cuándo empezar y en qué bancal caben.",
+    persons: "Personas", year: "Año", pick: "Busca un cultivo, p. ej. Puerro", popular: "Los más elegidos", chosen: (n) => `Tu selección (${n})`,
+    amount: { little: "poco", normal: "normal", lots: "mucho" }, amount_hint: "Toca poco, normal o mucho para cambiar la cantidad.",
+    make: "Hacer mi plan anual", remake: "Rehacer el plan", making: "Calculando…", cancel: "Cancelar", edit: "Cambiar",
+    from_garden: "Copiar de mi huerto",
+    unknown: (n) => `${n} no está en la lista de cultivos.`, failed: "No se ha podido hacer el plan.",
+    heading: (y) => `Plan anual ${y}`, summary: (p, c) => `${p} ${p === 1 ? "persona" : "personas"} · ${c} ${c === 1 ? "cultivo" : "cultivos"}`,
+    no_beds: (m) => `Aún no has dibujado bancales. Este plan necesita unos ${m} m². Dibuja tus bancales en el plano y rehaz el plan para dar sitio a cada cultivo.`,
+    scaled: (pct, need, have) => `No cabe todo: en el momento de más ocupación hacen falta unos ${need} m² y tus bancales suman ${have} m². El plan lleva alrededor del ${pct} % de las cantidades.`,
+    unplaced: (n) => `Sin sitio para ${n}. Elige menos cultivos o añade un bancal.`,
+    present: (n) => `Ya en tu huerto, así que no se planea otra vez: ${n}.`,
+    too_late: (n) => `Demasiado tarde para empezar este año: ${n}.`,
+    tasks: "Qué hacer y cuándo", beds: "Qué crece y dónde", shopping: "Lista de la compra",
+    action: { sow_indoors: "sembrar en semillero", sow_outdoors: "sembrar fuera", plant_out: "trasplantar", set_out: "plantar" },
+    plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, row: (m) => `línea de ${m} m`,
+    seedlings: "comprar plantones", done: "Hecho", is_done: "Hecho", harvest: "Cosecha", no_bed: "Aún sin bancal",
+    move: "Otro bancal", friends: (n) => `buenas vecinas: ${n}`, enemies: (n) => `mala vecina en este bancal: ${n}`,
+    rotation: (n) => `aquí hubo antes la misma familia: ${n}`, stays: "se queda",
+    first_harvest: (n) => (n === 1 ? "primera cosecha el año que viene" : `primera cosecha dentro de ${n} años`),
+    legend: { raise: "semillero", grow: "en el bancal", pick: "cosecha" },
+    show_all: "Ver todo el año", show_less: "Ver menos", empty_bed: "Este bancal queda libre. Hay sitio para otro cultivo o abono verde.",
+    in_stock: "ya tienes semilla", buy: "Comprar", all_there: "Ya lo tienes todo guardado o en la tierra.",
+    kind: { seed: "semillas", bulb: "bulbos", tuber: "tubérculos", plant: "plantones" },
+    for_n: (n) => `para ${n} ${n === 1 ? "planta" : "plantas"}`,
+    suggest: "Va bien con tu huerto", suggest_hint: "Sugerencias según lo que cultivas o tienes en tu plan.",
+    why: { friends: (r) => `buena vecina de ${r.names.join(", ")}`, repeat: () => "querías repetirlo", rotation: () => "una familia nueva, buena para la rotación", soil: (r) => `se da bien en suelo ${{ sand: "arenoso", loam: "franco", clay: "arcilloso", peat: "turboso" }[r.soil]}`, soon: (r, t) => `${t.action[r.action]} en ${t.months[r.month - 1]}` },
+    add_plan: "Planear", add_garden: "Añadir", added: "Añadido",
+    pending: (n) => (n === 1 ? "1 añadido a tu selección. Rehaz el plan para darle sitio." : `${n} añadidos a tu selección. Rehaz el plan para darles sitio.`),
+    months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    letters: ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+  },
+  gl: {
+    title: "Que queres comer?",
+    intro: "Escolle os teus cultivos e para cantas persoas. Harvestino calcula cantas plantas precisas, cando empezar e en que bancal caben.",
+    persons: "Persoas", year: "Ano", pick: "Busca un cultivo, p. ex. Allo porro", popular: "Os máis escollidos", chosen: (n) => `A túa selección (${n})`,
+    amount: { little: "pouco", normal: "normal", lots: "moito" }, amount_hint: "Toca pouco, normal ou moito para cambiar a cantidade.",
+    make: "Facer o meu plan anual", remake: "Refacer o plan", making: "Calculando…", cancel: "Cancelar", edit: "Cambiar",
+    from_garden: "Copiar da miña horta",
+    unknown: (n) => `${n} non está na lista de cultivos.`, failed: "Non se puido facer o plan.",
+    heading: (y) => `Plan anual ${y}`, summary: (p, c) => `${p} ${p === 1 ? "persoa" : "persoas"} · ${c} ${c === 1 ? "cultivo" : "cultivos"}`,
+    no_beds: (m) => `Aínda non debuxaches bancais. Este plan precisa uns ${m} m². Debuxa os teus bancais no plano e refai o plan para dar sitio a cada cultivo.`,
+    scaled: (pct, need, have) => `Non cabe todo: no momento de máis ocupación fan falta uns ${need} m² e os teus bancais suman ${have} m². O plan leva arredor do ${pct} % das cantidades.`,
+    unplaced: (n) => `Sen sitio para ${n}. Escolle menos cultivos ou engade un bancal.`,
+    present: (n) => `Xa na túa horta, así que non se planea outra vez: ${n}.`,
+    too_late: (n) => `Demasiado tarde para empezar este ano: ${n}.`,
+    tasks: "Que facer e cando", beds: "Que medra e onde", shopping: "Lista da compra",
+    action: { sow_indoors: "sementar en sementeiro", sow_outdoors: "sementar fóra", plant_out: "transplantar", set_out: "plantar" },
+    plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, row: (m) => `liña de ${m} m`,
+    seedlings: "mercar plantóns", done: "Feito", is_done: "Feito", harvest: "Colleita", no_bed: "Aínda sen bancal",
+    move: "Outro bancal", friends: (n) => `boas veciñas: ${n}`, enemies: (n) => `mala veciña neste bancal: ${n}`,
+    rotation: (n) => `aquí houbo antes a mesma familia: ${n}`, stays: "queda",
+    first_harvest: (n) => (n === 1 ? "primeira colleita o ano que vén" : `primeira colleita dentro de ${n} anos`),
+    legend: { raise: "sementeiro", grow: "no bancal", pick: "colleita" },
+    show_all: "Ver todo o ano", show_less: "Ver menos", empty_bed: "Este bancal queda libre. Hai sitio para outro cultivo ou abono verde.",
+    in_stock: "xa tes semente", buy: "Mercar", all_there: "Xa o tes todo gardado ou na terra.",
+    kind: { seed: "sementes", bulb: "bulbos", tuber: "tubérculos", plant: "plantóns" },
+    for_n: (n) => `para ${n} ${n === 1 ? "planta" : "plantas"}`,
+    suggest: "Vai ben coa túa horta", suggest_hint: "Suxestións segundo o que cultivas ou tes no teu plan.",
+    why: { friends: (r) => `boa veciña de ${r.names.join(", ")}`, repeat: () => "querías repetilo", rotation: () => "unha familia nova, boa para a rotación", soil: (r) => `dáse ben en solo ${{ sand: "areoso", loam: "franco", clay: "arxiloso", peat: "turboso" }[r.soil]}`, soon: (r, t) => `${t.action[r.action]} en ${t.months[r.month - 1]}` },
+    add_plan: "Planear", add_garden: "Engadir", added: "Engadido",
+    pending: (n) => (n === 1 ? "1 engadido á túa selección. Refai o plan para darlle sitio." : `${n} engadidos á túa selección. Refai o plan para darlles sitio.`),
+    months: ["xaneiro", "febreiro", "marzo", "abril", "maio", "xuño", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"],
+    letters: ["X", "F", "M", "A", "M", "X", "X", "A", "S", "O", "N", "D"],
+  },
 };
 
 const POPULAR = [
@@ -181,7 +291,7 @@ class MoestuinYearPlan extends HTMLElement {
   }
 
   _num(value) {
-    return Number(value).toLocaleString(this._d.lang, { maximumFractionDigits: 1 });
+    return Number(value).toLocaleString(localeFor(this._d.lang), { maximumFractionDigits: 1 });
   }
 
   _crop(id) {

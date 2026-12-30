@@ -5,6 +5,8 @@
  * The figures are worked out in history.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
 const TEXTS = {
   nl: {
     intro: "Hoe warm en hoe nat het was op de plek van je moestuin.",
@@ -89,6 +91,84 @@ const TEXTS = {
     all_years: (m) => `${m} in allen Jahren`, rain_short: "Regen",
     place: "Standort", change: "Standort ändern",
     source: "Berechnet für deine Gegend aus Messungen und Wettermodellen. Ein Regenmesser in deinem Garten kann etwas anderes anzeigen.", credit: "Wetterdaten von",
+  },
+  it: {
+    intro: "Quanto caldo ha fatto e quanto ha piovuto dov'è il tuo orto.", loading: "Prendo il meteo degli anni passati. La prima volta ci vuole un momento…", failed: "Non è stato possibile caricare lo storico del meteo. Controlla la connessione a internet.", retry: "Riprova",
+    stale: "Non è stato possibile caricare gli ultimi giorni. Vedi i dati caricati in precedenza.",
+    recent: "30 giorni", month: "Per mese", year: "Per anno", years: "Tutti gli anni", previous: "Precedente", next: "Successivo", whole_year: (y) => `Tutto il ${y}`,
+    temperature: "Temperatura", temperature_help: "dalla media di notte alla media di giorno", temperature_day: "dalla più bassa alla più alta", rain: "Pioggia", average: (n) => `media di ${n} anni`, usually_number: (n) => `in media ${n}`,
+    day: "di giorno", night: "di notte", high: "Media di giorno", low: "Media di notte", dry: "Giorni asciutti", more: (v) => `${v} più della media`, less: (v) => `${v} meno della media`, same: "circa nella media",
+    warmer: (v) => `${v} più caldo della media`, colder: (v) => `${v} più freddo della media`, warmest: "Giorno più caldo", coldest: "Notte più fredda", wettest: "Giorno più piovoso", frost: "Notti di gelo",
+    last_frost: "Ultimo gelo di primavera", first_frost: "Primo gelo d'autunno", usual: (d) => `di solito verso il ${d}`,
+    tap_day: "Tocca un giorno per vedere i dati.", tap_month: "Tocca un mese per vedere i giorni.", tap_year: "Tocca un anno per vedere i mesi.", so_far: "finora", table: "Mostra come tabella", period: "Periodo",
+    unknown: "Non ci sono dati per questo periodo.", by_day: "Giorno per giorno", day_name: "Giorno", year_name: "Anno", freezing: "gelo", choose_month: "Scegli un mese", choose_year: "Scegli un anno", all_years: (m) => `${m} in tutti gli anni`,
+    rain_short: "Pioggia", place: "Posizione", change: "Cambia posizione", source: "Calcolato per la tua zona da misure e modelli meteo. Un pluviometro nel tuo orto può segnare altro.", credit: "Dati meteo di",
+  },
+  pl: {
+    intro: "Jak ciepło i jak mokro było tam, gdzie jest Twój ogród.", loading: "Pobieram pogodę z ostatnich lat. Za pierwszym razem chwilę to trwa…", failed: "Nie udało się pobrać historii pogody. Sprawdź połączenie z internetem.", retry: "Spróbuj ponownie",
+    stale: "Nie udało się pobrać ostatnich dni. Widzisz dane pobrane wcześniej.",
+    recent: "30 dni", month: "Według miesięcy", year: "Według lat", years: "Wszystkie lata", previous: "Poprzedni", next: "Następny", whole_year: (y) => `Cały rok ${y}`,
+    temperature: "Temperatura", temperature_help: "od średniej nocą do średniej w dzień", temperature_day: "od najniższej do najwyższej", rain: "Opady", average: (n) => `średnia z ${n} lat`, usually_number: (n) => `średnio ${n}`,
+    day: "w dzień", night: "nocą", high: "Średnio w dzień", low: "Średnio nocą", dry: "Dni bez deszczu", more: (v) => `${v} więcej niż średnio`, less: (v) => `${v} mniej niż średnio`, same: "mniej więcej średnio",
+    warmer: (v) => `${v} cieplej niż średnio`, colder: (v) => `${v} chłodniej niż średnio`, warmest: "Najcieplejszy dzień", coldest: "Najzimniejsza noc", wettest: "Najbardziej mokry dzień", frost: "Noce z mrozem",
+    last_frost: "Ostatni wiosenny mróz", first_frost: "Pierwszy jesienny mróz", usual: (d) => `zwykle około ${d}`,
+    tap_day: "Dotknij dnia, aby zobaczyć liczby.", tap_month: "Dotknij miesiąca, aby zobaczyć jego dni.", tap_year: "Dotknij roku, aby zobaczyć jego miesiące.", so_far: "do tej pory", table: "Pokaż jako tabelę", period: "Okres",
+    unknown: "Brak danych za ten okres.", by_day: "Dzień po dniu", day_name: "Dzień", year_name: "Rok", freezing: "mróz", choose_month: "Wybierz miesiąc", choose_year: "Wybierz rok", all_years: (m) => `${m} we wszystkich latach`,
+    rain_short: "Deszcz", place: "Położenie", change: "Zmień położenie", source: "Obliczone dla Twojej okolicy z pomiarów i modeli pogody. Deszczomierz w ogrodzie może pokazać co innego.", credit: "Dane pogodowe:",
+  },
+  pt: {
+    intro: "Quanto calor fez e quanto choveu no sítio da sua horta.", loading: "A buscar o tempo dos últimos anos. Da primeira vez demora um pouco…", failed: "Não foi possível carregar o histórico do tempo. Verifique a ligação à internet.", retry: "Tentar de novo",
+    stale: "Não foi possível carregar os últimos dias. Está a ver o que foi carregado antes.",
+    recent: "30 dias", month: "Por mês", year: "Por ano", years: "Todos os anos", previous: "Anterior", next: "Seguinte", whole_year: (y) => `O ano de ${y}`,
+    temperature: "Temperatura", temperature_help: "da média à noite à média de dia", temperature_day: "da mais baixa à mais alta", rain: "Chuva", average: (n) => `média de ${n} anos`, usually_number: (n) => `em média ${n}`,
+    day: "de dia", night: "à noite", high: "Média de dia", low: "Média à noite", dry: "Dias secos", more: (v) => `${v} mais do que a média`, less: (v) => `${v} menos do que a média`, same: "perto da média",
+    warmer: (v) => `${v} mais quente do que a média`, colder: (v) => `${v} mais frio do que a média`, warmest: "Dia mais quente", coldest: "Noite mais fria", wettest: "Dia mais chuvoso", frost: "Noites de geada",
+    last_frost: "Última geada da primavera", first_frost: "Primeira geada do outono", usual: (d) => `normalmente por volta de ${d}`,
+    tap_day: "Toque num dia para ver os números.", tap_month: "Toque num mês para ver os dias.", tap_year: "Toque num ano para ver os meses.", so_far: "até agora", table: "Mostrar como tabela", period: "Período",
+    unknown: "Não há dados para este período.", by_day: "Dia a dia", day_name: "Dia", year_name: "Ano", freezing: "geada", choose_month: "Escolher um mês", choose_year: "Escolher um ano", all_years: (m) => `${m} em todos os anos`,
+    rain_short: "Chuva", place: "Localização", change: "Mudar localização", source: "Calculado para a sua zona a partir de medições e modelos do tempo. Um pluviómetro na sua horta pode marcar outra coisa.", credit: "Dados do tempo de",
+  },
+  es: {
+    intro: "Cuánto calor hizo y cuánto llovió donde está tu huerto.",
+    loading: "Descargando el tiempo de los últimos años. La primera vez tarda un poco…",
+    failed: "No se ha podido descargar el historial del tiempo. Comprueba la conexión a internet.", retry: "Reintentar",
+    stale: "No se han podido descargar los últimos días. Estás viendo lo que se descargó antes.",
+    recent: "30 días", month: "Por mes", year: "Por año", years: "Todos los años",
+    previous: "Anterior", next: "Siguiente", whole_year: (y) => `Todo ${y}`,
+    temperature: "Temperatura", temperature_help: "de la media nocturna a la media diurna", temperature_day: "de la más baja a la más alta", rain: "Lluvia",
+    average: (n) => `media de ${n} años`, usually_number: (n) => `de media ${n}`, day: "de día", night: "de noche",
+    high: "Media de día", low: "Media de noche", dry: "Días secos",
+    more: (v) => `${v} más que la media`, less: (v) => `${v} menos que la media`, same: "cerca de la media",
+    warmer: (v) => `${v} por encima de la media`, colder: (v) => `${v} por debajo de la media`,
+    warmest: "Día más cálido", coldest: "Noche más fría", wettest: "Día más lluvioso", frost: "Noches con helada",
+    last_frost: "Última helada de primavera", first_frost: "Primera helada de otoño", usual: (d) => `normalmente hacia el ${d}`,
+    tap_day: "Toca un día para ver sus datos.", tap_month: "Toca un mes para ver sus días.", tap_year: "Toca un año para ver sus meses.",
+    so_far: "hasta ahora", table: "Ver como tabla", period: "Periodo", unknown: "No hay datos de este periodo.",
+    by_day: "Día a día", day_name: "Día", year_name: "Año", freezing: "helada", choose_month: "Elige un mes", choose_year: "Elige un año",
+    all_years: (m) => `${m} de todos los años`, rain_short: "Lluvia",
+    place: "Ubicación", change: "Cambiar ubicación",
+    source: "Calculado para tu zona a partir de mediciones y modelos meteorológicos. Un pluviómetro en tu huerto puede marcar otra cosa.", credit: "Datos meteorológicos de",
+  },
+  gl: {
+    intro: "Canta calor foi e canto choveu onde está a túa horta.",
+    loading: "Descargando o tempo dos últimos anos. A primeira vez tarda un pouco…",
+    failed: "Non se puido descargar o historial do tempo. Comproba a conexión a internet.", retry: "Tentar de novo",
+    stale: "Non se puideron descargar os últimos días. Estás a ver o que se descargou antes.",
+    recent: "30 días", month: "Por mes", year: "Por ano", years: "Todos os anos",
+    previous: "Anterior", next: "Seguinte", whole_year: (y) => `Todo ${y}`,
+    temperature: "Temperatura", temperature_help: "da media nocturna á media diúrna", temperature_day: "da máis baixa á máis alta", rain: "Chuvia",
+    average: (n) => `media de ${n} anos`, usually_number: (n) => `de media ${n}`, day: "de día", night: "de noite",
+    high: "Media de día", low: "Media de noite", dry: "Días secos",
+    more: (v) => `${v} máis ca a media`, less: (v) => `${v} menos ca a media`, same: "preto da media",
+    warmer: (v) => `${v} por riba da media`, colder: (v) => `${v} por debaixo da media`,
+    warmest: "Día máis cálido", coldest: "Noite máis fría", wettest: "Día máis chuvioso", frost: "Noites con xeada",
+    last_frost: "Última xeada de primavera", first_frost: "Primeira xeada de outono", usual: (d) => `normalmente cara ao ${d}`,
+    tap_day: "Toca un día para ver os seus datos.", tap_month: "Toca un mes para ver os seus días.", tap_year: "Toca un ano para ver os seus meses.",
+    so_far: "ata agora", table: "Ver como táboa", period: "Período", unknown: "Non hai datos deste período.",
+    by_day: "Día a día", day_name: "Día", year_name: "Ano", freezing: "xeada", choose_month: "Escolle un mes", choose_year: "Escolle un ano",
+    all_years: (m) => `${m} de todos os anos`, rain_short: "Chuvia",
+    place: "Localización", change: "Cambiar localización",
+    source: "Calculado para a túa zona a partir de medicións e modelos meteorolóxicos. Un pluviómetro na túa horta pode marcar outra cousa.", credit: "Datos meteorolóxicos de",
   },
 };
 
@@ -177,7 +257,7 @@ class MoestuinHistory extends HTMLElement {
 
   _number(value, digits = 0) {
     const rounded = Number(value.toFixed(digits)) || 0; // no "-0"
-    return rounded.toLocaleString(this._locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return rounded.toLocaleString(localeFor(this._locale), { minimumFractionDigits: digits, maximumFractionDigits: digits });
   }
 
   // The figures are in °C and mm; the units of the user only matter for what is written down.
@@ -195,7 +275,7 @@ class MoestuinHistory extends HTMLElement {
   }
 
   _date(iso, options = { day: "numeric", month: "long" }) {
-    return new Date(`${iso}T12:00:00`).toLocaleDateString(this._locale, options);
+    return inWords(new Date(`${iso}T12:00:00`).toLocaleDateString(localeFor(this._locale), options), this._locale);
   }
 
   // ---------- what is shown ----------
@@ -332,7 +412,7 @@ class MoestuinHistory extends HTMLElement {
       const celsius = (f) => (f - 32) / 1.8;
       for (let f = Math.ceil((bottom * 1.8 + 32) / jump) * jump; celsius(f) <= top; f += jump) if (Math.abs(f - 32) > jump / 3) line(celsius(f), f, false);
     } else for (let v = Math.ceil(bottom / gap) * gap; v <= top; v += gap) line(v, v, v === 0);
-    const rainLines = [0, rainTop / 2, rainTop].map((v) => `<i style="bottom:${(v / rainTop) * 100}%"><span>${Number((v / mmPerUnit).toFixed(2)).toLocaleString(this._locale)}</span></i>`).join("");
+    const rainLines = [0, rainTop / 2, rainTop].map((v) => `<i style="bottom:${(v / rainTop) * 100}%"><span>${Number((v / mmPerUnit).toFixed(2)).toLocaleString(localeFor(this._locale))}</span></i>`).join("");
     const many = items.length > 12;
     const columns = items.map((item) => {
       if (item.high === null) return `<span class="column"><span class="x"><span class="full">${esc(item.label)}</span><span class="brief">${esc(item.short ?? item.label)}</span></span></span>`;

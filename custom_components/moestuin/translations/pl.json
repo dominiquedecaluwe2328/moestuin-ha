@@ -1,0 +1,1354 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Harvestino jest już skonfigurowane."
+    },
+    "step": {
+      "user": {
+        "title": "Skonfiguruj swój ogród warzywny",
+        "description": "Wybierz język, położenie ogrodu i źródło pogody. Powiadomienia i SI możesz ustawić także później.",
+        "data": {
+          "language": "Język",
+          "location": "Położenie ogrodu",
+          "climate": "Klimat",
+          "temperature_unit": "Temperatura w",
+          "rain_unit": "Opady w",
+          "weather_entity": "Źródło pogody",
+          "ai_task_entity": "SI do danych o roślinach",
+          "notify_service": "Wysyłaj powiadomienia do",
+          "notify_email": "Wysyłaj też e-mailem przez",
+          "notify_weekly": "Przegląd weekendu w sobotę rano",
+          "notify_frost": "Powiadamiaj o nocnych przymrozkach",
+          "notify_water": "Powiadamiaj o suszy",
+          "notify_monthly": "Przegląd miesiąca pierwszego dnia (bez przeglądu weekendu)",
+          "notify_fertilize": "Powiadamiaj, gdy pora nawozić",
+          "notify_microgreens": "Powiadamiaj, gdy mikroliście mogą trafić na światło lub są gotowe",
+          "notify_checkups": "Pytaj, jak mają się rośliny, także po niepogodzie",
+          "notify_tasks": "Powiadomienie w dniu własnych zadań",
+          "notify_time": "Godzina powiadomień",
+          "sidebar": "Pokaż Harvestino na pasku bocznym",
+          "shop_links": "Pokaż linki do sklepów z nasionami"
+        },
+        "data_description": {
+          "language": "Język nazw roślin, wskazówek i powiadomień.",
+          "location": "Domyślnie położenie domu w Home Assistant.",
+          "climate": "Decyduje, kiedy możesz siać, sadzić i zbierać. Ustawienie automatyczne uwzględnia położenie i wysokość ogrodu.",
+          "temperature_unit": "Automatycznie używa ustawienia Home Assistant.",
+          "weather_entity": "Pogoda w Twojej okolicy, na przykład z Met.no.",
+          "ai_task_entity": "Uzupełnia dane roślin, których nie ma na liście. Pozostaw puste, aby użyć domyślnej SI Home Assistant.",
+          "notify_service": "Na przykład aplikacja Home Assistant w telefonie. Pozostaw puste, aby wyłączyć powiadomienia.",
+          "notify_email": "Wszystkie powiadomienia dnia w jednym e-mailu. Najpierw skonfiguruj integrację SMTP w Home Assistant z własnym adresem. Pozostaw puste, aby wyłączyć e-maile.",
+          "sidebar": "Dodaje Harvestino do menu Home Assistant.",
+          "shop_links": "Pokazuje przy roślinach link do zakupu nasion. Twórca Harvestino może otrzymać za to niewielką prowizję, bez dodatkowych kosztów dla Ciebie.",
+          "notify_weekly": "Jedna wiadomość o tym, co możesz zrobić w weekend, dopasowana do pogody. Zastępuje osobne powiadomienia o podlewaniu i nawożeniu oraz przegląd miesiąca. W inne dni przychodzą tylko ostrzeżenia o prawdziwym mrozie i suszy przy ciepłej pogodzie.",
+          "notify_time": "Dotyczy też sobotniego przeglądu weekendu. Wybierz godzinę poranną.",
+          "notify_checkups": "W soboty pytania o wschody, przyjęcie się i wzrost. Po ulewie, wichurze, gradzie, dużym upale lub mrozie Harvestino pyta następnego ranka, czy są szkody."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia ogrodu",
+        "data": {
+          "language": "Język",
+          "location": "Położenie ogrodu",
+          "climate": "Klimat",
+          "temperature_unit": "Temperatura w",
+          "rain_unit": "Opady w",
+          "weather_entity": "Źródło pogody",
+          "ai_task_entity": "SI do danych o roślinach",
+          "notify_service": "Wysyłaj powiadomienia do",
+          "notify_email": "Wysyłaj też e-mailem przez",
+          "notify_weekly": "Przegląd weekendu w sobotę rano",
+          "notify_frost": "Powiadamiaj o nocnych przymrozkach",
+          "notify_water": "Powiadamiaj o suszy",
+          "notify_monthly": "Przegląd miesiąca pierwszego dnia (bez przeglądu weekendu)",
+          "notify_fertilize": "Powiadamiaj, gdy pora nawozić",
+          "notify_microgreens": "Powiadamiaj, gdy mikroliście mogą trafić na światło lub są gotowe",
+          "notify_checkups": "Pytaj, jak mają się rośliny, także po niepogodzie",
+          "notify_tasks": "Powiadomienie w dniu własnych zadań",
+          "notify_time": "Godzina powiadomień",
+          "sidebar": "Pokaż Harvestino na pasku bocznym",
+          "shop_links": "Pokaż linki do sklepów z nasionami",
+          "share_new_plants": "Udostępniaj nowe rośliny do listy",
+          "plus_account": "Harvestino Plus: połącz moje konto"
+        },
+        "data_description": {
+          "language": "Język nazw roślin, wskazówek i powiadomień.",
+          "location": "Używane do klimatu i historii pogody.",
+          "climate": "Decyduje, kiedy możesz siać, sadzić i zbierać. Ustawienie automatyczne uwzględnia położenie i wysokość ogrodu.",
+          "temperature_unit": "Automatycznie używa ustawienia Home Assistant.",
+          "weather_entity": "Pogoda w Twojej okolicy, na przykład z Met.no.",
+          "ai_task_entity": "Uzupełnia dane roślin, których nie ma na liście. Pozostaw puste, aby użyć domyślnej SI Home Assistant.",
+          "notify_service": "Na przykład aplikacja Home Assistant w telefonie. Pozostaw puste, aby wyłączyć powiadomienia.",
+          "notify_email": "Wszystkie powiadomienia dnia w jednym e-mailu. Najpierw skonfiguruj integrację SMTP w Home Assistant z własnym adresem. Pozostaw puste, aby wyłączyć e-maile.",
+          "sidebar": "Dodaje Harvestino do menu Home Assistant.",
+          "shop_links": "Pokazuje przy roślinach link do zakupu nasion. Twórca Harvestino może otrzymać za to niewielką prowizję, bez dodatkowych kosztów dla Ciebie.",
+          "share_new_plants": "Wysyła twórcom Harvestino nazwę i uzupełnione przez SI dane roślin spoza listy, aby mogli je dodać w kolejnej wersji. Nie wysyła niczego o Tobie ani o Twoim ogrodzie.",
+          "notify_weekly": "Jedna wiadomość o tym, co możesz zrobić w weekend, dopasowana do pogody. Zastępuje osobne powiadomienia o podlewaniu i nawożeniu oraz przegląd miesiąca. W inne dni przychodzą tylko ostrzeżenia o prawdziwym mrozie i suszy przy ciepłej pogodzie.",
+          "notify_time": "Dotyczy też sobotniego przeglądu weekendu. Wybierz godzinę poranną.",
+          "notify_checkups": "W soboty pytania o wschody, przyjęcie się i wzrost. Po ulewie, wichurze, gradzie, dużym upale lub mrozie Harvestino pyta następnego ranka, czy są szkody.",
+          "plus_account": "Bez konta korzystasz z wersji bezpłatnej: 10 roślin i wszystkie podstawowe funkcje. Wyłącz, aby odłączyć konto; ogród pozostanie bez zmian."
+        }
+      },
+      "account": {
+        "title": "Twoje konto Harvestino",
+        "description": "Podaj adres e-mail swojego konta Harvestino. Kod otrzymasz e-mailem.",
+        "data": {
+          "email": "Adres e-mail"
+        }
+      },
+      "code": {
+        "title": "Wpisz kod",
+        "description": "Wpisz kod wysłany na adres {email}.",
+        "data": {
+          "code": "Kod"
+        }
+      }
+    },
+    "error": {
+      "too_many": "Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.",
+      "not_invited": "Ten adres e-mail nie może jeszcze używać tu konta.",
+      "mail_unavailable": "Nie udało się wysłać kodu. Spróbuj później.",
+      "wrong_code": "Ten kod jest nieprawidłowy.",
+      "code_expired": "Ten kod stracił ważność. Zacznij od nowa, aby otrzymać nowy.",
+      "cannot_connect": "Harvestino jest teraz niedostępne. Spróbuj później.",
+      "terms_required": "Nie ma jeszcze konta z tym adresem. Najpierw załóż je na stronie Harvestino.",
+      "blocked": "To konto jest zablokowane. Skontaktuj się z Harvestino."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English",
+        "fr": "Français",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "pl": "Polski",
+        "pt": "Português",
+        "es": "Español",
+        "gl": "Galego"
+      }
+    },
+    "climate": {
+      "options": {
+        "auto": "Automatycznie, według położenia",
+        "europe_temperate": "Europa: Europa Zachodnia, morski (Holandia, Belgia, Anglia, Irlandia, większość Francji)",
+        "europe_oceanic": "Europa: wybrzeże Atlantyku, łagodna zima i chłodne lato (Galicja hiszpańska, Asturia, Bretania, Kornwalia, południowo-zachodnia Irlandia)",
+        "europe_continental": "Europa: Europa Środkowa, kontynentalny (wschodnie i południowe Niemcy, Polska, Austria, płaskowyże północnej Hiszpanii)",
+        "europe_plains": "Europa: niziny z długim, gorącym latem (Nizina Padańska, południowo-zachodnia Francja, Węgry, Nizina Naddunajska)",
+        "europe_cool": "Europa: Europa Północna, chłodny (Szkocja, Dania, południe Norwegii i Szwecji, tereny wysoko położone)",
+        "europe_nordic": "Europa: daleka północ, krótkie lato (północ Skandynawii, Finlandia, Islandia)",
+        "europe_mild": "Europa: Europa Południowa, łagodny (Prowansja, środkowe Włochy, wschodnie wybrzeże Hiszpanii, Baleary, wybrzeże Portugalii, Azory)",
+        "europe_inland": "Europa: suche tereny w głębi lądu, gorące lato i lekki mróz (wnętrze Hiszpanii i Portugalii, Apulia, Tesalia)",
+        "europe_warm": "Europa: dalekie południe, prawie bez mrozu (nizinna Andaluzja, Murcja, Wyspy Kanaryjskie, Algarve, Sycylia, Kreta)",
+        "north_america_temperate": "Ameryka Północna: północno-zachodnie wybrzeże Pacyfiku, morski (Seattle, Portland, Vancouver)",
+        "north_america_oceanic": "Ameryka Północna: zachodnie wybrzeże, łagodna zima i chłodne lato (San Francisco, Eureka, Victoria)",
+        "north_america_continental": "Ameryka Północna: północny wschód i Środkowy Zachód, kontynentalny (Boston, Chicago, Denver, południe Ontario i Quebecu)",
+        "north_america_plains": "Ameryka Północna: środek i wschód z długim, gorącym latem (Nowy Jork, Waszyngton, St. Louis, Kansas City)",
+        "north_america_cool": "Ameryka Północna: atlantycka Kanada, chłodny (Halifax, Fredericton, miasto Quebec, północ Nowej Anglii)",
+        "north_america_nordic": "Ameryka Północna: daleka północ, krótkie lato (prerie kanadyjskie, Alaska)",
+        "north_america_mild": "Ameryka Północna: południowy wschód w głębi lądu, łagodny (Atlanta, Dallas, Nashville)",
+        "north_america_inland": "Ameryka Północna: środkowa Kalifornia, sucho i gorąco (Sacramento, Fresno, Redding)",
+        "north_america_warm": "Ameryka Północna: dalekie południe, prawie bez mrozu (wybrzeże Zatoki, większość Florydy, południowa Kalifornia)",
+        "north_america_tropical": "Ameryka Północna: bez mrozu, tropikalny (południowa Floryda, Portoryko)",
+        "asia_continental": "Azja: Jordania, najwyższe tereny (Szaubak)",
+        "asia_mild": "Azja: łagodny, zimą trochę mrozu",
+        "asia_inland": "Azja: Jordania, wyżyny i pustynia, sucho i gorąco (Amman, Irbid, Ma'an)",
+        "asia_warm": "Azja: Jordania, dolina, prawie bez mrozu (dolina Jordanu, Morze Martwe, Akaba)",
+        "africa_cool_south": "Afryka: Afryka Południowa, chłodne wyżyny (Sutherland, Dullstroom, Lesotho)",
+        "africa_temperate_south": "Afryka: RPA, umiarkowany z mrozem (wschodnia część Wolnego Państwa, pogórze Gór Smoczych)",
+        "africa_mild_south": "Afryka: RPA, łagodny z lekkim mrozem (Johannesburg, Pretoria, Bloemfontein)",
+        "africa_inland_south": "Afryka: RPA, suche tereny w głębi lądu z lekkim mrozem (Worcester, dolina Breede)",
+        "africa_warm_south": "Afryka: RPA, prawie bez mrozu (Kapsztad, Gqeberha)",
+        "africa_subtropical_south": "Afryka: RPA, subtropikalny (Durban, Lowveld)",
+        "oceania_cool_south": "Australia i Oceania: Australia, chłodne wyżyny (Góry Śnieżne)",
+        "oceania_temperate_south": "Australia i Oceania: Australia, umiarkowany z mrozem (Tasmania, Canberra, Ballarat)",
+        "oceania_mild_south": "Australia i Oceania: Australia, łagodny z lekkim mrozem (Melbourne, Gippsland, Dubbo)",
+        "oceania_inland_south": "Australia i Oceania: Australia, suche tereny w głębi lądu z lekkim mrozem (Mildura, Wagga Wagga, Bendigo, Northam)",
+        "oceania_warm_south": "Australia i Oceania: Australia, prawie bez mrozu (Sydney, Adelaide, Perth, Alice Springs)",
+        "oceania_subtropical_south": "Australia i Oceania: Australia, subtropikalny (Brisbane, Gold Coast, północne wybrzeże Nowej Południowej Walii)",
+        "oceania_tropical_south": "Australia i Oceania: Australia, tropikalny (Darwin, Cairns, Broome)",
+        "oceania_tropical": "Australia i Oceania: Hawaje, tropikalny (Honolulu, Hilo)",
+        "temperate": "Umiarkowany, morski",
+        "oceanic": "Łagodne wybrzeże",
+        "continental": "Kontynentalny",
+        "plains": "Długie, gorące lato",
+        "cool": "Chłodny",
+        "nordic": "Krótkie lato",
+        "mild": "Łagodny",
+        "inland": "Suche wnętrze lądu",
+        "warm": "Prawie bez mrozu",
+        "tropical": "Bez mrozu, tropikalny",
+        "cool_south": "Półkula południowa, chłodne wyżyny",
+        "temperate_south": "Półkula południowa, umiarkowany z mrozem",
+        "mild_south": "Półkula południowa, łagodny z lekkim mrozem",
+        "inland_south": "Półkula południowa, suche wnętrze lądu",
+        "warm_south": "Półkula południowa, prawie bez mrozu",
+        "subtropical_south": "Półkula południowa, subtropikalny",
+        "tropical_south": "Półkula południowa, tropikalny"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "auto": "Automatycznie, jak w Home Assistant",
+        "celsius": "Celsjusz (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "rain_unit": {
+      "options": {
+        "auto": "Automatycznie, jak w Home Assistant",
+        "mm": "Milimetry (mm)",
+        "inch": "Cale"
+      }
+    },
+    "crop": {
+      "options": {
+        "tomato": "Pomidor",
+        "cucumber": "Ogórek",
+        "courgette": "Cukinia",
+        "pumpkin": "Dynia",
+        "bell_pepper": "Papryka słodka",
+        "chili_pepper": "Papryka ostra",
+        "eggplant": "Bakłażan",
+        "lettuce": "Sałata",
+        "endive": "Endywia",
+        "spinach": "Szpinak",
+        "rocket": "Rukola",
+        "lambs_lettuce": "Roszponka",
+        "swiss_chard": "Boćwina",
+        "kale": "Jarmuż",
+        "brussels_sprouts": "Brukselka",
+        "broccoli": "Brokuł",
+        "cauliflower": "Kalafior",
+        "cabbage": "Kapusta biała",
+        "kohlrabi": "Kalarepa",
+        "radish": "Rzodkiewka",
+        "carrot": "Marchew",
+        "beetroot": "Burak ćwikłowy",
+        "parsnip": "Pasternak",
+        "celeriac": "Seler korzeniowy",
+        "leek": "Por",
+        "onion": "Cebula (z dymki)",
+        "shallot": "Szalotka",
+        "garlic": "Czosnek",
+        "potato": "Ziemniak",
+        "pea": "Groch",
+        "snow_pea": "Groszek cukrowy",
+        "broad_bean": "Bób",
+        "green_bean": "Fasola szparagowa karłowa",
+        "runner_bean": "Fasola tyczna",
+        "sweet_corn": "Kukurydza cukrowa",
+        "strawberry": "Truskawka",
+        "rhubarb": "Rabarbar",
+        "asparagus": "Szparag",
+        "basil": "Bazylia",
+        "parsley": "Pietruszka naciowa",
+        "chives": "Szczypiorek",
+        "dill": "Koper",
+        "coriander": "Kolendra",
+        "thyme": "Tymianek",
+        "gherkin": "Ogórek konserwowy",
+        "melon": "Melon",
+        "ground_cherry": "Miechunka peruwiańska",
+        "summer_purslane": "Portulaka pospolita",
+        "winter_purslane": "Klajtonia przeszyta",
+        "turnip": "Rzepa",
+        "salsify": "Skorzonera",
+        "celery": "Seler naciowy",
+        "leaf_celery": "Seler listkowy",
+        "cress": "Rzeżucha ogrodowa",
+        "alfalfa": "Kiełki lucerny",
+        "fennel": "Fenkuł",
+        "chicory": "Cykoria",
+        "red_cabbage": "Kapusta czerwona",
+        "savoy_cabbage": "Kapusta włoska",
+        "chinese_cabbage": "Kapusta pekińska",
+        "onion_seed": "Cebula (z siewu)",
+        "spring_onion": "Cebula dymka ze szczypiorem",
+        "chervil": "Trybula",
+        "oregano": "Oregano",
+        "sage": "Szałwia",
+        "rosemary": "Rozmaryn",
+        "mint": "Mięta",
+        "mustard": "Gorczyca biała (nawóz zielony)",
+        "phacelia": "Facelia (nawóz zielony)",
+        "lovage": "Lubczyk",
+        "tarragon": "Estragon",
+        "lemon_balm": "Melisa",
+        "savory": "Cząber ogrodowy",
+        "marjoram": "Majeranek",
+        "bay_laurel": "Wawrzyn szlachetny",
+        "sorrel": "Szczaw",
+        "borage": "Ogórecznik",
+        "nasturtium": "Nasturcja",
+        "chamomile": "Rumianek",
+        "lemongrass": "Trawa cytrynowa",
+        "lavender": "Lawenda",
+        "garlic_chives": "Szczypiorek czosnkowy",
+        "stevia": "Stewia",
+        "calendula": "Nagietek",
+        "artichoke": "Karczoch",
+        "jerusalem_artichoke": "Topinambur",
+        "romanesco": "Kalafior romanesco",
+        "pak_choi": "Pak choi",
+        "pointed_cabbage": "Kapusta stożkowa",
+        "cavolo_nero": "Jarmuż toskański",
+        "turnip_greens": "Rzepa liściowa",
+        "romaine": "Sałata rzymska",
+        "daikon": "Rzodkiew daikon",
+        "hamburg_parsley": "Pietruszka korzeniowa",
+        "marrowfat_pea": "Groch łuskowy",
+        "watermelon": "Arbuz",
+        "mizuna": "Mizuna",
+        "horseradish": "Chrzan",
+        "oca": "Oka",
+        "radicchio": "Radicchio",
+        "nz_spinach": "Szpinak nowozelandzki",
+        "red_onion": "Cebula czerwona",
+        "salad_burnet": "Krwiściąg mniejszy",
+        "hyssop": "Hyzop",
+        "watercress": "Rukiew wodna",
+        "shiso": "Pachnotka",
+        "lemon_verbena": "Lippia trójlistna",
+        "curry_plant": "Kocanka włoska",
+        "wild_garlic": "Czosnek niedźwiedzi"
+      }
+    },
+    "log_action": {
+      "options": {
+        "sow_indoors": "Wysiano w domu",
+        "sow_outdoors": "Wysiano do gruntu",
+        "plant_out": "Wysadzono",
+        "set_out": "Posadzono",
+        "fertilize": "Nawieziono",
+        "water": "Podlano",
+        "problem": "Zauważono problem",
+        "photo": "Zdjęcie",
+        "prick_out": "Przepikowano",
+        "thin": "Przerwano siewki",
+        "cuttings": "Pobrano sadzonki",
+        "care": "Wykonano pielęgnację",
+        "harvest": "Zebrano"
+      }
+    },
+    "verdict": {
+      "options": {
+        "repeat": "Znowu",
+        "maybe": "Może",
+        "avoid": "Nigdy więcej"
+      }
+    },
+    "unit": {
+      "options": {
+        "kg": "kg",
+        "g": "gramy",
+        "pieces": "sztuki",
+        "bunches": "pęczki"
+      }
+    },
+    "bed_location": {
+      "options": {
+        "open": "Grunt",
+        "raised": "Grządka podwyższona",
+        "greenhouse": "Szklarnia",
+        "cold_frame": "Inspekt",
+        "pot": "Donica"
+      }
+    },
+    "wizard_place": {
+      "options": {
+        "garden": "Ogród",
+        "raised": "Grządki podwyższone",
+        "balcony": "Balkon lub taras"
+      }
+    },
+    "wizard_size": {
+      "options": {
+        "small": "Mały",
+        "medium": "Średni",
+        "large": "Duży"
+      }
+    },
+    "wizard_soil": {
+      "options": {
+        "sand": "Piasek",
+        "clay": "Ił",
+        "loam": "Glina uprawna",
+        "peat": "Torf",
+        "mixed": "Własna mieszanka",
+        "unknown": "Nie wiem"
+      }
+    },
+    "wizard_sun": {
+      "options": {
+        "full_sun": "Pełne słońce",
+        "partial_shade": "Półcień",
+        "shade": "Cień"
+      }
+    },
+    "wizard_experience": {
+      "options": {
+        "beginner": "Początki",
+        "experienced": "Duże doświadczenie"
+      }
+    },
+    "wizard_foods": {
+      "options": {
+        "salad": "Sałaty",
+        "fruiting": "Warzywa owocowe",
+        "roots": "Korzeniowe i ziemniaki",
+        "legumes": "Fasola i groch",
+        "cabbages": "Kapustne",
+        "leafy": "Warzywa liściowe",
+        "onions": "Cebula, por i czosnek",
+        "herbs": "Zioła",
+        "fruit": "Owoce"
+      }
+    },
+    "microgreen": {
+      "options": {
+        "cress": "Rzeżucha ogrodowa",
+        "radish": "Rzodkiewka",
+        "daikon": "Rzodkiew daikon",
+        "broccoli": "Brokuł",
+        "red_cabbage": "Kapusta czerwona",
+        "kohlrabi": "Fioletowa kalarepa",
+        "mustard": "Gorczyca",
+        "rocket": "Rukola",
+        "mizuna": "Mizuna",
+        "pea": "Pędy grochu",
+        "sunflower": "Słonecznik",
+        "alfalfa": "Lucerna",
+        "red_clover": "Koniczyna czerwona",
+        "fenugreek": "Kozieradka",
+        "lentil": "Soczewica",
+        "mung_bean": "Kiełki fasoli mung",
+        "wheatgrass": "Trawa pszeniczna",
+        "buckwheat": "Gryka",
+        "amaranth": "Czerwony szarłat",
+        "beetroot": "Burak ćwikłowy",
+        "basil": "Bazylia",
+        "coriander": "Kolendra",
+        "shiso": "Czerwona pachnotka (shiso)",
+        "leek": "Por",
+        "popcorn": "Pędy kukurydzy"
+      }
+    },
+    "example_garden": {
+      "options": {
+        "first_garden": "Mój pierwszy warzywnik",
+        "square_metre": "Jedna skrzynia, jedenaście roślin",
+        "family": "Rodzinny warzywnik ze zmianowaniem",
+        "balcony": "Słoneczny balkon",
+        "half_shade": "Warzywnik w półcieniu",
+        "pizza": "Ogródek na pizzę",
+        "children": "Ogródek z przekąskami dla dzieci",
+        "herbs": "Skrzynka z ziołami przy kuchni",
+        "greenhouse": "Szklarnia pełna letnich warzyw",
+        "winter": "Zbiory zimą",
+        "easy_care": "Warzywnik mało wymagający",
+        "bees": "Ogród pełen pszczół i kwiatów"
+      }
+    },
+    "checkup_question": {
+      "options": {
+        "begun": "Czy siew lub sadzenie odbyły się zgodnie z planem?",
+        "sprouted": "Czy wschodzi?",
+        "settled": "Czy się przyjęło?",
+        "growing": "Jak rośnie?",
+        "standing": "Czy nadal rośnie w ogrodzie?",
+        "recovered": "Czy doszło do siebie?",
+        "weather": "Szkody po niepogodzie"
+      }
+    },
+    "checkup_answer": {
+      "options": {
+        "good": "Dobrze",
+        "partly": "Średnio",
+        "bad": "Źle",
+        "later": "Zapytaj później"
+      }
+    },
+    "bed_soil": {
+      "options": {
+        "sand": "Piasek",
+        "loam": "Glina uprawna",
+        "clay": "Ił",
+        "peat": "Torf",
+        "mixed": "Własna mieszanka",
+        "potting": "Podłoże do donic"
+      }
+    },
+    "bed_sun": {
+      "options": {
+        "full_sun": "Pełne słońce",
+        "partial_shade": "Półcień",
+        "shade": "Cień"
+      }
+    },
+    "task_unit": {
+      "options": {
+        "day": "dni",
+        "week": "tygodnie",
+        "month": "miesiące",
+        "year": "lata"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "crop_database": {
+        "name": "Baza roślin"
+      },
+      "garden": {
+        "name": "Mój ogród"
+      },
+      "weather_today": {
+        "name": "Pogoda dzisiaj"
+      },
+      "this_month_sow_indoors": {
+        "name": "Siew w domu w tym miesiącu"
+      },
+      "this_month_sow_outdoors": {
+        "name": "Siew do gruntu w tym miesiącu"
+      },
+      "this_month_plant_out": {
+        "name": "Wysadzanie w tym miesiącu"
+      },
+      "this_month_harvest": {
+        "name": "Zbiory w tym miesiącu"
+      },
+      "seeds": {
+        "name": "Zapas nasion"
+      },
+      "pests": {
+        "name": "Szkodniki i choroby w tym miesiącu"
+      },
+      "tip": {
+        "name": "Wskazówka dnia"
+      },
+      "year_plan": {
+        "name": "Plan roczny"
+      },
+      "microgreens": {
+        "name": "Mikroliście"
+      }
+    },
+    "binary_sensor": {
+      "frost_warning": {
+        "name": "Nocny przymrozek"
+      },
+      "water_warning": {
+        "name": "Trzeba podlać"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Kalendarz siewu i zbiorów"
+      },
+      "planting_diary": {
+        "name": "Dziennik ogrodu"
+      },
+      "activities": {
+        "name": "Kalendarz prac"
+      }
+    },
+    "todo": {
+      "my_garden": {
+        "name": "Mój ogród"
+      },
+      "tasks": {
+        "name": "Własne zadania"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Harvestino nie jest skonfigurowane."
+    },
+    "entry_not_found": {
+      "message": "Tego wpisu nie ma w dzienniku ogrodu."
+    },
+    "bed_not_found": {
+      "message": "Tej grządki nie ma na planie ogrodu."
+    },
+    "seed_needs_crop": {
+      "message": "Podaj, jakiej rośliny są to nasiona."
+    },
+    "ai_failed": {
+      "message": "SI nie mogła sprawdzić zdjęcia: {error}"
+    },
+    "plant_not_found": {
+      "message": "Tej rośliny nie ma w Twoim ogrodzie."
+    },
+    "garden_not_empty": {
+      "message": "Twój ogród jest już urządzony. Kreator działa tylko w ogrodzie bez roślin."
+    },
+    "example_not_found": {
+      "message": "Taki przykładowy ogród nie istnieje."
+    },
+    "plan_year_past": {
+      "message": "Wybierz ten rok lub późniejszy."
+    },
+    "plan_unknown_crop": {
+      "message": "{crop}: nie ma na liście lub nie może być w planie rocznym."
+    },
+    "plan_block_not_found": {
+      "message": "Tego zadania nie ma już w planie rocznym."
+    },
+    "microgreen_unknown": {
+      "message": "{crop}: nie ma na liście mikroliści."
+    },
+    "tray_not_found": {
+      "message": "Ta tacka już nie istnieje."
+    },
+    "microgreens_future": {
+      "message": "Wybierz dziś lub wcześniejszy dzień."
+    },
+    "microgreens_too_early": {
+      "message": "Nie można zbierać przed siewem."
+    },
+    "checkup_closed": {
+      "message": "Na to pytanie już odpowiedziano."
+    },
+    "checkup_needs_plants": {
+      "message": "Wybierz, której rośliny to dotyczy."
+    },
+    "note_not_found": {
+      "message": "Tej notatki nie ma w notatniku."
+    },
+    "empty_note": {
+      "message": "Najpierw coś napisz lub dodaj zdjęcie."
+    },
+    "only_look": {
+      "message": "Ten ogród możesz tylko oglądać. Jeśli chcesz też wprowadzać zmiany, poproś administratora Home Assistant."
+    },
+    "task_not_found": {
+      "message": "Tego zadania nie ma już na Twojej liście."
+    },
+    "task_needs_title": {
+      "message": "Wpisz, co chcesz zrobić."
+    },
+    "task_ends_early": {
+      "message": "Data końcowa jest wcześniejsza niż pierwszy termin."
+    },
+    "task_done": {
+      "message": "To zadanie jest już zrobione."
+    },
+    "postpone_to_past": {
+      "message": "Wybierz późniejszy dzień."
+    },
+    "job_not_found": {
+      "message": "Tej pracy nie można odłożyć."
+    }
+  },
+  "services": {
+    "add_plant": {
+      "name": "Dodaj roślinę",
+      "description": "Dodaje roślinę do ogrodu. Jeśli nie ma jej na liście, SI uzupełni dane.",
+      "fields": {
+        "crop": {
+          "name": "Roślina",
+          "description": "Wybierz z listy lub wpisz własną nazwę."
+        },
+        "planted_on": {
+          "name": "Data sadzenia lub siewu",
+          "description": "Dzień siewu lub sadzenia. Może to być też dzień w przyszłości: wtedy jest to plan."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Na przykład odmiana lub miejsce w ogrodzie."
+        },
+        "action": {
+          "name": "Wykonana czynność",
+          "description": "Zostanie dodane do dziennika ogrodu z powyższą datą."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        },
+        "count": {
+          "name": "Liczba",
+          "description": "Ile jest roślin."
+        },
+        "beds": {
+          "name": "Grządki",
+          "description": "Dla kilku grządek naraz: lista z nazwą lub identyfikatorem każdej grządki (bed) i liczbą roślin (count). Pola Grządka i Liczba pozostaw wtedy puste."
+        }
+      }
+    },
+    "log_action": {
+      "name": "Dodaj do dziennika ogrodu",
+      "description": "Zapisuje, kiedy roślinę wysiano, wysadzono, posadzono, nawieziono lub zebrano. Rośliny, których nie ma jeszcze w ogrodzie, zostaną dodane.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny w ogrodzie, na przykład Pomidor."
+        },
+        "action": {
+          "name": "Wykonana czynność",
+          "description": "Zostanie dodane do dziennika ogrodu z powyższą datą."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Pozostaw puste, jeśli to dziś."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Na przykład jaki nawóz lub ile."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        },
+        "amount": {
+          "name": "Ilość",
+          "description": "Przy zbiorach: wielkość plonu."
+        },
+        "unit": {
+          "name": "Jednostka",
+          "description": "Kilogramy, gramy, sztuki lub pęczki."
+        },
+        "photo": {
+          "name": "Zdjęcie",
+          "description": "Zdjęcie z Mediów (media-source://...). Stanie się zdjęciem rośliny."
+        },
+        "job": {
+          "name": "Praca",
+          "description": "Jaka to była praca, na przykład earth_up. Wypełnia to kalendarz prac."
+        },
+        "everywhere": {
+          "name": "Na wszystkich grządkach",
+          "description": "Zapisz to dla tej odmiany na każdej grządce, na której rośnie. Zbiór zostanie podzielony między grządki. Przy zbiorach według nazwy dzieje się to automatycznie."
+        }
+      }
+    },
+    "remove_log_entry": {
+      "name": "Usuń z dziennika ogrodu",
+      "description": "Usuwa wpis z dziennika ogrodu.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny w ogrodzie, na przykład Pomidor."
+        },
+        "entry_id": {
+          "name": "Wpis",
+          "description": "Identyfikator wpisu w dzienniku ogrodu."
+        }
+      }
+    },
+    "save_bed": {
+      "name": "Zapisz grządkę",
+      "description": "Dodaje grządkę do planu ogrodu lub ją zmienia. Wymiary w centymetrach.",
+      "fields": {
+        "bed_id": {
+          "name": "Identyfikator grządki",
+          "description": "Pozostaw puste, aby utworzyć nową grządkę."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Na przykład Grządka 1 lub Szklarnia."
+        },
+        "location": {
+          "name": "Miejsce",
+          "description": "Grunt, grządka podwyższona, szklarnia, inspekt lub donica. Dopasowuje kalendarz, podlewanie i ostrzeżenia o mrozie."
+        },
+        "soil": {
+          "name": "Gleba",
+          "description": "Tylko jeśli gleba jest tu inna niż w reszcie ogrodu."
+        },
+        "sun": {
+          "name": "Słońce",
+          "description": "Ile słońca ma ta grządka. Pozostaw puste, jeśli nie wiadomo."
+        },
+        "x": {
+          "name": "Od lewej",
+          "description": "Odległość od lewej strony ogrodu w cm."
+        },
+        "y": {
+          "name": "Od góry",
+          "description": "Odległość od górnej krawędzi ogrodu w cm."
+        },
+        "width": {
+          "name": "Szerokość",
+          "description": "W centymetrach."
+        },
+        "length": {
+          "name": "Długość",
+          "description": "W centymetrach."
+        },
+        "outline": {
+          "name": "Kształt",
+          "description": "Która część grządki to ziemia. Puste oznacza cały prostokąt, round to koło, można też podać narożniki w tysięcznych szerokości i długości. Łatwiej zrobić to na rysunku."
+        },
+        "cutouts": {
+          "name": "Wycięcia",
+          "description": "Miejsca bez ziemi, na przykład ścieżka, w cm od lewego górnego rogu grządki."
+        },
+        "moisture_entity": {
+          "name": "Czujnik wilgotności gleby",
+          "description": "Opcjonalnie: czujnik mierzący wilgotność na tej grządce (w %)."
+        },
+        "moisture_min": {
+          "name": "Sucho poniżej",
+          "description": "Poniżej tej wartości grządka potrzebuje wody (domyślnie 30%)."
+        },
+        "valve_entity": {
+          "name": "Inteligentny zawór",
+          "description": "Opcjonalnie: zawór lub przełącznik podlewający tę grządkę."
+        },
+        "water_minutes": {
+          "name": "Minuty podlewania",
+          "description": "Jak długo zawór pozostaje otwarty (domyślnie 15 minut)."
+        }
+      }
+    },
+    "water_bed": {
+      "name": "Podlej grządkę",
+      "description": "Zapisuje, że grządkę podlano. Jeśli ma inteligentny zawór, otworzy się on i zamknie po podanych minutach.",
+      "fields": {
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        },
+        "minutes": {
+          "name": "Minuty",
+          "description": "Jak długo zawór pozostaje otwarty. Pozostaw puste, aby użyć ustawienia grządki."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Pozostaw puste, jeśli to dziś. Po podaniu daty zawór się nie otwiera."
+        }
+      }
+    },
+    "delete_bed": {
+      "name": "Usuń grządkę",
+      "description": "Usuwa grządkę z planu. Jej rośliny pozostają w ogrodzie.",
+      "fields": {
+        "bed_id": {
+          "name": "Identyfikator grządki",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        }
+      }
+    },
+    "review_plant": {
+      "name": "Oceń roślinę",
+      "description": "Po sezonie: jak spisała się ta roślina i czy chcesz ją znów w przyszłym roku?",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny w ogrodzie, na przykład Pomidor."
+        },
+        "rating": {
+          "name": "Gwiazdki",
+          "description": "Od 1 do 5 gwiazdek."
+        },
+        "verdict": {
+          "name": "Przyszły rok",
+          "description": "Znowu, może lub nigdy więcej."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Co się udało, a co nie? Na przykład: zbyt gęsty siew."
+        }
+      }
+    },
+    "identify_problem": {
+      "name": "Rozpoznaj problem",
+      "description": "SI z Home Assistant ogląda zdjęcie rośliny: jaki to szkodnik lub choroba i jakie są naturalne sposoby.",
+      "fields": {
+        "photo": {
+          "name": "Zdjęcie",
+          "description": "Zdjęcie z Mediów (media-source://...)."
+        },
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny w ogrodzie, na przykład Pomidor."
+        },
+        "log": {
+          "name": "Dodaj do dziennika ogrodu",
+          "description": "Dodaje problem ze zdjęciem do dziennika ogrodu."
+        }
+      }
+    },
+    "save_seed": {
+      "name": "Zapisz nasiona",
+      "description": "Dodaje nasiona do zapasu lub je zmienia.",
+      "fields": {
+        "seed_id": {
+          "name": "Identyfikator nasion",
+          "description": "Pozostaw puste, aby dodać nowe nasiona."
+        },
+        "crop": {
+          "name": "Roślina",
+          "description": "Roślina, na przykład Marchew."
+        },
+        "variety": {
+          "name": "Odmiana",
+          "description": "Na przykład Nantejska."
+        },
+        "year": {
+          "name": "Rok",
+          "description": "Rok zakupu lub własnego zbioru."
+        },
+        "use_by": {
+          "name": "Dobre do",
+          "description": "Ostatni dobry rok. Pozostaw puste, aby obliczyć go na podstawie rodziny rośliny."
+        },
+        "amount": {
+          "name": "Ilość",
+          "description": "Na przykład 1 torebka lub 50 nasion."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Na przykład odmiana lub miejsce w ogrodzie."
+        },
+        "germination": {
+          "name": "Zdolność kiełkowania",
+          "description": "Jaki procent nasion wschodzi, według torebki lub własnej próby."
+        },
+        "tested_on": {
+          "name": "Data próby",
+          "description": "Dzień własnej próby kiełkowania. Pozostaw puste, jeśli liczba jest z torebki."
+        },
+        "storage": {
+          "name": "Miejsce przechowywania",
+          "description": "Gdzie trzymasz torebkę, na przykład w puszce w altanie."
+        }
+      }
+    },
+    "delete_seed": {
+      "name": "Usuń nasiona",
+      "description": "Usuwa nasiona z zapasu (zużyte lub wyrzucone).",
+      "fields": {
+        "seed_id": {
+          "name": "Identyfikator nasion",
+          "description": "Identyfikator nasion"
+        }
+      }
+    },
+    "set_plan": {
+      "name": "Ustaw wielkość ogrodu",
+      "description": "Wielkość ogrodu w centymetrach.",
+      "fields": {
+        "width": {
+          "name": "Szerokość",
+          "description": "W centymetrach."
+        },
+        "length": {
+          "name": "Długość",
+          "description": "W centymetrach."
+        }
+      }
+    },
+    "move_plant": {
+      "name": "Przenieś roślinę",
+      "description": "Umieszcza roślinę na grządce. Pozostaw grządkę pustą, aby ją z niej zabrać.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny w ogrodzie, na przykład Pomidor."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        }
+      }
+    },
+    "arrange_bed": {
+      "name": "Rozplanuj grządkę",
+      "description": "Nadaje roślinom własne miejsce na grządce, na potrzeby rysunku ogrodu.",
+      "fields": {
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        },
+        "plants": {
+          "name": "Rośliny",
+          "description": "Lista z nazwą lub identyfikatorem każdej rośliny i obszarem: x, y, szerokość i długość w cm od lewego górnego rogu grządki. Bez obszaru rysunek sam wybierze miejsce. Dzięki spots każda roślina stoi osobno: lista z x i y dla każdej rośliny."
+        }
+      }
+    },
+    "place_crops": {
+      "name": "Umieść rośliny na grządkach",
+      "description": "Umieszcza rośliny na ich miejscach na grządkach, jak w poradach siewu. Nie dostają jeszcze daty sadzenia.",
+      "fields": {
+        "crops": {
+          "name": "Rośliny",
+          "description": "Lista z nazwą lub identyfikatorem każdej rośliny (crop), grządką (bed) i obszarem (area): x, y, szerokość i długość w cm od lewego górnego rogu grządki."
+        }
+      }
+    },
+    "setup_garden": {
+      "name": "Urządź ogród",
+      "description": "Tworzy grządki z pasującymi roślinami na podstawie kilku odpowiedzi (kreator). Wypełnia istniejące grządki. Działa tylko, dopóki w ogrodzie nie ma roślin.",
+      "fields": {
+        "place": {
+          "name": "Miejsce",
+          "description": "Gdzie chcesz uprawiać."
+        },
+        "size": {
+          "name": "Wielkość",
+          "description": "Ile masz miejsca."
+        },
+        "soil": {
+          "name": "Gleba",
+          "description": "Ma znaczenie tylko w gruncie."
+        },
+        "sun": {
+          "name": "Słońce",
+          "description": "Ile słońca ma to miejsce."
+        },
+        "experience": {
+          "name": "Doświadczenie",
+          "description": "Na początek dostaniesz łatwe rośliny."
+        },
+        "foods": {
+          "name": "Co lubisz jeść?",
+          "description": "Pozostaw puste, aby mieć wszystkiego po trochu."
+        },
+        "leave_out": {
+          "name": "Pomiń",
+          "description": "Rośliny z propozycji, których nie chcesz."
+        },
+        "preview": {
+          "name": "Tylko propozycja",
+          "description": "Pokaż propozycję bez zapisywania."
+        }
+      }
+    },
+    "use_example_garden": {
+      "name": "Przejmij przykładowy ogród",
+      "description": "Umieszcza grządki i rośliny z przykładowego ogrodu w Twoim. To, co już masz, zostaje.",
+      "fields": {
+        "garden": {
+          "name": "Przykładowy ogród",
+          "description": "Który ogród przejąć."
+        },
+        "leave_out": {
+          "name": "Pomiń",
+          "description": "Rośliny, których nie chcesz."
+        }
+      }
+    },
+    "make_year_plan": {
+      "name": "Utwórz plan roczny",
+      "description": "Oblicza, ile roślin potrzebujesz, i rozkłada je na grządkach, z płodozmianem i dobrymi sąsiadami.",
+      "fields": {
+        "crops": {
+          "name": "Rośliny",
+          "description": "Co chcesz jeść? Lista roślin, opcjonalnie z ilością: little, normal lub lots."
+        },
+        "persons": {
+          "name": "Liczba osób",
+          "description": "Dla ilu osób uprawiasz."
+        },
+        "year": {
+          "name": "Rok",
+          "description": "Pozostaw puste dla nadchodzącego sezonu."
+        }
+      }
+    },
+    "delete_year_plan": {
+      "name": "Usuń plan roczny",
+      "description": "Usuwa plan na dany rok. Rośliny w ogrodzie pozostają.",
+      "fields": {
+        "year": {
+          "name": "Rok",
+          "description": "Rok planu."
+        }
+      }
+    },
+    "move_plan_block": {
+      "name": "Przenieś zaplanowaną roślinę",
+      "description": "Umieszcza roślinę z planu rocznego na innej grządce.",
+      "fields": {
+        "block_id": {
+          "name": "Identyfikator",
+          "description": "Identyfikator części planu."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki na planie ogrodu."
+        }
+      }
+    },
+    "complete_plan_task": {
+      "name": "Odhacz zadanie z planu rocznego",
+      "description": "Zapisuje zadanie z planu rocznego w dzienniku ogrodu i dodaje roślinę do Mojego ogrodu.",
+      "fields": {
+        "block_id": {
+          "name": "Identyfikator",
+          "description": "Identyfikator części planu."
+        },
+        "action": {
+          "name": "Wykonana czynność",
+          "description": "Siew, wysadzanie lub sadzenie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Pozostaw puste, jeśli to dziś."
+        }
+      }
+    },
+    "start_microgreens": {
+      "name": "Wysiej mikroliście",
+      "description": "Zakłada tackę mikroliści. Harvestino pilnuje, kiedy ma trafić na światło i kiedy można zbierać.",
+      "fields": {
+        "crop": {
+          "name": "Rodzaj",
+          "description": "Jakie mikroliście siejesz."
+        },
+        "date": {
+          "name": "Data siewu",
+          "description": "Domyślnie dzisiaj."
+        }
+      }
+    },
+    "harvest_microgreens": {
+      "name": "Zbierz mikroliście",
+      "description": "Zapisuje zbiór z tacki.",
+      "fields": {
+        "tray": {
+          "name": "Tacka",
+          "description": "Identyfikator tacki lub nazwa mikroliści."
+        },
+        "date": {
+          "name": "Data zbioru",
+          "description": "Domyślnie dzisiaj."
+        },
+        "amount": {
+          "name": "Ilość",
+          "description": "W gramach."
+        }
+      }
+    },
+    "delete_microgreens": {
+      "name": "Usuń tackę",
+      "description": "Usuwa tackę, na przykład gdy się nie udała.",
+      "fields": {
+        "tray": {
+          "name": "Tacka",
+          "description": "Identyfikator tacki lub nazwa mikroliści."
+        }
+      }
+    },
+    "answer_checkup": {
+      "name": "Odpowiedz na pytanie kontrolne",
+      "description": "Odpowiedź na pytanie o stan rośliny lub o szkody po niepogodzie.",
+      "fields": {
+        "question": {
+          "name": "Pytanie",
+          "description": "Wschody, przyjęcie się, wzrost, powrót do formy lub szkody po niepogodzie."
+        },
+        "answer": {
+          "name": "Odpowiedź",
+          "description": "Dobrze, średnio, źle lub zapytaj później."
+        },
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny. Niepotrzebna przy pytaniu o pogodę."
+        },
+        "damaged": {
+          "name": "Uszkodzone rośliny",
+          "description": "Do pytania o pogodę: które rośliny są uszkodzone."
+        },
+        "until": {
+          "name": "Do dnia włącznie",
+          "description": "Do pytania o pogodę: ostatni dzień, którego dotyczy odpowiedź."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Zauważone objawy, na przykład: podarte liście od zachodu."
+        },
+        "photo": {
+          "name": "Zdjęcie",
+          "description": "Zdjęcie z biblioteki multimediów Home Assistant."
+        }
+      }
+    },
+    "set_soil": {
+      "name": "Ustaw glebę ogrodu",
+      "description": "Dopasowuje podlewanie i nawożenie i pokazuje, które rośliny dobrze tu rosną.",
+      "fields": {
+        "soil": {
+          "name": "Gleba",
+          "description": "Piasek, glina uprawna, ił, torf, własna mieszanka lub nieznana."
+        }
+      }
+    },
+    "save_note": {
+      "name": "Zapisz notatkę",
+      "description": "Zapisuje coś w notatniku lub zmienia notatkę.",
+      "fields": {
+        "note_id": {
+          "name": "Identyfikator notatki",
+          "description": "Pozostaw puste dla nowej notatki."
+        },
+        "title": {
+          "name": "Tytuł",
+          "description": "Opcjonalnie."
+        },
+        "text": {
+          "name": "Tekst",
+          "description": "To, co chcesz zapamiętać."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Pozostaw puste, jeśli to dziś."
+        },
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa lub identyfikator rośliny w ogrodzie. Opcjonalnie."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki. Opcjonalnie."
+        },
+        "photo": {
+          "name": "Zdjęcie",
+          "description": "Identyfikator zdjęcia w Mediach."
+        },
+        "pinned": {
+          "name": "Przypnij",
+          "description": "Utrzymuje notatkę na górze."
+        },
+        "pruning": {
+          "name": "Instrukcja przycinania",
+          "description": "Pokazuje zdjęcie przy obrazkach tej instrukcji przycinania, na przykład pome (jabłoń i grusza). Opcjonalnie."
+        }
+      }
+    },
+    "delete_note": {
+      "name": "Usuń notatkę",
+      "description": "Usuwa notatkę z notatnika.",
+      "fields": {
+        "note_id": {
+          "name": "Identyfikator notatki",
+          "description": "Identyfikator notatki"
+        }
+      }
+    },
+    "set_plant_count": {
+      "name": "Ustaw liczbę roślin",
+      "description": "Zapisuje liczbę roślin, aby można było porównać plon z jednej rośliny.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa lub identyfikator rośliny w ogrodzie."
+        },
+        "count": {
+          "name": "Liczba",
+          "description": "Ile jest roślin."
+        }
+      }
+    },
+    "save_task": {
+      "name": "Zapisz zadanie",
+      "description": "Dodaje do ogrodu własne zadanie lub je zmienia.",
+      "fields": {
+        "task_id": {
+          "name": "Identyfikator zadania",
+          "description": "Pozostaw puste, aby utworzyć nowe zadanie."
+        },
+        "title": {
+          "name": "Zadanie",
+          "description": "Co chcesz zrobić."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Pierwszy termin. Pozostaw puste, jeśli to dziś."
+        },
+        "every": {
+          "name": "Powtarzaj co",
+          "description": "Liczba dni, tygodni, miesięcy lub lat. Puste lub 0 oznacza jeden raz."
+        },
+        "unit": {
+          "name": "Jednostka",
+          "description": "Dni, tygodnie, miesiące lub lata."
+        },
+        "until": {
+          "name": "Do",
+          "description": "Po tym dniu zadanie już nie wraca. Opcjonalnie."
+        },
+        "notes": {
+          "name": "Notatka",
+          "description": "Opcjonalnie."
+        },
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa lub identyfikator rośliny w ogrodzie. Opcjonalnie."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub identyfikator grządki. Opcjonalnie."
+        }
+      }
+    },
+    "complete_task": {
+      "name": "Odhacz zadanie",
+      "description": "Zadanie cykliczne przechodzi na kolejny termin.",
+      "fields": {
+        "task_id": {
+          "name": "Identyfikator zadania",
+          "description": "Które zadanie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Kiedy je wykonano. Pozostaw puste, jeśli to dziś."
+        },
+        "undo": {
+          "name": "Cofnij",
+          "description": "Cofa ostatnie odhaczenie."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Odłóż zadanie",
+      "description": "Przenosi zadanie na późniejszy dzień. Kolejne terminy się nie zmieniają.",
+      "fields": {
+        "task_id": {
+          "name": "Identyfikator zadania",
+          "description": "Które zadanie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Nowy dzień."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Usuń zadanie",
+      "description": "Usuwa własne zadanie.",
+      "fields": {
+        "task_id": {
+          "name": "Identyfikator zadania",
+          "description": "Które zadanie."
+        }
+      }
+    },
+    "postpone_job": {
+      "name": "Odłóż pracę",
+      "description": "Odkłada pracę z kalendarza prac. Do tego dnia nie dostaniesz o niej powiadomienia.",
+      "fields": {
+        "job": {
+          "name": "Praca",
+          "description": "Na przykład fertilize lub harvest."
+        },
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa lub identyfikator rośliny w ogrodzie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Nowy dzień. Pozostaw puste, aby praca wróciła na swój termin."
+        }
+      }
+    }
+  }
+}

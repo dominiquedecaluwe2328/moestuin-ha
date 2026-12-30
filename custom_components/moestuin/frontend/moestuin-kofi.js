@@ -10,6 +10,11 @@ const TEXTS = {
   en: { text: "Harvestino is free to use. A small contribution helps to keep building it.", button: "Support me on Ko-fi" },
   fr: { text: "Harvestino est gratuit. Une petite contribution aide à le faire évoluer.", button: "Soutenez-moi sur Ko-fi" },
   de: { text: "Harvestino ist kostenlos. Ein kleiner Beitrag hilft, es weiterzuentwickeln.", button: "Unterstütze mich auf Ko-fi" },
+  it: { text: "Harvestino è gratuito. Un piccolo contributo aiuta a farlo crescere.", button: "Sostienimi su Ko-fi" },
+  pl: { text: "Harvestino jest bezpłatne. Drobne wsparcie pomaga je dalej rozwijać.", button: "Wesprzyj mnie na Ko-fi" },
+  pt: { text: "O Harvestino é gratuito. Uma pequena contribuição ajuda a continuar a desenvolvê-lo.", button: "Apoie-me no Ko-fi" },
+  es: { text: "Harvestino es gratis. Una pequeña aportación ayuda a seguir desarrollándolo.", button: "Apóyame en Ko-fi" },
+  gl: { text: "Harvestino é de balde. Unha pequena achega axuda a seguir desenvolvéndoo.", button: "Apóiame en Ko-fi" },
 };
 
 const KOFI_URL = "https://ko-fi.com/harvestinoapp";

@@ -5,6 +5,11 @@
  * The calendar itself is worked out in activities.py.
  */
 
+import { inWords, localeFor } from "./moestuin-garden-words.js";
+
+// Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
+const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
 const TEXTS = {
   nl: {
     intro: "Alles wat er in jouw moestuin te doen is, voor jouw planten en het klimaat bij jou. Tik op een maand.",
@@ -77,6 +82,72 @@ const TEXTS = {
     every: (d) => (d % 7 === 0 ? (d === 7 ? "jede Woche" : `alle ${d / 7} Wochen`) : `alle ${d} Tage`), and: "und",
     later: "Verschieben", put_off: (day) => `verschoben auf ${day}`, sooner: "Doch jetzt", own: "Eigene Aufgaben",
     places: { greenhouse: "Gewächshaus", cold_frame: "Frühbeet", pot: "Topf" },
+  },
+  it: {
+    intro: "Tutto quello che c'è da fare nel tuo orto, per le tue piante e il tuo clima. Tocca un mese.", loading: "Carico il calendario…", failed: "Non è stato possibile caricare il calendario.", retry: "Riprova", action_failed: "Salvataggio non riuscito. Riprova.",
+    empty: "Nel tuo orto non ci sono ancora piante. Aggiungi piante o crea un piano annuale per vedere che cosa fare e quando.", quiet: "Un mese tranquillo, non c'è niente da fare.", quiet_filter: "Questo mese non c'è niente di questo tipo da fare.",
+    next: (m) => `Prossimi lavori: ${m}`, now: "Ora", all: "Tutto", previous: "Mese precedente", following: "Mese successivo", overview: "Panoramica di dodici mesi",
+    short: { sow: "Semina", plant: "Trapianto", thin: "Dirado", cuttings: "Talee", water: "Acqua", feed: "Concime", care: "Lavori", harvest: "Raccolto" },
+    categories: { sow: "Semina", plant: "Trapianto", thin: "Diradare e ripicchettare", cuttings: "Talee e divisione", water: "Acqua", feed: "Concime", care: "Altri lavori", harvest: "Raccolto" },
+    show_how: "Guarda come si fa", hide_how: "Nascondi le immagini", done: "Fatto", is_done: "Fatto", due: "Da fare ora", planned: "piano annuale", count: (n) => `${n} ${n === 1 ? "lavoro" : "lavori"}`, spacing: (cm) => `a ${cm} cm`,
+    litres: (l) => `circa ${l} litri per m² a settimana`, every: (d) => (d % 7 === 0 ? (d === 7 ? "ogni settimana" : `ogni ${d / 7} settimane`) : `ogni ${d} giorni`), and: "e",
+    later: "Rimanda", put_off: (day) => `rimandato a ${day}`, sooner: "Meglio adesso", own: "Le mie attività", places: { greenhouse: "serra", cold_frame: "cassone", pot: "vaso" },
+  },
+  pl: {
+    intro: "Wszystko, co jest do zrobienia w Twoim ogrodzie, dla Twoich roślin i klimatu. Dotknij miesiąca.", loading: "Wczytuję kalendarz…", failed: "Nie udało się wczytać kalendarza.", retry: "Spróbuj ponownie", action_failed: "Nie udało się zapisać. Spróbuj ponownie.",
+    empty: "W Twoim ogrodzie nie ma jeszcze roślin. Dodaj rośliny lub utwórz plan roczny, aby zobaczyć, co i kiedy zrobić.", quiet: "Spokojny miesiąc, nic nie trzeba robić.", quiet_filter: "W tym miesiącu nie ma takich prac.",
+    next: (m) => `Następne prace: ${m}`, now: "Teraz", all: "Wszystko", previous: "Poprzedni miesiąc", following: "Następny miesiąc", overview: "Przegląd dwunastu miesięcy",
+    short: { sow: "Siew", plant: "Sadzenie", thin: "Przerywanie", cuttings: "Sadzonki", water: "Woda", feed: "Nawóz", care: "Prace", harvest: "Zbiory" },
+    categories: { sow: "Siew", plant: "Sadzenie", thin: "Przerywanie i pikowanie", cuttings: "Sadzonki i dzielenie", water: "Podlewanie", feed: "Nawożenie", care: "Inne prace", harvest: "Zbiory" },
+    show_how: "Zobacz, jak to zrobić", hide_how: "Ukryj obrazki", done: "Zrobione", is_done: "Zrobione", due: "Zrób teraz", planned: "plan roczny", count: (n) => `${n} ${plural(n, "praca", "prace", "prac")}`, spacing: (cm) => `co ${cm} cm`,
+    litres: (l) => `około ${l} litrów na m² tygodniowo`, every: (d) => (d % 7 === 0 ? (d === 7 ? "co tydzień" : `co ${d / 7} ${plural(d / 7, "tydzień", "tygodnie", "tygodni")}`) : `co ${d} dni`), and: "i",
+    later: "Odłóż", put_off: (day) => `odłożone do ${day}`, sooner: "Jednak teraz", own: "Własne zadania", places: { greenhouse: "szklarnia", cold_frame: "inspekt", pot: "donica" },
+  },
+  pt: {
+    intro: "Tudo o que há para fazer na sua horta, para as suas plantas e o seu clima. Toque num mês.", loading: "A carregar o calendário…", failed: "Não foi possível carregar o calendário.", retry: "Tentar de novo", action_failed: "Não foi possível guardar. Tente de novo.",
+    empty: "Ainda não há plantas na sua horta. Adicione plantas ou faça um plano anual para ver o que fazer e quando.", quiet: "Um mês calmo, não há nada que tenha de fazer.", quiet_filter: "Este mês não há nada deste tipo para fazer.",
+    next: (m) => `Próximos trabalhos: ${m}`, now: "Agora", all: "Tudo", previous: "Mês anterior", following: "Mês seguinte", overview: "Resumo de doze meses",
+    short: { sow: "Semear", plant: "Plantar", thin: "Desbaste", cuttings: "Estacas", water: "Água", feed: "Adubo", care: "Trabalhos", harvest: "Colheita" },
+    categories: { sow: "Semear", plant: "Plantar", thin: "Desbastar e repicar", cuttings: "Estacas e divisão", water: "Água", feed: "Adubo", care: "Outros trabalhos", harvest: "Colheita" },
+    show_how: "Ver como se faz", hide_how: "Esconder as imagens", done: "Feito", is_done: "Feito", due: "Fazer agora", planned: "plano anual", count: (n) => `${n} ${n === 1 ? "trabalho" : "trabalhos"}`, spacing: (cm) => `a ${cm} cm`,
+    litres: (l) => `cerca de ${l} litros por m² por semana`, every: (d) => (d % 7 === 0 ? (d === 7 ? "todas as semanas" : `a cada ${d / 7} semanas`) : `a cada ${d} dias`), and: "e",
+    later: "Adiar", put_off: (day) => `adiado para ${day}`, sooner: "Afinal, agora", own: "As minhas tarefas", places: { greenhouse: "estufa", cold_frame: "estufim", pot: "vaso" },
+  },
+  es: {
+    intro: "Todo lo que hay que hacer en tu huerto, según tus plantas y tu clima. Toca un mes.",
+    loading: "Cargando el calendario…", failed: "No se ha podido cargar el calendario.", retry: "Reintentar",
+    action_failed: "No se ha podido guardar. Inténtalo de nuevo.",
+    empty: "Todavía no hay plantas en tu huerto. Añade plantas o haz un plan anual para ver qué puedes hacer y cuándo.",
+    quiet: "Un mes tranquilo: no tienes que hacer nada.", quiet_filter: "Este mes no hay nada de este tipo.",
+    next: (m) => `Próximas labores: ${m}`,
+    now: "Ahora", all: "Todo", previous: "Mes anterior", following: "Mes siguiente", overview: "Resumen de doce meses",
+    short: { sow: "Siembra", plant: "Plantación", thin: "Aclareo", cuttings: "Esquejes", water: "Riego", feed: "Abonado", care: "Labores", harvest: "Cosecha" },
+    categories: { sow: "Siembra", plant: "Plantación", thin: "Aclareo y repicado", cuttings: "Esquejes y división", water: "Riego", feed: "Abonado", care: "Otras labores", harvest: "Cosecha" },
+    show_how: "Ver cómo se hace", hide_how: "Ocultar las imágenes",
+    done: "Hecho", is_done: "Hecho", due: "Toca ahora", planned: "plan anual",
+    count: (n) => `${n} ${n === 1 ? "labor" : "labores"}`,
+    spacing: (cm) => `a ${cm} cm`, litres: (l) => `unos ${l} litros por m² a la semana`,
+    every: (d) => (d % 7 === 0 ? (d === 7 ? "cada semana" : `cada ${d / 7} semanas`) : `cada ${d} días`), and: "y",
+    later: "Aplazar", put_off: (day) => `aplazado hasta el ${day}`, sooner: "Mejor ahora", own: "Tareas propias",
+    places: { greenhouse: "invernadero", cold_frame: "cajonera", pot: "maceta" },
+  },
+  gl: {
+    intro: "Todo o que hai que facer na túa horta, segundo as túas plantas e o teu clima. Toca un mes.",
+    loading: "Cargando o calendario…", failed: "Non se puido cargar o calendario.", retry: "Tentar de novo",
+    action_failed: "Non se puido gardar. Téntao de novo.",
+    empty: "Aínda non hai plantas na túa horta. Engade plantas ou fai un plan anual para ver que podes facer e cando.",
+    quiet: "Un mes tranquilo: non tes que facer nada.", quiet_filter: "Este mes non hai nada deste tipo.",
+    next: (m) => `Próximas labores: ${m}`,
+    now: "Agora", all: "Todo", previous: "Mes anterior", following: "Mes seguinte", overview: "Resumo de doce meses",
+    short: { sow: "Sementeira", plant: "Plantación", thin: "Rareo", cuttings: "Gallos", water: "Rega", feed: "Aboamento", care: "Labores", harvest: "Colleita" },
+    categories: { sow: "Sementeira", plant: "Plantación", thin: "Rareo e repicado", cuttings: "Gallos e división", water: "Rega", feed: "Aboamento", care: "Outras labores", harvest: "Colleita" },
+    show_how: "Ver como se fai", hide_how: "Agochar as imaxes",
+    done: "Feito", is_done: "Feito", due: "Toca agora", planned: "plan anual",
+    count: (n) => `${n} ${n === 1 ? "labor" : "labores"}`,
+    spacing: (cm) => `a ${cm} cm`, litres: (l) => `uns ${l} litros por m² á semana`,
+    every: (d) => (d % 7 === 0 ? (d === 7 ? "cada semana" : `cada ${d / 7} semanas`) : `cada ${d} días`), and: "e",
+    later: "Aprazar", put_off: (day) => `aprazado ata o ${day}`, sooner: "Mellor agora", own: "Tarefas propias",
+    places: { greenhouse: "invernadoiro", cold_frame: "caixoeira", pot: "testo" },
   },
 };
 
@@ -161,7 +232,7 @@ class MoestuinActivities extends HTMLElement {
 
   _name(month, options) {
     const locale = this._lang === "en" ? "en-GB" : this._lang;
-    return new Date(month.year, month.month - 1, 15).toLocaleDateString(locale, options);
+    return inWords(new Date(month.year, month.month - 1, 15).toLocaleDateString(localeFor(locale), options), locale);
   }
 
   _of(month, category) {
@@ -200,7 +271,7 @@ class MoestuinActivities extends HTMLElement {
 
   _days(dates) {
     const locale = this._lang === "en" ? "en-GB" : this._lang;
-    const long = (iso, options) => new Date(`${iso}T12:00:00`).toLocaleDateString(locale, options);
+    const long = (iso, options) => inWords(new Date(`${iso}T12:00:00`).toLocaleDateString(localeFor(locale), options), locale);
     const texts = dates.map((iso, i) =>
       i === dates.length - 1 || iso.slice(0, 7) !== dates[i + 1].slice(0, 7) ? long(iso, { day: "numeric", month: "long" }) : long(iso, { day: "numeric" })
     );

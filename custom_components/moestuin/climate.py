@@ -11,8 +11,14 @@ Mediterranean, May along the Atlantic coast and in the north, June above 600 m).
 The far north follows the Norwegian Horticultural Society and the planting dates of the
 universities of Minnesota and Vermont. Where winter hardly freezes, the seasons are turned
 around: those calendars are in data/calendars.json, see tools/gen_calendars.py.
+Which zone a place is in was checked in December 2026 against daily measurements of about 1,300 weather
+stations (NOAA GHCN-Daily and GSOD, 2004 to 2025): the last frost in four years out of five, the first
+frost in autumn, the heat of July and the rain in summer. The plains and the dry inland zone came out of
+that comparison, and so did the mild Atlantic coast.
+Spain was checked again town by town, for all its regions, against 90 stations: warm by the southern sea,
+mild on the slopes above it and on the Canary Islands, late frost on the high plains of Granada.
 Zones of North American places follow from the average last frost there. Jordan has three zones: the valley
-below sea level, the highlands and the high south.
+below sea level, the highlands with the desert, and the highest ground.
 The southern hemisphere follows the same rules half a year later, see south.py.
 """
 
@@ -40,8 +46,11 @@ from .const import (
     COOL,
     FERTILIZE_MONTHS,
     FROST_SEASON_MONTHS,
+    INLAND,
     MILD,
     NORDIC,
+    OCEANIC,
+    PLAINS,
     REVIEW_MONTH,
     SOUTH,
     SOW_SEASON_MONTHS,
@@ -79,6 +88,8 @@ CALENDARS_FILE: Final = Path(__file__).parent / "data" / "calendars.json"
 HIGH_GROUND_M: Final = 600
 # On the British Isles it cools down sooner on the way up.
 HIGH_GROUND_ISLES_M: Final = 250
+# Around the hot plains it is a little cooler from this height.
+HIGH_PLAINS_M: Final = 500
 # From this height it is also short around the Mediterranean.
 MOUNTAIN_M: Final = 1000
 
@@ -90,7 +101,7 @@ PLACES: Final[tuple[tuple[str, float, float, str], ...]] = (
     ("Luxembourg", 49.6, 6.1, TEMPERATE),
     # United Kingdom, Ireland
     ("London", 51.5, -0.1, TEMPERATE), ("Norwich", 52.6, 1.3, TEMPERATE), ("Southampton", 50.9, -1.4, TEMPERATE),
-    ("Plymouth", 50.4, -4.1, TEMPERATE), ("Bristol", 51.5, -2.6, TEMPERATE), ("Cardiff", 51.5, -3.2, TEMPERATE),
+    ("Plymouth", 50.4, -4.1, OCEANIC), ("Bristol", 51.5, -2.6, TEMPERATE), ("Cardiff", 51.5, -3.2, TEMPERATE),
     ("Aberystwyth", 52.4, -4.1, TEMPERATE), ("Bangor", 53.2, -4.1, TEMPERATE), ("Birmingham", 52.5, -1.9, TEMPERATE),
     ("Lincoln", 53.2, -0.5, TEMPERATE), ("Manchester", 53.5, -2.2, TEMPERATE), ("Leeds", 53.8, -1.5, TEMPERATE),
     ("York", 54.0, -1.1, TEMPERATE), ("Lancaster", 54.0, -2.8, TEMPERATE), ("Middlesbrough", 54.6, -1.2, COOL),
@@ -98,13 +109,13 @@ PLACES: Final[tuple[tuple[str, float, float, str], ...]] = (
     ("Glasgow", 55.9, -4.3, COOL), ("Dumfries", 55.1, -3.6, COOL), ("Aberdeen", 57.1, -2.1, COOL),
     ("Inverness", 57.5, -4.2, COOL), ("Lerwick", 60.2, -1.1, COOL), ("Stornoway", 58.2, -6.4, COOL),
     ("Belfast", 54.6, -5.9, COOL), ("Derry", 55.0, -7.3, COOL), ("Dublin", 53.3, -6.3, TEMPERATE),
-    ("Cork", 51.9, -8.5, TEMPERATE), ("Galway", 53.3, -9.1, TEMPERATE), ("Sligo", 54.3, -8.5, TEMPERATE),
+    ("Cork", 51.9, -8.5, OCEANIC), ("Galway", 53.3, -9.1, TEMPERATE), ("Sligo", 54.3, -8.5, TEMPERATE),
     # France
     ("Lille", 50.6, 3.1, TEMPERATE), ("Paris", 48.9, 2.4, TEMPERATE), ("Caen", 49.2, -0.4, TEMPERATE),
-    ("Brest", 48.4, -4.5, TEMPERATE), ("Nantes", 47.2, -1.6, TEMPERATE), ("Tours", 47.4, 0.7, TEMPERATE),
-    ("Reims", 49.3, 4.0, TEMPERATE), ("Bordeaux", 44.8, -0.6, TEMPERATE), ("Biarritz", 43.5, -1.6, TEMPERATE),
-    ("Toulouse", 43.6, 1.4, TEMPERATE), ("Limoges", 45.8, 1.3, TEMPERATE), ("Lyon", 45.8, 4.8, TEMPERATE),
-    ("Dijon", 47.3, 5.0, TEMPERATE), ("Clermont-Ferrand", 45.8, 3.1, TEMPERATE), ("Valence", 44.9, 4.9, TEMPERATE),
+    ("Brest", 48.4, -4.5, OCEANIC), ("Nantes", 47.2, -1.6, TEMPERATE), ("Tours", 47.4, 0.7, TEMPERATE),
+    ("Reims", 49.3, 4.0, TEMPERATE), ("Bordeaux", 44.8, -0.6, PLAINS), ("Biarritz", 43.5, -1.6, OCEANIC),
+    ("Toulouse", 43.6, 1.4, PLAINS), ("Limoges", 45.8, 1.3, TEMPERATE), ("Lyon", 45.8, 4.8, PLAINS),
+    ("Dijon", 47.3, 5.0, TEMPERATE), ("Clermont-Ferrand", 45.8, 3.1, TEMPERATE), ("Valence", 44.9, 4.9, PLAINS),
     ("Nancy", 48.7, 6.2, TEMPERATE), ("Strasbourg", 48.6, 7.8, TEMPERATE), ("Grenoble", 45.2, 5.7, TEMPERATE),
     ("Avignon", 43.9, 4.8, MILD), ("Montpellier", 43.6, 3.9, MILD), ("Perpignan", 42.7, 2.9, MILD),
     ("Marseille", 43.3, 5.4, MILD), ("Nice", 43.7, 7.3, MILD), ("Ajaccio", 41.9, 8.7, MILD),
@@ -117,13 +128,13 @@ PLACES: Final[tuple[tuple[str, float, float, str], ...]] = (
     ("Nuremberg", 49.5, 11.1, CONTINENTAL), ("Munich", 48.1, 11.6, CONTINENTAL), ("Ulm", 48.4, 10.0, CONTINENTAL),
     # Switzerland, Austria, Liechtenstein
     ("Geneva", 46.2, 6.1, TEMPERATE), ("Basel", 47.6, 7.6, TEMPERATE), ("Bern", 46.9, 7.4, CONTINENTAL),
-    ("Zurich", 47.4, 8.5, CONTINENTAL), ("Lugano", 46.0, 9.0, TEMPERATE), ("Innsbruck", 47.3, 11.4, CONTINENTAL),
+    ("Zurich", 47.4, 8.5, CONTINENTAL), ("Lugano", 46.0, 9.0, PLAINS), ("Innsbruck", 47.3, 11.4, CONTINENTAL),
     ("Salzburg", 47.8, 13.0, CONTINENTAL), ("Linz", 48.3, 14.3, CONTINENTAL), ("Vienna", 48.2, 16.4, CONTINENTAL),
     ("Graz", 47.1, 15.4, CONTINENTAL), ("Klagenfurt", 46.6, 14.3, CONTINENTAL),
     # Central Europe
     ("Prague", 50.1, 14.4, CONTINENTAL), ("Brno", 49.2, 16.6, CONTINENTAL), ("Bratislava", 48.1, 17.1, CONTINENTAL),
-    ("Kosice", 48.7, 21.3, CONTINENTAL), ("Budapest", 47.5, 19.0, CONTINENTAL), ("Szeged", 46.3, 20.1, CONTINENTAL),
-    ("Ljubljana", 46.1, 14.5, CONTINENTAL), ("Zagreb", 45.8, 16.0, CONTINENTAL), ("Szczecin", 53.4, 14.6, CONTINENTAL),
+    ("Kosice", 48.7, 21.3, CONTINENTAL), ("Budapest", 47.5, 19.0, PLAINS), ("Szeged", 46.3, 20.1, PLAINS),
+    ("Ljubljana", 46.1, 14.5, CONTINENTAL), ("Zagreb", 45.8, 16.0, PLAINS), ("Szczecin", 53.4, 14.6, CONTINENTAL),
     ("Gdansk", 54.4, 18.6, CONTINENTAL), ("Poznan", 52.4, 16.9, CONTINENTAL), ("Warsaw", 52.2, 21.0, CONTINENTAL),
     ("Krakow", 50.1, 19.9, CONTINENTAL), ("Wroclaw", 51.1, 17.0, CONTINENTAL), ("Bialystok", 53.1, 23.2, COOL),
     # Neighbours, so gardens just across the border get a sensible zone too
@@ -131,23 +142,50 @@ PLACES: Final[tuple[tuple[str, float, float, str], ...]] = (
     ("Oslo", 59.9, 10.8, COOL), ("Bergen", 60.4, 5.3, COOL), ("Gothenburg", 57.7, 12.0, COOL),
     ("Stockholm", 59.3, 18.1, COOL), ("Helsinki", 60.2, 24.9, COOL), ("Tallinn", 59.4, 24.8, COOL),
     ("Riga", 56.9, 24.1, COOL), ("Vilnius", 54.7, 25.3, COOL),
-    ("Milan", 45.5, 9.2, TEMPERATE), ("Turin", 45.1, 7.7, TEMPERATE), ("Venice", 45.4, 12.3, TEMPERATE),
-    ("Bologna", 44.5, 11.3, TEMPERATE), ("Bolzano", 46.5, 11.4, CONTINENTAL), ("Genoa", 44.4, 8.9, MILD),
+    ("Milan", 45.5, 9.2, PLAINS), ("Turin", 45.1, 7.7, PLAINS), ("Venice", 45.4, 12.3, PLAINS),
+    ("Bologna", 44.5, 11.3, PLAINS), ("Bolzano", 46.5, 11.4, PLAINS), ("Genoa", 44.4, 8.9, MILD),
     ("Florence", 43.8, 11.3, MILD), ("Rome", 41.9, 12.5, MILD), ("Bari", 41.1, 16.9, MILD),
-    ("Palermo", 38.1, 13.4, WARM), ("Cagliari", 39.2, 9.1, MILD), ("Trieste", 45.6, 13.8, TEMPERATE),
-    ("Rijeka", 45.3, 14.4, TEMPERATE), ("Split", 43.5, 16.4, MILD), ("Barcelona", 41.4, 2.2, MILD),
-    ("Valencia", 39.5, -0.4, MILD), ("Seville", 37.4, -6.0, WARM), ("Madrid", 40.4, -3.7, TEMPERATE),
-    ("Zaragoza", 41.6, -0.9, TEMPERATE), ("Bilbao", 43.3, -2.9, TEMPERATE), ("A Coruna", 43.4, -8.4, TEMPERATE),
-    ("Porto", 41.1, -8.6, MILD), ("Lisbon", 38.7, -9.1, MILD), ("Belgrade", 44.8, 20.5, CONTINENTAL),
-    ("Sarajevo", 43.9, 18.4, CONTINENTAL), ("Bucharest", 44.4, 26.1, CONTINENTAL), ("Cluj", 46.8, 23.6, CONTINENTAL),
+    ("Palermo", 38.1, 13.4, WARM), ("Cagliari", 39.2, 9.1, MILD), ("Trieste", 45.6, 13.8, PLAINS),
+    ("Rijeka", 45.3, 14.4, PLAINS), ("Split", 43.5, 16.4, MILD), ("Barcelona", 41.4, 2.2, MILD),
+    ("Valencia", 39.5, -0.4, MILD),
+    ("Bilbao", 43.3, -2.9, OCEANIC), ("A Coruna", 43.4, -8.4, OCEANIC),
+    ("Porto", 41.1, -8.6, MILD), ("Lisbon", 38.7, -9.1, MILD), ("Belgrade", 44.8, 20.5, PLAINS),
+    ("Sarajevo", 43.9, 18.4, CONTINENTAL), ("Bucharest", 44.4, 26.1, PLAINS), ("Cluj", 46.8, 23.6, CONTINENTAL),
     ("Sofia", 42.7, 23.3, CONTINENTAL), ("Lviv", 49.8, 24.0, CONTINENTAL), ("Athens", 38.0, 23.7, MILD),
     ("Thessaloniki", 40.6, 22.9, MILD), ("Tirana", 41.3, 19.8, MILD), ("Istanbul", 41.0, 29.0, MILD),
-    ("Odesa", 46.5, 30.7, CONTINENTAL), ("Kyiv", 50.5, 30.5, CONTINENTAL),
+    ("Odesa", 46.5, 30.7, PLAINS), ("Kyiv", 50.5, 30.5, CONTINENTAL),
+    # Hardly any frost and cool summers along the Atlantic coast
+    ("Penzance", 50.1, -5.5, OCEANIC), ("Saint Helier", 49.2, -2.1, OCEANIC), ("Saint Peter Port", 49.5, -2.5, OCEANIC),
+    ("Killarney", 52.1, -9.5, OCEANIC), ("Waterford", 52.3, -7.1, OCEANIC), ("Cherbourg", 49.6, -1.6, OCEANIC),
+    ("Quimper", 48.0, -4.1, OCEANIC), ("Lorient", 47.7, -3.4, OCEANIC), ("Saint-Brieuc", 48.5, -2.8, OCEANIC),
+    ("La Rochelle", 46.2, -1.2, OCEANIC), ("San Sebastian", 43.3, -2.0, OCEANIC), ("Santander", 43.5, -3.8, OCEANIC),
+    ("Gijon", 43.5, -5.7, OCEANIC), ("Santiago de Compostela", 42.9, -8.5, OCEANIC), ("Ribadeo", 43.5, -7.0, OCEANIC), ("Luarca", 43.5, -6.5, OCEANIC),
+    ("Mahon", 39.9, 4.3, MILD), ("Ibiza", 38.9, 1.4, MILD), ("Lugo", 43.0, -7.6, TEMPERATE),
+    ("Tarragona", 41.1, 1.3, MILD), ("Castellon", 40.0, 0.0, MILD), ("Girona", 42.0, 2.8, MILD), ("Palma", 39.6, 2.7, MILD),
+    ("Vigo", 42.2, -8.7, MILD), ("Braga", 41.5, -8.4, MILD), ("Coimbra", 40.2, -8.4, MILD), ("Leiria", 39.7, -8.8, MILD),
+    ("Setubal", 38.5, -8.9, MILD), ("Sines", 38.0, -8.9, MILD), ("Lagos", 37.1, -8.7, WARM),
+    ("Ponta Delgada", 37.7, -25.7, MILD), ("Angra do Heroismo", 38.7, -27.2, MILD), ("Horta", 38.5, -28.6, MILD),
+    # Italy
+    ("Verona", 45.4, 11.0, PLAINS), ("Parma", 44.8, 10.3, PLAINS), ("Ferrara", 44.8, 11.6, PLAINS), ("Udine", 46.1, 13.2, PLAINS),
+    ("Trento", 46.1, 11.1, PLAINS), ("Belluno", 46.1, 12.2, CONTINENTAL), ("Cuneo", 44.4, 7.5, CONTINENTAL),
+    ("Rimini", 44.1, 12.6, MILD), ("Ancona", 43.6, 13.5, MILD), ("Pescara", 42.5, 14.2, MILD), ("Perugia", 43.1, 12.4, MILD),
+    ("Naples", 40.9, 14.3, MILD), ("Cosenza", 39.3, 16.3, MILD), ("Lecce", 40.4, 18.2, MILD), ("Olbia", 40.9, 9.5, MILD),
+    ("Reggio Calabria", 38.1, 15.7, WARM), ("Trapani", 38.0, 12.5, WARM), ("Ragusa", 36.9, 14.7, WARM),
+    # Poland
+    ("Lodz", 51.8, 19.5, CONTINENTAL), ("Lublin", 51.2, 22.6, CONTINENTAL), ("Rzeszow", 50.0, 22.0, CONTINENTAL),
+    ("Kielce", 50.9, 20.6, CONTINENTAL), ("Katowice", 50.3, 19.0, CONTINENTAL), ("Opole", 50.7, 17.9, CONTINENTAL),
+    ("Torun", 53.0, 18.6, CONTINENTAL), ("Koszalin", 54.2, 16.2, CONTINENTAL), ("Olsztyn", 53.8, 20.5, CONTINENTAL),
+    ("Suwalki", 54.1, 22.9, COOL),
+    # The plains of south-east Europe: frost until early April, long hot summers
+    ("Pecs", 46.1, 18.2, PLAINS), ("Debrecen", 47.5, 21.6, PLAINS), ("Osijek", 45.6, 18.7, PLAINS),
+    ("Novi Sad", 45.3, 19.8, PLAINS), ("Nis", 43.3, 21.9, PLAINS), ("Skopje", 42.0, 21.4, PLAINS),
+    ("Craiova", 44.3, 23.8, PLAINS), ("Constanta", 44.2, 28.6, PLAINS), ("Galati", 45.4, 28.0, PLAINS),
+    ("Timisoara", 45.8, 21.2, PLAINS), ("Plovdiv", 42.1, 24.8, PLAINS), ("Burgas", 42.5, 27.5, PLAINS), ("Varna", 43.2, 27.9, PLAINS),
+    ("Sion", 46.2, 7.4, PLAINS),
     # The far south
-    ("Malaga", 36.7, -4.4, WARM), ("Almeria", 36.8, -2.5, WARM), ("Cadiz", 36.5, -6.3, WARM),
-    ("Murcia", 38.0, -1.1, WARM), ("Faro", 37.0, -7.9, WARM), ("Catania", 37.5, 15.1, WARM),
+    ("Faro", 37.0, -7.9, WARM), ("Catania", 37.5, 15.1, WARM),
     ("Valletta", 35.9, 14.5, WARM), ("Heraklion", 35.3, 25.1, WARM), ("Rhodes", 36.4, 28.2, WARM),
-    ("Nicosia", 35.2, 33.4, WARM), ("Funchal", 32.6, -16.9, WARM), ("Las Palmas", 28.1, -15.4, WARM),
+    ("Nicosia", 35.2, 33.4, WARM), ("Funchal", 32.6, -16.9, WARM),
     # The far north
     ("Trondheim", 63.4, 10.4, NORDIC), ("Bodo", 67.3, 14.4, NORDIC), ("Tromso", 69.6, 19.0, NORDIC),
     ("Lillehammer", 61.1, 10.5, NORDIC), ("Ostersund", 63.2, 14.6, NORDIC), ("Umea", 63.8, 20.3, NORDIC),
@@ -155,17 +193,82 @@ PLACES: Final[tuple[tuple[str, float, float, str], ...]] = (
     ("Oulu", 65.0, 25.5, NORDIC), ("Rovaniemi", 66.5, 25.7, NORDIC), ("Reykjavik", 64.1, -21.9, NORDIC),
     ("Akureyri", 65.7, -18.1, NORDIC), ("Torshavn", 62.0, -6.8, NORDIC),
 )
+# Spain and inland Portugal, Italy and Greece are high and low close to the coast, so these places have their own height
+# (in metres): they do not count for a garden far below them, and a garden far above them is a zone cooler.
+INLAND_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
+    # Hot, dry summers and light frost until March or early April
+    ("Madrid", 40.4, -3.7, INLAND, 650), ("Toledo", 39.9, -4.0, INLAND, 520), ("Ciudad Real", 39.0, -3.9, INLAND, 630),
+    ("Albacete", 39.0, -1.9, INLAND, 690), ("Cuenca", 40.1, -2.1, INLAND, 950), ("Caceres", 39.5, -6.4, INLAND, 440),
+    ("Badajoz", 38.9, -7.0, INLAND, 185), ("Cordoba", 37.9, -4.8, INLAND, 110), ("Jaen", 37.8, -3.8, INLAND, 570),
+    ("Granada", 37.2, -3.6, INLAND, 680), ("Zaragoza", 41.6, -0.9, INLAND, 220), ("Huesca", 42.1, -0.4, INLAND, 480),
+    ("Lleida", 41.6, 0.6, INLAND, 170), ("Logrono", 42.5, -2.4, INLAND, 380), ("Ourense", 42.3, -7.9, INLAND, 140),
+    ("Ponferrada", 42.6, -6.6, INLAND, 530),
+    ("Pozoblanco", 38.4, -4.8, INLAND, 650), ("Ubeda", 38.0, -3.4, INLAND, 740),
+    ("Castelo Branco", 39.8, -7.5, INLAND, 380), ("Portalegre", 39.3, -7.4, INLAND, 480), ("Evora", 38.6, -7.9, INLAND, 300),
+    ("Beja", 38.0, -7.9, INLAND, 280), ("Santarem", 39.2, -8.7, INLAND, 100), ("Viseu", 40.7, -7.9, INLAND, 480),
+    ("Vila Real", 41.3, -7.7, INLAND, 450), ("Mirandela", 41.5, -7.2, INLAND, 220),
+    ("Foggia", 41.5, 15.5, INLAND, 80), ("Matera", 40.7, 16.6, INLAND, 400), ("Enna", 37.6, 14.3, INLAND, 930),
+    ("Larissa", 39.6, 22.4, INLAND, 75), ("Ioannina", 39.7, 20.8, INLAND, 480), ("Kozani", 40.3, 21.8, INLAND, 650),
+    # The high plains and valleys: frost until late April or May
+    ("Valladolid", 41.6, -4.7, CONTINENTAL, 700), ("Zamora", 41.5, -5.7, CONTINENTAL, 650),
+    ("Salamanca", 41.0, -5.7, CONTINENTAL, 790), ("Leon", 42.6, -5.6, CONTINENTAL, 850),
+    ("Burgos", 42.3, -3.7, CONTINENTAL, 860), ("Soria", 41.8, -2.5, CONTINENTAL, 1060),
+    ("Segovia", 40.9, -4.1, CONTINENTAL, 1000), ("Avila", 40.7, -4.7, CONTINENTAL, 1130),
+    ("Guadalajara", 40.7, -3.2, CONTINENTAL, 690), ("Teruel", 40.3, -1.1, CONTINENTAL, 900),
+    ("Pamplona", 42.8, -1.6, PLAINS, 450), ("Vitoria", 42.8, -2.7, TEMPERATE, 510),
+    ("Braganca", 41.8, -6.8, CONTINENTAL, 690), ("Guarda", 40.5, -7.3, CONTINENTAL, 1000),
+    ("L'Aquila", 42.4, 13.4, CONTINENTAL, 700), ("Tripoli", 37.5, 22.4, CONTINENTAL, 650),
+    # The south coast of Spain: warm by the sea, mild on the slopes from about 400 m
+    ("Huelva", 37.3, -6.9, WARM, 25), ("Seville", 37.4, -6.0, WARM, 10), ("Jerez", 36.7, -6.1, WARM, 50),
+    ("Cadiz", 36.5, -6.3, WARM, 10), ("Algeciras", 36.1, -5.5, WARM, 20), ("Marbella", 36.5, -4.9, WARM, 20),
+    ("Malaga", 36.7, -4.4, WARM, 10), ("Alora", 36.8, -4.7, WARM, 200), ("Motril", 36.7, -3.5, WARM, 45),
+    ("Almeria", 36.8, -2.5, WARM, 20), ("Lorca", 37.7, -1.7, WARM, 350), ("Cartagena", 37.6, -1.0, WARM, 10),
+    ("Murcia", 38.0, -1.1, WARM, 45), ("Alicante", 38.3, -0.5, WARM, 10),
+    # The Canary Islands: no frost at all up to about 1,000 m, but cooler and damper on the way up
+    ("Las Palmas", 28.1, -15.4, WARM, 10), ("Maspalomas", 27.8, -15.6, WARM, 10), ("Arrecife", 29.0, -13.5, WARM, 10),
+    ("Puerto del Rosario", 28.5, -13.9, WARM, 10), ("Santa Cruz de Tenerife", 28.47, -16.25, WARM, 10),
+    ("Puerto de la Cruz", 28.4, -16.5, WARM, 10), ("Adeje", 28.1, -16.7, WARM, 10),
+    ("San Sebastian de la Gomera", 28.1, -17.1, WARM, 10), ("Santa Cruz de La Palma", 28.7, -17.8, WARM, 10),
+    ("La Restinga", 27.6, -18.0, WARM, 10),
+)
+# Mountain towns. Without a known height they only count for gardens in or near the town itself.
+MOUNTAIN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
+    ("Embrun", 44.6, 6.5, CONTINENTAL, 870), ("Le Puy-en-Velay", 45.0, 3.9, COOL, 700), ("Briancon", 44.9, 6.6, COOL, 1300),
+    ("Chamonix", 45.9, 6.9, COOL, 1040), ("Andorra la Vella", 42.5, 1.5, CONTINENTAL, 1020),
+    ("Puigcerda", 42.4, 1.9, CONTINENTAL, 1200), ("Vielha", 42.7, 0.8, CONTINENTAL, 975), ("Benasque", 42.6, 0.5, CONTINENTAL, 1140),
+    ("Jaca", 42.6, -0.6, CONTINENTAL, 820), ("Vic", 41.9, 2.3, PLAINS, 490), ("Morella", 40.6, -0.1, CONTINENTAL, 980),
+    ("Molina de Aragon", 40.8, -1.9, CONTINENTAL, 1060), ("Reinosa", 43.0, -4.1, COOL, 850),
+    ("Cangas del Narcea", 43.2, -6.5, TEMPERATE, 380), ("Requena", 39.5, -1.1, INLAND, 690), ("Alcoy", 38.7, -0.5, MILD, 560),
+    ("Villena", 38.6, -0.9, INLAND, 505), ("Jumilla", 38.5, -1.3, INLAND, 510), ("Caravaca", 38.1, -1.9, INLAND, 625),
+    ("Velez-Rubio", 37.6, -2.1, INLAND, 840), ("Baza", 37.5, -2.8, CONTINENTAL, 845), ("Guadix", 37.3, -3.1, CONTINENTAL, 915),
+    ("Capileira", 37.0, -3.4, CONTINENTAL, 1430), ("Antequera", 37.0, -4.6, INLAND, 515), ("Ronda", 36.7, -5.2, INLAND, 740),
+    ("Aracena", 37.9, -6.6, INLAND, 680),
+    ("La Laguna", 28.49, -16.32, MILD, 600), ("Vilaflor", 28.2, -16.6, MILD, 1400), ("Las Canadas", 28.3, -16.5, COOL, 2150),
+    ("Aosta", 45.7, 7.3, PLAINS, 580), ("Cortina d'Ampezzo", 46.5, 12.1, COOL, 1220), ("Dobbiaco", 46.7, 12.2, COOL, 1230),
+    ("Tarvisio", 46.5, 13.6, COOL, 750), ("Livigno", 46.5, 10.1, NORDIC, 1820),
+    ("Davos", 46.8, 9.8, NORDIC, 1560), ("St. Moritz", 46.5, 9.8, NORDIC, 1820),
+    ("Zell am See", 47.3, 12.8, COOL, 760), ("Kitzbuhel", 47.4, 12.4, COOL, 760),
+    ("Garmisch-Partenkirchen", 47.5, 11.1, COOL, 710), ("Oberstdorf", 47.4, 10.3, COOL, 810),
+    ("Freudenstadt", 48.5, 8.4, COOL, 730), ("Oberwiesenthal", 50.4, 13.0, COOL, 910),
+    ("Zakopane", 49.3, 20.0, COOL, 850), ("Poprad", 49.1, 20.3, COOL, 670), ("Karpacz", 50.8, 15.8, COOL, 600),
+    ("Miercurea Ciuc", 46.4, 25.8, COOL, 660), ("Kranjska Gora", 46.5, 13.8, COOL, 810), ("Gospic", 44.5, 15.4, CONTINENTAL, 560),
+    ("Roros", 62.6, 11.4, NORDIC, 630),
+)
+# A place counts for gardens up to this much below it, and a garden this much above it is a zone cooler.
+BELOW_M: Final = 300
+ABOVE_M: Final = 400
+NEAR_TOWN_KM: Final = 25
 # In North America many people garden far above the sea, so a place has its own height (in metres):
 # only gardens much higher than the nearest place get a cooler zone.
 AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     # Pacific coast
-    ("Vancouver", 49.2, -123.1, TEMPERATE, 10), ("Victoria", 48.4, -123.4, TEMPERATE, 20),
+    ("Vancouver", 49.2, -123.1, TEMPERATE, 10), ("Victoria", 48.4, -123.4, OCEANIC, 20),
     ("Seattle", 47.6, -122.3, TEMPERATE, 50), ("Portland OR", 45.5, -122.7, TEMPERATE, 20),
-    ("Eugene", 44.0, -123.1, TEMPERATE, 130), ("Medford", 42.3, -122.9, TEMPERATE, 420),
-    ("Eureka", 40.8, -124.2, TEMPERATE, 10), ("Redding", 40.6, -122.4, MILD, 170),
-    ("Sacramento", 38.6, -121.5, MILD, 10), ("San Francisco", 37.8, -122.4, MILD, 20),
-    ("San Jose", 37.3, -121.9, MILD, 25), ("Fresno", 36.7, -119.8, MILD, 90),
-    ("Bakersfield", 35.4, -119.0, MILD, 120), ("Santa Barbara", 34.4, -119.7, WARM, 20),
+    ("Eugene", 44.0, -123.1, TEMPERATE, 130), ("Medford", 42.3, -122.9, PLAINS, 420),
+    ("Eureka", 40.8, -124.2, OCEANIC, 10), ("Redding", 40.6, -122.4, INLAND, 170),
+    ("Sacramento", 38.6, -121.5, INLAND, 10), ("San Francisco", 37.8, -122.4, OCEANIC, 20),
+    ("San Jose", 37.3, -121.9, MILD, 25), ("Fresno", 36.7, -119.8, INLAND, 90),
+    ("Bakersfield", 35.4, -119.0, INLAND, 120), ("Santa Barbara", 34.4, -119.7, WARM, 20),
     ("Los Angeles", 34.1, -118.2, WARM, 90), ("Riverside", 34.0, -117.4, WARM, 250),
     ("San Diego", 32.7, -117.2, WARM, 20),
     # Mountains and deserts
@@ -186,12 +289,12 @@ AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Minneapolis", 45.0, -93.3, CONTINENTAL, 255), ("Duluth", 46.8, -92.1, NORDIC, 215),
     ("Madison", 43.1, -89.4, CONTINENTAL, 265), ("Marquette", 46.5, -87.4, COOL, 200),
     ("Omaha", 41.3, -96.0, CONTINENTAL, 330), ("Des Moines", 41.6, -93.6, CONTINENTAL, 290),
-    ("Kansas City", 39.1, -94.6, CONTINENTAL, 275), ("Wichita", 37.7, -97.3, CONTINENTAL, 400),
-    ("Dodge City", 37.8, -100.0, CONTINENTAL, 760), ("St. Louis", 38.6, -90.2, CONTINENTAL, 140),
+    ("Kansas City", 39.1, -94.6, PLAINS, 275), ("Wichita", 37.7, -97.3, PLAINS, 400),
+    ("Dodge City", 37.8, -100.0, CONTINENTAL, 760), ("St. Louis", 38.6, -90.2, PLAINS, 140),
     ("Chicago", 41.9, -87.6, CONTINENTAL, 180), ("Detroit", 42.3, -83.0, CONTINENTAL, 180),
     ("Traverse City", 44.8, -85.6, CONTINENTAL, 180), ("Indianapolis", 39.8, -86.2, CONTINENTAL, 220),
     ("Columbus", 40.0, -83.0, CONTINENTAL, 240), ("Cleveland", 41.5, -81.7, CONTINENTAL, 200),
-    ("Cincinnati", 39.1, -84.5, CONTINENTAL, 150), ("Louisville", 38.3, -85.8, CONTINENTAL, 140),
+    ("Cincinnati", 39.1, -84.5, CONTINENTAL, 150), ("Louisville", 38.3, -85.8, PLAINS, 140),
     # South
     ("Amarillo", 35.2, -101.8, CONTINENTAL, 1100), ("Lubbock", 33.6, -101.9, MILD, 980),
     ("Oklahoma City", 35.5, -97.5, MILD, 370), ("Dallas", 32.8, -96.8, MILD, 130),
@@ -210,10 +313,10 @@ AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("Fort Myers", 26.6, -81.9, TROPICAL, 5), ("West Palm Beach", 26.7, -80.1, TROPICAL, 5),
     ("Miami", 25.8, -80.2, TROPICAL, 5), ("Key West", 24.6, -81.8, TROPICAL, 0),
     # East
-    ("Richmond", 37.5, -77.4, CONTINENTAL, 50), ("Roanoke", 37.3, -79.9, CONTINENTAL, 290),
-    ("Washington", 38.9, -77.0, CONTINENTAL, 20), ("Baltimore", 39.3, -76.6, CONTINENTAL, 10),
+    ("Richmond", 37.5, -77.4, PLAINS, 50), ("Roanoke", 37.3, -79.9, PLAINS, 290),
+    ("Washington", 38.9, -77.0, PLAINS, 20), ("Baltimore", 39.3, -76.6, PLAINS, 10),
     ("Charleston WV", 38.3, -81.6, CONTINENTAL, 180), ("Pittsburgh", 40.4, -80.0, CONTINENTAL, 300),
-    ("Philadelphia", 40.0, -75.2, CONTINENTAL, 10), ("New York", 40.7, -74.0, CONTINENTAL, 10),
+    ("Philadelphia", 40.0, -75.2, PLAINS, 10), ("New York", 40.7, -74.0, PLAINS, 10),
     ("Albany", 42.7, -73.8, CONTINENTAL, 50), ("Syracuse", 43.0, -76.1, CONTINENTAL, 120),
     ("Buffalo", 42.9, -78.9, CONTINENTAL, 180), ("Hartford", 41.8, -72.7, CONTINENTAL, 20),
     ("Boston", 42.4, -71.1, CONTINENTAL, 10), ("Burlington", 44.5, -73.2, CONTINENTAL, 60),
@@ -236,19 +339,19 @@ AMERICAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     ("San Juan", 18.5, -66.1, TROPICAL, 5),
 )
 # In Jordan the frost-free valley and the cool highlands are a short drive apart, so height counts too.
-# Heights and winter temperatures: climatestotravel.com; which zone fits is an estimate.
+# Frost and summer heat: weather stations of Amman, Mafraq, Azraq, Ma'an and Aqaba (NOAA GSOD, 2013 to 2024).
 JORDANIAN_PLACES: Final[tuple[tuple[str, float, float, str, int], ...]] = (
     # The Jordan Valley, the Dead Sea and Aqaba: hardly any frost, vegetables grow in winter
     ("North Shuna", 32.6, 35.6, WARM, -200), ("Deir Alla", 32.2, 35.6, WARM, -220),
     ("Sweimeh", 31.8, 35.6, WARM, -390), ("Ghor es-Safi", 31.0, 35.5, WARM, -350),
     ("Aqaba", 29.5, 35.0, WARM, 50),
-    # The highlands and the northern desert: cool winters with some frost
-    ("Irbid", 32.6, 35.9, MILD, 620), ("Ajloun", 32.3, 35.8, MILD, 800), ("Jerash", 32.3, 35.9, MILD, 600),
-    ("Amman", 32.0, 35.9, MILD, 800), ("Madaba", 31.7, 35.8, MILD, 780), ("Karak", 31.2, 35.7, MILD, 930),
-    ("Petra", 30.3, 35.5, MILD, 900), ("Mafraq", 32.3, 36.2, MILD, 690), ("Azraq", 31.8, 36.8, MILD, 520),
-    # The high south and the eastern desert: winter nights around freezing and a later spring
-    ("Tafilah", 30.8, 35.6, CONTINENTAL, 1050), ("Shoubak", 30.5, 35.6, CONTINENTAL, 1350),
-    ("Ma'an", 30.2, 35.7, CONTINENTAL, 1100), ("Ruwaished", 32.5, 38.2, CONTINENTAL, 700),
+    # The highlands and the northern desert: hot, dry summers and some frost in winter
+    ("Irbid", 32.6, 35.9, INLAND, 620), ("Ajloun", 32.3, 35.8, INLAND, 800), ("Jerash", 32.3, 35.9, INLAND, 600),
+    ("Amman", 32.0, 35.9, INLAND, 800), ("Madaba", 31.7, 35.8, INLAND, 780), ("Karak", 31.2, 35.7, INLAND, 930),
+    ("Petra", 30.3, 35.5, INLAND, 900), ("Mafraq", 32.3, 36.2, INLAND, 690), ("Azraq", 31.8, 36.8, INLAND, 520),
+    # The high south and the eastern desert: frost until February at the airport of Ma'an, longer higher up
+    ("Tafilah", 30.8, 35.6, INLAND, 1050), ("Shoubak", 30.5, 35.6, CONTINENTAL, 1350),
+    ("Ma'an", 30.2, 35.7, INLAND, 1100), ("Ruwaished", 32.5, 38.2, INLAND, 700),
 )
 MAX_DISTANCE_JORDAN_KM: Final = 150
 # So many metres higher or lower count as one kilometre away.
@@ -260,6 +363,7 @@ MAX_DISTANCE_AMERICA_KM: Final = 800
 CLIMB_M: Final = 600
 HIGHER: Final[dict[str, str]] = {
     TROPICAL: WARM, WARM: MILD, MILD: CONTINENTAL, TEMPERATE: COOL, CONTINENTAL: COOL, COOL: NORDIC, NORDIC: NORDIC,
+    OCEANIC: COOL, PLAINS: CONTINENTAL, INLAND: CONTINENTAL,
 }
 NEAR_HOME_KM: Final = 10
 
@@ -281,19 +385,38 @@ def zone_for(latitude: float | None, longitude: float | None, elevation: float |
         return _american_zone(latitude, longitude, elevation)
     if (zone := _jordanian_zone(latitude, longitude, elevation)) is not None:
         return zone
-    distance, zone = min(
-        (_distance_km(latitude, longitude, lat, lon), zone) for _name, lat, lon, zone in PLACES
+    distance, zone, own_height = min(
+        [
+            *((_distance_km(latitude, longitude, lat, lon), zone, -1) for _name, lat, lon, zone in PLACES),
+            *_places_with_height(latitude, longitude, elevation),
+        ]
     )
     if distance > MAX_DISTANCE_KM:
         return TEMPERATE
     height = elevation or 0
+    if own_height >= 0:
+        return HIGHER[zone] if height >= own_height + ABOVE_M else zone
     if zone in (MILD, WARM):
         return COOL if height >= MOUNTAIN_M else TEMPERATE if height >= HIGH_GROUND_M else zone
     if longitude < 2 and 49.8 < latitude < 61:  # the British Isles
         return COOL if height >= HIGH_GROUND_ISLES_M else zone
+    if zone == PLAINS and HIGH_PLAINS_M <= height < MOUNTAIN_M:
+        return CONTINENTAL
     if height < HIGH_GROUND_M:
         return zone
     return NORDIC if zone in (COOL, NORDIC) else COOL
+
+
+def _places_with_height(
+    latitude: float, longitude: float, elevation: float | None
+) -> Iterable[tuple[float, str, int]]:
+    """Return the places with a height that say something about this one, with how far away they are."""
+    for places in (INLAND_PLACES, MOUNTAIN_PLACES):
+        for _name, lat, lon, zone, height in places:
+            distance = _distance_km(latitude, longitude, lat, lon)
+            # A height of exactly 0 usually means that nobody filled it in.
+            if elevation >= height - BELOW_M if elevation else places is INLAND_PLACES or distance <= NEAR_TOWN_KM:
+                yield distance, zone, height
 
 
 def _american_zone(latitude: float, longitude: float, elevation: float | None) -> str:
@@ -341,12 +464,12 @@ NORTH_AMERICA: Final = "north_america"
 ASIA: Final = "asia"
 AFRICA: Final = "africa"
 OCEANIA: Final = "oceania"
-_SOUTHERN: Final = tuple(f"{zone}{SOUTH}" for zone in (COOL, TEMPERATE, MILD, WARM, SUBTROPICAL))
+_SOUTHERN: Final = tuple(f"{zone}{SOUTH}" for zone in (COOL, TEMPERATE, MILD, INLAND, WARM, SUBTROPICAL))
 # The regions to choose from, per continent. The same calendar can be used on more than one continent.
 CONTINENTS: Final[dict[str, tuple[str, ...]]] = {
-    EUROPE: (TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM),
-    NORTH_AMERICA: (TEMPERATE, CONTINENTAL, COOL, NORDIC, MILD, WARM, TROPICAL),
-    ASIA: (CONTINENTAL, MILD, WARM),
+    EUROPE: (TEMPERATE, OCEANIC, CONTINENTAL, PLAINS, COOL, NORDIC, MILD, INLAND, WARM),
+    NORTH_AMERICA: (TEMPERATE, OCEANIC, CONTINENTAL, PLAINS, COOL, NORDIC, MILD, INLAND, WARM, TROPICAL),
+    ASIA: (CONTINENTAL, MILD, INLAND, WARM),
     AFRICA: _SOUTHERN,
     OCEANIA: (*_SOUTHERN, f"{TROPICAL}{SOUTH}", TROPICAL),
 }
@@ -417,9 +540,14 @@ def garden_location(hass: HomeAssistant, entry: ConfigEntry) -> tuple[float, flo
     return hass.config.latitude, hass.config.longitude
 
 
+def is_near(lat1: float, lon1: float, lat2: float, lon2: float) -> bool:
+    """Return whether two places have about the same weather."""
+    return _distance_km(lat1, lon1, lat2, lon2) <= NEAR_HOME_KM
+
+
 def is_near_home(hass: HomeAssistant, latitude: float, longitude: float) -> bool:
     """Return whether a place is close to the home of Home Assistant."""
-    return _distance_km(latitude, longitude, hass.config.latitude, hass.config.longitude) <= NEAR_HOME_KM
+    return is_near(latitude, longitude, hass.config.latitude, hass.config.longitude)
 
 
 def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | None) -> str:
@@ -434,13 +562,19 @@ def detect_zone(hass: HomeAssistant, latitude: float | None, longitude: float | 
 # How the AI is told where the garden is.
 DESCRIPTIONS: Final[dict[str, str]] = {
     TEMPERATE: "the maritime lowlands of north-west Europe, with the last frost around mid-May",
-    CONTINENTAL: "Central Europe, the north-east and Midwest of North America or the high south of Jordan, with cold winters, warm summers and the last frost around mid-May",
+    CONTINENTAL: "Central Europe, the high plains of northern Spain, the north-east and Midwest of North America or the highest part of Jordan, with cold winters, warm summers and the last frost around mid-May",
     COOL: "a cool part of Europe (the north or high ground), with the last frost around early June and a short season",
     NORDIC: "the far north (northern Scandinavia, the Canadian prairies, Alaska), with frozen ground in winter,"
     " the last frost around early June, the first frost in September and a very short season",
-    MILD: "a mild climate (the Mediterranean, the highlands of Jordan or the inland south-east of the USA), with hot summers"
+    MILD: "a mild climate (the Mediterranean or the inland south-east of the USA), with hot summers"
     " and the last frost before mid-April",
-    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Jordan Valley,"
+    OCEANIC: "the Atlantic coast of Europe (Galicia, Brittany, Cornwall, south-west Ireland) or the coast around San Francisco,"
+    " with mild winters, cool summers and the last frost in March",
+    PLAINS: "a plain with frosty winters and long, hot summers (the Po valley, the south-west of France, the Danube plain,"
+    " or the USA from Kansas City to New York), with the last frost in early April",
+    INLAND: "a dry inland climate with light winter frost and very hot, dry summers (inland Spain and Portugal, Amman,"
+    " the Central Valley of California), where lettuce, spinach and peas are grown in spring and autumn",
+    WARM: "a warm climate with hardly any frost and very hot summers (the far south of Europe, the Canary Islands, the Jordan Valley,"
     " the Gulf coast, Florida, southern California), where cool-season vegetables are grown in winter",
     TROPICAL: "a frost-free tropical climate (south Florida, Hawaii), where vegetables are grown from September to April",
     f"{COOL}{SOUTH}": "a high, cold part of Australia or southern Africa (the Snowy Mountains, the Roggeveld, Lesotho),"
@@ -449,6 +583,8 @@ DESCRIPTIONS: Final[dict[str, str]] = {
     " with frosty winters and the last frost around early November",
     f"{MILD}{SOUTH}": "a mild part of Australia or South Africa (Melbourne and inland Victoria, the Highveld),"
     " with light winter frost until September or early October",
+    f"{INLAND}{SOUTH}": "a dry inland part of Australia or South Africa (the Murray region, the Western Australian wheatbelt,"
+    " the Breede valley), with light winter frost and very hot, dry summers",
     f"{WARM}{SOUTH}": "a warm part of Australia or South Africa with hardly any frost (Sydney, Adelaide, Perth, Cape Town),"
     " where cool-season vegetables are grown in winter",
     f"{SUBTROPICAL}{SOUTH}": "a subtropical part of Australia or South Africa (Brisbane, Durban, the Lowveld), with hot, humid"
@@ -525,6 +661,13 @@ def review_months(zone: str) -> tuple[int, int]:
     """Return the months in which the season is over and can be looked back on."""
     first, second = REVIEW_MONTHS.get(base_zone(zone), (REVIEW_MONTH, REVIEW_MONTH + 1))
     return turn_month(first, zone), turn_month(second, zone)
+
+
+# In a dry inland climate the seasons are as long as around the Mediterranean.
+for _table in (SOW_SEASON, FROST_SEASON, WATER_SEASON, FEED_SEASON, REVIEW_MONTHS):
+    _table[INLAND] = _table[MILD]
+SOW_SEASON[OCEANIC] = SOW_SEASON[MILD]
+SOW_SEASON[PLAINS] = (*SOW_SEASON_MONTHS, 10)
 
 
 def _season(table: Mapping[str, tuple[int, ...]], zone: str, default: tuple[int, ...]) -> tuple[int, ...]:
@@ -658,6 +801,30 @@ def _nordic(action: str, months: set[int], tender: bool) -> set[int]:
     return kept or {5 if spring else 9 if action == ACTION_PLANT_OUT else 8}
 
 
+def _oceanic(action: str, months: set[int], tender: bool) -> set[int]:
+    """Mild winters for hardy crops, but the nights stay too cool for heat lovers until May."""
+    if not tender:
+        return _mild(action, months, tender)
+    if action in (ACTION_SOW_OUTDOORS, ACTION_PLANT_OUT) and months and min(months) == 6:
+        return months | {5}
+    return set(months)
+
+
+def _plains(action: str, months: set[int], min_temp_c: float) -> set[int]:
+    """Frozen ground in winter, and then a long, hot season."""
+    tender = min_temp_c >= 0
+    if action == ACTION_SOW_INDOORS:
+        return set(months)
+    result = _mild(action, months, tender)
+    if tender and months:
+        # Nothing tender goes outside before May, so the harvest does not start earlier either.
+        first = min(months) if action == ACTION_HARVEST else min(5, *months)
+        result = {m for m in result if m >= first}
+    if tender and action != ACTION_HARVEST:
+        return result
+    return _continental(action, result, min_temp_c)
+
+
 @cache
 def load_calendars() -> dict[str, Any]:
     """Return the calendars for zones where rules are not enough. Read once: blocking the first time."""
@@ -699,7 +866,7 @@ def zone_months(
         return {action: tuple(months[action] or ()) for action in given}
     lowest = 5.0 if min_temp_c is None else float(min_temp_c)
     tender = lowest >= 0
-    calendars = load_calendars() if zone in (NORDIC, MILD, *TURNED_AROUND) else {}
+    calendars = load_calendars() if zone in (NORDIC, MILD, INLAND, *TURNED_AROUND) else {}
     group = calendars.get("zones", {}).get(zone, {}).get(calendars.get("groups", {}).get(crop_id), {})
     extra = calendars.get("extra", {}).get(zone, {}).get(crop_id, {})
     result = {}
@@ -710,7 +877,11 @@ def zone_months(
             changed = set(group[action])
         elif zone == COOL:
             changed = _cool(action, own, tender)
-        elif zone == MILD:
+        elif zone == OCEANIC:
+            changed = _oceanic(action, own, tender)
+        elif zone == PLAINS:
+            changed = _plains(action, own, lowest)
+        elif zone in (MILD, INLAND):
             changed = _mild(action, own, tender) | set(extra.get(action, ()))
         elif zone == NORDIC:
             changed = _nordic(action, own, tender)
@@ -732,28 +903,71 @@ FROST_DATES: Final[dict[str, dict[str, tuple[str, str]]]] = {
         "en": (r"\b(?:only )?after mid-May\b", "from early June"),
         "fr": (r"\baprès la mi-mai\b", "à partir du début juin"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Anfang Juni"),
+        "it": (r"\bdopo (?:la )?metà maggio\b", "da inizio giugno"),
+        "pl": (r"\b(?:dopiero )?po połowie maja\b", "od początku czerwca"),
+        "pt": (r"\bdepois de meados de maio\b", "a partir do início de junho"),
+        "es": (r"\b(?:solo )?después de mediados de mayo\b", "desde principios de junio"),
+        "gl": (r"\b(?:só )?despois de mediados de maio\b", "desde principios de xuño"),
     },
     WARM: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf half maart"),
         "en": (r"\b(?:only )?after mid-May\b", "from mid-March"),
         "fr": (r"\baprès la mi-mai\b", "à partir de la mi-mars"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Mitte März"),
+        "it": (r"\bdopo (?:la )?metà maggio\b", "da metà marzo"),
+        "pl": (r"\b(?:dopiero )?po połowie maja\b", "od połowy marca"),
+        "pt": (r"\bdepois de meados de maio\b", "a partir de meados de março"),
+        "es": (r"\b(?:solo )?después de mediados de mayo\b", "desde mediados de marzo"),
+        "gl": (r"\b(?:só )?despois de mediados de maio\b", "desde mediados de marzo"),
     },
     TROPICAL: {
         "nl": (r"\b(?:pas )?na half mei\b", "in de plantmaanden"),
         "en": (r"\b(?:only )?after mid-May\b", "in the planting months"),
         "fr": (r"\baprès la mi-mai\b", "pendant les mois de plantation"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "in den Pflanzmonaten"),
+        "it": (r"\bdopo (?:la )?metà maggio\b", "nei mesi di trapianto"),
+        "pl": (r"\b(?:dopiero )?po połowie maja\b", "w miesiącach sadzenia"),
+        "pt": (r"\bdepois de meados de maio\b", "nos meses de plantação"),
+        "es": (r"\b(?:solo )?después de mediados de mayo\b", "en los meses de plantación"),
+        "gl": (r"\b(?:só )?despois de mediados de maio\b", "nos meses de plantación"),
     },
     MILD: {
         "nl": (r"\b(?:pas )?na half mei\b", "vanaf half april"),
         "en": (r"\b(?:only )?after mid-May\b", "from mid-April"),
         "fr": (r"\baprès la mi-mai\b", "à partir de la mi-avril"),
         "de": (r"\b(?:erst )?nach Mitte Mai\b", "ab Mitte April"),
+        "it": (r"\bdopo (?:la )?metà maggio\b", "da metà aprile"),
+        "pl": (r"\b(?:dopiero )?po połowie maja\b", "od połowy kwietnia"),
+        "pt": (r"\bdepois de meados de maio\b", "a partir de meados de abril"),
+        "es": (r"\b(?:solo )?después de mediados de mayo\b", "desde mediados de abril"),
+        "gl": (r"\b(?:só )?despois de mediados de maio\b", "desde mediados de abril"),
     },
 }
 
 
+FROST_DATES[INLAND] = {
+    "nl": (FROST_DATES[MILD]["nl"][0], "vanaf eind april"),
+    "en": (FROST_DATES[MILD]["en"][0], "from late April"),
+    "fr": (FROST_DATES[MILD]["fr"][0], "à partir de fin avril"),
+    "de": (FROST_DATES[MILD]["de"][0], "ab Ende April"),
+    "it": (FROST_DATES[MILD]["it"][0], "da fine aprile"),
+    "pl": (FROST_DATES[MILD]["pl"][0], "od końca kwietnia"),
+    "pt": (FROST_DATES[MILD]["pt"][0], "a partir do fim de abril"),
+    "es": (FROST_DATES[MILD]["es"][0], "desde finales de abril"),
+    "gl": (FROST_DATES[MILD]["gl"][0], "desde finais de abril"),
+}
+FROST_DATES[PLAINS] = {
+    "nl": (FROST_DATES[MILD]["nl"][0], "vanaf begin mei"),
+    "en": (FROST_DATES[MILD]["en"][0], "from early May"),
+    "fr": (FROST_DATES[MILD]["fr"][0], "à partir de début mai"),
+    "de": (FROST_DATES[MILD]["de"][0], "ab Anfang Mai"),
+    "it": (FROST_DATES[MILD]["it"][0], "da inizio maggio"),
+    "pl": (FROST_DATES[MILD]["pl"][0], "od początku maja"),
+    "pt": (FROST_DATES[MILD]["pt"][0], "a partir do início de maio"),
+    "es": (FROST_DATES[MILD]["es"][0], "desde principios de mayo"),
+    "gl": (FROST_DATES[MILD]["gl"][0], "desde principios de maio"),
+}
+FROST_DATES[OCEANIC] = FROST_DATES[PLAINS]
 FROST_DATES[NORDIC] = FROST_DATES[COOL]
 FROST_DATES[SUBTROPICAL] = FROST_DATES[TROPICAL]
 
@@ -767,6 +981,19 @@ SEASON_WORDS: Final[dict[str, str]] = {
     r"|hivers?|hivernal\w*|hiverne\w*|printemps|étés?|automne|jour le plus long|solstice",
     "de": r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
     r"|\w*[Ww]inter\w*|Frühjahr|Frühling|\w*[Ss]ommer\w*|Herbst|längsten Tag",
+    "it": r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
+    r"|invern\w*|svern\w*|primaver\w*|estat[ei]|estiv\w*|autunn\w*|solstizio|giorno più lungo",
+    # "lata" are also years, so that one only counts after the beginning, middle or end.
+    "pl": r"(?i:stycz\w+|lut(?:y|ego|ym)|mar(?:zec|ca|cu|cem)|kwie(?:cień|tni\w+)|maj(?:a|u|em)?|czerw(?:iec|ca|cu|cem)"
+    r"|lip(?:iec|ca|cu|cem)|sierp\w+|wrze[sś]\w+|październik\w*|listopad\w*|grud(?:zień|ni\w+)"
+    r"|zim[aąęy]|zimie|zimow(?!it)\w*|zimuj\w*|ozim\w*|wiosn\w+|wiosen\w+|lat(?:em|o)|letni\w*"
+    r"|(?:\w+ego|początk\w+|środk\w+|koń?c\w*|koniec) lata|jesie\w+|przesileni\w+|najdłuższ\w+ d\w+)",
+    "pt": r"janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+    r"|invern\w*|primaveras?|ver(?:ão|ões)|outon\w*|solstício|dia mais longo",
+    "es": r"enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre"
+    r"|inviernos?|invernal\w*|primavera|veranos?|otoño|día más largo|San Juan",
+    "gl": r"xaneiro|febreiro|marzo|abril|maio|xuño|xullo|agosto|setembro|outubro|novembro|decembro"
+    r"|invernos?|invernal\w*|primavera|veráns?|verán|outono|día máis longo|San Xoán",
 }
 
 # Plants that need real cold in winter, and plants for which the summer in the far north is short.
@@ -789,12 +1016,22 @@ NOTES: Final[dict[str, dict[str, str]]] = {
         "en": "This plant needs a cold winter and usually does poorly in this warm climate.",
         "fr": "Cette plante a besoin d'un hiver froid et réussit rarement sous ce climat chaud.",
         "de": "Diese Pflanze braucht einen kalten Winter und gedeiht in diesem warmen Klima meist schlecht.",
+        "it": "Questa pianta ha bisogno di un inverno freddo e in questo clima caldo di solito cresce male.",
+        "pl": "Ta roślina potrzebuje mroźnej zimy i w tym ciepłym klimacie zwykle słabo rośnie.",
+        "pt": "Esta planta precisa de um inverno frio e neste clima quente costuma dar-se mal.",
+        "es": "Esta planta necesita un invierno frío y en este clima cálido casi nunca va bien.",
+        "gl": "Esta planta precisa un inverno frío e neste clima cálido case nunca vai ben.",
     },
     "short": {
         "nl": "De zomer is hier kort: kies een vroeg ras en gebruik een kas of de warmste plek van de tuin.",
         "en": "Summer is short here: choose an early variety and use a greenhouse or the warmest spot in the garden.",
         "fr": "L'été est court ici : choisissez une variété précoce et utilisez une serre ou l'endroit le plus chaud du jardin.",
         "de": "Der Sommer ist hier kurz: Wähle eine frühe Sorte und nutze ein Gewächshaus oder den wärmsten Platz im Garten.",
+        "it": "Qui l'estate è corta: scegli una varietà precoce e usa una serra o il punto più caldo dell'orto.",
+        "pl": "Lato jest tu krótkie: wybierz wczesną odmianę i użyj szklarni albo najcieplejszego miejsca w ogrodzie.",
+        "pt": "Aqui o verão é curto: escolha uma variedade precoce e use uma estufa ou o canto mais quente da horta.",
+        "es": "Aquí el verano es corto: elige una variedad temprana y usa un invernadero o el sitio más cálido del huerto.",
+        "gl": "Aquí o verán é curto: escolle unha variedade temperá e usa un invernadoiro ou o sitio máis cálido da horta.",
     },
 }
 
@@ -853,7 +1090,7 @@ def _fixed(crop: Crop, zone: str) -> bool:
     """Return whether the calendar of a crop is the same as in the lowlands."""
     if zone == TEMPERATE or not _outdoors(crop):  # sprouts grow indoors
         return True
-    return zone in (CONTINENTAL, NORDIC) and crop.id in FORCED_INDOORS
+    return zone in (CONTINENTAL, PLAINS, NORDIC) and crop.id in FORCED_INDOORS
 
 
 def adapt_crop(crop: Crop, zone: str) -> Crop:
