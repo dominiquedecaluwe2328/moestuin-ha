@@ -1,0 +1,28 @@
+name: Website check
+
+# Kijkt of harvestino.app werkt. Mislukt dit, dan stuurt GitHub een mail aan de eigenaar.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  website:
+    name: harvestino.app
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Website and database answer
+        run: |
+          check() {
+            for attempt in 1 2 3; do
+              if curl -fsS --max-time 20 -A "harvestino-check" "$1" | grep -q "$2"; then echo "OK $1"; return 0; fi
+              sleep 40
+            done
+            echo "::error::$1 does not work"
+            return 1
+          }
+          check https://harvestino.app/ '/assets/'
+          check https://harvestino.app/v1/auth/options '{'
