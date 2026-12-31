@@ -182,6 +182,8 @@ class GardenSensor(MoestuinEntity, SensorEntity):
     """The plants in the user's garden."""
 
     _attr_icon = "mdi:flower-tulip-outline"
+    # Too much for the history: Home Assistant leaves everything out above 16 kB, with a warning every time.
+    _unrecorded_attributes = frozenset({"plants", "beds", "reviews", "surface_areas"})
 
     def __init__(self, entry: MoestuinConfigEntry) -> None:
         """Initialize the sensor."""

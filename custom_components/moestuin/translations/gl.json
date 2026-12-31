@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Esta labor non se pode aprazar."
+    },
+    "ai_missing": {
+      "message": "Aínda non hai ningunha IA configurada. Escolle unha nos axustes da integración Harvestino, en «IA para os datos das plantas»."
+    },
+    "plant_needs_name": {
+      "message": "Escribe o nome da planta."
     }
   },
   "services": {

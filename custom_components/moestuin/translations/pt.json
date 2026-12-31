@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Este trabalho não pode ser adiado."
+    },
+    "ai_missing": {
+      "message": "Ainda não há nenhuma IA configurada. Escolha uma nas definições da integração Harvestino, em «IA para os dados das plantas»."
+    },
+    "plant_needs_name": {
+      "message": "Indique o nome da planta."
     }
   },
   "services": {

@@ -4,6 +4,9 @@
  * The card, the encyclopedia, the pests page and the year plan all open this same window.
  * What is possible, and when to expect the harvest, comes from the integration (start.py).
  */
+
+import { errorText } from "./moestuin-error.js";
+
 const TEXTS = {
   nl: {
     title: "Wanneer zaai of plant je dit?", today: "Vandaag", date: "Op een datum", none: "Weet ik nog niet", day: "Datum",
@@ -156,7 +159,7 @@ class MoestuinStart extends HTMLElement {
     } catch (err) {
       console.error("Harvestino: could not save the date", err);
       this._busy = false;
-      this._error = err?.message || TEXTS[this._lang].failed;
+      this._error = await errorText(this._options.hass, err, this._lang, TEXTS[this._lang].failed);
       this._render();
     }
   }

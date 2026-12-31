@@ -231,6 +231,10 @@ def identify_structure(pest_ids: list[str]) -> dict[str, Any]:
     }
 
 
+class NoAi(HomeAssistantError):
+    """There is no AI to ask."""
+
+
 async def async_identify(
     hass: HomeAssistant,
     pests: Pests,
@@ -242,7 +246,7 @@ async def async_identify(
 ) -> dict[str, Any]:
     """Ask the configured AI what is wrong with a plant on a photo."""
     if not hass.services.has_service("ai_task", "generate_data"):
-        raise HomeAssistantError("No AI Task integration is set up in Home Assistant")
+        raise NoAi("No AI Task integration is set up in Home Assistant")
     known = ", ".join(f"{pid} ({pests.get(pid)['name']['en']})" for pid in pests.ids)  # type: ignore[index]
     instructions = (
         f"You are an experienced organic vegetable gardener in {DESCRIPTIONS[zone]}. "
@@ -260,9 +264,15 @@ async def async_identify(
     }
     if entity_id:
         service_data["entity_id"] = entity_id
-    response = await hass.services.async_call(
-        "ai_task", "generate_data", service_data, blocking=True, return_response=True
-    )
+    try:
+        response = await hass.services.async_call(
+            "ai_task", "generate_data", service_data, blocking=True, return_response=True
+        )
+    except HomeAssistantError as err:
+        # How AI Task says that nobody chose one, in newer and older versions of Home Assistant.
+        if not entity_id and (err.translation_key == "no_entity" or "no preferred entity" in str(err)):
+            raise NoAi(str(err)) from err
+        raise
     data = (response or {}).get("data")
     if not isinstance(data, dict) or not data.get("problem"):
         raise HomeAssistantError("The AI did not recognise anything")

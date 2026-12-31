@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Cette tâche ne peut pas être reportée."
+    },
+    "ai_missing": {
+      "message": "Aucune IA n'est encore configurée. Choisissez-en une dans les paramètres de l'intégration Harvestino, sous « IA pour les données des plantes »."
+    },
+    "plant_needs_name": {
+      "message": "Indiquez le nom de la plante."
     }
   },
   "services": {

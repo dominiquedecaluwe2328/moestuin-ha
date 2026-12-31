@@ -3,6 +3,8 @@
  * Shown by the card and the sidebar app while the garden is still empty.
  */
 
+import { errorText } from "./moestuin-error.js";
+
 const ICONS = "/moestuin_static/icons";
 const LATER_KEY = "moestuin-wizard-later";
 const FOODS = ["salad", "fruiting", "roots", "legumes", "cabbages", "leafy", "onions", "herbs", "fruit"];
@@ -625,7 +627,7 @@ class MoestuinWizard extends HTMLElement {
       this._step = "proposal";
     } catch (err) {
       console.error("Harvestino: no suggestion", err);
-      this._message = err?.message || TEXTS[this._lang].failed;
+      this._message = await errorText(this._hass, err, this._lang, TEXTS[this._lang].failed);
       this._step = "foods";
     }
     this._render(true);
@@ -640,7 +642,7 @@ class MoestuinWizard extends HTMLElement {
       this._step = "done";
     } catch (err) {
       console.error("Harvestino: could not set up the garden", err);
-      this._message = err?.message || TEXTS[this._lang].failed;
+      this._message = await errorText(this._hass, err, this._lang, TEXTS[this._lang].failed);
       this._step = "proposal";
     }
     this._render(true);

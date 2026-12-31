@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "This job cannot be put off."
+    },
+    "ai_missing": {
+      "message": "No AI is set up yet. Choose one in the settings of the Harvestino integration, under 'AI for plant details'."
+    },
+    "plant_needs_name": {
+      "message": "Enter the name of the plant."
     }
   },
   "services": {

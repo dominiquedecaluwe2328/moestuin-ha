@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Tej pracy nie można odłożyć."
+    },
+    "ai_missing": {
+      "message": "Nie skonfigurowano jeszcze SI. Wybierz ją w ustawieniach integracji Harvestino, w polu „SI do danych o roślinach”."
+    },
+    "plant_needs_name": {
+      "message": "Podaj nazwę rośliny."
     }
   },
   "services": {

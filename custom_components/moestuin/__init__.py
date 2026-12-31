@@ -94,7 +94,7 @@ from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
 from .harvests import ATTR_COUNT, MAX_COUNT, async_register_harvests
 from .notebook import async_register_notebook
-from .pests import Pests, async_identify, async_register_pests
+from .pests import NoAi, Pests, async_identify, async_register_pests
 from .planting import ATTR_SUN, SUN, async_register_planting
 from .plans import REFRESH_INTERVAL, Account, async_register_plans
 from .preferences import async_register_preferences
@@ -212,7 +212,7 @@ SAVE_SEED_SCHEMA = vol.Schema(
         vol.Optional(ATTR_VARIETY): vol.Any(cv.string, None),
         vol.Optional(ATTR_YEAR): vol.Any(YEAR, None),
         vol.Optional(ATTR_USE_BY): vol.Any(YEAR, None),
-        vol.Optional(ATTR_AMOUNT): vol.Any(vol.Coerce(str), None),
+        vol.Optional(ATTR_AMOUNT): vol.Any(None, vol.Coerce(str)),
         vol.Optional(ATTR_NOTES): vol.Any(cv.string, None),
         vol.Optional(ATTR_GERMINATION): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=0, max=100))),
         vol.Optional(ATTR_TESTED_ON): vol.Any(None, cv.date),
@@ -366,6 +366,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 data.option(CONF_AI_TASK_ENTITY),  # type: ignore[arg-type]
                 data.crops.zone,
             )
+        except NoAi as err:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="ai_missing") from err
         except HomeAssistantError as err:
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="ai_failed", translation_placeholders={"error": str(err)}

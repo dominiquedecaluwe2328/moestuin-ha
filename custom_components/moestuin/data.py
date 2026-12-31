@@ -109,7 +109,7 @@ class MoestuinData:
         language = self.language
         name = name.strip()
         if not name:
-            raise HomeAssistantError("A plant needs a name")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_needs_name")
         counts: dict[str | None, int | None] = {}
         for bed, count in places:  # the same bed twice is one row of plants
             bed_id = self._bed_id(bed)
