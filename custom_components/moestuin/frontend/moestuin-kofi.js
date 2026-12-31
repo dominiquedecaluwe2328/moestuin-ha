@@ -1,8 +1,8 @@
 /*
- * Harvestino: a quiet button to support the maker on Ko-fi, icons to YouTube and Instagram,
+ * Harvestino: quiet buttons to support the maker on Ko-fi and Buy Me a Coffee, icons to YouTube and Instagram,
  * and a button to report a problem, at the bottom of the sidebar app.
  *
- * <moestuin-kofi>  plain links. Not the widget of Ko-fi: that would run a script of someone else inside
+ * <moestuin-kofi>  plain links. Not the widgets of those sites: they would run a script of someone else inside
  *                  Home Assistant, with access to everything the user can see and control there.
  */
 
@@ -19,6 +19,7 @@ const TEXTS = {
 };
 
 const KOFI_URL = "https://ko-fi.com/harvestinoapp";
+const COFFEE_URL = "https://buymeacoffee.com/harvestino.app";
 const SOCIAL = [
   { name: "YouTube", url: "https://www.youtube.com/@harvestinoapp", icon: "mdi:youtube" },
   { name: "Instagram", url: "https://www.instagram.com/harvestino.app", icon: "mdi:instagram" },
@@ -49,6 +50,7 @@ class MoestuinKofi extends HTMLElement {
           display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px;
           border-radius: 999px; background: #5bc0de; color: #323842; font-weight: 700; text-decoration: none;
         }
+        .coffee { background: #ffdd00; color: #1a1a1a; }
         .social { display: inline-flex; gap: 10px; }
         .social a { width: 44px; padding: 0; justify-content: center; background: ${dark ? "#ffffff1f" : "#33402f1a"}; color: inherit; }
         button {
@@ -58,9 +60,10 @@ class MoestuinKofi extends HTMLElement {
         a:hover { filter: brightness(1.06); }
         a:focus-visible, button:focus-visible { outline: 3px solid #3f8f4a; outline-offset: 2px; }
       </style>
-      <aside aria-label="Ko-fi, YouTube, Instagram">
+      <aside aria-label="Ko-fi, Buy Me a Coffee, YouTube, Instagram">
         <span>${t.text}</span>
         <a href="${KOFI_URL}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:coffee-outline"></ha-icon>${t.button}</a>
+        <a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:coffee"></ha-icon>Buy Me a Coffee</a>
         <span class="social">${SOCIAL.map(({ name, url, icon }) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}"><ha-icon icon="${icon}"></ha-icon></a>`).join("")}</span>
         <button><ha-icon icon="mdi:message-alert-outline"></ha-icon>${t.report}</button>
       </aside>`;
