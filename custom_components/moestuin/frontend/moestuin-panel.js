@@ -87,6 +87,12 @@ class MoestuinPanel extends HTMLElement {
       this.scrollTop = 0;
     };
     this.addEventListener("moestuin-open-preferences", this._onPreferences);
+    // From the bottom of the page: report a problem.
+    this._onReport = () => {
+      this._showButtonPage("faq");
+      this.shadowRoot.getElementById("faq").firstChild.reportProblem();
+    };
+    this.addEventListener("moestuin-report", this._onReport);
     this._onResize = () => this._update();
     window.addEventListener("resize", this._onResize);
   }
@@ -95,6 +101,7 @@ class MoestuinPanel extends HTMLElement {
     this._showLanguages?.(false);
     window.removeEventListener("resize", this._onResize);
     this.removeEventListener("moestuin-open-preferences", this._onPreferences);
+    this.removeEventListener("moestuin-report", this._onReport);
   }
 
   _update() {

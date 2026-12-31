@@ -1,7 +1,8 @@
 /*
  * Harvestino frequently asked questions, with a field to search them.
  * The questions are in faq/<language>.json; the website uses the same ones (npm run icons -w web there).
- * Under the questions is a contact form, as soon as our server accepts messages (contact.py).
+ * Under the questions is a contact form with a small link to GitHub, as soon as our server accepts messages (contact.py).
+ * Until then there is only the link.
  * Used by moestuin-card.js, which keeps one element alive so what is open survives a redraw.
  */
 
@@ -72,6 +73,7 @@ const FORM = {
     send: "Versturen", busy: "Bezig…", sent: "Bedankt, je bericht is verstuurd.", again: "Nog een bericht sturen",
     too_many: "Je hebt net al een paar berichten gestuurd. Probeer het over een uur nog eens.", bad_email: "Dit lijkt geen e-mailadres. Kijk het nog even na.",
     cannot_connect: "Versturen is niet gelukt. Controleer je internet en probeer het nog eens.",
+    github: "Ken je GitHub? Dan kun je het [daar ook melden](U). Iedereen kan daar meelezen.",
   },
   en: {
     title: "Send us a message", lead: "Do you have a question or an idea, or is something not working? Let us know.",
@@ -81,6 +83,7 @@ const FORM = {
     send: "Send", busy: "Working…", sent: "Thank you, your message has been sent.", again: "Send another message",
     too_many: "You have just sent a few messages. Try again in an hour.", bad_email: "This does not look like an email address. Please check it.",
     cannot_connect: "Your message could not be sent. Check your internet and try again.",
+    github: "Do you use GitHub? You can [report it there too](U). Everyone can read along there.",
   },
   fr: {
     title: "Envoyez-nous un message", lead: "Une question, une idée, ou quelque chose ne marche pas ? Dites-le-nous.",
@@ -90,6 +93,7 @@ const FORM = {
     send: "Envoyer", busy: "Un instant…", sent: "Merci, votre message est envoyé.", again: "Envoyer un autre message",
     too_many: "Vous venez d'envoyer plusieurs messages. Réessayez dans une heure.", bad_email: "Cela ne ressemble pas à une adresse e-mail. Vérifiez-la.",
     cannot_connect: "L'envoi n'a pas réussi. Vérifiez votre connexion et réessayez.",
+    github: "Vous utilisez GitHub ? Vous pouvez [aussi le signaler là-bas](U). Tout le monde peut y lire votre message.",
   },
   de: {
     title: "Schreib uns eine Nachricht", lead: "Hast du eine Frage oder eine Idee, oder geht etwas nicht? Schreib uns.",
@@ -99,6 +103,7 @@ const FORM = {
     send: "Senden", busy: "Moment…", sent: "Danke, deine Nachricht ist verschickt.", again: "Noch eine Nachricht senden",
     too_many: "Du hast gerade schon mehrere Nachrichten geschickt. Versuch es in einer Stunde noch einmal.", bad_email: "Das sieht nicht nach einer E-Mail-Adresse aus. Schau noch einmal nach.",
     cannot_connect: "Das Senden hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.",
+    github: "Nutzt du GitHub? Dann kannst du es [auch dort melden](U). Alle können dort mitlesen.",
   },
   it: {
     title: "Mandaci un messaggio", lead: "Hai una domanda o un'idea, o qualcosa non funziona? Faccelo sapere.",
@@ -108,6 +113,7 @@ const FORM = {
     send: "Invia", busy: "Un attimo…", sent: "Grazie, il tuo messaggio è stato inviato.", again: "Invia un altro messaggio",
     too_many: "Hai appena inviato alcuni messaggi. Riprova tra un'ora.", bad_email: "Non sembra un indirizzo e-mail. Ricontrollalo.",
     cannot_connect: "L'invio non è riuscito. Controlla la connessione e riprova.",
+    github: "Usi GitHub? Puoi [segnalarlo anche lì](U). Lì tutti possono leggere.",
   },
   pl: {
     title: "Napisz do nas", lead: "Masz pytanie lub pomysł albo coś nie działa? Daj nam znać.",
@@ -117,6 +123,7 @@ const FORM = {
     send: "Wyślij", busy: "Chwila…", sent: "Dziękujemy, wiadomość została wysłana.", again: "Wyślij kolejną wiadomość",
     too_many: "Przed chwilą wysłano już kilka wiadomości. Spróbuj ponownie za godzinę.", bad_email: "To nie wygląda na adres e-mail. Sprawdź go.",
     cannot_connect: "Nie udało się wysłać. Sprawdź internet i spróbuj ponownie.",
+    github: "Korzystasz z GitHuba? Możesz [zgłosić to także tam](U). Tam każdy może to przeczytać.",
   },
   pt: {
     title: "Envie-nos uma mensagem", lead: "Tem uma pergunta ou uma ideia, ou algo não funciona? Diga-nos.",
@@ -126,6 +133,7 @@ const FORM = {
     send: "Enviar", busy: "Um momento…", sent: "Obrigado, a sua mensagem foi enviada.", again: "Enviar outra mensagem",
     too_many: "Acabou de enviar algumas mensagens. Tente de novo dentro de uma hora.", bad_email: "Isto não parece um endereço de e-mail. Verifique-o.",
     cannot_connect: "Não foi possível enviar. Verifique a internet e tente de novo.",
+    github: "Usa o GitHub? Pode [comunicá-lo também lá](U). Lá, qualquer pessoa pode ler.",
   },
   es: {
     title: "Envíanos un mensaje", lead: "¿Tienes una pregunta o una idea, o algo no funciona? Cuéntanoslo.",
@@ -135,6 +143,7 @@ const FORM = {
     send: "Enviar", busy: "Un momento…", sent: "Gracias, tu mensaje se ha enviado.", again: "Enviar otro mensaje",
     too_many: "Acabas de enviar varios mensajes. Prueba otra vez dentro de una hora.", bad_email: "Esto no parece una dirección de correo. Revísala.",
     cannot_connect: "No se ha podido enviar. Comprueba tu conexión y prueba otra vez.",
+    github: "¿Usas GitHub? Puedes [contarlo también allí](U). Allí lo puede leer todo el mundo.",
   },
   gl: {
     title: "Envíanos unha mensaxe", lead: "Tes unha pregunta ou unha idea, ou algo non funciona? Cóntanolo.",
@@ -144,6 +153,7 @@ const FORM = {
     send: "Enviar", busy: "Un momento…", sent: "Grazas, a túa mensaxe enviouse.", again: "Enviar outra mensaxe",
     too_many: "Acabas de enviar varias mensaxes. Proba outra vez dentro dunha hora.", bad_email: "Isto non parece un enderezo de correo. Revísao.",
     cannot_connect: "Non se puido enviar. Comproba a túa conexión e proba outra vez.",
+    github: "Usas GitHub? Podes [contalo tamén alí](U). Alí pode lelo todo o mundo.",
   },
 };
 
@@ -223,7 +233,7 @@ class MoestuinFaq extends HTMLElement {
       <div id="list">${Object.entries(GROUPS).map(([group, ids]) => `<div class="group"><h4>${esc(t.groups[group])}</h4>
         ${ids.map((id) => `<details data-id="${id}"><summary>${esc(this._items[id][0])}</summary><div class="answer">${answer(this._items[id][1])}</div></details>`).join("")}</div>`).join("")}</div>
       <p id="none" role="status"></p>
-      <p class="more">${esc(t.more)} ${link(esc(t.ask), ISSUES)}</p>
+      <p class="more" hidden>${esc(t.more)} ${link(esc(t.ask), ISSUES)}</p>
       <div id="contact"></div>`);
     this.shadowRoot.querySelector("#query").addEventListener("input", (ev) => {
       this._query = ev.target.value;
@@ -247,8 +257,11 @@ class MoestuinFaq extends HTMLElement {
 
   _renderForm() {
     const box = this.shadowRoot.querySelector("#contact");
-    if (!box) return;
+    if (!box || this._available === undefined) return;
     const f = FORM[this._lang];
+    // Without the form, GitHub is the place to go.
+    this.shadowRoot.querySelector(".more").hidden = this._available;
+    if (this._asked) requestAnimationFrame(() => this._toForm());
     if (!this._available) {
       box.innerHTML = "";
       return;
@@ -271,7 +284,8 @@ class MoestuinFaq extends HTMLElement {
         <p class="small">${esc(f.privacy)}</p>
         <p class="note bad" role="alert" hidden></p>
         <button class="send">${esc(f.send)}</button>
-      </form>`;
+      </form>
+      <div class="small github">${answer(f.github.replace("(U)", `(${ISSUES})`))}</div>`;
     const form = box.querySelector("form");
     form.addEventListener("input", (ev) => {
       draft[ev.target.name] = ev.target.value;
@@ -281,6 +295,22 @@ class MoestuinFaq extends HTMLElement {
       ev.preventDefault();
       this._send();
     });
+  }
+
+  // From "Report a problem" at the bottom of the app: go straight to the form, as soon as it is there.
+  report() {
+    this._asked = true;
+    this._sent = false;
+    this._draft.topic = "problem";
+    this._renderForm();
+  }
+
+  _toForm() {
+    const target = this.shadowRoot.querySelector("#contact textarea") || this.shadowRoot.querySelector(".more a");
+    if (!this._asked || !target) return;
+    this._asked = false;
+    target.focus({ preventScroll: true });
+    (target.closest("form")?.parentNode || target).scrollIntoView({ block: "start" });
   }
 
   async _send() {
@@ -354,6 +384,8 @@ const STYLES = `
   label > * { font-weight: 400; }
   textarea { max-width: 640px; resize: vertical; }
   .small { color: var(--muted); font-size: 0.9rem; max-width: 640px; }
+  .github { margin-top: 16px; }
+  #contact { scroll-margin-top: 72px; }
   .note { padding: 10px 14px; border-radius: 12px; background: var(--inner); max-width: 640px; }
   .bad { color: var(--red); }
   .send { justify-self: start; margin: 0; min-width: 130px; background: var(--green-dark); color: var(--surface); }
