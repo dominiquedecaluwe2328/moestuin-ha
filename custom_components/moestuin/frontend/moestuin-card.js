@@ -3,9 +3,10 @@
  * Plain web component, no build step. Loaded automatically by the Harvestino integration.
  */
 
+import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 
-const CARD_VERSION = "0.92.0";
+const CARD_VERSION = "1.0.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -181,7 +182,7 @@ const I18N = {
     none_ripe: "Er is nu niets rijp in je moestuin",
     empty_garden: "Je moestuin is nog leeg. Voeg hierboven je eerste plant toe en zie hem groeien!",
     wizard: "Start de wizard",
-    ai_note: "Aangevuld door AI",
+    ai_note: "Aangevuld door AI", no_data: "Van deze plant zijn geen teeltgegevens bekend. Stel een AI in, dan vult die ze aan bij een nieuwe plant.",
     yours: "in je tuin",
     nothing: "Niets deze maand",
     not_setup: "Harvestino is niet gevonden. Installeer en stel de Harvestino-integratie in.",
@@ -354,7 +355,7 @@ const I18N = {
     none_ripe: "Nothing in your garden is ripe right now",
     empty_garden: "Your garden is still empty. Add your first plant above and watch it grow!",
     wizard: "Start the wizard",
-    ai_note: "Filled in by AI",
+    ai_note: "Filled in by AI", no_data: "No growing details are known for this plant. Set up an AI and it fills them in when you add a new plant.",
     yours: "in your garden",
     nothing: "Nothing this month",
     not_setup: "Harvestino was not found. Install and set up the Harvestino integration.",
@@ -527,7 +528,7 @@ const I18N = {
     none_ripe: "Rien n'est mûr dans votre potager en ce moment",
     empty_garden: "Votre potager est encore vide. Ajoutez une première plante ci-dessus et regardez-la pousser !",
     wizard: "Lancer l'assistant",
-    ai_note: "Complété par l'IA",
+    ai_note: "Complété par l'IA", no_data: "Aucune donnée de culture n'est connue pour cette plante. Configurez une IA : elle les complétera à l'ajout d'une nouvelle plante.",
     yours: "dans votre potager",
     nothing: "Rien ce mois-ci",
     not_setup: "Harvestino est introuvable. Installez et configurez l'intégration Harvestino.",
@@ -700,7 +701,7 @@ const I18N = {
     none_ripe: "In deinem Garten ist gerade nichts reif",
     empty_garden: "Dein Garten ist noch leer. Füge oben deine erste Pflanze hinzu und sieh ihr beim Wachsen zu!",
     wizard: "Assistent starten",
-    ai_note: "Von der KI ergänzt",
+    ai_note: "Von der KI ergänzt", no_data: "Zu dieser Pflanze sind keine Anbaudaten bekannt. Richte eine KI ein, dann ergänzt sie die Daten, wenn du eine neue Pflanze hinzufügst.",
     yours: "in deinem Garten",
     nothing: "Diesen Monat nichts",
     not_setup: "Harvestino wurde nicht gefunden. Installiere die Integration Harvestino und richte sie ein.",
@@ -760,7 +761,7 @@ const I18N = {
     frost: "Possibile gelo notturno", frost_plants: "Copri", cold: "Notte fredda", cold_plants: "Troppo freddo per", water: "Asciutto e caldo: annaffia l'orto", no_warnings: "Tutto bene nell'orto", tip: "Consiglio del giorno",
     add_placeholder: "Che cosa pianti? Per es. Pomodoro", add: "Aggiungi", adding: "Aggiungo…", harvested: "Raccolto", mark_harvested: "Raccolto", remove: "Togli",
     planted: "Piantato", days_left: (n) => (n <= 0 ? "Quasi pronto da raccogliere" : `Circa ${n} ${n === 1 ? "giorno" : "giorni"} al raccolto`), not_eaten: "Questa pianta non si mangia: aiuta le altre", harvest_states: { ready: "Pronto da raccogliere!", pick: "Cogli quello che ti serve", picked: "Raccolto", over: "La stagione del raccolto è finita" }, none_ripe: "Ora nel tuo orto non c'è niente di maturo",
-    empty_garden: "Il tuo orto è ancora vuoto. Aggiungi qui sopra la prima pianta e guardala crescere!", wizard: "Avvia la procedura guidata", ai_note: "Compilato dall'IA", yours: "nel tuo orto", nothing: "Niente questo mese",
+    empty_garden: "Il tuo orto è ancora vuoto. Aggiungi qui sopra la prima pianta e guardala crescere!", wizard: "Avvia la procedura guidata", ai_note: "Compilato dall'IA", no_data: "Per questa pianta non ci sono dati di coltivazione. Imposta un'IA: li compilerà quando aggiungi una nuova pianta.", yours: "nel tuo orto", nothing: "Niente questo mese",
     not_setup: "Harvestino non è stato trovato. Installa e configura l'integrazione Harvestino.", no_weather: "Nessun dato meteo. Scegli una fonte nelle impostazioni di Harvestino.",
     climate: { temperate: "Temperato, marittimo", oceanic: "Costa dal clima mite", continental: "Continentale", plains: "Estate lunga e calda", cool: "Fresco", nordic: "Estate corta", mild: "Mite", inland: "Interno asciutto", warm: "Quasi senza gelo", tropical: "Senza gelo, tropicale", cool_south: "Emisfero sud, altopiani freschi", temperate_south: "Emisfero sud, temperato con gelo", mild_south: "Emisfero sud, mite, gelo leggero", inland_south: "Emisfero sud, interno asciutto", warm_south: "Emisfero sud, quasi senza gelo", subtropical_south: "Emisfero sud, subtropicale", tropical_south: "Emisfero sud, tropicale", auto: "in base alla posizione", chosen: "scelto da te" },
     all_crops: "Tutte le colture. Aggiungi piante al tuo orto per vedere solo quelle.", now: "ora",
@@ -808,7 +809,7 @@ const I18N = {
     frost: "Możliwy nocny przymrozek", frost_plants: "Okryj", cold: "Zimna noc", cold_plants: "Za zimno dla", water: "Sucho i ciepło: podlej ogród", no_warnings: "W ogrodzie wszystko dobrze", tip: "Wskazówka dnia",
     add_placeholder: "Co sadzisz? Np. Pomidor", add: "Dodaj", adding: "Dodaję…", harvested: "Zebrano", mark_harvested: "Zebrano", remove: "Usuń",
     planted: "Posadzono", days_left: (n) => (n <= 0 ? "Prawie gotowe do zbioru" : `Do zbiorów około ${n} ${n === 1 ? "dzień" : "dni"}`), not_eaten: "Tej rośliny się nie je, pomaga innym Twoim roślinom", harvest_states: { ready: "Gotowe do zbioru!", pick: "Zrywaj, ile potrzebujesz", picked: "Zebrano", over: "Pora zbiorów minęła" }, none_ripe: "Nic w Twoim ogrodzie nie jest teraz dojrzałe",
-    empty_garden: "Twój ogród jest jeszcze pusty. Dodaj powyżej pierwszą roślinę i patrz, jak rośnie!", wizard: "Uruchom kreator", ai_note: "Uzupełnione przez SI", yours: "w Twoim ogrodzie", nothing: "Nic w tym miesiącu",
+    empty_garden: "Twój ogród jest jeszcze pusty. Dodaj powyżej pierwszą roślinę i patrz, jak rośnie!", wizard: "Uruchom kreator", ai_note: "Uzupełnione przez SI", no_data: "Brak danych o uprawie tej rośliny. Skonfiguruj SI, a uzupełni je, gdy dodasz nową roślinę.", yours: "w Twoim ogrodzie", nothing: "Nic w tym miesiącu",
     not_setup: "Nie znaleziono Harvestino. Zainstaluj i skonfiguruj integrację Harvestino.", no_weather: "Brak danych pogodowych. Wybierz źródło pogody w ustawieniach Harvestino.",
     climate: { temperate: "Umiarkowany, morski", oceanic: "Łagodne wybrzeże", continental: "Kontynentalny", plains: "Długie, gorące lato", cool: "Chłodny", nordic: "Krótkie lato", mild: "Łagodny", inland: "Suche wnętrze lądu", warm: "Prawie bez mrozu", tropical: "Bez mrozu, tropikalny", cool_south: "Półkula południowa, chłodne wyżyny", temperate_south: "Półkula południowa, umiarkowany z mrozem", mild_south: "Półkula południowa, łagodny, lekki mróz", inland_south: "Półkula południowa, suche wnętrze lądu", warm_south: "Półkula południowa, prawie bez mrozu", subtropical_south: "Półkula południowa, subtropikalny", tropical_south: "Półkula południowa, tropikalny", auto: "według położenia", chosen: "własny wybór" },
     all_crops: "Wszystkie rośliny. Dodaj rośliny do ogrodu, aby widzieć tylko je.", now: "teraz",
@@ -856,7 +857,7 @@ const I18N = {
     frost: "Possível geada noturna", frost_plants: "Cubra", cold: "Noite fria", cold_plants: "Frio demais para", water: "Seco e quente: regue a horta", no_warnings: "Está tudo bem na horta", tip: "Dica do dia",
     add_placeholder: "O que vai plantar? Por ex. Tomate", add: "Adicionar", adding: "A adicionar…", harvested: "Colhido", mark_harvested: "Colhido", remove: "Retirar",
     planted: "Plantado", days_left: (n) => (n <= 0 ? "Quase pronto a colher" : `Cerca de ${n} ${n === 1 ? "dia" : "dias"} até à colheita`), not_eaten: "Esta planta não se come, ajuda as suas outras plantas", harvest_states: { ready: "Pronto a colher!", pick: "Colha o que precisar", picked: "Colhido", over: "A época de colheita acabou" }, none_ripe: "Agora não há nada maduro na sua horta",
-    empty_garden: "A sua horta ainda está vazia. Adicione em cima a primeira planta e veja-a crescer!", wizard: "Abrir o assistente", ai_note: "Preenchido por IA", yours: "na sua horta", nothing: "Nada este mês",
+    empty_garden: "A sua horta ainda está vazia. Adicione em cima a primeira planta e veja-a crescer!", wizard: "Abrir o assistente", ai_note: "Preenchido por IA", no_data: "Não há dados de cultivo desta planta. Configure uma IA e ela preenche-os quando adicionar uma planta nova.", yours: "na sua horta", nothing: "Nada este mês",
     not_setup: "O Harvestino não foi encontrado. Instale e configure a integração Harvestino.", no_weather: "Sem dados do tempo. Escolha uma fonte nas definições do Harvestino.",
     climate: { temperate: "Temperado, marítimo", oceanic: "Costa amena", continental: "Continental", plains: "Verão longo e quente", cool: "Fresco", nordic: "Verão curto", mild: "Ameno", inland: "Interior seco", warm: "Quase sem geada", tropical: "Sem geada, tropical", cool_south: "Hemisfério sul, planaltos frescos", temperate_south: "Hemisfério sul, temperado com geada", mild_south: "Hemisfério sul, ameno, geada ligeira", inland_south: "Hemisfério sul, interior seco", warm_south: "Hemisfério sul, quase sem geada", subtropical_south: "Hemisfério sul, subtropical", tropical_south: "Hemisfério sul, tropical", auto: "a partir da localização", chosen: "escolhido por si" },
     all_crops: "Todas as culturas. Adicione plantas à sua horta para ver só essas.", now: "agora",
@@ -1017,7 +1018,7 @@ const I18N = {
     none_ripe: "Ahora mismo no hay nada maduro en tu huerto",
     empty_garden: "Tu huerto todavía está vacío. ¡Añade arriba tu primera planta y mírala crecer!",
     wizard: "Abrir el asistente",
-    ai_note: "Completado por la IA",
+    ai_note: "Completado por la IA", no_data: "No hay datos de cultivo de esta planta. Configura una IA y los completará cuando añadas una planta nueva.",
     yours: "en tu huerto",
     nothing: "Nada este mes",
     not_setup: "No se ha encontrado Harvestino. Instala y configura la integración Harvestino.",
@@ -1190,7 +1191,7 @@ const I18N = {
     none_ripe: "Agora mesmo non hai nada maduro na túa horta",
     empty_garden: "A túa horta aínda está baleira. Engade arriba a túa primeira planta e míraa medrar!",
     wizard: "Abrir o asistente",
-    ai_note: "Completado pola IA",
+    ai_note: "Completado pola IA", no_data: "Non hai datos de cultivo desta planta. Configura unha IA e completaraos cando engadas unha planta nova.",
     yours: "na túa horta",
     nothing: "Nada este mes",
     not_setup: "Non se atopou Harvestino. Instala e configura a integración Harvestino.",
@@ -2036,12 +2037,17 @@ class MoestuinCard extends HTMLElement {
     this._wireAdvice();
     this._wireTour();
 
-    this.shadowRoot.querySelectorAll(".planner, .bed-detail").forEach((box, i) => (box.scrollTop = scrolled[i] || 0));
-
-    // On a phone the tabs scroll sideways: keep the open one in view.
+    // ha-card shows what is inside it a moment after it was made; before that nothing here has a size to scroll.
+    const boxes = this.shadowRoot.querySelectorAll(".planner, .bed-detail");
     const nav = this.shadowRoot.querySelector("nav");
     const active = nav?.querySelector(".active");
-    if (active) nav.scrollLeft = active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    const scroll = () => {
+      boxes.forEach((box, i) => (box.scrollTop = scrolled[i] || 0));
+      // On a phone the tabs scroll sideways: keep the open one in view.
+      if (active) nav.scrollLeft = active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    };
+    scroll();
+    this.shadowRoot.querySelector("ha-card").updateComplete?.then(scroll);
 
     this.shadowRoot.querySelectorAll("button.tab").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -2275,7 +2281,7 @@ class MoestuinCard extends HTMLElement {
         const inner = `${this._icon(name)}${esc(name)}${mine.has(name) ? ` <span class="star" title="${esc(t.yours)}">★</span>` : ""}${mark}`;
         return this._plantLink(this._pageOf(crops[name] || name), inner, `chip ${mine.has(name) ? "mine" : ""}`);
       };
-      return `<section class="tile" style="--c:${style.color};--soft:${style.soft}">
+      return `<section class="tile ${action === "harvest" ? "harvest" : ""}" style="--c:${style.color};--soft:${style.soft}">
         <div class="tile-head">
           <span class="circle"><ha-icon icon="${style.icon}"></ha-icon></span>
           <span class="tile-title">${esc(t[action])}</span>
@@ -2313,8 +2319,10 @@ class MoestuinCard extends HTMLElement {
       const days = Math.floor((today - new Date(p.planted_on + "T12:00:00")) / 86400000);
       // Not sown or planted yet (date in the future): nothing to count down.
       if (days < 0) return null;
-      const pct = Math.max(3, Math.min(100, Math.round((days / p.days_to_harvest) * 100)));
-      return { pct, left: p.days_to_harvest - days };
+      // Count to the harvest date on the same card, so the two never contradict each other.
+      const total = p.harvest_from ? Math.max(1, Math.round((new Date(p.harvest_from) - new Date(p.planted_on)) / 86400000)) : p.days_to_harvest;
+      const pct = Math.max(3, Math.min(100, Math.round((days / total) * 100)));
+      return { pct, left: total - days };
     };
     // Plants in different beds are not neighbours.
     const near = (p, id) => growing.some((x) => x.crop_id === id && (!x.bed_id || !p.bed_id || x.bed_id === p.bed_id));
@@ -2381,6 +2389,7 @@ class MoestuinCard extends HTMLElement {
             ${!p.harvested && p.harvest_from > this._isoToday() ? `<div class="plan-line">🧺 ${esc(t.harvest_from(this._fmtDate(p.harvest_from, { day: "numeric", month: "long" })))}</div>` : ""}
             ${!p.harvested && p.harvest_state === "planned" && !p.planned && !p.planted_on ? `<div class="plan-line">${esc(t.no_date)}</div>` : ""}
             ${p.source === "ai" ? ` · ${esc(t.ai_note)}` : ""}
+            ${p.source === "manual" && !p.harvested ? `<div class="plan-line">${esc(t.no_data)}</div>` : ""}
           </div>
           <div class="actions">
             ${p.shop_url ? `<a class="pill" href="${esc(p.shop_url)}" target="_blank" rel="noopener sponsored"><ha-icon icon="mdi:cart-outline"></ha-icon>${esc(t.buy)}</a>` : ""}
@@ -2732,7 +2741,7 @@ class MoestuinCard extends HTMLElement {
       }
     } catch (err) {
       console.error("Harvestino: could not record", err);
-      this._logMessage = String(err?.message || err);
+      this._logMessage = await errorText(this._hass, err, this._lang);
     } finally {
       this._busy = false;
       this._lastKey = null;
@@ -3168,7 +3177,7 @@ class MoestuinCard extends HTMLElement {
         const res = await this._hass.callService("moestuin", "identify_problem", data, undefined, true, true);
         this._hResult = res?.response || null;
       } catch (err) {
-        this._hMsg = String(err?.message || err);
+        this._hMsg = await errorText(this._hass, err, this._lang);
       } finally {
         this._busy = false;
         this._render();
@@ -3182,7 +3191,7 @@ class MoestuinCard extends HTMLElement {
         if (plus.allowed) data.photo = this._hPhotoId;
         await this._hass.callService("moestuin", "log_action", data, undefined, false);
       } catch (err) {
-        this._hMsg = String(err?.message || err);
+        this._hMsg = await errorText(this._hass, err, this._lang);
         this._render();
         return;
       }
@@ -3459,7 +3468,7 @@ class MoestuinCard extends HTMLElement {
     const language = this._lang;
     const climate = this._state("crop_database")?.attributes.climate;
     this._advice.context = {
-      language, dark: Boolean(this._hass.themes?.darkMode), region: this._t.climate[climate], fahrenheit: this._units.fahrenheit,
+      hass: this._hass, language, dark: Boolean(this._hass.themes?.darkMode), region: this._t.climate[climate], fahrenheit: this._units.fahrenheit,
       persons: this._state("year_plan")?.attributes.persons,
       icon: (crop) => this._iconUrl(crop),
       load: () => this._hass.connection.sendMessagePromise({ type: "moestuin/planting", language }),
@@ -3942,8 +3951,8 @@ const STYLES = `
     --mt-bg: #fbf7ec;
     --mt-surface: #ffffff;
     --mt-text: #263022;
-    --mt-muted: #6f7a66;
-    --mt-green: #3f8f4a;
+    --mt-muted: #626d59;
+    --mt-green: #3a8345;
     --mt-green-dark: #2f6f38;
     --mt-leaf-soft: #e3f2d9;
     --mt-shadow: 0 2px 10px rgba(60, 70, 40, 0.08);
@@ -3954,7 +3963,7 @@ const STYLES = `
     --mt-text: #eef0e4;
     --mt-muted: #aab39b;
     --mt-green: #7cc36d;
-    --mt-green-dark: #5ea852;
+    --mt-green-dark: #a5dc97;
     --mt-leaf-soft: #34432b;
     --mt-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   }
@@ -3983,10 +3992,10 @@ const STYLES = `
   .header.small { display: flex; align-items: center; gap: 10px; padding: 16px 16px 2px; font-size: 1.15rem; font-weight: 800; }
   .tour {
     margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; flex: none;
-    font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--green-dark); background: none; border: none; border-radius: 999px; cursor: pointer; --mdc-icon-size: 21px;
+    font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--mt-green-dark); background: none; border: none; border-radius: 999px; cursor: pointer; --mdc-icon-size: 21px;
   }
   .tour:hover { background: var(--chip-bg, rgba(120,150,90,0.15)); }
-  .tour:focus-visible { outline: 3px solid var(--green); outline-offset: -2px; }
+  .tour:focus-visible { outline: 3px solid var(--mt-green); outline-offset: -2px; }
   .tour-row { display: flex; margin: -8px 0 0; }
   .badge {
     width: 34px; height: 34px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
@@ -4039,7 +4048,7 @@ const STYLES = `
   .a-icon { font-size: 1.3rem; }
   .alert.ok { background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
   .alert.cold { background: #dcecf8; color: #1f5a85; }
-  .alert.pests { background: #f3e6d6; color: #6b3f14; font-family: inherit; text-align: left; width: 100%; border: none; }
+  .alert.pests { background: #f3e6d6; color: #6b3f14; font-family: inherit; text-align: left; width: 100%; box-sizing: border-box; border: none; }
   button.alert.pests { cursor: pointer; }
   .alert .go { margin-left: auto; font-size: 1.4rem; line-height: 1; }
   .alert.dry { background: #fdeccd; color: #8a5a10; }
@@ -4057,12 +4066,12 @@ const STYLES = `
 
   /* This month */
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .tile { background: var(--mt-surface); border-radius: 18px; padding: 12px; box-shadow: var(--mt-shadow); border-top: 5px solid var(--c); }
+  .tile { --on: #1b1a12; background: var(--mt-surface); border-radius: 18px; padding: 12px; box-shadow: var(--mt-shadow); border-top: 5px solid var(--c); }
   .tile-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .circle { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); color: var(--c); display: inline-flex; align-items: center; justify-content: center; }
   .circle ha-icon { --mdc-icon-size: 20px; }
   .tile-title { font-weight: 800; font-size: 1.02rem; }
-  .tile-count { margin-left: auto; background: var(--c); color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
+  .tile-count { margin-left: auto; background: var(--c); color: var(--on); font-weight: 800; border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     display: inline-flex; align-items: center; gap: 4px; background: var(--soft); color: #2b2a20; border-radius: 999px;
@@ -4071,14 +4080,15 @@ const STYLES = `
   .dark .chip { background: rgba(255,255,255,0.08); color: var(--mt-text); }
   .ci { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
   .chip .ci { width: 22px; height: 22px; margin: -2px 0; }
-  .chip.mine { background: var(--c); color: #fff; font-weight: 700; }
-  .chip .star { color: #fff3b0; }
+  .tile.harvest { --on: #fff; }
+  .chip.mine { background: var(--c); color: var(--on); font-weight: 700; }
+  .chip .star { color: inherit; }
   .plant-link { border: none; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
   .plant-link:hover { text-decoration: underline; }
   .plant-link:focus-visible { outline: 3px solid var(--mt-green); outline-offset: 2px; }
   .chip.plant-link { background: var(--soft); color: #2b2a20; padding: 3px 10px 3px 6px; font-size: 0.86rem; }
   .dark .chip.plant-link { background: rgba(255,255,255,0.08); color: var(--mt-text); }
-  .chip.mine.plant-link { background: var(--c); color: #fff; font-weight: 700; }
+  .chip.mine.plant-link { background: var(--c); color: var(--on); font-weight: 700; }
   .chip.plant-link:hover { filter: brightness(0.95); text-decoration: none; }
 
   /* My garden */
@@ -4135,6 +4145,7 @@ const STYLES = `
   details.tips p { margin: 4px 0; line-height: 1.35; }
   .caution { font-size: 0.82rem; line-height: 1.35; background: #fdf0c8; color: #5c4400; border-radius: 10px; padding: 7px 10px; }
   details.tips.kitchen summary { color: #a0522d; }
+  .dark details.tips.kitchen summary { color: #eab08c; }
   .progress .bar { height: 8px; border-radius: 999px; background: var(--mt-leaf-soft); overflow: hidden; }
   .progress .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a8d46f, #3f8f4a); }
   .p-text { font-size: 0.8rem; color: var(--mt-green-dark); font-weight: 700; margin-top: 3px; }
@@ -4213,6 +4224,7 @@ const STYLES = `
   .place-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .place-row .pill, .plan-bar .pill { display: inline-flex; align-items: center; gap: 5px; }
   .place-btn.on { background: var(--mt-green-dark); color: #fff; }
+  .dark .place-btn.on, .dark .now-flag { color: #15200f; }
   .nb-alert.place { background: #d9ebe6; color: #245e51; }
   .nb-alert.place ha-icon { --mdc-icon-size: 18px; }
   .glass-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -4239,6 +4251,7 @@ const STYLES = `
   :host([full]) .planner.with-bed { grid-template-columns: minmax(0, 1fr) minmax(340px, 28%); }
   :host([full]) .planner > .box { display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; }
   :host([full]) .planner > .bed-detail { overflow-y: auto; }
+  :host([full]) moestuin-soil { display: none; }
   :host([full]) .bed-detail > * { flex: none; }
   :host([full]) [data-garden-view] { flex: 1; min-height: 0; }
   @media (max-width: 800px) {
@@ -4334,7 +4347,7 @@ const STYLES = `
     border: 2px solid var(--c); background: var(--soft); color: #2b2a20; border-radius: 999px; padding: 6px 12px;
   }
   .log-btn ha-icon { color: var(--c); --mdc-icon-size: 18px; }
-  .log-btn:hover { background: var(--c); color: #fff; }
+  .log-btn:hover { filter: brightness(0.95); }
   .log-btn:hover ha-icon { color: #fff; }
   .log-msg { margin-top: 10px; font-weight: 700; color: var(--mt-green-dark); }
   .dark .log-msg { color: var(--mt-green); }

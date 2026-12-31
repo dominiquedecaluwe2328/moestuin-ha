@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Diese Aufgabe kann nicht verschoben werden."
+    },
+    "ai_missing": {
+      "message": "Es ist noch keine KI eingerichtet. Wähle eine in den Einstellungen der Integration Harvestino, unter „KI für Pflanzendaten“."
+    },
+    "plant_needs_name": {
+      "message": "Gib den Namen der Pflanze ein."
     }
   },
   "services": {

@@ -37,13 +37,14 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
         return False, {}
     # Only plants that are outside in this season: nobody needs to cover basil in December.
     # A greenhouse or cold frame keeps some cold out; a pot freezes sooner.
-    by_location: dict[str, list[str]] = {location: [] for location in LOCATIONS}
+    # A plant that stands in several beds is named once.
+    by_location: dict[str, set[str]] = {location: set() for location in LOCATIONS}
     for plant in data.garden.outside(coldest.day):
         location = data.garden.location_of(plant)
         if plant.min_temp_c is not None and too_cold(coldest.low, plant.min_temp_c, location):
-            by_location[ground(location)].append(plant.name)
-    by_location = {location: sorted(names) for location, names in by_location.items() if names}
-    at_risk = sorted(name for names in by_location.values() for name in names)
+            by_location[ground(location)].add(plant.name)
+    named = {location: sorted(names) for location, names in by_location.items() if names}
+    at_risk = sorted({name for names in named.values() for name in names})
     # Real night frost only at or below 0 °C. Above that, a warning is only about
     # tender plants for which the night is too cold (basil below 12 °C, for example).
     frost = coldest.low <= FROST_THRESHOLD_C
@@ -53,8 +54,8 @@ def frost_risk(data: MoestuinData) -> tuple[bool, dict[str, Any]]:
         "lowest_temperature": coldest.low,
         "date": coldest.day.isoformat(),
         "plants_at_risk": at_risk,
-        "open_ground_at_risk": by_location.get(OPEN, []),
-        "advice": cold_advice(data.language, by_location),
+        "open_ground_at_risk": named.get(OPEN, []),
+        "advice": cold_advice(data.language, named),
     }
 
 

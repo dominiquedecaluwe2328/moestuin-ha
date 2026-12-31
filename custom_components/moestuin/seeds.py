@@ -58,6 +58,11 @@ class Seed:
     tested_on: str | None = None  # day of your own germination test; None: it is on the packet
     storage: str | None = None  # where the packet is kept
 
+    def __post_init__(self) -> None:
+        """Versions before 1.0 kept an amount that was left empty as the word None."""
+        if self.amount == "None":
+            self.amount = None
+
     def last_good_year(self, crops: CropDatabase) -> int | None:
         """Return the last year these seeds germinate well."""
         if self.use_by:

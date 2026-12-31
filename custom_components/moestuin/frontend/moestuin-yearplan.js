@@ -4,6 +4,7 @@
  * mode "plan" shows the whole plan, mode "suggest" only the crop suggestions.
  */
 
+import { errorText } from "./moestuin-error.js";
 import { localeFor } from "./moestuin-garden-words.js";
 
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -268,6 +269,7 @@ class MoestuinYearPlan extends HTMLElement {
     this._persons = null;
     this._year = null;
     this._editing = false;
+    this._made = false; // a plan was just made
     this._message = "";
     this._busy = false;
     this._all = false;
@@ -313,6 +315,8 @@ class MoestuinYearPlan extends HTMLElement {
   _render() {
     if (!this._d) return;
     const plan = this._attrs.plan;
+    // Home Assistant can answer before the new plan is here: keep the choices on screen until it is.
+    if (plan && this._made) this._editing = this._made = false;
     let html = "";
     if (this._d.mode === "suggest") {
       html = this._suggestions();
@@ -587,7 +591,7 @@ class MoestuinYearPlan extends HTMLElement {
       return true;
     } catch (err) {
       console.error("Harvestino year plan", err);
-      this._message = err?.message || this._t.failed;
+      this._message = await errorText(this._d.hass, err, this._d.lang, this._t.failed);
       this._render();
       return false;
     }
@@ -601,7 +605,7 @@ class MoestuinYearPlan extends HTMLElement {
     const crops = [...this._wishes].map(([crop, amount]) => ({ crop, amount }));
     const ok = await this._try(() => this._call("make_year_plan", { crops, persons: this._persons, year: this._year }));
     this._busy = false;
-    if (ok) this._editing = false;
+    this._made = ok;
     this._render();
   }
 }

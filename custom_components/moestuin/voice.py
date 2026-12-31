@@ -274,6 +274,7 @@ class GardenVoice:
         self.hass = hass
         self.data = data
         self._undo: _Undo | None = None
+        self._undo_harvest: _Undo | None = None  # the last harvest, when something else was said after it
         self._base_names = self._crop_names()
 
     # ---------- names ----------
@@ -330,7 +331,9 @@ class GardenVoice:
         words = tokenize(sentence)
         first = words[0] if words else ""
         if first in ("vergeet", "verwijder", "wis", "schrap", "draai", "undo", "delete", "remove", "forget"):
-            return await self.async_undo(language) if may_change else _say(language, "only_look")
+            if not may_change:
+                return _say(language, "only_look")
+            return await self.async_undo(language, harvest=not {"oogst", "harvest"}.isdisjoint(words))
         garden = self.data.garden
         today = dt_util.now().date()
         parsed = parse(sentence, self.names(), {bed.id: bed.name for bed in garden.beds}, today)
@@ -378,6 +381,8 @@ class GardenVoice:
             if action == HARVEST and not parsed.bed_id and growing and len(growing) > len(self.data.garden.together(growing[0])):
                 hints.append(_say(language, "several", plant=item.spoken))
         self._undo = undo
+        if action == HARVEST:
+            self._undo_harvest = undo
         undo.done = " ".join(
             _say(language, "undone", plants=_join(language, plants), done=_say(language, f"done.{log_action}"))
             for log_action, plants in said.items()
@@ -540,9 +545,14 @@ class GardenVoice:
 
     # ---------- undo ----------
 
-    async def async_undo(self, language: str) -> str:
-        """Take back what was said last."""
-        undo, self._undo = self._undo, None
+    async def async_undo(self, language: str, harvest: bool = False) -> str:
+        """Take back what was said last, or the last harvest that was said."""
+        undo = self._undo_harvest if harvest else self._undo
+        newest = undo is self._undo
+        if newest:
+            self._undo = None
+        if undo is self._undo_harvest:
+            self._undo_harvest = None
         if undo is None:
             return _say(language, "nothing_to_undo")
         garden = self.data.garden
@@ -552,8 +562,9 @@ class GardenVoice:
             if is_new and not plant.log:
                 await garden.async_remove([uid])
                 continue
-            plant.planted_on = planted_on
-            plant.put_in(bed_id)
+            if newest:  # what was said after it may have moved the plant
+                plant.planted_on = planted_on
+                plant.put_in(bed_id)
             await garden.async_update(plant)
         for bed_id, last_watered in undo.beds.items():
             if bed := garden.find_bed(bed_id):

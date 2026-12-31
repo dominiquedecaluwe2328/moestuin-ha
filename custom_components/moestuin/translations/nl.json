@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Deze klus kan niet worden uitgesteld."
+    },
+    "ai_missing": {
+      "message": "Er is nog geen AI ingesteld. Kies er een bij de instellingen van de integratie Harvestino, bij 'AI voor plantgegevens'."
+    },
+    "plant_needs_name": {
+      "message": "Vul de naam van de plant in."
     }
   },
   "services": {

@@ -656,6 +656,12 @@
     },
     "job_not_found": {
       "message": "Questo lavoro non si può rimandare."
+    },
+    "ai_missing": {
+      "message": "Non è ancora impostata nessuna IA. Scegline una nelle impostazioni dell'integrazione Harvestino, alla voce «IA per i dati delle piante»."
+    },
+    "plant_needs_name": {
+      "message": "Inserisci il nome della pianta."
     }
   },
   "services": {

@@ -3,6 +3,7 @@
  * Used by the card (a part of its own) and by the setup wizard.
  */
 
+import { errorText } from "./moestuin-error.js";
 import { localeFor } from "./moestuin-garden-words.js";
 
 const ICONS = "/moestuin_static/icons";
@@ -278,7 +279,7 @@ class MoestuinExamples extends HTMLElement {
       this._step = "done";
     } catch (err) {
       console.error("Harvestino: could not take over the garden", err);
-      this._message = err?.message || TEXTS[this._context.language].failed;
+      this._message = await errorText(this._context.hass, err, this._context.language, TEXTS[this._context.language].failed);
       this._step = "browse";
     }
     this._render(true);
@@ -296,7 +297,7 @@ class MoestuinExamples extends HTMLElement {
       this._step = "browse";
     } catch (err) {
       console.error("Harvestino: could not undo", err);
-      this._message = err?.message || TEXTS[language].failed;
+      this._message = await errorText(hass, err, language, TEXTS[language].failed);
       this._step = "done";
     }
     this._render(true);

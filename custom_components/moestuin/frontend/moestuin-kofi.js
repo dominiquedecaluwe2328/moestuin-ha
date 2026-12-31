@@ -1,7 +1,7 @@
 /*
- * Harvestino: a quiet button to support the maker on Ko-fi, at the bottom of the sidebar app.
+ * Harvestino: a quiet button to support the maker on Ko-fi, and icons to YouTube and Instagram, at the bottom of the sidebar app.
  *
- * <moestuin-kofi>  a plain link. Not the widget of Ko-fi: that would run a script of someone else inside
+ * <moestuin-kofi>  plain links. Not the widget of Ko-fi: that would run a script of someone else inside
  *                  Home Assistant, with access to everything the user can see and control there.
  */
 
@@ -18,6 +18,10 @@ const TEXTS = {
 };
 
 const KOFI_URL = "https://ko-fi.com/harvestinoapp";
+const SOCIAL = [
+  { name: "YouTube", url: "https://www.youtube.com/@harvestinoapp", icon: "mdi:youtube" },
+  { name: "Instagram", url: "https://www.instagram.com/harvestino.app", icon: "mdi:instagram" },
+];
 
 class MoestuinKofi extends HTMLElement {
   constructor() {
@@ -44,12 +48,15 @@ class MoestuinKofi extends HTMLElement {
           display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 18px;
           border-radius: 999px; background: #5bc0de; color: #323842; font-weight: 700; text-decoration: none;
         }
+        .social { display: inline-flex; gap: 10px; }
+        .social a { width: 44px; padding: 0; justify-content: center; background: ${dark ? "#ffffff1f" : "#33402f1a"}; color: inherit; }
         a:hover { filter: brightness(1.06); }
         a:focus-visible { outline: 3px solid #3f8f4a; outline-offset: 2px; }
       </style>
-      <aside aria-label="Ko-fi">
+      <aside aria-label="Ko-fi, YouTube, Instagram">
         <span>${t.text}</span>
         <a href="${KOFI_URL}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:coffee-outline"></ha-icon>${t.button}</a>
+        <span class="social">${SOCIAL.map(({ name, url, icon }) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}"><ha-icon icon="${icon}"></ha-icon></a>`).join("")}</span>
       </aside>`;
   }
 }

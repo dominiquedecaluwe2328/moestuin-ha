@@ -62,7 +62,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 
 ## Dashboardkaart toevoegen
 
-De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen** en zoek op **Harvestino**. In YAML:
+De kaart wordt automatisch meegeladen. Open je dashboard, kies **Kaart toevoegen**, tik op **Per kaart** en zoek op **Harvestino**. In YAML:
 
 ```yaml
 type: custom:moestuin-card
@@ -104,7 +104,7 @@ Met de optie **"Nieuwe planten delen voor de gewassenlijst"** (standaard uit) st
 
 ## Privacy
 
-Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je de weerhistorie, dan vraagt Harvestino het weer op bij [NASA POWER](https://power.larc.nasa.gov/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Zoek je bij je voorkeuren een plaats op, dan gaat alleen die plaatsnaam naar [Open-Meteo](https://open-meteo.com/). Weergegevens: NASA POWER (CC BY 4.0). Plaatsen: Open-Meteo en GeoNames (CC BY 4.0).
+Harvestino werkt lokaal in Home Assistant. Alleen bij het toevoegen van een plant wordt Wikipedia gevraagd om een foto, en, als je dat hebt ingesteld, je eigen AI-dienst om gegevens aan te vullen. Open je de weerhistorie, dan vraagt Harvestino het weer op bij [NASA POWER](https://power.larc.nasa.gov/) met de locatie van je moestuin, afgerond op ongeveer een kilometer. Zoek je bij je voorkeuren een plaats op, dan gaat alleen die plaatsnaam naar [Open-Meteo](https://open-meteo.com/). Open je de veelgestelde vragen, dan kijkt Harvestino op harvestino.app of het contactformulier open is. Pas als je zelf een bericht verstuurt, gaan je bericht, je e-mailadres (als je dat invult), je taal en het versienummer naar de makers. Weergegevens: NASA POWER (CC BY 4.0). Plaatsen: Open-Meteo en GeoNames (CC BY 4.0).
 
 ## Bronnen
 
@@ -138,7 +138,7 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → Harvestino*, or `type: custom:moestuin-card`).
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 110 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → By card → Harvestino*, or `type: custom:moestuin-card`).
 
 Keep your garden safe with a backup: in your preferences you download everything, photos included, in one file, and you can read it back in later. You also choose for each person in your home who may change the garden and who only looks along. The button next to the gear opens the frequently asked questions, with a search field. Below them you can send the makers a message, as soon as the Harvestino server is public.
 
@@ -160,7 +160,7 @@ Works with Assist, Home Assistant's voice assistant, without any setup. Say or t
 
 ### Seed shop links and privacy
 
-Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Harvestino runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open the weather history (temperature and rain of the past ten years), Harvestino asks [NASA POWER](https://power.larc.nasa.gov/) for the weather, with the location of your garden rounded to about a kilometre. When you look up a town in your preferences, only the name you type goes to [Open-Meteo](https://open-meteo.com/). Weather data by NASA POWER (CC BY 4.0). Places by Open-Meteo and GeoNames (CC BY 4.0).
+Harvestino can show a "Buy seeds" link next to crops. The maker of Harvestino may receive a small commission through some of these links, at no extra cost to you, and no data about you or your garden is sent to a shop. You can turn the links off in the integration options. Harvestino runs locally; only when you add a plant does it ask Wikipedia for a photo and, if you set one up, your own AI service for details. When you open the weather history (temperature and rain of the past ten years), Harvestino asks [NASA POWER](https://power.larc.nasa.gov/) for the weather, with the location of your garden rounded to about a kilometre. When you look up a town in your preferences, only the name you type goes to [Open-Meteo](https://open-meteo.com/). When you open the frequently asked questions, Harvestino checks on harvestino.app whether the contact form is open. Only when you send a message yourself do your message, your email address (if you fill it in), your language and the version number go to the makers. Weather data by NASA POWER (CC BY 4.0). Places by Open-Meteo and GeoNames (CC BY 4.0).
 
 ### Sources
 

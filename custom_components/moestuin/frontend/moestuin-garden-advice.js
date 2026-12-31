@@ -6,6 +6,7 @@
 //   icon({crop_id, icon}) -> address of a picture, load() -> facts, apply({crops, arrange}) -> saves the layout,
 //   planner() -> optional, opens the garden planner. The host may put el.rules in place before opening.
 
+import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 import { corners, cutoutsOf, holeCorners, isShaped } from "./moestuin-garden-shape.js";
 
@@ -759,7 +760,7 @@ export class MoestuinGardenAdvice extends HTMLElement {
       }
     } catch (err) {
       console.error("Harvestino: could not save the layout", err);
-      this._error = err?.message || this._t.failed;
+      this._error = await errorText(this._context.hass, err, this._context.language, this._t.failed);
     }
     this._busy = false;
     this._render();
