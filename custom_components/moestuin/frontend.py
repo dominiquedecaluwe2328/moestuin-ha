@@ -17,6 +17,7 @@ CARD_FILE = "moestuin-card.js"
 PANEL_FILE = "moestuin-panel.js"
 PANEL_URL_PATH = DOMAIN
 URL_BASE = f"/{DOMAIN}_static"
+CACHED_FOLDERS = ("icons", "microgreens")
 
 
 async def async_register_card(hass: HomeAssistant) -> None:
@@ -25,7 +26,15 @@ async def async_register_card(hass: HomeAssistant) -> None:
         await hass.async_add_executor_job((Path(__file__).parent / "manifest.json").read_text)
     )
     await hass.http.async_register_static_paths(
-        [StaticPathConfig(URL_BASE, str(CARD_DIR), cache_headers=False)]
+        [
+            # Pictures are always asked with the version in the URL, so the browser may keep them.
+            *(
+                StaticPathConfig(f"{URL_BASE}/{folder}", str(CARD_DIR / folder), cache_headers=True)
+                for folder in CACHED_FOLDERS
+            ),
+            # The scripts import each other without a version, so the browser checks those every time.
+            StaticPathConfig(URL_BASE, str(CARD_DIR), cache_headers=False),
+        ]
     )
     # The version in the URL makes browsers fetch the new card after an update.
     version = manifest["version"]

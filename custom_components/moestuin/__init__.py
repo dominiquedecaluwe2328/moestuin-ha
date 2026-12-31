@@ -540,7 +540,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: MoestuinConfigEntry) -> 
     )
     # The integration also works without weather, so don't block setup on it.
     entry.async_on_unload(weather.async_refresh_when_available())
-    await weather.async_refresh()
+    # A weather entity that is not there yet is no error: the listener above fetches as soon as it appears.
+    if weather.source_available or not weather.weather_entity:
+        await weather.async_refresh()
     entry.async_on_unload(WeatherWatcher(hass, entry.runtime_data).async_start())
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

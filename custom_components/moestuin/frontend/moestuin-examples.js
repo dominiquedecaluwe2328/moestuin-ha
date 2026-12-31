@@ -7,6 +7,8 @@ import { errorText } from "./moestuin-error.js";
 import { localeFor } from "./moestuin-garden-words.js";
 
 const ICONS = "/moestuin_static/icons";
+// The version of this file, so that the browser can keep the pictures until the next update.
+const ICON_VERSION = new URL(import.meta.url).search;
 const PLACES = ["garden", "raised", "balcony", "greenhouse"];
 
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -320,7 +322,7 @@ class MoestuinExamples extends HTMLElement {
       const { x, y, width, length } = p.area;
       const left = bed.x + x;
       const top = bed.y + y;
-      const image = (cx, cy, size) => `<image href="${ICONS}/${esc(p.crop_id)}.svg" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
+      const image = (cx, cy, size) => `<image href="${ICONS}/${esc(p.crop_id)}.svg${ICON_VERSION}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`;
       let icons = "";
       if (large) {
         // Carrots stand 5 cm apart: draw as many as stay recognisable.
@@ -392,7 +394,7 @@ class MoestuinExamples extends HTMLElement {
         ${bed.plants.map((p) => {
           const off = this._leaveOut.has(p.crop_id);
           return `<button class="crop" data-crop="${esc(p.crop_id)}" aria-pressed="${!off}" ${saving ? "disabled" : ""}>
-            <img src="${ICONS}/${esc(p.crop_id)}.svg" alt="">
+            <img src="${ICONS}/${esc(p.crop_id)}.svg${ICON_VERSION}" alt="">
             <span><b>${esc(p.name)}</b><small>${esc(t.plants(p.columns * p.rows))} · ${esc(this._when(t, p))}</small></span>
             <ha-icon icon="${off ? "mdi:plus" : "mdi:check"}"></ha-icon></button>`;
         }).join("")}
@@ -429,7 +431,7 @@ class MoestuinExamples extends HTMLElement {
       <p class="text">${esc(t.done_text(this._added.plants.length, this._added.beds.length))}</p>
       ${this._message ? `<p class="message" role="alert">${esc(this._message)}</p>` : ""}
       <h3>${esc(t.first)}</h3>
-      <div class="jobs">${jobs.map((p) => `<div class="crop"><img src="${ICONS}/${esc(p.crop_id)}.svg" alt=""><span><b>${esc(p.name)}</b><small>${esc(this._when(t, p))}</small></span></div>`).join("")}</div>
+      <div class="jobs">${jobs.map((p) => `<div class="crop"><img src="${ICONS}/${esc(p.crop_id)}.svg${ICON_VERSION}" alt=""><span><b>${esc(p.name)}</b><small>${esc(this._when(t, p))}</small></span></div>`).join("")}</div>
       <div class="buttons"><button class="primary" id="finish" ${busy}>${esc(t.open)}</button><button class="ghost" id="undo" ${busy}>${esc(t.undo)}</button></div>`;
   }
 
