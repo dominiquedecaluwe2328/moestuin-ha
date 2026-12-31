@@ -5,7 +5,7 @@
 
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 
-const CARD_VERSION = "0.88.0";
+const CARD_VERSION = "0.92.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -2794,7 +2794,7 @@ class MoestuinCard extends HTMLElement {
 
   _plan() {
     const g = this._state("garden")?.attributes || {};
-    return { plants: g.plants || [], beds: g.beds || [], size: g.plan || { width: 1000, length: 600 } };
+    return { plants: g.plants || [], beds: g.beds || [], size: g.plan || { width: 1000, length: 600 }, surface: g.surface || null, areas: g.surface_areas || [] };
   }
 
   // Earlier plants of the same family in this bed within 3 years.
@@ -3351,6 +3351,7 @@ class MoestuinCard extends HTMLElement {
           if (plants.length) await save("arrange_bed", { bed: id, plants });
         });
         view.addEventListener("garden-area", (ev) => save("arrange_bed", { bed: ev.detail.bed, plants: ev.detail.plants }));
+        view.addEventListener("garden-surface", (ev) => save("set_surface", ev.detail));
         view.addEventListener("garden-screen", (ev) => this._fullScreen(ev.detail.full));
         this._lastKey = null;
         this._render(); // now with the season tips
@@ -3360,7 +3361,7 @@ class MoestuinCard extends HTMLElement {
       });
       return;
     }
-    const { plants, beds, size } = this._plan();
+    const { plants, beds, size, surface, areas } = this._plan();
     const names = (ids) => (ids || []).map((id) => this._cropById(id)?.name).filter(Boolean);
     this._gardenView.data = {
       language: this._lang,
@@ -3371,6 +3372,8 @@ class MoestuinCard extends HTMLElement {
       south: Boolean(this._state("crop_database")?.attributes.climate?.endsWith("_south")),
       bed: this._bedSel,
       size,
+      surface,
+      areas,
       beds: beds.map((b) => ({
         ...b,
         location: PLACES.includes(b.location) ? b.location : "open",
@@ -3835,7 +3838,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   _updateFaq() {
-    this._faq.context = { language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
+    this._faq.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }
 
   // ---------- year plan (moestuin-yearplan.js) ----------

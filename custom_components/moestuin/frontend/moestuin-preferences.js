@@ -196,7 +196,11 @@ class MoestuinPreferences extends HTMLElement {
     this._context = context;
     this.toggleAttribute("dark", context.dark);
     if (!old) this._load();
-    else if (old.language !== context.language) this._render();
+    else if (old.language !== context.language) {
+      this._render();
+      // Chosen with the globe at the top: the choice and the names of the regions are of before.
+      if (this._data && !this._busy && this._data.values.language !== context.language) this._load();
+    }
     if (this._backup) this._backup.context = context;
   }
 

@@ -498,6 +498,17 @@
         "month": "mesi",
         "year": "anni"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Erba",
+        "soil": "Terra nuda",
+        "wood_chips": "Cippato di legno",
+        "straw": "Paglia",
+        "gravel": "Ghiaia",
+        "tiles": "Lastre",
+        "bricks": "Mattoni"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Terreno",
           "description": "Sabbia, medio impasto, argilla, torba, miscela propria o sconosciuto."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Scegli il suolo",
+      "description": "Sceglie che cosa c'è tra le aiuole nel disegno.",
+      "fields": {
+        "surface": {
+          "name": "Suolo",
+          "description": "Erba, terra nuda, cippato di legno, paglia, ghiaia, lastre o mattoni."
+        },
+        "areas": {
+          "name": "Zone e vialetti",
+          "description": "Le parti disegnate con un suolo proprio: i punti in cm e, per un vialetto, la larghezza."
         }
       }
     },

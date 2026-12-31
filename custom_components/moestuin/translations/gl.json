@@ -498,6 +498,17 @@
         "month": "meses",
         "year": "anos"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Herba",
+        "soil": "Terra",
+        "wood_chips": "Labras de madeira",
+        "straw": "Palla",
+        "gravel": "Grava",
+        "tiles": "Lousas",
+        "bricks": "Ladrillos"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Solo",
           "description": "Areoso, franco, arxiloso, turboso, mestura propia ou descoñecido."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Escoller o chan",
+      "description": "Escolle o que hai entre os bancais no debuxo.",
+      "fields": {
+        "surface": {
+          "name": "Chan",
+          "description": "Herba, terra, labras de madeira, palla, grava, lousas ou ladrillos."
+        },
+        "areas": {
+          "name": "Zonas e camiños",
+          "description": "As partes debuxadas cun chan propio: puntos en cm e, nun camiño, a súa largura."
         }
       }
     },

@@ -21,6 +21,9 @@
     "set_soil": {
       "service": "mdi:layers-outline"
     },
+    "set_surface": {
+      "service": "mdi:texture-box"
+    },
     "arrange_bed": {
       "service": "mdi:view-grid-plus-outline"
     },

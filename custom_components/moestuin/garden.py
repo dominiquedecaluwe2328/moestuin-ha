@@ -46,6 +46,7 @@ from .locations import OPEN, place_months
 from .notebook import Note
 from .seeds import Seed
 from .soils import bed_soil, feed_days
+from .surfaces import GRASS, SURFACES, stored_areas
 from .tasks import Task, is_put_off
 from .texts import month_ranges, text
 from .units import METRIC, Units
@@ -747,6 +748,8 @@ class Garden:
         self.weather_events: list[dict[str, Any]] = []
         self.snoozed: dict[str, str] = {}  # questions to ask again later: plant uid (or "weather") -> date
         self.soil: str | None = None  # sand, loam, clay, peat or mixed; None: not known
+        self.surface = GRASS  # what lies between the beds in the drawing, see surfaces.py
+        self.surface_areas: list[dict[str, Any]] = []  # areas and paths with a surface of their own
         self.zone = TEMPERATE  # the climate, for the watering and feeding season
         self.plan_width = DEFAULT_PLAN_WIDTH_CM
         self.plan_length = DEFAULT_PLAN_LENGTH_CM
@@ -762,6 +765,8 @@ class Garden:
         """Take over a garden as it was stored, or as it is in a backup. Does not save it."""
         self.zone = crops.zone if crops else TEMPERATE
         self.soil = data.get("soil")
+        self.surface = surface if (surface := data.get("surface")) in SURFACES else GRASS
+        self.surface_areas = stored_areas(data.get("surface_areas"))
         self._beds = {item["id"]: Bed(**item) for item in data.get("beds", [])}
         self._plants = {}
         for item in data.get("plants", []):
@@ -1090,6 +1095,14 @@ class Garden:
         self.soil = soil
         await self._async_save()
 
+    async def async_set_surface(self, surface: str | None, areas: list[dict[str, Any]] | None) -> None:
+        """Set what lies between the beds. None leaves it as it is."""
+        if surface is not None:
+            self.surface = surface
+        if areas is not None:
+            self.surface_areas = areas
+        await self._async_save()
+
     async def async_set_plan(self, width: int, length: int) -> None:
         """Set the size of the garden plan."""
         self.plan_width, self.plan_length = width, length
@@ -1158,6 +1171,8 @@ class Garden:
             "snoozed": self.snoozed,
             "plan": {"width": self.plan_width, "length": self.plan_length},
             "soil": self.soil,
+            "surface": self.surface,
+            "surface_areas": self.surface_areas,
         }
 
     async def async_replace(self, data: dict[str, Any]) -> None:

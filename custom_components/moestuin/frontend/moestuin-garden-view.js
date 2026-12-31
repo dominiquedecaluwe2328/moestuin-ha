@@ -10,13 +10,16 @@
  *   garden-shape  {id, bed, plants: [{plant, area, spots}]} a bed got another shape: bed has x, y, width, length,
  *                                                    outline and cutouts (moestuin-garden-shape.js), and plants
  *                                                    those that keep their place in the garden while the box moved
+ *   garden-surface {surface, areas}                  what lies between the beds changed: one of SURFACES for all of it,
+ *                                                    and areas [{surface, points: [[x, y], ...] in cm, width}] that were
+ *                                                    drawn on top. With a width it is a path along the points
  *   garden-time   {date}                             the slider moved
  *   garden-screen {full}                             full screen was asked for, or closed again
  * Home Assistant and the website use this same file.
  */
 import {
   EDGE, MOST_CORNERS, MOST_CUTOUTS, PRESETS, bedsTouch, canCut, canShape, corners, cutoutsOf, fitted, holeCorners, isShaped, soilShare, soilTest, surface, tangled,
-  tidied, turned,
+  thin, tidied, turned,
 } from "./moestuin-garden-shape.js";
 
 import { inWords, localeFor } from "./moestuin-garden-words.js";
@@ -29,8 +32,16 @@ const LEAST = 900; // cm² of soil that a bed keeps
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
 const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
 
+// What lies between the beds. Grass is what every garden started with.
+const SURFACES = ["grass", "soil", "wood_chips", "straw", "gravel", "tiles", "bricks"];
+const TINTS = { grass: "#a9cc78", soil: "#c4a27c", wood_chips: "#c99f6c", straw: "#e6d08c", gravel: "#cfcabd", tiles: "#d6d3c8", bricks: "#c3846a" };
+const JOINTS = { tiles: "#b5b2a8", bricks: "#a98d7b" };
+const MOST_AREAS = 40;
+
 const TEXT = {
   nl: {
+    ground: "Ondergrond tussen de bakken", surfaces: { grass: "Gras", soil: "Aarde", wood_chips: "Houtsnippers", straw: "Stro", gravel: "Grind", tiles: "Tegels", bricks: "Klinkers" },
+    lay: "Ondergrond intekenen", layHint: "Kies een ondergrond en teken met je vinger of muis een pad, of in één keer rond een vlak. Tik op een stuk om het aan te passen.", layPicked: "Gekozen stuk", field: "Vlak", wide: "Breedte van het pad", layFull: "Meer stukken intekenen kan niet. Haal er eerst een weg.",
     top: "Van boven", angle: "Schuin", view: "Aanzicht", all: "Hele tuin", move: "Bakken verplaatsen", undo: "Ongedaan maken",
     play: "Speel het seizoen af", stop: "Stop", today: "Vandaag", moment: "Moment in het jaar", drawing: "Tekening van je moestuin",
     pick: "Tik op een bak om in te zoomen.", drag: "Sleep een bak naar een andere plek.", hint: "Sleep het vak om het te verplaatsen, of trek aan de gele punt om het groter of kleiner te maken.",
@@ -50,6 +61,8 @@ const TEXT = {
     early: "begin", half: "half", late: "eind",
   },
   en: {
+    ground: "Ground between the beds", surfaces: { grass: "Grass", soil: "Bare soil", wood_chips: "Wood chips", straw: "Straw", gravel: "Gravel", tiles: "Paving slabs", bricks: "Bricks" },
+    lay: "Draw the ground", layHint: "Choose a surface and draw a path with your finger or mouse, or go around an area in one go. Tap a part to change it.", layPicked: "Chosen part", field: "Area", wide: "Width of the path", layFull: "You can't draw any more parts. Remove one first.",
     top: "From above", angle: "At an angle", view: "View", all: "Whole garden", move: "Move beds", undo: "Undo",
     play: "Play the season", stop: "Stop", today: "Today", moment: "Moment in the year", drawing: "Drawing of your garden",
     pick: "Tap a bed to zoom in.", drag: "Drag a bed to another spot.", hint: "Drag the patch to move it, or pull the yellow dot to resize it.",
@@ -69,6 +82,8 @@ const TEXT = {
     early: "early", half: "mid", late: "late",
   },
   fr: {
+    ground: "Sol entre les planches", surfaces: { grass: "Herbe", soil: "Terre nue", wood_chips: "Copeaux de bois", straw: "Paille", gravel: "Gravier", tiles: "Dalles", bricks: "Pavés" },
+    lay: "Dessiner le sol", layHint: "Choisissez un sol, puis dessinez une allée au doigt ou à la souris, ou faites le tour d'une zone d'un seul trait. Touchez une partie pour la modifier.", layPicked: "Partie choisie", field: "Zone", wide: "Largeur de l'allée", layFull: "Vous ne pouvez plus rien ajouter. Enlevez d'abord une partie.",
     top: "Vue de dessus", angle: "De biais", view: "Vue", all: "Tout le potager", move: "Déplacer les planches", undo: "Annuler",
     play: "Voir la saison défiler", stop: "Arrêter", today: "Aujourd'hui", moment: "Moment de l'année", drawing: "Dessin de votre potager",
     pick: "Touchez une planche pour zoomer.", drag: "Faites glisser une planche vers un autre endroit.", hint: "Faites glisser la zone pour la déplacer, ou tirez sur le point jaune pour changer sa taille.",
@@ -88,6 +103,8 @@ const TEXT = {
     early: "début", half: "mi-", late: "fin",
   },
   de: {
+    ground: "Boden zwischen den Beeten", surfaces: { grass: "Gras", soil: "Erde", wood_chips: "Holzhackschnitzel", straw: "Stroh", gravel: "Kies", tiles: "Gehwegplatten", bricks: "Klinker" },
+    lay: "Boden einzeichnen", layHint: "Wähle einen Boden und zeichne mit Finger oder Maus einen Weg, oder umrande eine Fläche in einem Zug. Tippe auf ein Stück, um es zu ändern.", layPicked: "Gewähltes Stück", field: "Fläche", wide: "Breite des Wegs", layFull: "Mehr Stücke gehen nicht. Entferne zuerst eines.",
     top: "Von oben", angle: "Schräg", view: "Ansicht", all: "Ganzer Garten", move: "Beete verschieben", undo: "Rückgängig",
     play: "Saison abspielen", stop: "Stopp", today: "Heute", moment: "Zeitpunkt im Jahr", drawing: "Zeichnung deines Gartens",
     pick: "Tippe auf ein Beet, um hineinzuzoomen.", drag: "Ziehe ein Beet an eine andere Stelle.", hint: "Ziehe die Fläche, um sie zu verschieben, oder ziehe am gelben Punkt, um die Größe zu ändern.",
@@ -107,6 +124,8 @@ const TEXT = {
     early: "Anfang", half: "Mitte", late: "Ende",
   },
   it: {
+    ground: "Suolo tra le aiuole", surfaces: { grass: "Erba", soil: "Terra nuda", wood_chips: "Cippato di legno", straw: "Paglia", gravel: "Ghiaia", tiles: "Lastre", bricks: "Mattoni" },
+    lay: "Disegna il suolo", layHint: "Scegli un suolo e traccia un vialetto con il dito o il mouse, o fai il giro di una zona in un solo gesto. Tocca una parte per modificarla.", layPicked: "Parte scelta", field: "Zona", wide: "Larghezza del vialetto", layFull: "Non puoi aggiungere altre parti. Togline prima una.",
     top: "Dall'alto", angle: "In prospettiva", view: "Vista", all: "Tutto l'orto", move: "Sposta aiuole", undo: "Annulla", play: "Fai scorrere la stagione", stop: "Ferma", today: "Oggi", moment: "Momento dell'anno",
     drawing: "Disegno del tuo orto", pick: "Tocca un'aiuola per ingrandirla.", drag: "Trascina un'aiuola in un altro punto.", hint: "Trascina la zona per spostarla, o tira il punto giallo per cambiarne la misura.", empty: "Qui non c'è ancora niente.",
     taken: "Lì cresce già qualcosa. La zona è tornata al suo posto.", noroom: "Non c'è spazio.", full: "Questo non entra più nell'aiuola.",
@@ -124,6 +143,8 @@ const TEXT = {
     planned: (d) => `dal ${d}`, grows: "cresce", ripe: "da raccogliere", bloom: "in fiore", over: "finita", early: "inizio", half: "metà", late: "fine",
   },
   pl: {
+    ground: "Podłoże między grządkami", surfaces: { grass: "Trawa", soil: "Goła ziemia", wood_chips: "Zrębki drzewne", straw: "Słoma", gravel: "Żwir", tiles: "Płyty", bricks: "Cegły" },
+    lay: "Narysuj podłoże", layHint: "Wybierz podłoże i narysuj ścieżkę palcem lub myszą albo obrysuj pole jednym ruchem. Dotknij fragmentu, aby go zmienić.", layPicked: "Wybrany fragment", field: "Pole", wide: "Szerokość ścieżki", layFull: "Nie można dodać więcej fragmentów. Najpierw usuń jeden.",
     top: "Z góry", angle: "Pod kątem", view: "Widok", all: "Cały ogród", move: "Przesuń grządki", undo: "Cofnij", play: "Odtwórz sezon", stop: "Zatrzymaj", today: "Dzisiaj", moment: "Pora roku",
     drawing: "Rysunek Twojego ogrodu", pick: "Dotknij grządki, aby ją powiększyć.", drag: "Przeciągnij grządkę w inne miejsce.", hint: "Przeciągnij pole, aby je przesunąć, lub pociągnij żółtą kropkę, aby zmienić wielkość.", empty: "Tu jeszcze nic nie ma.",
     taken: "Tam już coś rośnie. Pole wróciło na miejsce.", noroom: "Nie ma na to miejsca.", full: "To już nie zmieści się na grządce.",
@@ -141,6 +162,8 @@ const TEXT = {
     planned: (d) => `od ${d}`, grows: "rośnie", ripe: "do zbioru", bloom: "kwitnie", over: "po sezonie", early: "początek", half: "połowa", late: "koniec",
   },
   pt: {
+    ground: "Chão entre os canteiros", surfaces: { grass: "Relva", soil: "Terra nua", wood_chips: "Aparas de madeira", straw: "Palha", gravel: "Gravilha", tiles: "Lajes", bricks: "Tijolos" },
+    lay: "Desenhar o chão", layHint: "Escolha um chão e desenhe um caminho com o dedo ou o rato, ou contorne uma zona de uma só vez. Toque numa parte para a alterar.", layPicked: "Parte escolhida", field: "Zona", wide: "Largura do caminho", layFull: "Não pode acrescentar mais partes. Retire primeiro uma.",
     top: "De cima", angle: "Em perspetiva", view: "Vista", all: "A horta toda", move: "Mover canteiros", undo: "Anular", play: "Ver passar a época", stop: "Parar", today: "Hoje", moment: "Altura do ano",
     drawing: "Desenho da sua horta", pick: "Toque num canteiro para o aumentar.", drag: "Arraste um canteiro para outro sítio.", hint: "Arraste a zona para a mover, ou puxe o ponto amarelo para mudar o tamanho.", empty: "Ainda não há nada aqui.",
     taken: "Já cresce ali alguma coisa. A zona voltou ao seu lugar.", noroom: "Não há espaço para isso.", full: "Isto já não cabe no canteiro.",
@@ -158,6 +181,8 @@ const TEXT = {
     planned: (d) => `a partir de ${d}`, grows: "a crescer", ripe: "a colher", bloom: "em flor", over: "terminada", early: "início", half: "meados", late: "fim",
   },
   es: {
+    ground: "Suelo entre los bancales", surfaces: { grass: "Césped", soil: "Tierra", wood_chips: "Astillas de madera", straw: "Paja", gravel: "Grava", tiles: "Losas", bricks: "Ladrillos" },
+    lay: "Dibujar el suelo", layHint: "Elige un suelo y dibuja un camino con el dedo o el ratón, o rodea una zona de una vez. Toca una parte para cambiarla.", layPicked: "Parte elegida", field: "Zona", wide: "Ancho del camino", layFull: "No se pueden añadir más partes. Quita antes una.",
     top: "Desde arriba", angle: "En ángulo", view: "Vista", all: "Todo el huerto", move: "Mover bancales", undo: "Deshacer",
     play: "Ver la temporada", stop: "Parar", today: "Hoy", moment: "Momento del año", drawing: "Dibujo de tu huerto",
     pick: "Toca un bancal para acercarte.", drag: "Arrastra un bancal a otro sitio.", hint: "Arrastra la parcela para moverla o tira del punto amarillo para cambiar su tamaño.",
@@ -177,6 +202,8 @@ const TEXT = {
     early: "principios de", half: "mediados de", late: "finales de",
   },
   gl: {
+    ground: "Chan entre os bancais", surfaces: { grass: "Herba", soil: "Terra", wood_chips: "Labras de madeira", straw: "Palla", gravel: "Grava", tiles: "Lousas", bricks: "Ladrillos" },
+    lay: "Debuxar o chan", layHint: "Escolle un chan e debuxa un camiño co dedo ou o rato, ou rodea unha zona dunha vez. Toca unha parte para cambiala.", layPicked: "Parte escollida", field: "Zona", wide: "Largura do camiño", layFull: "Non se poden engadir máis partes. Quita antes unha.",
     top: "Desde arriba", angle: "En ángulo", view: "Vista", all: "Toda a horta", move: "Mover bancais", undo: "Desfacer",
     play: "Ver a tempada", stop: "Parar", today: "Hoxe", moment: "Momento do ano", drawing: "Debuxo da túa horta",
     pick: "Toca un bancal para achegarte.", drag: "Arrastra un bancal a outro sitio.", hint: "Arrastra a parcela para movela ou tira do punto amarelo para cambiar o seu tamaño.",
@@ -524,6 +551,57 @@ export function layout(bed, patches) {
   return patches;
 }
 
+// ---------- the ground between the beds ----------
+
+// The line of an area (closed) or of a path (flowing through its points), in cm.
+function trail(c, a, to = (p) => p) {
+  const p = a.points.map(to), last = p.length - 1; c.beginPath(); c.moveTo(...p[0]);
+  if (!a.width) { for (const q of p.slice(1)) c.lineTo(...q); c.closePath(); return; }
+  for (let i = 1; i < last; i++) c.quadraticCurveTo(...p[i], ...(i === last - 1 ? p[last] : [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2]));
+  if (last === 1) c.lineTo(...p[1]);
+}
+
+// Does this area or path lie here?
+function lies(a, x, y) {
+  const p = a.points;
+  if (a.width) return p.slice(1).some(([u, v], i) => { const [s, t] = p[i], dx = u - s, dy = v - t, f = clamp(((x - s) * dx + (y - t) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(s + f * dx - x, t + f * dy - y) <= Math.max(a.width / 2, 12); });
+  let inside = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) inside = !inside;
+  return inside;
+}
+
+// Slabs of 40 cm or bricks of 20 by 10 cm, with the joints in the colour below. They get larger in a very large
+// garden, or they would turn into noise.
+function pave(g, kind, w, h, r) {
+  const brick = kind === "bricks", big = Math.max(1, Math.round(Math.max(w, h) / 1200)), a = (brick ? 20 : 40) * big, b = (brick ? 10 : 40) * big, gap = (brick ? 1.2 : 2) * big;
+  const colours = brick ? ["#c98a6c", "#bd7a5d", "#d29a7b", "#b57257"] : ["#dcd9ce", "#d3d0c5", "#e3e0d6", "#cbc8be"];
+  g.globalAlpha = 0.85;
+  for (let row = 0, y = -60; y < h + 60; y += b, row++) {
+    for (let x = -60 - (brick && row % 2 ? a / 2 : 0); x < w + 60; x += a) { g.fillStyle = colours[(r() * 4) | 0]; g.fillRect(x + gap / 2, y + gap / 2, a - gap, b - gap); }
+  }
+}
+
+// Chips, stalks, pebbles or crumbs, spread over all of the ground.
+function scatter(g, kind, w, h, u, r) {
+  const [colours, room, alpha] = {
+    soil: [["#7c5a3a", "#8f6b47", "#e3cba6"], 260, 0.4],
+    wood_chips: [["#8a5f35", "#e0bd8a", "#a8764a", "#f0d6a8", "#b98a55"], 85, 0.75],
+    straw: [["#b8953f", "#f7e9b4", "#cfae55", "#fff4c9"], 110, 0.7],
+    gravel: [["#9d988c", "#efece3", "#b8b2a4", "#8a8578", "#dcd2bd"], 75, 0.7],
+  }[kind];
+  const n = Math.min(9000, ((w + 80) * (h + 80)) / (room * u * u));
+  g.lineCap = "round"; g.globalAlpha = alpha;
+  for (let i = 0; i < n; i++) {
+    const x = r() * (w + 80) - 40, y = r() * (h + 80) - 40, turn = r() * Math.PI;
+    g.fillStyle = g.strokeStyle = colours[(r() * colours.length) | 0]; g.beginPath();
+    if (kind === "straw") { const l = (6 + r() * 9) * u; g.lineWidth = 0.9 * u; g.moveTo(x, y); g.lineTo(x + Math.cos(turn) * l, y + Math.sin(turn) * l); g.stroke(); continue; }
+    if (kind === "wood_chips") g.ellipse(x, y, (2.6 + r() * 3) * u, (1 + r() * 1.1) * u, turn, 0, 7);
+    else if (kind === "gravel") g.ellipse(x, y, (1.5 + r() * 2) * u, (1.2 + r() * 1.3) * u, turn, 0, 7);
+    else g.arc(x, y, (0.6 + r() * 1.6) * u, 0, 7);
+    g.fill();
+  }
+}
+
 // ---------- the element ----------
 
 const canvasOf = (w, h) => { const o = document.createElement("canvas"); o.width = Math.max(1, Math.ceil(w)); o.height = Math.max(1, Math.ceil(h)); return o; };
@@ -537,7 +615,7 @@ const CSS = `
 #stage { position: relative; border-radius: 16px; overflow: hidden; background: #fbf6e9; }
 canvas { display: block; width: 100%; height: 400px; max-height: var(--gv-height, max(320px, min(66vh, 620px))); touch-action: pan-y; }
 button { font: inherit; font-weight: 700; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--gv-line); background: var(--gv-bg); color: var(--gv-ink); cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
 button:disabled { opacity: 0.45; cursor: default; }
 button[aria-pressed="true"] { background: #14432f; border-color: #14432f; color: #fff; }
 .bar, .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -551,6 +629,10 @@ output { font-weight: 800; font-size: 1.1rem; }
 input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--gv-green); }
 #ticks { display: flex; font-size: 13px; color: var(--gv-soft); }
 #ticks span { flex: 1; overflow: hidden; }
+#ground { margin-top: 10px; }
+#ground label { flex-wrap: wrap; font-weight: 700; }
+.tint { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #5b463266; flex: none; }
+select { font: inherit; min-height: 40px; padding: 0 10px; border-radius: 20px; border: 1px solid var(--gv-line); background: var(--gv-bg); color: var(--gv-ink); }
 #info { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 #info p { margin: 0; }
 #info b.name { font-size: 1.1rem; }
@@ -567,6 +649,7 @@ input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--
 :host([fill]) #stage { flex: 1; min-height: 160px; }
 :host([fill]) canvas { position: absolute; inset: 0; height: 100%; max-height: none; }
 :host([fill]) #info[data-shape] { height: 210px; }
+:host([fill]) #info[data-lay] { height: 270px; }
 :host([fill]) #info { height: 150px; overflow-y: auto; flex: none; }
 .chips small { font-weight: 400; color: var(--gv-soft); margin-inline-start: 6px; }
 `;
@@ -579,11 +662,12 @@ export class MoestuinGardenView extends HTMLElement {
       <div class="bar"><button id="back"></button><button id="undo"></button><button id="screen"></button><div class="seg" role="group"><button id="v0"></button><button id="v1"></button></div></div>
       <div id="stage"><canvas role="img"></canvas></div>
       <div id="time"><div class="bar"><output></output><span class="chips"><button id="now"></button><button id="play"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor"/></svg></button></span></div><input id="when" type="range" min="0" step="1"><div id="ticks" aria-hidden="true"></div></div>
+      <div id="ground" class="chips" hidden><label class="form"><span></span><select></select></label><button></button></div>
       <div id="info" aria-live="polite"></div>`;
     this._el = (q) => root.querySelector(q);
     this._cv = root.querySelector("canvas");
     this._c = this._cv.getContext("2d");
-    Object.assign(this, { _beds: [], _size: { width: 700, length: 450 }, _bed: null, _plant: null, _spot: null, _view: 0, _tilt: 0, _moving: false, _drag: null, _hist: [], _msg: "", _shaping: false, _hole: null, _corner: null, _pen: null, _store: new Map(), _cam: null, _W: 0, _H: 0, _dpr: 1, _raf: 0, _last: 0, _timer: 0, _lang: "nl", _day: null, _today: 0 });
+    Object.assign(this, { _beds: [], _size: { width: 700, length: 450 }, _bed: null, _plant: null, _spot: null, _view: 0, _tilt: 0, _moving: false, _drag: null, _hist: [], _msg: "", _shaping: false, _hole: null, _corner: null, _pen: null, _laying: false, _line: null, _part: null, _brush: "wood_chips", _lane: true, _wide: 40, _store: new Map(), _cam: null, _W: 0, _H: 0, _dpr: 1, _raf: 0, _last: 0, _timer: 0, _lang: "nl", _day: null, _today: 0 });
     this._still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this._bind();
   }
@@ -603,10 +687,11 @@ export class MoestuinGardenView extends HTMLElement {
 
   set looks(value) { this._looks = value; this._store.clear(); if (this._data) this.data = this._data; }
 
-  /** {language, dark, today, size, beds, plants, bed, full}. With `full` (true or false) there is a full screen button. */
+  /** {language, dark, today, size, surface, beds, plants, bed, full}. With `full` (true or false) there is a full screen
+   *  button, with `surface` (one of SURFACES, or null for grass) and `areas` the user can choose and draw the ground. */
   set data(data) {
     this._data = data;
-    if (data.look) { this._moving = false; this._calm(); } // someone who may only look cannot move anything
+    if (data.look || (this._laying && data.bed)) { this._moving = false; this._calm(); } // someone who may only look cannot move anything
     if (this._drag?.on) return; // never pull a patch from under someone's finger
     this._lang = TEXT[data.language] ? data.language : "en";
     this.toggleAttribute("dark", Boolean(data.dark));
@@ -730,19 +815,52 @@ export class MoestuinGardenView extends HTMLElement {
     return this._memo("grain", () => { const o = canvasOf(256, 256), g = o.getContext("2d"), d = g.createImageData(256, 256), r = rng(5); for (let i = 0; i < d.data.length; i += 4) { const v = 214 + r() * 41; d.data[i] = v; d.data[i + 1] = v; d.data[i + 2] = v - 6; d.data[i + 3] = 70; } g.putImageData(d, 0, 0); return o; });
   }
 
-  _lawn(w, h) {
-    const m = seasonOf(this._day, this._data?.south), base = m < 3 || m > 11 ? "#c3cc9c" : m < 5 ? "#b9cd8e" : m < 9 ? "#a9cc78" : m < 11 ? "#b5c477" : "#c0c48a";
-    return this._memo(`lawn${w}x${h}${base}`, () => {
-      const S = Math.min(1.6, 1500 / Math.max(w, h)), u = Math.max(1, Math.max(w, h) / 760), o = canvasOf((w + 120) * S, (h + 120) * S), g = o.getContext("2d"), r = rng(9), p = [];
-      g.scale(S, S); g.translate(60, 60);
-      for (let i = 0; i < 80; i++) { const t = (i / 80) * 4, k = t | 0, f = t - k, j = r() * 20; p.push(k === 0 ? [f * w, -22 - j] : k === 1 ? [w + 22 + j, f * h] : k === 2 ? [(1 - f) * w, h + 22 + j] : [-22 - j, (1 - f) * h]); }
-      smooth(g, p); g.fillStyle = base; g.globalAlpha = 0.75; g.fill(); g.save(); g.clip();
-      for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, R = (25 + r() * 80) * u, q = g.createRadialGradient(x, y, 0, x, y, R), col = r() < 0.5 ? "#fdfbe0" : mix(base, "#4f8a3c", 0.55); q.addColorStop(0, col); q.addColorStop(0.8, col); q.addColorStop(1, `${col}00`); g.globalAlpha = 0.1; g.fillStyle = q; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); }
-      g.globalAlpha = 0.45; g.strokeStyle = "#4d7a35"; g.lineWidth = 0.8 * u;
-      for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h; g.beginPath(); for (const d of [-2.4, 0, 2.4]) { g.moveTo(x + d * 0.4 * u, y); g.lineTo(x + d * u, y - (4 + r() * 3) * u); } g.stroke(); }
-      g.restore(); g.globalAlpha = 0.35; g.strokeStyle = "#5d8a3e"; g.lineWidth = 2; smooth(g, p); g.stroke(); return o;
+  // A sheet of one surface, as large as the garden with a margin of 60 cm.
+  _sheet(kind, w, h, S, u) {
+    const m = seasonOf(this._day, this._data?.south), base = kind !== "grass" ? JOINTS[kind] || TINTS[kind] : m < 3 || m > 11 ? "#c3cc9c" : m < 5 ? "#b9cd8e" : m < 9 ? TINTS.grass : m < 11 ? "#b5c477" : "#c0c48a";
+    return this._memo(`sheet${kind}${w}x${h}${base}`, () => {
+      const o = canvasOf((w + 120) * S, (h + 120) * S), g = o.getContext("2d"), r = rng(9), paved = Boolean(JOINTS[kind]), dark = kind === "grass" ? "#4f8a3c" : "#5d4630";
+      g.scale(S, S); g.translate(60, 60); g.fillStyle = base; g.globalAlpha = kind === "grass" ? 0.75 : 0.9; g.fillRect(-60, -60, w + 120, h + 120);
+      if (paved) pave(g, kind, w, h, r);
+      for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, R = (25 + r() * 80) * u, q = g.createRadialGradient(x, y, 0, x, y, R), col = r() < 0.5 ? "#fdfbe0" : mix(base, dark, 0.55); q.addColorStop(0, col); q.addColorStop(0.8, col); q.addColorStop(1, `${col}00`); g.globalAlpha = 0.1; g.fillStyle = q; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); }
+      if (kind === "grass") {
+        g.globalAlpha = 0.45; g.strokeStyle = "#4d7a35"; g.lineWidth = 0.8 * u;
+        for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h; g.beginPath(); for (const d of [-2.4, 0, 2.4]) { g.moveTo(x + d * 0.4 * u, y); g.lineTo(x + d * u, y - (4 + r() * 3) * u); } g.stroke(); }
+      } else if (!paved) scatter(g, kind, w, h, u, r);
+      return o;
     });
   }
+
+  // The open ground: one surface with a loose edge, and on top the areas and paths that were drawn.
+  _ground(w, h) {
+    const S = Math.min(1.6, 1500 / Math.max(w, h)), u = Math.max(1, Math.max(w, h) / 760), all = this._surfaceNow(), areas = this._areas();
+    const sheet = (kind) => this._sheet(kind, w, h, S, u), key = JSON.stringify([w, h, all, areas, seasonOf(this._day, this._data?.south)]);
+    if (this._laid?.key === key) return this._laid.o;
+    const o = canvasOf((w + 120) * S, (h + 120) * S), g = o.getContext("2d"), r = rng(9), p = [], line = (kind) => (kind === "grass" ? "#5d8a3e" : mix(TINTS[kind], "#4a3520", 0.6));
+    // Lay a sheet, cut to what `draw` paints.
+    const lay = (kind, draw) => { const cut = canvasOf(o.width, o.height), k = cut.getContext("2d"); k.scale(S, S); k.translate(60, 60); draw(k); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = "source-in"; k.drawImage(sheet(kind), 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(cut, 0, 0); g.restore(); };
+    g.scale(S, S); g.translate(60, 60); g.lineJoin = g.lineCap = "round";
+    for (let i = 0; i < 80; i++) { const t = (i / 80) * 4, k = t | 0, f = t - k, j = r() * 20; p.push(k === 0 ? [f * w, -22 - j] : k === 1 ? [w + 22 + j, f * h] : k === 2 ? [(1 - f) * w, h + 22 + j] : [-22 - j, (1 - f) * h]); }
+    lay(all, (k) => { smooth(k, p); k.fill(); });
+    g.globalAlpha = 0.35; g.strokeStyle = line(all); g.lineWidth = 2; smooth(g, p); g.stroke();
+    for (const a of areas) {
+      const trace = (k) => { trail(k, a); if (a.width) { k.lineWidth = a.width; k.lineCap = k.lineJoin = "round"; k.stroke(); } else k.fill(); };
+      // Take away what was there, so that thin paint does not show the surface below.
+      g.save(); g.globalCompositeOperation = "destination-out"; g.globalAlpha = 1; trace(g); g.restore();
+      lay(a.surface, trace);
+      g.globalAlpha = 0.45; g.strokeStyle = line(a.surface); g.lineWidth = 1.6 * u;
+      if (!a.width) { trail(g, a); g.stroke(); continue; }
+      // The two sides of a path: a wider line with the path itself cut out of it.
+      const rim = canvasOf(o.width, o.height), k = rim.getContext("2d"); k.scale(S, S); k.translate(60, 60); k.lineCap = k.lineJoin = "round"; k.strokeStyle = line(a.surface);
+      trail(k, a); k.lineWidth = a.width + 1.5 * u; k.stroke(); k.globalCompositeOperation = "destination-out"; k.lineWidth = a.width - 1.5 * u; k.stroke();
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(rim, 0, 0); g.restore();
+    }
+    this._laid = { key, o };
+    return o;
+  }
+
+  _surfaceNow() { return SURFACES.includes(this._data?.surface) ? this._data.surface : "grass"; }
+  _areas() { return (this._data?.areas || []).filter((a) => SURFACES.includes(a.surface) && a.points?.length > (a.width ? 1 : 2)); }
 
   _soil(w, h) {
     return this._memo(`soil${w}x${h}`, () => {
@@ -958,10 +1076,11 @@ export class MoestuinGardenView extends HTMLElement {
     if (!this._W || !this._cam || this._day === null) return;
     const c = this._c, s = this._cam.s, [w, h] = this._extent();
     c.setTransform(this._dpr, 0, 0, this._dpr, 0, 0); c.globalAlpha = 1; c.fillStyle = "#fbf6e9"; c.fillRect(0, 0, this._W, this._H);
-    c.drawImage(this._lawn(w, h), this._X(-60), this._Y(-60), (w + 120) * s, (h + 120) * s * this._ky);
+    c.drawImage(this._ground(w, h), this._X(-60), this._Y(-60), (w + 120) * s, (h + 120) * s * this._ky);
     for (const b of [...this._beds].sort((p, q) => p.y + p.length - q.y - q.length)) this._drawBed(b);
     c.globalCompositeOperation = "multiply"; c.fillStyle = c.createPattern(this._grain(), "repeat"); c.fillRect(0, 0, this._W, this._H); c.globalCompositeOperation = "source-over";
     const b = this._open(), small = this._W < 500;
+    if (this._laying) return this._layTools();
     if (!b) {
       // Names that would cover another name are left out; the buttons below the drawing have them all.
       const fs = small ? 12 : 15, taken = []; c.font = `700 ${fs}px ${getComputedStyle(this).fontFamily}`;
@@ -1023,14 +1142,16 @@ export class MoestuinGardenView extends HTMLElement {
     $("#v1").onclick = () => { this._view = 1; this._ui(); };
     $("#now").onclick = () => { this._stop(); this._setDay(this._today); };
     $("#play").onclick = () => (this._timer ? this._stop() : this._play());
+    $("#ground select").onchange = (e) => { this._lay({ surface: e.target.value }); };
+    $("#ground button").onclick = () => { this._calm(); this._laying = true; this._moving = false; this._msg = ""; this._ui(); };
     $("#when").oninput = (e) => { this._stop(); this._setDay(this._from + Number(e.target.value)); };
     // Only hold back scrolling when a touch starts on something that can be dragged.
-    cv.addEventListener("touchstart", (e) => { const p = this._cam && this._pick(...spot(e.touches[0])); if (this._pen || (p && !this._data.look && (this._shaping || this._moving || (p.patch && p.patch === this._plant)))) e.preventDefault(); }, { passive: false });
-    cv.addEventListener("pointerdown", (e) => { if (!this._cam) return; const [sx, sy] = spot(e); if (this._pen) return this._startPen(e, sx, sy); const p = this._pick(sx, sy); this._drag = { ...p, none: !p, sx, sy, from: this._back(sx, sy, BOX) }; if (p) try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ } });
+    cv.addEventListener("touchstart", (e) => { const p = this._cam && this._pick(...spot(e.touches[0])); if (this._pen || this._laying || (p && !this._data.look && (this._shaping || this._moving || (p.patch && p.patch === this._plant)))) e.preventDefault(); }, { passive: false });
+    cv.addEventListener("pointerdown", (e) => { if (!this._cam) return; const [sx, sy] = spot(e); if (this._pen) return this._startPen(e, sx, sy); if (this._laying) return this._startLine(e, sx, sy); const p = this._pick(sx, sy); this._drag = { ...p, none: !p, sx, sy, from: this._back(sx, sy, BOX) }; if (p) try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ } });
     cv.addEventListener("pointermove", (e) => this._dragging(e, ...spot(e)));
     cv.addEventListener("pointerup", () => this._drop(false));
     cv.addEventListener("pointercancel", () => this._drop(true));
-    this.addEventListener("keydown", (e) => { if (e.key === "Escape" && this._bed) { e.stopPropagation(); if (this._pen) { this._pen = null; this._ui(); } else if (this._shaping) { this._calm(); this._ui(); } else if (this._plant) this._select(null); else this._go(null); } });
+    this.addEventListener("keydown", (e) => { if (e.key === "Escape" && this._laying) { e.stopPropagation(); this._calm(); this._msg = ""; this._ui(); } else if (e.key === "Escape" && this._bed) { e.stopPropagation(); if (this._pen) { this._pen = null; this._ui(); } else if (this._shaping) { this._calm(); this._ui(); } else if (this._plant) this._select(null); else this._go(null); } });
   }
 
   _go(id) { this._bed = id; this._plant = null; this._msg = ""; this._moving = false; this._calm(); this._ui(); this._fire("garden-bed", { id }); }
@@ -1072,7 +1193,13 @@ export class MoestuinGardenView extends HTMLElement {
   _dragging(e, sx, sy) {
     const d = this._drag; if (!this._cam) return;
     if (d?.pen) { const [x, y] = this._back(sx, sy, rim(this._open())), last = this._pen.at(-1); if (Math.hypot(x - last[0], y - last[1]) * this._cam.s > 3) { this._pen.push([clamp(x, 0, this._size.width), clamp(y, 0, this._size.length)]); this._kick(); } return; }
-    if (!d) { if (e.pointerType === "mouse") { const p = this._pick(sx, sy); this._cv.style.cursor = this._pen ? "crosshair" : !p ? "default" : p.size ? "nwse-resize" : this._shaping ? "grab" : this._moving || p.patch === this._plant ? "grab" : "pointer"; } return; }
+    if (d?.line) {
+      if (!d.on && Math.hypot(sx - d.sx, sy - d.sy) < 6) return;
+      const at = this._onGround(sx, sy), last = this._line.at(-1); d.on = true;
+      if (Math.hypot(at[0] - last[0], at[1] - last[1]) * this._cam.s > 3) { this._line.push(at); this._kick(); }
+      return;
+    }
+    if (!d) { if (this._laying) { this._cv.style.cursor = "crosshair"; return; } if (e.pointerType === "mouse") { const p = this._pick(sx, sy); this._cv.style.cursor = this._pen ? "crosshair" : !p ? "default" : p.size ? "nwse-resize" : this._shaping ? "grab" : this._moving || p.patch === this._plant ? "grab" : "pointer"; } return; }
     if (d.none || this._data.look || (!d.on && Math.hypot(sx - d.sx, sy - d.sy) < 6)) return;
     if (d.shape) return this._dragShape(d, sx, sy);
     if (d.patch ? d.patch !== this._plant && e.pointerType !== "mouse" : !this._moving) return;
@@ -1110,6 +1237,7 @@ export class MoestuinGardenView extends HTMLElement {
   _drop(cancelled) {
     const d = this._drag; this._drag = null; if (!d) return;
     if (d.pen) return this._endPen(cancelled);
+    if (d.line) return this._endLine(d, cancelled);
     if (d.shape || this._shaping) return this._dropShape(d, cancelled);
     if (d.on) {
       const b = d.patch ? this._open() : this._beds.find((o) => o.id === d.bed), q = d.patch && b?.patches.find((o) => o.id === d.patch), thing = q || b;
@@ -1161,9 +1289,64 @@ export class MoestuinGardenView extends HTMLElement {
     this._fire("garden-area", { bed: b.id, plants });
   }
 
+  // ---------- drawing the ground ----------
+
+  _onGround(sx, sy) { const [x, y] = this._back(sx, sy), [w, h] = this._extent(); return [clamp(Math.round(x), 0, w), clamp(Math.round(y), 0, h)]; }
+
+  _startLine(e, sx, sy) {
+    this._msg = ""; this._line = [this._onGround(sx, sy)]; this._drag = { line: true, sx, sy, still: this._target() };
+    try { this._cv.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
+  }
+
+  _endLine(d, cancelled) {
+    const line = this._line, areas = this._areas(); this._line = null;
+    if (!cancelled && !d.on) this._part = ((i) => (i < 0 ? null : i))(areas.findLastIndex((a) => lies(a, ...line[0])));
+    else if (!cancelled) {
+      let points = null;
+      if (!this._lane) points = tidied(line);
+      else if (Math.hypot(line.at(-1)[0] - line[0][0], line.at(-1)[1] - line[0][1]) > 15 || line.length > 12) for (let off = 3; !points || points.length > 60; off *= 1.4) points = thin(line, off);
+      if (areas.length >= MOST_AREAS) this._msg = this._t.layFull;
+      else if (points) { this._part = null; this._lay({ areas: [...areas, { surface: this._brush, points: points.map((p) => p.map(Math.round)), width: this._lane ? this._wide : null }] }); return; }
+      else if (!this._lane) this._msg = this._t.nopen;
+    }
+    this._ui();
+  }
+
+  // Another surface for all of the ground, or other areas on top of it.
+  _lay(change, keep = true) {
+    const old = { surface: this._surfaceNow(), areas: this._areas() }, now = { ...old, ...change };
+    if (keep) this._hist.push({ ground: old });
+    this._data = { ...this._data, ...now }; this._msg = ""; this._ui(); this._fire("garden-surface", now);
+  }
+
+  _layInfo(msg) {
+    const t = this._t, areas = this._areas(), part = areas[this._part], change = (fields) => this._lay({ areas: areas.map((a, i) => (i === this._part ? { ...a, ...fields } : a)) });
+    const button = (text, work, props = {}) => el("button", { onclick: work, ...props }, text), group = (name, ...list) => el("div", { class: "chips", role: "group", "aria-label": name }, el("b", {}, name), ...list);
+    const kind = part ? part.surface : this._brush, wide = part ? part.width : this._lane ? this._wide : null, set = (width) => () => { if (part) change({ width }); else { this._wide = width; this._ui(); } };
+    const tool = (lane) => button(lane ? t.path : t.field, () => { this._lane = lane; this._msg = ""; this._ui(); }, { "aria-pressed": String(this._lane === lane) });
+    return [
+      el("p", { class: "soft" }, t.layHint), msg, part ? null : el("div", { class: "chips" }, tool(true), tool(false)),
+      group(part ? t.layPicked : t.lay, ...SURFACES.map((k) => { const e = button("", () => { if (part) change({ surface: k }); else { this._brush = k; this._ui(); } }, { class: "form", "aria-pressed": String(k === kind) }); e.append(el("span", { class: "tint", style: `background:${TINTS[k]}` }), t.surfaces[k]); return e; })),
+      wide ? group(`${t.wide}: ${wide} cm`, button("− 10 cm", set(wide - 10), { disabled: wide <= 20 }), button("+ 10 cm", set(wide + 10), { disabled: wide >= 300 })) : null,
+      el("div", { class: "chips" }, part ? button(t.gone, () => { const left = areas.filter((_, i) => i !== this._part); this._part = null; this._lay({ areas: left }); }) : null, button(t.done, () => { if (part) this._part = null; else this._calm(); this._msg = ""; this._ui(); })),
+    ];
+  }
+
+  // The part that was tapped, or the line that is being drawn.
+  _layTools() {
+    const c = this._c, s = this._cam.s, areas = this._areas(), part = areas[this._part], to = (p) => [this._X(p[0]), this._Y(p[1])];
+    c.save(); c.lineCap = c.lineJoin = "round";
+    if (part) { c.strokeStyle = "#ffc93c"; c.lineWidth = 3; c.setLineDash([8, 7]); trail(c, part, to); c.stroke(); }
+    if (this._line?.length > 1) {
+      const width = this._lane ? this._wide : null; trail(c, { points: this._line, width }, to); c.strokeStyle = c.fillStyle = TINTS[this._brush];
+      if (width) { c.globalAlpha = 0.85; c.lineWidth = Math.max(3, width * s); c.stroke(); } else { c.globalAlpha = 0.5; c.fill(); c.globalAlpha = 1; c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); }
+    }
+    c.restore();
+  }
+
   // ---------- the shape of a bed ----------
 
-  _calm() { this._shaping = false; this._hole = this._corner = this._pen = null; }
+  _calm() { this._shaping = this._laying = false; this._line = this._part = null; this._hole = this._corner = this._pen = null; }
 
   _pickShape(b, sx, sy, x, y) {
     const z = rim(b), far = (p) => Math.hypot(this._X(p[0]) - sx, this._Y(p[1], z) - sy), nearest = (points, most) => { let best = null, off = most; points.forEach((p, i) => { const d = far(p); if (d < off) { off = d; best = i; } }); return best; };
@@ -1323,6 +1506,7 @@ export class MoestuinGardenView extends HTMLElement {
 
   _undo() {
     const h = this._hist.pop(); if (!h) return; this._msg = "";
+    if (h.ground) { this._part = null; return this._lay(h.ground, false); }
     if (h.shape) { const b = this._beds.find((o) => o.id === h.shape); if (b) { const now = this._snap(b); this._hole = this._corner = null; this._putBack(b, h.old); this._sendShape(b, now); } return this._ui(); }
     if (h.bed) { const b = this._beds.find((o) => o.id === h.bed); if (b) { Object.assign(b, { x: h.x, y: h.y }); this._fire("garden-move", { id: b.id, x: h.x, y: h.y }); } }
     else { const b = this._beds.find((o) => o.id === h.in), q = b?.patches.find((o) => o.id === h.patch); if (q) { Object.assign(q, h.old); if (q.spots) q.many = q.spots.length; this._spot = null; this._keep(b, [q]); } }
@@ -1348,13 +1532,23 @@ export class MoestuinGardenView extends HTMLElement {
     set("output", full); const when = $("#when"); when.max = this._to - this._from; when.value = this._day - this._from; when.setAttribute("aria-label", t.moment); when.setAttribute("aria-valuetext", full);
     const months = Math.round((this._to + 1 - this._from) / 30.4), ticks = Array.from({ length: months }, (_, i) => inWords(new Intl.DateTimeFormat(localeFor(this._lang), { month: months > 12 || this._W < 480 ? "narrow" : "short", timeZone: "UTC" }).format(new Date(at(yearOf(this._from), monthOf(this._from) + i) * DAY)), this._lang));
     if ($("#ticks").textContent !== ticks.join("")) $("#ticks").replaceChildren(...ticks.map((m) => el("span", {}, m)));
+    this._pickGround(b); $("#time").hidden = this._laying; // room for the drawing
     if (!this._drag?.on) this._info(b, q);
     this._kick();
   }
 
+  // The list of surfaces stays in place between redraws, or it would close while someone is choosing.
+  _pickGround(b) {
+    const box = this._el("#ground"), list = box.querySelector("select"), t = this._t;
+    box.hidden = Boolean(b || this._laying || this._moving || this._data.look || this._data.surface === undefined);
+    if (list.lang !== this._lang) { list.lang = this._lang; box.querySelector("span").textContent = t.ground; box.querySelector("button").textContent = t.lay; list.replaceChildren(...SURFACES.map((k) => el("option", { value: k }, t.surfaces[k]))); }
+    const now = this._surfaceNow(); if (list.value !== now) list.value = now;
+  }
+
   _info(b, q) {
     const t = this._t, box = this._el("#info"), msg = this._msg ? el("p", { class: "bad" }, this._msg) : null, kids = [];
-    if (!b) { if (this._beds.length) kids.push(el("p", { class: "soft" }, this._moving ? t.drag : t.pick), msg, el("div", { class: "chips" }, ...(this._moving ? [] : this._beds.map((e) => el("button", { onclick: () => this._go(e.id) }, e.name))), this._data.look ? null : el("button", { class: "quiet", "aria-pressed": String(this._moving), onclick: () => { this._moving = !this._moving; this._msg = ""; this._ui(); } }, this._moving ? t.done : t.move))); }
+    if (this._laying) kids.push(...this._layInfo(msg));
+    else if (!b) { if (this._beds.length) kids.push(el("p", { class: "soft" }, this._moving ? t.drag : t.pick), msg, el("div", { class: "chips" }, ...(this._moving ? [] : this._beds.map((e) => el("button", { onclick: () => this._go(e.id) }, e.name))), this._data.look ? null : el("button", { class: "quiet", "aria-pressed": String(this._moving), onclick: () => { this._moving = !this._moving; this._msg = ""; this._ui(); } }, this._moving ? t.done : t.move))); }
     else if (this._shaping) kids.push(...this._shapeInfo(b, msg));
     else if (q) {
       const n = rows(q), near = b.patches.filter((o) => o !== q), good = near.filter((o) => this._tie(q, o) > 0).map((o) => o.plant.name), bad = near.filter((o) => this._tie(q, o) < 0).map((o) => o.plant.name), pot = b.location === "pot";
@@ -1371,7 +1565,7 @@ export class MoestuinGardenView extends HTMLElement {
       kids.push(el("div", { class: "chips" }, ...b.patches.map((o) => el("button", { onclick: () => { if (!this._state(o)) { this._plant = o.id; this._setDay((o.life.start + o.life.ready) / 2); this._plant = o.id; } this._select(o.id); } }, o.plant.name, el("small", {}, o.plant.start && o.plant.tip ? `${o.plant.tip.cold ? "❄️ " : ""}${o.plant.tip.short}` : this._doing(o)))),
         canCut(b) && !this._data.look ? el("button", { class: "quiet", onclick: () => { this._shaping = true; this._msg = ""; this._ui(); } }, t.shape) : null));
     }
-    box.toggleAttribute("data-shape", Boolean(b && this._shaping));
+    box.toggleAttribute("data-shape", Boolean(b && this._shaping)); box.toggleAttribute("data-lay", this._laying);
     box.replaceChildren(...kids.filter(Boolean));
   }
 }

@@ -498,6 +498,17 @@
         "month": "Monate",
         "year": "Jahre"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Gras",
+        "soil": "Erde",
+        "wood_chips": "Holzhackschnitzel",
+        "straw": "Stroh",
+        "gravel": "Kies",
+        "tiles": "Gehwegplatten",
+        "bricks": "Klinker"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Bodenart",
           "description": "Sand, Lehm, Ton, Moorboden, eigene Mischung oder unbekannt."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Boden wählen",
+      "description": "Legt fest, was in der Zeichnung zwischen den Beeten liegt.",
+      "fields": {
+        "surface": {
+          "name": "Boden",
+          "description": "Gras, Erde, Holzhackschnitzel, Stroh, Kies, Gehwegplatten oder Klinker."
+        },
+        "areas": {
+          "name": "Flächen und Wege",
+          "description": "Die eingezeichneten Stücke mit eigenem Boden: Eckpunkte in cm, bei einem Weg auch die Breite."
         }
       }
     },
