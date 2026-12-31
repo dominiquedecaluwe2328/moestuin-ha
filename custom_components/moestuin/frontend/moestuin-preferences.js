@@ -25,7 +25,7 @@ const TEXTS = {
     weekly_help: "Met het weekoverzicht aan krijg je geen losse meldingen over bemesten en de nieuwe maand.",
     people: "Wie mag wat", people_help: "Iedereen met een account in dit Home Assistant kan Harvestino openen. Kies wie ook iets mag aanpassen.", look: "Kijken", change: "Aanpassen", admin: "Beheerder, mag altijd alles", alone: "Er zijn nog geen andere mensen met een account. Die voeg je toe bij Instellingen > Personen.",
     save: "Opslaan", saving: "Opslaan…", saved: "Opgeslagen", cancel: "Wijzigingen weggooien", save_failed: "Opslaan is niet gelukt. Probeer het opnieuw.",
-    more: "Meer instellingen (AI, zijbalk, zadenwinkel)",
+    more: "Meer instellingen (AI en zijbalk)",
   },
   en: {
     intro: "Set up Harvestino the way you like it.", loading: "Fetching your preferences…", failed: "The preferences could not be loaded.", retry: "Try again",
@@ -45,7 +45,7 @@ const TEXTS = {
     weekly_help: "With the weekend overview on, there are no separate messages about feeding and the new month.",
     people: "Who can do what", people_help: "Everybody with an account in this Home Assistant can open Harvestino. Choose who can make changes too.", look: "Look", change: "Change", admin: "Administrator, can always do everything", alone: "Nobody else has an account yet. You add people under Settings > People.",
     save: "Save", saving: "Saving…", saved: "Saved", cancel: "Discard changes", save_failed: "Saving did not work. Please try again.",
-    more: "More settings (AI, sidebar, seed shop)",
+    more: "More settings (AI and sidebar)",
   },
   fr: {
     intro: "Réglez Harvestino comme vous l'aimez.", loading: "Récupération de vos préférences…", failed: "Les préférences n'ont pas pu être chargées.", retry: "Réessayer",
@@ -65,7 +65,7 @@ const TEXTS = {
     weekly_help: "Avec l'aperçu du week-end, il n'y a pas de messages séparés sur la fertilisation et le nouveau mois.",
     people: "Qui peut faire quoi", people_help: "Toute personne ayant un compte dans ce Home Assistant peut ouvrir Harvestino. Choisissez qui peut aussi modifier le potager.", look: "Consulter", change: "Modifier", admin: "Administrateur, peut toujours tout faire", alone: "Personne d'autre n'a encore de compte. Ajoutez des personnes sous Paramètres > Personnes.",
     save: "Enregistrer", saving: "Enregistrement…", saved: "Enregistré", cancel: "Annuler les modifications", save_failed: "L'enregistrement a échoué. Veuillez réessayer.",
-    more: "Plus de réglages (IA, barre latérale, boutique de graines)",
+    more: "Plus de réglages (IA et barre latérale)",
   },
   de: {
     intro: "Stelle Harvestino so ein, wie es dir gefällt.", loading: "Einstellungen werden abgerufen…", failed: "Die Einstellungen konnten nicht geladen werden.", retry: "Erneut versuchen",
@@ -85,7 +85,7 @@ const TEXTS = {
     weekly_help: "Mit dem Wochenüberblick gibt es keine einzelnen Mitteilungen über Düngen und den neuen Monat.",
     people: "Wer darf was", people_help: "Alle mit einem Konto in diesem Home Assistant können Harvestino öffnen. Wähle, wer auch etwas ändern darf.", look: "Ansehen", change: "Ändern", admin: "Administrator, darf immer alles", alone: "Noch niemand anderes hat ein Konto. Personen fügst du unter Einstellungen > Personen hinzu.",
     save: "Speichern", saving: "Wird gespeichert…", saved: "Gespeichert", cancel: "Änderungen verwerfen", save_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal.",
-    more: "Weitere Einstellungen (KI, Seitenleiste, Saatgutshop)",
+    more: "Weitere Einstellungen (KI und Seitenleiste)",
   },
   it: {
     intro: "Imposta Harvestino come piace a te.", loading: "Carico le tue preferenze…", failed: "Non è stato possibile caricare le preferenze.", retry: "Riprova", only_admin: "Solo un amministratore di Home Assistant può cambiare le preferenze.",
@@ -97,7 +97,7 @@ const TEXTS = {
     notifications: "Notifiche", notify_service: "Invia a", nobody: "Nessuno (notifiche spente)", notify_time: "Orario", notify_weekly: "Riepilogo del fine settimana il sabato", notify_frost: "Gelo notturno", notify_water: "Siccità", notify_fertilize: "Concimazione", notify_monthly: "Riepilogo mensile il giorno 1", notify_checkups: "Domande su come stanno le piante", notify_microgreens: "Microgreens pronti", notify_tasks: "Le tue attività", notify_email: "Invia anche per e-mail con", no_email: "Niente e-mail",
     email_help: "Tutte le notifiche del giorno in una sola e-mail, dal tuo indirizzo. È gratis.", email_missing: "L'e-mail non è ancora configurata in Home Assistant.", email_how: "Come si configura", weekly_help: "Con il riepilogo del fine settimana attivo non arrivano messaggi separati su concimazione e nuovo mese.",
     people: "Chi può fare cosa", people_help: "Chiunque abbia un account in questo Home Assistant può aprire Harvestino. Scegli chi può anche modificare.", look: "Guardare", change: "Modificare", admin: "Amministratore, può sempre fare tutto", alone: "Nessun altro ha ancora un account. Aggiungi persone in Impostazioni > Persone.",
-    save: "Salva", saving: "Salvo…", saved: "Salvato", cancel: "Annulla le modifiche", save_failed: "Salvataggio non riuscito. Riprova.", more: "Altre impostazioni (IA, barra laterale, negozio di semi)",
+    save: "Salva", saving: "Salvo…", saved: "Salvato", cancel: "Annulla le modifiche", save_failed: "Salvataggio non riuscito. Riprova.", more: "Altre impostazioni (IA e barra laterale)",
   },
   pl: {
     intro: "Ustaw Harvestino po swojemu.", loading: "Wczytuję ustawienia…", failed: "Nie udało się wczytać ustawień.", retry: "Spróbuj ponownie", only_admin: "Ustawienia może zmieniać tylko administrator Home Assistant.",
@@ -109,7 +109,7 @@ const TEXTS = {
     notifications: "Powiadomienia", notify_service: "Wysyłaj do", nobody: "Nikt (powiadomienia wyłączone)", notify_time: "Godzina", notify_weekly: "Przegląd weekendu w sobotę", notify_frost: "Nocny przymrozek", notify_water: "Susza", notify_fertilize: "Nawożenie", notify_monthly: "Przegląd miesiąca pierwszego dnia", notify_checkups: "Pytania o stan roślin", notify_microgreens: "Gotowe mikroliście", notify_tasks: "Własne zadania", notify_email: "Wysyłaj też e-mailem przez", no_email: "Bez e-maila",
     email_help: "Wszystkie powiadomienia dnia w jednym e-mailu, z Twojego adresu. To nic nie kosztuje.", email_missing: "E-mail nie jest jeszcze skonfigurowany w Home Assistant.", email_how: "Jak to skonfigurować", weekly_help: "Przy włączonym przeglądzie weekendu nie ma osobnych wiadomości o nawożeniu i nowym miesiącu.",
     people: "Kto co może", people_help: "Każda osoba z kontem w tym Home Assistant może otworzyć Harvestino. Wybierz, kto może też wprowadzać zmiany.", look: "Oglądać", change: "Zmieniać", admin: "Administrator, zawsze może wszystko", alone: "Nikt inny nie ma jeszcze konta. Osoby dodasz w Ustawienia > Osoby.",
-    save: "Zapisz", saving: "Zapisuję…", saved: "Zapisano", cancel: "Odrzuć zmiany", save_failed: "Nie udało się zapisać. Spróbuj ponownie.", more: "Więcej ustawień (SI, pasek boczny, sklep z nasionami)",
+    save: "Zapisz", saving: "Zapisuję…", saved: "Zapisano", cancel: "Odrzuć zmiany", save_failed: "Nie udało się zapisać. Spróbuj ponownie.", more: "Więcej ustawień (SI i pasek boczny)",
   },
   pt: {
     intro: "Configure o Harvestino a seu gosto.", loading: "A carregar as suas preferências…", failed: "Não foi possível carregar as preferências.", retry: "Tentar de novo", only_admin: "Só um administrador do Home Assistant pode alterar as preferências.",
@@ -121,7 +121,7 @@ const TEXTS = {
     notifications: "Notificações", notify_service: "Enviar para", nobody: "Ninguém (notificações desligadas)", notify_time: "Hora", notify_weekly: "Resumo do fim de semana ao sábado", notify_frost: "Geada noturna", notify_water: "Tempo seco", notify_fertilize: "Adubação", notify_monthly: "Resumo mensal no dia 1", notify_checkups: "Perguntas sobre como estão as plantas", notify_microgreens: "Microverdes prontos", notify_tasks: "As suas tarefas", notify_email: "Enviar também por e-mail com", no_email: "Sem e-mail",
     email_help: "Todas as notificações do dia num só e-mail, a partir do seu endereço. É grátis.", email_missing: "O e-mail ainda não está configurado no Home Assistant.", email_how: "Como configurar", weekly_help: "Com o resumo do fim de semana ligado, não há mensagens separadas sobre adubação e o novo mês.",
     people: "Quem pode fazer o quê", people_help: "Qualquer pessoa com conta neste Home Assistant pode abrir o Harvestino. Escolha quem também pode fazer alterações.", look: "Ver", change: "Alterar", admin: "Administrador, pode sempre fazer tudo", alone: "Mais ninguém tem conta por agora. Pode acrescentar pessoas em Definições > Pessoas.",
-    save: "Guardar", saving: "A guardar…", saved: "Guardado", cancel: "Descartar alterações", save_failed: "Não foi possível guardar. Tente de novo.", more: "Mais definições (IA, barra lateral, loja de sementes)",
+    save: "Guardar", saving: "A guardar…", saved: "Guardado", cancel: "Descartar alterações", save_failed: "Não foi possível guardar. Tente de novo.", more: "Mais definições (IA e barra lateral)",
   },
   es: {
     intro: "Ajusta Harvestino a tu gusto.", loading: "Cargando tus preferencias…", failed: "No se han podido cargar las preferencias.", retry: "Reintentar",
@@ -141,7 +141,7 @@ const TEXTS = {
     weekly_help: "Con el resumen del fin de semana activado no hay mensajes aparte sobre el abonado y el nuevo mes.",
     people: "Quién puede hacer qué", people_help: "Cualquiera con una cuenta en este Home Assistant puede abrir Harvestino. Elige quién puede además hacer cambios.", look: "Ver", change: "Cambiar", admin: "Administrador, siempre puede hacer todo", alone: "Nadie más tiene cuenta todavía. Puedes añadir personas en Ajustes > Personas.",
     save: "Guardar", saving: "Guardando…", saved: "Guardado", cancel: "Descartar cambios", save_failed: "No se ha podido guardar. Inténtalo de nuevo.",
-    more: "Más ajustes (IA, barra lateral, tienda de semillas)",
+    more: "Más ajustes (IA y barra lateral)",
   },
   gl: {
     intro: "Axusta Harvestino ao teu gusto.", loading: "Cargando as túas preferencias…", failed: "Non se puideron cargar as preferencias.", retry: "Tentar de novo",
@@ -161,7 +161,7 @@ const TEXTS = {
     weekly_help: "Co resumo da fin de semana activado non hai mensaxes á parte sobre o aboamento e o novo mes.",
     people: "Quen pode facer que", people_help: "Calquera cunha conta neste Home Assistant pode abrir Harvestino. Escolle quen pode ademais facer cambios.", look: "Ver", change: "Cambiar", admin: "Administrador, sempre pode facer todo", alone: "Ninguén máis ten conta aínda. Podes engadir persoas en Axustes > Persoas.",
     save: "Gardar", saving: "Gardando…", saved: "Gardado", cancel: "Descartar cambios", save_failed: "Non se puido gardar. Téntao de novo.",
-    more: "Máis axustes (IA, barra lateral, tenda de sementes)",
+    more: "Máis axustes (IA e barra lateral)",
   },
 };
 

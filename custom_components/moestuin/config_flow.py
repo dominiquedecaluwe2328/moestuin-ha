@@ -67,6 +67,7 @@ from .const import (
 )
 from .notifications import email_targets, notify_services
 from .plans import Account, AccountError
+from .shop import Shop
 
 ACCOUNT_ERRORS = {"too_many", "not_invited", "mail_unavailable", "wrong_code", "code_expired", "terms_required", "blocked"}
 
@@ -111,7 +112,7 @@ def _optional(key: str, current: dict[str, Any]) -> vol.Optional:
     return vol.Optional(key)
 
 
-def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, Any]:
+async def _async_settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, Any]:
     """Fields shared by setup and options: weather, AI and notifications."""
     weather = current.get(CONF_WEATHER_ENTITY) or next(
         iter(sorted(hass.states.async_entity_ids("weather"))), None
@@ -148,9 +149,11 @@ def _settings_schema(hass: HomeAssistant, current: dict[str, Any]) -> dict[Any, 
                 CONF_NOTIFY_TIME, default=current.get(CONF_NOTIFY_TIME, DEFAULT_NOTIFY_TIME)
             ): TimeSelector(),
             vol.Required(CONF_SIDEBAR, default=current.get(CONF_SIDEBAR, True)): BooleanSelector(),
-            vol.Required(CONF_SHOP_LINKS, default=current.get(CONF_SHOP_LINKS, True)): BooleanSelector(),
         }
     )
+    if (await hass.async_add_executor_job(Shop.load)).active:
+        # Without a shop there are no links to turn off.
+        schema[vol.Required(CONF_SHOP_LINKS, default=current.get(CONF_SHOP_LINKS, True))] = BooleanSelector()
     if SHARE_URL:
         # Off unless the user turns it on.
         schema[vol.Required(CONF_SHARE_PLANTS, default=current.get(CONF_SHARE_PLANTS, False))] = BooleanSelector()
@@ -199,7 +202,7 @@ class MoestuinConfigFlow(ConfigFlow, domain=DOMAIN):
                     self.hass.config.latitude, self.hass.config.longitude
                 ),
                 **_unit_fields({}),
-                **_settings_schema(self.hass, {}),
+                **await _async_settings_schema(self.hass, {}),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema)
@@ -227,8 +230,10 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                 place.update({key: current[key] for key in (CONF_PLACE_NAME, CONF_ELEVATION) if key in current})
             link = user_input.pop(CONF_PLUS, account.linked)
             self._settings = {**user_input, **place}
-            if CONF_VIEWERS in current:  # chosen in the preferences, see who.py
-                self._settings[CONF_VIEWERS] = current[CONF_VIEWERS]
+            # Not on this form: the viewers are chosen in the preferences (who.py), the links only show with a shop.
+            for key in (CONF_VIEWERS, CONF_SHOP_LINKS):
+                if key in current:
+                    self._settings.setdefault(key, current[key])
             if link and not account.linked:
                 return await self.async_step_account()
             if account.linked and not link:
@@ -246,7 +251,7 @@ class MoestuinOptionsFlow(OptionsFlowWithReload):
                     CONF_CLIMATE, default=chosen_region(current.get(CONF_CLIMATE, AUTO), latitude, longitude)
                 ): _climate_selector(latitude, longitude),
                 **_unit_fields(current),
-                **_settings_schema(self.hass, current),
+                **await _async_settings_schema(self.hass, current),
                 **({vol.Required(CONF_PLUS, default=account.linked): BooleanSelector()} if PLUS_URL else {}),
             }
         )

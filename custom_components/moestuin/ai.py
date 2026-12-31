@@ -19,7 +19,7 @@ from .i18n import LANGUAGE_NAMES
 
 _LOGGER = logging.getLogger(__name__)
 
-USER_AGENT = "HarvestinoHA/0.12 (Home Assistant integration; https://github.com/dominiquedecaluwe2328/moestuin-ha)"
+USER_AGENT = "HarvestinoHA/1.0 (Home Assistant integration; https://github.com/dominiquedecaluwe2328/moestuin-ha)"
 MONTH_OPTIONS = [str(month) for month in range(1, 13)]
 
 CHOICES: dict[str, list[str]] = {
