@@ -3846,6 +3846,11 @@ class MoestuinCard extends HTMLElement {
     this._updateFaq();
   }
 
+  // The contact form below the questions, ready for a problem.
+  reportProblem() {
+    customElements.whenDefined("moestuin-faq").then(() => this._faq?.report());
+  }
+
   _updateFaq() {
     this._faq.context = { hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode) };
   }

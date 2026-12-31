@@ -112,7 +112,7 @@ De extra tips bij acht gewassen zijn in eigen woorden geschreven, op basis van a
 
 ## Over deze repository
 
-Hier staat de uitgebrachte app, klaar om te installeren. De ontwikkeling gebeurt op een andere plek. Vragen, fouten en wensen zijn welkom bij [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues).
+Hier staat de uitgebrachte app, klaar om te installeren. De ontwikkeling gebeurt op een andere plek. Werkt er iets niet, of heb je een vraag of wens? Klik in Harvestino onderaan op **Probleem melden**, of gebruik het [contactformulier](https://harvestino.app/contact). Ken je GitHub, dan zijn [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues) ook welkom.
 
 ## Licentie
 
@@ -170,7 +170,7 @@ The extra tips for eight crops are written in our own words, based on articles i
 
 ### About this repository
 
-This repository holds the released app, ready to install. Development happens elsewhere. Questions, bugs and wishes are welcome under [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues).
+This repository holds the released app, ready to install. Development happens elsewhere. Is something not working, or do you have a question or wish? Select **Report a problem** at the bottom of Harvestino, or use the [contact form](https://harvestino.app/contact). If you use GitHub, [Issues](https://github.com/dominiquedecaluwe2328/moestuin-ha/issues) are welcome too.
 
 ### License
 

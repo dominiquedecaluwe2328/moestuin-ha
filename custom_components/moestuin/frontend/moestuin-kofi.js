@@ -1,20 +1,21 @@
 /*
- * Harvestino: a quiet button to support the maker on Ko-fi, and icons to YouTube and Instagram, at the bottom of the sidebar app.
+ * Harvestino: a quiet button to support the maker on Ko-fi, icons to YouTube and Instagram,
+ * and a button to report a problem, at the bottom of the sidebar app.
  *
  * <moestuin-kofi>  plain links. Not the widget of Ko-fi: that would run a script of someone else inside
  *                  Home Assistant, with access to everything the user can see and control there.
  */
 
 const TEXTS = {
-  nl: { text: "Harvestino is gratis te gebruiken. Een kleine bijdrage helpt om het verder te maken.", button: "Steun mij op Ko-fi" },
-  en: { text: "Harvestino is free to use. A small contribution helps to keep building it.", button: "Support me on Ko-fi" },
-  fr: { text: "Harvestino est gratuit. Une petite contribution aide à le faire évoluer.", button: "Soutenez-moi sur Ko-fi" },
-  de: { text: "Harvestino ist kostenlos. Ein kleiner Beitrag hilft, es weiterzuentwickeln.", button: "Unterstütze mich auf Ko-fi" },
-  it: { text: "Harvestino è gratuito. Un piccolo contributo aiuta a farlo crescere.", button: "Sostienimi su Ko-fi" },
-  pl: { text: "Harvestino jest bezpłatne. Drobne wsparcie pomaga je dalej rozwijać.", button: "Wesprzyj mnie na Ko-fi" },
-  pt: { text: "O Harvestino é gratuito. Uma pequena contribuição ajuda a continuar a desenvolvê-lo.", button: "Apoie-me no Ko-fi" },
-  es: { text: "Harvestino es gratis. Una pequeña aportación ayuda a seguir desarrollándolo.", button: "Apóyame en Ko-fi" },
-  gl: { text: "Harvestino é de balde. Unha pequena achega axuda a seguir desenvolvéndoo.", button: "Apóiame en Ko-fi" },
+  nl: { text: "Harvestino is gratis te gebruiken. Een kleine bijdrage helpt om het verder te maken.", button: "Steun mij op Ko-fi", report: "Probleem melden" },
+  en: { text: "Harvestino is free to use. A small contribution helps to keep building it.", button: "Support me on Ko-fi", report: "Report a problem" },
+  fr: { text: "Harvestino est gratuit. Une petite contribution aide à le faire évoluer.", button: "Soutenez-moi sur Ko-fi", report: "Signaler un problème" },
+  de: { text: "Harvestino ist kostenlos. Ein kleiner Beitrag hilft, es weiterzuentwickeln.", button: "Unterstütze mich auf Ko-fi", report: "Problem melden" },
+  it: { text: "Harvestino è gratuito. Un piccolo contributo aiuta a farlo crescere.", button: "Sostienimi su Ko-fi", report: "Segnala un problema" },
+  pl: { text: "Harvestino jest bezpłatne. Drobne wsparcie pomaga je dalej rozwijać.", button: "Wesprzyj mnie na Ko-fi", report: "Zgłoś problem" },
+  pt: { text: "O Harvestino é gratuito. Uma pequena contribuição ajuda a continuar a desenvolvê-lo.", button: "Apoie-me no Ko-fi", report: "Comunicar um problema" },
+  es: { text: "Harvestino es gratis. Una pequeña aportación ayuda a seguir desarrollándolo.", button: "Apóyame en Ko-fi", report: "Informar de un problema" },
+  gl: { text: "Harvestino é de balde. Unha pequena achega axuda a seguir desenvolvéndoo.", button: "Apóiame en Ko-fi", report: "Informar dun problema" },
 };
 
 const KOFI_URL = "https://ko-fi.com/harvestinoapp";
@@ -50,14 +51,21 @@ class MoestuinKofi extends HTMLElement {
         }
         .social { display: inline-flex; gap: 10px; }
         .social a { width: 44px; padding: 0; justify-content: center; background: ${dark ? "#ffffff1f" : "#33402f1a"}; color: inherit; }
+        button {
+          display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 6px; border: none; background: none;
+          color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+        }
         a:hover { filter: brightness(1.06); }
-        a:focus-visible { outline: 3px solid #3f8f4a; outline-offset: 2px; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #3f8f4a; outline-offset: 2px; }
       </style>
       <aside aria-label="Ko-fi, YouTube, Instagram">
         <span>${t.text}</span>
         <a href="${KOFI_URL}" target="_blank" rel="noopener noreferrer"><ha-icon icon="mdi:coffee-outline"></ha-icon>${t.button}</a>
         <span class="social">${SOCIAL.map(({ name, url, icon }) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}"><ha-icon icon="${icon}"></ha-icon></a>`).join("")}</span>
+        <button><ha-icon icon="mdi:message-alert-outline"></ha-icon>${t.report}</button>
       </aside>`;
+    // The panel opens the contact form.
+    this.shadowRoot.querySelector("button").addEventListener("click", () => this.dispatchEvent(new CustomEvent("moestuin-report", { bubbles: true, composed: true })));
   }
 }
 
