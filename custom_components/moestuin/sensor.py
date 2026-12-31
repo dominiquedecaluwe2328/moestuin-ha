@@ -245,6 +245,8 @@ class GardenSensor(MoestuinEntity, SensorEntity):
             # These users can only look, so their screens leave out the buttons to change things.
             "viewers": viewers(self.hass),
             "soil": garden.soil,
+            "surface": garden.surface,
+            "surface_areas": garden.surface_areas,
             "plan": {"width": garden.plan_width, "length": garden.plan_length},
             "reviews": garden.reviews(),
             "notebook_changed": garden.notebook_changed,

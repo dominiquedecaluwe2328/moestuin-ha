@@ -189,15 +189,17 @@ export function fitted(points) {
   return { x, y, width, length, outline: box ? null : outline };
 }
 
+/** Leave out the points of a line that lie less than `off` beside it. */
+export function thin(points, off) {
+  if (points.length < 3) return points;
+  const [a, b] = [points[0], points.at(-1)], long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let far = 0, at = 0;
+  for (let i = 1; i < points.length - 1; i++) { const d = long ? Math.abs(side(a, b, points[i])) / long : Math.hypot(points[i][0] - a[0], points[i][1] - a[1]); if (d > far) { far = d; at = i; } }
+  return far > off ? [...thin(points.slice(0, at + 1), off).slice(0, -1), ...thin(points.slice(at), off)] : [a, b];
+}
+
 /** Make a line drawn by hand into at most MOST_CORNERS corners, or null when it does not go around anything. */
 export function tidied(line) {
-  const thin = (points, off) => {
-    if (points.length < 3) return points;
-    const [a, b] = [points[0], points.at(-1)], long = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    let far = 0, at = 0;
-    for (let i = 1; i < points.length - 1; i++) { const d = long ? Math.abs(side(a, b, points[i])) / long : Math.hypot(points[i][0] - a[0], points[i][1] - a[1]); if (d > far) { far = d; at = i; } }
-    return far > off ? [...thin(points.slice(0, at + 1), off).slice(0, -1), ...thin(points.slice(at), off)] : [a, b];
-  };
   if (line.length < 3) return null;
   const xs = line.map((p) => p[0]), ys = line.map((p) => p[1]), big = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   let points = [];

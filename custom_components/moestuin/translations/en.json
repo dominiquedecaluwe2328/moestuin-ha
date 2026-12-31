@@ -498,6 +498,17 @@
         "month": "months",
         "year": "years"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Grass",
+        "soil": "Bare soil",
+        "wood_chips": "Wood chips",
+        "straw": "Straw",
+        "gravel": "Gravel",
+        "tiles": "Paving slabs",
+        "bricks": "Bricks"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Soil",
           "description": "Sand, loam, clay, peat, own mix or unknown."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Choose the ground",
+      "description": "Chooses what lies between the beds in the drawing.",
+      "fields": {
+        "surface": {
+          "name": "Ground",
+          "description": "Grass, bare soil, wood chips, straw, gravel, paving slabs or bricks."
+        },
+        "areas": {
+          "name": "Areas and paths",
+          "description": "The drawn parts with a surface of their own: corners in cm, and for a path its width."
         }
       }
     },

@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "0.88.0";
+const PANEL_VERSION = "0.92.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "microgreens", "guide", "weather"];
@@ -11,16 +11,19 @@ const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "mi
 // Parts with a button at the top right, on every screen: the element of the button and its icon.
 const BUTTONS = { faq: "mdi:frequently-asked-questions", preferences: "mdi:cog" };
 
+// Every language in its own words, for the globe at the top right.
+const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch", it: "Italiano", pl: "Polski", pt: "Português", es: "Español", gl: "Galego" };
+
 const NAMES = {
-  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", faq: "Veelgestelde vragen", preferences: "Voorkeuren", close: "Sluiten" },
-  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", faq: "Frequently asked questions", preferences: "Preferences", close: "Close" },
-  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", faq: "Questions fréquentes", preferences: "Préférences", close: "Fermer" },
-  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", faq: "Häufige Fragen", preferences: "Einstellungen", close: "Schließen" },
-  it: { garden: "Il mio orto", plan: "Pianificatore", activities: "Lavori", notebook: "Quaderno", examples: "Orti di esempio", support: "Piante alleate", microgreens: "Microgreens", guide: "Enciclopedia", weather: "Storico del meteo", faq: "Domande frequenti", preferences: "Preferenze", close: "Chiudi" },
-  pl: { garden: "Mój ogród", plan: "Planer ogrodu", activities: "Prace", notebook: "Notatnik", examples: "Przykładowe ogrody", support: "Rośliny pomocne", microgreens: "Mikroliście", guide: "Encyklopedia", weather: "Historia pogody", faq: "Częste pytania", preferences: "Ustawienia", close: "Zamknij" },
-  pt: { garden: "A minha horta", plan: "Planeador", activities: "Trabalhos", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas companheiras", microgreens: "Microverdes", guide: "Enciclopédia", weather: "Histórico do tempo", faq: "Perguntas frequentes", preferences: "Preferências", close: "Fechar" },
-  es: { garden: "Mi huerto", plan: "Plano del huerto", activities: "Labores", notebook: "Cuaderno", examples: "Huertos de ejemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial del tiempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Cerrar" },
-  gl: { garden: "A miña horta", plan: "Plano da horta", activities: "Labores", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial do tempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Pechar" },
+  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", faq: "Veelgestelde vragen", preferences: "Voorkeuren", close: "Sluiten", language: "Taal", language_failed: "Opslaan is niet gelukt. Probeer het opnieuw." },
+  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", faq: "Frequently asked questions", preferences: "Preferences", close: "Close", language: "Language", language_failed: "Saving did not work. Please try again." },
+  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", faq: "Questions fréquentes", preferences: "Préférences", close: "Fermer", language: "Langue", language_failed: "L'enregistrement a échoué. Veuillez réessayer." },
+  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", faq: "Häufige Fragen", preferences: "Einstellungen", close: "Schließen", language: "Sprache", language_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal." },
+  it: { garden: "Il mio orto", plan: "Pianificatore", activities: "Lavori", notebook: "Quaderno", examples: "Orti di esempio", support: "Piante alleate", microgreens: "Microgreens", guide: "Enciclopedia", weather: "Storico del meteo", faq: "Domande frequenti", preferences: "Preferenze", close: "Chiudi", language: "Lingua", language_failed: "Salvataggio non riuscito. Riprova." },
+  pl: { garden: "Mój ogród", plan: "Planer ogrodu", activities: "Prace", notebook: "Notatnik", examples: "Przykładowe ogrody", support: "Rośliny pomocne", microgreens: "Mikroliście", guide: "Encyklopedia", weather: "Historia pogody", faq: "Częste pytania", preferences: "Ustawienia", close: "Zamknij", language: "Język", language_failed: "Nie udało się zapisać. Spróbuj ponownie." },
+  pt: { garden: "A minha horta", plan: "Planeador", activities: "Trabalhos", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas companheiras", microgreens: "Microverdes", guide: "Enciclopédia", weather: "Histórico do tempo", faq: "Perguntas frequentes", preferences: "Preferências", close: "Fechar", language: "Língua", language_failed: "Não foi possível guardar. Tente de novo." },
+  es: { garden: "Mi huerto", plan: "Plano del huerto", activities: "Labores", notebook: "Cuaderno", examples: "Huertos de ejemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial del tiempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Cerrar", language: "Idioma", language_failed: "No se ha podido guardar. Inténtalo de nuevo." },
+  gl: { garden: "A miña horta", plan: "Plano da horta", activities: "Labores", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial do tempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Pechar", language: "Idioma", language_failed: "Non se puido gardar. Téntao de novo." },
 };
 
 const loadCard = () =>
@@ -89,6 +92,7 @@ class MoestuinPanel extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this._showLanguages?.(false);
     window.removeEventListener("resize", this._onResize);
     this.removeEventListener("moestuin-open-preferences", this._onPreferences);
   }
@@ -106,6 +110,7 @@ class MoestuinPanel extends HTMLElement {
       this._shownLanguage = this._language;
       this.shadowRoot.querySelectorAll("[data-view]").forEach((b) => (b.textContent = this._words[b.dataset.view]));
       this._updateButtons();
+      this._updateLanguages();
     }
     for (const card of this._cards) card.hass = this._hass;
     this._updateWizard();
@@ -193,6 +198,20 @@ class MoestuinPanel extends HTMLElement {
         }
         .buttons button:hover { background: rgba(255,255,255,0.16); }
         .buttons button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+        .world { position: relative; }
+        .buttons .world > button[aria-expanded="true"] { background: rgba(255,255,255,0.2); }
+        .tongues {
+          position: absolute; top: calc(100% + 8px); right: 0; width: 200px; box-sizing: border-box; padding: 8px;
+          max-height: calc(100vh - 90px); overflow-y: auto; border-radius: 16px; font-size: 16px; font-weight: 500;
+          background: var(--card-background-color, #fff); color: var(--primary-text-color, #2b2b22); box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .buttons .tongues button { width: 100%; justify-content: flex-start; padding: 0 14px; border-radius: 10px; font: inherit; color: inherit; }
+        .buttons .tongues button:hover { background: rgba(120,150,90,0.18); }
+        .buttons .tongues button:focus-visible { outline-color: #3f8f4a; }
+        .buttons .tongues button[aria-pressed="true"] { background: #2f6f38; color: #fff; }
+        .buttons .tongues button:disabled { cursor: default; }
+        .buttons .tongues button:disabled:not([aria-pressed="true"]) { opacity: 0.5; }
+        .tongues p { margin: 6px 14px; font-size: 14px; }
         [hidden] { display: none !important; }
         #wizard { padding: 8px 0 24px; }
         .grid.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
@@ -210,7 +229,7 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="guide">${words.guide}</button>
           <button role="tab" data-view="weather">${words.weather}</button>
         </div>` : ""}
-        <div class="buttons">${Object.keys(BUTTONS).map((page) => `<button data-page="${page}"><ha-icon></ha-icon></button>`).join("")}</div>
+        <div class="buttons">${Object.keys(BUTTONS).map((page) => `${page === "preferences" ? this._languageMenu() : ""}<button data-page="${page}"><ha-icon></ha-icon></button>`).join("")}</div>
       </div>
       <div class="content"><div id="wizard" hidden></div><div class="grid ${wide ? "wide" : ""}">
         ${wide ? `<div class="col" id="left"></div><div class="col" id="right"></div>` : `<div class="col" id="left"></div>`}
@@ -236,7 +255,79 @@ class MoestuinPanel extends HTMLElement {
       : [left.appendChild(make({ wizard: false, preferences: false }))];
     if (wide) this._wireViews(make);
     this._wireButtons(make);
+    this._wireLanguages();
     this.toggleAttribute("dark", Boolean(this._hass.themes?.darkMode));
+  }
+
+  // The globe next to the preferences. The language is one setting for everybody, so only an administrator can change it.
+  _languageMenu() {
+    if (!this._hass.user?.is_admin) return "";
+    return `<div class="world"><button id="globe" aria-expanded="false"><ha-icon icon="mdi:web"></ha-icon></button>
+      <div class="tongues" role="group" hidden>${Object.entries(LANGUAGES).map(([id, name]) => `<button lang="${id}">${name}</button>`).join("")}<p role="alert" hidden></p></div></div>`;
+  }
+
+  _wireLanguages() {
+    if (!this._hass.user?.is_admin) return;
+    const globe = this.shadowRoot.getElementById("globe");
+    const menu = this.shadowRoot.querySelector(".tongues");
+    const failed = menu.querySelector("p");
+    const outside = (ev) => {
+      if (!ev.composedPath().includes(globe.parentNode)) this._showLanguages(false);
+    };
+    const key = (ev) => {
+      if (ev.key !== "Escape") return;
+      this._showLanguages(false);
+      globe.focus();
+    };
+    this._showLanguages?.(false); // of the layout before this one
+    this._showLanguages = (open) => {
+      menu.hidden = !open;
+      failed.hidden = true;
+      globe.setAttribute("aria-expanded", String(open));
+      for (const [type, listener] of [["pointerdown", outside], ["focusin", outside], ["keydown", key]]) {
+        if (open) document.addEventListener(type, listener);
+        else document.removeEventListener(type, listener);
+      }
+      if (open) menu.querySelector('[aria-pressed="true"]')?.focus();
+    };
+    globe.addEventListener("click", () => this._showLanguages(menu.hidden));
+    menu.querySelectorAll("button").forEach((button) => button.addEventListener("click", () => this._chooseLanguage(button.lang)));
+    this._updateLanguages();
+  }
+
+  _updateLanguages(chosen = this._language) {
+    const globe = this.shadowRoot.getElementById("globe");
+    if (!globe) return;
+    const label = `${this._words.language}: ${LANGUAGES[chosen] || LANGUAGES.en}`;
+    globe.title = label;
+    globe.setAttribute("aria-label", label);
+    const menu = this.shadowRoot.querySelector(".tongues");
+    menu.setAttribute("aria-label", this._words.language);
+    menu.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.lang === chosen));
+      button.disabled = Boolean(this._savingLanguage);
+    });
+  }
+
+  // Harvestino starts again in the new language; that takes a moment.
+  async _chooseLanguage(language) {
+    if (language === this._language) return this._showLanguages(false);
+    this._savingLanguage = true;
+    this._updateLanguages(language);
+    let saved = true;
+    try {
+      await this._hass.connection.sendMessagePromise({ type: "moestuin/preferences/save", changes: { language } });
+      this._lastLanguage = language;
+    } catch (err) {
+      console.error("Harvestino: could not save the language", err);
+      saved = false;
+    }
+    this._savingLanguage = false;
+    this._updateLanguages(saved ? language : undefined);
+    if (saved) return this._showLanguages(false);
+    const failed = this.shadowRoot.querySelector(".tongues p");
+    failed.textContent = this._words.language_failed;
+    failed.hidden = false;
   }
 
   // The questions and the preferences open with a button on every screen, and close again with it.

@@ -498,6 +498,17 @@
         "month": "meses",
         "year": "anos"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Relva",
+        "soil": "Terra nua",
+        "wood_chips": "Aparas de madeira",
+        "straw": "Palha",
+        "gravel": "Gravilha",
+        "tiles": "Lajes",
+        "bricks": "Tijolos"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Solo",
           "description": "Areia, terra franca, argila, turfa, mistura própria ou desconhecido."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Escolher o chão",
+      "description": "Escolhe o que fica entre os canteiros no desenho.",
+      "fields": {
+        "surface": {
+          "name": "Chão",
+          "description": "Relva, terra nua, aparas de madeira, palha, gravilha, lajes ou tijolos."
+        },
+        "areas": {
+          "name": "Zonas e caminhos",
+          "description": "As partes desenhadas com um chão próprio: pontos em cm e, num caminho, a largura."
         }
       }
     },

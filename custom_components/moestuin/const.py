@@ -31,6 +31,8 @@ SHARE_URL: Final = "https://moestuin-inbox.moestuin-ha.workers.dev/"
 # Server for Harvestino Plus accounts, see plans.py. Empty until it is public: then the free version
 # gets its limits and the settings show how to link an account.
 PLUS_URL: Final = ""
+# Where the contact form sends its messages, see contact.py. The form shows as soon as this answers.
+CONTACT_URL: Final = "https://harvestino.app/v1/contact"
 CONF_PLUS: Final = "plus_account"
 CONF_SIDEBAR: Final = "sidebar"
 CONF_VIEWERS: Final = "viewers"  # ids of the users who can look at the garden but not change it

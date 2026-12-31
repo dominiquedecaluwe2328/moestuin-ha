@@ -498,6 +498,17 @@
         "month": "meses",
         "year": "años"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Césped",
+        "soil": "Tierra",
+        "wood_chips": "Astillas de madera",
+        "straw": "Paja",
+        "gravel": "Grava",
+        "tiles": "Losas",
+        "bricks": "Ladrillos"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Suelo",
           "description": "Arenoso, franco, arcilloso, turboso, mezcla propia o desconocido."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Elegir el suelo",
+      "description": "Elige lo que hay entre los bancales en el dibujo.",
+      "fields": {
+        "surface": {
+          "name": "Suelo",
+          "description": "Césped, tierra, astillas de madera, paja, grava, losas o ladrillos."
+        },
+        "areas": {
+          "name": "Zonas y caminos",
+          "description": "Las partes dibujadas con un suelo propio: puntos en cm y, en un camino, su ancho."
         }
       }
     },

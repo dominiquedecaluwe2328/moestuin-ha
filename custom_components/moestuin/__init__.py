@@ -88,6 +88,7 @@ from .const import (
     SERVICE_SAVE_BED,
     SERVICE_SET_PLAN,
 )
+from .contact import async_register_contact
 from .example_gardens import async_register_example_gardens
 from .garden import Bed
 from .locations import ATTR_LOCATION, DEFAULT_SIZE, LOCATIONS, OPEN, place_text
@@ -115,6 +116,7 @@ from .microgreens import MicrogreenDatabase, Trays, async_register_microgreens
 from .shapes import ATTR_CUTOUTS, ATTR_OUTLINE, CUTOUTS, OUTLINE, SPOTS
 from .shop import Shop
 from .support import async_register_support
+from .surfaces import ATTR_AREAS, ATTR_SURFACE, SERVICE_SET_SURFACE, SET_SURFACE_SCHEMA
 from .tasks import async_register_tasks
 from .tips import Tips
 from .notifications import async_setup_notifications
@@ -261,6 +263,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_guide(hass)
     async_register_activities(hass)
     async_register_backup(hass)
+    async_register_contact(hass)
     async_register_history(hass)
     async_register_preferences(hass)
     async_register_pruning(hass)
@@ -417,6 +420,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async def set_plan(call: ServiceCall) -> None:
         await loaded().garden.async_set_plan(call.data[ATTR_WIDTH], call.data[ATTR_LENGTH])
 
+    async def set_surface(call: ServiceCall) -> None:
+        await loaded().garden.async_set_surface(call.data.get(ATTR_SURFACE), call.data.get(ATTR_AREAS))
+
     async def set_soil(call: ServiceCall) -> None:
         soil = call.data[ATTR_SOIL]
         await loaded().garden.async_set_soil(None if soil == UNKNOWN else soil)
@@ -476,6 +482,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_setup_garden(hass, loaded)
     async_register_example_gardens(hass, loaded)
     hass.services.async_register(DOMAIN, SERVICE_SET_PLAN, set_plan, schema=SET_PLAN_SCHEMA)
+    hass.services.async_register(DOMAIN, SERVICE_SET_SURFACE, set_surface, schema=SET_SURFACE_SCHEMA)
     hass.services.async_register(DOMAIN, SERVICE_SET_SOIL, set_soil, schema=SET_SOIL_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_REVIEW_PLANT, review_plant, schema=REVIEW_PLANT_SCHEMA,

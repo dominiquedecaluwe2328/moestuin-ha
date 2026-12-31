@@ -498,6 +498,17 @@
         "month": "maanden",
         "year": "jaar"
       }
+    },
+    "surface": {
+      "options": {
+        "grass": "Gras",
+        "soil": "Aarde",
+        "wood_chips": "Houtsnippers",
+        "straw": "Stro",
+        "gravel": "Grind",
+        "tiles": "Tegels",
+        "bricks": "Klinkers"
+      }
     }
   },
   "entity": {
@@ -1179,6 +1190,20 @@
         "soil": {
           "name": "Grondsoort",
           "description": "Zand, leem, klei, veen, zelf gemengd of onbekend."
+        }
+      }
+    },
+    "set_surface": {
+      "name": "Ondergrond kiezen",
+      "description": "Kiest wat er in de tekening tussen de bakken ligt.",
+      "fields": {
+        "surface": {
+          "name": "Ondergrond",
+          "description": "Gras, aarde, houtsnippers, stro, grind, tegels of klinkers."
+        },
+        "areas": {
+          "name": "Vlakken en paden",
+          "description": "De ingetekende stukken met een eigen ondergrond: hoekpunten in cm, en bij een pad de breedte."
         }
       }
     },
