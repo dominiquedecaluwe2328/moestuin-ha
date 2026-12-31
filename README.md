@@ -6,7 +6,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 
 🌐 **Geen Home Assistant, of je moestuin ook onderweg op je telefoon? Harvestino is er ook als [website](https://harvestino.app/github).**
 
-☕ **Vind je Harvestino fijn? [Steun de maker op Ko-fi](https://ko-fi.com/harvestinoapp).**
+☕ **Vind je Harvestino fijn? [Steun de maker op Ko-fi](https://ko-fi.com/harvestinoapp) of [Buy Me a Coffee](https://buymeacoffee.com/harvestino.app).**
 
 *Harvestino heette eerst Moestuin. Alleen de naam is veranderd: je tuin, je dashboard en je automatiseringen werken gewoon door.*
 
@@ -130,7 +130,7 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 🌐 **No Home Assistant? Harvestino is also available as a [website](https://harvestino.app/github), on your phone and on your computer.**
 
-☕ **Do you enjoy Harvestino? [Support the maker on Ko-fi](https://ko-fi.com/harvestinoapp).**
+☕ **Do you enjoy Harvestino? [Support the maker on Ko-fi](https://ko-fi.com/harvestinoapp) or [Buy Me a Coffee](https://buymeacoffee.com/harvestino.app).**
 
 *Harvestino used to be called Moestuin. Only the name has changed: your garden, dashboard and automations keep working.*
 
