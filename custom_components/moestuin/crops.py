@@ -10,7 +10,7 @@ from typing import Any
 from .climate import TEMPERATE, ZONES, adapt_crop, adapt_tips, adapt_variety, load_calendars
 from .const import ACTIONS, LANGUAGES
 from .i18n import Translations, load_data, pick
-from .soils import SoilFit, load_soils, soil_fits
+from .soils import Acidity, SoilFit, acidities, load_soils, soil_fits
 from .units import METRIC, Units
 
 DATA_FILE = Path(__file__).parent / "data" / "crops.json"
@@ -47,6 +47,7 @@ class Crop:
     groups: tuple[str, ...] = ()  # herb, flower, vegetable, tomato, potato, fruit, field
     icon: str | None = None
     soils: dict[str, SoilFit] = field(default_factory=dict)  # sand, loam, clay and peat, from soils.json
+    acidity: Acidity | None = None  # how acidic the soil may be, from soils.json
     # Only in the encyclopedia: can be looked up and added to the garden, but is left
     # out of "this month", the calendar and suggestions, which would become endless.
     extended: bool = False
@@ -281,8 +282,9 @@ class CropDatabase:
         crops = _add_harvest(crops, path.parent)
         soils_file = path.with_name("soils.json")
         if soils_file.exists():
-            fits = soil_fits(load_soils(soils_file))
-            crops = [replace(crop, soils=fits.get(crop.id, {})) for crop in crops]
+            raw_soils = load_soils(soils_file)
+            fits, acidity = soil_fits(raw_soils), acidities(raw_soils)
+            crops = [replace(crop, soils=fits.get(crop.id, {}), acidity=acidity.get(crop.id)) for crop in crops]
         more_file = path.with_name("guide_varieties.json")
         if more_file.exists():
             for crop_id, items in load_data(more_file, translations).items():

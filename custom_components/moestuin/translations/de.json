@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Gib den Namen der Pflanze ein."
+    },
+    "sow_tray_not_found": {
+      "message": "Diese Anzuchtschale gibt es nicht mehr."
+    },
+    "too_many_trays": {
+      "message": "Du hast schon 50 Anzuchtschalen. Entferne zuerst eine."
+    },
+    "tray_in_use": {
+      "message": "Die Größe lässt sich nicht ändern, solange etwas in der Schale wächst."
+    },
+    "cells_taken": {
+      "message": "Eine dieser Zellen ist belegt oder gibt es nicht."
+    },
+    "nothing_to_move": {
+      "message": "Es gibt kein Pflänzchen zum Umsetzen."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Datum",
           "description": "Der neue Tag. Leer lassen setzt die Arbeit wieder auf ihren eigenen Zeitpunkt."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Anzuchtschale speichern",
+      "description": "Legt eine Anzuchtschale an oder ändert sie.",
+      "fields": {
+        "tray": {
+          "name": "Schalen-ID",
+          "description": "Leer lassen für eine neue Schale."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Wie die Schale heißt."
+        },
+        "columns": {
+          "name": "Zellen nebeneinander",
+          "description": "Von 1 bis 20."
+        },
+        "rows": {
+          "name": "Reihen",
+          "description": "Von 1 bis 20."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Wie warm es an der Schale ist, in °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Anzuchtschale löschen",
+      "description": "Entfernt die Schale. Die Pflanzen bleiben in deiner Liste.",
+      "fields": {
+        "tray": {
+          "name": "Schalen-ID",
+          "description": "Die ID der Anzuchtschale."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "In eine Schale säen",
+      "description": "Sät eine Kultur oder eine vorhandene Pflanze in Zellen einer Schale.",
+      "fields": {
+        "tray": {
+          "name": "Schalen-ID",
+          "description": "Die ID der Anzuchtschale."
+        },
+        "crop": {
+          "name": "Kultur",
+          "description": "Name der Kultur oder Sorte."
+        },
+        "plant": {
+          "name": "Pflanze",
+          "description": "Eine Pflanze aus deiner Liste statt einer neuen Kultur."
+        },
+        "cells": {
+          "name": "Zellen",
+          "description": "Nummern von oben links, Reihe für Reihe. Die erste Zelle ist 0."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leer lassen für heute."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Keimung eintragen",
+      "description": "Hält fest, in welchen Zellen nichts aufgegangen ist.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Eine Pflanze in einer Anzuchtschale."
+        },
+        "empty": {
+          "name": "Leere Zellen",
+          "description": "Die Zellen, in denen nichts aufgegangen ist."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Von der Schale in den Garten",
+      "description": "Setzt Pflanzen aus einer Schale in ein Beet.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Eine Pflanze in einer Anzuchtschale."
+        },
+        "bed": {
+          "name": "Beet",
+          "description": "Name oder ID des Beets."
+        },
+        "cells": {
+          "name": "Zellen",
+          "description": "Welche Zellen umziehen. Leer lassen für alle."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der Tag des Auspflanzens. Leer lassen für heute."
         }
       }
     }

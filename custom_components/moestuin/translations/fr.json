@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Indiquez le nom de la plante."
+    },
+    "sow_tray_not_found": {
+      "message": "Cette plaque de semis n'existe plus."
+    },
+    "too_many_trays": {
+      "message": "Vous avez déjà 50 plaques de semis. Supprimez-en une d'abord."
+    },
+    "tray_in_use": {
+      "message": "La taille ne peut pas changer tant que la plaque est occupée."
+    },
+    "cells_taken": {
+      "message": "Une de ces alvéoles est occupée ou n'existe pas."
+    },
+    "nothing_to_move": {
+      "message": "Il n'y a aucune plantule à déplacer."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Date",
           "description": "Le nouveau jour. Laissez vide pour revenir au moment prévu."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Enregistrer une plaque de semis",
+      "description": "Crée ou modifie une plaque de semis.",
+      "fields": {
+        "tray": {
+          "name": "Identifiant de la plaque",
+          "description": "Laissez vide pour une nouvelle plaque."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Le nom de la plaque."
+        },
+        "columns": {
+          "name": "Alvéoles en largeur",
+          "description": "De 1 à 20."
+        },
+        "rows": {
+          "name": "Rangées",
+          "description": "De 1 à 20."
+        },
+        "temperature": {
+          "name": "Température",
+          "description": "La température près de la plaque, en °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Supprimer une plaque de semis",
+      "description": "Supprime la plaque. Les plantes restent dans votre liste.",
+      "fields": {
+        "tray": {
+          "name": "Identifiant de la plaque",
+          "description": "L'identifiant de la plaque de semis."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Semer dans une plaque",
+      "description": "Sème une culture, ou une plante déjà présente, dans des alvéoles.",
+      "fields": {
+        "tray": {
+          "name": "Identifiant de la plaque",
+          "description": "L'identifiant de la plaque de semis."
+        },
+        "crop": {
+          "name": "Culture",
+          "description": "Nom de la culture ou de la variété."
+        },
+        "plant": {
+          "name": "Plante",
+          "description": "Une plante déjà dans votre liste, au lieu d'une nouvelle culture."
+        },
+        "cells": {
+          "name": "Alvéoles",
+          "description": "Numéros depuis le coin supérieur gauche, rangée par rangée. La première est 0."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Vide : aujourd'hui."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Noter la levée",
+      "description": "Note les alvéoles où rien n'a levé.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Une plante dans une plaque de semis."
+        },
+        "empty": {
+          "name": "Alvéoles vides",
+          "description": "Les alvéoles où rien n'a levé."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "De la plaque au potager",
+      "description": "Installe les plantes d'une plaque dans une planche.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Une plante dans une plaque de semis."
+        },
+        "bed": {
+          "name": "Planche",
+          "description": "Nom ou identifiant de la planche."
+        },
+        "cells": {
+          "name": "Alvéoles",
+          "description": "Les alvéoles à déplacer. Vide : toutes."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Le jour de la plantation. Vide : aujourd'hui."
         }
       }
     }

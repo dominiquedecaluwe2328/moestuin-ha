@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Vul de naam van de plant in."
+    },
+    "sow_tray_not_found": {
+      "message": "Deze voorzaaibak is er niet meer."
+    },
+    "too_many_trays": {
+      "message": "Je hebt al 50 voorzaaibakken. Haal er eerst een weg."
+    },
+    "tray_in_use": {
+      "message": "De maat kan niet veranderen zolang er iets in de bak staat."
+    },
+    "cells_taken": {
+      "message": "Een van deze vakjes is al bezet of bestaat niet."
+    },
+    "nothing_to_move": {
+      "message": "Er is geen plantje om te verplaatsen."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Datum",
           "description": "De nieuwe dag. Leeg laten zet de klus weer op zijn eigen moment."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Voorzaaibak opslaan",
+      "description": "Maakt een voorzaaibak of past hem aan.",
+      "fields": {
+        "tray": {
+          "name": "Bak-id",
+          "description": "Leeg laten maakt een nieuwe bak."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Hoe de bak heet."
+        },
+        "columns": {
+          "name": "Vakjes naast elkaar",
+          "description": "Van 1 tot 20."
+        },
+        "rows": {
+          "name": "Rijen",
+          "description": "Van 1 tot 20."
+        },
+        "temperature": {
+          "name": "Temperatuur",
+          "description": "Hoe warm het bij de bak is, in °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Voorzaaibak verwijderen",
+      "description": "Haalt de bak weg. De planten blijven in je lijst.",
+      "fields": {
+        "tray": {
+          "name": "Bak-id",
+          "description": "Het id van de voorzaaibak."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Zaaien in een voorzaaibak",
+      "description": "Zaait een gewas, of een plant die je al hebt, in vakjes van een bak.",
+      "fields": {
+        "tray": {
+          "name": "Bak-id",
+          "description": "Het id van de voorzaaibak."
+        },
+        "crop": {
+          "name": "Gewas",
+          "description": "Naam van het gewas of ras."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "Een plant die al in je lijst staat, in plaats van een nieuw gewas."
+        },
+        "cells": {
+          "name": "Vakjes",
+          "description": "Nummers vanaf linksboven, per rij. Het eerste vakje is 0."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Leeg laten is vandaag."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Kiemkracht vastleggen",
+      "description": "Legt vast in welke vakjes niets is opgekomen.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Een plant die in een voorzaaibak staat."
+        },
+        "empty": {
+          "name": "Lege vakjes",
+          "description": "De vakjes waarin niets is opgekomen."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Van voorzaaibak naar moestuin",
+      "description": "Zet planten uit een voorzaaibak in een bed.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Een plant die in een voorzaaibak staat."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Naam of id van het bed."
+        },
+        "cells": {
+          "name": "Vakjes",
+          "description": "Welke vakjes verhuizen. Leeg laten is allemaal."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De dag van uitplanten. Leeg laten is vandaag."
         }
       }
     }

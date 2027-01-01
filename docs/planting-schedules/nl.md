@@ -26,7 +26,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | april - juni | juni - juli | oktober - februari |
 | Bonenkruid | maart - april | mei | mei | juni - september |
 | Broccoli | maart - mei |  | mei - juli | juli - oktober |
-| Chilipeper | februari - maart |  | mei - juni | augustus - oktober |
+| Chilipeper | januari - maart |  | mei - juni | augustus - oktober |
 | Chinese kool | juni - juli | juli | juli - augustus | september - november |
 | Citroengras | februari - maart |  | juni | augustus - oktober |
 | Citroenmelisse | maart - april | mei | mei | mei - september |
@@ -145,7 +145,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | maart - juni | juni - juli | oktober - februari |
 | Bonenkruid | maart - april | mei | mei | juni - september |
 | Broccoli | februari - mei |  | april - juli | juni - november |
-| Chilipeper | februari - maart |  | mei - juni | augustus - oktober |
+| Chilipeper | januari - maart |  | mei - juni | augustus - oktober |
 | Chinese kool | juni - juli | juli | juli - augustus | september - november |
 | Citroengras | februari - maart |  | mei - juni | augustus - oktober |
 | Citroenmelisse | februari - april | mei | april - mei | april - oktober |
@@ -265,7 +265,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | april - juni | juni - juli | oktober - februari |
 | Bonenkruid | maart - april | mei | mei | juni - september |
 | Broccoli | maart - mei |  | mei - juli | juli - oktober |
-| Chilipeper | februari - maart |  | mei - juni | augustus - oktober |
+| Chilipeper | januari - maart |  | mei - juni | augustus - oktober |
 | Chinese kool | juni - juli | juli | juli - augustus | september - november |
 | Citroengras | februari - maart |  | juni | augustus - oktober |
 | Citroenmelisse | maart - april | mei | mei | mei - september |
@@ -378,21 +378,21 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Augurk | april - mei | mei - juni | mei - juni | juli - oktober |
 | Basilicum | maart - mei |  | mei - juni | juni - oktober |
 | Bieslook | februari - maart | maart - mei | maart - mei | april - november |
-| Bindsla | februari - maart | maart - juli | maart - mei | mei - oktober |
+| Bindsla | februari - maart | maart - juni | maart - mei | mei - oktober |
 | Bleekselder | maart - april |  | april - juni | augustus - november |
 | Bloemkool | maart - april |  | april - juni | juni - november |
 | Boerenkool |  | maart - juni | juni - juli | oktober - februari |
 | Bonenkruid | maart - april | mei | mei | juni - oktober |
 | Broccoli | maart - mei |  | april - juli | juni - november |
-| Chilipeper | februari - maart |  | mei - juni | augustus - oktober |
+| Chilipeper | januari - maart |  | mei - juni | augustus - oktober |
 | Chinese kool | juni - juli | juli | juli - augustus | september - november |
 | Citroengras | februari - maart |  | mei - juni | augustus - oktober |
 | Citroenmelisse | maart - april | mei | april - mei | april - oktober |
 | Citroenverbena |  |  | april - mei | mei - oktober |
 | Courgette | april - mei | mei - juni | mei - juni | juli - oktober |
 | Daslook |  |  | september - oktober | maart - mei |
-| Dille |  | maart - juli |  | mei - oktober |
-| Doperwt |  | maart - juni |  | mei - augustus |
+| Dille |  | maart - mei |  | mei - juli |
+| Doperwt |  | maart - mei |  | mei - juli |
 | Dragon |  |  | maart - mei | mei - oktober |
 | Frisée | mei - juni | juni - september | juni - augustus | augustus - november |
 | Gele mosterd (groenbemester) |  | maart - oktober |  | april - november |
@@ -400,9 +400,9 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Hysop | maart - april |  | april - mei | mei - oktober |
 | IJsbergsla | februari - april | maart - juni | maart - juni | mei - oktober |
 | Kamille |  | maart - mei, september - oktober |  | mei - augustus |
-| Kapucijner |  | maart - mei |  | mei - augustus |
+| Kapucijner |  | maart - mei |  | mei - juli |
 | Kerrieplant |  |  | maart - mei | april - oktober |
-| Kervel |  | maart - oktober |  | april - november |
+| Kervel |  | maart - mei, augustus - oktober |  | april - juli, september - november |
 | Knoflook |  |  | maart, oktober - november | mei - juli |
 | Knoflookbieslook | maart | maart - mei | april - mei | april - november |
 | Knolselderij | februari - maart |  | april - juni | september - november |
@@ -410,7 +410,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Komkommer | april - mei |  | mei - juni | juli - oktober |
 | Komkommerkruid |  | maart - juni |  | mei - oktober |
 | Koolrabi | maart | maart - juli | maart - juli | mei - november |
-| Koriander |  | maart - september |  | april - november |
+| Koriander |  | maart - mei, augustus - september |  | april - juli, september - november |
 | Laurier |  |  | april - mei | januari - december |
 | Lavas | maart - april |  | maart - mei | april - november |
 | Lavendel | februari - maart |  | maart - mei | mei - augustus |
@@ -429,7 +429,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Paprika | februari - maart |  | mei - juni | augustus - oktober |
 | Pastinaak |  | maart - mei |  | oktober - december |
 | Peterselie | februari - maart | maart - juli | maart - mei | april - november |
-| Peul |  | maart - juni |  | mei - augustus |
+| Peul |  | maart - mei |  | mei - juli |
 | Phacelia (groenbemester) |  | maart - oktober |  | april - november |
 | Pimpernel |  | maart - mei, augustus - september |  | april - november |
 | Pompoen | april - mei | mei - juni | mei - juni | september - oktober |
@@ -438,20 +438,20 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Raapstelen |  | maart - mei, augustus - oktober |  | april - juni, september - november |
 | Rabarber |  |  | maart - april, oktober - november | april - juni |
 | Radicchio |  | juni - juli |  | september - december |
-| Radijs |  | maart - oktober |  | april - november |
+| Radijs |  | maart - mei, augustus - oktober |  | april - juli, september - november |
 | Rammenas |  | maart - april, juli - september |  | april - juni, september - november |
 | Rode biet |  | maart - juli |  | juni - november |
 | Rode kool | maart - april | maart - mei | april - juni | augustus - december |
 | Rode ui |  |  | maart - april | juni - augustus |
 | Romanesco | april - mei |  | april - juni | augustus - november |
 | Rozemarijn |  |  | maart - juni | januari - december |
-| Rucola |  | maart - oktober |  | april - november |
+| Rucola |  | maart - mei, augustus - oktober |  | april - juli, september - november |
 | Salie | maart - april |  | april - juni | april - november |
 | Savooiekool | maart - mei |  | april - juli | september - december |
 | Schorseneer |  | maart - mei |  | oktober - maart |
 | Shiso | maart - april |  | mei - juni | juni - oktober |
 | Sjalot |  |  | maart - april | juni - augustus |
-| Sla | februari - maart | maart - september | maart - augustus | april - november |
+| Sla | februari - maart | maart - juni, augustus - september | maart - juni, augustus | april - november |
 | Sluitkool | maart - april |  | april - juni | augustus - november |
 | Snijbiet |  | maart - juli |  | mei - november |
 | Snijboon / stokboon | april | mei - juni | mei - juni | juli - oktober |
@@ -465,11 +465,11 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Tijm | maart - april |  | maart - juni | april - november |
 | Tomaat | maart - april |  | mei - juni | juli - oktober |
 | Tuinboon |  | maart - april |  | mei - juli |
-| Tuinkers |  | maart - oktober |  | april - november |
+| Tuinkers |  | maart - mei, augustus - oktober |  | april - juli, september - november |
 | Ui (plantuitjes) |  |  | maart - april | juni - augustus |
 | Ui (zaaiui) | februari - maart | maart - april | maart - april | augustus - oktober |
 | Veldsla |  | augustus - oktober |  | maart, oktober - december |
-| Waterkers |  | maart - september |  | april - november |
+| Waterkers |  | maart - mei, augustus - september |  | april - juli, september - november |
 | Watermeloen | april - mei |  | mei - juni | augustus - oktober |
 | Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
 | Winterpostelein |  | augustus - oktober |  | maart, oktober - december |
@@ -503,7 +503,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | april - juni | juni - juli | oktober - februari |
 | Bonenkruid | maart - april | juni | juni | juli - september |
 | Broccoli | maart - mei |  | mei - juli | augustus - oktober |
-| Chilipeper | februari - maart |  | juni | september - oktober |
+| Chilipeper | januari - maart |  | juni | september - oktober |
 | Chinese kool | juni - juli | juli | juli - augustus | september - november |
 | Citroengras | februari - maart |  | juni | september - oktober |
 | Citroenmelisse | maart - april | mei | mei | juni - september |
@@ -622,7 +622,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | mei - juni | juni - juli | oktober |
 | Bonenkruid | maart - april | juni | juni | juli - september |
 | Broccoli | maart - mei |  | mei - juli | augustus - oktober |
-| Chilipeper | februari - maart |  | juni | september |
+| Chilipeper | januari - maart |  | juni | september |
 | Chinese kool | juni - juli | juli | juli - augustus | september - oktober |
 | Citroengras | februari - maart |  | juni | september |
 | Citroenmelisse | maart - april | mei | mei | juni - september |
@@ -736,31 +736,31 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Augurk | maart - mei | april - juni | april - juni | juni - oktober |
 | Basilicum | februari - mei |  | april - juni | mei - oktober |
 | Bieslook | februari - maart | februari - mei | maart - mei | april - november |
-| Bindsla | februari - maart | maart - juli | maart - mei | mei - oktober |
+| Bindsla | februari - maart | maart - mei | maart - mei | mei - juli, oktober |
 | Bleekselder | februari - april |  | april - juni | augustus - november |
 | Bloemkool | februari - april, juni - juli |  | april - juni, augustus - september | juni - december |
 | Boerenkool |  | maart - juni | juni - juli | oktober - februari |
 | Bonenkruid | februari - april | april - mei | april - mei | mei - oktober |
 | Broccoli | februari - juli |  | april - september | juni - december |
-| Chilipeper | februari - maart |  | april - juni | juli - oktober |
-| Chinese kool | juni - juli | juli | juli - augustus | september - november |
+| Chilipeper | januari - maart |  | april - juni | juli - oktober |
+| Chinese kool | juni - juli | augustus | augustus | september - november |
 | Citroengras | februari - maart |  | mei - juni | juli - oktober |
 | Citroenmelisse | februari - april | mei | april - mei | april - oktober |
 | Citroenverbena |  |  | april - mei | mei - oktober |
 | Courgette | maart - mei | april - juni | april - juni | juni - oktober |
 | Daslook |  |  | september - oktober | maart - mei |
-| Dille |  | maart - juli |  | mei - oktober |
-| Doperwt |  | februari - juni |  | mei - augustus |
+| Dille |  | maart - mei, september |  | mei - juli, oktober |
+| Doperwt |  | februari - mei |  | mei - juli |
 | Dragon |  |  | maart - mei | mei - oktober |
 | Frisée | mei - juni | juni - september | juni - augustus | augustus - november |
 | Gele mosterd (groenbemester) |  | februari - oktober |  | april - november |
 | Goudsbloem |  | februari - mei |  | mei - november |
 | Hysop | februari - april |  | april - mei | mei - oktober |
-| IJsbergsla | februari - april | maart - juni | maart - juni | mei - oktober |
+| IJsbergsla | februari - april | maart - mei | maart - mei | mei - juli, oktober |
 | Kamille |  | februari - mei, september - oktober |  | mei - augustus |
-| Kapucijner |  | februari - mei |  | mei - augustus |
+| Kapucijner |  | februari - mei |  | mei - juli |
 | Kerrieplant |  |  | maart - mei | april - oktober |
-| Kervel |  | februari - oktober |  | april - november |
+| Kervel |  | februari - mei, september - oktober |  | april - juli, oktober - november |
 | Knoflook |  |  | februari - maart, oktober - november | mei - juli |
 | Knoflookbieslook | februari - maart | maart - mei | april - mei | april - november |
 | Knolselderij | februari - maart |  | april - juni | september - november |
@@ -768,7 +768,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Komkommer | maart - mei |  | april - juni | juni - oktober |
 | Komkommerkruid |  | maart - juni |  | mei - oktober |
 | Koolrabi | februari - maart | maart - juli | maart - juli | mei - november |
-| Koriander |  | maart - september |  | april - november |
+| Koriander |  | maart - mei, september |  | april - juli, oktober - november |
 | Laurier |  |  | april - mei | januari - december |
 | Lavas | februari - april |  | maart - mei | april - november |
 | Lavendel | februari - maart |  | maart - mei | mei - augustus |
@@ -776,46 +776,46 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Marjolein | februari - april |  | april - juni | mei - oktober |
 | Meloen | maart - april |  | april - juni | juli - oktober |
 | Mierikswortel |  |  | februari - april | oktober - december |
-| Mizuna |  | februari - mei, augustus - oktober |  | april - juni, september - november |
+| Mizuna |  | februari - mei, september - oktober |  | april - juni, oktober - november |
 | Munt |  |  | maart - juni | april - november |
 | Nieuw-Zeelandse spinazie | maart - april | april - mei | april - juni | juni - oktober |
 | Oca | februari - april |  | april - mei | november - december |
 | Oost-Indische kers | maart - april | april - juni | april - mei | mei - oktober |
 | Oregano | februari - april |  | april - mei | mei - november |
-| Paksoi |  | maart - mei, juli - september |  | april - juni, augustus - november |
+| Paksoi |  | maart - mei, augustus - september |  | april - juni, september - november |
 | Palmkool | maart - april | mei | juni - juli | oktober - februari |
 | Paprika | februari - maart |  | april - juni | juli - oktober |
 | Pastinaak |  | februari - mei |  | oktober - februari |
 | Peterselie | februari - maart | februari - juli | maart - mei | april - november |
-| Peul |  | februari - juni |  | mei - augustus |
+| Peul |  | februari - mei |  | mei - juli |
 | Phacelia (groenbemester) |  | februari - oktober |  | april - november |
 | Pimpernel |  | februari - mei, augustus - september |  | april - november |
 | Pompoen | maart - mei | april - juni | april - juni | september - oktober |
 | Prei | februari - april | maart - april | juni - juli | september - maart |
-| Raap |  | februari - april, juli - september |  | april - juni, september - november |
-| Raapstelen |  | februari - mei, augustus - oktober |  | april - juni, september - november |
+| Raap |  | februari - april, augustus - september |  | april - juni, september - november |
+| Raapstelen |  | februari - mei, september - oktober |  | april - juni, oktober - november |
 | Rabarber |  |  | februari - april, oktober - november | april - juni |
 | Radicchio |  | juni - juli |  | september - december |
-| Radijs |  | februari - oktober |  | april - november |
-| Rammenas |  | februari - april, juli - september |  | april - juni, september - november |
+| Radijs |  | februari - mei, september - oktober |  | april - juli, oktober - november |
+| Rammenas |  | februari - april, augustus - september |  | april - juni, september - november |
 | Rode biet |  | maart - juli |  | juni - november |
 | Rode kool | februari - april, juni - juli | maart - mei, juli | april - juni, augustus - september | augustus - december |
 | Rode ui |  |  | februari - april | juni - augustus |
 | Romanesco | maart - juli |  | april - juni, augustus - september | augustus - december |
 | Rozemarijn |  |  | maart - juni | januari - december |
-| Rucola |  | februari - oktober |  | april - november |
+| Rucola |  | februari - mei, september - oktober |  | april - juli, oktober - november |
 | Salie | februari - april |  | april - juni | april - november |
 | Savooiekool | februari - juli |  | april - september | september - februari |
 | Schorseneer |  | februari - mei |  | oktober - maart |
 | Shiso | februari - april |  | april - juni | mei - oktober |
 | Sjalot |  |  | februari - april | juni - augustus |
-| Sla | februari - maart | februari - september | maart - augustus | april - november |
+| Sla | februari - maart | februari - mei, september | maart - mei | april - juli, oktober - november |
 | Sluitkool | februari - april, juni - juli |  | april - juni, augustus - september | augustus - december |
 | Snijbiet |  | maart - juli |  | mei - november |
 | Snijboon / stokboon | maart - april | april - juni | april - juni | juni - oktober |
 | Snijselder | februari - april | maart - juli | april - juni | mei - november |
 | Sperzieboon | maart - april | april - juli | april - juni | juni - oktober |
-| Spinazie |  | februari - april, augustus - oktober |  | april - juni, september - november |
+| Spinazie |  | februari - april, september - oktober |  | april - juni, oktober - november |
 | Spitskool | februari - maart | maart - april | maart - mei | mei - oktober |
 | Spruitkool | februari - april | maart - april | april - juni | oktober - februari |
 | Stevia |  |  | april - juni | juni - oktober |
@@ -823,14 +823,14 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Tijm | februari - april |  | maart - juni | april - november |
 | Tomaat | februari - april |  | april - juni | juni - oktober |
 | Tuinboon |  | februari - april, oktober - november |  | mei - juli |
-| Tuinkers |  | februari - oktober |  | april - november |
+| Tuinkers |  | februari - mei, september - oktober |  | april - juli, oktober - november |
 | Ui (plantuitjes) |  |  | februari - april | juni - augustus |
 | Ui (zaaiui) | februari - maart | februari - april | maart - april | augustus - oktober |
-| Veldsla |  | augustus - oktober |  | oktober - maart |
-| Waterkers |  | maart - september |  | april - november |
+| Veldsla |  | september - oktober |  | oktober - maart |
+| Waterkers |  | maart - mei, september |  | april - juli, oktober - november |
 | Watermeloen | maart - mei |  | mei - juni | juli - oktober |
 | Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
-| Winterpostelein |  | augustus - oktober |  | oktober - maart |
+| Winterpostelein |  | september - oktober |  | oktober - maart |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | februari - juli |  | mei - november |
 | Wortelpeterselie |  | februari - mei |  | september - december |
@@ -849,21 +849,21 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Aardbei |  |  | maart, september - oktober | april - juni |
 | Aardpeer |  |  | februari - april | oktober - maart |
 | Ananaskers | februari - april |  | april - juni | juli - oktober |
-| Andijvie | juli - augustus | juli - september | augustus - oktober | september - januari |
+| Andijvie | juli - augustus | september | september - oktober | november - januari |
 | Artisjok | februari - maart |  | april - mei | juni - oktober |
 | Asperge |  |  | maart - april | april - juni |
 | Aubergine | februari - maart |  | april - juni | juli - oktober |
-| Augurk | maart - mei | april - juni | april - juni | juni - oktober |
+| Augurk | maart - april | mei - juni | april - mei | juni - september |
 | Basilicum | februari - mei |  | april - juni | mei - oktober |
 | Bieslook | februari - maart | februari - mei | maart - mei | april - november |
 | Bindsla | januari - februari, augustus - september | februari - april, september - oktober | maart - mei, september - november | april - juni, oktober - december |
-| Bleekselder | februari - april |  | april - juni | augustus - november |
-| Bloemkool | februari - april, juni - juli |  | april - juni, augustus - september | juni - december |
-| Boerenkool |  | maart, juli - augustus | maart, augustus - september | oktober - februari, mei - juni |
+| Bleekselder | februari - april |  | april - mei | augustus - november |
+| Bloemkool | februari, juli - augustus |  | maart - april, september - oktober | november - maart, mei - juni |
+| Boerenkool |  | maart, september | maart - april, september - oktober | november - februari, mei - juni |
 | Bonenkruid | februari - april | april - mei | april - mei | mei - oktober |
-| Broccoli | februari - juli |  | april - september | juni - december |
-| Chilipeper | februari - maart |  | april - juni | juli - oktober |
-| Chinese kool | juni - juli | juli | juli - augustus | september - november |
+| Broccoli | februari, juli - augustus |  | maart - april, september - oktober | november - maart, mei - juni |
+| Chilipeper | januari - maart |  | april - juni | juli - oktober |
+| Chinese kool | augustus | september | september - oktober | november - december |
 | Citroengras | februari - maart |  | mei - juni | juli - oktober |
 | Citroenmelisse | februari - april | mei | april - mei | april - oktober |
 | Citroenverbena |  |  | april - mei | mei - oktober |
@@ -872,7 +872,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Dille |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Doperwt |  | januari - maart, oktober - november |  | april - juni |
 | Dragon |  |  | maart - mei | mei - oktober |
-| Frisée | juli - augustus | juli - september | augustus - oktober | september - januari |
+| Frisée | juli - augustus | september | september - oktober | november - januari |
 | Gele mosterd (groenbemester) |  | februari - oktober |  | april - november |
 | Goudsbloem |  | februari - mei |  | mei - november |
 | Hysop | februari - april |  | april - mei | mei - oktober |
@@ -883,16 +883,16 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Kervel |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Knoflook |  |  | februari - maart, oktober - november | mei - juli |
 | Knoflookbieslook | februari - maart | maart - mei | april - mei | april - november |
-| Knolselderij | februari - maart |  | april - juni | september - november |
-| Knolvenkel | maart - april | juni - juli | april - juli | augustus - november |
-| Komkommer | maart - mei |  | april - juni | juni - oktober |
-| Komkommerkruid |  | maart - juni |  | mei - oktober |
-| Koolrabi | februari, juni - augustus | maart, juli - augustus | maart, augustus - september | oktober - februari, mei - juni |
+| Knolselderij | februari - maart |  | april - mei | september - november |
+| Knolvenkel | augustus | september | september - oktober | november - februari |
+| Komkommer | maart - april |  | april - mei | juni - september |
+| Komkommerkruid |  | maart - mei |  | mei - oktober |
+| Koolrabi | februari, juli - augustus | maart, september | maart - april, september - oktober | november - februari, mei - juni |
 | Koriander |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Laurier |  |  | april - mei | januari - december |
 | Lavas | februari - april |  | maart - mei | april - november |
 | Lavendel | februari - maart |  | maart - mei | mei - augustus |
-| Lente-ui |  | februari - september |  | april - november |
+| Lente-ui |  | februari - mei, september |  | april - november |
 | Marjolein | februari - april |  | april - juni | mei - oktober |
 | Meloen | maart - april |  | april - juni | juli - oktober |
 | Mierikswortel |  |  | februari - april | oktober - december |
@@ -902,42 +902,42 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Oca | februari - april |  | april - mei | november - december |
 | Oost-Indische kers | maart - april | april - juni | april - mei | mei - oktober |
 | Oregano | februari - april |  | april - mei | mei - november |
-| Paksoi |  | maart - mei, juli - september |  | april - juni, augustus - november |
-| Palmkool | februari, juni - augustus | maart, juli - augustus | maart, augustus - september | oktober - februari, mei - juni |
+| Paksoi |  | september - oktober |  | oktober - december |
+| Palmkool | februari, juli - augustus | maart, september | maart - april, september - oktober | november - februari, mei - juni |
 | Paprika | februari - maart |  | april - juni | juli - oktober |
 | Pastinaak |  | februari - mei |  | oktober - februari |
-| Peterselie | februari - maart | februari - juli | maart - mei | april - november |
+| Peterselie | februari - maart | februari - mei | maart - mei | april - november |
 | Peul |  | januari - maart, oktober - november |  | april - juni |
 | Phacelia (groenbemester) |  | februari - oktober |  | april - november |
-| Pimpernel |  | februari - mei, augustus - september |  | april - november |
+| Pimpernel |  | februari - mei, september |  | april - november |
 | Pompoen | maart - mei | april - juni | april - juni | september - oktober |
 | Prei | februari - maart | maart - april | mei - juni | september - maart |
 | Raap |  | februari - maart, augustus - oktober |  | oktober - februari, april - mei |
 | Raapstelen |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Rabarber |  |  | februari - april, oktober - november | april - juni |
-| Radicchio |  | juli - september |  | september - januari |
+| Radicchio |  | september |  | november - januari |
 | Radijs |  | februari - mei, september - november |  | maart - juni, oktober - december |
 | Rammenas |  | februari - maart, augustus - oktober |  | oktober - februari, april - mei |
 | Rode biet |  | februari - mei, augustus - september |  | mei - augustus, oktober - december |
-| Rode kool | februari - april, juni - juli | maart - mei, juli | april - juni, augustus - september | augustus - december |
+| Rode kool | februari, juli - augustus | maart | maart - april, september - oktober | november - maart, mei - juni |
 | Rode ui |  |  | februari - april | juni - augustus |
-| Romanesco | maart - juli |  | april - juni, augustus - september | augustus - december |
+| Romanesco | februari, juli - augustus |  | maart - april, september - oktober | november - maart, mei - juni |
 | Rozemarijn |  |  | maart - juni | januari - december |
 | Rucola |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Salie | februari - april |  | april - juni | april - november |
-| Savooiekool | februari - juli |  | april - september | september - februari |
+| Savooiekool | februari, juli - augustus |  | maart - april, september - oktober | november - maart, mei - juni |
 | Schorseneer |  | februari - mei |  | oktober - maart |
 | Shiso | februari - april |  | april - juni | mei - oktober |
 | Sjalot |  |  | februari - april | juni - augustus |
 | Sla | januari - februari, augustus - september | februari - april, september - oktober | maart - mei, september - november | april - juni, oktober - december |
-| Sluitkool | februari - april, juni - juli |  | april - juni, augustus - september | augustus - december |
+| Sluitkool | februari, juli - augustus |  | maart - april, september - oktober | november - maart, mei - juni |
 | Snijbiet |  | februari - mei, augustus - september |  | mei - december |
 | Snijboon / stokboon | maart - april | april - juni | april - juni | juni - oktober |
-| Snijselder | februari - april | maart - juli | april - juni | mei - november |
+| Snijselder | februari - april | maart - mei | april - mei | mei - november |
 | Sperzieboon | maart - april | april - juli | april - juni | juni - oktober |
 | Spinazie |  | februari - maart, september - november |  | oktober - februari, april - mei |
-| Spitskool | februari - maart | maart - april | maart - mei | mei - oktober |
-| Spruitkool | februari - april | maart - april | april - juni | oktober - februari |
+| Spitskool | februari, juli - augustus | maart | maart - april, september - oktober | november - maart, mei - juni |
+| Spruitkool | juni - juli | mei | september | januari - maart |
 | Stevia |  |  | april - juni | juni - oktober |
 | Suikermais | maart - mei | april - juni | april - juni | juli - oktober |
 | Tijm | februari - april |  | maart - juni | april - november |
@@ -949,13 +949,13 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | februari - maart, september - november |  | oktober - februari, april - mei |
 | Waterkers |  | februari - april, september - november |  | maart - juni, oktober - december |
 | Watermeloen | maart - mei |  | mei - juni | juli - oktober |
-| Winterbloemkool | juni - juli | juni - juli | juli - augustus | maart - mei |
+| Winterbloemkool | juli - augustus | september | september - oktober | maart - mei |
 | Winterpostelein |  | februari - maart, september - november |  | oktober - februari, april - mei |
 | Witloof |  | mei - juni |  | november - maart |
 | Wortel |  | februari - mei, augustus - september |  | mei - augustus, oktober - december |
 | Wortelpeterselie |  | februari - mei |  | september - december |
 | Zomerpostelein |  | april - juli |  | mei - oktober |
-| Zuring |  | februari - mei, augustus - september |  | april - november |
+| Zuring |  | februari - mei, september |  | april - november |
 
 ## Bijna geen vorst
 
@@ -1004,7 +1004,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Knoflook |  |  | oktober - november | mei - juni |
 | Knoflookbieslook | februari - maart | maart - mei | april - mei | april - november |
 | Knolselderij | juli - september |  | oktober - november | januari - mei |
-| Knolvenkel | juli - september | augustus - september | oktober - november | januari - mei |
+| Knolvenkel | juli - september | september | oktober - november | januari - mei |
 | Komkommer | maart |  | april - mei | juni - augustus |
 | Komkommerkruid |  | februari, oktober - november |  | maart - juni |
 | Koolrabi | augustus - oktober | september - januari | oktober - februari | november - mei |
@@ -1029,7 +1029,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Peterselie | september | september - maart | oktober - november | november - juni |
 | Peul |  | oktober - februari |  | februari - mei |
 | Phacelia (groenbemester) |  | februari, oktober - november |  | maart - juni |
-| Pimpernel |  | februari - mei, augustus - september |  | april - november |
+| Pimpernel |  | februari - mei, september |  | april - november |
 | Pompoen | maart | april - juni | april - mei | juli - oktober |
 | Prei | augustus - september | september - oktober | oktober - november | februari - mei |
 | Raap |  | september - februari |  | november - april |
@@ -1053,7 +1053,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Sluitkool | augustus - oktober |  | oktober - januari | december - mei |
 | Snijbiet |  | september - april |  | november - juni |
 | Snijboon / stokboon | maart | maart - mei, augustus | april - mei | mei - juli, oktober - november |
-| Snijselder | juli - september | augustus - september | oktober - november | januari - mei |
+| Snijselder | juli - september | september | oktober - november | januari - mei |
 | Sperzieboon | maart | maart - mei, augustus | april - mei | mei - juli, oktober - november |
 | Spinazie |  | oktober - februari |  | november - april |
 | Spitskool | augustus - oktober | september - oktober | oktober - januari | december - mei |
@@ -1075,7 +1075,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Wortel |  | september - maart |  | december - juni |
 | Wortelpeterselie |  | januari - februari, oktober - november |  | februari - mei |
 | Zomerpostelein |  | maart - mei |  | mei - oktober |
-| Zuring |  | februari - mei, augustus - september |  | april - november |
+| Zuring |  | februari - mei, september |  | april - november |
 
 ## Zonder vorst, tropisch
 
@@ -1148,7 +1148,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Peterselie | september | september - januari | oktober - november | november - mei |
 | Peul |  | november - februari |  | januari - april |
 | Phacelia (groenbemester) |  | januari, oktober - november |  | januari - april |
-| Pimpernel |  | februari - mei, augustus - september |  | april - november |
+| Pimpernel |  | februari - mei, september |  | april - november |
 | Pompoen | januari, augustus | januari - februari, augustus - september | januari - februari, augustus - september | november - januari, april - juni |
 | Prei | augustus - september | september - oktober | oktober - november | januari - april |
 | Raap |  | september - januari |  | november - maart |
@@ -1194,7 +1194,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Wortel |  | september - maart |  | december - mei |
 | Wortelpeterselie |  | oktober - januari |  | februari - april |
 | Zomerpostelein |  | maart - mei |  | mei - oktober |
-| Zuring |  | februari - mei, augustus - september |  | april - november |
+| Zuring |  | februari - mei, september |  | april - november |
 
 ## Zuidelijk halfrond, koel hoogland
 
@@ -1220,7 +1220,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | oktober - december | december - januari | april - augustus |
 | Bonenkruid | september - oktober | december | december | januari - maart |
 | Broccoli | september - november |  | november - januari | februari - april |
-| Chilipeper | augustus - september |  | december | maart - april |
+| Chilipeper | juli - september |  | december | maart - april |
 | Chinese kool | december - januari | januari | januari - februari | maart - mei |
 | Citroengras | augustus - september |  | december | maart - april |
 | Citroenmelisse | september - oktober | november | november | december - maart |
@@ -1339,7 +1339,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Boerenkool |  | oktober - december | december - januari | april - augustus |
 | Bonenkruid | september - oktober | november | november | december - maart |
 | Broccoli | september - november |  | november - januari | januari - april |
-| Chilipeper | augustus - september |  | november - december | februari - april |
+| Chilipeper | juli - september |  | november - december | februari - april |
 | Chinese kool | december - januari | januari | januari - februari | maart - mei |
 | Citroengras | augustus - september |  | december | februari - april |
 | Citroenmelisse | september - oktober | november | november | november - maart |
@@ -1452,31 +1452,31 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Augurk | september - november | oktober - december | oktober - december | december - april |
 | Basilicum | augustus - november |  | oktober - december | november - april |
 | Bieslook | augustus - september | augustus - november | september - november | oktober - mei |
-| Bindsla | augustus - september | september - januari | september - november | november - april |
+| Bindsla | augustus - september | september - november | september - november | november - januari, april |
 | Bleekselder | augustus - oktober |  | oktober - december | februari - mei |
 | Bloemkool | december - januari, augustus - oktober |  | februari - maart, oktober - december | december - juni |
 | Boerenkool |  | september - december | december - januari | april - augustus |
 | Bonenkruid | augustus - oktober | oktober - november | oktober - november | november - april |
 | Broccoli | augustus - januari |  | oktober - maart | december - juni |
-| Chilipeper | augustus - september |  | oktober - december | januari - april |
-| Chinese kool | december - januari | januari | januari - februari | maart - mei |
+| Chilipeper | juli - september |  | oktober - december | januari - april |
+| Chinese kool | december - januari | februari | februari | maart - mei |
 | Citroengras | augustus - september |  | november - december | januari - april |
 | Citroenmelisse | augustus - oktober | november | oktober - november | oktober - april |
 | Citroenverbena |  |  | oktober - november | november - april |
 | Courgette | september - november | oktober - december | oktober - december | december - april |
 | Daslook |  |  | maart - april | september - november |
-| Dille |  | september - januari |  | november - april |
-| Doperwt |  | augustus - december |  | november - februari |
+| Dille |  | maart, september - november |  | november - januari, april |
+| Doperwt |  | augustus - november |  | november - januari |
 | Dragon |  |  | september - november | november - april |
 | Frisée | november - december | december - maart | december - februari | februari - mei |
 | Gele mosterd (groenbemester) |  | augustus - april |  | oktober - mei |
 | Goudsbloem |  | augustus - november |  | november - mei |
 | Hysop | augustus - oktober |  | oktober - november | november - april |
-| IJsbergsla | augustus - oktober | september - december | september - december | november - april |
+| IJsbergsla | augustus - oktober | september - november | september - november | november - januari, april |
 | Kamille |  | maart - april, augustus - november |  | november - februari |
-| Kapucijner |  | augustus - november |  | november - februari |
+| Kapucijner |  | augustus - november |  | november - januari |
 | Kerrieplant |  |  | september - november | oktober - april |
-| Kervel |  | augustus - april |  | oktober - mei |
+| Kervel |  | maart - april, augustus - november |  | oktober - januari, april - mei |
 | Knoflook |  |  | april - mei, augustus - september | november - januari |
 | Knoflookbieslook | augustus - september | september - november | oktober - november | oktober - mei |
 | Knolselderij | augustus - september |  | oktober - december | maart - mei |
@@ -1484,7 +1484,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Komkommer | september - november |  | oktober - december | december - april |
 | Komkommerkruid |  | september - december |  | november - april |
 | Koolrabi | augustus - september | september - januari | september - januari | november - mei |
-| Koriander |  | september - maart |  | oktober - mei |
+| Koriander |  | maart, september - november |  | oktober - januari, april - mei |
 | Laurier |  |  | oktober - november | januari - december |
 | Lavas | augustus - oktober |  | september - november | oktober - mei |
 | Lavendel | augustus - september |  | september - november | november - februari |
@@ -1492,46 +1492,46 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Marjolein | augustus - oktober |  | oktober - december | november - april |
 | Meloen | september - oktober |  | oktober - december | januari - april |
 | Mierikswortel |  |  | augustus - oktober | april - juni |
-| Mizuna |  | februari - april, augustus - november |  | maart - mei, oktober - december |
+| Mizuna |  | maart - april, augustus - november |  | april - mei, oktober - december |
 | Munt |  |  | september - december | oktober - mei |
 | Nieuw-Zeelandse spinazie | september - oktober | oktober - november | oktober - december | december - april |
 | Oca | augustus - oktober |  | oktober - november | mei - juni |
 | Oost-Indische kers | september - oktober | oktober - december | oktober - november | november - april |
 | Oregano | augustus - oktober |  | oktober - november | november - mei |
-| Paksoi |  | januari - maart, september - november |  | februari - mei, oktober - december |
+| Paksoi |  | februari - maart, september - november |  | maart - mei, oktober - december |
 | Palmkool | september - oktober | november | december - januari | april - augustus |
 | Paprika | augustus - september |  | oktober - december | januari - april |
 | Pastinaak |  | augustus - november |  | april - augustus |
 | Peterselie | augustus - september | augustus - januari | september - november | oktober - mei |
-| Peul |  | augustus - december |  | november - februari |
+| Peul |  | augustus - november |  | november - januari |
 | Phacelia (groenbemester) |  | augustus - april |  | oktober - mei |
 | Pimpernel |  | februari - maart, augustus - november |  | oktober - mei |
 | Pompoen | september - november | oktober - december | oktober - december | maart - april |
 | Prei | augustus - oktober | september - oktober | december - januari | maart - september |
-| Raap |  | januari - maart, augustus - oktober |  | maart - mei, oktober - december |
-| Raapstelen |  | februari - april, augustus - november |  | maart - mei, oktober - december |
+| Raap |  | februari - maart, augustus - oktober |  | maart - mei, oktober - december |
+| Raapstelen |  | maart - april, augustus - november |  | april - mei, oktober - december |
 | Rabarber |  |  | april - mei, augustus - oktober | oktober - december |
 | Radicchio |  | december - januari |  | maart - juni |
-| Radijs |  | augustus - april |  | oktober - mei |
-| Rammenas |  | januari - maart, augustus - oktober |  | maart - mei, oktober - december |
+| Radijs |  | maart - april, augustus - november |  | oktober - januari, april - mei |
+| Rammenas |  | februari - maart, augustus - oktober |  | maart - mei, oktober - december |
 | Rode biet |  | september - januari |  | december - mei |
 | Rode kool | december - januari, augustus - oktober | januari, september - november | februari - maart, oktober - december | februari - juni |
 | Rode ui |  |  | augustus - oktober | december - februari |
 | Romanesco | september - januari |  | februari - maart, oktober - december | februari - juni |
 | Rozemarijn |  |  | september - december | januari - december |
-| Rucola |  | augustus - april |  | oktober - mei |
+| Rucola |  | maart - april, augustus - november |  | oktober - januari, april - mei |
 | Salie | augustus - oktober |  | oktober - december | oktober - mei |
 | Savooiekool | augustus - januari |  | oktober - maart | maart - augustus |
 | Schorseneer |  | augustus - november |  | april - september |
 | Shiso | augustus - oktober |  | oktober - december | november - april |
 | Sjalot |  |  | augustus - oktober | december - februari |
-| Sla | augustus - september | augustus - maart | september - februari | oktober - mei |
+| Sla | augustus - september | maart, augustus - november | september - november | oktober - januari, april - mei |
 | Sluitkool | december - januari, augustus - oktober |  | februari - maart, oktober - december | februari - juni |
 | Snijbiet |  | september - januari |  | november - mei |
 | Snijboon / stokboon | september - oktober | oktober - december | oktober - december | december - april |
 | Snijselder | augustus - oktober | september - januari | oktober - december | november - mei |
 | Sperzieboon | september - oktober | oktober - januari | oktober - december | december - april |
-| Spinazie |  | februari - april, augustus - oktober |  | maart - mei, oktober - december |
+| Spinazie |  | maart - april, augustus - oktober |  | april - mei, oktober - december |
 | Spitskool | augustus - september | september - oktober | september - november | november - april |
 | Spruitkool | augustus - oktober | september - oktober | oktober - december | april - augustus |
 | Stevia |  |  | oktober - december | december - april |
@@ -1539,14 +1539,14 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Tijm | augustus - oktober |  | september - december | oktober - mei |
 | Tomaat | augustus - oktober |  | oktober - december | december - april |
 | Tuinboon |  | april - mei, augustus - oktober |  | november - januari |
-| Tuinkers |  | augustus - april |  | oktober - mei |
+| Tuinkers |  | maart - april, augustus - november |  | oktober - januari, april - mei |
 | Ui (plantuitjes) |  |  | augustus - oktober | december - februari |
 | Ui (zaaiui) | augustus - september | april - mei, augustus - oktober | september - oktober | februari - april, november - december |
-| Veldsla |  | februari - april |  | april - september |
-| Waterkers |  | september - maart |  | oktober - mei |
+| Veldsla |  | maart - april |  | april - september |
+| Waterkers |  | maart, september - november |  | oktober - januari, april - mei |
 | Watermeloen | september - november |  | november - december | januari - april |
 | Winterbloemkool | december - januari | december - januari | januari - februari | september - november |
-| Winterpostelein |  | februari - april |  | april - september |
+| Winterpostelein |  | maart - april |  | april - september |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | augustus - januari |  | november - mei |
 | Wortelpeterselie |  | augustus - november |  | maart - juni |
@@ -1564,21 +1564,21 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Aardbei |  |  | maart - april, september | oktober - december |
 | Aardpeer |  |  | augustus - oktober | april - september |
 | Ananaskers | augustus - oktober |  | oktober - december | januari - april |
-| Andijvie | januari - februari | januari - maart | februari - april | maart - juli |
+| Andijvie | januari - februari | maart | maart - april | mei - juli |
 | Artisjok | augustus - september |  | oktober - november | december - april |
 | Asperge |  |  | september - oktober | oktober - december |
 | Aubergine | augustus - september |  | oktober - december | januari - april |
-| Augurk | september - november | oktober - december | oktober - december | december - april |
+| Augurk | september - oktober | november - december | oktober - november | december - maart |
 | Basilicum | augustus - november |  | oktober - december | november - april |
 | Bieslook | augustus - september | augustus - november | september - november | oktober - mei |
 | Bindsla | februari - maart, juli - augustus | maart - april, augustus - oktober | maart - mei, september - november | april - juni, oktober - december |
-| Bleekselder | augustus - oktober |  | oktober - december | februari - mei |
-| Bloemkool | december - januari, augustus - oktober |  | februari - maart, oktober - december | december - juni |
-| Boerenkool |  | januari - februari, september | februari - maart, september | april - augustus, november - december |
+| Bleekselder | augustus - oktober |  | oktober - november | februari - mei |
+| Bloemkool | januari - februari, augustus |  | maart - april, september - oktober | mei - september, november - december |
+| Boerenkool |  | maart, september | maart - april, september - oktober | mei - augustus, november - december |
 | Bonenkruid | augustus - oktober | oktober - november | oktober - november | november - april |
-| Broccoli | augustus - januari |  | oktober - maart | december - juni |
-| Chilipeper | augustus - september |  | oktober - december | januari - april |
-| Chinese kool | december - januari | januari | januari - februari | maart - mei |
+| Broccoli | januari - februari, augustus |  | maart - april, september - oktober | mei - september, november - december |
+| Chilipeper | juli - september |  | oktober - december | januari - april |
+| Chinese kool | februari | maart | maart - april | mei - juni |
 | Citroengras | augustus - september |  | november - december | januari - april |
 | Citroenmelisse | augustus - oktober | november | oktober - november | oktober - april |
 | Citroenverbena |  |  | oktober - november | november - april |
@@ -1587,7 +1587,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Dille |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Doperwt |  | april - mei, juli - september |  | oktober - december |
 | Dragon |  |  | september - november | november - april |
-| Frisée | januari - februari | januari - maart | februari - april | maart - juli |
+| Frisée | januari - februari | maart | maart - april | mei - juli |
 | Gele mosterd (groenbemester) |  | augustus - april |  | oktober - mei |
 | Goudsbloem |  | augustus - november |  | november - mei |
 | Hysop | augustus - oktober |  | oktober - november | november - april |
@@ -1598,16 +1598,16 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Kervel |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Knoflook |  |  | april - mei, augustus - september | november - januari |
 | Knoflookbieslook | augustus - september | september - november | oktober - november | oktober - mei |
-| Knolselderij | augustus - september |  | oktober - december | maart - mei |
-| Knolvenkel | september - oktober | december - januari | oktober - januari | februari - mei |
-| Komkommer | september - november |  | oktober - december | december - april |
-| Komkommerkruid |  | september - december |  | november - april |
-| Koolrabi | december - februari, augustus | januari - februari, september | februari - maart, september | april - augustus, november - december |
+| Knolselderij | augustus - september |  | oktober - november | maart - mei |
+| Knolvenkel | februari | maart | maart - april | mei - augustus |
+| Komkommer | september - oktober |  | oktober - november | december - maart |
+| Komkommerkruid |  | september - november |  | november - april |
+| Koolrabi | januari - februari, augustus | maart, september | maart - april, september - oktober | mei - augustus, november - december |
 | Koriander |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Laurier |  |  | oktober - november | januari - december |
 | Lavas | augustus - oktober |  | september - november | oktober - mei |
 | Lavendel | augustus - september |  | september - november | november - februari |
-| Lente-ui |  | augustus - maart |  | oktober - mei |
+| Lente-ui |  | maart, augustus - november |  | oktober - mei |
 | Marjolein | augustus - oktober |  | oktober - december | november - april |
 | Meloen | september - oktober |  | oktober - december | januari - april |
 | Mierikswortel |  |  | augustus - oktober | april - juni |
@@ -1617,42 +1617,42 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Oca | augustus - oktober |  | oktober - november | mei - juni |
 | Oost-Indische kers | september - oktober | oktober - december | oktober - november | november - april |
 | Oregano | augustus - oktober |  | oktober - november | november - mei |
-| Paksoi |  | januari - maart, september - november |  | februari - mei, oktober - december |
-| Palmkool | december - februari, augustus | januari - februari, september | februari - maart, september | april - augustus, november - december |
+| Paksoi |  | maart - april |  | april - juni |
+| Palmkool | januari - februari, augustus | maart, september | maart - april, september - oktober | mei - augustus, november - december |
 | Paprika | augustus - september |  | oktober - december | januari - april |
 | Pastinaak |  | augustus - november |  | april - augustus |
-| Peterselie | augustus - september | augustus - januari | september - november | oktober - mei |
+| Peterselie | augustus - september | augustus - november | september - november | oktober - mei |
 | Peul |  | april - mei, juli - september |  | oktober - december |
 | Phacelia (groenbemester) |  | augustus - april |  | oktober - mei |
-| Pimpernel |  | februari - maart, augustus - november |  | oktober - mei |
+| Pimpernel |  | maart, augustus - november |  | oktober - mei |
 | Pompoen | september - november | oktober - december | oktober - december | maart - april |
 | Prei | augustus - september | september - oktober | november - december | maart - september |
 | Raap |  | februari - april, augustus - september |  | april - augustus, oktober - november |
 | Raapstelen |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Rabarber |  |  | april - mei, augustus - oktober | oktober - december |
-| Radicchio |  | januari - maart |  | maart - juli |
+| Radicchio |  | maart |  | mei - juli |
 | Radijs |  | maart - mei, augustus - november |  | april - juni, september - december |
 | Rammenas |  | februari - april, augustus - september |  | april - augustus, oktober - november |
 | Rode biet |  | februari - maart, augustus - november |  | november - februari, april - juni |
-| Rode kool | december - januari, augustus - oktober | januari, september - november | februari - maart, oktober - december | februari - juni |
+| Rode kool | januari - februari, augustus | september | maart - april, september - oktober | mei - september, november - december |
 | Rode ui |  |  | augustus - oktober | december - februari |
-| Romanesco | september - januari |  | februari - maart, oktober - december | februari - juni |
+| Romanesco | januari - februari, augustus |  | maart - april, september - oktober | mei - september, november - december |
 | Rozemarijn |  |  | september - december | januari - december |
 | Rucola |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Salie | augustus - oktober |  | oktober - december | oktober - mei |
-| Savooiekool | augustus - januari |  | oktober - maart | maart - augustus |
+| Savooiekool | januari - februari, augustus |  | maart - april, september - oktober | mei - september, november - december |
 | Schorseneer |  | augustus - november |  | april - september |
 | Shiso | augustus - oktober |  | oktober - december | november - april |
 | Sjalot |  |  | augustus - oktober | december - februari |
 | Sla | februari - maart, juli - augustus | maart - april, augustus - oktober | maart - mei, september - november | april - juni, oktober - december |
-| Sluitkool | december - januari, augustus - oktober |  | februari - maart, oktober - december | februari - juni |
+| Sluitkool | januari - februari, augustus |  | maart - april, september - oktober | mei - september, november - december |
 | Snijbiet |  | februari - maart, augustus - november |  | november - juni |
 | Snijboon / stokboon | september - oktober | oktober - december | oktober - december | december - april |
-| Snijselder | augustus - oktober | september - januari | oktober - december | november - mei |
+| Snijselder | augustus - oktober | september - november | oktober - november | november - mei |
 | Sperzieboon | september - oktober | oktober - januari | oktober - december | december - april |
 | Spinazie |  | maart - mei, augustus - september |  | april - augustus, oktober - november |
-| Spitskool | augustus - september | september - oktober | september - november | november - april |
-| Spruitkool | augustus - oktober | september - oktober | oktober - december | april - augustus |
+| Spitskool | januari - februari, augustus | september | maart - april, september - oktober | mei - september, november - december |
+| Spruitkool | december - januari | november | maart | juli - september |
 | Stevia |  |  | oktober - december | december - april |
 | Suikermais | september - november | oktober - december | oktober - december | januari - april |
 | Tijm | augustus - oktober |  | september - december | oktober - mei |
@@ -1664,13 +1664,13 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Veldsla |  | maart - mei, augustus - september |  | april - augustus, oktober - november |
 | Waterkers |  | maart - mei, augustus - oktober |  | april - juni, september - december |
 | Watermeloen | september - november |  | november - december | januari - april |
-| Winterbloemkool | december - januari | december - januari | januari - februari | september - november |
+| Winterbloemkool | januari - februari | maart | maart - april | september - november |
 | Winterpostelein |  | maart - mei, augustus - september |  | april - augustus, oktober - november |
 | Witloof |  | november - december |  | mei - september |
 | Wortel |  | februari - maart, augustus - november |  | november - februari, april - juni |
 | Wortelpeterselie |  | augustus - november |  | maart - juni |
 | Zomerpostelein |  | oktober - januari |  | november - april |
-| Zuring |  | februari - maart, augustus - november |  | oktober - mei |
+| Zuring |  | maart, augustus - november |  | oktober - mei |
 
 ## Zuidelijk halfrond, bijna geen vorst
 
@@ -1718,7 +1718,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Knoflook |  |  | april - mei | november - december |
 | Knoflookbieslook | augustus - september | september - november | oktober - november | oktober - mei |
 | Knolselderij | januari - maart |  | april - mei | juli - november |
-| Knolvenkel | januari - maart | februari - maart | april - mei | juli - november |
+| Knolvenkel | januari - maart | maart | april - mei | juli - november |
 | Komkommer | september |  | oktober - november | december - februari |
 | Komkommerkruid |  | april - mei, augustus |  | september - december |
 | Koolrabi | februari - april | maart - juli | april - augustus | mei - november |
@@ -1743,7 +1743,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Peterselie | maart | maart - september | april - mei | mei - december |
 | Peul |  | april - augustus |  | augustus - november |
 | Phacelia (groenbemester) |  | april - mei, augustus |  | september - december |
-| Pimpernel |  | februari - maart, augustus - november |  | oktober - mei |
+| Pimpernel |  | maart, augustus - november |  | oktober - mei |
 | Pompoen | september | oktober - december | oktober - november | januari - april |
 | Prei | februari - maart | maart - april | april - mei | augustus - november |
 | Raap |  | maart - augustus |  | mei - oktober |
@@ -1767,7 +1767,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Sluitkool | februari - april |  | april - juli | juni - november |
 | Snijbiet |  | maart - oktober |  | mei - december |
 | Snijboon / stokboon | september | februari, september - november | oktober - november | november - januari, april - mei |
-| Snijselder | januari - maart | februari - maart | april - mei | juli - november |
+| Snijselder | januari - maart | maart | april - mei | juli - november |
 | Sperzieboon | september | februari, september - november | oktober - november | november - januari, april - mei |
 | Spinazie |  | april - augustus |  | mei - oktober |
 | Spitskool | februari - april | maart - april | april - juli | juni - november |
@@ -1789,7 +1789,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Wortel |  | maart - september |  | juni - december |
 | Wortelpeterselie |  | april - mei, juli - augustus |  | augustus - november |
 | Zomerpostelein |  | september - november |  | november - april |
-| Zuring |  | februari - maart, augustus - november |  | oktober - mei |
+| Zuring |  | maart, augustus - november |  | oktober - mei |
 
 ## Zuidelijk halfrond, subtropisch
 
@@ -1862,7 +1862,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Peterselie | maart | maart - augustus | april - mei | april - november |
 | Peul |  | maart - juli |  | juni - september |
 | Phacelia (groenbemester) |  | april - mei, augustus |  | september - december |
-| Pimpernel |  | februari - maart, augustus - november |  | oktober - mei |
+| Pimpernel |  | maart, augustus - november |  | oktober - mei |
 | Pompoen | augustus | januari, augustus - oktober | januari, september - oktober | december - juni |
 | Prei | februari - maart | maart - april | april - mei | juli - oktober |
 | Raap |  | maart - juli |  | mei - september |
@@ -1908,7 +1908,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Wortel |  | februari - september |  | april - december |
 | Wortelpeterselie |  | maart - juni |  | juli - oktober |
 | Zomerpostelein |  | september - november |  | november - april |
-| Zuring |  | februari - maart, augustus - november |  | oktober - mei |
+| Zuring |  | maart, augustus - november |  | oktober - mei |
 
 ## Zuidelijk halfrond, tropisch
 
@@ -1980,7 +1980,7 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Peterselie | maart | maart - juli | april - mei | mei - november |
 | Peul |  | mei - augustus |  | juli - oktober |
 | Phacelia (groenbemester) |  | april - mei, juli |  | juli - oktober |
-| Pimpernel |  | februari - maart, augustus - november |  | oktober - mei |
+| Pimpernel |  | maart, augustus - november |  | oktober - mei |
 | Pompoen | februari, juli | februari - maart, juli - augustus | februari - maart, juli - augustus | mei - juli, oktober - december |
 | Prei | februari - maart | maart - april | april - mei | juli - oktober |
 | Raap |  | maart - juli |  | mei - september |
@@ -2026,4 +2026,4 @@ Richttijden in hele maanden. Kijk altijd naar het weer en de laatste vorst in je
 | Wortel |  | maart - september |  | juni - november |
 | Wortelpeterselie |  | april - juli |  | augustus - oktober |
 | Zomerpostelein |  | september - november |  | november - april |
-| Zuring |  | februari - maart, augustus - november |  | oktober - mei |
+| Zuring |  | maart, augustus - november |  | oktober - mei |

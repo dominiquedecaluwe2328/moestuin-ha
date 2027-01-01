@@ -93,7 +93,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | abril - maio, xullo - agosto |  | maio - xuño, agosto - outubro |
 | Pataca |  |  | abril - maio | xuño - setembro |
 | Pemento | febreiro - marzo |  | maio - xuño | agosto - outubro |
-| Pemento picante | febreiro - marzo |  | maio - xuño | agosto - outubro |
+| Pemento picante | xaneiro - marzo |  | maio - xuño | agosto - outubro |
 | Perexil | febreiro - marzo | marzo - xullo | abril - maio | maio - novembro |
 | Perexil de raíz |  | marzo - maio |  | setembro - decembro |
 | Pimpinela |  | marzo - maio, agosto |  | abril - outubro |
@@ -212,7 +212,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | marzo - maio, xullo - setembro |  | abril - xuño, agosto - novembro |
 | Pataca |  |  | abril - maio | xuño - setembro |
 | Pemento | febreiro - marzo |  | maio - xuño | agosto - outubro |
-| Pemento picante | febreiro - marzo |  | maio - xuño | agosto - outubro |
+| Pemento picante | xaneiro - marzo |  | maio - xuño | agosto - outubro |
 | Perexil | febreiro - marzo | febreiro - xullo | marzo - maio | abril - novembro |
 | Perexil de raíz |  | febreiro - maio |  | setembro - decembro |
 | Pimpinela |  | febreiro - maio, agosto - setembro |  | abril - novembro |
@@ -332,7 +332,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | abril - maio, xullo - agosto |  | maio - xuño, agosto - outubro |
 | Pataca |  |  | abril - maio | xuño - setembro |
 | Pemento | febreiro - marzo |  | maio - xuño | agosto - outubro |
-| Pemento picante | febreiro - marzo |  | maio - xuño | agosto - outubro |
+| Pemento picante | xaneiro - marzo |  | maio - xuño | agosto - outubro |
 | Perexil | febreiro - marzo | marzo - xullo | abril - maio | maio - novembro |
 | Perexil de raíz |  | marzo - maio |  | setembro - decembro |
 | Pimpinela |  | marzo - maio, agosto |  | abril - outubro |
@@ -369,14 +369,14 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 |---|---|---|---|---|
 | Aceda |  | marzo - maio, agosto - setembro |  | abril - novembro |
 | Acelga |  | marzo - xullo |  | maio - novembro |
-| Agrón |  | marzo - setembro |  | abril - novembro |
-| Agrón de xardín |  | marzo - outubro |  | abril - novembro |
+| Agrón |  | marzo - maio, agosto - setembro |  | abril - xullo, setembro - novembro |
+| Agrón de xardín |  | marzo - maio, agosto - outubro |  | abril - xullo, setembro - novembro |
 | Alcachofa | febreiro - marzo |  | abril - maio | xuño - outubro |
 | Allo |  |  | marzo, outubro - novembro | maio - xullo |
 | Allo de oso |  |  | setembro - outubro | marzo - maio |
 | Allo porro | febreiro - abril | marzo - abril | xuño - xullo | marzo, setembro - decembro |
 | Amorodo |  |  | marzo - abril, agosto - setembro | maio - xullo |
-| Aneto |  | marzo - xullo |  | maio - outubro |
+| Aneto |  | marzo - maio |  | maio - xullo |
 | Apio | marzo - abril |  | abril - xuño | agosto - novembro |
 | Apio de folla | marzo - abril | marzo - xullo | abril - xuño | maio - novembro |
 | Apionabo | febreiro - marzo |  | abril - xuño | setembro - novembro |
@@ -395,13 +395,13 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Ceboliño | febreiro - marzo | marzo - maio | marzo - maio | abril - novembro |
 | Ceboliño chinés | marzo | marzo - maio | abril - maio | abril - novembro |
 | Cenoria |  | marzo - xullo |  | maio - novembro |
-| Cerefollo |  | marzo - outubro |  | abril - novembro |
+| Cerefollo |  | marzo - maio, agosto - outubro |  | abril - xullo, setembro - novembro |
 | Chalota |  |  | marzo - abril | xuño - agosto |
 | Chirivía |  | marzo - maio |  | outubro - decembro |
-| Chícharo |  | marzo - xuño |  | maio - agosto |
-| Chícharo de vaíña |  | marzo - xuño |  | maio - agosto |
-| Chícharo marrowfat |  | marzo - maio |  | maio - agosto |
-| Coandro |  | marzo - setembro |  | abril - novembro |
+| Chícharo |  | marzo - maio |  | maio - xullo |
+| Chícharo de vaíña |  | marzo - maio |  | maio - xullo |
+| Chícharo marrowfat |  | marzo - maio |  | maio - xullo |
+| Coandro |  | marzo - maio, agosto - setembro |  | abril - xullo, setembro - novembro |
 | Cogombriño | abril - maio | maio - xuño | maio - xuño | xullo - outubro |
 | Cogombro | abril - maio |  | maio - xuño | xullo - outubro |
 | Col chinesa | xuño - xullo | xullo | xullo - agosto | setembro - novembro |
@@ -431,9 +431,9 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Herba luísa |  |  | abril - maio | maio - outubro |
 | Hisopo | marzo - abril |  | abril - maio | maio - outubro |
 | Lavanda | febreiro - marzo |  | marzo - maio | maio - agosto |
-| Leituga | febreiro - marzo | marzo - setembro | marzo - agosto | abril - novembro |
+| Leituga | febreiro - marzo | marzo - xuño, agosto - setembro | marzo - xuño, agosto | abril - novembro |
 | Leituga iceberg | febreiro - abril | marzo - xuño | marzo - xuño | maio - outubro |
-| Leituga romana | febreiro - marzo | marzo - xullo | marzo - maio | maio - outubro |
+| Leituga romana | febreiro - marzo | marzo - xuño | marzo - maio | maio - outubro |
 | Levístico | marzo - abril |  | marzo - maio | abril - novembro |
 | Lombarda | marzo - abril | marzo - maio | abril - xuño | agosto - decembro |
 | Loureiro |  |  | abril - maio | xaneiro - decembro |
@@ -451,13 +451,13 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | marzo - maio, xullo - setembro |  | abril - xuño, agosto - novembro |
 | Pataca |  |  | abril - maio | xuño - outubro |
 | Pemento | febreiro - marzo |  | maio - xuño | agosto - outubro |
-| Pemento picante | febreiro - marzo |  | maio - xuño | agosto - outubro |
+| Pemento picante | xaneiro - marzo |  | maio - xuño | agosto - outubro |
 | Perexil | febreiro - marzo | marzo - xullo | marzo - maio | abril - novembro |
 | Perexil de raíz |  | marzo - maio |  | setembro - decembro |
 | Pimpinela |  | marzo - maio, agosto - setembro |  | abril - novembro |
 | Planta do curry |  |  | marzo - maio | abril - outubro |
 | Radicchio |  | xuño - xullo |  | setembro - decembro |
-| Ravo |  | marzo - outubro |  | abril - novembro |
+| Ravo |  | marzo - maio, agosto - outubro |  | abril - xullo, setembro - novembro |
 | Ravo daikon |  | marzo - abril, xullo - setembro |  | abril - xuño, setembro - novembro |
 | Ravo picante |  |  | marzo - abril | outubro - decembro |
 | Remolacha |  | marzo - xullo |  | xuño - novembro |
@@ -466,7 +466,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Romanesco | abril - maio |  | abril - xuño | agosto - novembro |
 | Romeu |  |  | marzo - xuño | xaneiro - decembro |
 | Ruibarbo |  |  | marzo - abril, outubro - novembro | abril - xuño |
-| Rúcula |  | marzo - outubro |  | abril - novembro |
+| Rúcula |  | marzo - maio, agosto - outubro |  | abril - xullo, setembro - novembro |
 | Sandía | abril - maio |  | maio - xuño | agosto - outubro |
 | Segorella | marzo - abril | maio | maio | xuño - outubro |
 | Shiso | marzo - abril |  | maio - xuño | xuño - outubro |
@@ -570,7 +570,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | abril - maio, xullo - agosto |  | xuño - xullo, setembro - outubro |
 | Pataca |  |  | abril - maio | xullo - setembro |
 | Pemento | febreiro - marzo |  | xuño | setembro - outubro |
-| Pemento picante | febreiro - marzo |  | xuño | setembro - outubro |
+| Pemento picante | xaneiro - marzo |  | xuño | setembro - outubro |
 | Perexil | febreiro - marzo | abril - xullo | abril - maio | xuño - novembro |
 | Perexil de raíz |  | abril - maio |  | setembro - decembro |
 | Pimpinela |  | abril - maio, agosto |  | maio - outubro |
@@ -689,7 +689,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | maio, xullo - agosto |  | xuño - xullo, setembro - outubro |
 | Pataca |  |  | maio | xullo - setembro |
 | Pemento | febreiro - marzo |  | xuño | setembro |
-| Pemento picante | febreiro - marzo |  | xuño | setembro |
+| Pemento picante | xaneiro - marzo |  | xuño | setembro |
 | Perexil | febreiro - marzo | maio - xullo | maio | xuño - outubro |
 | Perexil de raíz |  | maio |  | setembro - outubro |
 | Pimpinela |  | maio, agosto |  | maio - outubro |
@@ -727,14 +727,14 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 |---|---|---|---|---|
 | Aceda |  | febreiro - maio, agosto - setembro |  | abril - novembro |
 | Acelga |  | marzo - xullo |  | maio - novembro |
-| Agrón |  | marzo - setembro |  | abril - novembro |
-| Agrón de xardín |  | febreiro - outubro |  | abril - novembro |
+| Agrón |  | marzo - maio, setembro |  | abril - xullo, outubro - novembro |
+| Agrón de xardín |  | febreiro - maio, setembro - outubro |  | abril - xullo, outubro - novembro |
 | Alcachofa | febreiro - marzo |  | abril - maio | xuño - outubro |
 | Allo |  |  | febreiro - marzo, outubro - novembro | maio - xullo |
 | Allo de oso |  |  | setembro - outubro | marzo - maio |
 | Allo porro | febreiro - abril | marzo - abril | xuño - xullo | setembro - marzo |
 | Amorodo |  |  | febreiro - abril, agosto - setembro | maio - xullo |
-| Aneto |  | marzo - xullo |  | maio - outubro |
+| Aneto |  | marzo - maio, setembro |  | maio - xullo, outubro |
 | Apio | febreiro - abril |  | abril - xuño | agosto - novembro |
 | Apio de folla | febreiro - abril | marzo - xullo | abril - xuño | maio - novembro |
 | Apionabo | febreiro - marzo |  | abril - xuño | setembro - novembro |
@@ -753,16 +753,16 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Ceboliño | febreiro - marzo | febreiro - maio | marzo - maio | abril - novembro |
 | Ceboliño chinés | febreiro - marzo | marzo - maio | abril - maio | abril - novembro |
 | Cenoria |  | febreiro - xullo |  | maio - novembro |
-| Cerefollo |  | febreiro - outubro |  | abril - novembro |
+| Cerefollo |  | febreiro - maio, setembro - outubro |  | abril - xullo, outubro - novembro |
 | Chalota |  |  | febreiro - abril | xuño - agosto |
 | Chirivía |  | febreiro - maio |  | outubro - febreiro |
-| Chícharo |  | febreiro - xuño |  | maio - agosto |
-| Chícharo de vaíña |  | febreiro - xuño |  | maio - agosto |
-| Chícharo marrowfat |  | febreiro - maio |  | maio - agosto |
-| Coandro |  | marzo - setembro |  | abril - novembro |
+| Chícharo |  | febreiro - maio |  | maio - xullo |
+| Chícharo de vaíña |  | febreiro - maio |  | maio - xullo |
+| Chícharo marrowfat |  | febreiro - maio |  | maio - xullo |
+| Coandro |  | marzo - maio, setembro |  | abril - xullo, outubro - novembro |
 | Cogombriño | marzo - maio | abril - xuño | abril - xuño | xuño - outubro |
 | Cogombro | marzo - maio |  | abril - xuño | xuño - outubro |
-| Col chinesa | xuño - xullo | xullo | xullo - agosto | setembro - novembro |
+| Col chinesa | xuño - xullo | agosto | agosto | setembro - novembro |
 | Col de Milán | febreiro - xullo |  | abril - setembro | setembro - febreiro |
 | Col negra | marzo - abril | maio | xuño - xullo | outubro - febreiro |
 | Coles de Bruxelas | febreiro - abril | marzo - abril | abril - xuño | outubro - febreiro |
@@ -773,7 +773,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Escarola | maio - xuño | xuño - xullo | xullo - agosto | agosto - novembro |
 | Escarola rizada | maio - xuño | xuño - setembro | xuño - agosto | agosto - novembro |
 | Escorzoneira |  | febreiro - maio |  | outubro - marzo |
-| Espinaca |  | febreiro - abril, agosto - outubro |  | abril - xuño, setembro - novembro |
+| Espinaca |  | febreiro - abril, setembro - outubro |  | abril - xuño, outubro - novembro |
 | Espinaca de Nova Zelandia | marzo - abril | abril - maio | abril - xuño | xuño - outubro |
 | Espárrago |  |  | marzo - abril | abril - xuño |
 | Estevia |  |  | abril - xuño | xuño - outubro |
@@ -783,15 +783,15 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Feixón escarlata | marzo - abril | abril - xuño | abril - xuño | xuño - outubro |
 | Feixón verde | marzo - abril | abril - xullo | abril - xuño | xuño - outubro |
 | Fiúncho de bulbo | marzo - abril | xuño - xullo | abril - xullo | agosto - novembro |
-| Grelos |  | febreiro - maio, agosto - outubro |  | abril - xuño, setembro - novembro |
-| Herba dos cóengos |  | agosto - outubro |  | outubro - marzo |
+| Grelos |  | febreiro - maio, setembro - outubro |  | abril - xuño, outubro - novembro |
+| Herba dos cóengos |  | setembro - outubro |  | outubro - marzo |
 | Herba limón | febreiro - marzo |  | maio - xuño | xullo - outubro |
 | Herba luísa |  |  | abril - maio | maio - outubro |
 | Hisopo | febreiro - abril |  | abril - maio | maio - outubro |
 | Lavanda | febreiro - marzo |  | marzo - maio | maio - agosto |
-| Leituga | febreiro - marzo | febreiro - setembro | marzo - agosto | abril - novembro |
-| Leituga iceberg | febreiro - abril | marzo - xuño | marzo - xuño | maio - outubro |
-| Leituga romana | febreiro - marzo | marzo - xullo | marzo - maio | maio - outubro |
+| Leituga | febreiro - marzo | febreiro - maio, setembro | marzo - maio | abril - xullo, outubro - novembro |
+| Leituga iceberg | febreiro - abril | marzo - maio | marzo - maio | maio - xullo, outubro |
+| Leituga romana | febreiro - marzo | marzo - maio | marzo - maio | maio - xullo, outubro |
 | Levístico | febreiro - abril |  | marzo - maio | abril - novembro |
 | Lombarda | febreiro - abril, xuño - xullo | marzo - maio, xullo | abril - xuño, agosto - setembro | agosto - decembro |
 | Loureiro |  |  | abril - maio | xaneiro - decembro |
@@ -801,22 +801,22 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Melón | marzo - abril |  | abril - xuño | xullo - outubro |
 | Menta |  |  | marzo - xuño | abril - novembro |
 | Millo doce | marzo - maio | abril - xuño | abril - xuño | xullo - outubro |
-| Mizuna |  | febreiro - maio, agosto - outubro |  | abril - xuño, setembro - novembro |
+| Mizuna |  | febreiro - maio, setembro - outubro |  | abril - xuño, outubro - novembro |
 | Mostaza branca (abono verde) |  | febreiro - outubro |  | abril - novembro |
-| Nabo |  | febreiro - abril, xullo - setembro |  | abril - xuño, setembro - novembro |
+| Nabo |  | febreiro - abril, agosto - setembro |  | abril - xuño, setembro - novembro |
 | Oca | febreiro - abril |  | abril - maio | novembro - decembro |
 | Ourego | febreiro - abril |  | abril - maio | maio - novembro |
-| Pak choi |  | marzo - maio, xullo - setembro |  | abril - xuño, agosto - novembro |
+| Pak choi |  | marzo - maio, agosto - setembro |  | abril - xuño, setembro - novembro |
 | Pataca |  |  | marzo - maio | maio - outubro |
 | Pemento | febreiro - marzo |  | abril - xuño | xullo - outubro |
-| Pemento picante | febreiro - marzo |  | abril - xuño | xullo - outubro |
+| Pemento picante | xaneiro - marzo |  | abril - xuño | xullo - outubro |
 | Perexil | febreiro - marzo | febreiro - xullo | marzo - maio | abril - novembro |
 | Perexil de raíz |  | febreiro - maio |  | setembro - decembro |
 | Pimpinela |  | febreiro - maio, agosto - setembro |  | abril - novembro |
 | Planta do curry |  |  | marzo - maio | abril - outubro |
 | Radicchio |  | xuño - xullo |  | setembro - decembro |
-| Ravo |  | febreiro - outubro |  | abril - novembro |
-| Ravo daikon |  | febreiro - abril, xullo - setembro |  | abril - xuño, setembro - novembro |
+| Ravo |  | febreiro - maio, setembro - outubro |  | abril - xullo, outubro - novembro |
+| Ravo daikon |  | febreiro - abril, agosto - setembro |  | abril - xuño, setembro - novembro |
 | Ravo picante |  |  | febreiro - abril | outubro - decembro |
 | Remolacha |  | marzo - xullo |  | xuño - novembro |
 | Repolo | febreiro - abril, xuño - xullo |  | abril - xuño, agosto - setembro | agosto - decembro |
@@ -824,7 +824,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Romanesco | marzo - xullo |  | abril - xuño, agosto - setembro | agosto - decembro |
 | Romeu |  |  | marzo - xuño | xaneiro - decembro |
 | Ruibarbo |  |  | febreiro - abril, outubro - novembro | abril - xuño |
-| Rúcula |  | febreiro - outubro |  | abril - novembro |
+| Rúcula |  | febreiro - maio, setembro - outubro |  | abril - xullo, outubro - novembro |
 | Sandía | marzo - maio |  | maio - xuño | xullo - outubro |
 | Segorella | febreiro - abril | abril - maio | abril - maio | maio - outubro |
 | Shiso | febreiro - abril |  | abril - xuño | maio - outubro |
@@ -833,7 +833,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Tupinambo |  |  | febreiro - abril | outubro - marzo |
 | Uchuva | febreiro - abril |  | abril - xuño | xullo - outubro |
 | Verdoaga |  | abril - xullo |  | maio - outubro |
-| Verdoaga de inverno |  | agosto - outubro |  | outubro - marzo |
+| Verdoaga de inverno |  | setembro - outubro |  | outubro - marzo |
 | Verza rizada |  | marzo - xuño | xuño - xullo | outubro - febreiro |
 | Xarxa | febreiro - abril |  | abril - xuño | abril - novembro |
 
@@ -845,7 +845,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Aceda |  | febreiro - maio, setembro |  | abril - novembro |
 | Acelga |  | febreiro - maio, agosto - setembro |  | maio - decembro |
 | Agrón |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
 | Agrón de xardín |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
@@ -855,13 +855,13 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Allo porro | febreiro - marzo | marzo - abril | maio - xuño | setembro - marzo |
 | Amorodo |  |  | marzo, setembro - outubro | abril - xuño |
 | Aneto |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
-| Apio | febreiro - abril |  | abril - xuño | agosto - novembro |
-| Apio de folla | febreiro - abril | marzo - xullo | abril - xuño | maio - novembro |
-| Apionabo | febreiro - marzo |  | abril - xuño | setembro - novembro |
+| Apio | febreiro - abril |  | abril - maio | agosto - novembro |
+| Apio de folla | febreiro - abril | marzo - maio | abril - maio | maio - novembro |
+| Apionabo | febreiro - marzo |  | abril - maio | setembro - novembro |
 | Asubiote | febreiro - maio |  | abril - xuño | maio - outubro |
 | Berenxena | febreiro - marzo |  | abril - xuño | xullo - outubro |
-| Borraxe |  | marzo - xuño |  | maio - outubro |
-| Brócoli | febreiro - xullo |  | abril - setembro | xuño - decembro |
+| Borraxe |  | marzo - maio |  | maio - outubro |
+| Brócoli | febreiro, xullo - agosto |  | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
 | Cabaciña | marzo - maio | abril - xuño | abril - xuño | xuño - outubro |
 | Cabaza | marzo - maio | abril - xuño | abril - xuño | setembro - outubro |
 | Caléndula |  | febreiro - maio |  | maio - novembro |
@@ -869,7 +869,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Cebola (de bulbiños) |  |  | febreiro - abril | xuño - agosto |
 | Cebola (de semente) | xaneiro - febreiro, setembro | febreiro - marzo, agosto - setembro | marzo, outubro - novembro | maio - agosto |
 | Cebola vermella |  |  | febreiro - abril | xuño - agosto |
-| Ceboleta |  | febreiro - setembro |  | abril - novembro |
+| Ceboleta |  | febreiro - maio, setembro |  | abril - novembro |
 | Ceboliño | febreiro - marzo | febreiro - maio | marzo - maio | abril - novembro |
 | Ceboliño chinés | febreiro - marzo | marzo - maio | abril - maio | abril - novembro |
 | Cenoria |  | febreiro - maio, agosto - setembro |  | maio - agosto, outubro - decembro |
@@ -880,18 +880,18 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Chícharo de vaíña |  | xaneiro - marzo, outubro - novembro |  | abril - xuño |
 | Chícharo marrowfat |  | xaneiro - marzo, outubro - novembro |  | abril - xuño |
 | Coandro |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
-| Cogombriño | marzo - maio | abril - xuño | abril - xuño | xuño - outubro |
-| Cogombro | marzo - maio |  | abril - xuño | xuño - outubro |
-| Col chinesa | xuño - xullo | xullo | xullo - agosto | setembro - novembro |
-| Col de Milán | febreiro - xullo |  | abril - setembro | setembro - febreiro |
-| Col negra | febreiro, xuño - agosto | marzo, xullo - agosto | marzo, agosto - setembro | outubro - febreiro, maio - xuño |
-| Coles de Bruxelas | febreiro - abril | marzo - abril | abril - xuño | outubro - febreiro |
-| Coliflor | febreiro - abril, xuño - xullo |  | abril - xuño, agosto - setembro | xuño - decembro |
-| Coliflor de inverno | xuño - xullo | xuño - xullo | xullo - agosto | marzo - maio |
-| Colirrábano | febreiro, xuño - agosto | marzo, xullo - agosto | marzo, agosto - setembro | outubro - febreiro, maio - xuño |
+| Cogombriño | marzo - abril | maio - xuño | abril - maio | xuño - setembro |
+| Cogombro | marzo - abril |  | abril - maio | xuño - setembro |
+| Col chinesa | agosto | setembro | setembro - outubro | novembro - decembro |
+| Col de Milán | febreiro, xullo - agosto |  | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
+| Col negra | febreiro, xullo - agosto | marzo, setembro | marzo - abril, setembro - outubro | novembro - febreiro, maio - xuño |
+| Coles de Bruxelas | xuño - xullo | maio | setembro | xaneiro - marzo |
+| Coliflor | febreiro, xullo - agosto |  | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
+| Coliflor de inverno | xullo - agosto | setembro | setembro - outubro | marzo - maio |
+| Colirrábano | febreiro, xullo - agosto | marzo, setembro | marzo - abril, setembro - outubro | novembro - febreiro, maio - xuño |
 | Endivia |  | maio - xuño |  | novembro - marzo |
-| Escarola | xullo - agosto | xullo - setembro | agosto - outubro | setembro - xaneiro |
-| Escarola rizada | xullo - agosto | xullo - setembro | agosto - outubro | setembro - xaneiro |
+| Escarola | xullo - agosto | setembro | setembro - outubro | novembro - xaneiro |
+| Escarola rizada | xullo - agosto | setembro | setembro - outubro | novembro - xaneiro |
 | Escorzoneira |  | febreiro - maio |  | outubro - marzo |
 | Espinaca |  | febreiro - marzo, setembro - novembro |  | outubro - febreiro, abril - maio |
 | Espinaca de Nova Zelandia | marzo - abril | abril - maio | abril - xuño | xuño - outubro |
@@ -902,7 +902,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Facelia (abono verde) |  | febreiro - outubro |  | abril - novembro |
 | Feixón escarlata | marzo - abril | abril - xuño | abril - xuño | xuño - outubro |
 | Feixón verde | marzo - abril | abril - xullo | abril - xuño | xuño - outubro |
-| Fiúncho de bulbo | marzo - abril | xuño - xullo | abril - xullo | agosto - novembro |
+| Fiúncho de bulbo | agosto | setembro | setembro - outubro | novembro - febreiro |
 | Grelos |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
 | Herba dos cóengos |  | febreiro - marzo, setembro - novembro |  | outubro - febreiro, abril - maio |
 | Herba limón | febreiro - marzo |  | maio - xuño | xullo - outubro |
@@ -913,7 +913,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Leituga iceberg | xaneiro - febreiro, agosto - setembro | febreiro - abril, setembro - outubro | marzo - maio, setembro - novembro | abril - xuño, outubro - decembro |
 | Leituga romana | xaneiro - febreiro, agosto - setembro | febreiro - abril, setembro - outubro | marzo - maio, setembro - novembro | abril - xuño, outubro - decembro |
 | Levístico | febreiro - abril |  | marzo - maio | abril - novembro |
-| Lombarda | febreiro - abril, xuño - xullo | marzo - maio, xullo | abril - xuño, agosto - setembro | agosto - decembro |
+| Lombarda | febreiro, xullo - agosto | marzo | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
 | Loureiro |  |  | abril - maio | xaneiro - decembro |
 | Macela |  | febreiro - maio, setembro - outubro |  | maio - agosto |
 | Maiorana | febreiro - abril |  | abril - xuño | maio - outubro |
@@ -926,22 +926,22 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Nabo |  | febreiro - marzo, agosto - outubro |  | outubro - febreiro, abril - maio |
 | Oca | febreiro - abril |  | abril - maio | novembro - decembro |
 | Ourego | febreiro - abril |  | abril - maio | maio - novembro |
-| Pak choi |  | marzo - maio, xullo - setembro |  | abril - xuño, agosto - novembro |
+| Pak choi |  | setembro - outubro |  | outubro - decembro |
 | Pataca |  |  | febreiro - abril | xuño - agosto |
 | Pemento | febreiro - marzo |  | abril - xuño | xullo - outubro |
-| Pemento picante | febreiro - marzo |  | abril - xuño | xullo - outubro |
-| Perexil | febreiro - marzo | febreiro - xullo | marzo - maio | abril - novembro |
+| Pemento picante | xaneiro - marzo |  | abril - xuño | xullo - outubro |
+| Perexil | febreiro - marzo | febreiro - maio | marzo - maio | abril - novembro |
 | Perexil de raíz |  | febreiro - maio |  | setembro - decembro |
-| Pimpinela |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | febreiro - maio, setembro |  | abril - novembro |
 | Planta do curry |  |  | marzo - maio | abril - outubro |
-| Radicchio |  | xullo - setembro |  | setembro - xaneiro |
+| Radicchio |  | setembro |  | novembro - xaneiro |
 | Ravo |  | febreiro - maio, setembro - novembro |  | marzo - xuño, outubro - decembro |
 | Ravo daikon |  | febreiro - marzo, agosto - outubro |  | outubro - febreiro, abril - maio |
 | Ravo picante |  |  | febreiro - abril | outubro - decembro |
 | Remolacha |  | febreiro - maio, agosto - setembro |  | maio - agosto, outubro - decembro |
-| Repolo | febreiro - abril, xuño - xullo |  | abril - xuño, agosto - setembro | agosto - decembro |
-| Repolo de punta | febreiro - marzo | marzo - abril | marzo - maio | maio - outubro |
-| Romanesco | marzo - xullo |  | abril - xuño, agosto - setembro | agosto - decembro |
+| Repolo | febreiro, xullo - agosto |  | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
+| Repolo de punta | febreiro, xullo - agosto | marzo | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
+| Romanesco | febreiro, xullo - agosto |  | marzo - abril, setembro - outubro | novembro - marzo, maio - xuño |
 | Romeu |  |  | marzo - xuño | xaneiro - decembro |
 | Ruibarbo |  |  | febreiro - abril, outubro - novembro | abril - xuño |
 | Rúcula |  | febreiro - abril, setembro - novembro |  | marzo - xuño, outubro - decembro |
@@ -954,7 +954,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Uchuva | febreiro - abril |  | abril - xuño | xullo - outubro |
 | Verdoaga |  | abril - xullo |  | maio - outubro |
 | Verdoaga de inverno |  | febreiro - marzo, setembro - novembro |  | outubro - febreiro, abril - maio |
-| Verza rizada |  | marzo, xullo - agosto | marzo, agosto - setembro | outubro - febreiro, maio - xuño |
+| Verza rizada |  | marzo, setembro | marzo - abril, setembro - outubro | novembro - febreiro, maio - xuño |
 | Xarxa | febreiro - abril |  | abril - xuño | abril - novembro |
 
 ## Case sen xeadas
@@ -965,7 +965,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Aceda |  | febreiro - maio, setembro |  | abril - novembro |
 | Acelga |  | setembro - abril |  | novembro - xuño |
 | Agrón |  | setembro - marzo |  | outubro - maio |
 | Agrón de xardín |  | setembro - marzo |  | outubro - maio |
@@ -976,7 +976,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Amorodo |  |  | outubro - novembro | febreiro - maio |
 | Aneto |  | setembro - marzo |  | outubro - maio |
 | Apio | xullo - setembro |  | outubro - novembro | xaneiro - maio |
-| Apio de folla | xullo - setembro | agosto - setembro | outubro - novembro | xaneiro - maio |
+| Apio de folla | xullo - setembro | setembro | outubro - novembro | xaneiro - maio |
 | Apionabo | xullo - setembro |  | outubro - novembro | xaneiro - maio |
 | Asubiote | febreiro - marzo |  | abril - maio | maio - outubro |
 | Berenxena | xaneiro - febreiro |  | abril - maio | xuño - outubro |
@@ -1022,7 +1022,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Facelia (abono verde) |  | febreiro, outubro - novembro |  | marzo - xuño |
 | Feixón escarlata | marzo | marzo - maio, agosto | abril - maio | maio - xullo, outubro - novembro |
 | Feixón verde | marzo | marzo - maio, agosto | abril - maio | maio - xullo, outubro - novembro |
-| Fiúncho de bulbo | xullo - setembro | agosto - setembro | outubro - novembro | xaneiro - maio |
+| Fiúncho de bulbo | xullo - setembro | setembro | outubro - novembro | xaneiro - maio |
 | Grelos |  | setembro - marzo |  | outubro - maio |
 | Herba dos cóengos |  | outubro - febreiro |  | novembro - abril |
 | Herba limón | xaneiro |  | abril | xullo - novembro |
@@ -1052,7 +1052,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pemento picante | xaneiro - febreiro |  | abril - maio | xuño - outubro |
 | Perexil | setembro | setembro - marzo | outubro - novembro | novembro - xuño |
 | Perexil de raíz |  | xaneiro - febreiro, outubro - novembro |  | febreiro - maio |
-| Pimpinela |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | febreiro - maio, setembro |  | abril - novembro |
 | Planta do curry |  |  | marzo - maio | abril - outubro |
 | Radicchio |  | setembro - outubro |  | novembro - marzo |
 | Ravo |  | setembro - abril |  | outubro - maio |
@@ -1084,7 +1084,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Aceda |  | febreiro - maio, setembro |  | abril - novembro |
 | Acelga |  | setembro - marzo |  | novembro - maio |
 | Agrón |  | outubro - marzo |  | novembro - abril |
 | Agrón de xardín |  | outubro - marzo |  | novembro - abril |
@@ -1171,7 +1171,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pemento picante | xullo - outubro |  | xaneiro - febreiro, setembro - novembro | novembro - maio |
 | Perexil | setembro | setembro - xaneiro | outubro - novembro | novembro - maio |
 | Perexil de raíz |  | outubro - xaneiro |  | febreiro - abril |
-| Pimpinela |  | febreiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | febreiro - maio, setembro |  | abril - novembro |
 | Planta do curry |  |  | marzo - maio | abril - outubro |
 | Radicchio |  | xaneiro - febreiro, setembro - novembro |  | novembro - abril |
 | Ravo |  | outubro - marzo |  | novembro - abril |
@@ -1287,7 +1287,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | xaneiro - febreiro, outubro - novembro |  | decembro - xaneiro, marzo - abril |
 | Pataca |  |  | outubro - novembro | xaneiro - marzo |
 | Pemento | agosto - setembro |  | decembro | marzo - abril |
-| Pemento picante | agosto - setembro |  | decembro | marzo - abril |
+| Pemento picante | xullo - setembro |  | decembro | marzo - abril |
 | Perexil | agosto - setembro | outubro - xaneiro | outubro - novembro | decembro - maio |
 | Perexil de raíz |  | outubro - novembro |  | marzo - xuño |
 | Pimpinela |  | febreiro, outubro - novembro |  | novembro - abril |
@@ -1406,7 +1406,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pak choi |  | xaneiro - febreiro, outubro - novembro |  | febreiro - abril, novembro - decembro |
 | Pataca |  |  | outubro - novembro | decembro - marzo |
 | Pemento | agosto - setembro |  | novembro - decembro | febreiro - abril |
-| Pemento picante | agosto - setembro |  | novembro - decembro | febreiro - abril |
+| Pemento picante | xullo - setembro |  | novembro - decembro | febreiro - abril |
 | Perexil | agosto - setembro | setembro - xaneiro | outubro - novembro | novembro - maio |
 | Perexil de raíz |  | setembro - novembro |  | marzo - xuño |
 | Pimpinela |  | febreiro, setembro - novembro |  | outubro - abril |
@@ -1443,14 +1443,14 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 |---|---|---|---|---|
 | Aceda |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
 | Acelga |  | setembro - xaneiro |  | novembro - maio |
-| Agrón |  | setembro - marzo |  | outubro - maio |
-| Agrón de xardín |  | agosto - abril |  | outubro - maio |
+| Agrón |  | marzo, setembro - novembro |  | outubro - xaneiro, abril - maio |
+| Agrón de xardín |  | marzo - abril, agosto - novembro |  | outubro - xaneiro, abril - maio |
 | Alcachofa | agosto - setembro |  | outubro - novembro | decembro - abril |
 | Allo |  |  | abril - maio, agosto - setembro | novembro - xaneiro |
 | Allo de oso |  |  | marzo - abril | setembro - novembro |
 | Allo porro | agosto - outubro | setembro - outubro | decembro - xaneiro | marzo - setembro |
 | Amorodo |  |  | febreiro - marzo, agosto - outubro | novembro - xaneiro |
-| Aneto |  | setembro - xaneiro |  | novembro - abril |
+| Aneto |  | marzo, setembro - novembro |  | novembro - xaneiro, abril |
 | Apio | agosto - outubro |  | outubro - decembro | febreiro - maio |
 | Apio de folla | agosto - outubro | setembro - xaneiro | outubro - decembro | novembro - maio |
 | Apionabo | agosto - setembro |  | outubro - decembro | marzo - maio |
@@ -1469,16 +1469,16 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Ceboliño | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Ceboliño chinés | agosto - setembro | setembro - novembro | outubro - novembro | outubro - maio |
 | Cenoria |  | agosto - xaneiro |  | novembro - maio |
-| Cerefollo |  | agosto - abril |  | outubro - maio |
+| Cerefollo |  | marzo - abril, agosto - novembro |  | outubro - xaneiro, abril - maio |
 | Chalota |  |  | agosto - outubro | decembro - febreiro |
 | Chirivía |  | agosto - novembro |  | abril - agosto |
-| Chícharo |  | agosto - decembro |  | novembro - febreiro |
-| Chícharo de vaíña |  | agosto - decembro |  | novembro - febreiro |
-| Chícharo marrowfat |  | agosto - novembro |  | novembro - febreiro |
-| Coandro |  | setembro - marzo |  | outubro - maio |
+| Chícharo |  | agosto - novembro |  | novembro - xaneiro |
+| Chícharo de vaíña |  | agosto - novembro |  | novembro - xaneiro |
+| Chícharo marrowfat |  | agosto - novembro |  | novembro - xaneiro |
+| Coandro |  | marzo, setembro - novembro |  | outubro - xaneiro, abril - maio |
 | Cogombriño | setembro - novembro | outubro - decembro | outubro - decembro | decembro - abril |
 | Cogombro | setembro - novembro |  | outubro - decembro | decembro - abril |
-| Col chinesa | decembro - xaneiro | xaneiro | xaneiro - febreiro | marzo - maio |
+| Col chinesa | decembro - xaneiro | febreiro | febreiro | marzo - maio |
 | Col de Milán | agosto - xaneiro |  | outubro - marzo | marzo - agosto |
 | Col negra | setembro - outubro | novembro | decembro - xaneiro | abril - agosto |
 | Coles de Bruxelas | agosto - outubro | setembro - outubro | outubro - decembro | abril - agosto |
@@ -1489,7 +1489,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Escarola | novembro - decembro | decembro - xaneiro | xaneiro - febreiro | febreiro - maio |
 | Escarola rizada | novembro - decembro | decembro - marzo | decembro - febreiro | febreiro - maio |
 | Escorzoneira |  | agosto - novembro |  | abril - setembro |
-| Espinaca |  | febreiro - abril, agosto - outubro |  | marzo - maio, outubro - decembro |
+| Espinaca |  | marzo - abril, agosto - outubro |  | abril - maio, outubro - decembro |
 | Espinaca de Nova Zelandia | setembro - outubro | outubro - novembro | outubro - decembro | decembro - abril |
 | Espárrago |  |  | setembro - outubro | outubro - decembro |
 | Estevia |  |  | outubro - decembro | decembro - abril |
@@ -1499,15 +1499,15 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Feixón escarlata | setembro - outubro | outubro - decembro | outubro - decembro | decembro - abril |
 | Feixón verde | setembro - outubro | outubro - xaneiro | outubro - decembro | decembro - abril |
 | Fiúncho de bulbo | setembro - outubro | decembro - xaneiro | outubro - xaneiro | febreiro - maio |
-| Grelos |  | febreiro - abril, agosto - novembro |  | marzo - maio, outubro - decembro |
-| Herba dos cóengos |  | febreiro - abril |  | abril - setembro |
+| Grelos |  | marzo - abril, agosto - novembro |  | abril - maio, outubro - decembro |
+| Herba dos cóengos |  | marzo - abril |  | abril - setembro |
 | Herba limón | agosto - setembro |  | novembro - decembro | xaneiro - abril |
 | Herba luísa |  |  | outubro - novembro | novembro - abril |
 | Hisopo | agosto - outubro |  | outubro - novembro | novembro - abril |
 | Lavanda | agosto - setembro |  | setembro - novembro | novembro - febreiro |
-| Leituga | agosto - setembro | agosto - marzo | setembro - febreiro | outubro - maio |
-| Leituga iceberg | agosto - outubro | setembro - decembro | setembro - decembro | novembro - abril |
-| Leituga romana | agosto - setembro | setembro - xaneiro | setembro - novembro | novembro - abril |
+| Leituga | agosto - setembro | marzo, agosto - novembro | setembro - novembro | outubro - xaneiro, abril - maio |
+| Leituga iceberg | agosto - outubro | setembro - novembro | setembro - novembro | novembro - xaneiro, abril |
+| Leituga romana | agosto - setembro | setembro - novembro | setembro - novembro | novembro - xaneiro, abril |
 | Levístico | agosto - outubro |  | setembro - novembro | outubro - maio |
 | Lombarda | decembro - xaneiro, agosto - outubro | xaneiro, setembro - novembro | febreiro - marzo, outubro - decembro | febreiro - xuño |
 | Loureiro |  |  | outubro - novembro | xaneiro - decembro |
@@ -1517,22 +1517,22 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Melón | setembro - outubro |  | outubro - decembro | xaneiro - abril |
 | Menta |  |  | setembro - decembro | outubro - maio |
 | Millo doce | setembro - novembro | outubro - decembro | outubro - decembro | xaneiro - abril |
-| Mizuna |  | febreiro - abril, agosto - novembro |  | marzo - maio, outubro - decembro |
+| Mizuna |  | marzo - abril, agosto - novembro |  | abril - maio, outubro - decembro |
 | Mostaza branca (abono verde) |  | agosto - abril |  | outubro - maio |
-| Nabo |  | xaneiro - marzo, agosto - outubro |  | marzo - maio, outubro - decembro |
+| Nabo |  | febreiro - marzo, agosto - outubro |  | marzo - maio, outubro - decembro |
 | Oca | agosto - outubro |  | outubro - novembro | maio - xuño |
 | Ourego | agosto - outubro |  | outubro - novembro | novembro - maio |
-| Pak choi |  | xaneiro - marzo, setembro - novembro |  | febreiro - maio, outubro - decembro |
+| Pak choi |  | febreiro - marzo, setembro - novembro |  | marzo - maio, outubro - decembro |
 | Pataca |  |  | setembro - novembro | novembro - abril |
 | Pemento | agosto - setembro |  | outubro - decembro | xaneiro - abril |
-| Pemento picante | agosto - setembro |  | outubro - decembro | xaneiro - abril |
+| Pemento picante | xullo - setembro |  | outubro - decembro | xaneiro - abril |
 | Perexil | agosto - setembro | agosto - xaneiro | setembro - novembro | outubro - maio |
 | Perexil de raíz |  | agosto - novembro |  | marzo - xuño |
 | Pimpinela |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
 | Planta do curry |  |  | setembro - novembro | outubro - abril |
 | Radicchio |  | decembro - xaneiro |  | marzo - xuño |
-| Ravo |  | agosto - abril |  | outubro - maio |
-| Ravo daikon |  | xaneiro - marzo, agosto - outubro |  | marzo - maio, outubro - decembro |
+| Ravo |  | marzo - abril, agosto - novembro |  | outubro - xaneiro, abril - maio |
+| Ravo daikon |  | febreiro - marzo, agosto - outubro |  | marzo - maio, outubro - decembro |
 | Ravo picante |  |  | agosto - outubro | abril - xuño |
 | Remolacha |  | setembro - xaneiro |  | decembro - maio |
 | Repolo | decembro - xaneiro, agosto - outubro |  | febreiro - marzo, outubro - decembro | febreiro - xuño |
@@ -1540,7 +1540,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Romanesco | setembro - xaneiro |  | febreiro - marzo, outubro - decembro | febreiro - xuño |
 | Romeu |  |  | setembro - decembro | xaneiro - decembro |
 | Ruibarbo |  |  | abril - maio, agosto - outubro | outubro - decembro |
-| Rúcula |  | agosto - abril |  | outubro - maio |
+| Rúcula |  | marzo - abril, agosto - novembro |  | outubro - xaneiro, abril - maio |
 | Sandía | setembro - novembro |  | novembro - decembro | xaneiro - abril |
 | Segorella | agosto - outubro | outubro - novembro | outubro - novembro | novembro - abril |
 | Shiso | agosto - outubro |  | outubro - decembro | novembro - abril |
@@ -1549,7 +1549,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Tupinambo |  |  | agosto - outubro | abril - setembro |
 | Uchuva | agosto - outubro |  | outubro - decembro | xaneiro - abril |
 | Verdoaga |  | outubro - xaneiro |  | novembro - abril |
-| Verdoaga de inverno |  | febreiro - abril |  | abril - setembro |
+| Verdoaga de inverno |  | marzo - abril |  | abril - setembro |
 | Verza rizada |  | setembro - decembro | decembro - xaneiro | abril - agosto |
 | Xarxa | agosto - outubro |  | outubro - decembro | outubro - maio |
 
@@ -1560,7 +1560,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Aceda |  | marzo, agosto - novembro |  | outubro - maio |
 | Acelga |  | febreiro - marzo, agosto - novembro |  | novembro - xuño |
 | Agrón |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
 | Agrón de xardín |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
@@ -1570,13 +1570,13 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Allo porro | agosto - setembro | setembro - outubro | novembro - decembro | marzo - setembro |
 | Amorodo |  |  | marzo - abril, setembro | outubro - decembro |
 | Aneto |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
-| Apio | agosto - outubro |  | outubro - decembro | febreiro - maio |
-| Apio de folla | agosto - outubro | setembro - xaneiro | outubro - decembro | novembro - maio |
-| Apionabo | agosto - setembro |  | outubro - decembro | marzo - maio |
+| Apio | agosto - outubro |  | outubro - novembro | febreiro - maio |
+| Apio de folla | agosto - outubro | setembro - novembro | outubro - novembro | novembro - maio |
+| Apionabo | agosto - setembro |  | outubro - novembro | marzo - maio |
 | Asubiote | agosto - novembro |  | outubro - decembro | novembro - abril |
 | Berenxena | agosto - setembro |  | outubro - decembro | xaneiro - abril |
-| Borraxe |  | setembro - decembro |  | novembro - abril |
-| Brócoli | agosto - xaneiro |  | outubro - marzo | decembro - xuño |
+| Borraxe |  | setembro - novembro |  | novembro - abril |
+| Brócoli | xaneiro - febreiro, agosto |  | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
 | Cabaciña | setembro - novembro | outubro - decembro | outubro - decembro | decembro - abril |
 | Cabaza | setembro - novembro | outubro - decembro | outubro - decembro | marzo - abril |
 | Caléndula |  | agosto - novembro |  | novembro - maio |
@@ -1584,7 +1584,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Cebola (de bulbiños) |  |  | agosto - outubro | decembro - febreiro |
 | Cebola (de semente) | marzo, xullo - agosto | febreiro - marzo, agosto - setembro | abril - maio, setembro | novembro - febreiro |
 | Cebola vermella |  |  | agosto - outubro | decembro - febreiro |
-| Ceboleta |  | agosto - marzo |  | outubro - maio |
+| Ceboleta |  | marzo, agosto - novembro |  | outubro - maio |
 | Ceboliño | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Ceboliño chinés | agosto - setembro | setembro - novembro | outubro - novembro | outubro - maio |
 | Cenoria |  | febreiro - marzo, agosto - novembro |  | novembro - febreiro, abril - xuño |
@@ -1595,18 +1595,18 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Chícharo de vaíña |  | abril - maio, xullo - setembro |  | outubro - decembro |
 | Chícharo marrowfat |  | abril - maio, xullo - setembro |  | outubro - decembro |
 | Coandro |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
-| Cogombriño | setembro - novembro | outubro - decembro | outubro - decembro | decembro - abril |
-| Cogombro | setembro - novembro |  | outubro - decembro | decembro - abril |
-| Col chinesa | decembro - xaneiro | xaneiro | xaneiro - febreiro | marzo - maio |
-| Col de Milán | agosto - xaneiro |  | outubro - marzo | marzo - agosto |
-| Col negra | decembro - febreiro, agosto | xaneiro - febreiro, setembro | febreiro - marzo, setembro | abril - agosto, novembro - decembro |
-| Coles de Bruxelas | agosto - outubro | setembro - outubro | outubro - decembro | abril - agosto |
-| Coliflor | decembro - xaneiro, agosto - outubro |  | febreiro - marzo, outubro - decembro | decembro - xuño |
-| Coliflor de inverno | decembro - xaneiro | decembro - xaneiro | xaneiro - febreiro | setembro - novembro |
-| Colirrábano | decembro - febreiro, agosto | xaneiro - febreiro, setembro | febreiro - marzo, setembro | abril - agosto, novembro - decembro |
+| Cogombriño | setembro - outubro | novembro - decembro | outubro - novembro | decembro - marzo |
+| Cogombro | setembro - outubro |  | outubro - novembro | decembro - marzo |
+| Col chinesa | febreiro | marzo | marzo - abril | maio - xuño |
+| Col de Milán | xaneiro - febreiro, agosto |  | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
+| Col negra | xaneiro - febreiro, agosto | marzo, setembro | marzo - abril, setembro - outubro | maio - agosto, novembro - decembro |
+| Coles de Bruxelas | decembro - xaneiro | novembro | marzo | xullo - setembro |
+| Coliflor | xaneiro - febreiro, agosto |  | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
+| Coliflor de inverno | xaneiro - febreiro | marzo | marzo - abril | setembro - novembro |
+| Colirrábano | xaneiro - febreiro, agosto | marzo, setembro | marzo - abril, setembro - outubro | maio - agosto, novembro - decembro |
 | Endivia |  | novembro - decembro |  | maio - setembro |
-| Escarola | xaneiro - febreiro | xaneiro - marzo | febreiro - abril | marzo - xullo |
-| Escarola rizada | xaneiro - febreiro | xaneiro - marzo | febreiro - abril | marzo - xullo |
+| Escarola | xaneiro - febreiro | marzo | marzo - abril | maio - xullo |
+| Escarola rizada | xaneiro - febreiro | marzo | marzo - abril | maio - xullo |
 | Escorzoneira |  | agosto - novembro |  | abril - setembro |
 | Espinaca |  | marzo - maio, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Espinaca de Nova Zelandia | setembro - outubro | outubro - novembro | outubro - decembro | decembro - abril |
@@ -1617,7 +1617,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Facelia (abono verde) |  | agosto - abril |  | outubro - maio |
 | Feixón escarlata | setembro - outubro | outubro - decembro | outubro - decembro | decembro - abril |
 | Feixón verde | setembro - outubro | outubro - xaneiro | outubro - decembro | decembro - abril |
-| Fiúncho de bulbo | setembro - outubro | decembro - xaneiro | outubro - xaneiro | febreiro - maio |
+| Fiúncho de bulbo | febreiro | marzo | marzo - abril | maio - agosto |
 | Grelos |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
 | Herba dos cóengos |  | marzo - maio, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Herba limón | agosto - setembro |  | novembro - decembro | xaneiro - abril |
@@ -1628,7 +1628,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Leituga iceberg | febreiro - marzo, xullo - agosto | marzo - abril, agosto - outubro | marzo - maio, setembro - novembro | abril - xuño, outubro - decembro |
 | Leituga romana | febreiro - marzo, xullo - agosto | marzo - abril, agosto - outubro | marzo - maio, setembro - novembro | abril - xuño, outubro - decembro |
 | Levístico | agosto - outubro |  | setembro - novembro | outubro - maio |
-| Lombarda | decembro - xaneiro, agosto - outubro | xaneiro, setembro - novembro | febreiro - marzo, outubro - decembro | febreiro - xuño |
+| Lombarda | xaneiro - febreiro, agosto | setembro | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
 | Loureiro |  |  | outubro - novembro | xaneiro - decembro |
 | Macela |  | marzo - abril, agosto - novembro |  | novembro - febreiro |
 | Maiorana | agosto - outubro |  | outubro - decembro | novembro - abril |
@@ -1641,22 +1641,22 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Nabo |  | febreiro - abril, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Oca | agosto - outubro |  | outubro - novembro | maio - xuño |
 | Ourego | agosto - outubro |  | outubro - novembro | novembro - maio |
-| Pak choi |  | xaneiro - marzo, setembro - novembro |  | febreiro - maio, outubro - decembro |
+| Pak choi |  | marzo - abril |  | abril - xuño |
 | Pataca |  |  | agosto - outubro | decembro - febreiro |
 | Pemento | agosto - setembro |  | outubro - decembro | xaneiro - abril |
-| Pemento picante | agosto - setembro |  | outubro - decembro | xaneiro - abril |
-| Perexil | agosto - setembro | agosto - xaneiro | setembro - novembro | outubro - maio |
+| Pemento picante | xullo - setembro |  | outubro - decembro | xaneiro - abril |
+| Perexil | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Perexil de raíz |  | agosto - novembro |  | marzo - xuño |
-| Pimpinela |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | marzo, agosto - novembro |  | outubro - maio |
 | Planta do curry |  |  | setembro - novembro | outubro - abril |
-| Radicchio |  | xaneiro - marzo |  | marzo - xullo |
+| Radicchio |  | marzo |  | maio - xullo |
 | Ravo |  | marzo - maio, agosto - novembro |  | abril - xuño, setembro - decembro |
 | Ravo daikon |  | febreiro - abril, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Ravo picante |  |  | agosto - outubro | abril - xuño |
 | Remolacha |  | febreiro - marzo, agosto - novembro |  | novembro - febreiro, abril - xuño |
-| Repolo | decembro - xaneiro, agosto - outubro |  | febreiro - marzo, outubro - decembro | febreiro - xuño |
-| Repolo de punta | agosto - setembro | setembro - outubro | setembro - novembro | novembro - abril |
-| Romanesco | setembro - xaneiro |  | febreiro - marzo, outubro - decembro | febreiro - xuño |
+| Repolo | xaneiro - febreiro, agosto |  | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
+| Repolo de punta | xaneiro - febreiro, agosto | setembro | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
+| Romanesco | xaneiro - febreiro, agosto |  | marzo - abril, setembro - outubro | maio - setembro, novembro - decembro |
 | Romeu |  |  | setembro - decembro | xaneiro - decembro |
 | Ruibarbo |  |  | abril - maio, agosto - outubro | outubro - decembro |
 | Rúcula |  | marzo - maio, agosto - outubro |  | abril - xuño, setembro - decembro |
@@ -1669,7 +1669,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Uchuva | agosto - outubro |  | outubro - decembro | xaneiro - abril |
 | Verdoaga |  | outubro - xaneiro |  | novembro - abril |
 | Verdoaga de inverno |  | marzo - maio, agosto - setembro |  | abril - agosto, outubro - novembro |
-| Verza rizada |  | xaneiro - febreiro, setembro | febreiro - marzo, setembro | abril - agosto, novembro - decembro |
+| Verza rizada |  | marzo, setembro | marzo - abril, setembro - outubro | maio - agosto, novembro - decembro |
 | Xarxa | agosto - outubro |  | outubro - decembro | outubro - maio |
 
 ## Hemisferio sur, case sen xeadas
@@ -1679,7 +1679,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Aceda |  | marzo, agosto - novembro |  | outubro - maio |
 | Acelga |  | marzo - outubro |  | maio - decembro |
 | Agrón |  | marzo - setembro |  | abril - novembro |
 | Agrón de xardín |  | marzo - setembro |  | abril - novembro |
@@ -1690,7 +1690,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Amorodo |  |  | abril - maio | agosto - novembro |
 | Aneto |  | marzo - setembro |  | abril - novembro |
 | Apio | xaneiro - marzo |  | abril - maio | xullo - novembro |
-| Apio de folla | xaneiro - marzo | febreiro - marzo | abril - maio | xullo - novembro |
+| Apio de folla | xaneiro - marzo | marzo | abril - maio | xullo - novembro |
 | Apionabo | xaneiro - marzo |  | abril - maio | xullo - novembro |
 | Asubiote | agosto - setembro |  | outubro - novembro | novembro - abril |
 | Berenxena | xullo - agosto |  | outubro - novembro | decembro - abril |
@@ -1736,7 +1736,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Facelia (abono verde) |  | abril - maio, agosto |  | setembro - decembro |
 | Feixón escarlata | setembro | febreiro, setembro - novembro | outubro - novembro | novembro - xaneiro, abril - maio |
 | Feixón verde | setembro | febreiro, setembro - novembro | outubro - novembro | novembro - xaneiro, abril - maio |
-| Fiúncho de bulbo | xaneiro - marzo | febreiro - marzo | abril - maio | xullo - novembro |
+| Fiúncho de bulbo | xaneiro - marzo | marzo | abril - maio | xullo - novembro |
 | Grelos |  | marzo - setembro |  | abril - novembro |
 | Herba dos cóengos |  | abril - agosto |  | maio - outubro |
 | Herba limón | xullo |  | outubro | xaneiro - maio |
@@ -1766,7 +1766,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pemento picante | xullo - agosto |  | outubro - novembro | decembro - abril |
 | Perexil | marzo | marzo - setembro | abril - maio | maio - decembro |
 | Perexil de raíz |  | abril - maio, xullo - agosto |  | agosto - novembro |
-| Pimpinela |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | marzo, agosto - novembro |  | outubro - maio |
 | Planta do curry |  |  | setembro - novembro | outubro - abril |
 | Radicchio |  | marzo - abril |  | maio - setembro |
 | Ravo |  | marzo - outubro |  | abril - novembro |
@@ -1798,7 +1798,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Aceda |  | marzo, agosto - novembro |  | outubro - maio |
 | Acelga |  | febreiro - setembro |  | abril - decembro |
 | Agrón |  | marzo - setembro |  | abril - outubro |
 | Agrón de xardín |  | marzo - setembro |  | abril - outubro |
@@ -1885,7 +1885,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pemento picante | xaneiro, xullo - agosto |  | febreiro, setembro - outubro | decembro - xuño |
 | Perexil | marzo | marzo - agosto | abril - maio | abril - novembro |
 | Perexil de raíz |  | marzo - xuño |  | xullo - outubro |
-| Pimpinela |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | marzo, agosto - novembro |  | outubro - maio |
 | Planta do curry |  |  | setembro - novembro | outubro - abril |
 | Radicchio |  | marzo - maio |  | maio - setembro |
 | Ravo |  | marzo - setembro |  | abril - outubro |
@@ -1916,7 +1916,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 
 | Cultivo | Sementar en sementeiro | Sementar fóra | Transplantar | Colleitar |
 |---|---|---|---|---|
-| Aceda |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Aceda |  | marzo, agosto - novembro |  | outubro - maio |
 | Acelga |  | marzo - setembro |  | maio - novembro |
 | Agrón |  | abril - setembro |  | maio - outubro |
 | Agrón de xardín |  | abril - setembro |  | maio - outubro |
@@ -2003,7 +2003,7 @@ Orientación en meses enteiros. Mira sempre o tempo e a última xeada na túa pr
 | Pemento picante | xaneiro - abril |  | marzo - maio, xullo - agosto | maio - novembro |
 | Perexil | marzo | marzo - xullo | abril - maio | maio - novembro |
 | Perexil de raíz |  | abril - xullo |  | agosto - outubro |
-| Pimpinela |  | febreiro - marzo, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | marzo, agosto - novembro |  | outubro - maio |
 | Planta do curry |  |  | setembro - novembro | outubro - abril |
 | Radicchio |  | marzo - maio, xullo - agosto |  | maio - outubro |
 | Ravo |  | abril - setembro |  | maio - outubro |

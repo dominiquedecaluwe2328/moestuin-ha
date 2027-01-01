@@ -1008,3 +1008,104 @@ postpone_job:
       required: false
       selector:
         date:
+
+save_sow_tray:
+  fields:
+    tray:
+      required: false
+      selector:
+        text:
+    name:
+      required: false
+      example: "Vensterbank"
+      selector:
+        text:
+    columns:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    rows:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    temperature:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 45
+          mode: box
+
+delete_sow_tray:
+  fields:
+    tray:
+      required: true
+      selector:
+        text:
+
+sow_in_tray:
+  fields:
+    tray:
+      required: true
+      selector:
+        text:
+    crop:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    plant:
+      required: false
+      example: "Tomaat"
+      selector:
+        text:
+    cells:
+      required: true
+      example: "[0, 1, 2]"
+      selector:
+        object:
+    date:
+      required: false
+      selector:
+        date:
+
+check_seedlings:
+  fields:
+    plant:
+      required: true
+      example: "Tomaat"
+      selector:
+        text:
+    empty:
+      required: true
+      example: "[2]"
+      selector:
+        object:
+
+plant_from_tray:
+  fields:
+    plant:
+      required: true
+      example: "Tomaat"
+      selector:
+        text:
+    bed:
+      required: false
+      example: "Bed 1"
+      selector:
+        text:
+    cells:
+      required: false
+      example: "[0, 1]"
+      selector:
+        object:
+    date:
+      required: false
+      selector:
+        date:

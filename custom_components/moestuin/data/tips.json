@@ -556,8 +556,7 @@
      "temperate",
      "continental",
      "cool",
-     "nordic",
-     "mild"
+     "nordic"
     ],
     "not_zones": [
      "inland"
@@ -674,6 +673,7 @@
     "nl": "Zaai nu geen sla of radijs meer buiten: in de hitte schieten ze door. In september kan het weer.",
     "en": "Stop sowing lettuce and radishes outside for now: they bolt in the heat. In September you can start again.",
     "zones": [
+     "mild",
      "inland"
     ]
    }
@@ -700,8 +700,7 @@
     "en": "Sow endive now, and later this month winter purslane and lamb's lettuce for autumn.",
     "zones": [
      "temperate",
-     "continental",
-     "mild"
+     "continental"
     ]
    },
    {
@@ -882,8 +881,7 @@
     "zones": [
      "temperate",
      "continental",
-     "cool",
-     "mild"
+     "cool"
     ],
     "not_zones": [
      "inland"
@@ -1063,6 +1061,13 @@
     "en": "The second season begins: sow spinach, radishes, rocket and carrots now that the heat is over.",
     "zones": [
      "inland"
+    ]
+   },
+   {
+    "nl": "Zaai nu weer spinazie, sla, radijs en rucola: de ergste hitte is voorbij.",
+    "en": "Sow spinach, lettuce, radishes and rocket again now that the worst heat is over.",
+    "zones": [
+     "mild"
     ]
    }
   ],

@@ -3585,6 +3585,383 @@
     ],
     "water_l_m2_week": 15
    }
+  ],
+  "spinach": [
+   {
+    "id": "spinach_winter",
+    "name": {
+     "nl": "Winterspinazie",
+     "en": "Winter spinach"
+    },
+    "type": {
+     "nl": "alle winterrassen, kunnen goed tegen kou",
+     "en": "all winter varieties, cope well with cold"
+    },
+    "season": "winter",
+    "sow_indoors": [],
+    "sow_outdoors": [
+     9,
+     10
+    ],
+    "plant_out": [],
+    "harvest": [
+     3,
+     4,
+     5
+    ],
+    "days_to_harvest": 100,
+    "sun": "partial_shade",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -8,
+    "germination_min_c": 5,
+    "spacing_cm": 10,
+    "row_spacing_cm": 20,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het winterspinazie is? Kies dan deze. De jonge planten blijven de winter over staan en groeien door zodra het lichter wordt.",
+      "en": "Not sure which variety you have, only that it is winter spinach? Then choose this. The young plants stand through the winter and grow on as soon as the days get lighter."
+     },
+     "thinning": {
+      "nl": "Zaai buiten dun in rijen van 20 cm uit elkaar. Dun uit tot 10 cm in de rij zodra de plantjes 2 à 3 echte blaadjes hebben.",
+      "en": "Sow thinly outdoors in rows 20 cm apart. Thin to 10 cm in the row once seedlings have 2 to 3 true leaves."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+     },
+     "fertilizer": {
+      "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+      "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+     },
+     "care": {
+      "nl": "Leg bij strenge vorst vlies of stro over de planten en haal het weg zodra het dooit. Pluk een paar buitenste bladeren per plant, dan kun je vaker oogsten.",
+      "en": "Cover the plants with fleece or straw in severe frost and take it off as soon as it thaws. Pick a few outer leaves per plant, so you can harvest more often."
+     },
+     "taste": {
+      "nl": "Zacht, licht mineraal.",
+      "en": "Soft, slightly mineral."
+     },
+     "cooking": {
+      "nl": "Jong rauw in salade, ouder kort slinken of stoven.",
+      "en": "Young leaves raw, older leaves wilted or braised."
+     },
+     "dishes": {
+      "nl": "Spinazie met ei, quiche, spinazie à la crème.",
+      "en": "Spinach with egg, quiche, creamed spinach."
+     }
+    },
+    "aliases": [
+     "Spinazie winter",
+     "Overwintering spinach"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "spinach_summer",
+    "name": {
+     "nl": "Zomerspinazie",
+     "en": "Summer spinach"
+    },
+    "type": {
+     "nl": "alle zomerrassen, schieten minder snel door",
+     "en": "all summer varieties, slower to bolt"
+    },
+    "season": "summer",
+    "sow_indoors": [],
+    "sow_outdoors": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "plant_out": [],
+    "harvest": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 40,
+    "sun": "partial_shade",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -8,
+    "germination_min_c": 5,
+    "spacing_cm": 8,
+    "row_spacing_cm": 20,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het zomerspinazie is? Kies dan deze. Zomerrassen komen minder snel in bloei bij lange dagen en warmte.",
+      "en": "Not sure which variety you have, only that it is summer spinach? Then choose this. Summer varieties are slower to flower in long days and heat."
+     },
+     "thinning": {
+      "nl": "Zaai buiten dun in rijen van 20 cm uit elkaar. Dun uit tot 8 cm in de rij en eet de plantjes die je weghaalt gewoon op.",
+      "en": "Sow thinly outdoors in rows 20 cm apart. Thin to 8 cm in the row and simply eat the seedlings you remove."
+     },
+     "water": {
+      "nl": "Laat de grond niet uitdrogen: ongeveer 20 l/m² per week bij droog weer. Droge grond laat spinazie snel doorschieten.",
+      "en": "Do not let the soil dry out: about 20 l/m² per week in dry weather. Dry soil soon makes spinach bolt."
+     },
+     "fertilizer": {
+      "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+      "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+     },
+     "care": {
+      "nl": "Kies een plek met schaduw in de middag en leg een laagje mulch op de grond. Zaai elke 2 tot 3 weken een klein stukje en oogst op tijd, voor er bloemstengels komen.",
+      "en": "Choose a spot with afternoon shade and put a thin layer of mulch on the soil. Sow a small patch every 2 to 3 weeks and harvest in time, before flower stalks appear."
+     },
+     "taste": {
+      "nl": "Zacht, licht mineraal.",
+      "en": "Soft, slightly mineral."
+     },
+     "cooking": {
+      "nl": "Jong rauw in salade, ouder kort slinken of stoven.",
+      "en": "Young leaves raw, older leaves wilted or braised."
+     },
+     "dishes": {
+      "nl": "Spinazie met ei, quiche, spinazie à la crème.",
+      "en": "Spinach with egg, quiche, creamed spinach."
+     }
+    },
+    "aliases": [
+     "Spinazie zomer"
+    ],
+    "water_l_m2_week": 20
+   },
+   {
+    "id": "spinach_large",
+    "name": {
+     "nl": "Grootbladige spinazie",
+     "en": "Large-leaved spinach"
+    },
+    "type": {
+     "nl": "grote, dikke bladeren (wilde spinazie)",
+     "en": "large, thick leaves"
+    },
+    "season": "spring",
+    "sow_indoors": [],
+    "sow_outdoors": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "plant_out": [],
+    "harvest": [
+     5,
+     6,
+     10,
+     11
+    ],
+    "days_to_harvest": 50,
+    "sun": "partial_shade",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -8,
+    "germination_min_c": 5,
+    "spacing_cm": 20,
+    "row_spacing_cm": 30,
+    "tips": {
+     "about": {
+      "nl": "Spinazie die je laat uitgroeien tot grote, dikke bladeren. In de winkel heet dit vaak wilde spinazie. Lekker om te roerbakken, want het blad slinkt minder.",
+      "en": "Spinach you let grow into large, thick leaves. Good for stir-frying, as the leaves shrink less."
+     },
+     "thinning": {
+      "nl": "Zaai buiten dun in rijen van 30 cm uit elkaar. Dun uit tot 20 cm in de rij: met genoeg ruimte worden de bladeren het grootst.",
+      "en": "Sow thinly outdoors in rows 30 cm apart. Thin to 20 cm in the row: with enough room the leaves grow largest."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+     },
+     "fertilizer": {
+      "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+      "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+     },
+     "care": {
+      "nl": "Pluk de buitenste bladeren en laat het hart staan, dan groeit de plant door. Jong geplukt blad is ook lekker in salade.",
+      "en": "Pick the outer leaves and leave the heart, so the plant keeps growing. Leaves picked young are good in salads too."
+     },
+     "taste": {
+      "nl": "Zacht, licht mineraal.",
+      "en": "Soft, slightly mineral."
+     },
+     "cooking": {
+      "nl": "Jong rauw in salade, ouder kort slinken of stoven.",
+      "en": "Young leaves raw, older leaves wilted or braised."
+     },
+     "dishes": {
+      "nl": "Spinazie met ei, quiche, spinazie à la crème.",
+      "en": "Spinach with egg, quiche, creamed spinach."
+     }
+    },
+    "aliases": [
+     "Wilde spinazie",
+     "Reuzenspinazie",
+     "Savoy spinach"
+    ],
+    "water_l_m2_week": 15
+   },
+   {
+    "id": "spinach_baby",
+    "name": {
+     "nl": "Babyspinazie",
+     "en": "Baby spinach"
+    },
+    "type": {
+     "nl": "kleine blaadjes voor salade",
+     "en": "small leaves for salads"
+    },
+    "season": "spring",
+    "sow_indoors": [],
+    "sow_outdoors": [
+     3,
+     4,
+     8,
+     9
+    ],
+    "plant_out": [],
+    "harvest": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "days_to_harvest": 30,
+    "sun": "partial_shade",
+    "water": "medium",
+    "feeding": "medium",
+    "soil": "rich",
+    "min_temp_c": -8,
+    "germination_min_c": 5,
+    "spacing_cm": 3,
+    "row_spacing_cm": 10,
+    "tips": {
+     "about": {
+      "nl": "Spinazie die je heel jong plukt, als de blaadjes zo lang zijn als je vinger. Dat kan met bijna elk ras, ook in een pot of bak.",
+      "en": "Spinach you pick very young, when the leaves are as long as your finger. Almost any variety will do, in a pot or planter too."
+     },
+     "thinning": {
+      "nl": "Zaai dicht op elkaar, in rijen van 10 cm uit elkaar. Uitdunnen is niet nodig.",
+      "en": "Sow densely, in rows 10 cm apart. There is no need to thin."
+     },
+     "water": {
+      "nl": "Houd de grond licht vochtig: ±15 l/m² per week in droge periodes, liefst 's ochtends aan de voet.",
+      "en": "Keep the soil lightly moist: about 15 l/m² per week in dry spells, preferably in the morning at the base."
+     },
+     "fertilizer": {
+      "nl": "Middelmatige eter: werk compost door de grond en geef halverwege de groei eventueel wat organische mest.",
+      "en": "Medium feeder: dig in compost and optionally give some organic fertiliser halfway through growth."
+     },
+     "care": {
+      "nl": "Knip de blaadjes na 4 tot 6 weken af, vlak boven het hart. Vaak groeien ze dan nog een keer aan. Zaai elke 2 weken een klein stukje voor steeds vers blad.",
+      "en": "Cut the leaves after 4 to 6 weeks, just above the heart. They often grow back once more. Sow a small patch every 2 weeks for a steady supply of fresh leaves."
+     },
+     "taste": {
+      "nl": "Zacht, licht mineraal.",
+      "en": "Soft, slightly mineral."
+     },
+     "cooking": {
+      "nl": "Jong rauw in salade, ouder kort slinken of stoven.",
+      "en": "Young leaves raw, older leaves wilted or braised."
+     },
+     "dishes": {
+      "nl": "Spinazie met ei, quiche, spinazie à la crème.",
+      "en": "Spinach with egg, quiche, creamed spinach."
+     }
+    },
+    "aliases": [
+     "Kleinbladige spinazie",
+     "Small-leaved spinach",
+     "Baby leaf spinach"
+    ],
+    "water_l_m2_week": 15
+   }
+  ],
+  "cucumber": [
+   {
+    "id": "cucumber_snack",
+    "name": {
+     "nl": "Snackkomkommer",
+     "en": "Snack cucumber"
+    },
+    "type": {
+     "nl": "kleine komkommers om zo op te eten",
+     "en": "small cucumbers to eat whole"
+    },
+    "sow_indoors": [
+     4,
+     5
+    ],
+    "sow_outdoors": [],
+    "plant_out": [
+     5,
+     6
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "days_to_harvest": 60,
+    "sun": "full_sun",
+    "water": "high",
+    "feeding": "heavy",
+    "soil": "rich",
+    "min_temp_c": 12,
+    "germination_min_c": 18,
+    "spacing_cm": 50,
+    "row_spacing_cm": 100,
+    "tips": {
+     "about": {
+      "nl": "Weet je niet welk ras je hebt, maar wel dat het een snackkomkommer is? Kies dan deze. De meeste rassen vormen ook vruchten zonder bijen, dus ze doen het goed in een kas.",
+      "en": "Not sure which variety you have, only that it is a snack cucumber? Then choose this. Most varieties set fruit without bees too, so they do well in a greenhouse."
+     },
+     "thinning": {
+      "nl": "Zaai binnen in een zaaibak of potjes. Verspeen bij het eerste echte blad naar een eigen potje en plant uit op 50 cm in de rij, 100 cm tussen de rijen.",
+      "en": "Sow indoors in a tray or pots. Prick out into single pots at the first true leaf and plant out 50 cm apart, 100 cm between rows."
+     },
+     "water": {
+      "nl": "Veel water nodig: nooit laten uitdrogen, ±25 l/m² per week bij droog weer, aan de voet en liefst 's ochtends.",
+      "en": "Needs plenty of water: never let it dry out, about 25 l/m² per week in dry weather, at the base and preferably in the morning."
+     },
+     "fertilizer": {
+      "nl": "Zware eter: werk ruim compost of goed verteerde stalmest door de grond en geef elke 2 tot 4 weken organische bijmest.",
+      "en": "Heavy feeder: dig in plenty of compost or well-rotted manure and give organic feed every 2 to 4 weeks."
+     },
+     "care": {
+      "nl": "Laat de plant langs een net of touw klimmen en zet hem pas na half mei buiten. Pluk om de dag vruchten van 8 tot 12 cm, dan komen er steeds nieuwe bij. Geef bij grote hitte schaduw in de middag en extra water, anders worden de vruchten bitter.",
+      "en": "Let the plant climb a net or string and only plant it out after mid-May. Pick fruits of 8 to 12 cm every other day, so new ones keep coming. In great heat give afternoon shade and extra water, or the fruits turn bitter."
+     },
+     "taste": {
+      "nl": "Fris, knapperig en licht zoet.",
+      "en": "Fresh, crunchy and slightly sweet."
+     },
+     "cooking": {
+      "nl": "Rauw met schil, heel of in reepjes, of kort ingelegd.",
+      "en": "Raw with the skin on, whole or in sticks, or quickly pickled."
+     },
+     "dishes": {
+      "nl": "Rauwkost met hummus, komkommersalade met dille, tzatziki.",
+      "en": "Vegetable sticks with hummus, cucumber salad with dill, tzatziki."
+     }
+    },
+    "aliases": [
+     "Snackkomkommers",
+     "Minikomkommer",
+     "Mini cucumber",
+     "Cocktail cucumber"
+    ],
+    "water_l_m2_week": 25
+   }
   ]
  }
 }

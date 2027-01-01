@@ -42,6 +42,11 @@ def sow_advice(germination: int | None) -> str | None:
     return "double" if germination >= POOR_GERMINATION else "replace"
 
 
+def seed_life(crop_id: str | None, family: str | None) -> int:
+    """Return how many years seeds of a crop keep germinating well."""
+    return SEED_LIFE_BY_CROP.get(crop_id or "") or SEED_LIFE_YEARS.get(family or "", DEFAULT_SEED_LIFE)
+
+
 @dataclass(slots=True)
 class Seed:
     """A packet (or jar) of seeds."""
@@ -70,10 +75,7 @@ class Seed:
         if self.year is None:
             return None
         crop = crops.get(self.crop_id) if self.crop_id else None
-        life = SEED_LIFE_BY_CROP.get(self.crop_id or "") or (
-            SEED_LIFE_YEARS.get(crop.family, DEFAULT_SEED_LIFE) if crop else DEFAULT_SEED_LIFE
-        )
-        return self.year + life
+        return self.year + seed_life(self.crop_id, crop.family if crop else None)
 
     def as_attributes(self, crops: CropDatabase, today: date) -> dict[str, Any]:
         """Return the seed with its status for the dashboard."""

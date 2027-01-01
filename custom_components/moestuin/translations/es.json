@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Escribe el nombre de la planta."
+    },
+    "sow_tray_not_found": {
+      "message": "Este semillero ya no existe."
+    },
+    "too_many_trays": {
+      "message": "Ya tienes 50 semilleros. Quita uno primero."
+    },
+    "tray_in_use": {
+      "message": "El tamaño no puede cambiar mientras haya algo en el semillero."
+    },
+    "cells_taken": {
+      "message": "Una de estas celdas está ocupada o no existe."
+    },
+    "nothing_to_move": {
+      "message": "No hay ninguna plantita que pasar."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Fecha",
           "description": "El nuevo día. Déjalo vacío para devolver la labor a su fecha."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Guardar semillero",
+      "description": "Crea o cambia un semillero.",
+      "fields": {
+        "tray": {
+          "name": "ID del semillero",
+          "description": "Déjalo vacío para crear uno nuevo."
+        },
+        "name": {
+          "name": "Nombre",
+          "description": "Cómo se llama el semillero."
+        },
+        "columns": {
+          "name": "Celdas a lo ancho",
+          "description": "De 1 a 20."
+        },
+        "rows": {
+          "name": "Filas",
+          "description": "De 1 a 20."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "La temperatura junto al semillero, en °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Eliminar semillero",
+      "description": "Quita el semillero. Las plantas siguen en tu lista.",
+      "fields": {
+        "tray": {
+          "name": "ID del semillero",
+          "description": "El ID del semillero."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Sembrar en un semillero",
+      "description": "Siembra un cultivo, o una planta que ya tienes, en celdas.",
+      "fields": {
+        "tray": {
+          "name": "ID del semillero",
+          "description": "El ID del semillero."
+        },
+        "crop": {
+          "name": "Cultivo",
+          "description": "Nombre del cultivo o de la variedad."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Una planta que ya está en tu lista, en vez de un cultivo nuevo."
+        },
+        "cells": {
+          "name": "Celdas",
+          "description": "Números desde arriba a la izquierda, fila a fila. La primera es 0."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "Vacío es hoy."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Anotar la germinación",
+      "description": "Anota en qué celdas no ha salido nada.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Una planta en un semillero."
+        },
+        "empty": {
+          "name": "Celdas vacías",
+          "description": "Las celdas donde no ha salido nada."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Del semillero al huerto",
+      "description": "Pasa plantas de un semillero a un bancal.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Una planta en un semillero."
+        },
+        "bed": {
+          "name": "Bancal",
+          "description": "Nombre o ID del bancal."
+        },
+        "cells": {
+          "name": "Celdas",
+          "description": "Qué celdas se pasan. Vacío son todas."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "El día del trasplante. Vacío es hoy."
         }
       }
     }

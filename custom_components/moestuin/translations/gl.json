@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Escribe o nome da planta."
+    },
+    "sow_tray_not_found": {
+      "message": "Este sementeiro xa non existe."
+    },
+    "too_many_trays": {
+      "message": "Xa tes 50 sementeiros. Quita un primeiro."
+    },
+    "tray_in_use": {
+      "message": "O tamaño non pode cambiar mentres haxa algo no sementeiro."
+    },
+    "cells_taken": {
+      "message": "Unha destas celas está ocupada ou non existe."
+    },
+    "nothing_to_move": {
+      "message": "Non hai ningunha plantiña que pasar."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Data",
           "description": "O novo día. Déixao baleiro para devolver a labor á súa data."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Gardar sementeiro",
+      "description": "Crea ou cambia un sementeiro.",
+      "fields": {
+        "tray": {
+          "name": "ID do sementeiro",
+          "description": "Déixao baleiro para crear un novo."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Como se chama o sementeiro."
+        },
+        "columns": {
+          "name": "Celas ao ancho",
+          "description": "De 1 a 20."
+        },
+        "rows": {
+          "name": "Filas",
+          "description": "De 1 a 20."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "A temperatura onda o sementeiro, en °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Eliminar sementeiro",
+      "description": "Quita o sementeiro. As plantas seguen na túa lista.",
+      "fields": {
+        "tray": {
+          "name": "ID do sementeiro",
+          "description": "O ID do sementeiro."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Sementar nun sementeiro",
+      "description": "Sementa un cultivo, ou unha planta que xa tes, en celas.",
+      "fields": {
+        "tray": {
+          "name": "ID do sementeiro",
+          "description": "O ID do sementeiro."
+        },
+        "crop": {
+          "name": "Cultivo",
+          "description": "Nome do cultivo ou da variedade."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Unha planta que xa está na túa lista, no canto dun cultivo novo."
+        },
+        "cells": {
+          "name": "Celas",
+          "description": "Números desde arriba á esquerda, fila a fila. A primeira é 0."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Baleiro é hoxe."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Anotar a xerminación",
+      "description": "Anota en que celas non naceu nada.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Unha planta nun sementeiro."
+        },
+        "empty": {
+          "name": "Celas baleiras",
+          "description": "As celas onde non naceu nada."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Do sementeiro á horta",
+      "description": "Pasa plantas dun sementeiro a un bancal.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Unha planta nun sementeiro."
+        },
+        "bed": {
+          "name": "Bancal",
+          "description": "Nome ou ID do bancal."
+        },
+        "cells": {
+          "name": "Celas",
+          "description": "Que celas se pasan. Baleiro son todas."
+        },
+        "date": {
+          "name": "Data",
+          "description": "O día do transplante. Baleiro é hoxe."
         }
       }
     }

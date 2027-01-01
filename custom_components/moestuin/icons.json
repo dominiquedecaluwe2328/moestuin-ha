@@ -101,6 +101,21 @@
     },
     "postpone_job": {
       "service": "mdi:calendar-clock"
+    },
+    "save_sow_tray": {
+      "service": "mdi:view-grid-plus-outline"
+    },
+    "delete_sow_tray": {
+      "service": "mdi:delete-outline"
+    },
+    "sow_in_tray": {
+      "service": "mdi:seed-outline"
+    },
+    "check_seedlings": {
+      "service": "mdi:percent-outline"
+    },
+    "plant_from_tray": {
+      "service": "mdi:shovel"
     }
   }
 }

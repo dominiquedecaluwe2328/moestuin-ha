@@ -25,7 +25,7 @@ const GROUPS = {
 };
 
 // How early a potato or strawberry is ready; other plants have no such type.
-const SEASONS = ["early", "mid", "late", "ever"];
+const SEASONS = ["early", "mid", "late", "ever", "winter", "spring", "summer"];
 
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
 const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
@@ -43,7 +43,7 @@ const TEXTS = {
     any_sun: "Elke plek",
     season: "Soort ras",
     any_season: "Alle soorten",
-    seasons: { early: "Vroeg", mid: "Middelvroeg", late: "Laat", ever: "Doordragend" },
+    seasons: { early: "Vroeg", mid: "Middelvroeg", late: "Laat", ever: "Doordragend", winter: "Winter", spring: "Voor- en najaar", summer: "Zomer" },
     suns: { full_sun: "Volle zon", partial_shade: "Halfschaduw", shade: "Schaduw" },
     count: (n) => (n === 1 ? "1 plant gevonden" : `${n} planten gevonden`),
     none: "Niets gevonden. Probeer een andere naam of haal een filter weg.",
@@ -102,7 +102,7 @@ const TEXTS = {
     any_sun: "Any position",
     season: "Type of variety",
     any_season: "All types",
-    seasons: { early: "Early", mid: "Second early", late: "Late", ever: "Everbearing" },
+    seasons: { early: "Early", mid: "Second early", late: "Late", ever: "Everbearing", winter: "Winter", spring: "Spring and autumn", summer: "Summer" },
     suns: { full_sun: "Full sun", partial_shade: "Partial shade", shade: "Shade" },
     count: (n) => (n === 1 ? "1 plant found" : `${n} plants found`),
     none: "Nothing found. Try another name or remove a filter.",
@@ -161,7 +161,7 @@ const TEXTS = {
     any_sun: "Toute exposition",
     season: "Type de variété",
     any_season: "Tous les types",
-    seasons: { early: "Précoce", mid: "Demi-précoce", late: "Tardive", ever: "Remontante" },
+    seasons: { early: "Précoce", mid: "Demi-précoce", late: "Tardive", ever: "Remontante", winter: "Hiver", spring: "Printemps et automne", summer: "Été" },
     suns: { full_sun: "Plein soleil", partial_shade: "Mi-ombre", shade: "Ombre" },
     count: (n) => (n === 1 ? "1 plante trouvée" : `${n} plantes trouvées`),
     none: "Rien trouvé. Essayez un autre nom ou retirez un filtre.",
@@ -220,7 +220,7 @@ const TEXTS = {
     any_sun: "Jeder Standort",
     season: "Art der Sorte",
     any_season: "Alle Arten",
-    seasons: { early: "Früh", mid: "Mittelfrüh", late: "Spät", ever: "Immertragend" },
+    seasons: { early: "Früh", mid: "Mittelfrüh", late: "Spät", ever: "Immertragend", winter: "Winter", spring: "Frühjahr und Herbst", summer: "Sommer" },
     suns: { full_sun: "Volle Sonne", partial_shade: "Halbschatten", shade: "Schatten" },
     count: (n) => (n === 1 ? "1 Pflanze gefunden" : `${n} Pflanzen gefunden`),
     none: "Nichts gefunden. Versuche einen anderen Namen oder entferne einen Filter.",
@@ -271,7 +271,7 @@ const TEXTS = {
     intro: (n) => `Cerca tra ${n.toLocaleString("it")} piante e varietà.`, search: "Cerca per nome, per es. viola o Charlotte", all: "Tutte",
     groups: { herb: "Erbe aromatiche", flower: "Fiori commestibili", vegetable: "Ortaggi", tomato: "Pomodori", potato: "Patate", fruit: "Frutta e noci", field: "Cereali e sovescio", support: "Piante alleate" },
     when: "Quando", any: "Tutto l'anno", now: { sow: "Da seminare ora", plant_out: "Da piantare ora", harvest: "Da raccogliere ora" }, sun: "Posizione", any_sun: "Ogni posizione", season: "Tipo di varietà", any_season: "Tutti i tipi",
-    seasons: { early: "Precoce", mid: "Medio-precoce", late: "Tardiva", ever: "Rifiorente" }, suns: { full_sun: "Pieno sole", partial_shade: "Mezz'ombra", shade: "Ombra" }, count: (n) => (n === 1 ? "1 pianta trovata" : `${n} piante trovate`), none: "Nessun risultato. Prova un altro nome o togli un filtro.", more: "Mostra altro",
+    seasons: { early: "Precoce", mid: "Medio-precoce", late: "Tardiva", ever: "Rifiorente", winter: "Invernale", spring: "Primavera e autunno", summer: "Estiva" }, suns: { full_sun: "Pieno sole", partial_shade: "Mezz'ombra", shade: "Ombra" }, count: (n) => (n === 1 ? "1 pianta trovata" : `${n} piante trovate`), none: "Nessun risultato. Prova un altro nome o togli un filtro.", more: "Mostra altro",
     back: "Torna all'elenco", back_short: "Indietro", add: "Aggiungi al mio orto", adding: "Aggiungo…", added: "Aggiunta al tuo orto.", add_failed: "Non è stato possibile aggiungerla. Riprova.",
     failed: "Non è stato possibile caricare l'enciclopedia.", retry: "Riprova", loading: "Carico l'enciclopedia…", buy: "Compra i semi", not_eaten: "Questa pianta non si mangia. Sta lì per aiutare le altre.", pick_any_time: "Cogli quello che ti serve. Non c'è un periodo fisso di raccolto.",
     actions: { sow_indoors: "Seminare al chiuso", sow_outdoors: "Seminare all'aperto", plant_out: "Trapiantare fuori", harvest: "Raccogliere" }, calendar: "Calendario", needs: "In breve",
@@ -288,7 +288,7 @@ const TEXTS = {
     intro: (n) => `Szukaj wśród ${n.toLocaleString("pl")} roślin i odmian.`, search: "Szukaj po nazwie, np. bratek lub Charlotte", all: "Wszystkie",
     groups: { herb: "Zioła", flower: "Jadalne kwiaty", vegetable: "Warzywa", tomato: "Pomidory", potato: "Ziemniaki", fruit: "Owoce i orzechy", field: "Zboża i nawóz zielony", support: "Rośliny pomocne" },
     when: "Kiedy", any: "Cały rok", now: { sow: "Teraz siać", plant_out: "Teraz sadzić", harvest: "Teraz zbierać" }, sun: "Stanowisko", any_sun: "Każde stanowisko", season: "Typ odmiany", any_season: "Wszystkie typy",
-    seasons: { early: "Wczesna", mid: "Średnio wczesna", late: "Późna", ever: "Powtarzająca owocowanie" }, suns: { full_sun: "Pełne słońce", partial_shade: "Półcień", shade: "Cień" }, count: (n) => `Znaleziono: ${n} ${plural(n, "roślina", "rośliny", "roślin")}`, none: "Nic nie znaleziono. Spróbuj innej nazwy lub usuń filtr.", more: "Pokaż więcej",
+    seasons: { early: "Wczesna", mid: "Średnio wczesna", late: "Późna", ever: "Powtarzająca owocowanie", winter: "Zimowa", spring: "Wiosenna i jesienna", summer: "Letnia" }, suns: { full_sun: "Pełne słońce", partial_shade: "Półcień", shade: "Cień" }, count: (n) => `Znaleziono: ${n} ${plural(n, "roślina", "rośliny", "roślin")}`, none: "Nic nie znaleziono. Spróbuj innej nazwy lub usuń filtr.", more: "Pokaż więcej",
     back: "Wróć do listy", back_short: "Wstecz", add: "Dodaj do mojego ogrodu", adding: "Dodaję…", added: "Dodano do ogrodu.", add_failed: "Nie udało się dodać rośliny. Spróbuj ponownie.",
     failed: "Nie udało się wczytać encyklopedii.", retry: "Spróbuj ponownie", loading: "Wczytuję encyklopedię…", buy: "Kup nasiona", not_eaten: "Tej rośliny się nie je. Pomaga innym Twoim roślinom.", pick_any_time: "Zrywaj, ile potrzebujesz. Nie ma stałej pory zbiorów.",
     actions: { sow_indoors: "Siew w domu", sow_outdoors: "Siew do gruntu", plant_out: "Wysadzanie", harvest: "Zbiory" }, calendar: "Kalendarz", needs: "W skrócie",
@@ -305,7 +305,7 @@ const TEXTS = {
     intro: (n) => `Procure entre ${n.toLocaleString("pt-PT")} plantas e variedades.`, search: "Procurar por nome, por ex. amor-perfeito ou Charlotte", all: "Todas",
     groups: { herb: "Ervas aromáticas", flower: "Flores comestíveis", vegetable: "Legumes", tomato: "Tomates", potato: "Batatas", fruit: "Fruta e frutos secos", field: "Cereais e adubo verde", support: "Plantas companheiras" },
     when: "Quando", any: "Todo o ano", now: { sow: "Semear agora", plant_out: "Plantar agora", harvest: "Colher agora" }, sun: "Exposição", any_sun: "Qualquer exposição", season: "Tipo de variedade", any_season: "Todos os tipos",
-    seasons: { early: "Precoce", mid: "Semiprecoce", late: "Tardia", ever: "Remontante" }, suns: { full_sun: "Pleno sol", partial_shade: "Meia-sombra", shade: "Sombra" }, count: (n) => (n === 1 ? "1 planta encontrada" : `${n} plantas encontradas`), none: "Nada encontrado. Tente outro nome ou retire um filtro.", more: "Mostrar mais",
+    seasons: { early: "Precoce", mid: "Semiprecoce", late: "Tardia", ever: "Remontante", winter: "Inverno", spring: "Primavera e outono", summer: "Verão" }, suns: { full_sun: "Pleno sol", partial_shade: "Meia-sombra", shade: "Sombra" }, count: (n) => (n === 1 ? "1 planta encontrada" : `${n} plantas encontradas`), none: "Nada encontrado. Tente outro nome ou retire um filtro.", more: "Mostrar mais",
     back: "Voltar à lista", back_short: "Voltar", add: "Adicionar à minha horta", adding: "A adicionar…", added: "Adicionada à sua horta.", add_failed: "Não foi possível adicionar a planta. Tente de novo.",
     failed: "Não foi possível carregar a enciclopédia.", retry: "Tentar de novo", loading: "A carregar a enciclopédia…", buy: "Comprar sementes", not_eaten: "Esta planta não se come. Está lá para ajudar as outras.", pick_any_time: "Colha o que precisar. Não há época fixa de colheita.",
     actions: { sow_indoors: "Semear dentro de casa", sow_outdoors: "Semear lá fora", plant_out: "Plantar lá fora", harvest: "Colher" }, calendar: "Calendário", needs: "Em resumo",
@@ -330,7 +330,7 @@ const TEXTS = {
     any_sun: "Cualquier exposición",
     season: "Tipo de variedad",
     any_season: "Todos los tipos",
-    seasons: { early: "Temprana", mid: "Media estación", late: "Tardía", ever: "Remontante" },
+    seasons: { early: "Temprana", mid: "Media estación", late: "Tardía", ever: "Remontante", winter: "Invierno", spring: "Primavera y otoño", summer: "Verano" },
     suns: { full_sun: "Pleno sol", partial_shade: "Semisombra", shade: "Sombra" },
     count: (n) => (n === 1 ? "1 planta encontrada" : `${n} plantas encontradas`),
     none: "No se ha encontrado nada. Prueba con otro nombre o quita un filtro.",
@@ -389,7 +389,7 @@ const TEXTS = {
     any_sun: "Calquera exposición",
     season: "Tipo de variedade",
     any_season: "Todos os tipos",
-    seasons: { early: "Temperá", mid: "Media estación", late: "Tardía", ever: "Remontante" },
+    seasons: { early: "Temperá", mid: "Media estación", late: "Tardía", ever: "Remontante", winter: "Inverno", spring: "Primavera e outono", summer: "Verán" },
     suns: { full_sun: "Pleno sol", partial_shade: "Media sombra", shade: "Sombra" },
     count: (n) => (n === 1 ? "1 planta atopada" : `${n} plantas atopadas`),
     none: "Non se atopou nada. Proba con outro nome ou quita un filtro.",
@@ -599,7 +599,7 @@ class MoestuinGuide extends HTMLElement {
     return this._plants.find((p) => p.id === id)?.name || id;
   }
 
-  /** Offer early, mid and late only where it means something: with the potatoes, or the varieties of one crop. */
+  /** Offer early, mid and late, or winter and summer, only where it means something: with the potatoes, or the varieties of one crop. */
   _renderSeasons() {
     const t = this._t;
     const { group, crop } = this._filter;
@@ -730,7 +730,7 @@ class MoestuinGuide extends HTMLElement {
         ${t.regions[p.region] ? `<div class="muted small region">${esc(t.region_own)}: ${esc(t.regions[p.region])}</div>` : ""}
       </section>
       <section><h3>${esc(t.needs)}</h3><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-        ${p.soils ? `<div class="soil"><moestuin-soil-fit language="${esc(this._context.language)}" help="all" own="${esc(p.garden_soil || "")}" soils="${esc(JSON.stringify(p.soils))}"></moestuin-soil-fit></div>` : ""}</section>
+        ${p.soils ? `<div class="soil"><moestuin-soil-fit language="${esc(this._context.language)}" help="all" own="${esc(p.garden_soil || "")}" soils="${esc(JSON.stringify(p.soils))}" acidity="${esc(JSON.stringify(p.acidity))}"></moestuin-soil-fit></div>` : ""}</section>
       <div class="two">
         <section><h3>${esc(t.grow)}</h3>${tips(["thinning", "water", "fertilizer", "care", "bolting", "expert"])}</section>
         ${p.eaten === false ? "" : `<section><h3>${esc(t.kitchen)}</h3>${tips(["taste", "cooking", "dishes", "flower"])}</section>`}

@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Enter the name of the plant."
+    },
+    "sow_tray_not_found": {
+      "message": "This sowing tray is no longer there."
+    },
+    "too_many_trays": {
+      "message": "You already have 50 sowing trays. Remove one first."
+    },
+    "tray_in_use": {
+      "message": "The size cannot change while something grows in the tray."
+    },
+    "cells_taken": {
+      "message": "One of these cells is taken or does not exist."
+    },
+    "nothing_to_move": {
+      "message": "There is no seedling to move."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Date",
           "description": "The new day. Leave empty to put the job back at its own time."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Save sowing tray",
+      "description": "Makes a sowing tray or changes it.",
+      "fields": {
+        "tray": {
+          "name": "Tray id",
+          "description": "Leave empty for a new tray."
+        },
+        "name": {
+          "name": "Name",
+          "description": "What the tray is called."
+        },
+        "columns": {
+          "name": "Cells across",
+          "description": "From 1 to 20."
+        },
+        "rows": {
+          "name": "Rows",
+          "description": "From 1 to 20."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "How warm it is at the tray, in °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Delete sowing tray",
+      "description": "Removes the tray. The plants stay in your list.",
+      "fields": {
+        "tray": {
+          "name": "Tray id",
+          "description": "The id of the sowing tray."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Sow in a tray",
+      "description": "Sows a crop, or a plant you already have, in cells of a tray.",
+      "fields": {
+        "tray": {
+          "name": "Tray id",
+          "description": "The id of the sowing tray."
+        },
+        "crop": {
+          "name": "Crop",
+          "description": "Name of the crop or variety."
+        },
+        "plant": {
+          "name": "Plant",
+          "description": "A plant already in your list, instead of a new crop."
+        },
+        "cells": {
+          "name": "Cells",
+          "description": "Numbers from the top left, row by row. The first cell is 0."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Leave empty for today."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Record germination",
+      "description": "Records in which cells nothing came up.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "A plant in a sowing tray."
+        },
+        "empty": {
+          "name": "Empty cells",
+          "description": "The cells in which nothing came up."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "From tray to garden",
+      "description": "Moves plants from a sowing tray to a bed.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "A plant in a sowing tray."
+        },
+        "bed": {
+          "name": "Bed",
+          "description": "Name or id of the bed."
+        },
+        "cells": {
+          "name": "Cells",
+          "description": "Which cells move. Leave empty for all."
+        },
+        "date": {
+          "name": "Date",
+          "description": "The day of planting out. Leave empty for today."
         }
       }
     }

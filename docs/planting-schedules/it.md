@@ -83,7 +83,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | aprile - maggio, luglio - agosto |  | maggio - giugno, agosto - ottobre |
 | Pastinaca |  | marzo - maggio |  | ottobre - febbraio |
 | Patata |  |  | aprile - maggio | giugno - settembre |
-| Peperoncino | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
+| Peperoncino | gennaio - marzo |  | maggio - giugno | agosto - ottobre |
 | Peperone | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
 | Pimpinella |  | marzo - maggio, agosto |  | aprile - ottobre |
 | Pisello |  | marzo - giugno |  | giugno - agosto |
@@ -202,7 +202,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | marzo - maggio, luglio - settembre |  | aprile - giugno, agosto - novembre |
 | Pastinaca |  | febbraio - maggio |  | ottobre - febbraio |
 | Patata |  |  | aprile - maggio | giugno - settembre |
-| Peperoncino | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
+| Peperoncino | gennaio - marzo |  | maggio - giugno | agosto - ottobre |
 | Peperone | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
 | Pimpinella |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
 | Pisello |  | febbraio - giugno |  | maggio - agosto |
@@ -322,7 +322,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | aprile - maggio, luglio - agosto |  | maggio - giugno, agosto - ottobre |
 | Pastinaca |  | marzo - maggio |  | ottobre - dicembre |
 | Patata |  |  | aprile - maggio | giugno - settembre |
-| Peperoncino | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
+| Peperoncino | gennaio - marzo |  | maggio - giugno | agosto - ottobre |
 | Peperone | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
 | Pimpinella |  | marzo - maggio, agosto |  | aprile - ottobre |
 | Pisello |  | marzo - giugno |  | giugno - agosto |
@@ -372,7 +372,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Aglio orsino |  |  | settembre - ottobre | marzo - maggio |
 | Alchechengi peruviano | marzo - aprile |  | maggio - giugno | agosto - ottobre |
 | Alloro |  |  | aprile - maggio | gennaio - dicembre |
-| Aneto |  | marzo - luglio |  | maggio - ottobre |
+| Aneto |  | marzo - maggio |  | maggio - luglio |
 | Anguria | aprile - maggio |  | maggio - giugno | agosto - ottobre |
 | Asparago |  |  | marzo - aprile | aprile - giugno |
 | Barbabietola |  | marzo - luglio |  | giugno - novembre |
@@ -395,7 +395,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Cavolo rapa | marzo | marzo - luglio | marzo - luglio | maggio - novembre |
 | Cavolo riccio |  | marzo - giugno | giugno - luglio | ottobre - febbraio |
 | Cavolo rosso | marzo - aprile | marzo - maggio | aprile - giugno | agosto - dicembre |
-| Cerfoglio |  | marzo - ottobre |  | aprile - novembre |
+| Cerfoglio |  | marzo - maggio, agosto - ottobre |  | aprile - luglio, settembre - novembre |
 | Cetriolino da sottaceti | aprile - maggio | maggio - giugno | maggio - giugno | luglio - ottobre |
 | Cetriolo | aprile - maggio |  | maggio - giugno | luglio - ottobre |
 | Cicoria belga |  | maggio - giugno |  | novembre - marzo |
@@ -405,9 +405,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Cipolla rossa |  |  | marzo - aprile | giugno - agosto |
 | Cipollotto |  | marzo - settembre |  | aprile - novembre |
 | Citronella | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
-| Coriandolo |  | marzo - settembre |  | aprile - novembre |
-| Crescione d'acqua |  | marzo - settembre |  | aprile - novembre |
-| Crescione inglese |  | marzo - ottobre |  | aprile - novembre |
+| Coriandolo |  | marzo - maggio, agosto - settembre |  | aprile - luglio, settembre - novembre |
+| Crescione d'acqua |  | marzo - maggio, agosto - settembre |  | aprile - luglio, settembre - novembre |
+| Crescione inglese |  | marzo - maggio, agosto - ottobre |  | aprile - luglio, settembre - novembre |
 | Daikon |  | marzo - aprile, luglio - settembre |  | aprile - giugno, settembre - novembre |
 | Dragoncello |  |  | marzo - maggio | maggio - ottobre |
 | Elicriso |  |  | marzo - maggio | aprile - ottobre |
@@ -423,9 +423,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Indivia | maggio - giugno | giugno - luglio | luglio - agosto | agosto - novembre |
 | Indivia riccia | maggio - giugno | giugno - settembre | giugno - agosto | agosto - novembre |
 | Issopo | marzo - aprile |  | aprile - maggio | maggio - ottobre |
-| Lattuga | febbraio - marzo | marzo - settembre | marzo - agosto | aprile - novembre |
+| Lattuga | febbraio - marzo | marzo - giugno, agosto - settembre | marzo - giugno, agosto | aprile - novembre |
 | Lattuga iceberg | febbraio - aprile | marzo - giugno | marzo - giugno | maggio - ottobre |
-| Lattuga romana | febbraio - marzo | marzo - luglio | marzo - maggio | maggio - ottobre |
+| Lattuga romana | febbraio - marzo | marzo - giugno | marzo - maggio | maggio - ottobre |
 | Lavanda | febbraio - marzo |  | marzo - maggio | maggio - agosto |
 | Levistico | marzo - aprile |  | marzo - maggio | aprile - novembre |
 | Maggiorana | marzo - aprile |  | maggio - giugno | giugno - ottobre |
@@ -441,12 +441,12 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | marzo - maggio, luglio - settembre |  | aprile - giugno, agosto - novembre |
 | Pastinaca |  | marzo - maggio |  | ottobre - dicembre |
 | Patata |  |  | aprile - maggio | giugno - ottobre |
-| Peperoncino | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
+| Peperoncino | gennaio - marzo |  | maggio - giugno | agosto - ottobre |
 | Peperone | febbraio - marzo |  | maggio - giugno | agosto - ottobre |
 | Pimpinella |  | marzo - maggio, agosto - settembre |  | aprile - novembre |
-| Pisello |  | marzo - giugno |  | maggio - agosto |
-| Pisello mangiatutto |  | marzo - giugno |  | maggio - agosto |
-| Pisello secco |  | marzo - maggio |  | maggio - agosto |
+| Pisello |  | marzo - maggio |  | maggio - luglio |
+| Pisello mangiatutto |  | marzo - maggio |  | maggio - luglio |
+| Pisello secco |  | marzo - maggio |  | maggio - luglio |
 | Pomodoro | marzo - aprile |  | maggio - giugno | luglio - ottobre |
 | Porro | febbraio - aprile | marzo - aprile | giugno - luglio | marzo, settembre - dicembre |
 | Portulaca |  | maggio - luglio |  | giugno - ottobre |
@@ -457,9 +457,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Radicchio |  | giugno - luglio |  | settembre - dicembre |
 | Rafano |  |  | marzo - aprile | ottobre - dicembre |
 | Rapa |  | marzo - aprile, luglio - settembre |  | aprile - giugno, settembre - novembre |
-| Ravanello |  | marzo - ottobre |  | aprile - novembre |
+| Ravanello |  | marzo - maggio, agosto - ottobre |  | aprile - luglio, settembre - novembre |
 | Rosmarino |  |  | marzo - giugno | gennaio - dicembre |
-| Rucola |  | marzo - ottobre |  | aprile - novembre |
+| Rucola |  | marzo - maggio, agosto - ottobre |  | aprile - luglio, settembre - novembre |
 | Salvia | marzo - aprile |  | aprile - giugno | aprile - novembre |
 | Santoreggia annuale | marzo - aprile | maggio | maggio | giugno - ottobre |
 | Scalogno |  |  | marzo - aprile | giugno - agosto |
@@ -560,7 +560,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | aprile - maggio, luglio - agosto |  | giugno - luglio, settembre - ottobre |
 | Pastinaca |  | aprile - maggio |  | ottobre - febbraio |
 | Patata |  |  | aprile - maggio | luglio - settembre |
-| Peperoncino | febbraio - marzo |  | giugno | settembre - ottobre |
+| Peperoncino | gennaio - marzo |  | giugno | settembre - ottobre |
 | Peperone | febbraio - marzo |  | giugno | settembre - ottobre |
 | Pimpinella |  | aprile - maggio, agosto |  | maggio - ottobre |
 | Pisello |  | aprile - giugno |  | luglio - agosto |
@@ -679,7 +679,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | maggio, luglio - agosto |  | giugno - luglio, settembre - ottobre |
 | Pastinaca |  | maggio |  | ottobre |
 | Patata |  |  | maggio | luglio - settembre |
-| Peperoncino | febbraio - marzo |  | giugno | settembre |
+| Peperoncino | gennaio - marzo |  | giugno | settembre |
 | Peperone | febbraio - marzo |  | giugno | settembre |
 | Pimpinella |  | maggio, agosto |  | maggio - ottobre |
 | Pisello |  | maggio - giugno |  | luglio - agosto |
@@ -730,7 +730,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Aglio orsino |  |  | settembre - ottobre | marzo - maggio |
 | Alchechengi peruviano | febbraio - aprile |  | aprile - giugno | luglio - ottobre |
 | Alloro |  |  | aprile - maggio | gennaio - dicembre |
-| Aneto |  | marzo - luglio |  | maggio - ottobre |
+| Aneto |  | marzo - maggio, settembre |  | maggio - luglio, ottobre |
 | Anguria | marzo - maggio |  | maggio - giugno | luglio - ottobre |
 | Asparago |  |  | marzo - aprile | aprile - giugno |
 | Barbabietola |  | marzo - luglio |  | giugno - novembre |
@@ -748,25 +748,25 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Cavolfiore invernale | giugno - luglio | giugno - luglio | luglio - agosto | marzo - maggio |
 | Cavolo cappuccio | febbraio - aprile, giugno - luglio |  | aprile - giugno, agosto - settembre | agosto - dicembre |
 | Cavolo cappuccio a punta | febbraio - marzo | marzo - aprile | marzo - maggio | maggio - ottobre |
-| Cavolo cinese | giugno - luglio | luglio | luglio - agosto | settembre - novembre |
+| Cavolo cinese | giugno - luglio | agosto | agosto | settembre - novembre |
 | Cavolo nero | marzo - aprile | maggio | giugno - luglio | ottobre - febbraio |
 | Cavolo rapa | febbraio - marzo | marzo - luglio | marzo - luglio | maggio - novembre |
 | Cavolo riccio |  | marzo - giugno | giugno - luglio | ottobre - febbraio |
 | Cavolo rosso | febbraio - aprile, giugno - luglio | marzo - maggio, luglio | aprile - giugno, agosto - settembre | agosto - dicembre |
-| Cerfoglio |  | febbraio - ottobre |  | aprile - novembre |
+| Cerfoglio |  | febbraio - maggio, settembre - ottobre |  | aprile - luglio, ottobre - novembre |
 | Cetriolino da sottaceti | marzo - maggio | aprile - giugno | aprile - giugno | giugno - ottobre |
 | Cetriolo | marzo - maggio |  | aprile - giugno | giugno - ottobre |
 | Cicoria belga |  | maggio - giugno |  | novembre - marzo |
-| Cime di rapa da foglia |  | febbraio - maggio, agosto - ottobre |  | aprile - giugno, settembre - novembre |
+| Cime di rapa da foglia |  | febbraio - maggio, settembre - ottobre |  | aprile - giugno, ottobre - novembre |
 | Cipolla (bulbilli) |  |  | febbraio - aprile | giugno - agosto |
 | Cipolla (da seme) | febbraio - marzo | febbraio - aprile | marzo - aprile | agosto - ottobre |
 | Cipolla rossa |  |  | febbraio - aprile | giugno - agosto |
 | Cipollotto |  | febbraio - settembre |  | aprile - novembre |
 | Citronella | febbraio - marzo |  | maggio - giugno | luglio - ottobre |
-| Coriandolo |  | marzo - settembre |  | aprile - novembre |
-| Crescione d'acqua |  | marzo - settembre |  | aprile - novembre |
-| Crescione inglese |  | febbraio - ottobre |  | aprile - novembre |
-| Daikon |  | febbraio - aprile, luglio - settembre |  | aprile - giugno, settembre - novembre |
+| Coriandolo |  | marzo - maggio, settembre |  | aprile - luglio, ottobre - novembre |
+| Crescione d'acqua |  | marzo - maggio, settembre |  | aprile - luglio, ottobre - novembre |
+| Crescione inglese |  | febbraio - maggio, settembre - ottobre |  | aprile - luglio, ottobre - novembre |
+| Daikon |  | febbraio - aprile, agosto - settembre |  | aprile - giugno, settembre - novembre |
 | Dragoncello |  |  | marzo - maggio | maggio - ottobre |
 | Elicriso |  |  | marzo - maggio | aprile - ottobre |
 | Erba cipollina | febbraio - marzo | febbraio - maggio | marzo - maggio | aprile - novembre |
@@ -781,9 +781,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Indivia | maggio - giugno | giugno - luglio | luglio - agosto | agosto - novembre |
 | Indivia riccia | maggio - giugno | giugno - settembre | giugno - agosto | agosto - novembre |
 | Issopo | febbraio - aprile |  | aprile - maggio | maggio - ottobre |
-| Lattuga | febbraio - marzo | febbraio - settembre | marzo - agosto | aprile - novembre |
-| Lattuga iceberg | febbraio - aprile | marzo - giugno | marzo - giugno | maggio - ottobre |
-| Lattuga romana | febbraio - marzo | marzo - luglio | marzo - maggio | maggio - ottobre |
+| Lattuga | febbraio - marzo | febbraio - maggio, settembre | marzo - maggio | aprile - luglio, ottobre - novembre |
+| Lattuga iceberg | febbraio - aprile | marzo - maggio | marzo - maggio | maggio - luglio, ottobre |
+| Lattuga romana | febbraio - marzo | marzo - maggio | marzo - maggio | maggio - luglio, ottobre |
 | Lavanda | febbraio - marzo |  | marzo - maggio | maggio - agosto |
 | Levistico | febbraio - aprile |  | marzo - maggio | aprile - novembre |
 | Maggiorana | febbraio - aprile |  | aprile - giugno | maggio - ottobre |
@@ -792,32 +792,32 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Melissa | febbraio - aprile | maggio | aprile - maggio | aprile - ottobre |
 | Melone | marzo - aprile |  | aprile - giugno | luglio - ottobre |
 | Menta |  |  | marzo - giugno | aprile - novembre |
-| Mizuna |  | febbraio - maggio, agosto - ottobre |  | aprile - giugno, settembre - novembre |
+| Mizuna |  | febbraio - maggio, settembre - ottobre |  | aprile - giugno, ottobre - novembre |
 | Nasturzio | marzo - aprile | aprile - giugno | aprile - maggio | maggio - ottobre |
 | Oca | febbraio - aprile |  | aprile - maggio | novembre - dicembre |
 | Origano | febbraio - aprile |  | aprile - maggio | maggio - novembre |
-| Pak choi |  | marzo - maggio, luglio - settembre |  | aprile - giugno, agosto - novembre |
+| Pak choi |  | marzo - maggio, agosto - settembre |  | aprile - giugno, settembre - novembre |
 | Pastinaca |  | febbraio - maggio |  | ottobre - febbraio |
 | Patata |  |  | marzo - maggio | maggio - ottobre |
-| Peperoncino | febbraio - marzo |  | aprile - giugno | luglio - ottobre |
+| Peperoncino | gennaio - marzo |  | aprile - giugno | luglio - ottobre |
 | Peperone | febbraio - marzo |  | aprile - giugno | luglio - ottobre |
 | Pimpinella |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
-| Pisello |  | febbraio - giugno |  | maggio - agosto |
-| Pisello mangiatutto |  | febbraio - giugno |  | maggio - agosto |
-| Pisello secco |  | febbraio - maggio |  | maggio - agosto |
+| Pisello |  | febbraio - maggio |  | maggio - luglio |
+| Pisello mangiatutto |  | febbraio - maggio |  | maggio - luglio |
+| Pisello secco |  | febbraio - maggio |  | maggio - luglio |
 | Pomodoro | febbraio - aprile |  | aprile - giugno | giugno - ottobre |
 | Porro | febbraio - aprile | marzo - aprile | giugno - luglio | settembre - marzo |
 | Portulaca |  | aprile - luglio |  | maggio - ottobre |
-| Portulaca invernale |  | agosto - ottobre |  | ottobre - marzo |
+| Portulaca invernale |  | settembre - ottobre |  | ottobre - marzo |
 | Prezzemolo | febbraio - marzo | febbraio - luglio | marzo - maggio | aprile - novembre |
 | Prezzemolo da radice |  | febbraio - maggio |  | settembre - dicembre |
 | Rabarbaro |  |  | febbraio - aprile, ottobre - novembre | aprile - giugno |
 | Radicchio |  | giugno - luglio |  | settembre - dicembre |
 | Rafano |  |  | febbraio - aprile | ottobre - dicembre |
-| Rapa |  | febbraio - aprile, luglio - settembre |  | aprile - giugno, settembre - novembre |
-| Ravanello |  | febbraio - ottobre |  | aprile - novembre |
+| Rapa |  | febbraio - aprile, agosto - settembre |  | aprile - giugno, settembre - novembre |
+| Ravanello |  | febbraio - maggio, settembre - ottobre |  | aprile - luglio, ottobre - novembre |
 | Rosmarino |  |  | marzo - giugno | gennaio - dicembre |
-| Rucola |  | febbraio - ottobre |  | aprile - novembre |
+| Rucola |  | febbraio - maggio, settembre - ottobre |  | aprile - luglio, ottobre - novembre |
 | Salvia | febbraio - aprile |  | aprile - giugno | aprile - novembre |
 | Santoreggia annuale | febbraio - aprile | aprile - maggio | aprile - maggio | maggio - ottobre |
 | Scalogno |  |  | febbraio - aprile | giugno - agosto |
@@ -827,12 +827,12 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Sedano rapa | febbraio - marzo |  | aprile - giugno | settembre - novembre |
 | Senape bianca (sovescio) |  | febbraio - ottobre |  | aprile - novembre |
 | Shiso | febbraio - aprile |  | aprile - giugno | maggio - ottobre |
-| Spinacio |  | febbraio - aprile, agosto - ottobre |  | aprile - giugno, settembre - novembre |
+| Spinacio |  | febbraio - aprile, settembre - ottobre |  | aprile - giugno, ottobre - novembre |
 | Spinacio della Nuova Zelanda | marzo - aprile | aprile - maggio | aprile - giugno | giugno - ottobre |
 | Stevia |  |  | aprile - giugno | giugno - ottobre |
 | Timo | febbraio - aprile |  | marzo - giugno | aprile - novembre |
 | Topinambur |  |  | febbraio - aprile | ottobre - marzo |
-| Valerianella |  | agosto - ottobre |  | ottobre - marzo |
+| Valerianella |  | settembre - ottobre |  | ottobre - marzo |
 | Verza | febbraio - luglio |  | aprile - settembre | settembre - febbraio |
 | Zucca | marzo - maggio | aprile - giugno | aprile - giugno | settembre - ottobre |
 | Zucchina | marzo - maggio | aprile - giugno | aprile - giugno | giugno - ottobre |
@@ -845,7 +845,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Acetosa |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Aglio |  |  | febbraio - marzo, ottobre - novembre | maggio - luglio |
 | Aglio orsino |  |  | settembre - ottobre | marzo - maggio |
 | Alchechengi peruviano | febbraio - aprile |  | aprile - giugno | luglio - ottobre |
@@ -856,32 +856,32 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Barbabietola |  | febbraio - maggio, agosto - settembre |  | maggio - agosto, ottobre - dicembre |
 | Basilico | febbraio - maggio |  | aprile - giugno | maggio - ottobre |
 | Bietola da coste |  | febbraio - maggio, agosto - settembre |  | maggio - dicembre |
-| Borragine |  | marzo - giugno |  | maggio - ottobre |
-| Broccolo | febbraio - luglio |  | aprile - settembre | giugno - dicembre |
-| Broccolo romanesco | marzo - luglio |  | aprile - giugno, agosto - settembre | agosto - dicembre |
+| Borragine |  | marzo - maggio |  | maggio - ottobre |
+| Broccolo | febbraio, luglio - agosto |  | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
+| Broccolo romanesco | febbraio, luglio - agosto |  | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
 | Calendula |  | febbraio - maggio |  | maggio - novembre |
 | Camomilla |  | febbraio - maggio, settembre - ottobre |  | maggio - agosto |
 | Carciofo | febbraio - marzo |  | aprile - maggio | giugno - ottobre |
 | Carota |  | febbraio - maggio, agosto - settembre |  | maggio - agosto, ottobre - dicembre |
-| Cavoletti di Bruxelles | febbraio - aprile | marzo - aprile | aprile - giugno | ottobre - febbraio |
-| Cavolfiore | febbraio - aprile, giugno - luglio |  | aprile - giugno, agosto - settembre | giugno - dicembre |
-| Cavolfiore invernale | giugno - luglio | giugno - luglio | luglio - agosto | marzo - maggio |
-| Cavolo cappuccio | febbraio - aprile, giugno - luglio |  | aprile - giugno, agosto - settembre | agosto - dicembre |
-| Cavolo cappuccio a punta | febbraio - marzo | marzo - aprile | marzo - maggio | maggio - ottobre |
-| Cavolo cinese | giugno - luglio | luglio | luglio - agosto | settembre - novembre |
-| Cavolo nero | febbraio, giugno - agosto | marzo, luglio - agosto | marzo, agosto - settembre | ottobre - febbraio, maggio - giugno |
-| Cavolo rapa | febbraio, giugno - agosto | marzo, luglio - agosto | marzo, agosto - settembre | ottobre - febbraio, maggio - giugno |
-| Cavolo riccio |  | marzo, luglio - agosto | marzo, agosto - settembre | ottobre - febbraio, maggio - giugno |
-| Cavolo rosso | febbraio - aprile, giugno - luglio | marzo - maggio, luglio | aprile - giugno, agosto - settembre | agosto - dicembre |
+| Cavoletti di Bruxelles | giugno - luglio | maggio | settembre | gennaio - marzo |
+| Cavolfiore | febbraio, luglio - agosto |  | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
+| Cavolfiore invernale | luglio - agosto | settembre | settembre - ottobre | marzo - maggio |
+| Cavolo cappuccio | febbraio, luglio - agosto |  | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
+| Cavolo cappuccio a punta | febbraio, luglio - agosto | marzo | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
+| Cavolo cinese | agosto | settembre | settembre - ottobre | novembre - dicembre |
+| Cavolo nero | febbraio, luglio - agosto | marzo, settembre | marzo - aprile, settembre - ottobre | novembre - febbraio, maggio - giugno |
+| Cavolo rapa | febbraio, luglio - agosto | marzo, settembre | marzo - aprile, settembre - ottobre | novembre - febbraio, maggio - giugno |
+| Cavolo riccio |  | marzo, settembre | marzo - aprile, settembre - ottobre | novembre - febbraio, maggio - giugno |
+| Cavolo rosso | febbraio, luglio - agosto | marzo | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
 | Cerfoglio |  | febbraio - aprile, settembre - novembre |  | marzo - giugno, ottobre - dicembre |
-| Cetriolino da sottaceti | marzo - maggio | aprile - giugno | aprile - giugno | giugno - ottobre |
-| Cetriolo | marzo - maggio |  | aprile - giugno | giugno - ottobre |
+| Cetriolino da sottaceti | marzo - aprile | maggio - giugno | aprile - maggio | giugno - settembre |
+| Cetriolo | marzo - aprile |  | aprile - maggio | giugno - settembre |
 | Cicoria belga |  | maggio - giugno |  | novembre - marzo |
 | Cime di rapa da foglia |  | febbraio - aprile, settembre - novembre |  | marzo - giugno, ottobre - dicembre |
 | Cipolla (bulbilli) |  |  | febbraio - aprile | giugno - agosto |
 | Cipolla (da seme) | gennaio - febbraio, settembre | febbraio - marzo, agosto - settembre | marzo, ottobre - novembre | maggio - agosto |
 | Cipolla rossa |  |  | febbraio - aprile | giugno - agosto |
-| Cipollotto |  | febbraio - settembre |  | aprile - novembre |
+| Cipollotto |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Citronella | febbraio - marzo |  | maggio - giugno | luglio - ottobre |
 | Coriandolo |  | febbraio - aprile, settembre - novembre |  | marzo - giugno, ottobre - dicembre |
 | Crescione d'acqua |  | febbraio - aprile, settembre - novembre |  | marzo - giugno, ottobre - dicembre |
@@ -896,10 +896,10 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Fagiolino nano | marzo - aprile | aprile - luglio | aprile - giugno | giugno - ottobre |
 | Fagiolo rampicante | marzo - aprile | aprile - giugno | aprile - giugno | giugno - ottobre |
 | Fava |  | ottobre - marzo |  | aprile - giugno |
-| Finocchio | marzo - aprile | giugno - luglio | aprile - luglio | agosto - novembre |
+| Finocchio | agosto | settembre | settembre - ottobre | novembre - febbraio |
 | Fragola |  |  | marzo, settembre - ottobre | aprile - giugno |
-| Indivia | luglio - agosto | luglio - settembre | agosto - ottobre | settembre - gennaio |
-| Indivia riccia | luglio - agosto | luglio - settembre | agosto - ottobre | settembre - gennaio |
+| Indivia | luglio - agosto | settembre | settembre - ottobre | novembre - gennaio |
+| Indivia riccia | luglio - agosto | settembre | settembre - ottobre | novembre - gennaio |
 | Issopo | febbraio - aprile |  | aprile - maggio | maggio - ottobre |
 | Lattuga | gennaio - febbraio, agosto - settembre | febbraio - aprile, settembre - ottobre | marzo - maggio, settembre - novembre | aprile - giugno, ottobre - dicembre |
 | Lattuga iceberg | gennaio - febbraio, agosto - settembre | febbraio - aprile, settembre - ottobre | marzo - maggio, settembre - novembre | aprile - giugno, ottobre - dicembre |
@@ -916,12 +916,12 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Nasturzio | marzo - aprile | aprile - giugno | aprile - maggio | maggio - ottobre |
 | Oca | febbraio - aprile |  | aprile - maggio | novembre - dicembre |
 | Origano | febbraio - aprile |  | aprile - maggio | maggio - novembre |
-| Pak choi |  | marzo - maggio, luglio - settembre |  | aprile - giugno, agosto - novembre |
+| Pak choi |  | settembre - ottobre |  | ottobre - dicembre |
 | Pastinaca |  | febbraio - maggio |  | ottobre - febbraio |
 | Patata |  |  | febbraio - aprile | giugno - agosto |
-| Peperoncino | febbraio - marzo |  | aprile - giugno | luglio - ottobre |
+| Peperoncino | gennaio - marzo |  | aprile - giugno | luglio - ottobre |
 | Peperone | febbraio - marzo |  | aprile - giugno | luglio - ottobre |
-| Pimpinella |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Pimpinella |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Pisello |  | gennaio - marzo, ottobre - novembre |  | aprile - giugno |
 | Pisello mangiatutto |  | gennaio - marzo, ottobre - novembre |  | aprile - giugno |
 | Pisello secco |  | gennaio - marzo, ottobre - novembre |  | aprile - giugno |
@@ -929,10 +929,10 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Porro | febbraio - marzo | marzo - aprile | maggio - giugno | settembre - marzo |
 | Portulaca |  | aprile - luglio |  | maggio - ottobre |
 | Portulaca invernale |  | febbraio - marzo, settembre - novembre |  | ottobre - febbraio, aprile - maggio |
-| Prezzemolo | febbraio - marzo | febbraio - luglio | marzo - maggio | aprile - novembre |
+| Prezzemolo | febbraio - marzo | febbraio - maggio | marzo - maggio | aprile - novembre |
 | Prezzemolo da radice |  | febbraio - maggio |  | settembre - dicembre |
 | Rabarbaro |  |  | febbraio - aprile, ottobre - novembre | aprile - giugno |
-| Radicchio |  | luglio - settembre |  | settembre - gennaio |
+| Radicchio |  | settembre |  | novembre - gennaio |
 | Rafano |  |  | febbraio - aprile | ottobre - dicembre |
 | Rapa |  | febbraio - marzo, agosto - ottobre |  | ottobre - febbraio, aprile - maggio |
 | Ravanello |  | febbraio - maggio, settembre - novembre |  | marzo - giugno, ottobre - dicembre |
@@ -942,9 +942,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Santoreggia annuale | febbraio - aprile | aprile - maggio | aprile - maggio | maggio - ottobre |
 | Scalogno |  |  | febbraio - aprile | giugno - agosto |
 | Scorzonera |  | febbraio - maggio |  | ottobre - marzo |
-| Sedano da coste | febbraio - aprile |  | aprile - giugno | agosto - novembre |
-| Sedano da taglio | febbraio - aprile | marzo - luglio | aprile - giugno | maggio - novembre |
-| Sedano rapa | febbraio - marzo |  | aprile - giugno | settembre - novembre |
+| Sedano da coste | febbraio - aprile |  | aprile - maggio | agosto - novembre |
+| Sedano da taglio | febbraio - aprile | marzo - maggio | aprile - maggio | maggio - novembre |
+| Sedano rapa | febbraio - marzo |  | aprile - maggio | settembre - novembre |
 | Senape bianca (sovescio) |  | febbraio - ottobre |  | aprile - novembre |
 | Shiso | febbraio - aprile |  | aprile - giugno | maggio - ottobre |
 | Spinacio |  | febbraio - marzo, settembre - novembre |  | ottobre - febbraio, aprile - maggio |
@@ -953,7 +953,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Timo | febbraio - aprile |  | marzo - giugno | aprile - novembre |
 | Topinambur |  |  | febbraio - aprile | ottobre - marzo |
 | Valerianella |  | febbraio - marzo, settembre - novembre |  | ottobre - febbraio, aprile - maggio |
-| Verza | febbraio - luglio |  | aprile - settembre | settembre - febbraio |
+| Verza | febbraio, luglio - agosto |  | marzo - aprile, settembre - ottobre | novembre - marzo, maggio - giugno |
 | Zucca | marzo - maggio | aprile - giugno | aprile - giugno | settembre - ottobre |
 | Zucchina | marzo - maggio | aprile - giugno | aprile - giugno | giugno - ottobre |
 
@@ -965,7 +965,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Acetosa |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Aglio |  |  | ottobre - novembre | maggio - giugno |
 | Aglio orsino |  |  | settembre - ottobre | marzo - maggio |
 | Alchechengi peruviano | gennaio - febbraio |  | marzo - aprile | giugno - settembre |
@@ -1016,7 +1016,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Fagiolino nano | marzo | marzo - maggio, agosto | aprile - maggio | maggio - luglio, ottobre - novembre |
 | Fagiolo rampicante | marzo | marzo - maggio, agosto | aprile - maggio | maggio - luglio, ottobre - novembre |
 | Fava |  | ottobre - gennaio |  | marzo - maggio |
-| Finocchio | luglio - settembre | agosto - settembre | ottobre - novembre | gennaio - maggio |
+| Finocchio | luglio - settembre | settembre | ottobre - novembre | gennaio - maggio |
 | Fragola |  |  | ottobre - novembre | febbraio - maggio |
 | Indivia | agosto - settembre | settembre - ottobre | ottobre - novembre | novembre - marzo |
 | Indivia riccia | agosto - settembre | settembre - ottobre | ottobre - novembre | novembre - marzo |
@@ -1041,7 +1041,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Patata |  |  | gennaio - marzo | aprile - giugno |
 | Peperoncino | gennaio - febbraio |  | aprile - maggio | giugno - ottobre |
 | Peperone | gennaio - febbraio |  | aprile - maggio | giugno - ottobre |
-| Pimpinella |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Pimpinella |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Pisello |  | ottobre - febbraio |  | febbraio - maggio |
 | Pisello mangiatutto |  | ottobre - febbraio |  | febbraio - maggio |
 | Pisello secco |  | ottobre - febbraio |  | febbraio - maggio |
@@ -1063,7 +1063,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Scalogno |  |  | ottobre - gennaio | aprile - giugno |
 | Scorzonera |  | gennaio - febbraio, ottobre - novembre |  | febbraio - maggio |
 | Sedano da coste | luglio - settembre |  | ottobre - novembre | gennaio - maggio |
-| Sedano da taglio | luglio - settembre | agosto - settembre | ottobre - novembre | gennaio - maggio |
+| Sedano da taglio | luglio - settembre | settembre | ottobre - novembre | gennaio - maggio |
 | Sedano rapa | luglio - settembre |  | ottobre - novembre | gennaio - maggio |
 | Senape bianca (sovescio) |  | gennaio - febbraio, settembre - novembre |  | novembre - maggio |
 | Shiso | febbraio - marzo |  | aprile - maggio | maggio - ottobre |
@@ -1084,7 +1084,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Acetosa |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Aglio |  |  | ottobre - novembre | aprile - maggio |
 | Aglio orsino |  |  | settembre - ottobre | marzo - maggio |
 | Alchechengi peruviano | agosto - novembre |  | settembre - gennaio | novembre - maggio |
@@ -1160,7 +1160,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Patata |  |  | ottobre - gennaio | gennaio - aprile |
 | Peperoncino | luglio - ottobre |  | gennaio - febbraio, settembre - novembre | novembre - maggio |
 | Peperone | luglio - ottobre |  | gennaio - febbraio, settembre - novembre | novembre - maggio |
-| Pimpinella |  | febbraio - maggio, agosto - settembre |  | aprile - novembre |
+| Pimpinella |  | febbraio - maggio, settembre |  | aprile - novembre |
 | Pisello |  | novembre - febbraio |  | gennaio - aprile |
 | Pisello mangiatutto |  | novembre - febbraio |  | gennaio - aprile |
 | Pisello secco |  | novembre - febbraio |  | gennaio - aprile |
@@ -1277,7 +1277,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | gennaio - febbraio, ottobre - novembre |  | dicembre - gennaio, marzo - aprile |
 | Pastinaca |  | ottobre - novembre |  | aprile - agosto |
 | Patata |  |  | ottobre - novembre | gennaio - marzo |
-| Peperoncino | agosto - settembre |  | dicembre | marzo - aprile |
+| Peperoncino | luglio - settembre |  | dicembre | marzo - aprile |
 | Peperone | agosto - settembre |  | dicembre | marzo - aprile |
 | Pimpinella |  | febbraio, ottobre - novembre |  | novembre - aprile |
 | Pisello |  | ottobre - dicembre |  | gennaio - febbraio |
@@ -1396,7 +1396,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Pak choi |  | gennaio - febbraio, ottobre - novembre |  | febbraio - aprile, novembre - dicembre |
 | Pastinaca |  | settembre - novembre |  | aprile - agosto |
 | Patata |  |  | ottobre - novembre | dicembre - marzo |
-| Peperoncino | agosto - settembre |  | novembre - dicembre | febbraio - aprile |
+| Peperoncino | luglio - settembre |  | novembre - dicembre | febbraio - aprile |
 | Peperone | agosto - settembre |  | novembre - dicembre | febbraio - aprile |
 | Pimpinella |  | febbraio, settembre - novembre |  | ottobre - aprile |
 | Pisello |  | settembre - dicembre |  | dicembre - febbraio |
@@ -1446,7 +1446,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Aglio orsino |  |  | marzo - aprile | settembre - novembre |
 | Alchechengi peruviano | agosto - ottobre |  | ottobre - dicembre | gennaio - aprile |
 | Alloro |  |  | ottobre - novembre | gennaio - dicembre |
-| Aneto |  | settembre - gennaio |  | novembre - aprile |
+| Aneto |  | marzo, settembre - novembre |  | novembre - gennaio, aprile |
 | Anguria | settembre - novembre |  | novembre - dicembre | gennaio - aprile |
 | Asparago |  |  | settembre - ottobre | ottobre - dicembre |
 | Barbabietola |  | settembre - gennaio |  | dicembre - maggio |
@@ -1464,25 +1464,25 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Cavolfiore invernale | dicembre - gennaio | dicembre - gennaio | gennaio - febbraio | settembre - novembre |
 | Cavolo cappuccio | dicembre - gennaio, agosto - ottobre |  | febbraio - marzo, ottobre - dicembre | febbraio - giugno |
 | Cavolo cappuccio a punta | agosto - settembre | settembre - ottobre | settembre - novembre | novembre - aprile |
-| Cavolo cinese | dicembre - gennaio | gennaio | gennaio - febbraio | marzo - maggio |
+| Cavolo cinese | dicembre - gennaio | febbraio | febbraio | marzo - maggio |
 | Cavolo nero | settembre - ottobre | novembre | dicembre - gennaio | aprile - agosto |
 | Cavolo rapa | agosto - settembre | settembre - gennaio | settembre - gennaio | novembre - maggio |
 | Cavolo riccio |  | settembre - dicembre | dicembre - gennaio | aprile - agosto |
 | Cavolo rosso | dicembre - gennaio, agosto - ottobre | gennaio, settembre - novembre | febbraio - marzo, ottobre - dicembre | febbraio - giugno |
-| Cerfoglio |  | agosto - aprile |  | ottobre - maggio |
+| Cerfoglio |  | marzo - aprile, agosto - novembre |  | ottobre - gennaio, aprile - maggio |
 | Cetriolino da sottaceti | settembre - novembre | ottobre - dicembre | ottobre - dicembre | dicembre - aprile |
 | Cetriolo | settembre - novembre |  | ottobre - dicembre | dicembre - aprile |
 | Cicoria belga |  | novembre - dicembre |  | maggio - settembre |
-| Cime di rapa da foglia |  | febbraio - aprile, agosto - novembre |  | marzo - maggio, ottobre - dicembre |
+| Cime di rapa da foglia |  | marzo - aprile, agosto - novembre |  | aprile - maggio, ottobre - dicembre |
 | Cipolla (bulbilli) |  |  | agosto - ottobre | dicembre - febbraio |
 | Cipolla (da seme) | agosto - settembre | aprile - maggio, agosto - ottobre | settembre - ottobre | febbraio - aprile, novembre - dicembre |
 | Cipolla rossa |  |  | agosto - ottobre | dicembre - febbraio |
 | Cipollotto |  | agosto - marzo |  | ottobre - maggio |
 | Citronella | agosto - settembre |  | novembre - dicembre | gennaio - aprile |
-| Coriandolo |  | settembre - marzo |  | ottobre - maggio |
-| Crescione d'acqua |  | settembre - marzo |  | ottobre - maggio |
-| Crescione inglese |  | agosto - aprile |  | ottobre - maggio |
-| Daikon |  | gennaio - marzo, agosto - ottobre |  | marzo - maggio, ottobre - dicembre |
+| Coriandolo |  | marzo, settembre - novembre |  | ottobre - gennaio, aprile - maggio |
+| Crescione d'acqua |  | marzo, settembre - novembre |  | ottobre - gennaio, aprile - maggio |
+| Crescione inglese |  | marzo - aprile, agosto - novembre |  | ottobre - gennaio, aprile - maggio |
+| Daikon |  | febbraio - marzo, agosto - ottobre |  | marzo - maggio, ottobre - dicembre |
 | Dragoncello |  |  | settembre - novembre | novembre - aprile |
 | Elicriso |  |  | settembre - novembre | ottobre - aprile |
 | Erba cipollina | agosto - settembre | agosto - novembre | settembre - novembre | ottobre - maggio |
@@ -1497,9 +1497,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Indivia | novembre - dicembre | dicembre - gennaio | gennaio - febbraio | febbraio - maggio |
 | Indivia riccia | novembre - dicembre | dicembre - marzo | dicembre - febbraio | febbraio - maggio |
 | Issopo | agosto - ottobre |  | ottobre - novembre | novembre - aprile |
-| Lattuga | agosto - settembre | agosto - marzo | settembre - febbraio | ottobre - maggio |
-| Lattuga iceberg | agosto - ottobre | settembre - dicembre | settembre - dicembre | novembre - aprile |
-| Lattuga romana | agosto - settembre | settembre - gennaio | settembre - novembre | novembre - aprile |
+| Lattuga | agosto - settembre | marzo, agosto - novembre | settembre - novembre | ottobre - gennaio, aprile - maggio |
+| Lattuga iceberg | agosto - ottobre | settembre - novembre | settembre - novembre | novembre - gennaio, aprile |
+| Lattuga romana | agosto - settembre | settembre - novembre | settembre - novembre | novembre - gennaio, aprile |
 | Lavanda | agosto - settembre |  | settembre - novembre | novembre - febbraio |
 | Levistico | agosto - ottobre |  | settembre - novembre | ottobre - maggio |
 | Maggiorana | agosto - ottobre |  | ottobre - dicembre | novembre - aprile |
@@ -1508,32 +1508,32 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Melissa | agosto - ottobre | novembre | ottobre - novembre | ottobre - aprile |
 | Melone | settembre - ottobre |  | ottobre - dicembre | gennaio - aprile |
 | Menta |  |  | settembre - dicembre | ottobre - maggio |
-| Mizuna |  | febbraio - aprile, agosto - novembre |  | marzo - maggio, ottobre - dicembre |
+| Mizuna |  | marzo - aprile, agosto - novembre |  | aprile - maggio, ottobre - dicembre |
 | Nasturzio | settembre - ottobre | ottobre - dicembre | ottobre - novembre | novembre - aprile |
 | Oca | agosto - ottobre |  | ottobre - novembre | maggio - giugno |
 | Origano | agosto - ottobre |  | ottobre - novembre | novembre - maggio |
-| Pak choi |  | gennaio - marzo, settembre - novembre |  | febbraio - maggio, ottobre - dicembre |
+| Pak choi |  | febbraio - marzo, settembre - novembre |  | marzo - maggio, ottobre - dicembre |
 | Pastinaca |  | agosto - novembre |  | aprile - agosto |
 | Patata |  |  | settembre - novembre | novembre - aprile |
-| Peperoncino | agosto - settembre |  | ottobre - dicembre | gennaio - aprile |
+| Peperoncino | luglio - settembre |  | ottobre - dicembre | gennaio - aprile |
 | Peperone | agosto - settembre |  | ottobre - dicembre | gennaio - aprile |
 | Pimpinella |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
-| Pisello |  | agosto - dicembre |  | novembre - febbraio |
-| Pisello mangiatutto |  | agosto - dicembre |  | novembre - febbraio |
-| Pisello secco |  | agosto - novembre |  | novembre - febbraio |
+| Pisello |  | agosto - novembre |  | novembre - gennaio |
+| Pisello mangiatutto |  | agosto - novembre |  | novembre - gennaio |
+| Pisello secco |  | agosto - novembre |  | novembre - gennaio |
 | Pomodoro | agosto - ottobre |  | ottobre - dicembre | dicembre - aprile |
 | Porro | agosto - ottobre | settembre - ottobre | dicembre - gennaio | marzo - settembre |
 | Portulaca |  | ottobre - gennaio |  | novembre - aprile |
-| Portulaca invernale |  | febbraio - aprile |  | aprile - settembre |
+| Portulaca invernale |  | marzo - aprile |  | aprile - settembre |
 | Prezzemolo | agosto - settembre | agosto - gennaio | settembre - novembre | ottobre - maggio |
 | Prezzemolo da radice |  | agosto - novembre |  | marzo - giugno |
 | Rabarbaro |  |  | aprile - maggio, agosto - ottobre | ottobre - dicembre |
 | Radicchio |  | dicembre - gennaio |  | marzo - giugno |
 | Rafano |  |  | agosto - ottobre | aprile - giugno |
-| Rapa |  | gennaio - marzo, agosto - ottobre |  | marzo - maggio, ottobre - dicembre |
-| Ravanello |  | agosto - aprile |  | ottobre - maggio |
+| Rapa |  | febbraio - marzo, agosto - ottobre |  | marzo - maggio, ottobre - dicembre |
+| Ravanello |  | marzo - aprile, agosto - novembre |  | ottobre - gennaio, aprile - maggio |
 | Rosmarino |  |  | settembre - dicembre | gennaio - dicembre |
-| Rucola |  | agosto - aprile |  | ottobre - maggio |
+| Rucola |  | marzo - aprile, agosto - novembre |  | ottobre - gennaio, aprile - maggio |
 | Salvia | agosto - ottobre |  | ottobre - dicembre | ottobre - maggio |
 | Santoreggia annuale | agosto - ottobre | ottobre - novembre | ottobre - novembre | novembre - aprile |
 | Scalogno |  |  | agosto - ottobre | dicembre - febbraio |
@@ -1543,12 +1543,12 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Sedano rapa | agosto - settembre |  | ottobre - dicembre | marzo - maggio |
 | Senape bianca (sovescio) |  | agosto - aprile |  | ottobre - maggio |
 | Shiso | agosto - ottobre |  | ottobre - dicembre | novembre - aprile |
-| Spinacio |  | febbraio - aprile, agosto - ottobre |  | marzo - maggio, ottobre - dicembre |
+| Spinacio |  | marzo - aprile, agosto - ottobre |  | aprile - maggio, ottobre - dicembre |
 | Spinacio della Nuova Zelanda | settembre - ottobre | ottobre - novembre | ottobre - dicembre | dicembre - aprile |
 | Stevia |  |  | ottobre - dicembre | dicembre - aprile |
 | Timo | agosto - ottobre |  | settembre - dicembre | ottobre - maggio |
 | Topinambur |  |  | agosto - ottobre | aprile - settembre |
-| Valerianella |  | febbraio - aprile |  | aprile - settembre |
+| Valerianella |  | marzo - aprile |  | aprile - settembre |
 | Verza | agosto - gennaio |  | ottobre - marzo | marzo - agosto |
 | Zucca | settembre - novembre | ottobre - dicembre | ottobre - dicembre | marzo - aprile |
 | Zucchina | settembre - novembre | ottobre - dicembre | ottobre - dicembre | dicembre - aprile |
@@ -1560,7 +1560,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Acetosa |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Aglio |  |  | aprile - maggio, agosto - settembre | novembre - gennaio |
 | Aglio orsino |  |  | marzo - aprile | settembre - novembre |
 | Alchechengi peruviano | agosto - ottobre |  | ottobre - dicembre | gennaio - aprile |
@@ -1571,32 +1571,32 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Barbabietola |  | febbraio - marzo, agosto - novembre |  | novembre - febbraio, aprile - giugno |
 | Basilico | agosto - novembre |  | ottobre - dicembre | novembre - aprile |
 | Bietola da coste |  | febbraio - marzo, agosto - novembre |  | novembre - giugno |
-| Borragine |  | settembre - dicembre |  | novembre - aprile |
-| Broccolo | agosto - gennaio |  | ottobre - marzo | dicembre - giugno |
-| Broccolo romanesco | settembre - gennaio |  | febbraio - marzo, ottobre - dicembre | febbraio - giugno |
+| Borragine |  | settembre - novembre |  | novembre - aprile |
+| Broccolo | gennaio - febbraio, agosto |  | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
+| Broccolo romanesco | gennaio - febbraio, agosto |  | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
 | Calendula |  | agosto - novembre |  | novembre - maggio |
 | Camomilla |  | marzo - aprile, agosto - novembre |  | novembre - febbraio |
 | Carciofo | agosto - settembre |  | ottobre - novembre | dicembre - aprile |
 | Carota |  | febbraio - marzo, agosto - novembre |  | novembre - febbraio, aprile - giugno |
-| Cavoletti di Bruxelles | agosto - ottobre | settembre - ottobre | ottobre - dicembre | aprile - agosto |
-| Cavolfiore | dicembre - gennaio, agosto - ottobre |  | febbraio - marzo, ottobre - dicembre | dicembre - giugno |
-| Cavolfiore invernale | dicembre - gennaio | dicembre - gennaio | gennaio - febbraio | settembre - novembre |
-| Cavolo cappuccio | dicembre - gennaio, agosto - ottobre |  | febbraio - marzo, ottobre - dicembre | febbraio - giugno |
-| Cavolo cappuccio a punta | agosto - settembre | settembre - ottobre | settembre - novembre | novembre - aprile |
-| Cavolo cinese | dicembre - gennaio | gennaio | gennaio - febbraio | marzo - maggio |
-| Cavolo nero | dicembre - febbraio, agosto | gennaio - febbraio, settembre | febbraio - marzo, settembre | aprile - agosto, novembre - dicembre |
-| Cavolo rapa | dicembre - febbraio, agosto | gennaio - febbraio, settembre | febbraio - marzo, settembre | aprile - agosto, novembre - dicembre |
-| Cavolo riccio |  | gennaio - febbraio, settembre | febbraio - marzo, settembre | aprile - agosto, novembre - dicembre |
-| Cavolo rosso | dicembre - gennaio, agosto - ottobre | gennaio, settembre - novembre | febbraio - marzo, ottobre - dicembre | febbraio - giugno |
+| Cavoletti di Bruxelles | dicembre - gennaio | novembre | marzo | luglio - settembre |
+| Cavolfiore | gennaio - febbraio, agosto |  | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
+| Cavolfiore invernale | gennaio - febbraio | marzo | marzo - aprile | settembre - novembre |
+| Cavolo cappuccio | gennaio - febbraio, agosto |  | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
+| Cavolo cappuccio a punta | gennaio - febbraio, agosto | settembre | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
+| Cavolo cinese | febbraio | marzo | marzo - aprile | maggio - giugno |
+| Cavolo nero | gennaio - febbraio, agosto | marzo, settembre | marzo - aprile, settembre - ottobre | maggio - agosto, novembre - dicembre |
+| Cavolo rapa | gennaio - febbraio, agosto | marzo, settembre | marzo - aprile, settembre - ottobre | maggio - agosto, novembre - dicembre |
+| Cavolo riccio |  | marzo, settembre | marzo - aprile, settembre - ottobre | maggio - agosto, novembre - dicembre |
+| Cavolo rosso | gennaio - febbraio, agosto | settembre | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
 | Cerfoglio |  | marzo - maggio, agosto - ottobre |  | aprile - giugno, settembre - dicembre |
-| Cetriolino da sottaceti | settembre - novembre | ottobre - dicembre | ottobre - dicembre | dicembre - aprile |
-| Cetriolo | settembre - novembre |  | ottobre - dicembre | dicembre - aprile |
+| Cetriolino da sottaceti | settembre - ottobre | novembre - dicembre | ottobre - novembre | dicembre - marzo |
+| Cetriolo | settembre - ottobre |  | ottobre - novembre | dicembre - marzo |
 | Cicoria belga |  | novembre - dicembre |  | maggio - settembre |
 | Cime di rapa da foglia |  | marzo - maggio, agosto - ottobre |  | aprile - giugno, settembre - dicembre |
 | Cipolla (bulbilli) |  |  | agosto - ottobre | dicembre - febbraio |
 | Cipolla (da seme) | marzo, luglio - agosto | febbraio - marzo, agosto - settembre | aprile - maggio, settembre | novembre - febbraio |
 | Cipolla rossa |  |  | agosto - ottobre | dicembre - febbraio |
-| Cipollotto |  | agosto - marzo |  | ottobre - maggio |
+| Cipollotto |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Citronella | agosto - settembre |  | novembre - dicembre | gennaio - aprile |
 | Coriandolo |  | marzo - maggio, agosto - ottobre |  | aprile - giugno, settembre - dicembre |
 | Crescione d'acqua |  | marzo - maggio, agosto - ottobre |  | aprile - giugno, settembre - dicembre |
@@ -1611,10 +1611,10 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Fagiolino nano | settembre - ottobre | ottobre - gennaio | ottobre - dicembre | dicembre - aprile |
 | Fagiolo rampicante | settembre - ottobre | ottobre - dicembre | ottobre - dicembre | dicembre - aprile |
 | Fava |  | aprile - settembre |  | ottobre - dicembre |
-| Finocchio | settembre - ottobre | dicembre - gennaio | ottobre - gennaio | febbraio - maggio |
+| Finocchio | febbraio | marzo | marzo - aprile | maggio - agosto |
 | Fragola |  |  | marzo - aprile, settembre | ottobre - dicembre |
-| Indivia | gennaio - febbraio | gennaio - marzo | febbraio - aprile | marzo - luglio |
-| Indivia riccia | gennaio - febbraio | gennaio - marzo | febbraio - aprile | marzo - luglio |
+| Indivia | gennaio - febbraio | marzo | marzo - aprile | maggio - luglio |
+| Indivia riccia | gennaio - febbraio | marzo | marzo - aprile | maggio - luglio |
 | Issopo | agosto - ottobre |  | ottobre - novembre | novembre - aprile |
 | Lattuga | febbraio - marzo, luglio - agosto | marzo - aprile, agosto - ottobre | marzo - maggio, settembre - novembre | aprile - giugno, ottobre - dicembre |
 | Lattuga iceberg | febbraio - marzo, luglio - agosto | marzo - aprile, agosto - ottobre | marzo - maggio, settembre - novembre | aprile - giugno, ottobre - dicembre |
@@ -1631,12 +1631,12 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Nasturzio | settembre - ottobre | ottobre - dicembre | ottobre - novembre | novembre - aprile |
 | Oca | agosto - ottobre |  | ottobre - novembre | maggio - giugno |
 | Origano | agosto - ottobre |  | ottobre - novembre | novembre - maggio |
-| Pak choi |  | gennaio - marzo, settembre - novembre |  | febbraio - maggio, ottobre - dicembre |
+| Pak choi |  | marzo - aprile |  | aprile - giugno |
 | Pastinaca |  | agosto - novembre |  | aprile - agosto |
 | Patata |  |  | agosto - ottobre | dicembre - febbraio |
-| Peperoncino | agosto - settembre |  | ottobre - dicembre | gennaio - aprile |
+| Peperoncino | luglio - settembre |  | ottobre - dicembre | gennaio - aprile |
 | Peperone | agosto - settembre |  | ottobre - dicembre | gennaio - aprile |
-| Pimpinella |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Pimpinella |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Pisello |  | aprile - maggio, luglio - settembre |  | ottobre - dicembre |
 | Pisello mangiatutto |  | aprile - maggio, luglio - settembre |  | ottobre - dicembre |
 | Pisello secco |  | aprile - maggio, luglio - settembre |  | ottobre - dicembre |
@@ -1644,10 +1644,10 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Porro | agosto - settembre | settembre - ottobre | novembre - dicembre | marzo - settembre |
 | Portulaca |  | ottobre - gennaio |  | novembre - aprile |
 | Portulaca invernale |  | marzo - maggio, agosto - settembre |  | aprile - agosto, ottobre - novembre |
-| Prezzemolo | agosto - settembre | agosto - gennaio | settembre - novembre | ottobre - maggio |
+| Prezzemolo | agosto - settembre | agosto - novembre | settembre - novembre | ottobre - maggio |
 | Prezzemolo da radice |  | agosto - novembre |  | marzo - giugno |
 | Rabarbaro |  |  | aprile - maggio, agosto - ottobre | ottobre - dicembre |
-| Radicchio |  | gennaio - marzo |  | marzo - luglio |
+| Radicchio |  | marzo |  | maggio - luglio |
 | Rafano |  |  | agosto - ottobre | aprile - giugno |
 | Rapa |  | febbraio - aprile, agosto - settembre |  | aprile - agosto, ottobre - novembre |
 | Ravanello |  | marzo - maggio, agosto - novembre |  | aprile - giugno, settembre - dicembre |
@@ -1657,9 +1657,9 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Santoreggia annuale | agosto - ottobre | ottobre - novembre | ottobre - novembre | novembre - aprile |
 | Scalogno |  |  | agosto - ottobre | dicembre - febbraio |
 | Scorzonera |  | agosto - novembre |  | aprile - settembre |
-| Sedano da coste | agosto - ottobre |  | ottobre - dicembre | febbraio - maggio |
-| Sedano da taglio | agosto - ottobre | settembre - gennaio | ottobre - dicembre | novembre - maggio |
-| Sedano rapa | agosto - settembre |  | ottobre - dicembre | marzo - maggio |
+| Sedano da coste | agosto - ottobre |  | ottobre - novembre | febbraio - maggio |
+| Sedano da taglio | agosto - ottobre | settembre - novembre | ottobre - novembre | novembre - maggio |
+| Sedano rapa | agosto - settembre |  | ottobre - novembre | marzo - maggio |
 | Senape bianca (sovescio) |  | agosto - aprile |  | ottobre - maggio |
 | Shiso | agosto - ottobre |  | ottobre - dicembre | novembre - aprile |
 | Spinacio |  | marzo - maggio, agosto - settembre |  | aprile - agosto, ottobre - novembre |
@@ -1668,7 +1668,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Timo | agosto - ottobre |  | settembre - dicembre | ottobre - maggio |
 | Topinambur |  |  | agosto - ottobre | aprile - settembre |
 | Valerianella |  | marzo - maggio, agosto - settembre |  | aprile - agosto, ottobre - novembre |
-| Verza | agosto - gennaio |  | ottobre - marzo | marzo - agosto |
+| Verza | gennaio - febbraio, agosto |  | marzo - aprile, settembre - ottobre | maggio - settembre, novembre - dicembre |
 | Zucca | settembre - novembre | ottobre - dicembre | ottobre - dicembre | marzo - aprile |
 | Zucchina | settembre - novembre | ottobre - dicembre | ottobre - dicembre | dicembre - aprile |
 
@@ -1679,7 +1679,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Acetosa |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Aglio |  |  | aprile - maggio | novembre - dicembre |
 | Aglio orsino |  |  | marzo - aprile | settembre - novembre |
 | Alchechengi peruviano | luglio - agosto |  | settembre - ottobre | dicembre - marzo |
@@ -1730,7 +1730,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Fagiolino nano | settembre | febbraio, settembre - novembre | ottobre - novembre | novembre - gennaio, aprile - maggio |
 | Fagiolo rampicante | settembre | febbraio, settembre - novembre | ottobre - novembre | novembre - gennaio, aprile - maggio |
 | Fava |  | aprile - luglio |  | settembre - novembre |
-| Finocchio | gennaio - marzo | febbraio - marzo | aprile - maggio | luglio - novembre |
+| Finocchio | gennaio - marzo | marzo | aprile - maggio | luglio - novembre |
 | Fragola |  |  | aprile - maggio | agosto - novembre |
 | Indivia | febbraio - marzo | marzo - aprile | aprile - maggio | maggio - settembre |
 | Indivia riccia | febbraio - marzo | marzo - aprile | aprile - maggio | maggio - settembre |
@@ -1755,7 +1755,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Patata |  |  | luglio - settembre | ottobre - dicembre |
 | Peperoncino | luglio - agosto |  | ottobre - novembre | dicembre - aprile |
 | Peperone | luglio - agosto |  | ottobre - novembre | dicembre - aprile |
-| Pimpinella |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Pimpinella |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Pisello |  | aprile - agosto |  | agosto - novembre |
 | Pisello mangiatutto |  | aprile - agosto |  | agosto - novembre |
 | Pisello secco |  | aprile - agosto |  | agosto - novembre |
@@ -1777,7 +1777,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Scalogno |  |  | aprile - luglio | ottobre - dicembre |
 | Scorzonera |  | aprile - maggio, luglio - agosto |  | agosto - novembre |
 | Sedano da coste | gennaio - marzo |  | aprile - maggio | luglio - novembre |
-| Sedano da taglio | gennaio - marzo | febbraio - marzo | aprile - maggio | luglio - novembre |
+| Sedano da taglio | gennaio - marzo | marzo | aprile - maggio | luglio - novembre |
 | Sedano rapa | gennaio - marzo |  | aprile - maggio | luglio - novembre |
 | Senape bianca (sovescio) |  | marzo - maggio, luglio - agosto |  | maggio - novembre |
 | Shiso | agosto - settembre |  | ottobre - novembre | novembre - aprile |
@@ -1798,7 +1798,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Acetosa |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Aglio |  |  | marzo - maggio | settembre - novembre |
 | Aglio orsino |  |  | marzo - aprile | settembre - novembre |
 | Alchechengi peruviano | gennaio - febbraio, luglio - agosto |  | febbraio - marzo, agosto - settembre | maggio - luglio, ottobre - dicembre |
@@ -1874,7 +1874,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Patata |  |  | luglio - settembre | ottobre - dicembre |
 | Peperoncino | gennaio, luglio - agosto |  | febbraio, settembre - ottobre | dicembre - giugno |
 | Peperone | gennaio, luglio - agosto |  | febbraio, settembre - ottobre | dicembre - giugno |
-| Pimpinella |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Pimpinella |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Pisello |  | marzo - luglio |  | giugno - settembre |
 | Pisello mangiatutto |  | marzo - luglio |  | giugno - settembre |
 | Pisello secco |  | marzo - luglio |  | giugno - settembre |
@@ -1916,7 +1916,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 
 | Pianta | Seminare al chiuso | Seminare all'aperto | Trapiantare fuori | Raccolto |
 |---|---|---|---|---|
-| Acetosa |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Acetosa |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Aglio |  |  | aprile - maggio | ottobre - novembre |
 | Aglio orsino |  |  | marzo - aprile | settembre - novembre |
 | Alchechengi peruviano | febbraio - maggio |  | marzo - luglio | maggio - novembre |
@@ -1992,7 +1992,7 @@ Indicazioni in mesi interi. Tieni sempre conto del meteo e dell'ultima gelata ne
 | Patata |  |  | aprile - luglio | luglio - ottobre |
 | Peperoncino | gennaio - aprile |  | marzo - maggio, luglio - agosto | maggio - novembre |
 | Peperone | gennaio - aprile |  | marzo - maggio, luglio - agosto | maggio - novembre |
-| Pimpinella |  | febbraio - marzo, agosto - novembre |  | ottobre - maggio |
+| Pimpinella |  | marzo, agosto - novembre |  | ottobre - maggio |
 | Pisello |  | maggio - agosto |  | luglio - ottobre |
 | Pisello mangiatutto |  | maggio - agosto |  | luglio - ottobre |
 | Pisello secco |  | maggio - agosto |  | luglio - ottobre |
