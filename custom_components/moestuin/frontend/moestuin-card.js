@@ -6,7 +6,7 @@
 import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 
-const CARD_VERSION = "1.14.0";
+const CARD_VERSION = "1.15.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.

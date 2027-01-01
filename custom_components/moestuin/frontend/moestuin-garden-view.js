@@ -30,6 +30,7 @@ const RAISED = 45; // the same for a raised bed
 const HOLD = 350; // how long a finger rests on a bed before it comes along, in ms
 const BESIDE = 60; // how far from the finger a bed may land when it does not fit, in cm
 const LEAST = 900; // cm² of soil that a bed keeps
+const MOST_UNDO = 10; // steps back that are kept
 
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
 const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
@@ -1281,7 +1282,7 @@ export class MoestuinGardenView extends HTMLElement {
       const b = d.patch ? this._open() : this._beds.find((o) => o.id === d.bed), q = d.patch && b?.patches.find((o) => o.id === d.patch), thing = q || b;
       if (thing && (d.bad || cancelled)) { Object.assign(thing, d.old); this._msg = cancelled ? "" : d.spot !== undefined ? this._t.close_by : d.gone ? this._t.beside : this._t.taken; }
       else if (q) this._place(b, q, d.old);
-      else if (b) { Object.assign(b, d.land); this._msg = ""; if (b.x === d.old.x && b.y === d.old.y) return this._ui(); this._hist.push({ bed: b.id, x: d.old.x, y: d.old.y }); this._fire("garden-move", { id: b.id, x: Math.round(b.x), y: Math.round(b.y) }); }
+      else if (b) { Object.assign(b, d.land); this._msg = ""; if (b.x === d.old.x && b.y === d.old.y) return this._ui(); this._remember({ bed: b.id, x: d.old.x, y: d.old.y }); this._fire("garden-move", { id: b.id, x: Math.round(b.x), y: Math.round(b.y) }); }
       return this._ui();
     }
     if (cancelled) return;
@@ -1313,7 +1314,7 @@ export class MoestuinGardenView extends HTMLElement {
 
   // Save the spot of a patch. The other plants without a spot are fixed too, so they stay where they are drawn.
   _place(b, q, old) {
-    this._msg = ""; this._hist.push({ patch: q.id, in: b.id, old });
+    this._msg = ""; this._remember({ patch: q.id, in: b.id, old });
     this._keep(b, [q, ...b.patches.filter((o) => o !== q && !o.area && !o.full)]);
   }
 
@@ -1353,7 +1354,7 @@ export class MoestuinGardenView extends HTMLElement {
   // Another surface for all of the ground, or other areas on top of it.
   _lay(change, keep = true) {
     const old = { surface: this._surfaceNow(), areas: this._areas() }, now = { ...old, ...change };
-    if (keep) this._hist.push({ ground: old });
+    if (keep) this._remember({ ground: old });
     this._data = { ...this._data, ...now }; this._msg = ""; this._ui(); this._fire("garden-surface", now);
   }
 
@@ -1363,7 +1364,7 @@ export class MoestuinGardenView extends HTMLElement {
     const kind = part ? part.surface : this._brush, wide = part ? part.width : this._lane ? this._wide : null, set = (width) => () => { if (part) change({ width }); else { this._wide = width; this._ui(); } };
     const tool = (lane) => button(lane ? t.path : t.field, () => { this._lane = lane; this._msg = ""; this._ui(); }, { "aria-pressed": String(this._lane === lane) });
     return [
-      el("p", { class: "soft" }, t.layHint), msg, part ? null : el("div", { class: "chips" }, tool(true), tool(false)),
+      this._undoKey(), el("p", { class: "soft" }, t.layHint), msg, part ? null : el("div", { class: "chips" }, tool(true), tool(false)),
       group(part ? t.layPicked : t.lay, ...SURFACES.map((k) => { const e = button("", () => { if (part) change({ surface: k }); else { this._brush = k; this._ui(); } }, { class: "form", "aria-pressed": String(k === kind) }); e.append(el("span", { class: "tint", style: `background:${TINTS[k]}` }), t.surfaces[k]); return e; })),
       wide ? group(`${t.wide}: ${wide} cm`, button("− 10 cm", set(wide - 10), { disabled: wide <= 20 }), button("+ 10 cm", set(wide + 10), { disabled: wide >= 300 })) : null,
       el("div", { class: "chips" }, part ? button(t.gone, () => { const left = areas.filter((_, i) => i !== this._part); this._part = null; this._lay({ areas: left }); }) : null, button(t.done, () => { if (part) this._part = null; else this._calm(); this._msg = ""; this._ui(); })),
@@ -1422,12 +1423,13 @@ export class MoestuinGardenView extends HTMLElement {
     change?.();
     if (change) layout(b, b.patches);
     if (!this._fits(b)) { this._putBack(b, old); this._msg = this._t.noshape; return false; }
-    this._msg = ""; this._hist.push({ shape: b.id, old }); this._sendShape(b, old);
+    this._msg = ""; this._remember({ shape: b.id, old }); this._sendShape(b, old);
     return true;
   }
 
-  _sendShape(b, old) {
-    const moved = b.x !== old.x || b.y !== old.y;
+  // With `all`, the plants go along even when the bed kept its place: quick steps back may pass each other on the way.
+  _sendShape(b, old, all = false) {
+    const moved = all || b.x !== old.x || b.y !== old.y;
     this._fire("garden-shape", {
       id: b.id, bed: { x: b.x, y: b.y, width: b.width, length: b.length, outline: b.outline ?? null, cutouts: (b.cutouts || []).map((c) => ({ ...c })) },
       plants: moved ? b.patches.filter((q) => q.area).map((q) => ({ plant: q.id, area: q.area, spots: q.spots && q.spots.map((p) => p.map(Math.round)) })) : [],
@@ -1521,9 +1523,9 @@ export class MoestuinGardenView extends HTMLElement {
 
   _shapeInfo(b, msg) {
     const t = this._t, kids = [], button = (text, work, props = {}) => el("button", { onclick: work, ...props }, text), group = (name, ...list) => el("div", { class: "chips", role: "group", "aria-label": name }, el("b", {}, name), ...list);
-    if (this._pen) return [el("p", {}, t.pen), msg, el("div", { class: "chips" }, button(t.stop_pen, () => { this._pen = null; this._msg = ""; this._ui(); }))];
+    if (this._pen) return [this._undoKey(), el("p", {}, t.pen), msg, el("div", { class: "chips" }, button(t.stop_pen, () => { this._pen = null; this._msg = ""; this._ui(); }))];
     const hole = this._hole === null ? null : cutoutsOf(b)[this._hole], kind = this._kind(b);
-    kids.push(msg);
+    kids.push(this._undoKey(), msg);
     if (hole) {
       const step = (dw, dl) => () => this._changeHole((c) => ({ width: c.width + dw, length: c.length + dl })), move = (dx, dy) => () => this._changeHole((c) => ({ x: c.x + dx, y: c.y + dy }));
       const turn = () => this._changeHole((c, o) => ({ width: c.length >= o.length ? o.width : c.length, length: c.width >= o.width ? o.length : c.width, x: c.x + (c.width - c.length) / 2, y: c.y + (c.length - c.width) / 2 }));
@@ -1542,10 +1544,22 @@ export class MoestuinGardenView extends HTMLElement {
     return kids;
   }
 
+  // Keep what there was before a change. The user can go back this many steps.
+  _remember(old) { this._hist = [...this._hist, old].slice(-MOST_UNDO); }
+
+  // How many steps back belong to what is being drawn now: the shape of this bed, or the ground.
+  _steps() {
+    const own = (h) => (this._laying ? Boolean(h.ground) : h.shape === this._bed), other = this._hist.findLastIndex((h) => !own(h));
+    return this._hist.length - 1 - other;
+  }
+
+  // The button among the shapes, so that it is at hand on a phone, where the one above the drawing is out of sight.
+  _undoKey() { const n = this._steps(); return el("div", { class: "chips" }, el("button", { id: "back-one", onclick: () => this._undo(), disabled: !n }, n ? `↶ ${this._t.undo} (${n})` : `↶ ${this._t.undo}`)); }
+
   _undo() {
     const h = this._hist.pop(); if (!h) return; this._msg = "";
     if (h.ground) { this._part = null; return this._lay(h.ground, false); }
-    if (h.shape) { const b = this._beds.find((o) => o.id === h.shape); if (b) { const now = this._snap(b); this._hole = this._corner = null; this._putBack(b, h.old); this._sendShape(b, now); } return this._ui(); }
+    if (h.shape) { const b = this._beds.find((o) => o.id === h.shape); if (b) { const now = this._snap(b); this._hole = this._corner = null; this._putBack(b, h.old); this._sendShape(b, now, true); } return this._ui(); }
     if (h.bed) { const b = this._beds.find((o) => o.id === h.bed); if (b) { Object.assign(b, { x: h.x, y: h.y }); this._fire("garden-move", { id: b.id, x: h.x, y: h.y }); } }
     else { const b = this._beds.find((o) => o.id === h.in), q = b?.patches.find((o) => o.id === h.patch); if (q) { Object.assign(q, h.old); if (q.spots) q.many = q.spots.length; this._spot = null; this._keep(b, [q]); } }
     this._ui();
@@ -1564,7 +1578,7 @@ export class MoestuinGardenView extends HTMLElement {
     if (!this._data || this._day === null) return;
     const $ = this._el, t = this._t, b = this._open(), q = this._patch(), set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
     set("#back", t.all); set("#screen", this._data.full ? t.close : t.screen); $("#screen").hidden = this._data.full === undefined; set("#undo", t.undo); set("#v0", t.top); set("#v1", t.angle); set("#now", t.today); this._playing();
-    $("#back").hidden = !b; $("#undo").hidden = !this._hist.length; $("#v0").setAttribute("aria-pressed", !this._view); $("#v1").setAttribute("aria-pressed", Boolean(this._view));
+    $("#back").hidden = !b; $("#undo").hidden = !this._hist.length || this._shaping || this._laying; $("#v0").setAttribute("aria-pressed", !this._view); $("#v1").setAttribute("aria-pressed", Boolean(this._view));
     $(".seg").setAttribute("aria-label", t.view); this._cv.setAttribute("aria-label", t.drawing); $("#now").disabled = this._day === this._today;
     const say = this._day === this._today ? t.today : this._say(this._day), full = `${say[0].toUpperCase()}${say.slice(1)}${yearOf(this._day) !== yearOf(this._today) ? ` ${yearOf(this._day)}` : ""}`;
     set("output", full); const when = $("#when"); when.max = this._to - this._from; when.value = this._day - this._from; when.setAttribute("aria-label", t.moment); when.setAttribute("aria-valuetext", full);
