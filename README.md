@@ -12,7 +12,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 
 ![Harvestino met het weer, taken en je planten](docs/overzicht.png)
 
-![Encyclopedie met ruim 3.500 planten en rassen](docs/encyclopedie.png)
+![Encyclopedie met ruim 3.700 planten en rassen](docs/encyclopedie.png)
 
 ![Startwizard: een paar vragen en je moestuin staat klaar](docs/startwizard.png)
 
@@ -28,7 +28,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met een **barometer** en signalen voor **nachtvorst** en **droogte**.
 - **Weerhistorie**: temperatuur en neerslag van de afgelopen tien jaar op de plek van je moestuin, per dag, maand en jaar, vergeleken met het gemiddelde. Met de laatste nachtvorst in het voorjaar en de eerste in het najaar.
 - **Grondsoort**: leg vast of je tuin op zand, leem, klei of veen ligt, of kies zelf gemengde grond, en per bed als de grond daar anders is. Harvestino past het water geven en bemesten daarop aan, stelt geen gewassen voor die er niet passen, en laat per plant zien op welke grond hij groeit. Bij elk gewas staat ook welke zuurgraad (pH) past en wat je kunt doen als je grond te zuur is of niet zuur genoeg.
-- **Encyclopedie**: zoek in ruim 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, hete pepers, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
+- **Encyclopedie**: zoek in ruim 3.700 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, hete pepers, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
 - **Notitieboek**: losse notities over je hele tuin, een bed of een plant, met titel, datum en foto. Je kunt ze zoeken, filteren en bovenaan vastzetten.
 - **Ondersteunende planten**: bloemen die je niet voor het eten zet maar voor hun werk, zoals afrikaantjes, moerasbloem en smeerwortel, en gewassen die elkaar helpen, zoals knoflook. Kijk per plaag of doel wat helpt in jouw tuin, of per plant wat hij doet en waar je hem zet. Bij elk advies staat of het onderzocht is of tuinierservaring.
 - **Kiemgroenten**: 33 soorten voor op een kweekschaal binnen, het hele jaar door, van tuinkers en radijs tot daikon, rode shiso en maisscheuten. Per soort lees je hoe je weekt, zaait en oogst. Zaai je een schaal, dan houdt Harvestino bij wanneer hij in het licht mag en wanneer je kunt oogsten, met een melding op de dag zelf.
@@ -141,11 +141,11 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 ![Harvestino with the weather, tasks and your plants](docs/my-garden.png)
 
-![Plant guide with more than 3,500 plants and varieties](docs/plant-guide.png)
+![Plant guide with more than 3,700 plants and varieties](docs/plant-guide.png)
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), a part for sowing indoors with trays you draw yourself, the soil acidity (pH) each crop likes, "this month" sensors, local weather with frost and drought warnings, a plant guide with more than 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 112 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → By card → Harvestino*, or `type: custom:moestuin-card`). The harvest log adds up every year per kind with its varieties below it, with all hot peppers together, in kilos or pounds; a harvest list records everything you picked that day in one go, and a variety that Harvestino does not know can be put with the crop it belongs to.
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), a part for sowing indoors with trays you draw yourself, the soil acidity (pH) each crop likes, "this month" sensors, local weather with frost and drought warnings, a plant guide with more than 3,700 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 112 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → By card → Harvestino*, or `type: custom:moestuin-card`). The harvest log adds up every year per kind with its varieties below it, with all hot peppers together, in kilos or pounds; a harvest list records everything you picked that day in one go, and a variety that Harvestino does not know can be put with the crop it belongs to.
 
 Draw beds in any shape, drag them into place and add paths and areas between them. Get sowing advice per bed, keep a notebook, and add your own tasks with a reminder on the day, as a notification or by email.
 
