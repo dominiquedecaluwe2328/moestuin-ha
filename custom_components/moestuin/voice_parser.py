@@ -1,4 +1,4 @@
-"""Understand spoken garden sentences in Dutch and English.
+"""Understand spoken garden sentences in Dutch and English, and German and French through voice_words.
 
 This turns "gisteren twee en een halve kilo tomaten geoogst uit bed 1" into what was
 done, when, where, and to which plants. It has no Home Assistant code in it.
@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 import re
 import unicodedata
+
+from .voice_words import LANGUAGES, UNKNOWN, Word, as_said, plant_forms, translate
 
 HARVEST = "harvest"
 SOW = "sow"
@@ -61,8 +63,9 @@ FILLERS = {
     "to", "op", "on", "bij", "ook", "nog", "al", "weer", "dat", "that", "noteer", "schrijf", "onthoud", "zet",
     "note", "log", "gegeven", "er", "zijn", "ongeveer", "circa", "zon", "about", "again", "also", "today", "vandaag",
     "eerste", "first", "bed", "voor", "for", "met", "with", "out", "oogst", "logboek", "wel", "hoeveel", "how",
-    "many", "much", "gegeten", "opgegeten", "eaten", "ate", "did", "last", "laatste", "when", "wanneer", "keer",
+    "many", "much", "gegeten", "opgegeten", "eaten", "ate", "did", "last", "laatste", "what", "when", "wanneer", "keer",
 }
+PERIOD_WORDS = {"dit", "deze", "jaar", "maand", "week", "seizoen", "vorig", "this", "year", "month", "season", "so", "far", "tot", "nu", "toe"}
 WEEKDAYS = {
     word: index
     for names in (
@@ -163,20 +166,25 @@ class Target:
 class PlantNames:
     """Look up spoken plant names."""
 
-    def __init__(self) -> None:
-        """Start empty."""
+    def __init__(self, language: str = "nl") -> None:
+        """Start empty, for one spoken language."""
+        self.language = language
         self._names: dict[str, list[Target]] = {}
 
     def add(self, name: str, target: Target) -> None:
         """Add a name with its plural forms."""
-        for form in spoken_forms(name):
+        for form in plant_forms(name, self.language) if self.language in LANGUAGES else spoken_forms(name):
             targets = self._names.setdefault(form, [])
             if target not in targets:
                 targets.append(target)
 
     def find(self, words: Iterable[str]) -> list[Target]:
         """Return everything these words can mean."""
-        return self._names.get("".join(words), [])
+        return self._names.get("".join(words).replace(UNKNOWN, ""), [])
+
+    def words(self, value: str) -> list[str]:
+        """Split a sentence or the name of a bed into words the parser knows."""
+        return translate(value, self.language, self.find) if self.language in LANGUAGES else tokenize(value)
 
 
 @dataclass(slots=True)
@@ -308,11 +316,11 @@ ARTICLES = {"de", "het", "mijn", "the", "my", "onze", "our"}
 
 
 def _take_bed(
-    tokens: list[str], beds: dict[str, str], needs_preposition: bool
+    tokens: list[str], beds: dict[str, list[str]], needs_preposition: bool
 ) -> tuple[str | None, str | None, list[str]]:
     """Find the bed. Return its id, or the spoken name of a bed that does not exist."""
     plain = _digits(tokens)
-    names = sorted(((_digits(tokenize(name)), bed_id) for bed_id, name in beds.items()), key=lambda x: -len(x[0]))
+    names = sorted(((_digits(name), bed_id) for bed_id, name in beds.items()), key=lambda x: -len(x[0]))
     for name, bed_id in names:
         if not name:
             continue
@@ -366,7 +374,7 @@ def _items(tokens: list[str], names: PlantNames) -> tuple[list[Item], list[str]]
     def close() -> None:
         nonlocal amount, unit, note, in_segment
         if not in_segment and strange:
-            unknown.append(" ".join(strange))
+            unknown.append(as_said(strange))
         elif not in_segment and items and (amount is not None or note):
             last = items[-1]  # the amount came after the plant: "tomaten, twee kilo"
             if last.amount is None and last.note is None:
@@ -387,9 +395,9 @@ def _items(tokens: list[str], names: PlantNames) -> tuple[list[Item], list[str]]
             previous = items[-1] if in_segment else None
             if previous and amount is None and (merged := _same_plant(previous.targets, targets)):
                 previous.targets = merged  # "moneymaker tomaten"
-                previous.spoken += " " + " ".join(words)
+                previous.spoken += " " + as_said(words)
             else:
-                items.append(Item(targets, " ".join(words), amount, unit, note))
+                items.append(Item(targets, as_said(words), amount, unit, note))
             amount = unit = note = None
             in_segment += 1
             i += len(words)
@@ -414,9 +422,9 @@ def _items(tokens: list[str], names: PlantNames) -> tuple[list[Item], list[str]]
             word = tokens[i] if i < len(tokens) else ""
             if word in CONTAINERS or (value is None and word in UNITS):
                 i += 1
-                note = " ".join(tokens[start:i])
+                note = as_said(tokens[start:i])
             elif value is None:
-                note = " ".join(tokens[start:i])
+                note = as_said(tokens[start:i])
             elif word in UNITS:
                 kilos = amount if unit == "kg" and amount and _grams_at(tokens, start) else None
                 unit, factor = UNITS[word]
@@ -427,7 +435,7 @@ def _items(tokens: list[str], names: PlantNames) -> tuple[list[Item], list[str]]
             else:
                 amount, unit = value, "pieces"
             continue
-        if tokens[i] not in FILLERS:
+        if tokens[i] not in FILLERS and not (isinstance(tokens[i], Word) and tokens[i] in PERIOD_WORDS):
             strange.append(tokens[i])
         i += 1
     close()
@@ -451,7 +459,7 @@ def _same_plant(first: list[Target], second: list[Target]) -> list[Target]:
 
 def parse(sentence: str, names: PlantNames, beds: dict[str, str], today: date) -> Parsed:
     """Understand a sentence. `beds` maps bed ids to their names."""
-    tokens = tokenize(sentence)
+    tokens = names.words(sentence)
     result = Parsed(negated=bool(NEGATIONS & set(tokens)))
     if INDOOR_WORDS & set(tokens):
         result.indoors = True
@@ -460,7 +468,7 @@ def parse(sentence: str, names: PlantNames, beds: dict[str, str], today: date) -
     result.actions, tokens = _take_actions(tokens)
     result.day, tokens = _take_day(tokens, today)
     needs_preposition = not {WATER, FERTILIZE} & set(result.actions)
-    result.bed_id, result.unknown_bed, tokens = _take_bed(tokens, beds, needs_preposition)
+    result.bed_id, result.unknown_bed, tokens = _take_bed(tokens, {bed_id: names.words(name) for bed_id, name in beds.items()}, needs_preposition)
     result.everything = bool(EVERYTHING & set(tokens))
     ignore = INDOOR_WORDS | OUTDOOR_WORDS | EVERYTHING
     result.items, result.unknown = _items([t for t in tokens if t not in ignore], names)

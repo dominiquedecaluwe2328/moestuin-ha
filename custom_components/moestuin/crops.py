@@ -377,6 +377,11 @@ class CropDatabase:
         return len(self.crops)
 
     @property
+    def local_names(self) -> dict[str, str]:
+        """Return crop ids by their names in the user's language; empty for Dutch and English."""
+        return self._local_names
+
+    @property
     def crops(self) -> list[Crop]:
         """Return the crops of the main list, without the extra plants of the encyclopedia."""
         return [crop for crop in self._crops.values() if not crop.extended]

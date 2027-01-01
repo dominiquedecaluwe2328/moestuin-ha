@@ -76,7 +76,7 @@ type: custom:moestuin-card
 
 ## Praten tegen je moestuin
 
-Dit werkt met Assist, de spraakassistent van Home Assistant, zonder iets in te stellen. Je kunt de zinnen inspreken of typen, in het Nederlands of Engels:
+Dit werkt met Assist, de spraakassistent van Home Assistant, zonder iets in te stellen. Je kunt de zinnen inspreken of typen, in het Nederlands, Engels, Duits of Frans:
 
 - **Oogsten:** "Ik heb twee kilo tomaten en drie courgettes geoogst"
 - **Zaaien en planten:** "Ik heb gisteren sla gezaaid in bed 1", "Ik heb aardappels gepoot"
@@ -158,7 +158,7 @@ For the Marketplace you need Home Assistant 2026.11 or newer, with a GitHub acco
 
 ### Talk to your garden
 
-Works with Assist, Home Assistant's voice assistant, without any setup. Say or type "I harvested two kilos of tomatoes", "I sowed lettuce in bed 1 yesterday", "I fertilized the pumpkins", "How many tomatoes did I harvest this year?" or "Delete the last harvest". An AI voice assistant can also note freer sentences in your planting diary.
+Works with Assist, Home Assistant's voice assistant, without any setup. Say or type "I harvested two kilos of tomatoes", "I sowed lettuce in bed 1 yesterday", "I fertilized the pumpkins", "How many tomatoes did I harvest this year?" or "Delete the last harvest". German and French work too: "Ich habe zwei Kilo Tomaten geerntet", "J'ai récolté deux kilos de tomates". An AI voice assistant can also note freer sentences in your planting diary.
 
 ### Privacy
 

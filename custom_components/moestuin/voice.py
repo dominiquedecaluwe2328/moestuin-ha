@@ -1,7 +1,7 @@
 """Talk to your garden: "Ik heb twee kilo tomaten geoogst" goes into the planting diary.
 
 There are two ways in, and both end up in GardenVoice:
-- Fixed sentences for Home Assistant's own voice assistant (Assist). These use the
+- Fixed sentences for Home Assistant's own voice assistant (Assist), in Dutch, English, German and French. These use the
   sentence trigger, the same one automations use, so nothing has to be copied to the
   config folder.
 - An intent that an AI voice assistant can use as a tool, for any other wording.
@@ -38,7 +38,8 @@ from .const import (
 from .data import MoestuinConfigEntry, MoestuinData
 from .garden import GardenPlant
 from .texts import MONTHS
-from .voice_parser import FERTILIZE, HARVEST, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
+from .voice_parser import FERTILIZE, HARVEST, PERIOD_WORDS, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
+from .voice_words import LANGUAGES
 from .plans import PlusNeeded
 from .who import async_acting_as, async_check_may_change
 
@@ -73,6 +74,29 @@ _EN_DAY = (
     "(today|yesterday|this (morning|afternoon|evening)|yesterday (morning|afternoon|evening)"
     "|[last|on] (monday|tuesday|wednesday|thursday|friday|saturday|sunday)|last week)"
 )
+_DE_DONE = (
+    "(geerntet|gepflückt|ausgegraben|gesät|ausgesät|eingesät|vorgesät|vorgezogen|gepflanzt|ausgepflanzt|eingepflanzt"
+    "|umgepflanzt|gedüngt|Dünger gegeben|gegossen|bewässert|gewässert|Wasser gegeben)"
+)
+_DE_DAY = (
+    "(heute|gestern|vorgestern|(heute|gestern) (früh|Morgen|Vormittag|Mittag|Nachmittag|Abend)"
+    "|[am|letzten|vergangenen] (Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonnabend|Sonntag)|letzte Woche)"
+)
+_DE_NOTE = "(notiere|notier|merk dir|merke dir|schreib auf)"
+_DE_UNDO = "(lösche|lösch|entferne|vergiss|streiche|streich)"
+_DE_LOG = "[(dem|der|meinem|meiner)] (Garten|Gemüsegarten|Gartentagebuch|Tagebuch|Pflanzkalender)"
+_FR_DONE = (
+    "(récolté[e][s]|cueilli[e][s]|ramassé[e][s]|déterré[e][s]|semé[e][s]|planté[e][s]|repiqué[e][s]|mis en terre"
+    "|fertilisé[e][s]|mis de l'engrais|donné de l'engrais|arrosé[e][s]|donné de l'eau)"
+)
+_FR_I = "(j'ai|j’ai|nous avons|on a)"
+_FR_ASK = "(ai-je|avons-nous|a-t-on|j'ai|j’ai|nous avons|on a|est-ce que (j'ai|j’ai|nous avons|on a))"
+_FR_DAY = (
+    "(aujourd'hui|aujourd’hui|hier|avant-hier|ce (matin|midi|soir)|cet après-midi|hier (matin|midi|après-midi|soir)"
+    "|(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) [dernier]|la semaine (dernière|passée))"
+)
+_FR_NOTE = "(note|notez|retiens)"
+_FR_UNDO = "(supprime|efface|annule|oublie|retire)"
 SENTENCES: dict[str, list[str]] = {
     "nl": [
         f"[(noteer|schrijf op|onthoud)] [dat] (ik|we|wij) (heb|hebben) {{what}} {_NL_DONE} [{{rest}}]",
@@ -97,6 +121,29 @@ SENTENCES: dict[str, list[str]] = {
         "what (did|have) (I|we) (harvest|harvested) [{rest}]",
         f"when did (I|we) [last] {_EN_DO} {{what}}",
         "(undo|delete|remove|forget) [the|my] last (harvest|garden entry|garden log entry)",
+    ],
+    "de": [
+        f"[{_DE_NOTE}] [dass] (ich|wir) (habe|hab|haben) {{what}} {_DE_DONE} [{{rest}}]",
+        f"{_DE_NOTE} dass (ich|wir) {{what}} {_DE_DONE} (habe|haben)",
+        f"{_DE_NOTE} {{what}} {_DE_DONE} [{{rest}}]",
+        f"{_DE_DAY} (habe ich|hab ich|haben wir) {{what}} {_DE_DONE} [{{rest}}]",
+        "{what} geerntet",
+        "(wie viel|wie viele|wieviel|wieviele|was) [{what}] (habe ich|hab ich|haben wir) [{rest}] (geerntet|gepflückt)",
+        f"wann (habe ich|hab ich|haben wir) {{what}} {_DE_DONE}",
+        f"{_DE_UNDO} [die|meine] letzte Ernte [(aus|in|von) {_DE_LOG}]",
+        f"{_DE_UNDO} [den|meinen] letzten Eintrag (aus|in|im) {_DE_LOG}",
+    ],
+    "fr": [
+        f"[{_FR_NOTE}] [que] {_FR_I} {_FR_DONE} {{what}}",
+        f"[{_FR_NOTE}] [que] {_FR_I} {{rest}} {_FR_DONE} {{what}}",
+        f"{_FR_DAY} {_FR_I} {_FR_DONE} {{what}}",
+        f"{_FR_NOTE} [la|une|ma] récolte {{what}}",
+        f"(combien|quelle quantité) {{what}} {_FR_ASK} récolté[e][s] [{{rest}}]",
+        f"(qu'est-ce que|qu’est-ce que) {_FR_I} récolté [{{rest}}]",
+        "(qu'ai-je|qu’ai-je|qu'avons-nous|qu’avons-nous) récolté [{rest}]",
+        f"quand {_FR_ASK} {_FR_DONE} {{what}}",
+        f"{_FR_UNDO} [la|ma] dernière récolte",
+        f"{_FR_UNDO} [la|ma] dernière (note|entrée|ligne) du (jardin|potager|journal)",
     ],
 }
 
@@ -219,6 +266,107 @@ TEXTS: dict[str, dict[str, str]] = {
         "ask.sow": "sown",
         "ask.plant": "planted",
     },
+    "de": {
+        "and": "und",
+        "of": " ",
+        "kg": "{n} Kilo",
+        "g": "{n} Gramm",
+        "pieces": "{n} Stück",
+        "bunches": "{n} Bund",
+        "noted": "Notiert{day}: {plants} {done}.",
+        "done.harvest": "geerntet",
+        "done.sow_indoors": "drinnen gesät",
+        "done.sow_outdoors": "draußen gesät",
+        "done.plant_out": "ausgepflanzt",
+        "done.set_out": "gesteckt",
+        "done.fertilize": "gedüngt",
+        "done.water": "gegossen",
+        "day.today": "",
+        "day.yesterday": " für gestern",
+        "day.other": " für den {day}. {month}",
+        "added": "Neu in deinem Garten eingetragen: {plants}.",
+        "total": "Damit sind es dieses Jahr {total} {plant}.",
+        "several": "Bei dir wächst mehr als eine Sorte {plant}. Nenn die Sorte oder das Beet, wenn du eine andere meinst.",
+        "unknown": "{plants} kenne ich nicht, das habe ich nicht notiert. Trag die Pflanze zuerst in Mein Garten ein.",
+        "bed": "Beet {n}",
+        "unknown_bed": "{bed} gibt es auf deinem Gartenplan nicht.",
+        "no_plant": "Ich habe nicht verstanden, um welche Pflanze es geht. Es wurde nichts notiert.",
+        "one_action": "Das waren mehrere Dinge auf einmal. Sag sie mir einzeln, dann notiere ich sie richtig.",
+        "negated": "Gut, dann notiere ich nichts.",
+        "only_look": "Du kannst diesen Garten nur ansehen. Es wurde nichts notiert.",
+        "failed": "Das konnte ich nicht notieren.",
+        "all_beds": "alle Beete",
+        "all_plants": "alle Pflanzen",
+        "empty": "In deinem Garten steht noch keine Pflanze, für die ich das notieren kann.",
+        "undone": "Gelöscht: {plants} {done}.",
+        "nothing_to_undo": "Ich habe nichts zu löschen. Ältere Einträge löschst du im Pflanztagebuch.",
+        "harvested": "{period} hast du {plants} geerntet.",
+        "not_harvested": "{period} steht keine Ernte von {plant} in deinem Tagebuch.",
+        "nothing_harvested": "{period} steht noch keine Ernte in deinem Tagebuch.",
+        "times": "{plant} ({n} Mal, ohne Menge)",
+        "last_time": "{plant}: zuletzt {done} am {day}. {month} {year}.",
+        "never": "In deinem Pflanztagebuch steht nicht, dass {plant} {done} wurde.",
+        "period.year": "Dieses Jahr",
+        "period.last_year": "Letztes Jahr",
+        "period.month": "Diesen Monat",
+        "period.week": "Diese Woche",
+        "period.today": "Heute",
+        "period.yesterday": "Gestern",
+        "ask.sow": "gesät",
+        "ask.plant": "gepflanzt",
+    },
+    "fr": {
+        "and": "et",
+        "of": " de ",
+        "kg": "{n} kilos",
+        "kg.one": "{n} kilo",
+        "g": "{n} grammes",
+        "pieces": "{n} pièces",
+        "pieces.one": "{n} pièce",
+        "bunches": "{n} bottes",
+        "bunches.one": "{n} botte",
+        "noted": "C'est noté, {done}{day} : {plants}.",
+        "done.harvest": "récolte",
+        "done.sow_indoors": "semis à l'intérieur",
+        "done.sow_outdoors": "semis dehors",
+        "done.plant_out": "plantation",
+        "done.set_out": "plantation",
+        "done.fertilize": "engrais",
+        "done.water": "arrosage",
+        "day.today": "",
+        "day.yesterday": " d'hier",
+        "day.other": " du {day} {month}",
+        "added": "J'ai ajouté à votre potager : {plants}.",
+        "total": "Cela fait {amount} cette année.",
+        "several": "Vous cultivez plusieurs sortes ({plant}). Précisez la variété ou la planche si vous pensiez à une autre.",
+        "unknown": "Je ne connais pas {plants}, donc je n'ai rien noté pour cela. Ajoutez d'abord la plante à Mon potager.",
+        "bed": "planche {n}",
+        "unknown_bed": "{bed} : cette planche n'est pas sur votre plan.",
+        "no_plant": "Je n'ai pas compris de quelle plante il s'agit. Rien n'a été noté.",
+        "one_action": "Cela fait plusieurs choses à la fois. Dites-les une par une et je les noterai correctement.",
+        "negated": "D'accord, je ne note rien.",
+        "only_look": "Vous pouvez seulement regarder ce potager. Rien n'a été noté.",
+        "failed": "Je n'ai pas réussi à le noter.",
+        "all_beds": "toutes les planches",
+        "all_plants": "toutes les plantes",
+        "empty": "Il n'y a pas encore de plante dans votre potager pour laquelle je peux noter cela.",
+        "undone": "Supprimé, {done} : {plants}.",
+        "nothing_to_undo": "Je n'ai rien à supprimer. Les notes plus anciennes se suppriment dans le journal des plantes.",
+        "harvested": "{period}, vous avez récolté {plants}.",
+        "not_harvested": "{period}, votre journal ne contient pas de récolte pour {plant}.",
+        "nothing_harvested": "{period}, votre journal ne contient pas encore de récolte.",
+        "times": "{plant} ({n} fois, sans quantité)",
+        "last_time": "{plant}, {done} : la dernière fois le {day} {month} {year}.",
+        "never": "Je ne vois rien ({done}) pour {plant} dans votre journal.",
+        "period.year": "Cette année",
+        "period.last_year": "L'année dernière",
+        "period.month": "Ce mois-ci",
+        "period.week": "Cette semaine",
+        "period.today": "Aujourd'hui",
+        "period.yesterday": "Hier",
+        "ask.sow": "semis",
+        "ask.plant": "plantation",
+    },
 }
 
 # Which diary entries a question like "when did I sow" is about.
@@ -248,7 +396,19 @@ def _capital(value: str) -> str:
 def _amount(language: str, amount: float, unit: str) -> str:
     key = f"{unit}.one" if amount == 1 and f"{unit}.one" in TEXTS[language] else unit
     number = f"{round(amount, 2):.2f}".rstrip("0").rstrip(".")
-    return _say(language, key, n=number.replace(".", ",") if language == "nl" else number)
+    return _say(language, key, n=number if language == "en" else number.replace(".", ","))
+
+
+def _of(language: str, amount: str, name: str) -> str:
+    """Return "2 kilos of tomatoes"."""
+    of = TEXTS[language]["of"]
+    if language == "fr" and name[:1].casefold() in "aeiouyâàéèêëîïôûœ":
+        of = " d'"
+    return f"{amount}{of}{name}"
+
+
+def _day_number(day: date, language: str) -> str:
+    return "1er" if language == "fr" and day.day == 1 else str(day.day)
 
 
 def _plant_name(plant: GardenPlant) -> str:
@@ -290,10 +450,11 @@ class GardenVoice:
             names += [(n, target) for n in (*variety.names.values(), *variety.short_names, *variety.aliases)]
         return names
 
-    def names(self) -> PlantNames:
+    def names(self, language: str = "nl") -> PlantNames:
         """Return all names that can be said now: the crop list and the user's own plants."""
-        names = PlantNames()
-        for name, target in self._base_names:
+        names = PlantNames(language)
+        base = self._local_names(language) if language in LANGUAGES else self._base_names
+        for name, target in base:
             names.add(name, target)
         own: dict[str, list[GardenPlant]] = {}
         for plant in self.data.garden.plants:
@@ -304,6 +465,19 @@ class GardenVoice:
             # Encyclopedia plants are only in the list of names while they grow in the garden.
             for spoken in self._guide_names(plants[0]):
                 names.add(spoken, target)
+        return names
+
+    def _local_names(self, language: str) -> list[tuple[str, Target]]:
+        """Return the names in German or French. Those are only loaded when the garden is in that language."""
+        if language != self.data.language:
+            return self._base_names
+        crops = self.data.crops
+        main = {crop.id for crop in crops.crops}
+        names = [(name, Target(crop_id=crop_id)) for name, crop_id in crops.local_names.items() if crop_id in main]
+        names += [(name, Target(crop_id=crop_id)) for crop_id, spoken in LANGUAGES[language].spoken_names.items() for name in spoken]
+        for variety in crops.varieties:
+            target = Target(crop_id=variety.crop_id, variety_id=variety.id)
+            names += [(name, target) for name in (variety.name(language), *variety.short_names, *variety.aliases)]
         return names
 
     def _guide_names(self, plant: GardenPlant) -> tuple[str, ...]:
@@ -328,7 +502,8 @@ class GardenVoice:
             return _say(language, "failed")
 
     async def _async_handle(self, sentence: str, language: str, may_change: bool) -> str:
-        words = tokenize(sentence)
+        names = self.names(language)
+        words = names.words(sentence)
         first = words[0] if words else ""
         if first in ("vergeet", "verwijder", "wis", "schrap", "draai", "undo", "delete", "remove", "forget"):
             if not may_change:
@@ -336,10 +511,10 @@ class GardenVoice:
             return await self.async_undo(language, harvest=not {"oogst", "harvest"}.isdisjoint(words))
         garden = self.data.garden
         today = dt_util.now().date()
-        parsed = parse(sentence, self.names(), {bed.id: bed.name for bed in garden.beds}, today)
+        parsed = parse(sentence, names, {bed.id: bed.name for bed in garden.beds}, today)
         if first in ("wanneer", "when"):
             return self._last_time(parsed, language)
-        if first in ("hoeveel", "wat", "how", "what", "heb", "hebben", "is", "zijn"):
+        if first in ("hoeveel", "wat", "how", "what", "heb", "hebben", "have", "is", "zijn"):
             return self._harvest_answer(parsed, set(words), today, language)
         if parsed.negated:
             return _say(language, "negated")
@@ -354,10 +529,13 @@ class GardenVoice:
         day = parsed.day or today
         extra: list[str] = []
         if parsed.unknown_bed:
-            extra.append(_say(language, "unknown_bed", bed=_capital(parsed.unknown_bed)))
+            bed = parsed.unknown_bed
+            if "bed" in TEXTS[language]:
+                bed = _say(language, "bed", n=bed.removeprefix("bed "))
+            extra.append(_say(language, "unknown_bed", bed=_capital(bed)))
         if parsed.unknown:
             extra.append(_say(language, "unknown", plants=_capital(_join(language, parsed.unknown)))
-                         if language == "nl" else _say(language, "unknown", plants=_join(language, parsed.unknown)))
+                         if language in ("nl", "de") else _say(language, "unknown", plants=_join(language, parsed.unknown)))
         if not parsed.items:
             if parsed.unknown:
                 return " ".join(extra)
@@ -497,12 +675,15 @@ class GardenVoice:
         ]
         if len({e.get("batch") or e["id"] for e in entries}) < 2 or day.year != dt_util.now().year:
             return []
-        return [_say(language, "total", total=_join(language, _totals(entries, language)), plant=_plant_name(plant))]
+        total, name = _join(language, _totals(entries, language)), _plant_name(plant)
+        return [_say(language, "total", amount=_of(language, total, name), total=total, plant=name)]
 
     def _describe(self, plant: GardenPlant, item: Item, action: str, language: str) -> str:
         name = _plant_name(plant)
         if item.amount is not None and action not in (LOG_WATER, LOG_FERTILIZE):
-            return _amount(language, item.amount, item.unit or "pieces") + TEXTS[language]["of"] + name
+            return _of(language, _amount(language, item.amount, item.unit or "pieces"), name)
+        if item.note and language == "fr" and action == ACTION_HARVEST:
+            return _of(language, item.note, name)
         return f"{item.note} {name}" if item.note else name
 
     def _day(self, day: date, today: date, language: str) -> str:
@@ -510,7 +691,7 @@ class GardenVoice:
             return _say(language, "day.today")
         if day == today - timedelta(days=1):
             return _say(language, "day.yesterday")
-        return _say(language, "day.other", day=day.day, month=MONTHS[language][day.month - 1])
+        return _say(language, "day.other", day=_day_number(day, language), month=MONTHS[language][day.month - 1])
 
     async def _async_log_everything(
         self, action: str, bed_id: str | None, day: date, today: date, language: str
@@ -616,7 +797,7 @@ class GardenVoice:
                 continue
             weighed = [e for e in entries if e.get("amount") is not None]
             if weighed:
-                parts.append(_join(language, _totals(weighed, language)) + TEXTS[language]["of"] + name)
+                parts.append(_of(language, _join(language, _totals(weighed, language)), name))
             else:
                 parts.append(_say(language, "times", plant=name, n=len(entries)))
         if parts:
@@ -641,7 +822,7 @@ class GardenVoice:
             day = date.fromisoformat(entry["date"])
             answers.append(_say(
                 language, "last_time", plant=_capital(item.spoken), done=_say(language, f"done.{entry['action']}"),
-                day=day.day, month=MONTHS[language][day.month - 1], year=day.year,
+                day=_day_number(day, language), month=MONTHS[language][day.month - 1], year=day.year,
             ))
         return " ".join(answers)
 
@@ -649,7 +830,7 @@ class GardenVoice:
 
     async def async_handle_intent(self, slots: dict[str, Any], language: str) -> str:
         """Record what an AI assistant understood."""
-        names = self.names()
+        names = self.names(language)
         if not (targets := names.find(t for t in tokenize(slots["plant"]) if t != ",")):
             return _say(language, "unknown", plants=slots["plant"])
         log_action: str = slots["action"]
@@ -664,9 +845,6 @@ class GardenVoice:
             indoors=log_action == ACTION_SOW_INDOORS if action == SOW else None,
         )
         return await self._async_log(parsed, dt_util.now().date(), language)
-
-
-PERIOD_WORDS = {"dit", "deze", "jaar", "maand", "week", "seizoen", "vorig", "this", "year", "month", "season", "so", "far", "tot", "nu", "toe"}
 
 
 def _totals(entries: list[dict[str, Any]], language: str) -> list[str]:
@@ -711,7 +889,9 @@ class LogIntentHandler(intent.IntentHandler):
     async def async_handle(self, intent_obj: intent.Intent) -> intent.IntentResponse:
         """Record it."""
         slots = {key: slot["value"] for key, slot in self.async_validate_slots(intent_obj.slots).items()}
-        language = "en" if intent_obj.language.startswith("en") else "nl"
+        language = intent_obj.language[:2]
+        if language not in TEXTS:
+            language = "en"
         response = intent_obj.create_response()
         try:
             await async_check_may_change(intent_obj.hass, intent_obj.context)
