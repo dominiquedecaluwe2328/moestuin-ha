@@ -58,7 +58,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | marzo - septiembre |  | mayo - noviembre |
 | Fresa |  |  | marzo - abril, agosto - septiembre | junio - julio |
 | Grelos |  | marzo - mayo, agosto - septiembre |  | abril - junio, septiembre - octubre |
-| Guindilla | febrero - marzo |  | mayo - junio | agosto - octubre |
+| Guindilla | enero - marzo |  | mayo - junio | agosto - octubre |
 | Guisante |  | marzo - junio |  | junio - agosto |
 | Guisante marrowfat |  | marzo - mayo |  | junio - agosto |
 | Haba |  | febrero - abril |  | junio - julio |
@@ -177,7 +177,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | febrero - octubre |  | abril - noviembre |
 | Fresa |  |  | febrero - abril, agosto - septiembre | mayo - julio |
 | Grelos |  | febrero - mayo, agosto - octubre |  | abril - junio, septiembre - noviembre |
-| Guindilla | febrero - marzo |  | mayo - junio | agosto - octubre |
+| Guindilla | enero - marzo |  | mayo - junio | agosto - octubre |
 | Guisante |  | febrero - junio |  | mayo - agosto |
 | Guisante marrowfat |  | febrero - mayo |  | mayo - agosto |
 | Haba |  | febrero - abril |  | mayo - julio |
@@ -297,7 +297,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | marzo - septiembre |  | mayo - noviembre |
 | Fresa |  |  | marzo - abril, agosto - septiembre | junio - julio |
 | Grelos |  | marzo - mayo, agosto - septiembre |  | abril - junio, septiembre - octubre |
-| Guindilla | febrero - marzo |  | mayo - junio | agosto - octubre |
+| Guindilla | enero - marzo |  | mayo - junio | agosto - octubre |
 | Guisante |  | marzo - junio |  | junio - agosto |
 | Guisante marrowfat |  | marzo - mayo |  | junio - agosto |
 | Haba |  | marzo - abril |  | junio - julio |
@@ -378,8 +378,8 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Apio de hoja | marzo - abril | marzo - julio | abril - junio | mayo - noviembre |
 | Apionabo | febrero - marzo |  | abril - junio | septiembre - noviembre |
 | Berenjena | febrero - marzo |  | mayo - junio | agosto - octubre |
-| Berro de agua |  | marzo - septiembre |  | abril - noviembre |
-| Berro de jardín |  | marzo - octubre |  | abril - noviembre |
+| Berro de agua |  | marzo - mayo, agosto - septiembre |  | abril - julio, septiembre - noviembre |
+| Berro de jardín |  | marzo - mayo, agosto - octubre |  | abril - julio, septiembre - noviembre |
 | Borraja |  | marzo - junio |  | mayo - octubre |
 | Brócoli | marzo - mayo |  | abril - julio | junio - noviembre |
 | Calabacín | abril - mayo | mayo - junio | mayo - junio | julio - octubre |
@@ -395,7 +395,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Cebollino chino | marzo | marzo - mayo | abril - mayo | abril - noviembre |
 | Chalota |  |  | marzo - abril | junio - agosto |
 | Chirivía |  | marzo - mayo |  | octubre - diciembre |
-| Cilantro |  | marzo - septiembre |  | abril - noviembre |
+| Cilantro |  | marzo - mayo, agosto - septiembre |  | abril - julio, septiembre - noviembre |
 | Col china | junio - julio | julio | julio - agosto | septiembre - noviembre |
 | Col de Milán | marzo - mayo |  | abril - julio | septiembre - diciembre |
 | Col negra | abril | mayo | junio - julio | octubre - diciembre |
@@ -404,7 +404,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Coliflor de invierno | junio - julio | junio - julio | julio - agosto | marzo - mayo |
 | Colirrábano | marzo | marzo - julio | marzo - julio | mayo - noviembre |
 | Endibia |  | mayo - junio |  | noviembre - marzo |
-| Eneldo |  | marzo - julio |  | mayo - octubre |
+| Eneldo |  | marzo - mayo |  | mayo - julio |
 | Escarola | mayo - junio | junio - julio | julio - agosto | agosto - noviembre |
 | Escarola rizada | mayo - junio | junio - septiembre | junio - agosto | agosto - noviembre |
 | Escorzonera |  | marzo - mayo |  | octubre - marzo |
@@ -416,9 +416,9 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | marzo - octubre |  | abril - noviembre |
 | Fresa |  |  | marzo - abril, agosto - septiembre | mayo - julio |
 | Grelos |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - noviembre |
-| Guindilla | febrero - marzo |  | mayo - junio | agosto - octubre |
-| Guisante |  | marzo - junio |  | mayo - agosto |
-| Guisante marrowfat |  | marzo - mayo |  | mayo - agosto |
+| Guindilla | enero - marzo |  | mayo - junio | agosto - octubre |
+| Guisante |  | marzo - mayo |  | mayo - julio |
+| Guisante marrowfat |  | marzo - mayo |  | mayo - julio |
 | Haba |  | marzo - abril |  | mayo - julio |
 | Hierba limón | febrero - marzo |  | mayo - junio | agosto - octubre |
 | Hierba luisa |  |  | abril - mayo | mayo - octubre |
@@ -429,9 +429,9 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Kale |  | marzo - junio | junio - julio | octubre - febrero |
 | Laurel |  |  | abril - mayo | enero - diciembre |
 | Lavanda | febrero - marzo |  | marzo - mayo | mayo - agosto |
-| Lechuga | febrero - marzo | marzo - septiembre | marzo - agosto | abril - noviembre |
+| Lechuga | febrero - marzo | marzo - junio, agosto - septiembre | marzo - junio, agosto | abril - noviembre |
 | Lechuga iceberg | febrero - abril | marzo - junio | marzo - junio | mayo - octubre |
-| Lechuga romana | febrero - marzo | marzo - julio | marzo - mayo | mayo - octubre |
+| Lechuga romana | febrero - marzo | marzo - junio | marzo - mayo | mayo - octubre |
 | Levístico | marzo - abril |  | marzo - mayo | abril - noviembre |
 | Lombarda | marzo - abril | marzo - mayo | abril - junio | agosto - diciembre |
 | Manzanilla |  | marzo - mayo, septiembre - octubre |  | mayo - agosto |
@@ -451,12 +451,12 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Pepino | abril - mayo |  | mayo - junio | julio - octubre |
 | Perejil | febrero - marzo | marzo - julio | marzo - mayo | abril - noviembre |
 | Perejil de raíz |  | marzo - mayo |  | septiembre - diciembre |
-| Perifollo |  | marzo - octubre |  | abril - noviembre |
+| Perifollo |  | marzo - mayo, agosto - octubre |  | abril - julio, septiembre - noviembre |
 | Pimiento | febrero - marzo |  | mayo - junio | agosto - octubre |
 | Pimpinela |  | marzo - mayo, agosto - septiembre |  | abril - noviembre |
 | Planta del curry |  |  | marzo - mayo | abril - octubre |
 | Puerro | febrero - abril | marzo - abril | junio - julio | marzo, septiembre - diciembre |
-| Rabanito |  | marzo - octubre |  | abril - noviembre |
+| Rabanito |  | marzo - mayo, agosto - octubre |  | abril - julio, septiembre - noviembre |
 | Radicchio |  | junio - julio |  | septiembre - diciembre |
 | Remolacha |  | marzo - julio |  | junio - noviembre |
 | Repollo | marzo - abril |  | abril - junio | agosto - noviembre |
@@ -466,11 +466,11 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Ruibarbo |  |  | marzo - abril, octubre - noviembre | abril - junio |
 | Rábano daikon |  | marzo - abril, julio - septiembre |  | abril - junio, septiembre - noviembre |
 | Rábano picante |  |  | marzo - abril | octubre - diciembre |
-| Rúcula |  | marzo - octubre |  | abril - noviembre |
+| Rúcula |  | marzo - mayo, agosto - octubre |  | abril - julio, septiembre - noviembre |
 | Salvia | marzo - abril |  | abril - junio | abril - noviembre |
 | Sandía | abril - mayo |  | mayo - junio | agosto - octubre |
 | Shiso | marzo - abril |  | mayo - junio | junio - octubre |
-| Tirabeque |  | marzo - junio |  | mayo - agosto |
+| Tirabeque |  | marzo - mayo |  | mayo - julio |
 | Tomate | marzo - abril |  | mayo - junio | julio - octubre |
 | Tomillo | marzo - abril |  | marzo - junio | abril - noviembre |
 | Tupinambo |  |  | marzo - abril | octubre - marzo |
@@ -535,7 +535,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | abril - agosto |  | junio - noviembre |
 | Fresa |  |  | abril - mayo, agosto | julio - agosto |
 | Grelos |  | abril - mayo, agosto |  | mayo - junio, septiembre - octubre |
-| Guindilla | febrero - marzo |  | junio | septiembre - octubre |
+| Guindilla | enero - marzo |  | junio | septiembre - octubre |
 | Guisante |  | abril - junio |  | julio - agosto |
 | Guisante marrowfat |  | abril - mayo |  | julio - agosto |
 | Haba |  | abril - mayo |  | julio - agosto |
@@ -654,7 +654,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | mayo - agosto |  | junio - octubre |
 | Fresa |  |  | mayo, agosto | julio - agosto |
 | Grelos |  | mayo, agosto |  | mayo - junio, septiembre - octubre |
-| Guindilla | febrero - marzo |  | junio | septiembre |
+| Guindilla | enero - marzo |  | junio | septiembre |
 | Guisante |  | mayo - junio |  | julio - agosto |
 | Guisante marrowfat |  | mayo |  | julio - agosto |
 | Haba |  | mayo |  | julio - agosto |
@@ -736,14 +736,14 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Apio de hoja | febrero - abril | marzo - julio | abril - junio | mayo - noviembre |
 | Apionabo | febrero - marzo |  | abril - junio | septiembre - noviembre |
 | Berenjena | febrero - marzo |  | abril - junio | julio - octubre |
-| Berro de agua |  | marzo - septiembre |  | abril - noviembre |
-| Berro de jardín |  | febrero - octubre |  | abril - noviembre |
+| Berro de agua |  | marzo - mayo, septiembre |  | abril - julio, octubre - noviembre |
+| Berro de jardín |  | febrero - mayo, septiembre - octubre |  | abril - julio, octubre - noviembre |
 | Borraja |  | marzo - junio |  | mayo - octubre |
 | Brócoli | febrero - julio |  | abril - septiembre | junio - diciembre |
 | Calabacín | marzo - mayo | abril - junio | abril - junio | junio - octubre |
 | Calabaza | marzo - mayo | abril - junio | abril - junio | septiembre - octubre |
 | Caléndula |  | febrero - mayo |  | mayo - noviembre |
-| Canónigos |  | agosto - octubre |  | octubre - marzo |
+| Canónigos |  | septiembre - octubre |  | octubre - marzo |
 | Capuchina | marzo - abril | abril - junio | abril - mayo | mayo - octubre |
 | Cebolla (de bulbillos) |  |  | febrero - abril | junio - agosto |
 | Cebolla (de semilla) | febrero - marzo | febrero - abril | marzo - abril | agosto - octubre |
@@ -753,8 +753,8 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Cebollino chino | febrero - marzo | marzo - mayo | abril - mayo | abril - noviembre |
 | Chalota |  |  | febrero - abril | junio - agosto |
 | Chirivía |  | febrero - mayo |  | octubre - febrero |
-| Cilantro |  | marzo - septiembre |  | abril - noviembre |
-| Col china | junio - julio | julio | julio - agosto | septiembre - noviembre |
+| Cilantro |  | marzo - mayo, septiembre |  | abril - julio, octubre - noviembre |
+| Col china | junio - julio | agosto | agosto | septiembre - noviembre |
 | Col de Milán | febrero - julio |  | abril - septiembre | septiembre - febrero |
 | Col negra | marzo - abril | mayo | junio - julio | octubre - febrero |
 | Coles de Bruselas | febrero - abril | marzo - abril | abril - junio | octubre - febrero |
@@ -762,21 +762,21 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Coliflor de invierno | junio - julio | junio - julio | julio - agosto | marzo - mayo |
 | Colirrábano | febrero - marzo | marzo - julio | marzo - julio | mayo - noviembre |
 | Endibia |  | mayo - junio |  | noviembre - marzo |
-| Eneldo |  | marzo - julio |  | mayo - octubre |
+| Eneldo |  | marzo - mayo, septiembre |  | mayo - julio, octubre |
 | Escarola | mayo - junio | junio - julio | julio - agosto | agosto - noviembre |
 | Escarola rizada | mayo - junio | junio - septiembre | junio - agosto | agosto - noviembre |
 | Escorzonera |  | febrero - mayo |  | octubre - marzo |
-| Espinaca |  | febrero - abril, agosto - octubre |  | abril - junio, septiembre - noviembre |
+| Espinaca |  | febrero - abril, septiembre - octubre |  | abril - junio, octubre - noviembre |
 | Espinaca de Nueva Zelanda | marzo - abril | abril - mayo | abril - junio | junio - octubre |
 | Espárrago |  |  | marzo - abril | abril - junio |
 | Estevia |  |  | abril - junio | junio - octubre |
 | Estragón |  |  | marzo - mayo | mayo - octubre |
 | Facelia (abono verde) |  | febrero - octubre |  | abril - noviembre |
 | Fresa |  |  | febrero - abril, agosto - septiembre | mayo - julio |
-| Grelos |  | febrero - mayo, agosto - octubre |  | abril - junio, septiembre - noviembre |
-| Guindilla | febrero - marzo |  | abril - junio | julio - octubre |
-| Guisante |  | febrero - junio |  | mayo - agosto |
-| Guisante marrowfat |  | febrero - mayo |  | mayo - agosto |
+| Grelos |  | febrero - mayo, septiembre - octubre |  | abril - junio, octubre - noviembre |
+| Guindilla | enero - marzo |  | abril - junio | julio - octubre |
+| Guisante |  | febrero - mayo |  | mayo - julio |
+| Guisante marrowfat |  | febrero - mayo |  | mayo - julio |
 | Haba |  | febrero - abril, octubre - noviembre |  | mayo - julio |
 | Hierba limón | febrero - marzo |  | mayo - junio | julio - octubre |
 | Hierba luisa |  |  | abril - mayo | mayo - octubre |
@@ -787,9 +787,9 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Kale |  | marzo - junio | junio - julio | octubre - febrero |
 | Laurel |  |  | abril - mayo | enero - diciembre |
 | Lavanda | febrero - marzo |  | marzo - mayo | mayo - agosto |
-| Lechuga | febrero - marzo | febrero - septiembre | marzo - agosto | abril - noviembre |
-| Lechuga iceberg | febrero - abril | marzo - junio | marzo - junio | mayo - octubre |
-| Lechuga romana | febrero - marzo | marzo - julio | marzo - mayo | mayo - octubre |
+| Lechuga | febrero - marzo | febrero - mayo, septiembre | marzo - mayo | abril - julio, octubre - noviembre |
+| Lechuga iceberg | febrero - abril | marzo - mayo | marzo - mayo | mayo - julio, octubre |
+| Lechuga romana | febrero - marzo | marzo - mayo | marzo - mayo | mayo - julio, octubre |
 | Levístico | febrero - abril |  | marzo - mayo | abril - noviembre |
 | Lombarda | febrero - abril, junio - julio | marzo - mayo, julio | abril - junio, agosto - septiembre | agosto - diciembre |
 | Manzanilla |  | febrero - mayo, septiembre - octubre |  | mayo - agosto |
@@ -798,23 +798,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Melisa | febrero - abril | mayo | abril - mayo | abril - octubre |
 | Melón | marzo - abril |  | abril - junio | julio - octubre |
 | Menta |  |  | marzo - junio | abril - noviembre |
-| Mizuna |  | febrero - mayo, agosto - octubre |  | abril - junio, septiembre - noviembre |
+| Mizuna |  | febrero - mayo, septiembre - octubre |  | abril - junio, octubre - noviembre |
 | Mostaza blanca (abono verde) |  | febrero - octubre |  | abril - noviembre |
-| Nabo |  | febrero - abril, julio - septiembre |  | abril - junio, septiembre - noviembre |
+| Nabo |  | febrero - abril, agosto - septiembre |  | abril - junio, septiembre - noviembre |
 | Oca | febrero - abril |  | abril - mayo | noviembre - diciembre |
 | Orégano | febrero - abril |  | abril - mayo | mayo - noviembre |
-| Pak choi |  | marzo - mayo, julio - septiembre |  | abril - junio, agosto - noviembre |
+| Pak choi |  | marzo - mayo, agosto - septiembre |  | abril - junio, septiembre - noviembre |
 | Patata |  |  | marzo - mayo | mayo - octubre |
 | Pepinillo | marzo - mayo | abril - junio | abril - junio | junio - octubre |
 | Pepino | marzo - mayo |  | abril - junio | junio - octubre |
 | Perejil | febrero - marzo | febrero - julio | marzo - mayo | abril - noviembre |
 | Perejil de raíz |  | febrero - mayo |  | septiembre - diciembre |
-| Perifollo |  | febrero - octubre |  | abril - noviembre |
+| Perifollo |  | febrero - mayo, septiembre - octubre |  | abril - julio, octubre - noviembre |
 | Pimiento | febrero - marzo |  | abril - junio | julio - octubre |
 | Pimpinela |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
 | Planta del curry |  |  | marzo - mayo | abril - octubre |
 | Puerro | febrero - abril | marzo - abril | junio - julio | septiembre - marzo |
-| Rabanito |  | febrero - octubre |  | abril - noviembre |
+| Rabanito |  | febrero - mayo, septiembre - octubre |  | abril - julio, octubre - noviembre |
 | Radicchio |  | junio - julio |  | septiembre - diciembre |
 | Remolacha |  | marzo - julio |  | junio - noviembre |
 | Repollo | febrero - abril, junio - julio |  | abril - junio, agosto - septiembre | agosto - diciembre |
@@ -822,19 +822,19 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Romanesco | marzo - julio |  | abril - junio, agosto - septiembre | agosto - diciembre |
 | Romero |  |  | marzo - junio | enero - diciembre |
 | Ruibarbo |  |  | febrero - abril, octubre - noviembre | abril - junio |
-| Rábano daikon |  | febrero - abril, julio - septiembre |  | abril - junio, septiembre - noviembre |
+| Rábano daikon |  | febrero - abril, agosto - septiembre |  | abril - junio, septiembre - noviembre |
 | Rábano picante |  |  | febrero - abril | octubre - diciembre |
-| Rúcula |  | febrero - octubre |  | abril - noviembre |
+| Rúcula |  | febrero - mayo, septiembre - octubre |  | abril - julio, octubre - noviembre |
 | Salvia | febrero - abril |  | abril - junio | abril - noviembre |
 | Sandía | marzo - mayo |  | mayo - junio | julio - octubre |
 | Shiso | febrero - abril |  | abril - junio | mayo - octubre |
-| Tirabeque |  | febrero - junio |  | mayo - agosto |
+| Tirabeque |  | febrero - mayo |  | mayo - julio |
 | Tomate | febrero - abril |  | abril - junio | junio - octubre |
 | Tomillo | febrero - abril |  | marzo - junio | abril - noviembre |
 | Tupinambo |  |  | febrero - abril | octubre - marzo |
 | Uchuva | febrero - abril |  | abril - junio | julio - octubre |
 | Verdolaga |  | abril - julio |  | mayo - octubre |
-| Verdolaga de invierno |  | agosto - octubre |  | octubre - marzo |
+| Verdolaga de invierno |  | septiembre - octubre |  | octubre - marzo |
 | Zanahoria |  | febrero - julio |  | mayo - noviembre |
 
 ## Interior seco
@@ -845,21 +845,21 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Acedera |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Acelga |  | febrero - mayo, agosto - septiembre |  | mayo - diciembre |
 | Ajedrea | febrero - abril | abril - mayo | abril - mayo | mayo - octubre |
 | Ajo |  |  | febrero - marzo, octubre - noviembre | mayo - julio |
 | Ajo de oso |  |  | septiembre - octubre | marzo - mayo |
 | Albahaca | febrero - mayo |  | abril - junio | mayo - octubre |
 | Alcachofa | febrero - marzo |  | abril - mayo | junio - octubre |
-| Apio | febrero - abril |  | abril - junio | agosto - noviembre |
-| Apio de hoja | febrero - abril | marzo - julio | abril - junio | mayo - noviembre |
-| Apionabo | febrero - marzo |  | abril - junio | septiembre - noviembre |
+| Apio | febrero - abril |  | abril - mayo | agosto - noviembre |
+| Apio de hoja | febrero - abril | marzo - mayo | abril - mayo | mayo - noviembre |
+| Apionabo | febrero - marzo |  | abril - mayo | septiembre - noviembre |
 | Berenjena | febrero - marzo |  | abril - junio | julio - octubre |
 | Berro de agua |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
 | Berro de jardín |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
-| Borraja |  | marzo - junio |  | mayo - octubre |
-| Brócoli | febrero - julio |  | abril - septiembre | junio - diciembre |
+| Borraja |  | marzo - mayo |  | mayo - octubre |
+| Brócoli | febrero, julio - agosto |  | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
 | Calabacín | marzo - mayo | abril - junio | abril - junio | junio - octubre |
 | Calabaza | marzo - mayo | abril - junio | abril - junio | septiembre - octubre |
 | Caléndula |  | febrero - mayo |  | mayo - noviembre |
@@ -868,23 +868,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Cebolla (de bulbillos) |  |  | febrero - abril | junio - agosto |
 | Cebolla (de semilla) | enero - febrero, septiembre | febrero - marzo, agosto - septiembre | marzo, octubre - noviembre | mayo - agosto |
 | Cebolla roja |  |  | febrero - abril | junio - agosto |
-| Cebolleta |  | febrero - septiembre |  | abril - noviembre |
+| Cebolleta |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Cebollino | febrero - marzo | febrero - mayo | marzo - mayo | abril - noviembre |
 | Cebollino chino | febrero - marzo | marzo - mayo | abril - mayo | abril - noviembre |
 | Chalota |  |  | febrero - abril | junio - agosto |
 | Chirivía |  | febrero - mayo |  | octubre - febrero |
 | Cilantro |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
-| Col china | junio - julio | julio | julio - agosto | septiembre - noviembre |
-| Col de Milán | febrero - julio |  | abril - septiembre | septiembre - febrero |
-| Col negra | febrero, junio - agosto | marzo, julio - agosto | marzo, agosto - septiembre | octubre - febrero, mayo - junio |
-| Coles de Bruselas | febrero - abril | marzo - abril | abril - junio | octubre - febrero |
-| Coliflor | febrero - abril, junio - julio |  | abril - junio, agosto - septiembre | junio - diciembre |
-| Coliflor de invierno | junio - julio | junio - julio | julio - agosto | marzo - mayo |
-| Colirrábano | febrero, junio - agosto | marzo, julio - agosto | marzo, agosto - septiembre | octubre - febrero, mayo - junio |
+| Col china | agosto | septiembre | septiembre - octubre | noviembre - diciembre |
+| Col de Milán | febrero, julio - agosto |  | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
+| Col negra | febrero, julio - agosto | marzo, septiembre | marzo - abril, septiembre - octubre | noviembre - febrero, mayo - junio |
+| Coles de Bruselas | junio - julio | mayo | septiembre | enero - marzo |
+| Coliflor | febrero, julio - agosto |  | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
+| Coliflor de invierno | julio - agosto | septiembre | septiembre - octubre | marzo - mayo |
+| Colirrábano | febrero, julio - agosto | marzo, septiembre | marzo - abril, septiembre - octubre | noviembre - febrero, mayo - junio |
 | Endibia |  | mayo - junio |  | noviembre - marzo |
 | Eneldo |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
-| Escarola | julio - agosto | julio - septiembre | agosto - octubre | septiembre - enero |
-| Escarola rizada | julio - agosto | julio - septiembre | agosto - octubre | septiembre - enero |
+| Escarola | julio - agosto | septiembre | septiembre - octubre | noviembre - enero |
+| Escarola rizada | julio - agosto | septiembre | septiembre - octubre | noviembre - enero |
 | Escorzonera |  | febrero - mayo |  | octubre - marzo |
 | Espinaca |  | febrero - marzo, septiembre - noviembre |  | octubre - febrero, abril - mayo |
 | Espinaca de Nueva Zelanda | marzo - abril | abril - mayo | abril - junio | junio - octubre |
@@ -894,24 +894,24 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | febrero - octubre |  | abril - noviembre |
 | Fresa |  |  | marzo, septiembre - octubre | abril - junio |
 | Grelos |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
-| Guindilla | febrero - marzo |  | abril - junio | julio - octubre |
+| Guindilla | enero - marzo |  | abril - junio | julio - octubre |
 | Guisante |  | enero - marzo, octubre - noviembre |  | abril - junio |
 | Guisante marrowfat |  | enero - marzo, octubre - noviembre |  | abril - junio |
 | Haba |  | octubre - marzo |  | abril - junio |
 | Hierba limón | febrero - marzo |  | mayo - junio | julio - octubre |
 | Hierba luisa |  |  | abril - mayo | mayo - octubre |
-| Hinojo de bulbo | marzo - abril | junio - julio | abril - julio | agosto - noviembre |
+| Hinojo de bulbo | agosto | septiembre | septiembre - octubre | noviembre - febrero |
 | Hisopo | febrero - abril |  | abril - mayo | mayo - octubre |
 | Judía escarlata | marzo - abril | abril - junio | abril - junio | junio - octubre |
 | Judía verde | marzo - abril | abril - julio | abril - junio | junio - octubre |
-| Kale |  | marzo, julio - agosto | marzo, agosto - septiembre | octubre - febrero, mayo - junio |
+| Kale |  | marzo, septiembre | marzo - abril, septiembre - octubre | noviembre - febrero, mayo - junio |
 | Laurel |  |  | abril - mayo | enero - diciembre |
 | Lavanda | febrero - marzo |  | marzo - mayo | mayo - agosto |
 | Lechuga | enero - febrero, agosto - septiembre | febrero - abril, septiembre - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Lechuga iceberg | enero - febrero, agosto - septiembre | febrero - abril, septiembre - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Lechuga romana | enero - febrero, agosto - septiembre | febrero - abril, septiembre - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Levístico | febrero - abril |  | marzo - mayo | abril - noviembre |
-| Lombarda | febrero - abril, junio - julio | marzo - mayo, julio | abril - junio, agosto - septiembre | agosto - diciembre |
+| Lombarda | febrero, julio - agosto | marzo | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
 | Manzanilla |  | febrero - mayo, septiembre - octubre |  | mayo - agosto |
 | Maíz dulce | marzo - mayo | abril - junio | abril - junio | julio - octubre |
 | Mejorana | febrero - abril |  | abril - junio | mayo - octubre |
@@ -923,23 +923,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Nabo |  | febrero - marzo, agosto - octubre |  | octubre - febrero, abril - mayo |
 | Oca | febrero - abril |  | abril - mayo | noviembre - diciembre |
 | Orégano | febrero - abril |  | abril - mayo | mayo - noviembre |
-| Pak choi |  | marzo - mayo, julio - septiembre |  | abril - junio, agosto - noviembre |
+| Pak choi |  | septiembre - octubre |  | octubre - diciembre |
 | Patata |  |  | febrero - abril | junio - agosto |
-| Pepinillo | marzo - mayo | abril - junio | abril - junio | junio - octubre |
-| Pepino | marzo - mayo |  | abril - junio | junio - octubre |
-| Perejil | febrero - marzo | febrero - julio | marzo - mayo | abril - noviembre |
+| Pepinillo | marzo - abril | mayo - junio | abril - mayo | junio - septiembre |
+| Pepino | marzo - abril |  | abril - mayo | junio - septiembre |
+| Perejil | febrero - marzo | febrero - mayo | marzo - mayo | abril - noviembre |
 | Perejil de raíz |  | febrero - mayo |  | septiembre - diciembre |
 | Perifollo |  | febrero - abril, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
 | Pimiento | febrero - marzo |  | abril - junio | julio - octubre |
-| Pimpinela |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Pimpinela |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Planta del curry |  |  | marzo - mayo | abril - octubre |
 | Puerro | febrero - marzo | marzo - abril | mayo - junio | septiembre - marzo |
 | Rabanito |  | febrero - mayo, septiembre - noviembre |  | marzo - junio, octubre - diciembre |
-| Radicchio |  | julio - septiembre |  | septiembre - enero |
+| Radicchio |  | septiembre |  | noviembre - enero |
 | Remolacha |  | febrero - mayo, agosto - septiembre |  | mayo - agosto, octubre - diciembre |
-| Repollo | febrero - abril, junio - julio |  | abril - junio, agosto - septiembre | agosto - diciembre |
-| Repollo picudo | febrero - marzo | marzo - abril | marzo - mayo | mayo - octubre |
-| Romanesco | marzo - julio |  | abril - junio, agosto - septiembre | agosto - diciembre |
+| Repollo | febrero, julio - agosto |  | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
+| Repollo picudo | febrero, julio - agosto | marzo | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
+| Romanesco | febrero, julio - agosto |  | marzo - abril, septiembre - octubre | noviembre - marzo, mayo - junio |
 | Romero |  |  | marzo - junio | enero - diciembre |
 | Ruibarbo |  |  | febrero - abril, octubre - noviembre | abril - junio |
 | Rábano daikon |  | febrero - marzo, agosto - octubre |  | octubre - febrero, abril - mayo |
@@ -965,7 +965,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Acedera |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Acelga |  | septiembre - abril |  | noviembre - junio |
 | Ajedrea | enero - febrero | marzo | marzo | mayo - octubre |
 | Ajo |  |  | octubre - noviembre | mayo - junio |
@@ -973,7 +973,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Albahaca | febrero - marzo |  | abril - mayo | mayo - octubre |
 | Alcachofa | agosto - septiembre |  | febrero, octubre - noviembre | marzo - junio |
 | Apio | julio - septiembre |  | octubre - noviembre | enero - mayo |
-| Apio de hoja | julio - septiembre | agosto - septiembre | octubre - noviembre | enero - mayo |
+| Apio de hoja | julio - septiembre | septiembre | octubre - noviembre | enero - mayo |
 | Apionabo | julio - septiembre |  | octubre - noviembre | enero - mayo |
 | Berenjena | enero - febrero |  | abril - mayo | junio - octubre |
 | Berro de agua |  | septiembre - marzo |  | octubre - mayo |
@@ -1020,7 +1020,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Haba |  | octubre - enero |  | marzo - mayo |
 | Hierba limón | enero |  | abril | julio - noviembre |
 | Hierba luisa |  |  | abril - mayo | mayo - octubre |
-| Hinojo de bulbo | julio - septiembre | agosto - septiembre | octubre - noviembre | enero - mayo |
+| Hinojo de bulbo | julio - septiembre | septiembre | octubre - noviembre | enero - mayo |
 | Hisopo | febrero - abril |  | abril - mayo | mayo - octubre |
 | Judía escarlata | marzo | marzo - mayo, agosto | abril - mayo | mayo - julio, octubre - noviembre |
 | Judía verde | marzo | marzo - mayo, agosto | abril - mayo | mayo - julio, octubre - noviembre |
@@ -1051,7 +1051,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Perejil de raíz |  | enero - febrero, octubre - noviembre |  | febrero - mayo |
 | Perifollo |  | septiembre - marzo |  | octubre - mayo |
 | Pimiento | enero - febrero |  | abril - mayo | junio - octubre |
-| Pimpinela |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Pimpinela |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Planta del curry |  |  | marzo - mayo | abril - octubre |
 | Puerro | agosto - septiembre | septiembre - octubre | octubre - noviembre | febrero - mayo |
 | Rabanito |  | septiembre - abril |  | octubre - mayo |
@@ -1084,7 +1084,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Acedera |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Acelga |  | septiembre - marzo |  | noviembre - mayo |
 | Ajedrea | enero - febrero | marzo | marzo | mayo - octubre |
 | Ajo |  |  | octubre - noviembre | abril - mayo |
@@ -1170,7 +1170,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Perejil de raíz |  | octubre - enero |  | febrero - abril |
 | Perifollo |  | octubre - marzo |  | noviembre - abril |
 | Pimiento | julio - octubre |  | enero - febrero, septiembre - noviembre | noviembre - mayo |
-| Pimpinela |  | febrero - mayo, agosto - septiembre |  | abril - noviembre |
+| Pimpinela |  | febrero - mayo, septiembre |  | abril - noviembre |
 | Planta del curry |  |  | marzo - mayo | abril - octubre |
 | Puerro | agosto - septiembre | septiembre - octubre | octubre - noviembre | enero - abril |
 | Rabanito |  | octubre - marzo |  | noviembre - abril |
@@ -1252,7 +1252,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | octubre - febrero |  | diciembre - mayo |
 | Fresa |  |  | febrero, octubre - noviembre | enero - febrero |
 | Grelos |  | febrero, octubre - noviembre |  | marzo - abril, noviembre - diciembre |
-| Guindilla | agosto - septiembre |  | diciembre | marzo - abril |
+| Guindilla | julio - septiembre |  | diciembre | marzo - abril |
 | Guisante |  | octubre - diciembre |  | enero - febrero |
 | Guisante marrowfat |  | octubre - noviembre |  | enero - febrero |
 | Haba |  | octubre - noviembre |  | enero - febrero |
@@ -1371,7 +1371,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | septiembre - marzo |  | noviembre - mayo |
 | Fresa |  |  | febrero - marzo, septiembre - octubre | diciembre - enero |
 | Grelos |  | febrero - marzo, septiembre - noviembre |  | marzo - abril, octubre - diciembre |
-| Guindilla | agosto - septiembre |  | noviembre - diciembre | febrero - abril |
+| Guindilla | julio - septiembre |  | noviembre - diciembre | febrero - abril |
 | Guisante |  | septiembre - diciembre |  | diciembre - febrero |
 | Guisante marrowfat |  | septiembre - noviembre |  | diciembre - febrero |
 | Haba |  | agosto - octubre |  | diciembre - enero |
@@ -1452,14 +1452,14 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Apio de hoja | agosto - octubre | septiembre - enero | octubre - diciembre | noviembre - mayo |
 | Apionabo | agosto - septiembre |  | octubre - diciembre | marzo - mayo |
 | Berenjena | agosto - septiembre |  | octubre - diciembre | enero - abril |
-| Berro de agua |  | septiembre - marzo |  | octubre - mayo |
-| Berro de jardín |  | agosto - abril |  | octubre - mayo |
+| Berro de agua |  | marzo, septiembre - noviembre |  | octubre - enero, abril - mayo |
+| Berro de jardín |  | marzo - abril, agosto - noviembre |  | octubre - enero, abril - mayo |
 | Borraja |  | septiembre - diciembre |  | noviembre - abril |
 | Brócoli | agosto - enero |  | octubre - marzo | diciembre - junio |
 | Calabacín | septiembre - noviembre | octubre - diciembre | octubre - diciembre | diciembre - abril |
 | Calabaza | septiembre - noviembre | octubre - diciembre | octubre - diciembre | marzo - abril |
 | Caléndula |  | agosto - noviembre |  | noviembre - mayo |
-| Canónigos |  | febrero - abril |  | abril - septiembre |
+| Canónigos |  | marzo - abril |  | abril - septiembre |
 | Capuchina | septiembre - octubre | octubre - diciembre | octubre - noviembre | noviembre - abril |
 | Cebolla (de bulbillos) |  |  | agosto - octubre | diciembre - febrero |
 | Cebolla (de semilla) | agosto - septiembre | abril - mayo, agosto - octubre | septiembre - octubre | febrero - abril, noviembre - diciembre |
@@ -1469,8 +1469,8 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Cebollino chino | agosto - septiembre | septiembre - noviembre | octubre - noviembre | octubre - mayo |
 | Chalota |  |  | agosto - octubre | diciembre - febrero |
 | Chirivía |  | agosto - noviembre |  | abril - agosto |
-| Cilantro |  | septiembre - marzo |  | octubre - mayo |
-| Col china | diciembre - enero | enero | enero - febrero | marzo - mayo |
+| Cilantro |  | marzo, septiembre - noviembre |  | octubre - enero, abril - mayo |
+| Col china | diciembre - enero | febrero | febrero | marzo - mayo |
 | Col de Milán | agosto - enero |  | octubre - marzo | marzo - agosto |
 | Col negra | septiembre - octubre | noviembre | diciembre - enero | abril - agosto |
 | Coles de Bruselas | agosto - octubre | septiembre - octubre | octubre - diciembre | abril - agosto |
@@ -1478,21 +1478,21 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Coliflor de invierno | diciembre - enero | diciembre - enero | enero - febrero | septiembre - noviembre |
 | Colirrábano | agosto - septiembre | septiembre - enero | septiembre - enero | noviembre - mayo |
 | Endibia |  | noviembre - diciembre |  | mayo - septiembre |
-| Eneldo |  | septiembre - enero |  | noviembre - abril |
+| Eneldo |  | marzo, septiembre - noviembre |  | noviembre - enero, abril |
 | Escarola | noviembre - diciembre | diciembre - enero | enero - febrero | febrero - mayo |
 | Escarola rizada | noviembre - diciembre | diciembre - marzo | diciembre - febrero | febrero - mayo |
 | Escorzonera |  | agosto - noviembre |  | abril - septiembre |
-| Espinaca |  | febrero - abril, agosto - octubre |  | marzo - mayo, octubre - diciembre |
+| Espinaca |  | marzo - abril, agosto - octubre |  | abril - mayo, octubre - diciembre |
 | Espinaca de Nueva Zelanda | septiembre - octubre | octubre - noviembre | octubre - diciembre | diciembre - abril |
 | Espárrago |  |  | septiembre - octubre | octubre - diciembre |
 | Estevia |  |  | octubre - diciembre | diciembre - abril |
 | Estragón |  |  | septiembre - noviembre | noviembre - abril |
 | Facelia (abono verde) |  | agosto - abril |  | octubre - mayo |
 | Fresa |  |  | febrero - marzo, agosto - octubre | noviembre - enero |
-| Grelos |  | febrero - abril, agosto - noviembre |  | marzo - mayo, octubre - diciembre |
-| Guindilla | agosto - septiembre |  | octubre - diciembre | enero - abril |
-| Guisante |  | agosto - diciembre |  | noviembre - febrero |
-| Guisante marrowfat |  | agosto - noviembre |  | noviembre - febrero |
+| Grelos |  | marzo - abril, agosto - noviembre |  | abril - mayo, octubre - diciembre |
+| Guindilla | julio - septiembre |  | octubre - diciembre | enero - abril |
+| Guisante |  | agosto - noviembre |  | noviembre - enero |
+| Guisante marrowfat |  | agosto - noviembre |  | noviembre - enero |
 | Haba |  | abril - mayo, agosto - octubre |  | noviembre - enero |
 | Hierba limón | agosto - septiembre |  | noviembre - diciembre | enero - abril |
 | Hierba luisa |  |  | octubre - noviembre | noviembre - abril |
@@ -1503,9 +1503,9 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Kale |  | septiembre - diciembre | diciembre - enero | abril - agosto |
 | Laurel |  |  | octubre - noviembre | enero - diciembre |
 | Lavanda | agosto - septiembre |  | septiembre - noviembre | noviembre - febrero |
-| Lechuga | agosto - septiembre | agosto - marzo | septiembre - febrero | octubre - mayo |
-| Lechuga iceberg | agosto - octubre | septiembre - diciembre | septiembre - diciembre | noviembre - abril |
-| Lechuga romana | agosto - septiembre | septiembre - enero | septiembre - noviembre | noviembre - abril |
+| Lechuga | agosto - septiembre | marzo, agosto - noviembre | septiembre - noviembre | octubre - enero, abril - mayo |
+| Lechuga iceberg | agosto - octubre | septiembre - noviembre | septiembre - noviembre | noviembre - enero, abril |
+| Lechuga romana | agosto - septiembre | septiembre - noviembre | septiembre - noviembre | noviembre - enero, abril |
 | Levístico | agosto - octubre |  | septiembre - noviembre | octubre - mayo |
 | Lombarda | diciembre - enero, agosto - octubre | enero, septiembre - noviembre | febrero - marzo, octubre - diciembre | febrero - junio |
 | Manzanilla |  | marzo - abril, agosto - noviembre |  | noviembre - febrero |
@@ -1514,23 +1514,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Melisa | agosto - octubre | noviembre | octubre - noviembre | octubre - abril |
 | Melón | septiembre - octubre |  | octubre - diciembre | enero - abril |
 | Menta |  |  | septiembre - diciembre | octubre - mayo |
-| Mizuna |  | febrero - abril, agosto - noviembre |  | marzo - mayo, octubre - diciembre |
+| Mizuna |  | marzo - abril, agosto - noviembre |  | abril - mayo, octubre - diciembre |
 | Mostaza blanca (abono verde) |  | agosto - abril |  | octubre - mayo |
-| Nabo |  | enero - marzo, agosto - octubre |  | marzo - mayo, octubre - diciembre |
+| Nabo |  | febrero - marzo, agosto - octubre |  | marzo - mayo, octubre - diciembre |
 | Oca | agosto - octubre |  | octubre - noviembre | mayo - junio |
 | Orégano | agosto - octubre |  | octubre - noviembre | noviembre - mayo |
-| Pak choi |  | enero - marzo, septiembre - noviembre |  | febrero - mayo, octubre - diciembre |
+| Pak choi |  | febrero - marzo, septiembre - noviembre |  | marzo - mayo, octubre - diciembre |
 | Patata |  |  | septiembre - noviembre | noviembre - abril |
 | Pepinillo | septiembre - noviembre | octubre - diciembre | octubre - diciembre | diciembre - abril |
 | Pepino | septiembre - noviembre |  | octubre - diciembre | diciembre - abril |
 | Perejil | agosto - septiembre | agosto - enero | septiembre - noviembre | octubre - mayo |
 | Perejil de raíz |  | agosto - noviembre |  | marzo - junio |
-| Perifollo |  | agosto - abril |  | octubre - mayo |
+| Perifollo |  | marzo - abril, agosto - noviembre |  | octubre - enero, abril - mayo |
 | Pimiento | agosto - septiembre |  | octubre - diciembre | enero - abril |
 | Pimpinela |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
 | Planta del curry |  |  | septiembre - noviembre | octubre - abril |
 | Puerro | agosto - octubre | septiembre - octubre | diciembre - enero | marzo - septiembre |
-| Rabanito |  | agosto - abril |  | octubre - mayo |
+| Rabanito |  | marzo - abril, agosto - noviembre |  | octubre - enero, abril - mayo |
 | Radicchio |  | diciembre - enero |  | marzo - junio |
 | Remolacha |  | septiembre - enero |  | diciembre - mayo |
 | Repollo | diciembre - enero, agosto - octubre |  | febrero - marzo, octubre - diciembre | febrero - junio |
@@ -1538,19 +1538,19 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Romanesco | septiembre - enero |  | febrero - marzo, octubre - diciembre | febrero - junio |
 | Romero |  |  | septiembre - diciembre | enero - diciembre |
 | Ruibarbo |  |  | abril - mayo, agosto - octubre | octubre - diciembre |
-| Rábano daikon |  | enero - marzo, agosto - octubre |  | marzo - mayo, octubre - diciembre |
+| Rábano daikon |  | febrero - marzo, agosto - octubre |  | marzo - mayo, octubre - diciembre |
 | Rábano picante |  |  | agosto - octubre | abril - junio |
-| Rúcula |  | agosto - abril |  | octubre - mayo |
+| Rúcula |  | marzo - abril, agosto - noviembre |  | octubre - enero, abril - mayo |
 | Salvia | agosto - octubre |  | octubre - diciembre | octubre - mayo |
 | Sandía | septiembre - noviembre |  | noviembre - diciembre | enero - abril |
 | Shiso | agosto - octubre |  | octubre - diciembre | noviembre - abril |
-| Tirabeque |  | agosto - diciembre |  | noviembre - febrero |
+| Tirabeque |  | agosto - noviembre |  | noviembre - enero |
 | Tomate | agosto - octubre |  | octubre - diciembre | diciembre - abril |
 | Tomillo | agosto - octubre |  | septiembre - diciembre | octubre - mayo |
 | Tupinambo |  |  | agosto - octubre | abril - septiembre |
 | Uchuva | agosto - octubre |  | octubre - diciembre | enero - abril |
 | Verdolaga |  | octubre - enero |  | noviembre - abril |
-| Verdolaga de invierno |  | febrero - abril |  | abril - septiembre |
+| Verdolaga de invierno |  | marzo - abril |  | abril - septiembre |
 | Zanahoria |  | agosto - enero |  | noviembre - mayo |
 
 ## Hemisferio sur, interior seco
@@ -1560,21 +1560,21 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Acedera |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Acelga |  | febrero - marzo, agosto - noviembre |  | noviembre - junio |
 | Ajedrea | agosto - octubre | octubre - noviembre | octubre - noviembre | noviembre - abril |
 | Ajo |  |  | abril - mayo, agosto - septiembre | noviembre - enero |
 | Ajo de oso |  |  | marzo - abril | septiembre - noviembre |
 | Albahaca | agosto - noviembre |  | octubre - diciembre | noviembre - abril |
 | Alcachofa | agosto - septiembre |  | octubre - noviembre | diciembre - abril |
-| Apio | agosto - octubre |  | octubre - diciembre | febrero - mayo |
-| Apio de hoja | agosto - octubre | septiembre - enero | octubre - diciembre | noviembre - mayo |
-| Apionabo | agosto - septiembre |  | octubre - diciembre | marzo - mayo |
+| Apio | agosto - octubre |  | octubre - noviembre | febrero - mayo |
+| Apio de hoja | agosto - octubre | septiembre - noviembre | octubre - noviembre | noviembre - mayo |
+| Apionabo | agosto - septiembre |  | octubre - noviembre | marzo - mayo |
 | Berenjena | agosto - septiembre |  | octubre - diciembre | enero - abril |
 | Berro de agua |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
 | Berro de jardín |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
-| Borraja |  | septiembre - diciembre |  | noviembre - abril |
-| Brócoli | agosto - enero |  | octubre - marzo | diciembre - junio |
+| Borraja |  | septiembre - noviembre |  | noviembre - abril |
+| Brócoli | enero - febrero, agosto |  | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
 | Calabacín | septiembre - noviembre | octubre - diciembre | octubre - diciembre | diciembre - abril |
 | Calabaza | septiembre - noviembre | octubre - diciembre | octubre - diciembre | marzo - abril |
 | Caléndula |  | agosto - noviembre |  | noviembre - mayo |
@@ -1583,23 +1583,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Cebolla (de bulbillos) |  |  | agosto - octubre | diciembre - febrero |
 | Cebolla (de semilla) | marzo, julio - agosto | febrero - marzo, agosto - septiembre | abril - mayo, septiembre | noviembre - febrero |
 | Cebolla roja |  |  | agosto - octubre | diciembre - febrero |
-| Cebolleta |  | agosto - marzo |  | octubre - mayo |
+| Cebolleta |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Cebollino | agosto - septiembre | agosto - noviembre | septiembre - noviembre | octubre - mayo |
 | Cebollino chino | agosto - septiembre | septiembre - noviembre | octubre - noviembre | octubre - mayo |
 | Chalota |  |  | agosto - octubre | diciembre - febrero |
 | Chirivía |  | agosto - noviembre |  | abril - agosto |
 | Cilantro |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
-| Col china | diciembre - enero | enero | enero - febrero | marzo - mayo |
-| Col de Milán | agosto - enero |  | octubre - marzo | marzo - agosto |
-| Col negra | diciembre - febrero, agosto | enero - febrero, septiembre | febrero - marzo, septiembre | abril - agosto, noviembre - diciembre |
-| Coles de Bruselas | agosto - octubre | septiembre - octubre | octubre - diciembre | abril - agosto |
-| Coliflor | diciembre - enero, agosto - octubre |  | febrero - marzo, octubre - diciembre | diciembre - junio |
-| Coliflor de invierno | diciembre - enero | diciembre - enero | enero - febrero | septiembre - noviembre |
-| Colirrábano | diciembre - febrero, agosto | enero - febrero, septiembre | febrero - marzo, septiembre | abril - agosto, noviembre - diciembre |
+| Col china | febrero | marzo | marzo - abril | mayo - junio |
+| Col de Milán | enero - febrero, agosto |  | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
+| Col negra | enero - febrero, agosto | marzo, septiembre | marzo - abril, septiembre - octubre | mayo - agosto, noviembre - diciembre |
+| Coles de Bruselas | diciembre - enero | noviembre | marzo | julio - septiembre |
+| Coliflor | enero - febrero, agosto |  | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
+| Coliflor de invierno | enero - febrero | marzo | marzo - abril | septiembre - noviembre |
+| Colirrábano | enero - febrero, agosto | marzo, septiembre | marzo - abril, septiembre - octubre | mayo - agosto, noviembre - diciembre |
 | Endibia |  | noviembre - diciembre |  | mayo - septiembre |
 | Eneldo |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
-| Escarola | enero - febrero | enero - marzo | febrero - abril | marzo - julio |
-| Escarola rizada | enero - febrero | enero - marzo | febrero - abril | marzo - julio |
+| Escarola | enero - febrero | marzo | marzo - abril | mayo - julio |
+| Escarola rizada | enero - febrero | marzo | marzo - abril | mayo - julio |
 | Escorzonera |  | agosto - noviembre |  | abril - septiembre |
 | Espinaca |  | marzo - mayo, agosto - septiembre |  | abril - agosto, octubre - noviembre |
 | Espinaca de Nueva Zelanda | septiembre - octubre | octubre - noviembre | octubre - diciembre | diciembre - abril |
@@ -1609,24 +1609,24 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Facelia (abono verde) |  | agosto - abril |  | octubre - mayo |
 | Fresa |  |  | marzo - abril, septiembre | octubre - diciembre |
 | Grelos |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
-| Guindilla | agosto - septiembre |  | octubre - diciembre | enero - abril |
+| Guindilla | julio - septiembre |  | octubre - diciembre | enero - abril |
 | Guisante |  | abril - mayo, julio - septiembre |  | octubre - diciembre |
 | Guisante marrowfat |  | abril - mayo, julio - septiembre |  | octubre - diciembre |
 | Haba |  | abril - septiembre |  | octubre - diciembre |
 | Hierba limón | agosto - septiembre |  | noviembre - diciembre | enero - abril |
 | Hierba luisa |  |  | octubre - noviembre | noviembre - abril |
-| Hinojo de bulbo | septiembre - octubre | diciembre - enero | octubre - enero | febrero - mayo |
+| Hinojo de bulbo | febrero | marzo | marzo - abril | mayo - agosto |
 | Hisopo | agosto - octubre |  | octubre - noviembre | noviembre - abril |
 | Judía escarlata | septiembre - octubre | octubre - diciembre | octubre - diciembre | diciembre - abril |
 | Judía verde | septiembre - octubre | octubre - enero | octubre - diciembre | diciembre - abril |
-| Kale |  | enero - febrero, septiembre | febrero - marzo, septiembre | abril - agosto, noviembre - diciembre |
+| Kale |  | marzo, septiembre | marzo - abril, septiembre - octubre | mayo - agosto, noviembre - diciembre |
 | Laurel |  |  | octubre - noviembre | enero - diciembre |
 | Lavanda | agosto - septiembre |  | septiembre - noviembre | noviembre - febrero |
 | Lechuga | febrero - marzo, julio - agosto | marzo - abril, agosto - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Lechuga iceberg | febrero - marzo, julio - agosto | marzo - abril, agosto - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Lechuga romana | febrero - marzo, julio - agosto | marzo - abril, agosto - octubre | marzo - mayo, septiembre - noviembre | abril - junio, octubre - diciembre |
 | Levístico | agosto - octubre |  | septiembre - noviembre | octubre - mayo |
-| Lombarda | diciembre - enero, agosto - octubre | enero, septiembre - noviembre | febrero - marzo, octubre - diciembre | febrero - junio |
+| Lombarda | enero - febrero, agosto | septiembre | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
 | Manzanilla |  | marzo - abril, agosto - noviembre |  | noviembre - febrero |
 | Maíz dulce | septiembre - noviembre | octubre - diciembre | octubre - diciembre | enero - abril |
 | Mejorana | agosto - octubre |  | octubre - diciembre | noviembre - abril |
@@ -1638,23 +1638,23 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Nabo |  | febrero - abril, agosto - septiembre |  | abril - agosto, octubre - noviembre |
 | Oca | agosto - octubre |  | octubre - noviembre | mayo - junio |
 | Orégano | agosto - octubre |  | octubre - noviembre | noviembre - mayo |
-| Pak choi |  | enero - marzo, septiembre - noviembre |  | febrero - mayo, octubre - diciembre |
+| Pak choi |  | marzo - abril |  | abril - junio |
 | Patata |  |  | agosto - octubre | diciembre - febrero |
-| Pepinillo | septiembre - noviembre | octubre - diciembre | octubre - diciembre | diciembre - abril |
-| Pepino | septiembre - noviembre |  | octubre - diciembre | diciembre - abril |
-| Perejil | agosto - septiembre | agosto - enero | septiembre - noviembre | octubre - mayo |
+| Pepinillo | septiembre - octubre | noviembre - diciembre | octubre - noviembre | diciembre - marzo |
+| Pepino | septiembre - octubre |  | octubre - noviembre | diciembre - marzo |
+| Perejil | agosto - septiembre | agosto - noviembre | septiembre - noviembre | octubre - mayo |
 | Perejil de raíz |  | agosto - noviembre |  | marzo - junio |
 | Perifollo |  | marzo - mayo, agosto - octubre |  | abril - junio, septiembre - diciembre |
 | Pimiento | agosto - septiembre |  | octubre - diciembre | enero - abril |
-| Pimpinela |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Pimpinela |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Planta del curry |  |  | septiembre - noviembre | octubre - abril |
 | Puerro | agosto - septiembre | septiembre - octubre | noviembre - diciembre | marzo - septiembre |
 | Rabanito |  | marzo - mayo, agosto - noviembre |  | abril - junio, septiembre - diciembre |
-| Radicchio |  | enero - marzo |  | marzo - julio |
+| Radicchio |  | marzo |  | mayo - julio |
 | Remolacha |  | febrero - marzo, agosto - noviembre |  | noviembre - febrero, abril - junio |
-| Repollo | diciembre - enero, agosto - octubre |  | febrero - marzo, octubre - diciembre | febrero - junio |
-| Repollo picudo | agosto - septiembre | septiembre - octubre | septiembre - noviembre | noviembre - abril |
-| Romanesco | septiembre - enero |  | febrero - marzo, octubre - diciembre | febrero - junio |
+| Repollo | enero - febrero, agosto |  | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
+| Repollo picudo | enero - febrero, agosto | septiembre | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
+| Romanesco | enero - febrero, agosto |  | marzo - abril, septiembre - octubre | mayo - septiembre, noviembre - diciembre |
 | Romero |  |  | septiembre - diciembre | enero - diciembre |
 | Ruibarbo |  |  | abril - mayo, agosto - octubre | octubre - diciembre |
 | Rábano daikon |  | febrero - abril, agosto - septiembre |  | abril - agosto, octubre - noviembre |
@@ -1679,7 +1679,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Acedera |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Acelga |  | marzo - octubre |  | mayo - diciembre |
 | Ajedrea | julio - agosto | septiembre | septiembre | noviembre - abril |
 | Ajo |  |  | abril - mayo | noviembre - diciembre |
@@ -1687,7 +1687,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Albahaca | agosto - septiembre |  | octubre - noviembre | noviembre - abril |
 | Alcachofa | febrero - marzo |  | abril - mayo, agosto | septiembre - diciembre |
 | Apio | enero - marzo |  | abril - mayo | julio - noviembre |
-| Apio de hoja | enero - marzo | febrero - marzo | abril - mayo | julio - noviembre |
+| Apio de hoja | enero - marzo | marzo | abril - mayo | julio - noviembre |
 | Apionabo | enero - marzo |  | abril - mayo | julio - noviembre |
 | Berenjena | julio - agosto |  | octubre - noviembre | diciembre - abril |
 | Berro de agua |  | marzo - septiembre |  | abril - noviembre |
@@ -1734,7 +1734,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Haba |  | abril - julio |  | septiembre - noviembre |
 | Hierba limón | julio |  | octubre | enero - mayo |
 | Hierba luisa |  |  | octubre - noviembre | noviembre - abril |
-| Hinojo de bulbo | enero - marzo | febrero - marzo | abril - mayo | julio - noviembre |
+| Hinojo de bulbo | enero - marzo | marzo | abril - mayo | julio - noviembre |
 | Hisopo | agosto - octubre |  | octubre - noviembre | noviembre - abril |
 | Judía escarlata | septiembre | febrero, septiembre - noviembre | octubre - noviembre | noviembre - enero, abril - mayo |
 | Judía verde | septiembre | febrero, septiembre - noviembre | octubre - noviembre | noviembre - enero, abril - mayo |
@@ -1765,7 +1765,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Perejil de raíz |  | abril - mayo, julio - agosto |  | agosto - noviembre |
 | Perifollo |  | marzo - septiembre |  | abril - noviembre |
 | Pimiento | julio - agosto |  | octubre - noviembre | diciembre - abril |
-| Pimpinela |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Pimpinela |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Planta del curry |  |  | septiembre - noviembre | octubre - abril |
 | Puerro | febrero - marzo | marzo - abril | abril - mayo | agosto - noviembre |
 | Rabanito |  | marzo - octubre |  | abril - noviembre |
@@ -1798,7 +1798,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Acedera |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Acelga |  | febrero - septiembre |  | abril - diciembre |
 | Ajedrea | julio - agosto | septiembre | septiembre | noviembre - abril |
 | Ajo |  |  | marzo - mayo | septiembre - noviembre |
@@ -1884,7 +1884,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Perejil de raíz |  | marzo - junio |  | julio - octubre |
 | Perifollo |  | marzo - septiembre |  | abril - octubre |
 | Pimiento | enero, julio - agosto |  | febrero, septiembre - octubre | diciembre - junio |
-| Pimpinela |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Pimpinela |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Planta del curry |  |  | septiembre - noviembre | octubre - abril |
 | Puerro | febrero - marzo | marzo - abril | abril - mayo | julio - octubre |
 | Rabanito |  | marzo - septiembre |  | abril - octubre |
@@ -1916,7 +1916,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 
 | Cultivo | Sembrar en semillero | Sembrar fuera | Trasplantar | Cosechar |
 |---|---|---|---|---|
-| Acedera |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Acedera |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Acelga |  | marzo - septiembre |  | mayo - noviembre |
 | Ajedrea | julio - agosto | septiembre | septiembre | noviembre - abril |
 | Ajo |  |  | abril - mayo | octubre - noviembre |
@@ -2002,7 +2002,7 @@ Orientación en meses enteros. Mira siempre el tiempo y la última helada en tu 
 | Perejil de raíz |  | abril - julio |  | agosto - octubre |
 | Perifollo |  | abril - septiembre |  | mayo - octubre |
 | Pimiento | enero - abril |  | marzo - mayo, julio - agosto | mayo - noviembre |
-| Pimpinela |  | febrero - marzo, agosto - noviembre |  | octubre - mayo |
+| Pimpinela |  | marzo, agosto - noviembre |  | octubre - mayo |
 | Planta del curry |  |  | septiembre - noviembre | octubre - abril |
 | Puerro | febrero - marzo | marzo - abril | abril - mayo | julio - octubre |
 | Rabanito |  | abril - septiembre |  | mayo - octubre |

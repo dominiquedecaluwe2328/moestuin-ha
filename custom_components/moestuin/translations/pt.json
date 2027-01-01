@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Indique o nome da planta."
+    },
+    "sow_tray_not_found": {
+      "message": "Este tabuleiro já não existe."
+    },
+    "too_many_trays": {
+      "message": "Já tem 50 tabuleiros. Remova primeiro um."
+    },
+    "tray_in_use": {
+      "message": "O tamanho não pode mudar enquanto houver algo no tabuleiro."
+    },
+    "cells_taken": {
+      "message": "Um destes alvéolos está ocupado ou não existe."
+    },
+    "nothing_to_move": {
+      "message": "Não há nenhuma plantinha para mudar."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Data",
           "description": "O novo dia. Deixe vazio para o trabalho voltar ao seu dia."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Guardar tabuleiro de sementeira",
+      "description": "Cria ou altera um tabuleiro de sementeira.",
+      "fields": {
+        "tray": {
+          "name": "ID do tabuleiro",
+          "description": "Deixe vazio para criar um novo."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Como se chama o tabuleiro."
+        },
+        "columns": {
+          "name": "Alvéolos na largura",
+          "description": "De 1 a 20."
+        },
+        "rows": {
+          "name": "Filas",
+          "description": "De 1 a 20."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "A temperatura junto ao tabuleiro, em °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Eliminar tabuleiro de sementeira",
+      "description": "Remove o tabuleiro. As plantas continuam na lista.",
+      "fields": {
+        "tray": {
+          "name": "ID do tabuleiro",
+          "description": "O ID do tabuleiro de sementeira."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Semear num tabuleiro",
+      "description": "Semeia uma cultura, ou uma planta que já tem, nos alvéolos.",
+      "fields": {
+        "tray": {
+          "name": "ID do tabuleiro",
+          "description": "O ID do tabuleiro de sementeira."
+        },
+        "crop": {
+          "name": "Cultura",
+          "description": "Nome da cultura ou variedade."
+        },
+        "plant": {
+          "name": "Planta",
+          "description": "Uma planta já na sua lista, em vez de uma nova cultura."
+        },
+        "cells": {
+          "name": "Alvéolos",
+          "description": "Números a partir do canto superior esquerdo, fila a fila. O primeiro é 0."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Vazio é hoje."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Registar a germinação",
+      "description": "Regista os alvéolos onde nada nasceu.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Uma planta num tabuleiro."
+        },
+        "empty": {
+          "name": "Alvéolos vazios",
+          "description": "Os alvéolos onde nada nasceu."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Do tabuleiro para a horta",
+      "description": "Passa plantas de um tabuleiro para um canteiro.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Uma planta num tabuleiro."
+        },
+        "bed": {
+          "name": "Canteiro",
+          "description": "Nome ou ID do canteiro."
+        },
+        "cells": {
+          "name": "Alvéolos",
+          "description": "Que alvéolos mudar. Vazio são todos."
+        },
+        "date": {
+          "name": "Data",
+          "description": "O dia da transplantação. Vazio é hoje."
         }
       }
     }

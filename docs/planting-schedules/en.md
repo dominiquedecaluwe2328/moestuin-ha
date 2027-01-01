@@ -29,7 +29,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | March - May, September |  | June - August |
 | Chervil |  | March - September |  | April - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | May - June | August - October |
+| Chili pepper | January - March |  | May - June | August - October |
 | Chinese cabbage | June - July | July | July - August | September - November |
 | Chives | February - March | March - May | April - May | April - October |
 | Coriander |  | April - August |  | May - October |
@@ -148,7 +148,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | February - May, September - October |  | May - August |
 | Chervil |  | February - October |  | April - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | May - June | August - October |
+| Chili pepper | January - March |  | May - June | August - October |
 | Chinese cabbage | June - July | July | July - August | September - November |
 | Chives | February - March | February - May | March - May | April - November |
 | Coriander |  | March - September |  | April - November |
@@ -268,7 +268,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | March - May, September |  | June - August |
 | Chervil |  | March - September |  | April - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | May - June | August - October |
+| Chili pepper | January - March |  | May - June | August - October |
 | Chinese cabbage | June - July | July | July - August | September - November |
 | Chives | February - March | March - May | April - May | April - October |
 | Coriander |  | April - August |  | May - October |
@@ -385,23 +385,23 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Celeriac | February - March |  | April - June | September - November |
 | Celery | March - April |  | April - June | August - November |
 | Chamomile |  | March - May, September - October |  | May - August |
-| Chervil |  | March - October |  | April - November |
+| Chervil |  | March - May, August - October |  | April - July, September - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | May - June | August - October |
+| Chili pepper | January - March |  | May - June | August - October |
 | Chinese cabbage | June - July | July | July - August | September - November |
 | Chives | February - March | March - May | March - May | April - November |
-| Coriander |  | March - September |  | April - November |
-| Cos lettuce | February - March | March - July | March - May | May - October |
+| Coriander |  | March - May, August - September |  | April - July, September - November |
+| Cos lettuce | February - March | March - June | March - May | May - October |
 | Courgette | April - May | May - June | May - June | July - October |
 | Cucumber | April - May |  | May - June | July - October |
 | Curry plant |  |  | March - May | April - October |
 | Daikon radish |  | March - April, July - September |  | April - June, September - November |
-| Dill |  | March - July |  | May - October |
+| Dill |  | March - May |  | May - July |
 | Endive | May - June | June - July | July - August | August - November |
 | Florence fennel | April | June - July | April - July | August - November |
 | French bean | April | May - July | May - June | July - October |
 | Frisée | May - June | June - September | June - August | August - November |
-| Garden cress |  | March - October |  | April - November |
+| Garden cress |  | March - May, August - October |  | April - July, September - November |
 | Garlic |  |  | March, October - November | May - July |
 | Garlic chives | March | March - May | April - May | April - November |
 | Gherkin | April - May | May - June | May - June | July - October |
@@ -420,11 +420,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Lemon balm | March - April | May | April - May | April - October |
 | Lemon verbena |  |  | April - May | May - October |
 | Lemongrass | February - March |  | May - June | August - October |
-| Lettuce | February - March | March - September | March - August | April - November |
+| Lettuce | February - March | March - June, August - September | March - June, August | April - November |
 | Lovage | March - April |  | March - May | April - November |
-| Mangetout |  | March - June |  | May - August |
+| Mangetout |  | March - May |  | May - July |
 | Marjoram | March - April |  | May - June | June - October |
-| Marrowfat pea |  | March - May |  | May - August |
+| Marrowfat pea |  | March - May |  | May - July |
 | Melon | April |  | May - June | August - October |
 | Mint |  |  | March - June | April - November |
 | Mizuna |  | March - May, August - October |  | April - June, September - November |
@@ -437,18 +437,18 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Pak choi |  | March - May, July - September |  | April - June, August - November |
 | Parsley | February - March | March - July | March - May | April - November |
 | Parsnip |  | March - May |  | October - December |
-| Pea |  | March - June |  | May - August |
+| Pea |  | March - May |  | May - July |
 | Phacelia (green manure) |  | March - October |  | April - November |
 | Pointed cabbage | February - March | March - April | March - May | May - October |
 | Pot marigold |  | March - May |  | May - November |
 | Potato |  |  | April - May | June - October |
 | Pumpkin | April - May | May - June | May - June | September - October |
 | Radicchio |  | June - July |  | September - December |
-| Radish |  | March - October |  | April - November |
+| Radish |  | March - May, August - October |  | April - July, September - November |
 | Red cabbage | March - April | March - May | April - June | August - December |
 | Red onion |  |  | March - April | June - August |
 | Rhubarb |  |  | March - April, October - November | April - June |
-| Rocket |  | March - October |  | April - November |
+| Rocket |  | March - May, August - October |  | April - July, September - November |
 | Romanesco | April - May |  | April - June | August - November |
 | Rosemary |  |  | March - June | January - December |
 | Runner bean | April | May - June | May - June | July - October |
@@ -472,7 +472,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Tomato | March - April |  | May - June | July - October |
 | Turnip |  | March - April, July - September |  | April - June, September - November |
 | Turnip greens |  | March - May, August - October |  | April - June, September - November |
-| Watercress |  | March - September |  | April - November |
+| Watercress |  | March - May, August - September |  | April - July, September - November |
 | Watermelon | April - May |  | May - June | August - October |
 | White mustard (green manure) |  | March - October |  | April - November |
 | Wild garlic |  |  | September - October | March - May |
@@ -506,7 +506,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | April - May, September |  | July - August |
 | Chervil |  | April - August |  | May - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | June | September - October |
+| Chili pepper | January - March |  | June | September - October |
 | Chinese cabbage | June - July | July | July - August | September - November |
 | Chives | February - March | April - May | April - May | May - October |
 | Coriander |  | April - August |  | June - October |
@@ -625,7 +625,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | May |  | July - August |
 | Chervil |  | May - August |  | May - October |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | June | September |
+| Chili pepper | January - March |  | June | September |
 | Chinese cabbage | June - July | July | July - August | September - October |
 | Chives | February - March | May | May | May - October |
 | Coriander |  | May - August |  | June - October |
@@ -743,23 +743,23 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Celeriac | February - March |  | April - June | September - November |
 | Celery | February - April |  | April - June | August - November |
 | Chamomile |  | February - May, September - October |  | May - August |
-| Chervil |  | February - October |  | April - November |
+| Chervil |  | February - May, September - October |  | April - July, October - November |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | April - June | July - October |
-| Chinese cabbage | June - July | July | July - August | September - November |
+| Chili pepper | January - March |  | April - June | July - October |
+| Chinese cabbage | June - July | August | August | September - November |
 | Chives | February - March | February - May | March - May | April - November |
-| Coriander |  | March - September |  | April - November |
-| Cos lettuce | February - March | March - July | March - May | May - October |
+| Coriander |  | March - May, September |  | April - July, October - November |
+| Cos lettuce | February - March | March - May | March - May | May - July, October |
 | Courgette | March - May | April - June | April - June | June - October |
 | Cucumber | March - May |  | April - June | June - October |
 | Curry plant |  |  | March - May | April - October |
-| Daikon radish |  | February - April, July - September |  | April - June, September - November |
-| Dill |  | March - July |  | May - October |
+| Daikon radish |  | February - April, August - September |  | April - June, September - November |
+| Dill |  | March - May, September |  | May - July, October |
 | Endive | May - June | June - July | July - August | August - November |
 | Florence fennel | March - April | June - July | April - July | August - November |
 | French bean | March - April | April - July | April - June | June - October |
 | Frisée | May - June | June - September | June - August | August - November |
-| Garden cress |  | February - October |  | April - November |
+| Garden cress |  | February - May, September - October |  | April - July, October - November |
 | Garlic |  |  | February - March, October - November | May - July |
 | Garlic chives | February - March | March - May | April - May | April - November |
 | Gherkin | March - May | April - June | April - June | June - October |
@@ -767,46 +767,46 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Hamburg parsley |  | February - May |  | September - December |
 | Horseradish |  |  | February - April | October - December |
 | Hyssop | February - April |  | April - May | May - October |
-| Iceberg lettuce | February - April | March - June | March - June | May - October |
+| Iceberg lettuce | February - April | March - May | March - May | May - July, October |
 | Jerusalem artichoke |  |  | February - April | October - March |
 | Kale |  | March - June | June - July | October - February |
 | Kohlrabi | February - March | March - July | March - July | May - November |
-| Lamb's lettuce |  | August - October |  | October - March |
+| Lamb's lettuce |  | September - October |  | October - March |
 | Lavender | February - March |  | March - May | May - August |
 | Leaf celery | February - April | March - July | April - June | May - November |
 | Leek | February - April | March - April | June - July | September - March |
 | Lemon balm | February - April | May | April - May | April - October |
 | Lemon verbena |  |  | April - May | May - October |
 | Lemongrass | February - March |  | May - June | July - October |
-| Lettuce | February - March | February - September | March - August | April - November |
+| Lettuce | February - March | February - May, September | March - May | April - July, October - November |
 | Lovage | February - April |  | March - May | April - November |
-| Mangetout |  | February - June |  | May - August |
+| Mangetout |  | February - May |  | May - July |
 | Marjoram | February - April |  | April - June | May - October |
-| Marrowfat pea |  | February - May |  | May - August |
+| Marrowfat pea |  | February - May |  | May - July |
 | Melon | March - April |  | April - June | July - October |
 | Mint |  |  | March - June | April - November |
-| Mizuna |  | February - May, August - October |  | April - June, September - November |
+| Mizuna |  | February - May, September - October |  | April - June, October - November |
 | Nasturtium | March - April | April - June | April - May | May - October |
 | New Zealand spinach | March - April | April - May | April - June | June - October |
 | Oca | February - April |  | April - May | November - December |
 | Onion (from seed) | February - March | February - April | March - April | August - October |
 | Onion (sets) |  |  | February - April | June - August |
 | Oregano | February - April |  | April - May | May - November |
-| Pak choi |  | March - May, July - September |  | April - June, August - November |
+| Pak choi |  | March - May, August - September |  | April - June, September - November |
 | Parsley | February - March | February - July | March - May | April - November |
 | Parsnip |  | February - May |  | October - February |
-| Pea |  | February - June |  | May - August |
+| Pea |  | February - May |  | May - July |
 | Phacelia (green manure) |  | February - October |  | April - November |
 | Pointed cabbage | February - March | March - April | March - May | May - October |
 | Pot marigold |  | February - May |  | May - November |
 | Potato |  |  | March - May | May - October |
 | Pumpkin | March - May | April - June | April - June | September - October |
 | Radicchio |  | June - July |  | September - December |
-| Radish |  | February - October |  | April - November |
+| Radish |  | February - May, September - October |  | April - July, October - November |
 | Red cabbage | February - April, June - July | March - May, July | April - June, August - September | August - December |
 | Red onion |  |  | February - April | June - August |
 | Rhubarb |  |  | February - April, October - November | April - June |
-| Rocket |  | February - October |  | April - November |
+| Rocket |  | February - May, September - October |  | April - July, October - November |
 | Romanesco | March - July |  | April - June, August - September | August - December |
 | Rosemary |  |  | March - June | January - December |
 | Runner bean | March - April | April - June | April - June | June - October |
@@ -816,7 +816,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Shallot |  |  | February - April | June - August |
 | Shiso | February - April |  | April - June | May - October |
 | Sorrel |  | February - May, August - September |  | April - November |
-| Spinach |  | February - April, August - October |  | April - June, September - November |
+| Spinach |  | February - April, September - October |  | April - June, October - November |
 | Spring onion |  | February - September |  | April - November |
 | Stevia |  |  | April - June | June - October |
 | Strawberry |  |  | February - April, August - September | May - July |
@@ -828,14 +828,14 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Tarragon |  |  | March - May | May - October |
 | Thyme | February - April |  | March - June | April - November |
 | Tomato | February - April |  | April - June | June - October |
-| Turnip |  | February - April, July - September |  | April - June, September - November |
-| Turnip greens |  | February - May, August - October |  | April - June, September - November |
-| Watercress |  | March - September |  | April - November |
+| Turnip |  | February - April, August - September |  | April - June, September - November |
+| Turnip greens |  | February - May, September - October |  | April - June, October - November |
+| Watercress |  | March - May, September |  | April - July, October - November |
 | Watermelon | March - May |  | May - June | July - October |
 | White mustard (green manure) |  | February - October |  | April - November |
 | Wild garlic |  |  | September - October | March - May |
 | Winter cauliflower | June - July | June - July | July - August | March - May |
-| Winter purslane |  | August - October |  | October - March |
+| Winter purslane |  | September - October |  | October - March |
 
 ## Dry inland
 
@@ -851,49 +851,49 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Bay laurel |  |  | April - May | January - December |
 | Beetroot |  | February - May, August - September |  | May - August, October - December |
 | Black salsify |  | February - May |  | October - March |
-| Borage |  | March - June |  | May - October |
+| Borage |  | March - May |  | May - October |
 | Broad bean |  | October - March |  | April - June |
-| Broccoli | February - July |  | April - September | June - December |
-| Brussels sprouts | February - April | March - April | April - June | October - February |
-| Cabbage | February - April, June - July |  | April - June, August - September | August - December |
+| Broccoli | February, July - August |  | March - April, September - October | November - March, May - June |
+| Brussels sprouts | June - July | May | September | January - March |
+| Cabbage | February, July - August |  | March - April, September - October | November - March, May - June |
 | Cape gooseberry | February - April |  | April - June | July - October |
 | Carrot |  | February - May, August - September |  | May - August, October - December |
-| Cauliflower | February - April, June - July |  | April - June, August - September | June - December |
-| Cavolo nero | February, June - August | March, July - August | March, August - September | October - February, May - June |
-| Celeriac | February - March |  | April - June | September - November |
-| Celery | February - April |  | April - June | August - November |
+| Cauliflower | February, July - August |  | March - April, September - October | November - March, May - June |
+| Cavolo nero | February, July - August | March, September | March - April, September - October | November - February, May - June |
+| Celeriac | February - March |  | April - May | September - November |
+| Celery | February - April |  | April - May | August - November |
 | Chamomile |  | February - May, September - October |  | May - August |
 | Chervil |  | February - April, September - November |  | March - June, October - December |
 | Chicory |  | May - June |  | November - March |
-| Chili pepper | February - March |  | April - June | July - October |
-| Chinese cabbage | June - July | July | July - August | September - November |
+| Chili pepper | January - March |  | April - June | July - October |
+| Chinese cabbage | August | September | September - October | November - December |
 | Chives | February - March | February - May | March - May | April - November |
 | Coriander |  | February - April, September - November |  | March - June, October - December |
 | Cos lettuce | January - February, August - September | February - April, September - October | March - May, September - November | April - June, October - December |
 | Courgette | March - May | April - June | April - June | June - October |
-| Cucumber | March - May |  | April - June | June - October |
+| Cucumber | March - April |  | April - May | June - September |
 | Curry plant |  |  | March - May | April - October |
 | Daikon radish |  | February - March, August - October |  | October - February, April - May |
 | Dill |  | February - April, September - November |  | March - June, October - December |
-| Endive | July - August | July - September | August - October | September - January |
-| Florence fennel | March - April | June - July | April - July | August - November |
+| Endive | July - August | September | September - October | November - January |
+| Florence fennel | August | September | September - October | November - February |
 | French bean | March - April | April - July | April - June | June - October |
-| Frisée | July - August | July - September | August - October | September - January |
+| Frisée | July - August | September | September - October | November - January |
 | Garden cress |  | February - April, September - November |  | March - June, October - December |
 | Garlic |  |  | February - March, October - November | May - July |
 | Garlic chives | February - March | March - May | April - May | April - November |
-| Gherkin | March - May | April - June | April - June | June - October |
+| Gherkin | March - April | May - June | April - May | June - September |
 | Globe artichoke | February - March |  | April - May | June - October |
 | Hamburg parsley |  | February - May |  | September - December |
 | Horseradish |  |  | February - April | October - December |
 | Hyssop | February - April |  | April - May | May - October |
 | Iceberg lettuce | January - February, August - September | February - April, September - October | March - May, September - November | April - June, October - December |
 | Jerusalem artichoke |  |  | February - April | October - March |
-| Kale |  | March, July - August | March, August - September | October - February, May - June |
-| Kohlrabi | February, June - August | March, July - August | March, August - September | October - February, May - June |
+| Kale |  | March, September | March - April, September - October | November - February, May - June |
+| Kohlrabi | February, July - August | March, September | March - April, September - October | November - February, May - June |
 | Lamb's lettuce |  | February - March, September - November |  | October - February, April - May |
 | Lavender | February - March |  | March - May | May - August |
-| Leaf celery | February - April | March - July | April - June | May - November |
+| Leaf celery | February - April | March - May | April - May | May - November |
 | Leek | February - March | March - April | May - June | September - March |
 | Lemon balm | February - April | May | April - May | April - October |
 | Lemon verbena |  |  | April - May | May - October |
@@ -912,32 +912,32 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Onion (from seed) | January - February, September | February - March, August - September | March, October - November | May - August |
 | Onion (sets) |  |  | February - April | June - August |
 | Oregano | February - April |  | April - May | May - November |
-| Pak choi |  | March - May, July - September |  | April - June, August - November |
-| Parsley | February - March | February - July | March - May | April - November |
+| Pak choi |  | September - October |  | October - December |
+| Parsley | February - March | February - May | March - May | April - November |
 | Parsnip |  | February - May |  | October - February |
 | Pea |  | January - March, October - November |  | April - June |
 | Phacelia (green manure) |  | February - October |  | April - November |
-| Pointed cabbage | February - March | March - April | March - May | May - October |
+| Pointed cabbage | February, July - August | March | March - April, September - October | November - March, May - June |
 | Pot marigold |  | February - May |  | May - November |
 | Potato |  |  | February - April | June - August |
 | Pumpkin | March - May | April - June | April - June | September - October |
-| Radicchio |  | July - September |  | September - January |
+| Radicchio |  | September |  | November - January |
 | Radish |  | February - May, September - November |  | March - June, October - December |
-| Red cabbage | February - April, June - July | March - May, July | April - June, August - September | August - December |
+| Red cabbage | February, July - August | March | March - April, September - October | November - March, May - June |
 | Red onion |  |  | February - April | June - August |
 | Rhubarb |  |  | February - April, October - November | April - June |
 | Rocket |  | February - April, September - November |  | March - June, October - December |
-| Romanesco | March - July |  | April - June, August - September | August - December |
+| Romanesco | February, July - August |  | March - April, September - October | November - March, May - June |
 | Rosemary |  |  | March - June | January - December |
 | Runner bean | March - April | April - June | April - June | June - October |
 | Sage | February - April |  | April - June | April - November |
-| Salad burnet |  | February - May, August - September |  | April - November |
-| Savoy cabbage | February - July |  | April - September | September - February |
+| Salad burnet |  | February - May, September |  | April - November |
+| Savoy cabbage | February, July - August |  | March - April, September - October | November - March, May - June |
 | Shallot |  |  | February - April | June - August |
 | Shiso | February - April |  | April - June | May - October |
-| Sorrel |  | February - May, August - September |  | April - November |
+| Sorrel |  | February - May, September |  | April - November |
 | Spinach |  | February - March, September - November |  | October - February, April - May |
-| Spring onion |  | February - September |  | April - November |
+| Spring onion |  | February - May, September |  | April - November |
 | Stevia |  |  | April - June | June - October |
 | Strawberry |  |  | March, September - October | April - June |
 | Summer purslane |  | April - July |  | May - October |
@@ -954,7 +954,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | March - May |  | May - June | July - October |
 | White mustard (green manure) |  | February - October |  | April - November |
 | Wild garlic |  |  | September - October | March - May |
-| Winter cauliflower | June - July | June - July | July - August | March - May |
+| Winter cauliflower | July - August | September | September - October | March - May |
 | Winter purslane |  | February - March, September - November |  | October - February, April - May |
 
 ## Almost no frost
@@ -996,7 +996,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Daikon radish |  | September - February |  | November - April |
 | Dill |  | September - March |  | October - May |
 | Endive | August - September | September - October | October - November | November - March |
-| Florence fennel | July - September | August - September | October - November | January - May |
+| Florence fennel | July - September | September | October - November | January - May |
 | French bean | March | March - May, August | April - May | May - July, October - November |
 | Frisée | August - September | September - October | October - November | November - March |
 | Garden cress |  | September - March |  | October - May |
@@ -1013,7 +1013,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Kohlrabi | August - October | September - January | October - February | November - May |
 | Lamb's lettuce |  | October - February |  | November - April |
 | Lavender | February - March |  | March - May | May - August |
-| Leaf celery | July - September | August - September | October - November | January - May |
+| Leaf celery | July - September | September | October - November | January - May |
 | Leek | August - September | September - October | October - November | February - May |
 | Lemon balm | February - April | May | April - May | April - October |
 | Lemon verbena |  |  | April - May | May - October |
@@ -1051,11 +1051,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Rosemary |  |  | March - June | January - December |
 | Runner bean | March | March - May, August | April - May | May - July, October - November |
 | Sage | February - April |  | April - June | April - November |
-| Salad burnet |  | February - May, August - September |  | April - November |
+| Salad burnet |  | February - May, September |  | April - November |
 | Savoy cabbage | August - October |  | October - January | December - May |
 | Shallot |  |  | October - January | April - June |
 | Shiso | February - March |  | April - May | May - October |
-| Sorrel |  | February - May, August - September |  | April - November |
+| Sorrel |  | February - May, September |  | April - November |
 | Spinach |  | October - February |  | November - April |
 | Spring onion |  | September - March |  | November - June |
 | Stevia |  |  | March - April | June - October |
@@ -1170,11 +1170,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Rosemary |  |  | March - June | January - December |
 | Runner bean | September - October | September - March | September - November | November - May |
 | Sage | February - April |  | April - June | April - November |
-| Salad burnet |  | February - May, August - September |  | April - November |
+| Salad burnet |  | February - May, September |  | April - November |
 | Savoy cabbage | August - October |  | October - January | December - April |
 | Shallot |  |  | October - November | February - April |
 | Shiso | January - February, September - November |  | October - April | November - June |
-| Sorrel |  | February - May, August - September |  | April - November |
+| Sorrel |  | February - May, September |  | April - November |
 | Spinach |  | October - February |  | November - March |
 | Spring onion |  | September - March |  | November - May |
 | Stevia |  |  | March - April | June - October |
@@ -1223,7 +1223,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | March, October - November |  | January - February |
 | Chervil |  | October - February |  | November - May |
 | Chicory |  | November - December |  | May - September |
-| Chili pepper | August - September |  | December | March - April |
+| Chili pepper | July - September |  | December | March - April |
 | Chinese cabbage | December - January | January | January - February | March - May |
 | Chives | August - September | October - November | October - November | November - April |
 | Coriander |  | October - February |  | December - April |
@@ -1342,7 +1342,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Chamomile |  | March, September - November |  | December - February |
 | Chervil |  | September - March |  | October - May |
 | Chicory |  | November - December |  | May - September |
-| Chili pepper | August - September |  | November - December | February - April |
+| Chili pepper | July - September |  | November - December | February - April |
 | Chinese cabbage | December - January | January | January - February | March - May |
 | Chives | August - September | September - November | October - November | October - April |
 | Coriander |  | October - February |  | November - April |
@@ -1459,23 +1459,23 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Celeriac | August - September |  | October - December | March - May |
 | Celery | August - October |  | October - December | February - May |
 | Chamomile |  | March - April, August - November |  | November - February |
-| Chervil |  | August - April |  | October - May |
+| Chervil |  | March - April, August - November |  | October - January, April - May |
 | Chicory |  | November - December |  | May - September |
-| Chili pepper | August - September |  | October - December | January - April |
-| Chinese cabbage | December - January | January | January - February | March - May |
+| Chili pepper | July - September |  | October - December | January - April |
+| Chinese cabbage | December - January | February | February | March - May |
 | Chives | August - September | August - November | September - November | October - May |
-| Coriander |  | September - March |  | October - May |
-| Cos lettuce | August - September | September - January | September - November | November - April |
+| Coriander |  | March, September - November |  | October - January, April - May |
+| Cos lettuce | August - September | September - November | September - November | November - January, April |
 | Courgette | September - November | October - December | October - December | December - April |
 | Cucumber | September - November |  | October - December | December - April |
 | Curry plant |  |  | September - November | October - April |
-| Daikon radish |  | January - March, August - October |  | March - May, October - December |
-| Dill |  | September - January |  | November - April |
+| Daikon radish |  | February - March, August - October |  | March - May, October - December |
+| Dill |  | March, September - November |  | November - January, April |
 | Endive | November - December | December - January | January - February | February - May |
 | Florence fennel | September - October | December - January | October - January | February - May |
 | French bean | September - October | October - January | October - December | December - April |
 | Frisée | November - December | December - March | December - February | February - May |
-| Garden cress |  | August - April |  | October - May |
+| Garden cress |  | March - April, August - November |  | October - January, April - May |
 | Garlic |  |  | April - May, August - September | November - January |
 | Garlic chives | August - September | September - November | October - November | October - May |
 | Gherkin | September - November | October - December | October - December | December - April |
@@ -1483,46 +1483,46 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Hamburg parsley |  | August - November |  | March - June |
 | Horseradish |  |  | August - October | April - June |
 | Hyssop | August - October |  | October - November | November - April |
-| Iceberg lettuce | August - October | September - December | September - December | November - April |
+| Iceberg lettuce | August - October | September - November | September - November | November - January, April |
 | Jerusalem artichoke |  |  | August - October | April - September |
 | Kale |  | September - December | December - January | April - August |
 | Kohlrabi | August - September | September - January | September - January | November - May |
-| Lamb's lettuce |  | February - April |  | April - September |
+| Lamb's lettuce |  | March - April |  | April - September |
 | Lavender | August - September |  | September - November | November - February |
 | Leaf celery | August - October | September - January | October - December | November - May |
 | Leek | August - October | September - October | December - January | March - September |
 | Lemon balm | August - October | November | October - November | October - April |
 | Lemon verbena |  |  | October - November | November - April |
 | Lemongrass | August - September |  | November - December | January - April |
-| Lettuce | August - September | August - March | September - February | October - May |
+| Lettuce | August - September | March, August - November | September - November | October - January, April - May |
 | Lovage | August - October |  | September - November | October - May |
-| Mangetout |  | August - December |  | November - February |
+| Mangetout |  | August - November |  | November - January |
 | Marjoram | August - October |  | October - December | November - April |
-| Marrowfat pea |  | August - November |  | November - February |
+| Marrowfat pea |  | August - November |  | November - January |
 | Melon | September - October |  | October - December | January - April |
 | Mint |  |  | September - December | October - May |
-| Mizuna |  | February - April, August - November |  | March - May, October - December |
+| Mizuna |  | March - April, August - November |  | April - May, October - December |
 | Nasturtium | September - October | October - December | October - November | November - April |
 | New Zealand spinach | September - October | October - November | October - December | December - April |
 | Oca | August - October |  | October - November | May - June |
 | Onion (from seed) | August - September | April - May, August - October | September - October | February - April, November - December |
 | Onion (sets) |  |  | August - October | December - February |
 | Oregano | August - October |  | October - November | November - May |
-| Pak choi |  | January - March, September - November |  | February - May, October - December |
+| Pak choi |  | February - March, September - November |  | March - May, October - December |
 | Parsley | August - September | August - January | September - November | October - May |
 | Parsnip |  | August - November |  | April - August |
-| Pea |  | August - December |  | November - February |
+| Pea |  | August - November |  | November - January |
 | Phacelia (green manure) |  | August - April |  | October - May |
 | Pointed cabbage | August - September | September - October | September - November | November - April |
 | Pot marigold |  | August - November |  | November - May |
 | Potato |  |  | September - November | November - April |
 | Pumpkin | September - November | October - December | October - December | March - April |
 | Radicchio |  | December - January |  | March - June |
-| Radish |  | August - April |  | October - May |
+| Radish |  | March - April, August - November |  | October - January, April - May |
 | Red cabbage | December - January, August - October | January, September - November | February - March, October - December | February - June |
 | Red onion |  |  | August - October | December - February |
 | Rhubarb |  |  | April - May, August - October | October - December |
-| Rocket |  | August - April |  | October - May |
+| Rocket |  | March - April, August - November |  | October - January, April - May |
 | Romanesco | September - January |  | February - March, October - December | February - June |
 | Rosemary |  |  | September - December | January - December |
 | Runner bean | September - October | October - December | October - December | December - April |
@@ -1532,7 +1532,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Shallot |  |  | August - October | December - February |
 | Shiso | August - October |  | October - December | November - April |
 | Sorrel |  | February - March, August - November |  | October - May |
-| Spinach |  | February - April, August - October |  | March - May, October - December |
+| Spinach |  | March - April, August - October |  | April - May, October - December |
 | Spring onion |  | August - March |  | October - May |
 | Stevia |  |  | October - December | December - April |
 | Strawberry |  |  | February - March, August - October | November - January |
@@ -1544,14 +1544,14 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Tarragon |  |  | September - November | November - April |
 | Thyme | August - October |  | September - December | October - May |
 | Tomato | August - October |  | October - December | December - April |
-| Turnip |  | January - March, August - October |  | March - May, October - December |
-| Turnip greens |  | February - April, August - November |  | March - May, October - December |
-| Watercress |  | September - March |  | October - May |
+| Turnip |  | February - March, August - October |  | March - May, October - December |
+| Turnip greens |  | March - April, August - November |  | April - May, October - December |
+| Watercress |  | March, September - November |  | October - January, April - May |
 | Watermelon | September - November |  | November - December | January - April |
 | White mustard (green manure) |  | August - April |  | October - May |
 | Wild garlic |  |  | March - April | September - November |
 | Winter cauliflower | December - January | December - January | January - February | September - November |
-| Winter purslane |  | February - April |  | April - September |
+| Winter purslane |  | March - April |  | April - September |
 
 ## Southern hemisphere, dry inland
 
@@ -1566,49 +1566,49 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Bay laurel |  |  | October - November | January - December |
 | Beetroot |  | February - March, August - November |  | November - February, April - June |
 | Black salsify |  | August - November |  | April - September |
-| Borage |  | September - December |  | November - April |
+| Borage |  | September - November |  | November - April |
 | Broad bean |  | April - September |  | October - December |
-| Broccoli | August - January |  | October - March | December - June |
-| Brussels sprouts | August - October | September - October | October - December | April - August |
-| Cabbage | December - January, August - October |  | February - March, October - December | February - June |
+| Broccoli | January - February, August |  | March - April, September - October | May - September, November - December |
+| Brussels sprouts | December - January | November | March | July - September |
+| Cabbage | January - February, August |  | March - April, September - October | May - September, November - December |
 | Cape gooseberry | August - October |  | October - December | January - April |
 | Carrot |  | February - March, August - November |  | November - February, April - June |
-| Cauliflower | December - January, August - October |  | February - March, October - December | December - June |
-| Cavolo nero | December - February, August | January - February, September | February - March, September | April - August, November - December |
-| Celeriac | August - September |  | October - December | March - May |
-| Celery | August - October |  | October - December | February - May |
+| Cauliflower | January - February, August |  | March - April, September - October | May - September, November - December |
+| Cavolo nero | January - February, August | March, September | March - April, September - October | May - August, November - December |
+| Celeriac | August - September |  | October - November | March - May |
+| Celery | August - October |  | October - November | February - May |
 | Chamomile |  | March - April, August - November |  | November - February |
 | Chervil |  | March - May, August - October |  | April - June, September - December |
 | Chicory |  | November - December |  | May - September |
-| Chili pepper | August - September |  | October - December | January - April |
-| Chinese cabbage | December - January | January | January - February | March - May |
+| Chili pepper | July - September |  | October - December | January - April |
+| Chinese cabbage | February | March | March - April | May - June |
 | Chives | August - September | August - November | September - November | October - May |
 | Coriander |  | March - May, August - October |  | April - June, September - December |
 | Cos lettuce | February - March, July - August | March - April, August - October | March - May, September - November | April - June, October - December |
 | Courgette | September - November | October - December | October - December | December - April |
-| Cucumber | September - November |  | October - December | December - April |
+| Cucumber | September - October |  | October - November | December - March |
 | Curry plant |  |  | September - November | October - April |
 | Daikon radish |  | February - April, August - September |  | April - August, October - November |
 | Dill |  | March - May, August - October |  | April - June, September - December |
-| Endive | January - February | January - March | February - April | March - July |
-| Florence fennel | September - October | December - January | October - January | February - May |
+| Endive | January - February | March | March - April | May - July |
+| Florence fennel | February | March | March - April | May - August |
 | French bean | September - October | October - January | October - December | December - April |
-| Frisée | January - February | January - March | February - April | March - July |
+| Frisée | January - February | March | March - April | May - July |
 | Garden cress |  | March - May, August - October |  | April - June, September - December |
 | Garlic |  |  | April - May, August - September | November - January |
 | Garlic chives | August - September | September - November | October - November | October - May |
-| Gherkin | September - November | October - December | October - December | December - April |
+| Gherkin | September - October | November - December | October - November | December - March |
 | Globe artichoke | August - September |  | October - November | December - April |
 | Hamburg parsley |  | August - November |  | March - June |
 | Horseradish |  |  | August - October | April - June |
 | Hyssop | August - October |  | October - November | November - April |
 | Iceberg lettuce | February - March, July - August | March - April, August - October | March - May, September - November | April - June, October - December |
 | Jerusalem artichoke |  |  | August - October | April - September |
-| Kale |  | January - February, September | February - March, September | April - August, November - December |
-| Kohlrabi | December - February, August | January - February, September | February - March, September | April - August, November - December |
+| Kale |  | March, September | March - April, September - October | May - August, November - December |
+| Kohlrabi | January - February, August | March, September | March - April, September - October | May - August, November - December |
 | Lamb's lettuce |  | March - May, August - September |  | April - August, October - November |
 | Lavender | August - September |  | September - November | November - February |
-| Leaf celery | August - October | September - January | October - December | November - May |
+| Leaf celery | August - October | September - November | October - November | November - May |
 | Leek | August - September | September - October | November - December | March - September |
 | Lemon balm | August - October | November | October - November | October - April |
 | Lemon verbena |  |  | October - November | November - April |
@@ -1627,32 +1627,32 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Onion (from seed) | March, July - August | February - March, August - September | April - May, September | November - February |
 | Onion (sets) |  |  | August - October | December - February |
 | Oregano | August - October |  | October - November | November - May |
-| Pak choi |  | January - March, September - November |  | February - May, October - December |
-| Parsley | August - September | August - January | September - November | October - May |
+| Pak choi |  | March - April |  | April - June |
+| Parsley | August - September | August - November | September - November | October - May |
 | Parsnip |  | August - November |  | April - August |
 | Pea |  | April - May, July - September |  | October - December |
 | Phacelia (green manure) |  | August - April |  | October - May |
-| Pointed cabbage | August - September | September - October | September - November | November - April |
+| Pointed cabbage | January - February, August | September | March - April, September - October | May - September, November - December |
 | Pot marigold |  | August - November |  | November - May |
 | Potato |  |  | August - October | December - February |
 | Pumpkin | September - November | October - December | October - December | March - April |
-| Radicchio |  | January - March |  | March - July |
+| Radicchio |  | March |  | May - July |
 | Radish |  | March - May, August - November |  | April - June, September - December |
-| Red cabbage | December - January, August - October | January, September - November | February - March, October - December | February - June |
+| Red cabbage | January - February, August | September | March - April, September - October | May - September, November - December |
 | Red onion |  |  | August - October | December - February |
 | Rhubarb |  |  | April - May, August - October | October - December |
 | Rocket |  | March - May, August - October |  | April - June, September - December |
-| Romanesco | September - January |  | February - March, October - December | February - June |
+| Romanesco | January - February, August |  | March - April, September - October | May - September, November - December |
 | Rosemary |  |  | September - December | January - December |
 | Runner bean | September - October | October - December | October - December | December - April |
 | Sage | August - October |  | October - December | October - May |
-| Salad burnet |  | February - March, August - November |  | October - May |
-| Savoy cabbage | August - January |  | October - March | March - August |
+| Salad burnet |  | March, August - November |  | October - May |
+| Savoy cabbage | January - February, August |  | March - April, September - October | May - September, November - December |
 | Shallot |  |  | August - October | December - February |
 | Shiso | August - October |  | October - December | November - April |
-| Sorrel |  | February - March, August - November |  | October - May |
+| Sorrel |  | March, August - November |  | October - May |
 | Spinach |  | March - May, August - September |  | April - August, October - November |
-| Spring onion |  | August - March |  | October - May |
+| Spring onion |  | March, August - November |  | October - May |
 | Stevia |  |  | October - December | December - April |
 | Strawberry |  |  | March - April, September | October - December |
 | Summer purslane |  | October - January |  | November - April |
@@ -1669,7 +1669,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Watermelon | September - November |  | November - December | January - April |
 | White mustard (green manure) |  | August - April |  | October - May |
 | Wild garlic |  |  | March - April | September - November |
-| Winter cauliflower | December - January | December - January | January - February | September - November |
+| Winter cauliflower | January - February | March | March - April | September - November |
 | Winter purslane |  | March - May, August - September |  | April - August, October - November |
 
 ## Southern hemisphere, almost no frost
@@ -1710,7 +1710,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Daikon radish |  | March - August |  | May - October |
 | Dill |  | March - September |  | April - November |
 | Endive | February - March | March - April | April - May | May - September |
-| Florence fennel | January - March | February - March | April - May | July - November |
+| Florence fennel | January - March | March | April - May | July - November |
 | French bean | September | February, September - November | October - November | November - January, April - May |
 | Frisée | February - March | March - April | April - May | May - September |
 | Garden cress |  | March - September |  | April - November |
@@ -1727,7 +1727,7 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Kohlrabi | February - April | March - July | April - August | May - November |
 | Lamb's lettuce |  | April - August |  | May - October |
 | Lavender | August - September |  | September - November | November - February |
-| Leaf celery | January - March | February - March | April - May | July - November |
+| Leaf celery | January - March | March | April - May | July - November |
 | Leek | February - March | March - April | April - May | August - November |
 | Lemon balm | August - October | November | October - November | October - April |
 | Lemon verbena |  |  | October - November | November - April |
@@ -1765,11 +1765,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Rosemary |  |  | September - December | January - December |
 | Runner bean | September | February, September - November | October - November | November - January, April - May |
 | Sage | August - October |  | October - December | October - May |
-| Salad burnet |  | February - March, August - November |  | October - May |
+| Salad burnet |  | March, August - November |  | October - May |
 | Savoy cabbage | February - April |  | April - July | June - November |
 | Shallot |  |  | April - July | October - December |
 | Shiso | August - September |  | October - November | November - April |
-| Sorrel |  | February - March, August - November |  | October - May |
+| Sorrel |  | March, August - November |  | October - May |
 | Spinach |  | April - August |  | May - October |
 | Spring onion |  | March - September |  | May - December |
 | Stevia |  |  | September - October | December - April |
@@ -1884,11 +1884,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Rosemary |  |  | September - December | January - December |
 | Runner bean | August | February - March, August - September | April, September | April - July, October - December |
 | Sage | August - October |  | October - December | October - May |
-| Salad burnet |  | February - March, August - November |  | October - May |
+| Salad burnet |  | March, August - November |  | October - May |
 | Savoy cabbage | February - May |  | March - July | May - October |
 | Shallot |  |  | April - May | August - November |
 | Shiso | July - August |  | January - February, September - November | October - June |
-| Sorrel |  | February - March, August - November |  | October - May |
+| Sorrel |  | March, August - November |  | October - May |
 | Spinach |  | March - July |  | May - September |
 | Spring onion |  | February - September |  | April - December |
 | Stevia |  |  | September - October | December - April |
@@ -2002,11 +2002,11 @@ A guide in whole months. Always check the weather and the last frost in your own
 | Rosemary |  |  | September - December | January - December |
 | Runner bean | March - April | March - September | March - May | May - November |
 | Sage | August - October |  | October - December | October - May |
-| Salad burnet |  | February - March, August - November |  | October - May |
+| Salad burnet |  | March, August - November |  | October - May |
 | Savoy cabbage | February - April |  | April - July | June - October |
 | Shallot |  |  | April - May | August - October |
 | Shiso | March - May, July - August |  | April - October | May - December |
-| Sorrel |  | February - March, August - November |  | October - May |
+| Sorrel |  | March, August - November |  | October - May |
 | Spinach |  | April - August |  | May - September |
 | Spring onion |  | March - September |  | May - November |
 | Stevia |  |  | September - October | December - April |

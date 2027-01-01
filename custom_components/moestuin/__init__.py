@@ -99,6 +99,7 @@ from .planting import ATTR_SUN, SUN, async_register_planting
 from .plans import REFRESH_INTERVAL, Account, async_register_plans
 from .preferences import async_register_preferences
 from .pruning import async_register_pruning
+from .raising import async_register_raising
 from .units import garden_units
 from .seeds import Seed
 from .setup_wizard import async_register_setup_garden
@@ -504,6 +505,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_microgreens(hass, loaded)
     async_register_checkups(hass, loaded)
     async_register_planting(hass, loaded)
+    async_register_raising(hass, loaded)
     async_register_notebook(hass, loaded)
     async_register_tasks(hass, loaded)
     async_register_harvests(hass, loaded)

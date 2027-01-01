@@ -60,6 +60,16 @@ class SoilFit:
     help: dict[str, str] | None = None  # by language
 
 
+@dataclass(frozen=True, slots=True)
+class Acidity:
+    """How acidic the soil may be for a plant, as pH, and what to do about it."""
+
+    low: float
+    high: float
+    level: dict[str, str]  # in words, by language
+    note: dict[str, str]
+
+
 def _turns(days: int, percent: int) -> int:
     return max(1, (days * percent + 50) // 100)
 
@@ -100,6 +110,28 @@ def soil_fits(raw: dict[str, Any]) -> dict[str, dict[str, SoilFit]]:
     return {crop_id: profiles[name] for crop_id, name in raw["crops"].items()}
 
 
+def acidities(raw: dict[str, Any]) -> dict[str, Acidity]:
+    """Return, per crop, how acidic its soil may be."""
+    acidity = raw["acidity"]
+    kinds = {
+        name: Acidity(kind["low"], kind["high"], acidity["levels"][kind["level"]], acidity["notes"][kind["note"]])
+        for name, kind in acidity["kinds"].items()
+    }
+    return {crop_id: kinds[name] for crop_id, name in acidity["crops"].items()}
+
+
+def crop_acidity(crop: Crop | None, language: str) -> dict[str, Any] | None:
+    """Return how acidic the soil may be for a crop, for the dashboard. None when that is not known."""
+    if crop is None or (acidity := crop.acidity) is None:
+        return None
+    return {
+        "low": acidity.low,
+        "high": acidity.high,
+        "level": pick(acidity.level, language),
+        "note": pick(acidity.note, language),
+    }
+
+
 def fits_poorly(crop: Crop, soil: str | None) -> bool:
     """Return whether a crop is a bad choice for this soil."""
     return bool(soil and soil in crop.soils and crop.soils[soil].fit == POOR)
@@ -111,6 +143,7 @@ def ground_facts(crop: Crop | None, soil: str | None, language: str) -> dict[str
     return {
         "soils": {key: item["fit"] for key, item in soils.items()},
         "ground_help": soils[soil]["help"] if soil in soils else None,
+        "acidity": crop_acidity(crop, language),
     }
 
 
@@ -129,9 +162,10 @@ def describe_soils(raw: dict[str, Any], garden: Garden, language: str) -> dict[s
     return {
         "soil": garden.soil,
         "soils": [
-            {"id": soil, **{key: pick(raw["soils"][soil][key], language) for key in ("name", "look", "water", "feeding", "improve")}}
+            {"id": soil, **{key: pick(raw["soils"][soil][key], language) for key in ("name", "look", "water", "feeding", "improve", "acidity")}}
             for soil in GARDEN_SOILS
         ],
+        "measure": pick(raw["acidity"]["measure"], language),
     }
 
 

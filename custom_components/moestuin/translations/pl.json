@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Podaj nazwę rośliny."
+    },
+    "sow_tray_not_found": {
+      "message": "Tej wielodoniczki już nie ma."
+    },
+    "too_many_trays": {
+      "message": "Masz już 50 wielodoniczek. Najpierw usuń jedną."
+    },
+    "tray_in_use": {
+      "message": "Nie można zmienić rozmiaru, dopóki coś rośnie w wielodoniczce."
+    },
+    "cells_taken": {
+      "message": "Jedna z tych komórek jest zajęta lub nie istnieje."
+    },
+    "nothing_to_move": {
+      "message": "Nie ma siewki do przeniesienia."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Data",
           "description": "Nowy dzień. Pozostaw puste, aby praca wróciła na swój termin."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Zapisz wielodoniczkę",
+      "description": "Tworzy lub zmienia wielodoniczkę.",
+      "fields": {
+        "tray": {
+          "name": "ID wielodoniczki",
+          "description": "Puste pole tworzy nową."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Jak nazywa się wielodoniczka."
+        },
+        "columns": {
+          "name": "Komórki w poziomie",
+          "description": "Od 1 do 20."
+        },
+        "rows": {
+          "name": "Rzędy",
+          "description": "Od 1 do 20."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "Temperatura przy wielodoniczce, w °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Usuń wielodoniczkę",
+      "description": "Usuwa wielodoniczkę. Rośliny pozostają na liście.",
+      "fields": {
+        "tray": {
+          "name": "ID wielodoniczki",
+          "description": "Identyfikator wielodoniczki."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Siew do wielodoniczki",
+      "description": "Wysiewa roślinę, nową lub już dodaną, do komórek.",
+      "fields": {
+        "tray": {
+          "name": "ID wielodoniczki",
+          "description": "Identyfikator wielodoniczki."
+        },
+        "crop": {
+          "name": "Roślina",
+          "description": "Nazwa rośliny lub odmiany."
+        },
+        "plant": {
+          "name": "Roślina z listy",
+          "description": "Roślina, która jest już na liście, zamiast nowej."
+        },
+        "cells": {
+          "name": "Komórki",
+          "description": "Numery od lewego górnego rogu, rzędami. Pierwsza to 0."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Puste pole oznacza dzisiaj."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Zapisz wschody",
+      "description": "Zapisuje, w których komórkach nic nie wzeszło.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Roślina w wielodoniczce."
+        },
+        "empty": {
+          "name": "Puste komórki",
+          "description": "Komórki, w których nic nie wzeszło."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Z wielodoniczki do ogrodu",
+      "description": "Przenosi rośliny z wielodoniczki na grządkę.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Roślina w wielodoniczce."
+        },
+        "bed": {
+          "name": "Grządka",
+          "description": "Nazwa lub ID grządki."
+        },
+        "cells": {
+          "name": "Komórki",
+          "description": "Które komórki przenieść. Puste pole oznacza wszystkie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dzień sadzenia. Puste pole oznacza dzisiaj."
         }
       }
     }

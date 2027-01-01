@@ -133,6 +133,7 @@ def _counts(parts: dict[str, Any]) -> dict[str, int]:
         "notes": len(garden.get("notes", [])),
         "tasks": sum(not task.get("done_on") for task in garden.get("tasks") or []),
         "diary": sum(len(plant.get("log") or []) for plant in garden.get("plants", [])),
+        "sow_trays": len(garden.get("sow_trays", [])),
         "trays": len(parts["microgreens"].get("trays", [])),
         "plans": len(parts["year_plan"].get("plans", [])),
     }

@@ -662,6 +662,21 @@
     },
     "plant_needs_name": {
       "message": "Inserisci il nome della pianta."
+    },
+    "sow_tray_not_found": {
+      "message": "Questo semenzaio non c'è più."
+    },
+    "too_many_trays": {
+      "message": "Hai già 50 semenzai. Togline prima uno."
+    },
+    "tray_in_use": {
+      "message": "La misura non può cambiare finché c'è qualcosa nel semenzaio."
+    },
+    "cells_taken": {
+      "message": "Uno di questi alveoli è occupato o non esiste."
+    },
+    "nothing_to_move": {
+      "message": "Non c'è nessuna piantina da spostare."
     }
   },
   "services": {
@@ -1378,6 +1393,104 @@
         "date": {
           "name": "Data",
           "description": "Il nuovo giorno. Lascia vuoto per rimettere il lavoro al suo momento."
+        }
+      }
+    },
+    "save_sow_tray": {
+      "name": "Salva semenzaio",
+      "description": "Crea o modifica un semenzaio.",
+      "fields": {
+        "tray": {
+          "name": "ID del semenzaio",
+          "description": "Lascia vuoto per crearne uno nuovo."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Come si chiama il semenzaio."
+        },
+        "columns": {
+          "name": "Alveoli in larghezza",
+          "description": "Da 1 a 20."
+        },
+        "rows": {
+          "name": "File",
+          "description": "Da 1 a 20."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "La temperatura vicino al semenzaio, in °C."
+        }
+      }
+    },
+    "delete_sow_tray": {
+      "name": "Elimina semenzaio",
+      "description": "Toglie il semenzaio. Le piante restano nell'elenco.",
+      "fields": {
+        "tray": {
+          "name": "ID del semenzaio",
+          "description": "L'ID del semenzaio."
+        }
+      }
+    },
+    "sow_in_tray": {
+      "name": "Semina in un semenzaio",
+      "description": "Semina una coltura, o una pianta che hai già, negli alveoli.",
+      "fields": {
+        "tray": {
+          "name": "ID del semenzaio",
+          "description": "L'ID del semenzaio."
+        },
+        "crop": {
+          "name": "Coltura",
+          "description": "Nome della coltura o della varietà."
+        },
+        "plant": {
+          "name": "Pianta",
+          "description": "Una pianta già nell'elenco, invece di una nuova coltura."
+        },
+        "cells": {
+          "name": "Alveoli",
+          "description": "Numeri da in alto a sinistra, fila per fila. Il primo è 0."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Vuoto: oggi."
+        }
+      }
+    },
+    "check_seedlings": {
+      "name": "Registra la germinazione",
+      "description": "Segna gli alveoli in cui non è spuntato niente.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Una pianta in un semenzaio."
+        },
+        "empty": {
+          "name": "Alveoli vuoti",
+          "description": "Gli alveoli in cui non è spuntato niente."
+        }
+      }
+    },
+    "plant_from_tray": {
+      "name": "Dal semenzaio all'orto",
+      "description": "Sposta le piante da un semenzaio a un'aiuola.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Una pianta in un semenzaio."
+        },
+        "bed": {
+          "name": "Aiuola",
+          "description": "Nome o ID dell'aiuola."
+        },
+        "cells": {
+          "name": "Alveoli",
+          "description": "Quali alveoli spostare. Vuoto: tutti."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Il giorno del trapianto. Vuoto: oggi."
         }
       }
     }

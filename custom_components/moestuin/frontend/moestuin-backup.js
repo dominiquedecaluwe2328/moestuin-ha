@@ -18,7 +18,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "Eén foto ontbreekt in dit bestand." : `${n} foto's ontbreken in dit bestand.`),
     yes: "Ja, zet deze moestuin terug", no: "Toch niet", busy: "Terugzetten…", done: "Je moestuin is teruggezet.",
     previous: (d, what) => `Je moestuin van vóór ${d} is bewaard: ${what}.`, back: "Terug naar die moestuin", sure: "Zeker weten? Je moestuin van nu wordt dan bewaard.", back_yes: "Ja, wissel om",
-    counts: { plants: ["plant", "planten"], beds: ["bed", "bedden"], diary: ["regel in de plantagenda", "regels in de plantagenda"], tasks: ["eigen taak", "eigen taken"], notes: ["notitie", "notities"], seeds: ["zakje zaad", "zakjes zaad"], trays: ["kweekschaal", "kweekschalen"], plans: ["jaarplan", "jaarplannen"], photos: ["foto", "foto's"] },
+    counts: { plants: ["plant", "planten"], beds: ["bed", "bedden"], diary: ["regel in de plantagenda", "regels in de plantagenda"], tasks: ["eigen taak", "eigen taken"], notes: ["notitie", "notities"], seeds: ["zakje zaad", "zakjes zaad"], sow_trays: ["voorzaaibak", "voorzaaibakken"], trays: ["kweekschaal", "kweekschalen"], plans: ["jaarplan", "jaarplannen"], photos: ["foto", "foto's"] },
     empty: "een lege moestuin",
     errors: {
       not_a_backup: "Dit is geen reservekopie van Harvestino. Kies het zipbestand dat je hier hebt gedownload.", other_app: "Deze reservekopie komt van de website van Harvestino. Die kun je alleen daar inlezen.",
@@ -35,7 +35,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "One photo is missing from this file." : `${n} photos are missing from this file.`),
     yes: "Yes, put this garden back", no: "Never mind", busy: "Putting it back…", done: "Your garden is back.",
     previous: (d, what) => `Your garden from before ${d} was kept: ${what}.`, back: "Go back to that garden", sure: "Are you sure? Your garden as it is now is kept instead.", back_yes: "Yes, swap them",
-    counts: { plants: ["plant", "plants"], beds: ["bed", "beds"], diary: ["diary entry", "diary entries"], tasks: ["own task", "own tasks"], notes: ["note", "notes"], seeds: ["seed packet", "seed packets"], trays: ["tray", "trays"], plans: ["year plan", "year plans"], photos: ["photo", "photos"] },
+    counts: { plants: ["plant", "plants"], beds: ["bed", "beds"], diary: ["diary entry", "diary entries"], tasks: ["own task", "own tasks"], notes: ["note", "notes"], seeds: ["seed packet", "seed packets"], sow_trays: ["sowing tray", "sowing trays"], trays: ["tray", "trays"], plans: ["year plan", "year plans"], photos: ["photo", "photos"] },
     empty: "an empty garden",
     errors: {
       not_a_backup: "This is not a Harvestino backup. Choose the zip file you downloaded here.", other_app: "This backup comes from the Harvestino website. You can only read it there.",
@@ -52,7 +52,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "Une photo manque dans ce fichier." : `${n} photos manquent dans ce fichier.`),
     yes: "Oui, rétablir ce potager", no: "Finalement non", busy: "Rétablissement…", done: "Votre potager est rétabli.",
     previous: (d, what) => `Votre potager d'avant le ${d} a été conservé : ${what}.`, back: "Revenir à ce potager", sure: "Êtes-vous sûr ? Votre potager actuel sera alors conservé à sa place.", back_yes: "Oui, échanger",
-    counts: { plants: ["plante", "plantes"], beds: ["parcelle", "parcelles"], diary: ["ligne du journal", "lignes du journal"], tasks: ["tâche", "tâches"], notes: ["note", "notes"], seeds: ["sachet de graines", "sachets de graines"], trays: ["barquette", "barquettes"], plans: ["plan annuel", "plans annuels"], photos: ["photo", "photos"] },
+    counts: { plants: ["plante", "plantes"], beds: ["parcelle", "parcelles"], diary: ["ligne du journal", "lignes du journal"], tasks: ["tâche", "tâches"], notes: ["note", "notes"], seeds: ["sachet de graines", "sachets de graines"], sow_trays: ["plaque de semis", "plaques de semis"], trays: ["barquette", "barquettes"], plans: ["plan annuel", "plans annuels"], photos: ["photo", "photos"] },
     empty: "un potager vide",
     errors: {
       not_a_backup: "Ce n'est pas une sauvegarde de Harvestino. Choisissez le fichier zip téléchargé ici.", other_app: "Cette sauvegarde vient du site de Harvestino. Elle ne peut être lue que là-bas.",
@@ -69,7 +69,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "Ein Foto fehlt in dieser Datei." : `${n} Fotos fehlen in dieser Datei.`),
     yes: "Ja, diesen Garten zurückholen", no: "Doch nicht", busy: "Wird zurückgeholt…", done: "Dein Garten ist wieder da.",
     previous: (d, what) => `Dein Garten von vor dem ${d} wurde aufbewahrt: ${what}.`, back: "Zurück zu diesem Garten", sure: "Sicher? Dein jetziger Garten wird dann stattdessen aufbewahrt.", back_yes: "Ja, tauschen",
-    counts: { plants: ["Pflanze", "Pflanzen"], beds: ["Beet", "Beete"], diary: ["Tagebucheintrag", "Tagebucheinträge"], tasks: ["eigene Aufgabe", "eigene Aufgaben"], notes: ["Notiz", "Notizen"], seeds: ["Samentüte", "Samentüten"], trays: ["Anzuchtschale", "Anzuchtschalen"], plans: ["Jahresplan", "Jahrespläne"], photos: ["Foto", "Fotos"] },
+    counts: { plants: ["Pflanze", "Pflanzen"], beds: ["Beet", "Beete"], diary: ["Tagebucheintrag", "Tagebucheinträge"], tasks: ["eigene Aufgabe", "eigene Aufgaben"], notes: ["Notiz", "Notizen"], seeds: ["Samentüte", "Samentüten"], sow_trays: ["Vorzieh-Schale", "Vorzieh-Schalen"], trays: ["Anzuchtschale", "Anzuchtschalen"], plans: ["Jahresplan", "Jahrespläne"], photos: ["Foto", "Fotos"] },
     empty: "ein leerer Garten",
     errors: {
       not_a_backup: "Das ist keine Sicherung von Harvestino. Wähle die Zip-Datei, die du hier heruntergeladen hast.", other_app: "Diese Sicherung kommt von der Harvestino-Website. Du kannst sie nur dort einlesen.",
@@ -84,7 +84,7 @@ const TEXTS = {
     replace: "Prende il posto del tuo orto com'è adesso. Dopo puoi ancora tornare indietro.", missing: (n) => (n === 1 ? "In questo file manca una foto." : `In questo file mancano ${n} foto.`),
     yes: "Sì, ripristina questo orto", no: "Lascia stare", busy: "Ripristino…", done: "Il tuo orto è tornato.", previous: (d, what) => `Il tuo orto di prima del ${d} è stato conservato: ${what}.`,
     back: "Torna a quell'orto", sure: "Vuoi davvero? Al suo posto viene conservato l'orto di adesso.", back_yes: "Sì, scambiali",
-    counts: { plants: ["pianta", "piante"], beds: ["aiuola", "aiuole"], diary: ["voce del diario", "voci del diario"], tasks: ["attività", "attività"], notes: ["nota", "note"], seeds: ["bustina di semi", "bustine di semi"], trays: ["vassoio", "vassoi"], plans: ["piano annuale", "piani annuali"], photos: ["foto", "foto"] },
+    counts: { plants: ["pianta", "piante"], beds: ["aiuola", "aiuole"], diary: ["voce del diario", "voci del diario"], tasks: ["attività", "attività"], notes: ["nota", "note"], seeds: ["bustina di semi", "bustine di semi"], sow_trays: ["semenzaio", "semenzai"], trays: ["vassoio", "vassoi"], plans: ["piano annuale", "piani annuali"], photos: ["foto", "foto"] },
     empty: "un orto vuoto",
     errors: {
       not_a_backup: "Questa non è una copia di Harvestino. Scegli il file zip che hai scaricato qui.", other_app: "Questa copia viene dal sito di Harvestino. Si può aprire solo lì.", newer: "Questa copia viene da una versione più recente. Aggiorna prima Harvestino.",
@@ -98,7 +98,7 @@ const TEXTS = {
     replace: "Zastąpi obecny ogród. Później nadal możesz do niego wrócić.", missing: (n) => (n === 1 ? "W tym pliku brakuje jednego zdjęcia." : `Liczba zdjęć, których brakuje w pliku: ${n}.`),
     yes: "Tak, przywróć ten ogród", no: "Jednak nie", busy: "Przywracam…", done: "Twój ogród wrócił.", previous: (d, what) => `Zachowano ogród sprzed zmiany (${d}): ${what}.`,
     back: "Wróć do tamtego ogrodu", sure: "Na pewno? Zamiast niego zachowamy obecny ogród.", back_yes: "Tak, zamień",
-    counts: { plants: ["roślina", "roślin", "rośliny"], beds: ["grządka", "grządek", "grządki"], diary: ["wpis w dzienniku", "wpisów w dzienniku", "wpisy w dzienniku"], tasks: ["własne zadanie", "własnych zadań", "własne zadania"], notes: ["notatka", "notatek", "notatki"], seeds: ["torebka nasion", "torebek nasion", "torebki nasion"], trays: ["tacka", "tacek", "tacki"], plans: ["plan roczny", "planów rocznych", "plany roczne"], photos: ["zdjęcie", "zdjęć", "zdjęcia"] },
+    counts: { plants: ["roślina", "roślin", "rośliny"], beds: ["grządka", "grządek", "grządki"], diary: ["wpis w dzienniku", "wpisów w dzienniku", "wpisy w dzienniku"], tasks: ["własne zadanie", "własnych zadań", "własne zadania"], notes: ["notatka", "notatek", "notatki"], seeds: ["torebka nasion", "torebek nasion", "torebki nasion"], sow_trays: ["wielodoniczka", "wielodoniczek", "wielodoniczki"], trays: ["tacka", "tacek", "tacki"], plans: ["plan roczny", "planów rocznych", "plany roczne"], photos: ["zdjęcie", "zdjęć", "zdjęcia"] },
     empty: "pusty ogród",
     errors: {
       not_a_backup: "To nie jest kopia Harvestino. Wybierz pobrany tutaj plik zip.", other_app: "Ta kopia pochodzi ze strony Harvestino. Można ją wczytać tylko tam.", newer: "Ta kopia pochodzi z nowszej wersji. Najpierw zaktualizuj Harvestino.",
@@ -112,7 +112,7 @@ const TEXTS = {
     replace: "Toma o lugar da sua horta atual. Depois ainda pode voltar atrás.", missing: (n) => (n === 1 ? "Falta uma foto neste ficheiro." : `Faltam ${n} fotos neste ficheiro.`),
     yes: "Sim, repor esta horta", no: "Deixar estar", busy: "A repor…", done: "A sua horta está de volta.", previous: (d, what) => `A sua horta de antes de ${d} foi guardada: ${what}.`,
     back: "Voltar a essa horta", sure: "Tem a certeza? A horta atual é guardada no lugar dela.", back_yes: "Sim, trocar",
-    counts: { plants: ["planta", "plantas"], beds: ["canteiro", "canteiros"], diary: ["registo no diário", "registos no diário"], tasks: ["tarefa", "tarefas"], notes: ["nota", "notas"], seeds: ["pacote de sementes", "pacotes de sementes"], trays: ["tabuleiro", "tabuleiros"], plans: ["plano anual", "planos anuais"], photos: ["foto", "fotos"] },
+    counts: { plants: ["planta", "plantas"], beds: ["canteiro", "canteiros"], diary: ["registo no diário", "registos no diário"], tasks: ["tarefa", "tarefas"], notes: ["nota", "notas"], seeds: ["pacote de sementes", "pacotes de sementes"], sow_trays: ["tabuleiro de sementeira", "tabuleiros de sementeira"], trays: ["tabuleiro", "tabuleiros"], plans: ["plano anual", "planos anuais"], photos: ["foto", "fotos"] },
     empty: "uma horta vazia",
     errors: {
       not_a_backup: "Isto não é uma cópia do Harvestino. Escolha o ficheiro zip que transferiu aqui.", other_app: "Esta cópia vem do site do Harvestino. Só a pode abrir lá.", newer: "Esta cópia vem de uma versão mais recente. Atualize primeiro o Harvestino.",
@@ -128,7 +128,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "Falta una foto en este archivo." : `Faltan ${n} fotos en este archivo.`),
     yes: "Sí, recuperar este huerto", no: "Déjalo", busy: "Recuperando…", done: "Tu huerto está de vuelta.",
     previous: (d, what) => `Se ha guardado tu huerto anterior al ${d}: ${what}.`, back: "Volver a ese huerto", sure: "¿Seguro? Se guardará en su lugar tu huerto actual.", back_yes: "Sí, intercambiarlos",
-    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancales"], diary: ["anotación del diario", "anotaciones del diario"], tasks: ["tarea propia", "tareas propias"], notes: ["nota", "notas"], seeds: ["sobre de semillas", "sobres de semillas"], trays: ["bandeja", "bandejas"], plans: ["plan anual", "planes anuales"], photos: ["foto", "fotos"] },
+    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancales"], diary: ["anotación del diario", "anotaciones del diario"], tasks: ["tarea propia", "tareas propias"], notes: ["nota", "notas"], seeds: ["sobre de semillas", "sobres de semillas"], sow_trays: ["semillero", "semilleros"], trays: ["bandeja", "bandejas"], plans: ["plan anual", "planes anuales"], photos: ["foto", "fotos"] },
     empty: "un huerto vacío",
     errors: {
       not_a_backup: "Esto no es una copia de Harvestino. Elige el archivo zip que descargaste aquí.", other_app: "Esta copia es de la web de Harvestino. Solo se puede leer allí.",
@@ -145,7 +145,7 @@ const TEXTS = {
     missing: (n) => (n === 1 ? "Falta unha foto neste ficheiro." : `Faltan ${n} fotos neste ficheiro.`),
     yes: "Si, recuperar esta horta", no: "Déixao", busy: "Recuperando…", done: "A túa horta está de volta.",
     previous: (d, what) => `Gardouse a túa horta anterior ao ${d}: ${what}.`, back: "Volver a esa horta", sure: "Seguro? Gardarase no seu lugar a túa horta actual.", back_yes: "Si, intercambialas",
-    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancais"], diary: ["anotación do diario", "anotacións do diario"], tasks: ["tarefa propia", "tarefas propias"], notes: ["nota", "notas"], seeds: ["sobre de sementes", "sobres de sementes"], trays: ["bandexa", "bandexas"], plans: ["plan anual", "plans anuais"], photos: ["foto", "fotos"] },
+    counts: { plants: ["planta", "plantas"], beds: ["bancal", "bancais"], diary: ["anotación do diario", "anotacións do diario"], tasks: ["tarefa propia", "tarefas propias"], notes: ["nota", "notas"], seeds: ["sobre de sementes", "sobres de sementes"], sow_trays: ["sementeiro", "sementeiros"], trays: ["bandexa", "bandexas"], plans: ["plan anual", "plans anuais"], photos: ["foto", "fotos"] },
     empty: "unha horta baleira",
     errors: {
       not_a_backup: "Isto non é unha copia de Harvestino. Escolle o ficheiro zip que descargaches aquí.", other_app: "Esta copia é da web de Harvestino. Só se pode ler alí.",
@@ -157,7 +157,7 @@ const TEXTS = {
 };
 
 const URL_PATH = "/api/moestuin/backup";
-const ORDER = ["plants", "beds", "diary", "photos", "notes", "tasks", "seeds", "trays", "plans"];
+const ORDER = ["plants", "beds", "diary", "photos", "notes", "tasks", "seeds", "sow_trays", "trays", "plans"];
 
 const esc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

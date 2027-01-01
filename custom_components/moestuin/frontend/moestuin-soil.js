@@ -17,7 +17,7 @@ const TEXTS = {
     names: { sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", mixed: "Zelf gemengd", potting: "Potgrond", unknown: "Weet ik niet" },
     fit: { good: "groeit goed", ok: "kan met hulp", poor: "niet geschikt" }, grows: "Groeit op",
     look: "Zo herken je je grond", look_hint: "Neem een handje vochtige grond en knijp het samen.",
-    water: "Water", feeding: "Voeding", improve: "Verbeteren",
+    water: "Water", feeding: "Voeding", acidity: "Zuurgraad (pH)", improve: "Verbeteren",
     help: "Planten die hier hulp nodig hebben", all_good: "Alle planten in je tuin groeien goed op hun grond.",
     bed_note: "Is de grond in een bed anders, zoals in een verhoogde bak? Tik op dat bed in de tuinplanner en kies daar de grond.",
     failed: "Dat lukte niet. Probeer het nog eens.",
@@ -27,7 +27,7 @@ const TEXTS = {
     names: { sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", mixed: "Own mix", potting: "Potting soil", unknown: "Not sure" },
     fit: { good: "grows well", ok: "needs some help", poor: "not suitable" }, grows: "Grows on",
     look: "How to recognise your soil", look_hint: "Take a handful of moist soil and squeeze it.",
-    water: "Water", feeding: "Feeding", improve: "Improving it",
+    water: "Water", feeding: "Feeding", acidity: "Acidity (pH)", improve: "Improving it",
     help: "Plants that need help here", all_good: "All plants in your garden do well in their soil.",
     bed_note: "Is the soil in one bed different, such as in a raised bed? Tap that bed in the plan and choose its soil there.",
     failed: "That did not work. Please try again.",
@@ -37,7 +37,7 @@ const TEXTS = {
     names: { sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", mixed: "Mélange maison", potting: "Terreau", unknown: "Je ne sais pas" },
     fit: { good: "pousse bien", ok: "possible avec de l'aide", poor: "ne convient pas" }, grows: "Pousse sur",
     look: "Reconnaître votre sol", look_hint: "Prenez une poignée de terre humide et pressez-la.",
-    water: "Eau", feeding: "Fertilisation", improve: "Amélioration",
+    water: "Eau", feeding: "Fertilisation", acidity: "Acidité (pH)", improve: "Amélioration",
     help: "Plantes qui ont besoin d'aide ici", all_good: "Toutes les plantes de votre potager poussent bien dans leur sol.",
     bed_note: "Le sol d'une planche est différent, par exemple dans un bac surélevé ? Touchez cette planche sur le plan et choisissez son sol.",
     failed: "Cela n'a pas marché. Veuillez réessayer.",
@@ -47,24 +47,24 @@ const TEXTS = {
     names: { sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", mixed: "Eigene Mischung", potting: "Pflanzerde", unknown: "Weiß ich nicht" },
     fit: { good: "wächst gut", ok: "geht mit Hilfe", poor: "nicht geeignet" }, grows: "Wächst auf",
     look: "So erkennst du deinen Boden", look_hint: "Nimm eine Handvoll feuchte Erde und drücke sie zusammen.",
-    water: "Wasser", feeding: "Düngen", improve: "Verbessern",
+    water: "Wasser", feeding: "Düngen", acidity: "Säuregrad (pH)", improve: "Verbessern",
     help: "Pflanzen, die hier Hilfe brauchen", all_good: "Alle Pflanzen in deinem Garten kommen mit ihrem Boden gut zurecht.",
     bed_note: "Ist der Boden in einem Beet anders, zum Beispiel in einem Hochbeet? Tippe dieses Beet im Plan an und wähle dort den Boden.",
     failed: "Das hat nicht geklappt. Bitte versuche es noch einmal.",
   },
   it: {
     title: "Il terreno del tuo orto", intro: "Harvestino adatta annaffiatura e concimazione al tuo terreno.", names: { sand: "Sabbia", loam: "Medio impasto", clay: "Argilla", peat: "Torba", mixed: "Miscela propria", potting: "Terriccio", unknown: "Non lo so" }, fit: { good: "cresce bene", ok: "ha bisogno di aiuto", poor: "non adatto" },
-    grows: "Cresce su", look: "Come riconoscere il terreno", look_hint: "Prendi un pugno di terra umida e stringilo.", water: "Acqua", feeding: "Concime", improve: "Come migliorarlo", help: "Piante che qui hanno bisogno di aiuto", all_good: "Tutte le piante del tuo orto stanno bene nel loro terreno.",
+    grows: "Cresce su", look: "Come riconoscere il terreno", look_hint: "Prendi un pugno di terra umida e stringilo.", water: "Acqua", feeding: "Concime", acidity: "Acidità (pH)", improve: "Come migliorarlo", help: "Piante che qui hanno bisogno di aiuto", all_good: "Tutte le piante del tuo orto stanno bene nel loro terreno.",
     bed_note: "In un'aiuola il terreno è diverso, per esempio in una rialzata? Tocca quell'aiuola nella pianta e scegli lì il suo terreno.", failed: "Non ha funzionato. Riprova.",
   },
   pl: {
     title: "Gleba w Twoim ogrodzie", intro: "Harvestino dopasowuje podlewanie i nawożenie do gleby.", names: { sand: "Piasek", loam: "Glina uprawna", clay: "Ił", peat: "Torf", mixed: "Własna mieszanka", potting: "Podłoże do donic", unknown: "Nie wiem" }, fit: { good: "rośnie dobrze", ok: "wymaga pomocy", poor: "nieodpowiednia" },
-    grows: "Rośnie na", look: "Jak rozpoznać glebę", look_hint: "Weź garść wilgotnej ziemi i ściśnij ją.", water: "Woda", feeding: "Nawożenie", improve: "Jak ją poprawić", help: "Rośliny, które potrzebują tu pomocy", all_good: "Wszystkie rośliny w ogrodzie dobrze czują się w swojej ziemi.",
+    grows: "Rośnie na", look: "Jak rozpoznać glebę", look_hint: "Weź garść wilgotnej ziemi i ściśnij ją.", water: "Woda", feeding: "Nawożenie", acidity: "Kwasowość (pH)", improve: "Jak ją poprawić", help: "Rośliny, które potrzebują tu pomocy", all_good: "Wszystkie rośliny w ogrodzie dobrze czują się w swojej ziemi.",
     bed_note: "Czy na którejś grządce ziemia jest inna, na przykład na podwyższonej? Dotknij jej na planie i tam wybierz glebę.", failed: "Nie udało się. Spróbuj ponownie.",
   },
   pt: {
     title: "O solo da sua horta", intro: "O Harvestino adapta a rega e a adubação ao seu solo.", names: { sand: "Areia", loam: "Terra franca", clay: "Argila", peat: "Turfa", mixed: "Mistura própria", potting: "Substrato", unknown: "Não sei" }, fit: { good: "cresce bem", ok: "precisa de ajuda", poor: "não serve" },
-    grows: "Cresce em", look: "Como reconhecer o seu solo", look_hint: "Pegue num punhado de terra húmida e aperte-o.", water: "Água", feeding: "Adubo", improve: "Como melhorá-lo", help: "Plantas que aqui precisam de ajuda", all_good: "Todas as plantas da sua horta estão bem no seu solo.",
+    grows: "Cresce em", look: "Como reconhecer o seu solo", look_hint: "Pegue num punhado de terra húmida e aperte-o.", water: "Água", feeding: "Adubo", acidity: "Acidez (pH)", improve: "Como melhorá-lo", help: "Plantas que aqui precisam de ajuda", all_good: "Todas as plantas da sua horta estão bem no seu solo.",
     bed_note: "O solo de algum canteiro é diferente, por exemplo num elevado? Toque nesse canteiro na planta e escolha lá o solo.", failed: "Não resultou. Tente de novo.",
   },
   es: {
@@ -72,7 +72,7 @@ const TEXTS = {
     names: { sand: "Arenoso", loam: "Franco", clay: "Arcilloso", peat: "Turboso", mixed: "Mezcla propia", potting: "Sustrato", unknown: "No lo sé" },
     fit: { good: "crece bien", ok: "necesita algo de ayuda", poor: "no es adecuado" }, grows: "Crece en suelo",
     look: "Cómo reconocer tu suelo", look_hint: "Coge un puñado de tierra húmeda y apriétalo.",
-    water: "Riego", feeding: "Abonado", improve: "Cómo mejorarlo",
+    water: "Riego", feeding: "Abonado", acidity: "Acidez (pH)", improve: "Cómo mejorarlo",
     help: "Plantas que aquí necesitan ayuda", all_good: "Todas las plantas de tu huerto van bien en su suelo.",
     bed_note: "¿El suelo de algún bancal es distinto, por ejemplo en un bancal elevado? Toca ese bancal en el plano y elige allí su suelo.",
     failed: "No ha funcionado. Inténtalo de nuevo.",
@@ -82,7 +82,7 @@ const TEXTS = {
     names: { sand: "Areoso", loam: "Franco", clay: "Arxiloso", peat: "Turboso", mixed: "Mestura propia", potting: "Substrato", unknown: "Non o sei" },
     fit: { good: "medra ben", ok: "precisa algo de axuda", poor: "non é axeitado" }, grows: "Medra en solo",
     look: "Como recoñecer o teu solo", look_hint: "Colle un puñado de terra húmida e apértao.",
-    water: "Rega", feeding: "Aboamento", improve: "Como melloralo",
+    water: "Rega", feeding: "Aboamento", acidity: "Acidez (pH)", improve: "Como melloralo",
     help: "Plantas que aquí precisan axuda", all_good: "Todas as plantas da túa horta van ben no seu solo.",
     bed_note: "O solo dalgún bancal é distinto, por exemplo nun bancal elevado? Toca ese bancal no plano e escolle alí o seu solo.",
     failed: "Non funcionou. Téntao de novo.",
@@ -107,9 +107,9 @@ const COLORS = `
 
 class MoestuinSoilFit extends HTMLElement {
   // soils: {sand: {fit, help}, ...}, or {sand: "good", ...}; own: the soil the plant stands in;
-  // help: "all" also explains the soils it does not stand in.
+  // help: "all" also explains the soils it does not stand in; acidity: {low, high, level, note}.
   static get observedAttributes() {
-    return ["soils", "own", "language", "help"];
+    return ["soils", "own", "language", "help", "acidity"];
   }
 
   connectedCallback() {
@@ -125,6 +125,8 @@ class MoestuinSoilFit extends HTMLElement {
     const t = TEXTS[this.getAttribute("language")] || TEXTS.en;
     const soils = JSON.parse(this.getAttribute("soils") || "{}");
     const own = this.getAttribute("own");
+    const ph = JSON.parse(this.getAttribute("acidity") || "null");
+    const number = (value) => value.toFixed(1).replace(".", this.getAttribute("language") === "en" ? "." : ",");
     const known = ORDER.filter((soil) => soils[soil]);
     const fit = (soil) => soils[soil].fit || soils[soil];
     const chips = known.map((soil) => `<li class="${fit(soil)} ${soil === own ? "own" : ""}" title="${esc(`${t.names[soil]}: ${t.fit[fit(soil)]}`)}">
@@ -134,7 +136,8 @@ class MoestuinSoilFit extends HTMLElement {
     explain.sort((a, b) => Number(b === own) - Number(a === own));
     this.shadowRoot.innerHTML = `<style>${COLORS}${FIT_STYLES}</style>
       ${chips ? `<div class="row"><span class="muted">${esc(t.grows)}</span><ul class="chips">${chips}</ul></div>` : ""}
-      ${explain.map((soil) => `<p class="help"><b>${esc(t.names[soil])}, ${esc(t.fit[fit(soil)])}:</b> ${esc(soils[soil].help)}</p>`).join("")}`;
+      ${explain.map((soil) => `<p class="help"><b>${esc(t.names[soil])}, ${esc(t.fit[fit(soil)])}:</b> ${esc(soils[soil].help)}</p>`).join("")}
+      ${ph ? `<p class="help"><b>${esc(t.acidity)} ${number(ph.low)} – ${number(ph.high)}, ${esc(ph.level)}.</b> ${esc(ph.note)}</p>` : ""}`;
   }
 }
 
@@ -181,9 +184,10 @@ class MoestuinSoil extends HTMLElement {
     const { language, hass } = this._context;
     this._render();
     try {
-      const { soils } = await hass.connection.sendMessagePromise({ type: "moestuin/soils", language });
+      const { soils, measure } = await hass.connection.sendMessagePromise({ type: "moestuin/soils", language });
       if (language !== this._context.language) return;
       this._soils = soils;
+      this._measure = measure;
     } catch (err) {
       // Choosing still works without the advice.
       console.error("Harvestino: could not load the kinds of soil", err);
@@ -193,7 +197,7 @@ class MoestuinSoil extends HTMLElement {
 
   _advice(soil) {
     const t = this._t;
-    return ["water", "feeding", "improve"].map((key) => `<div><h4>${esc(t[key])}</h4><p>${esc(soil[key])}</p></div>`).join("");
+    return ["water", "feeding", "improve", "acidity"].map((key) => `<div><h4>${esc(t[key])}</h4><p>${esc(soil[key])}</p></div>`).join("");
   }
 
   // Plants that do not do well in the soil they stand in, the worst first.
@@ -223,6 +227,7 @@ class MoestuinSoil extends HTMLElement {
         `<button data-soil="${id}" aria-pressed="${id === chosen}">${esc(t.names[id])}</button>`).join("")}</div>
       <div role="alert">${this._error ? `<p class="caution">${esc(t.failed)}</p>` : ""}</div>
       ${soil ? `<p class="look">${esc(soil.look)}</p><div class="advice">${this._advice(soil)}</div>` : look}
+      ${this._measure ? `<p class="muted measure">${esc(this._measure)}</p>` : ""}
       ${this._struggling()}
       <p class="muted note">${esc(t.bed_note)}</p></section>`;
     this.shadowRoot.querySelectorAll("[data-soil]").forEach((el) => el.addEventListener("click", () => this._choose(el.dataset.soil)));
@@ -261,7 +266,7 @@ const STYLES = `
   .tag { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 0.78rem; font-weight: 700; background: var(--ok); color: var(--ok-text); }
   .tag.poor { background: var(--poor); color: var(--poor-text); }
   .fine { margin-top: 12px; font-weight: 700; color: var(--green-dark); }
-  .note { margin-top: 14px; }
+  .note, .measure { margin-top: 14px; }
   .caution { background: var(--ok); color: var(--ok-text); border-radius: 14px; padding: 10px 14px; margin-top: 10px; }
 `;
 

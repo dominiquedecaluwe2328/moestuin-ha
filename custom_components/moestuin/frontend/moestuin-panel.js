@@ -3,10 +3,10 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "1.2.0";
+const PANEL_VERSION = "1.11.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
-const FULL_VIEWS = ["plan", "activities", "notebook", "examples", "support", "microgreens", "guide", "weather"];
+const FULL_VIEWS = ["plan", "activities", "raising", "notebook", "examples", "support", "microgreens", "guide", "weather"];
 
 // Parts with a button at the top right, on every screen: the element of the button and its icon.
 const BUTTONS = { faq: "mdi:frequently-asked-questions", preferences: "mdi:cog" };
@@ -15,15 +15,15 @@ const BUTTONS = { faq: "mdi:frequently-asked-questions", preferences: "mdi:cog" 
 const LANGUAGES = { nl: "Nederlands", en: "English", fr: "Français", de: "Deutsch", it: "Italiano", pl: "Polski", pt: "Português", es: "Español", gl: "Galego" };
 
 const NAMES = {
-  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", faq: "Veelgestelde vragen", preferences: "Voorkeuren", close: "Sluiten", language: "Taal", language_failed: "Opslaan is niet gelukt. Probeer het opnieuw." },
-  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", faq: "Frequently asked questions", preferences: "Preferences", close: "Close", language: "Language", language_failed: "Saving did not work. Please try again." },
-  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", faq: "Questions fréquentes", preferences: "Préférences", close: "Fermer", language: "Langue", language_failed: "L'enregistrement a échoué. Veuillez réessayer." },
-  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", faq: "Häufige Fragen", preferences: "Einstellungen", close: "Schließen", language: "Sprache", language_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal." },
-  it: { garden: "Il mio orto", plan: "Pianificatore", activities: "Lavori", notebook: "Quaderno", examples: "Orti di esempio", support: "Piante alleate", microgreens: "Microgreens", guide: "Enciclopedia", weather: "Storico del meteo", faq: "Domande frequenti", preferences: "Preferenze", close: "Chiudi", language: "Lingua", language_failed: "Salvataggio non riuscito. Riprova." },
-  pl: { garden: "Mój ogród", plan: "Planer ogrodu", activities: "Prace", notebook: "Notatnik", examples: "Przykładowe ogrody", support: "Rośliny pomocne", microgreens: "Mikroliście", guide: "Encyklopedia", weather: "Historia pogody", faq: "Częste pytania", preferences: "Ustawienia", close: "Zamknij", language: "Język", language_failed: "Nie udało się zapisać. Spróbuj ponownie." },
-  pt: { garden: "A minha horta", plan: "Planeador", activities: "Trabalhos", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas companheiras", microgreens: "Microverdes", guide: "Enciclopédia", weather: "Histórico do tempo", faq: "Perguntas frequentes", preferences: "Preferências", close: "Fechar", language: "Língua", language_failed: "Não foi possível guardar. Tente de novo." },
-  es: { garden: "Mi huerto", plan: "Plano del huerto", activities: "Labores", notebook: "Cuaderno", examples: "Huertos de ejemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial del tiempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Cerrar", language: "Idioma", language_failed: "No se ha podido guardar. Inténtalo de nuevo." },
-  gl: { garden: "A miña horta", plan: "Plano da horta", activities: "Labores", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial do tempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Pechar", language: "Idioma", language_failed: "Non se puido gardar. Téntao de novo." },
+  nl: { garden: "Mijn tuin", plan: "Tuinplanner", activities: "Activiteiten", raising: "Voorzaaien", notebook: "Notitieboek", examples: "Voorbeeldtuinen", support: "Ondersteunende planten", microgreens: "Kiemgroenten", guide: "Encyclopedie", weather: "Weerhistorie", faq: "Veelgestelde vragen", preferences: "Voorkeuren", close: "Sluiten", language: "Taal", language_failed: "Opslaan is niet gelukt. Probeer het opnieuw." },
+  en: { garden: "My garden", plan: "Garden planner", activities: "Activities", raising: "Sowing indoors", notebook: "Notebook", examples: "Example gardens", support: "Supporting plants", microgreens: "Microgreens", guide: "Plant guide", weather: "Weather history", faq: "Frequently asked questions", preferences: "Preferences", close: "Close", language: "Language", language_failed: "Saving did not work. Please try again." },
+  fr: { garden: "Mon potager", plan: "Planificateur", activities: "Activités", raising: "Semis à l'abri", notebook: "Carnet", examples: "Potagers modèles", support: "Plantes compagnes", microgreens: "Micropousses", guide: "Encyclopédie", weather: "Historique météo", faq: "Questions fréquentes", preferences: "Préférences", close: "Fermer", language: "Langue", language_failed: "L'enregistrement a échoué. Veuillez réessayer." },
+  de: { garden: "Mein Garten", plan: "Gartenplaner", activities: "Aktivitäten", raising: "Vorziehen", notebook: "Notizbuch", examples: "Beispielgärten", support: "Helferpflanzen", microgreens: "Microgreens", guide: "Lexikon", weather: "Wetterrückblick", faq: "Häufige Fragen", preferences: "Einstellungen", close: "Schließen", language: "Sprache", language_failed: "Das Speichern hat nicht geklappt. Bitte versuche es noch einmal." },
+  it: { garden: "Il mio orto", plan: "Pianificatore", activities: "Lavori", raising: "Semina al riparo", notebook: "Quaderno", examples: "Orti di esempio", support: "Piante alleate", microgreens: "Microgreens", guide: "Enciclopedia", weather: "Storico del meteo", faq: "Domande frequenti", preferences: "Preferenze", close: "Chiudi", language: "Lingua", language_failed: "Salvataggio non riuscito. Riprova." },
+  pl: { garden: "Mój ogród", plan: "Planer ogrodu", activities: "Prace", raising: "Rozsada", notebook: "Notatnik", examples: "Przykładowe ogrody", support: "Rośliny pomocne", microgreens: "Mikroliście", guide: "Encyklopedia", weather: "Historia pogody", faq: "Częste pytania", preferences: "Ustawienia", close: "Zamknij", language: "Język", language_failed: "Nie udało się zapisać. Spróbuj ponownie." },
+  pt: { garden: "A minha horta", plan: "Planeador", activities: "Trabalhos", raising: "Sementeira protegida", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas companheiras", microgreens: "Microverdes", guide: "Enciclopédia", weather: "Histórico do tempo", faq: "Perguntas frequentes", preferences: "Preferências", close: "Fechar", language: "Língua", language_failed: "Não foi possível guardar. Tente de novo." },
+  es: { garden: "Mi huerto", plan: "Plano del huerto", activities: "Labores", raising: "Semilleros", notebook: "Cuaderno", examples: "Huertos de ejemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial del tiempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Cerrar", language: "Idioma", language_failed: "No se ha podido guardar. Inténtalo de nuevo." },
+  gl: { garden: "A miña horta", plan: "Plano da horta", activities: "Labores", raising: "Sementeiros", notebook: "Caderno", examples: "Hortas de exemplo", support: "Plantas auxiliares", microgreens: "Microbrotes", guide: "Guía de plantas", weather: "Historial do tempo", faq: "Preguntas frecuentes", preferences: "Preferencias", close: "Pechar", language: "Idioma", language_failed: "Non se puido gardar. Téntao de novo." },
 };
 
 const loadCard = () =>
@@ -229,6 +229,7 @@ class MoestuinPanel extends HTMLElement {
           <button role="tab" data-view="garden">${words.garden}</button>
           <button role="tab" data-view="plan">${words.plan}</button>
           <button role="tab" data-view="activities">${words.activities}</button>
+          <button role="tab" data-view="raising">${words.raising}</button>
           <button role="tab" data-view="notebook">${words.notebook}</button>
           <button role="tab" data-view="examples">${words.examples}</button>
           <button role="tab" data-view="support">${words.support}</button>

@@ -189,6 +189,378 @@
   "barley": "grain",
   "oat": "grain"
  },
+ "heat": {
+  "crops": {
+   "spinach": "greens",
+   "lambs_lettuce": "greens",
+   "winter_purslane": "greens",
+   "chickweed": "greens",
+   "scurvy_grass": "greens",
+   "rocket": "greens",
+   "wild_rocket": "greens",
+   "cress": "greens",
+   "watercress": "greens",
+   "winter_cress": "greens",
+   "mizuna": "greens",
+   "mibuna": "greens",
+   "mustard_greens": "greens",
+   "komatsuna": "greens",
+   "tatsoi": "greens",
+   "choy_sum": "greens",
+   "shungiku": "greens",
+   "turnip_greens": "greens",
+   "chervil": "greens",
+   "coriander": "greens",
+   "radish": "greens",
+   "pea": "greens",
+   "snow_pea": "greens",
+   "sugar_snap": "greens",
+   "marrowfat_pea": "greens",
+   "mitsuba": "greens",
+   "dill": "spring",
+   "kailan": "spring",
+   "orach": "spring",
+   "strawberry_spinach": "spring",
+   "lettuce": "lettuce",
+   "butterhead": "lettuce",
+   "oak_leaf": "lettuce",
+   "batavia": "lettuce",
+   "romaine": "lettuce",
+   "iceberg_lettuce": "lettuce",
+   "celtuce": "lettuce",
+   "chinese_cabbage": "autumn",
+   "pak_choi": "autumn",
+   "turnip": "autumn",
+   "daikon": "autumn",
+   "black_radish": "autumn",
+   "cime_di_rapa": "autumn",
+   "ethiopian_kale": "autumn",
+   "parsley": "other",
+   "flat_parsley": "other",
+   "spring_onion": "other",
+   "welsh_onion": "other",
+   "celery": "other",
+   "celeriac": "other",
+   "leaf_celery": "other",
+   "leek": "other",
+   "sorrel": "other",
+   "blood_sorrel": "other",
+   "french_sorrel": "other",
+   "patience_dock": "other",
+   "salad_burnet": "other",
+   "angelica": "other",
+   "caraway": "other",
+   "garlic_mustard": "other",
+   "perfoliate_alexanders": "other",
+   "heartsease": "other",
+   "borage": "other",
+   "dandelion": "other"
+  },
+  "zones": {
+   "mild": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      8,
+      9
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      8,
+      9
+     ]
+    },
+    "lettuce": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      8,
+      9
+     ]
+    },
+    "autumn": {
+     "sow_outdoors": [
+      6,
+      7
+     ],
+     "plant_out": [
+      6,
+      7
+     ],
+     "harvest": [
+      8
+     ]
+    }
+   },
+   "plains": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7
+     ],
+     "plant_out": [
+      6,
+      7
+     ],
+     "harvest": [
+      8
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7
+     ],
+     "plant_out": [
+      6,
+      7
+     ],
+     "harvest": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    "lettuce": {
+     "sow_outdoors": [
+      7
+     ],
+     "plant_out": [
+      7
+     ]
+    },
+    "autumn": {
+     "sow_outdoors": [
+      6
+     ],
+     "plant_out": [
+      6
+     ]
+    }
+   },
+   "inland": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "other": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "warm": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "other": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "tropical": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "other": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "subtropical": {
+    "greens": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "spring": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ],
+     "harvest": [
+      7,
+      8,
+      9
+     ]
+    },
+    "other": {
+     "sow_outdoors": [
+      6,
+      7,
+      8
+     ],
+     "plant_out": [
+      6,
+      7,
+      8
+     ]
+    }
+   }
+  }
+ },
  "zones": {
   "nordic": {
    "garlic": {
@@ -202,6 +574,26 @@
    }
   },
   "inland": {
+   "cucumber": {
+    "sow_indoors": [
+     3,
+     4
+    ],
+    "sow_outdoors": [
+     5,
+     6
+    ],
+    "plant_out": [
+     4,
+     5
+    ],
+    "harvest": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
    "lettuce": {
     "sow_indoors": [
      1,
@@ -239,19 +631,14 @@
      8
     ],
     "sow_outdoors": [
-     7,
-     8,
      9
     ],
     "plant_out": [
-     8,
      9,
      10
     ],
     "harvest": [
      1,
-     9,
-     10,
      11,
      12
     ]
@@ -360,26 +747,170 @@
    "kale": {
     "sow_indoors": [
      2,
-     6,
      7,
      8
     ],
     "sow_outdoors": [
      3,
-     7,
-     8
+     9
     ],
     "plant_out": [
      3,
-     8,
-     9
+     4,
+     9,
+     10
     ],
     "harvest": [
      1,
      2,
      5,
      6,
+     11,
+     12
+    ]
+   },
+   "cabbage": {
+    "sow_indoors": [
+     2,
+     7,
+     8
+    ],
+    "sow_outdoors": [
+     3
+    ],
+    "plant_out": [
+     3,
+     4,
+     9,
+     10
+    ],
+    "harvest": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     11,
+     12
+    ]
+   },
+   "brussels_sprouts": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     5
+    ],
+    "plant_out": [
+     9
+    ],
+    "harvest": [
+     1,
+     2,
+     3
+    ]
+   },
+   "kalettes": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     5
+    ],
+    "plant_out": [
+     9
+    ],
+    "harvest": [
+     1,
+     2,
+     3
+    ]
+   },
+   "sprouting_broccoli": {
+    "sow_indoors": [
+     6,
+     7
+    ],
+    "sow_outdoors": [
+     5
+    ],
+    "plant_out": [
+     9
+    ],
+    "harvest": [
+     3,
+     4,
+     5
+    ]
+   },
+   "winter_cauliflower": {
+    "sow_indoors": [
+     7,
+     8
+    ],
+    "sow_outdoors": [
+     9
+    ],
+    "plant_out": [
+     9,
+     10
+    ],
+    "harvest": [
+     3,
+     4,
+     5
+    ]
+   },
+   "chinese_cabbage": {
+    "sow_indoors": [
+     8
+    ],
+    "sow_outdoors": [
+     9
+    ],
+    "plant_out": [
+     9,
+     10
+    ],
+    "harvest": [
+     11,
+     12
+    ]
+   },
+   "pak_choi": {
+    "sow_indoors": [
+     8
+    ],
+    "sow_outdoors": [
+     9,
+     10
+    ],
+    "plant_out": [
+     9,
+     10
+    ],
+    "harvest": [
      10,
+     11,
+     12
+    ]
+   },
+   "fennel": {
+    "sow_indoors": [
+     8
+    ],
+    "sow_outdoors": [
+     9
+    ],
+    "plant_out": [
+     9,
+     10
+    ],
+    "harvest": [
+     1,
+     2,
      11,
      12
     ]
@@ -1082,7 +1613,6 @@
      9
     ],
     "sow_outdoors": [
-     8,
      9
     ],
     "plant_out": [
@@ -3384,6 +3914,31 @@
      10,
      11
     ]
+   },
+   "dill": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "kailan": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "orach": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "strawberry_spinach": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "choy_sum": {
+    "sow_outdoors": [
+     9
+    ]
    }
   },
   "inland": {
@@ -3517,6 +4072,31 @@
     "sow_outdoors": [
      10,
      11
+    ]
+   },
+   "dill": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "kailan": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "orach": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "strawberry_spinach": {
+    "sow_outdoors": [
+     9
+    ]
+   },
+   "choy_sum": {
+    "sow_outdoors": [
+     9
     ]
    }
   },

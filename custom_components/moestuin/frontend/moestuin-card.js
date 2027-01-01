@@ -6,7 +6,7 @@
 import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 
-const CARD_VERSION = "1.2.0";
+const CARD_VERSION = "1.11.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -29,7 +29,7 @@ const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fer
 const I18N = {
   nl: {
     title: "Harvestino",
-    tabs: { today: "Vandaag", activities: "Activiteiten", notebook: "Notitieboek", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Tuinplanner", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", support: "Ondersteunende planten", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen", faq: "Veelgestelde vragen", preferences: "Voorkeuren" },
+    tabs: { today: "Vandaag", activities: "Activiteiten", raising: "Voorzaaien", notebook: "Notitieboek", month: "Deze maand", garden: "Mijn moestuin", agenda: "Plantagenda", plan: "Tuinplanner", yearplan: "Jaarplan", seeds: "Zaden", health: "Gezondheid", calendar: "Kalender", guide: "Encyclopedie", support: "Ondersteunende planten", microgreens: "Kiemgroenten", weather: "Weerhistorie", examples: "Voorbeeldtuinen", faq: "Veelgestelde vragen", preferences: "Voorkeuren" },
     pressure: "Luchtdruk",
     trends: { steady: "stabiel", rising: "stijgt", rising_fast: "stijgt snel", falling: "daalt", falling_fast: "daalt snel" },
     weather_link: "Bekijk het weer van eerder",
@@ -202,7 +202,7 @@ const I18N = {
   },
   en: {
     title: "Vegetable garden",
-    tabs: { today: "Today", activities: "Activities", notebook: "Notebook", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden planner", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", support: "Supporting plants", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens", faq: "FAQ", preferences: "Preferences" },
+    tabs: { today: "Today", activities: "Activities", raising: "Sowing indoors", notebook: "Notebook", month: "This month", garden: "My garden", agenda: "Planting diary", plan: "Garden planner", yearplan: "Year plan", seeds: "Seeds", health: "Plant health", calendar: "Calendar", guide: "Plant guide", support: "Supporting plants", microgreens: "Microgreens", weather: "Weather history", examples: "Example gardens", faq: "FAQ", preferences: "Preferences" },
     pressure: "Air pressure",
     trends: { steady: "steady", rising: "rising", rising_fast: "rising fast", falling: "falling", falling_fast: "falling fast" },
     weather_link: "See the weather of the past",
@@ -375,7 +375,7 @@ const I18N = {
   },
   fr: {
     title: "Potager",
-    tabs: { today: "Aujourd'hui", activities: "Activités", notebook: "Carnet", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Planificateur", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", support: "Plantes compagnes", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles", faq: "Questions fréquentes", preferences: "Préférences" },
+    tabs: { today: "Aujourd'hui", activities: "Activités", raising: "Semis à l'abri", notebook: "Carnet", month: "Ce mois-ci", garden: "Mon potager", agenda: "Journal", plan: "Planificateur", yearplan: "Plan annuel", seeds: "Graines", health: "Santé des plantes", calendar: "Calendrier", guide: "Encyclopédie", support: "Plantes compagnes", microgreens: "Micropousses", weather: "Historique météo", examples: "Potagers modèles", faq: "Questions fréquentes", preferences: "Préférences" },
     pressure: "Pression atmosphérique",
     trends: { steady: "stable", rising: "en hausse", rising_fast: "en forte hausse", falling: "en baisse", falling_fast: "en forte baisse" },
     weather_link: "Voir la météo passée",
@@ -548,7 +548,7 @@ const I18N = {
   },
   de: {
     title: "Gemüsegarten",
-    tabs: { today: "Heute", activities: "Aktivitäten", notebook: "Notizbuch", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplaner", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", support: "Helferpflanzen", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten", faq: "Häufige Fragen", preferences: "Einstellungen" },
+    tabs: { today: "Heute", activities: "Aktivitäten", raising: "Vorziehen", notebook: "Notizbuch", month: "Diesen Monat", garden: "Mein Garten", agenda: "Gartentagebuch", plan: "Gartenplaner", yearplan: "Jahresplan", seeds: "Saatgut", health: "Pflanzengesundheit", calendar: "Kalender", guide: "Pflanzenlexikon", support: "Helferpflanzen", microgreens: "Microgreens", weather: "Wetterrückblick", examples: "Beispielgärten", faq: "Häufige Fragen", preferences: "Einstellungen" },
     pressure: "Luftdruck",
     trends: { steady: "stabil", rising: "steigt", rising_fast: "steigt schnell", falling: "fällt", falling_fast: "fällt schnell" },
     weather_link: "Wetter der Vergangenheit ansehen",
@@ -723,7 +723,7 @@ const I18N = {
     title: "Orto",
     pressure: "Pressione atmosferica",
     trends: { steady: "stabile", rising: "in aumento", rising_fast: "in rapido aumento", falling: "in calo", falling_fast: "in rapido calo" },
-    tabs: { today: "Oggi", activities: "Lavori", notebook: "Quaderno", month: "Questo mese", garden: "Il mio orto", agenda: "Diario", plan: "Pianificatore", yearplan: "Piano annuale", seeds: "Semi", health: "Salute", calendar: "Calendario", guide: "Enciclopedia", support: "Piante alleate", microgreens: "Microgreens", weather: "Storico del meteo", examples: "Orti di esempio", faq: "Domande frequenti", preferences: "Preferenze" },
+    tabs: { today: "Oggi", activities: "Lavori", raising: "Semina al riparo", notebook: "Quaderno", month: "Questo mese", garden: "Il mio orto", agenda: "Diario", plan: "Pianificatore", yearplan: "Piano annuale", seeds: "Semi", health: "Salute", calendar: "Calendario", guide: "Enciclopedia", support: "Piante alleate", microgreens: "Microgreens", weather: "Storico del meteo", examples: "Orti di esempio", faq: "Domande frequenti", preferences: "Preferenze" },
     weather_link: "Guarda il meteo del passato",
     log: { sow_indoors: "Seminato al chiuso", sow_outdoors: "Seminato all'aperto", plant_out: "Trapiantato fuori", set_out: "Piantato", fertilize: "Concimato", water: "Annaffiato", problem: "Problema visto", photo: "Foto aggiunta", checkup: "Controllo", prick_out: "Ripicchettato", thin: "Diradato", cuttings: "Fatte talee", care: "Curato", harvest: "Raccolto" },
     add_photo: "Foto", write_note: "Nota", add_photo_title: "Aggiungi una tua foto", photos: (n) => `${n} foto`, photo_busy: "Carico la foto…",
@@ -771,7 +771,7 @@ const I18N = {
     title: "Ogród warzywny",
     pressure: "Ciśnienie powietrza",
     trends: { steady: "stabilne", rising: "rośnie", rising_fast: "szybko rośnie", falling: "spada", falling_fast: "szybko spada" },
-    tabs: { today: "Dzisiaj", activities: "Prace", notebook: "Notatnik", month: "Ten miesiąc", garden: "Mój ogród", agenda: "Dziennik ogrodu", plan: "Planer ogrodu", yearplan: "Plan roczny", seeds: "Nasiona", health: "Zdrowie roślin", calendar: "Kalendarz", guide: "Encyklopedia", support: "Rośliny pomocne", microgreens: "Mikroliście", weather: "Historia pogody", examples: "Przykładowe ogrody", faq: "Częste pytania", preferences: "Ustawienia" },
+    tabs: { today: "Dzisiaj", activities: "Prace", raising: "Rozsada", notebook: "Notatnik", month: "Ten miesiąc", garden: "Mój ogród", agenda: "Dziennik ogrodu", plan: "Planer ogrodu", yearplan: "Plan roczny", seeds: "Nasiona", health: "Zdrowie roślin", calendar: "Kalendarz", guide: "Encyklopedia", support: "Rośliny pomocne", microgreens: "Mikroliście", weather: "Historia pogody", examples: "Przykładowe ogrody", faq: "Częste pytania", preferences: "Ustawienia" },
     weather_link: "Zobacz pogodę z przeszłości",
     log: { sow_indoors: "Wysiano w domu", sow_outdoors: "Wysiano do gruntu", plant_out: "Wysadzono", set_out: "Posadzono", fertilize: "Nawieziono", water: "Podlano", problem: "Zauważono problem", photo: "Dodano zdjęcie", checkup: "Kontrola", prick_out: "Przepikowano", thin: "Przerwano siewki", cuttings: "Pobrano sadzonki", care: "Wykonano pielęgnację", harvest: "Zebrano" },
     add_photo: "Zdjęcie", write_note: "Notatka", add_photo_title: "Dodaj własne zdjęcie", photos: (n) => `${n} ${plural(n, "zdjęcie", "zdjęcia", "zdjęć")}`, photo_busy: "Przesyłam zdjęcie…",
@@ -819,7 +819,7 @@ const I18N = {
     title: "Horta",
     pressure: "Pressão atmosférica",
     trends: { steady: "estável", rising: "a subir", rising_fast: "a subir depressa", falling: "a descer", falling_fast: "a descer depressa" },
-    tabs: { today: "Hoje", activities: "Trabalhos", notebook: "Caderno", month: "Este mês", garden: "A minha horta", agenda: "Diário", plan: "Planeador", yearplan: "Plano anual", seeds: "Sementes", health: "Saúde", calendar: "Calendário", guide: "Enciclopédia", support: "Plantas companheiras", microgreens: "Microverdes", weather: "Histórico do tempo", examples: "Hortas de exemplo", faq: "Perguntas frequentes", preferences: "Preferências" },
+    tabs: { today: "Hoje", activities: "Trabalhos", raising: "Sementeira protegida", notebook: "Caderno", month: "Este mês", garden: "A minha horta", agenda: "Diário", plan: "Planeador", yearplan: "Plano anual", seeds: "Sementes", health: "Saúde", calendar: "Calendário", guide: "Enciclopédia", support: "Plantas companheiras", microgreens: "Microverdes", weather: "Histórico do tempo", examples: "Hortas de exemplo", faq: "Perguntas frequentes", preferences: "Preferências" },
     weather_link: "Ver o tempo do passado",
     log: { sow_indoors: "Semeado dentro de casa", sow_outdoors: "Semeado lá fora", plant_out: "Plantado lá fora", set_out: "Plantado", fertilize: "Adubado", water: "Regado", problem: "Problema detetado", photo: "Foto adicionada", checkup: "Verificação", prick_out: "Repicado", thin: "Desbastado", cuttings: "Estacas feitas", care: "Cuidado", harvest: "Colhido" },
     add_photo: "Foto", write_note: "Nota", add_photo_title: "Juntar uma foto sua", photos: (n) => `${n} ${n === 1 ? "foto" : "fotos"}`, photo_busy: "A enviar a foto…",
@@ -867,7 +867,7 @@ const I18N = {
     pressure: "Presión atmosférica",
     trends: { steady: "estable", rising: "subiendo", rising_fast: "subiendo rápido", falling: "bajando", falling_fast: "bajando rápido" },
     title: "Huerto",
-    tabs: { today: "Hoy", activities: "Labores", notebook: "Cuaderno", month: "Este mes", garden: "Mi huerto", agenda: "Diario de cultivo", plan: "Plano del huerto", yearplan: "Plan anual", seeds: "Semillas", health: "Salud", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial del tiempo", examples: "Huertos de ejemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
+    tabs: { today: "Hoy", activities: "Labores", raising: "Semilleros", notebook: "Cuaderno", month: "Este mes", garden: "Mi huerto", agenda: "Diario de cultivo", plan: "Plano del huerto", yearplan: "Plan anual", seeds: "Semillas", health: "Salud", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial del tiempo", examples: "Huertos de ejemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
     weather_link: "Ver el tiempo de años anteriores",
     log: { sow_indoors: "Sembrado en semillero", sow_outdoors: "Sembrado fuera", plant_out: "Trasplantado", set_out: "Plantado", fertilize: "Abonado", water: "Regado", problem: "Problema detectado", photo: "Foto añadida", checkup: "Revisión", prick_out: "Repicado", thin: "Aclarado", cuttings: "Esquejes hechos", care: "Cuidado", harvest: "Cosechado" },
     add_photo: "Foto", write_note: "Nota",
@@ -1040,7 +1040,7 @@ const I18N = {
     pressure: "Presión atmosférica",
     trends: { steady: "estable", rising: "subindo", rising_fast: "subindo rápido", falling: "baixando", falling_fast: "baixando rápido" },
     title: "Horta",
-    tabs: { today: "Hoxe", activities: "Labores", notebook: "Caderno", month: "Este mes", garden: "A miña horta", agenda: "Diario de cultivo", plan: "Plano da horta", yearplan: "Plan anual", seeds: "Sementes", health: "Saúde", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial do tempo", examples: "Hortas de exemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
+    tabs: { today: "Hoxe", activities: "Labores", raising: "Sementeiros", notebook: "Caderno", month: "Este mes", garden: "A miña horta", agenda: "Diario de cultivo", plan: "Plano da horta", yearplan: "Plan anual", seeds: "Sementes", health: "Saúde", calendar: "Calendario", guide: "Guía de plantas", support: "Plantas auxiliares", microgreens: "Microbrotes", weather: "Historial do tempo", examples: "Hortas de exemplo", faq: "Preguntas frecuentes", preferences: "Preferencias" },
     weather_link: "Ver o tempo de anos anteriores",
     log: { sow_indoors: "Sementado en sementeiro", sow_outdoors: "Sementado fóra", plant_out: "Transplantado", set_out: "Plantado", fertilize: "Aboado", water: "Regado", problem: "Problema detectado", photo: "Foto engadida", checkup: "Revisión", prick_out: "Repicado", thin: "Rareado", cuttings: "Gallos feitos", care: "Coidado", harvest: "Colleitado" },
     add_photo: "Foto", write_note: "Nota",
@@ -1389,6 +1389,7 @@ const TAB_ICONS = {
   seeds: "mdi:seed-outline",
   health: "mdi:bug-check-outline",
   support: "mdi:flower-pollen-outline",
+  raising: "mdi:sprout",
   calendar: "mdi:calendar-month",
   guide: "mdi:book-open-page-variant",
   microgreens: "mdi:grass",
@@ -1649,7 +1650,7 @@ class MoestuinCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { tabs: ["today", "activities", "month", "garden", "examples", "support", "microgreens", "guide", "weather", "agenda", "notebook", "plan", "yearplan", "seeds", "health", "calendar", "faq", "preferences"], ...config };
+    this._config = { tabs: ["today", "activities", "month", "raising", "garden", "examples", "support", "microgreens", "guide", "weather", "agenda", "notebook", "plan", "yearplan", "seeds", "health", "calendar", "faq", "preferences"], ...config };
     // The sidebar app has buttons for the preferences and the questions, so the card there goes without those tabs.
     if (config.preferences === false) this._config.tabs = this._config.tabs.filter((tab) => !["preferences", "faq"].includes(tab));
     if (!this._tab || !this._config.tabs.includes(this._tab)) {
@@ -1976,6 +1977,11 @@ class MoestuinCard extends HTMLElement {
       this._updatePests();
       return;
     }
+    // And for the trays and the sowing calendar.
+    if (this._tab === "raising" && this._raising?.isConnected && this.shadowRoot.activeElement === this._raising) {
+      this._updateRaising();
+      return;
+    }
     // And for the supporting plants.
     if (this._tab === "support" && this._support?.isConnected && this.shadowRoot.activeElement === this._support) {
       this._updateSupport();
@@ -2028,6 +2034,7 @@ class MoestuinCard extends HTMLElement {
     this._mountCheckups();
     this._mountPests();
     this._mountSupport();
+    this._mountRaising();
     this._mountFaq();
     this._mountNotebook();
     this._mountSeeds();
@@ -3749,7 +3756,7 @@ class MoestuinCard extends HTMLElement {
     if (!Object.keys(p.soils || {}).length) return "";
     this._loadSoil();
     const soils = Object.fromEntries(Object.entries(p.soils).map(([soil, fit]) => [soil, { fit, help: soil === p.ground ? p.ground_help : null }]));
-    return `<moestuin-soil-fit language="${this._lang}" own="${esc(p.ground || "")}" soils="${esc(JSON.stringify(soils))}"></moestuin-soil-fit>`;
+    return `<moestuin-soil-fit language="${this._lang}" own="${esc(p.ground || "")}" soils="${esc(JSON.stringify(soils))}" acidity="${esc(JSON.stringify(p.acidity || null))}"></moestuin-soil-fit>`;
   }
 
   _mountSoil() {
@@ -3792,6 +3799,47 @@ class MoestuinCard extends HTMLElement {
       hass: this._hass, language: this._lang, dark: Boolean(this._hass.themes?.darkMode),
       states: ["garden", "year_plan", "crop_database", "pests"].map((key) => this._state(key)),
       icon: (item) => this._icon(item),
+    };
+  }
+
+  // ---------- sowing indoors (moestuin-garden-raising.js) ----------
+
+  _render_raising() {
+    return `<div id="raising-slot"></div>`;
+  }
+
+  _mountRaising() {
+    const slot = this.shadowRoot.querySelector("#raising-slot");
+    if (!slot) return;
+    if (!this._raising) {
+      this._raising = document.createElement("moestuin-garden-raising");
+      if (!customElements.get("moestuin-garden-raising")) {
+        import(new URL(`./moestuin-garden-raising.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
+          console.error("Harvestino: could not load sowing indoors", err)
+        );
+      }
+    }
+    slot.replaceWith(this._raising);
+    // Until the file is there the element knows no context yet.
+    customElements.whenDefined("moestuin-garden-raising").then(() => this._updateRaising());
+  }
+
+  _updateRaising() {
+    const language = this._lang;
+    const call = (name, data) => this._hass.callService("moestuin", name, data, undefined, false);
+    this._raising.context = {
+      language, dark: Boolean(this._hass.themes?.darkMode), fahrenheit: this._units.fahrenheit, look: this._looking,
+      version: ["garden", "crop_database"].map((key) => this._state(key)?.last_updated).join(),
+      icon: (crop) => this._iconUrl(crop),
+      openPlant: (id) => this._openPlant(id),
+      load: () => this._hass.connection.sendMessagePromise({ type: "moestuin/raising", language }),
+      saveTray: async ({ id, ...tray }) => (await this._hass.callService("moestuin", "save_sow_tray", { ...(id ? { tray: id } : {}), ...tray }, undefined, false, true)).response.id,
+      deleteTray: (id) => call("delete_sow_tray", { tray: id }),
+      sow: ({ tray, crop_id, variety, plant, cells, date }) => call("sow_in_tray", { tray, cells, date, ...(plant ? { plant } : { crop: variety ?? crop_id }) }),
+      check: (data) => call("check_seedlings", data),
+      prick: (plant) => call("log_action", { plant, action: "prick_out" }),
+      move: (data) => call("plant_from_tray", data),
+      remove: (plant) => this._todo("remove_item", { item: plant }),
     };
   }
 
@@ -3942,7 +3990,7 @@ class MoestuinCard extends HTMLElement {
   _todo(service, data) {
     const entity = this._ids.my_garden;
     if (!entity) return;
-    this._hass.callService("todo", service, data, { entity_id: entity });
+    return this._hass.callService("todo", service, data, { entity_id: entity });
   }
 
   _moreInfo(entityId) {

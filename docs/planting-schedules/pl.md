@@ -77,7 +77,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | marzec - kwiecień |  | maj | czerwiec - październik |
 | Pachnotka | marzec - kwiecień |  | maj - czerwiec | czerwiec - wrzesień |
 | Pak choi |  | kwiecień - maj, lipiec - sierpień |  | maj - czerwiec, sierpień - październik |
-| Papryka ostra | luty - marzec |  | maj - czerwiec | sierpień - październik |
+| Papryka ostra | styczeń - marzec |  | maj - czerwiec | sierpień - październik |
 | Papryka słodka | luty - marzec |  | maj - czerwiec | sierpień - październik |
 | Pasternak |  | marzec - maj |  | październik - luty |
 | Pietruszka korzeniowa |  | marzec - maj |  | wrzesień - grudzień |
@@ -196,7 +196,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | luty - kwiecień |  | kwiecień - maj | maj - listopad |
 | Pachnotka | marzec - kwiecień |  | maj - czerwiec | czerwiec - wrzesień |
 | Pak choi |  | marzec - maj, lipiec - wrzesień |  | kwiecień - czerwiec, sierpień - listopad |
-| Papryka ostra | luty - marzec |  | maj - czerwiec | sierpień - październik |
+| Papryka ostra | styczeń - marzec |  | maj - czerwiec | sierpień - październik |
 | Papryka słodka | luty - marzec |  | maj - czerwiec | sierpień - październik |
 | Pasternak |  | luty - maj |  | październik - luty |
 | Pietruszka korzeniowa |  | luty - maj |  | wrzesień - grudzień |
@@ -316,7 +316,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | marzec - kwiecień |  | maj | czerwiec - październik |
 | Pachnotka | marzec - kwiecień |  | maj - czerwiec | czerwiec - wrzesień |
 | Pak choi |  | kwiecień - maj, lipiec - sierpień |  | maj - czerwiec, sierpień - październik |
-| Papryka ostra | luty - marzec |  | maj - czerwiec | sierpień - październik |
+| Papryka ostra | styczeń - marzec |  | maj - czerwiec | sierpień - październik |
 | Papryka słodka | luty - marzec |  | maj - czerwiec | sierpień - październik |
 | Pasternak |  | marzec - maj |  | październik - grudzień |
 | Pietruszka korzeniowa |  | marzec - maj |  | wrzesień - grudzień |
@@ -394,9 +394,9 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Fasola tyczna | kwiecień | maj - czerwiec | maj - czerwiec | lipiec - październik |
 | Fenkuł | kwiecień | czerwiec - lipiec | kwiecień - lipiec | sierpień - listopad |
 | Gorczyca biała (nawóz zielony) |  | marzec - październik |  | kwiecień - listopad |
-| Groch |  | marzec - czerwiec |  | maj - sierpień |
-| Groch łuskowy |  | marzec - maj |  | maj - sierpień |
-| Groszek cukrowy |  | marzec - czerwiec |  | maj - sierpień |
+| Groch |  | marzec - maj |  | maj - lipiec |
+| Groch łuskowy |  | marzec - maj |  | maj - lipiec |
+| Groszek cukrowy |  | marzec - maj |  | maj - lipiec |
 | Hyzop | marzec - kwiecień |  | kwiecień - maj | maj - październik |
 | Jarmuż |  | marzec - czerwiec | czerwiec - lipiec | październik - luty |
 | Jarmuż toskański | kwiecień | maj | czerwiec - lipiec | październik - grudzień |
@@ -412,8 +412,8 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Karczoch | luty - marzec |  | kwiecień - maj | czerwiec - październik |
 | Klajtonia przeszyta |  | sierpień - październik |  | marzec, październik - grudzień |
 | Kocanka włoska |  |  | marzec - maj | kwiecień - październik |
-| Kolendra |  | marzec - wrzesień |  | kwiecień - listopad |
-| Koper |  | marzec - lipiec |  | maj - październik |
+| Kolendra |  | marzec - maj, sierpień - wrzesień |  | kwiecień - lipiec, wrzesień - listopad |
+| Koper |  | marzec - maj |  | maj - lipiec |
 | Krwiściąg mniejszy |  | marzec - maj, sierpień - wrzesień |  | kwiecień - listopad |
 | Kukurydza cukrowa | kwiecień - maj | maj - czerwiec | maj - czerwiec | sierpień - październik |
 | Lawenda | luty - marzec |  | marzec - maj | maj - sierpień |
@@ -435,7 +435,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | marzec - kwiecień |  | kwiecień - maj | maj - listopad |
 | Pachnotka | marzec - kwiecień |  | maj - czerwiec | czerwiec - październik |
 | Pak choi |  | marzec - maj, lipiec - wrzesień |  | kwiecień - czerwiec, sierpień - listopad |
-| Papryka ostra | luty - marzec |  | maj - czerwiec | sierpień - październik |
+| Papryka ostra | styczeń - marzec |  | maj - czerwiec | sierpień - październik |
 | Papryka słodka | luty - marzec |  | maj - czerwiec | sierpień - październik |
 | Pasternak |  | marzec - maj |  | październik - grudzień |
 | Pietruszka korzeniowa |  | marzec - maj |  | wrzesień - grudzień |
@@ -447,17 +447,17 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Radicchio |  | czerwiec - lipiec |  | wrzesień - grudzień |
 | Roszponka |  | sierpień - październik |  | marzec, październik - grudzień |
 | Rozmaryn |  |  | marzec - czerwiec | styczeń - grudzień |
-| Rukiew wodna |  | marzec - wrzesień |  | kwiecień - listopad |
-| Rukola |  | marzec - październik |  | kwiecień - listopad |
+| Rukiew wodna |  | marzec - maj, sierpień - wrzesień |  | kwiecień - lipiec, wrzesień - listopad |
+| Rukola |  | marzec - maj, sierpień - październik |  | kwiecień - lipiec, wrzesień - listopad |
 | Rumianek |  | marzec - maj, wrzesień - październik |  | maj - sierpień |
 | Rzepa |  | marzec - kwiecień, lipiec - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
 | Rzepa liściowa |  | marzec - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - listopad |
-| Rzeżucha ogrodowa |  | marzec - październik |  | kwiecień - listopad |
+| Rzeżucha ogrodowa |  | marzec - maj, sierpień - październik |  | kwiecień - lipiec, wrzesień - listopad |
 | Rzodkiew daikon |  | marzec - kwiecień, lipiec - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
-| Rzodkiewka |  | marzec - październik |  | kwiecień - listopad |
-| Sałata | luty - marzec | marzec - wrzesień | marzec - sierpień | kwiecień - listopad |
+| Rzodkiewka |  | marzec - maj, sierpień - październik |  | kwiecień - lipiec, wrzesień - listopad |
+| Sałata | luty - marzec | marzec - czerwiec, sierpień - wrzesień | marzec - czerwiec, sierpień | kwiecień - listopad |
 | Sałata lodowa | luty - kwiecień | marzec - czerwiec | marzec - czerwiec | maj - październik |
-| Sałata rzymska | luty - marzec | marzec - lipiec | marzec - maj | maj - październik |
+| Sałata rzymska | luty - marzec | marzec - czerwiec | marzec - maj | maj - październik |
 | Seler korzeniowy | luty - marzec |  | kwiecień - czerwiec | wrzesień - listopad |
 | Seler listkowy | marzec - kwiecień | marzec - lipiec | kwiecień - czerwiec | maj - listopad |
 | Seler naciowy | marzec - kwiecień |  | kwiecień - czerwiec | sierpień - listopad |
@@ -474,7 +474,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Topinambur |  |  | marzec - kwiecień | październik - marzec |
 | Trawa cytrynowa | luty - marzec |  | maj - czerwiec | sierpień - październik |
 | Truskawka |  |  | marzec - kwiecień, sierpień - wrzesień | maj - lipiec |
-| Trybula |  | marzec - październik |  | kwiecień - listopad |
+| Trybula |  | marzec - maj, sierpień - październik |  | kwiecień - lipiec, wrzesień - listopad |
 | Tymianek | marzec - kwiecień |  | marzec - czerwiec | kwiecień - listopad |
 | Wawrzyn szlachetny |  |  | kwiecień - maj | styczeń - grudzień |
 | Ziemniak |  |  | kwiecień - maj | czerwiec - październik |
@@ -554,7 +554,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | marzec - kwiecień |  | maj | lipiec - październik |
 | Pachnotka | marzec - kwiecień |  | czerwiec | lipiec - wrzesień |
 | Pak choi |  | kwiecień - maj, lipiec - sierpień |  | czerwiec - lipiec, wrzesień - październik |
-| Papryka ostra | luty - marzec |  | czerwiec | wrzesień - październik |
+| Papryka ostra | styczeń - marzec |  | czerwiec | wrzesień - październik |
 | Papryka słodka | luty - marzec |  | czerwiec | wrzesień - październik |
 | Pasternak |  | kwiecień - maj |  | październik - luty |
 | Pietruszka korzeniowa |  | kwiecień - maj |  | wrzesień - grudzień |
@@ -673,7 +673,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | marzec - kwiecień |  | maj | lipiec - październik |
 | Pachnotka | marzec - kwiecień |  | czerwiec | lipiec - wrzesień |
 | Pak choi |  | maj, lipiec - sierpień |  | czerwiec - lipiec, wrzesień - październik |
-| Papryka ostra | luty - marzec |  | czerwiec | wrzesień |
+| Papryka ostra | styczeń - marzec |  | czerwiec | wrzesień |
 | Papryka słodka | luty - marzec |  | czerwiec | wrzesień |
 | Pasternak |  | maj |  | październik |
 | Pietruszka korzeniowa |  | maj |  | wrzesień - październik |
@@ -752,9 +752,9 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Fasola tyczna | marzec - kwiecień | kwiecień - czerwiec | kwiecień - czerwiec | czerwiec - październik |
 | Fenkuł | marzec - kwiecień | czerwiec - lipiec | kwiecień - lipiec | sierpień - listopad |
 | Gorczyca biała (nawóz zielony) |  | luty - październik |  | kwiecień - listopad |
-| Groch |  | luty - czerwiec |  | maj - sierpień |
-| Groch łuskowy |  | luty - maj |  | maj - sierpień |
-| Groszek cukrowy |  | luty - czerwiec |  | maj - sierpień |
+| Groch |  | luty - maj |  | maj - lipiec |
+| Groch łuskowy |  | luty - maj |  | maj - lipiec |
+| Groszek cukrowy |  | luty - maj |  | maj - lipiec |
 | Hyzop | luty - kwiecień |  | kwiecień - maj | maj - październik |
 | Jarmuż |  | marzec - czerwiec | czerwiec - lipiec | październik - luty |
 | Jarmuż toskański | marzec - kwiecień | maj | czerwiec - lipiec | październik - luty |
@@ -764,14 +764,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kalarepa | luty - marzec | marzec - lipiec | marzec - lipiec | maj - listopad |
 | Kapusta biała | luty - kwiecień, czerwiec - lipiec |  | kwiecień - czerwiec, sierpień - wrzesień | sierpień - grudzień |
 | Kapusta czerwona | luty - kwiecień, czerwiec - lipiec | marzec - maj, lipiec | kwiecień - czerwiec, sierpień - wrzesień | sierpień - grudzień |
-| Kapusta pekińska | czerwiec - lipiec | lipiec | lipiec - sierpień | wrzesień - listopad |
+| Kapusta pekińska | czerwiec - lipiec | sierpień | sierpień | wrzesień - listopad |
 | Kapusta stożkowa | luty - marzec | marzec - kwiecień | marzec - maj | maj - październik |
 | Kapusta włoska | luty - lipiec |  | kwiecień - wrzesień | wrzesień - luty |
 | Karczoch | luty - marzec |  | kwiecień - maj | czerwiec - październik |
-| Klajtonia przeszyta |  | sierpień - październik |  | październik - marzec |
+| Klajtonia przeszyta |  | wrzesień - październik |  | październik - marzec |
 | Kocanka włoska |  |  | marzec - maj | kwiecień - październik |
-| Kolendra |  | marzec - wrzesień |  | kwiecień - listopad |
-| Koper |  | marzec - lipiec |  | maj - październik |
+| Kolendra |  | marzec - maj, wrzesień |  | kwiecień - lipiec, październik - listopad |
+| Koper |  | marzec - maj, wrzesień |  | maj - lipiec, październik |
 | Krwiściąg mniejszy |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
 | Kukurydza cukrowa | marzec - maj | kwiecień - czerwiec | kwiecień - czerwiec | lipiec - październik |
 | Lawenda | luty - marzec |  | marzec - maj | maj - sierpień |
@@ -782,7 +782,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Melisa | luty - kwiecień | maj | kwiecień - maj | kwiecień - październik |
 | Melon | marzec - kwiecień |  | kwiecień - czerwiec | lipiec - październik |
 | Miechunka peruwiańska | luty - kwiecień |  | kwiecień - czerwiec | lipiec - październik |
-| Mizuna |  | luty - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - listopad |
+| Mizuna |  | luty - maj, wrzesień - październik |  | kwiecień - czerwiec, październik - listopad |
 | Mięta |  |  | marzec - czerwiec | kwiecień - listopad |
 | Nagietek |  | luty - maj |  | maj - listopad |
 | Nasturcja | marzec - kwiecień | kwiecień - czerwiec | kwiecień - maj | maj - październik |
@@ -792,8 +792,8 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oka | luty - kwiecień |  | kwiecień - maj | listopad - grudzień |
 | Oregano | luty - kwiecień |  | kwiecień - maj | maj - listopad |
 | Pachnotka | luty - kwiecień |  | kwiecień - czerwiec | maj - październik |
-| Pak choi |  | marzec - maj, lipiec - wrzesień |  | kwiecień - czerwiec, sierpień - listopad |
-| Papryka ostra | luty - marzec |  | kwiecień - czerwiec | lipiec - październik |
+| Pak choi |  | marzec - maj, sierpień - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
+| Papryka ostra | styczeń - marzec |  | kwiecień - czerwiec | lipiec - październik |
 | Papryka słodka | luty - marzec |  | kwiecień - czerwiec | lipiec - październik |
 | Pasternak |  | luty - maj |  | październik - luty |
 | Pietruszka korzeniowa |  | luty - maj |  | wrzesień - grudzień |
@@ -803,19 +803,19 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Portulaka pospolita |  | kwiecień - lipiec |  | maj - październik |
 | Rabarbar |  |  | luty - kwiecień, październik - listopad | kwiecień - czerwiec |
 | Radicchio |  | czerwiec - lipiec |  | wrzesień - grudzień |
-| Roszponka |  | sierpień - październik |  | październik - marzec |
+| Roszponka |  | wrzesień - październik |  | październik - marzec |
 | Rozmaryn |  |  | marzec - czerwiec | styczeń - grudzień |
-| Rukiew wodna |  | marzec - wrzesień |  | kwiecień - listopad |
-| Rukola |  | luty - październik |  | kwiecień - listopad |
+| Rukiew wodna |  | marzec - maj, wrzesień |  | kwiecień - lipiec, październik - listopad |
+| Rukola |  | luty - maj, wrzesień - październik |  | kwiecień - lipiec, październik - listopad |
 | Rumianek |  | luty - maj, wrzesień - październik |  | maj - sierpień |
-| Rzepa |  | luty - kwiecień, lipiec - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
-| Rzepa liściowa |  | luty - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - listopad |
-| Rzeżucha ogrodowa |  | luty - październik |  | kwiecień - listopad |
-| Rzodkiew daikon |  | luty - kwiecień, lipiec - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
-| Rzodkiewka |  | luty - październik |  | kwiecień - listopad |
-| Sałata | luty - marzec | luty - wrzesień | marzec - sierpień | kwiecień - listopad |
-| Sałata lodowa | luty - kwiecień | marzec - czerwiec | marzec - czerwiec | maj - październik |
-| Sałata rzymska | luty - marzec | marzec - lipiec | marzec - maj | maj - październik |
+| Rzepa |  | luty - kwiecień, sierpień - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
+| Rzepa liściowa |  | luty - maj, wrzesień - październik |  | kwiecień - czerwiec, październik - listopad |
+| Rzeżucha ogrodowa |  | luty - maj, wrzesień - październik |  | kwiecień - lipiec, październik - listopad |
+| Rzodkiew daikon |  | luty - kwiecień, sierpień - wrzesień |  | kwiecień - czerwiec, wrzesień - listopad |
+| Rzodkiewka |  | luty - maj, wrzesień - październik |  | kwiecień - lipiec, październik - listopad |
+| Sałata | luty - marzec | luty - maj, wrzesień | marzec - maj | kwiecień - lipiec, październik - listopad |
+| Sałata lodowa | luty - kwiecień | marzec - maj | marzec - maj | maj - lipiec, październik |
+| Sałata rzymska | luty - marzec | marzec - maj | marzec - maj | maj - lipiec, październik |
 | Seler korzeniowy | luty - marzec |  | kwiecień - czerwiec | wrzesień - listopad |
 | Seler listkowy | luty - kwiecień | marzec - lipiec | kwiecień - czerwiec | maj - listopad |
 | Seler naciowy | luty - kwiecień |  | kwiecień - czerwiec | sierpień - listopad |
@@ -827,12 +827,12 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Szczypiorek | luty - marzec | luty - maj | marzec - maj | kwiecień - listopad |
 | Szczypiorek czosnkowy | luty - marzec | marzec - maj | kwiecień - maj | kwiecień - listopad |
 | Szparag |  |  | marzec - kwiecień | kwiecień - czerwiec |
-| Szpinak |  | luty - kwiecień, sierpień - październik |  | kwiecień - czerwiec, wrzesień - listopad |
+| Szpinak |  | luty - kwiecień, wrzesień - październik |  | kwiecień - czerwiec, październik - listopad |
 | Szpinak nowozelandzki | marzec - kwiecień | kwiecień - maj | kwiecień - czerwiec | czerwiec - październik |
 | Topinambur |  |  | luty - kwiecień | październik - marzec |
 | Trawa cytrynowa | luty - marzec |  | maj - czerwiec | lipiec - październik |
 | Truskawka |  |  | luty - kwiecień, sierpień - wrzesień | maj - lipiec |
-| Trybula |  | luty - październik |  | kwiecień - listopad |
+| Trybula |  | luty - maj, wrzesień - październik |  | kwiecień - lipiec, październik - listopad |
 | Tymianek | luty - kwiecień |  | marzec - czerwiec | kwiecień - listopad |
 | Wawrzyn szlachetny |  |  | kwiecień - maj | styczeń - grudzień |
 | Ziemniak |  |  | marzec - maj | maj - październik |
@@ -849,14 +849,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Bakłażan | luty - marzec |  | kwiecień - czerwiec | lipiec - październik |
 | Bazylia | luty - maj |  | kwiecień - czerwiec | maj - październik |
 | Boćwina |  | luty - maj, sierpień - wrzesień |  | maj - grudzień |
-| Brokuł | luty - lipiec |  | kwiecień - wrzesień | czerwiec - grudzień |
-| Brukselka | luty - kwiecień | marzec - kwiecień | kwiecień - czerwiec | październik - luty |
+| Brokuł | luty, lipiec - sierpień |  | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Brukselka | czerwiec - lipiec | maj | wrzesień | styczeń - marzec |
 | Burak ćwikłowy |  | luty - maj, sierpień - wrzesień |  | maj - sierpień, październik - grudzień |
 | Bób |  | październik - marzec |  | kwiecień - czerwiec |
 | Cebula (z dymki) |  |  | luty - kwiecień | czerwiec - sierpień |
 | Cebula (z siewu) | styczeń - luty, wrzesień | luty - marzec, sierpień - wrzesień | marzec, październik - listopad | maj - sierpień |
 | Cebula czerwona |  |  | luty - kwiecień | czerwiec - sierpień |
-| Cebula dymka ze szczypiorem |  | luty - wrzesień |  | kwiecień - listopad |
+| Cebula dymka ze szczypiorem |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Chrzan |  |  | luty - kwiecień | październik - grudzień |
 | Cukinia | marzec - maj | kwiecień - czerwiec | kwiecień - czerwiec | czerwiec - październik |
 | Cykoria |  | maj - czerwiec |  | listopad - marzec |
@@ -864,35 +864,35 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Czosnek niedźwiedzi |  |  | wrzesień - październik | marzec - maj |
 | Cząber ogrodowy | luty - kwiecień | kwiecień - maj | kwiecień - maj | maj - październik |
 | Dynia | marzec - maj | kwiecień - czerwiec | kwiecień - czerwiec | wrzesień - październik |
-| Endywia | lipiec - sierpień | lipiec - wrzesień | sierpień - październik | wrzesień - styczeń |
-| Endywia kędzierzawa | lipiec - sierpień | lipiec - wrzesień | sierpień - październik | wrzesień - styczeń |
+| Endywia | lipiec - sierpień | wrzesień | wrzesień - październik | listopad - styczeń |
+| Endywia kędzierzawa | lipiec - sierpień | wrzesień | wrzesień - październik | listopad - styczeń |
 | Estragon |  |  | marzec - maj | maj - październik |
 | Facelia (nawóz zielony) |  | luty - październik |  | kwiecień - listopad |
 | Fasola szparagowa karłowa | marzec - kwiecień | kwiecień - lipiec | kwiecień - czerwiec | czerwiec - październik |
 | Fasola tyczna | marzec - kwiecień | kwiecień - czerwiec | kwiecień - czerwiec | czerwiec - październik |
-| Fenkuł | marzec - kwiecień | czerwiec - lipiec | kwiecień - lipiec | sierpień - listopad |
+| Fenkuł | sierpień | wrzesień | wrzesień - październik | listopad - luty |
 | Gorczyca biała (nawóz zielony) |  | luty - październik |  | kwiecień - listopad |
 | Groch |  | styczeń - marzec, październik - listopad |  | kwiecień - czerwiec |
 | Groch łuskowy |  | styczeń - marzec, październik - listopad |  | kwiecień - czerwiec |
 | Groszek cukrowy |  | styczeń - marzec, październik - listopad |  | kwiecień - czerwiec |
 | Hyzop | luty - kwiecień |  | kwiecień - maj | maj - październik |
-| Jarmuż |  | marzec, lipiec - sierpień | marzec, sierpień - wrzesień | październik - luty, maj - czerwiec |
-| Jarmuż toskański | luty, czerwiec - sierpień | marzec, lipiec - sierpień | marzec, sierpień - wrzesień | październik - luty, maj - czerwiec |
-| Kalafior | luty - kwiecień, czerwiec - lipiec |  | kwiecień - czerwiec, sierpień - wrzesień | czerwiec - grudzień |
-| Kalafior romanesco | marzec - lipiec |  | kwiecień - czerwiec, sierpień - wrzesień | sierpień - grudzień |
-| Kalafior zimujący | czerwiec - lipiec | czerwiec - lipiec | lipiec - sierpień | marzec - maj |
-| Kalarepa | luty, czerwiec - sierpień | marzec, lipiec - sierpień | marzec, sierpień - wrzesień | październik - luty, maj - czerwiec |
-| Kapusta biała | luty - kwiecień, czerwiec - lipiec |  | kwiecień - czerwiec, sierpień - wrzesień | sierpień - grudzień |
-| Kapusta czerwona | luty - kwiecień, czerwiec - lipiec | marzec - maj, lipiec | kwiecień - czerwiec, sierpień - wrzesień | sierpień - grudzień |
-| Kapusta pekińska | czerwiec - lipiec | lipiec | lipiec - sierpień | wrzesień - listopad |
-| Kapusta stożkowa | luty - marzec | marzec - kwiecień | marzec - maj | maj - październik |
-| Kapusta włoska | luty - lipiec |  | kwiecień - wrzesień | wrzesień - luty |
+| Jarmuż |  | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | listopad - luty, maj - czerwiec |
+| Jarmuż toskański | luty, lipiec - sierpień | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | listopad - luty, maj - czerwiec |
+| Kalafior | luty, lipiec - sierpień |  | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Kalafior romanesco | luty, lipiec - sierpień |  | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Kalafior zimujący | lipiec - sierpień | wrzesień | wrzesień - październik | marzec - maj |
+| Kalarepa | luty, lipiec - sierpień | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | listopad - luty, maj - czerwiec |
+| Kapusta biała | luty, lipiec - sierpień |  | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Kapusta czerwona | luty, lipiec - sierpień | marzec | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Kapusta pekińska | sierpień | wrzesień | wrzesień - październik | listopad - grudzień |
+| Kapusta stożkowa | luty, lipiec - sierpień | marzec | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
+| Kapusta włoska | luty, lipiec - sierpień |  | marzec - kwiecień, wrzesień - październik | listopad - marzec, maj - czerwiec |
 | Karczoch | luty - marzec |  | kwiecień - maj | czerwiec - październik |
 | Klajtonia przeszyta |  | luty - marzec, wrzesień - listopad |  | październik - luty, kwiecień - maj |
 | Kocanka włoska |  |  | marzec - maj | kwiecień - październik |
 | Kolendra |  | luty - kwiecień, wrzesień - listopad |  | marzec - czerwiec, październik - grudzień |
 | Koper |  | luty - kwiecień, wrzesień - listopad |  | marzec - czerwiec, październik - grudzień |
-| Krwiściąg mniejszy |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Krwiściąg mniejszy |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Kukurydza cukrowa | marzec - maj | kwiecień - czerwiec | kwiecień - czerwiec | lipiec - październik |
 | Lawenda | luty - marzec |  | marzec - maj | maj - sierpień |
 | Lippia trójlistna |  |  | kwiecień - maj | maj - październik |
@@ -906,23 +906,23 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Mięta |  |  | marzec - czerwiec | kwiecień - listopad |
 | Nagietek |  | luty - maj |  | maj - listopad |
 | Nasturcja | marzec - kwiecień | kwiecień - czerwiec | kwiecień - maj | maj - październik |
-| Ogórecznik |  | marzec - czerwiec |  | maj - październik |
-| Ogórek | marzec - maj |  | kwiecień - czerwiec | czerwiec - październik |
-| Ogórek konserwowy | marzec - maj | kwiecień - czerwiec | kwiecień - czerwiec | czerwiec - październik |
+| Ogórecznik |  | marzec - maj |  | maj - październik |
+| Ogórek | marzec - kwiecień |  | kwiecień - maj | czerwiec - wrzesień |
+| Ogórek konserwowy | marzec - kwiecień | maj - czerwiec | kwiecień - maj | czerwiec - wrzesień |
 | Oka | luty - kwiecień |  | kwiecień - maj | listopad - grudzień |
 | Oregano | luty - kwiecień |  | kwiecień - maj | maj - listopad |
 | Pachnotka | luty - kwiecień |  | kwiecień - czerwiec | maj - październik |
-| Pak choi |  | marzec - maj, lipiec - wrzesień |  | kwiecień - czerwiec, sierpień - listopad |
-| Papryka ostra | luty - marzec |  | kwiecień - czerwiec | lipiec - październik |
+| Pak choi |  | wrzesień - październik |  | październik - grudzień |
+| Papryka ostra | styczeń - marzec |  | kwiecień - czerwiec | lipiec - październik |
 | Papryka słodka | luty - marzec |  | kwiecień - czerwiec | lipiec - październik |
 | Pasternak |  | luty - maj |  | październik - luty |
 | Pietruszka korzeniowa |  | luty - maj |  | wrzesień - grudzień |
-| Pietruszka naciowa | luty - marzec | luty - lipiec | marzec - maj | kwiecień - listopad |
+| Pietruszka naciowa | luty - marzec | luty - maj | marzec - maj | kwiecień - listopad |
 | Pomidor | luty - kwiecień |  | kwiecień - czerwiec | czerwiec - październik |
 | Por | luty - marzec | marzec - kwiecień | maj - czerwiec | wrzesień - marzec |
 | Portulaka pospolita |  | kwiecień - lipiec |  | maj - październik |
 | Rabarbar |  |  | luty - kwiecień, październik - listopad | kwiecień - czerwiec |
-| Radicchio |  | lipiec - wrzesień |  | wrzesień - styczeń |
+| Radicchio |  | wrzesień |  | listopad - styczeń |
 | Roszponka |  | luty - marzec, wrzesień - listopad |  | październik - luty, kwiecień - maj |
 | Rozmaryn |  |  | marzec - czerwiec | styczeń - grudzień |
 | Rukiew wodna |  | luty - kwiecień, wrzesień - listopad |  | marzec - czerwiec, październik - grudzień |
@@ -936,14 +936,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Sałata | styczeń - luty, sierpień - wrzesień | luty - kwiecień, wrzesień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
 | Sałata lodowa | styczeń - luty, sierpień - wrzesień | luty - kwiecień, wrzesień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
 | Sałata rzymska | styczeń - luty, sierpień - wrzesień | luty - kwiecień, wrzesień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
-| Seler korzeniowy | luty - marzec |  | kwiecień - czerwiec | wrzesień - listopad |
-| Seler listkowy | luty - kwiecień | marzec - lipiec | kwiecień - czerwiec | maj - listopad |
-| Seler naciowy | luty - kwiecień |  | kwiecień - czerwiec | sierpień - listopad |
+| Seler korzeniowy | luty - marzec |  | kwiecień - maj | wrzesień - listopad |
+| Seler listkowy | luty - kwiecień | marzec - maj | kwiecień - maj | maj - listopad |
+| Seler naciowy | luty - kwiecień |  | kwiecień - maj | sierpień - listopad |
 | Skorzonera |  | luty - maj |  | październik - marzec |
 | Stewia |  |  | kwiecień - czerwiec | czerwiec - październik |
 | Szalotka |  |  | luty - kwiecień | czerwiec - sierpień |
 | Szałwia | luty - kwiecień |  | kwiecień - czerwiec | kwiecień - listopad |
-| Szczaw |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Szczaw |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Szczypiorek | luty - marzec | luty - maj | marzec - maj | kwiecień - listopad |
 | Szczypiorek czosnkowy | luty - marzec | marzec - maj | kwiecień - maj | kwiecień - listopad |
 | Szparag |  |  | marzec - kwiecień | kwiecień - czerwiec |
@@ -990,7 +990,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Facelia (nawóz zielony) |  | luty, październik - listopad |  | marzec - czerwiec |
 | Fasola szparagowa karłowa | marzec | marzec - maj, sierpień | kwiecień - maj | maj - lipiec, październik - listopad |
 | Fasola tyczna | marzec | marzec - maj, sierpień | kwiecień - maj | maj - lipiec, październik - listopad |
-| Fenkuł | lipiec - wrzesień | sierpień - wrzesień | październik - listopad | styczeń - maj |
+| Fenkuł | lipiec - wrzesień | wrzesień | październik - listopad | styczeń - maj |
 | Gorczyca biała (nawóz zielony) |  | styczeń - luty, wrzesień - listopad |  | listopad - maj |
 | Groch |  | październik - luty |  | luty - maj |
 | Groch łuskowy |  | październik - luty |  | luty - maj |
@@ -1012,7 +1012,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kocanka włoska |  |  | marzec - maj | kwiecień - październik |
 | Kolendra |  | wrzesień - marzec |  | październik - maj |
 | Koper |  | wrzesień - marzec |  | październik - maj |
-| Krwiściąg mniejszy |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Krwiściąg mniejszy |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Kukurydza cukrowa | marzec | marzec - maj | kwiecień | czerwiec - sierpień |
 | Lawenda | luty - marzec |  | marzec - maj | maj - sierpień |
 | Lippia trójlistna |  |  | kwiecień - maj | maj - październik |
@@ -1057,13 +1057,13 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Sałata lodowa | styczeń, sierpień - październik | styczeń - luty, wrzesień - listopad | luty - marzec, październik - listopad | listopad - maj |
 | Sałata rzymska | styczeń, sierpień - październik | styczeń - luty, wrzesień - listopad | luty - marzec, październik - listopad | listopad - maj |
 | Seler korzeniowy | lipiec - wrzesień |  | październik - listopad | styczeń - maj |
-| Seler listkowy | lipiec - wrzesień | sierpień - wrzesień | październik - listopad | styczeń - maj |
+| Seler listkowy | lipiec - wrzesień | wrzesień | październik - listopad | styczeń - maj |
 | Seler naciowy | lipiec - wrzesień |  | październik - listopad | styczeń - maj |
 | Skorzonera |  | styczeń - luty, październik - listopad |  | luty - maj |
 | Stewia |  |  | marzec - kwiecień | czerwiec - październik |
 | Szalotka |  |  | październik - styczeń | kwiecień - czerwiec |
 | Szałwia | luty - kwiecień |  | kwiecień - czerwiec | kwiecień - listopad |
-| Szczaw |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Szczaw |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Szczypiorek | luty - marzec | luty - maj | marzec - maj | kwiecień - listopad |
 | Szczypiorek czosnkowy | luty - marzec | marzec - maj | kwiecień - maj | kwiecień - listopad |
 | Szparag |  |  | marzec - kwiecień | kwiecień - czerwiec |
@@ -1131,7 +1131,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kocanka włoska |  |  | marzec - maj | kwiecień - październik |
 | Kolendra |  | październik - marzec |  | listopad - kwiecień |
 | Koper |  | październik - marzec |  | listopad - kwiecień |
-| Krwiściąg mniejszy |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Krwiściąg mniejszy |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Kukurydza cukrowa | wrzesień - listopad | październik - marzec | październik - listopad | styczeń - czerwiec |
 | Lawenda | luty - marzec |  | marzec - maj | maj - sierpień |
 | Lippia trójlistna |  |  | kwiecień - maj | maj - październik |
@@ -1182,7 +1182,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Stewia |  |  | marzec - kwiecień | czerwiec - październik |
 | Szalotka |  |  | październik - listopad | luty - kwiecień |
 | Szałwia | luty - kwiecień |  | kwiecień - czerwiec | kwiecień - listopad |
-| Szczaw |  | luty - maj, sierpień - wrzesień |  | kwiecień - listopad |
+| Szczaw |  | luty - maj, wrzesień |  | kwiecień - listopad |
 | Szczypiorek | luty - marzec | luty - maj | marzec - maj | kwiecień - listopad |
 | Szczypiorek czosnkowy | luty - marzec | marzec - maj | kwiecień - maj | kwiecień - listopad |
 | Szparag |  |  | marzec - kwiecień | kwiecień - czerwiec |
@@ -1271,7 +1271,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | wrzesień - październik |  | listopad | styczeń - kwiecień |
 | Pachnotka | wrzesień - październik |  | grudzień | styczeń - marzec |
 | Pak choi |  | styczeń - luty, październik - listopad |  | grudzień - styczeń, marzec - kwiecień |
-| Papryka ostra | sierpień - wrzesień |  | grudzień | marzec - kwiecień |
+| Papryka ostra | lipiec - wrzesień |  | grudzień | marzec - kwiecień |
 | Papryka słodka | sierpień - wrzesień |  | grudzień | marzec - kwiecień |
 | Pasternak |  | październik - listopad |  | kwiecień - sierpień |
 | Pietruszka korzeniowa |  | październik - listopad |  | marzec - czerwiec |
@@ -1390,7 +1390,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oregano | wrzesień - październik |  | listopad | grudzień - kwiecień |
 | Pachnotka | wrzesień - październik |  | listopad - grudzień | grudzień - marzec |
 | Pak choi |  | styczeń - luty, październik - listopad |  | luty - kwiecień, listopad - grudzień |
-| Papryka ostra | sierpień - wrzesień |  | listopad - grudzień | luty - kwiecień |
+| Papryka ostra | lipiec - wrzesień |  | listopad - grudzień | luty - kwiecień |
 | Papryka słodka | sierpień - wrzesień |  | listopad - grudzień | luty - kwiecień |
 | Pasternak |  | wrzesień - listopad |  | kwiecień - sierpień |
 | Pietruszka korzeniowa |  | wrzesień - listopad |  | marzec - czerwiec |
@@ -1468,9 +1468,9 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Fasola tyczna | wrzesień - październik | październik - grudzień | październik - grudzień | grudzień - kwiecień |
 | Fenkuł | wrzesień - październik | grudzień - styczeń | październik - styczeń | luty - maj |
 | Gorczyca biała (nawóz zielony) |  | sierpień - kwiecień |  | październik - maj |
-| Groch |  | sierpień - grudzień |  | listopad - luty |
-| Groch łuskowy |  | sierpień - listopad |  | listopad - luty |
-| Groszek cukrowy |  | sierpień - grudzień |  | listopad - luty |
+| Groch |  | sierpień - listopad |  | listopad - styczeń |
+| Groch łuskowy |  | sierpień - listopad |  | listopad - styczeń |
+| Groszek cukrowy |  | sierpień - listopad |  | listopad - styczeń |
 | Hyzop | sierpień - październik |  | październik - listopad | listopad - kwiecień |
 | Jarmuż |  | wrzesień - grudzień | grudzień - styczeń | kwiecień - sierpień |
 | Jarmuż toskański | wrzesień - październik | listopad | grudzień - styczeń | kwiecień - sierpień |
@@ -1480,14 +1480,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kalarepa | sierpień - wrzesień | wrzesień - styczeń | wrzesień - styczeń | listopad - maj |
 | Kapusta biała | grudzień - styczeń, sierpień - październik |  | luty - marzec, październik - grudzień | luty - czerwiec |
 | Kapusta czerwona | grudzień - styczeń, sierpień - październik | styczeń, wrzesień - listopad | luty - marzec, październik - grudzień | luty - czerwiec |
-| Kapusta pekińska | grudzień - styczeń | styczeń | styczeń - luty | marzec - maj |
+| Kapusta pekińska | grudzień - styczeń | luty | luty | marzec - maj |
 | Kapusta stożkowa | sierpień - wrzesień | wrzesień - październik | wrzesień - listopad | listopad - kwiecień |
 | Kapusta włoska | sierpień - styczeń |  | październik - marzec | marzec - sierpień |
 | Karczoch | sierpień - wrzesień |  | październik - listopad | grudzień - kwiecień |
-| Klajtonia przeszyta |  | luty - kwiecień |  | kwiecień - wrzesień |
+| Klajtonia przeszyta |  | marzec - kwiecień |  | kwiecień - wrzesień |
 | Kocanka włoska |  |  | wrzesień - listopad | październik - kwiecień |
-| Kolendra |  | wrzesień - marzec |  | październik - maj |
-| Koper |  | wrzesień - styczeń |  | listopad - kwiecień |
+| Kolendra |  | marzec, wrzesień - listopad |  | październik - styczeń, kwiecień - maj |
+| Koper |  | marzec, wrzesień - listopad |  | listopad - styczeń, kwiecień |
 | Krwiściąg mniejszy |  | luty - marzec, sierpień - listopad |  | październik - maj |
 | Kukurydza cukrowa | wrzesień - listopad | październik - grudzień | październik - grudzień | styczeń - kwiecień |
 | Lawenda | sierpień - wrzesień |  | wrzesień - listopad | listopad - luty |
@@ -1498,7 +1498,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Melisa | sierpień - październik | listopad | październik - listopad | październik - kwiecień |
 | Melon | wrzesień - październik |  | październik - grudzień | styczeń - kwiecień |
 | Miechunka peruwiańska | sierpień - październik |  | październik - grudzień | styczeń - kwiecień |
-| Mizuna |  | luty - kwiecień, sierpień - listopad |  | marzec - maj, październik - grudzień |
+| Mizuna |  | marzec - kwiecień, sierpień - listopad |  | kwiecień - maj, październik - grudzień |
 | Mięta |  |  | wrzesień - grudzień | październik - maj |
 | Nagietek |  | sierpień - listopad |  | listopad - maj |
 | Nasturcja | wrzesień - październik | październik - grudzień | październik - listopad | listopad - kwiecień |
@@ -1508,8 +1508,8 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Oka | sierpień - październik |  | październik - listopad | maj - czerwiec |
 | Oregano | sierpień - październik |  | październik - listopad | listopad - maj |
 | Pachnotka | sierpień - październik |  | październik - grudzień | listopad - kwiecień |
-| Pak choi |  | styczeń - marzec, wrzesień - listopad |  | luty - maj, październik - grudzień |
-| Papryka ostra | sierpień - wrzesień |  | październik - grudzień | styczeń - kwiecień |
+| Pak choi |  | luty - marzec, wrzesień - listopad |  | marzec - maj, październik - grudzień |
+| Papryka ostra | lipiec - wrzesień |  | październik - grudzień | styczeń - kwiecień |
 | Papryka słodka | sierpień - wrzesień |  | październik - grudzień | styczeń - kwiecień |
 | Pasternak |  | sierpień - listopad |  | kwiecień - sierpień |
 | Pietruszka korzeniowa |  | sierpień - listopad |  | marzec - czerwiec |
@@ -1519,19 +1519,19 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Portulaka pospolita |  | październik - styczeń |  | listopad - kwiecień |
 | Rabarbar |  |  | kwiecień - maj, sierpień - październik | październik - grudzień |
 | Radicchio |  | grudzień - styczeń |  | marzec - czerwiec |
-| Roszponka |  | luty - kwiecień |  | kwiecień - wrzesień |
+| Roszponka |  | marzec - kwiecień |  | kwiecień - wrzesień |
 | Rozmaryn |  |  | wrzesień - grudzień | styczeń - grudzień |
-| Rukiew wodna |  | wrzesień - marzec |  | październik - maj |
-| Rukola |  | sierpień - kwiecień |  | październik - maj |
+| Rukiew wodna |  | marzec, wrzesień - listopad |  | październik - styczeń, kwiecień - maj |
+| Rukola |  | marzec - kwiecień, sierpień - listopad |  | październik - styczeń, kwiecień - maj |
 | Rumianek |  | marzec - kwiecień, sierpień - listopad |  | listopad - luty |
-| Rzepa |  | styczeń - marzec, sierpień - październik |  | marzec - maj, październik - grudzień |
-| Rzepa liściowa |  | luty - kwiecień, sierpień - listopad |  | marzec - maj, październik - grudzień |
-| Rzeżucha ogrodowa |  | sierpień - kwiecień |  | październik - maj |
-| Rzodkiew daikon |  | styczeń - marzec, sierpień - październik |  | marzec - maj, październik - grudzień |
-| Rzodkiewka |  | sierpień - kwiecień |  | październik - maj |
-| Sałata | sierpień - wrzesień | sierpień - marzec | wrzesień - luty | październik - maj |
-| Sałata lodowa | sierpień - październik | wrzesień - grudzień | wrzesień - grudzień | listopad - kwiecień |
-| Sałata rzymska | sierpień - wrzesień | wrzesień - styczeń | wrzesień - listopad | listopad - kwiecień |
+| Rzepa |  | luty - marzec, sierpień - październik |  | marzec - maj, październik - grudzień |
+| Rzepa liściowa |  | marzec - kwiecień, sierpień - listopad |  | kwiecień - maj, październik - grudzień |
+| Rzeżucha ogrodowa |  | marzec - kwiecień, sierpień - listopad |  | październik - styczeń, kwiecień - maj |
+| Rzodkiew daikon |  | luty - marzec, sierpień - październik |  | marzec - maj, październik - grudzień |
+| Rzodkiewka |  | marzec - kwiecień, sierpień - listopad |  | październik - styczeń, kwiecień - maj |
+| Sałata | sierpień - wrzesień | marzec, sierpień - listopad | wrzesień - listopad | październik - styczeń, kwiecień - maj |
+| Sałata lodowa | sierpień - październik | wrzesień - listopad | wrzesień - listopad | listopad - styczeń, kwiecień |
+| Sałata rzymska | sierpień - wrzesień | wrzesień - listopad | wrzesień - listopad | listopad - styczeń, kwiecień |
 | Seler korzeniowy | sierpień - wrzesień |  | październik - grudzień | marzec - maj |
 | Seler listkowy | sierpień - październik | wrzesień - styczeń | październik - grudzień | listopad - maj |
 | Seler naciowy | sierpień - październik |  | październik - grudzień | luty - maj |
@@ -1543,12 +1543,12 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Szczypiorek | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Szczypiorek czosnkowy | sierpień - wrzesień | wrzesień - listopad | październik - listopad | październik - maj |
 | Szparag |  |  | wrzesień - październik | październik - grudzień |
-| Szpinak |  | luty - kwiecień, sierpień - październik |  | marzec - maj, październik - grudzień |
+| Szpinak |  | marzec - kwiecień, sierpień - październik |  | kwiecień - maj, październik - grudzień |
 | Szpinak nowozelandzki | wrzesień - październik | październik - listopad | październik - grudzień | grudzień - kwiecień |
 | Topinambur |  |  | sierpień - październik | kwiecień - wrzesień |
 | Trawa cytrynowa | sierpień - wrzesień |  | listopad - grudzień | styczeń - kwiecień |
 | Truskawka |  |  | luty - marzec, sierpień - październik | listopad - styczeń |
-| Trybula |  | sierpień - kwiecień |  | październik - maj |
+| Trybula |  | marzec - kwiecień, sierpień - listopad |  | październik - styczeń, kwiecień - maj |
 | Tymianek | sierpień - październik |  | wrzesień - grudzień | październik - maj |
 | Wawrzyn szlachetny |  |  | październik - listopad | styczeń - grudzień |
 | Ziemniak |  |  | wrzesień - listopad | listopad - kwiecień |
@@ -1564,14 +1564,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Bakłażan | sierpień - wrzesień |  | październik - grudzień | styczeń - kwiecień |
 | Bazylia | sierpień - listopad |  | październik - grudzień | listopad - kwiecień |
 | Boćwina |  | luty - marzec, sierpień - listopad |  | listopad - czerwiec |
-| Brokuł | sierpień - styczeń |  | październik - marzec | grudzień - czerwiec |
-| Brukselka | sierpień - październik | wrzesień - październik | październik - grudzień | kwiecień - sierpień |
+| Brokuł | styczeń - luty, sierpień |  | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Brukselka | grudzień - styczeń | listopad | marzec | lipiec - wrzesień |
 | Burak ćwikłowy |  | luty - marzec, sierpień - listopad |  | listopad - luty, kwiecień - czerwiec |
 | Bób |  | kwiecień - wrzesień |  | październik - grudzień |
 | Cebula (z dymki) |  |  | sierpień - październik | grudzień - luty |
 | Cebula (z siewu) | marzec, lipiec - sierpień | luty - marzec, sierpień - wrzesień | kwiecień - maj, wrzesień | listopad - luty |
 | Cebula czerwona |  |  | sierpień - październik | grudzień - luty |
-| Cebula dymka ze szczypiorem |  | sierpień - marzec |  | październik - maj |
+| Cebula dymka ze szczypiorem |  | marzec, sierpień - listopad |  | październik - maj |
 | Chrzan |  |  | sierpień - październik | kwiecień - czerwiec |
 | Cukinia | wrzesień - listopad | październik - grudzień | październik - grudzień | grudzień - kwiecień |
 | Cykoria |  | listopad - grudzień |  | maj - wrzesień |
@@ -1579,35 +1579,35 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Czosnek niedźwiedzi |  |  | marzec - kwiecień | wrzesień - listopad |
 | Cząber ogrodowy | sierpień - październik | październik - listopad | październik - listopad | listopad - kwiecień |
 | Dynia | wrzesień - listopad | październik - grudzień | październik - grudzień | marzec - kwiecień |
-| Endywia | styczeń - luty | styczeń - marzec | luty - kwiecień | marzec - lipiec |
-| Endywia kędzierzawa | styczeń - luty | styczeń - marzec | luty - kwiecień | marzec - lipiec |
+| Endywia | styczeń - luty | marzec | marzec - kwiecień | maj - lipiec |
+| Endywia kędzierzawa | styczeń - luty | marzec | marzec - kwiecień | maj - lipiec |
 | Estragon |  |  | wrzesień - listopad | listopad - kwiecień |
 | Facelia (nawóz zielony) |  | sierpień - kwiecień |  | październik - maj |
 | Fasola szparagowa karłowa | wrzesień - październik | październik - styczeń | październik - grudzień | grudzień - kwiecień |
 | Fasola tyczna | wrzesień - październik | październik - grudzień | październik - grudzień | grudzień - kwiecień |
-| Fenkuł | wrzesień - październik | grudzień - styczeń | październik - styczeń | luty - maj |
+| Fenkuł | luty | marzec | marzec - kwiecień | maj - sierpień |
 | Gorczyca biała (nawóz zielony) |  | sierpień - kwiecień |  | październik - maj |
 | Groch |  | kwiecień - maj, lipiec - wrzesień |  | październik - grudzień |
 | Groch łuskowy |  | kwiecień - maj, lipiec - wrzesień |  | październik - grudzień |
 | Groszek cukrowy |  | kwiecień - maj, lipiec - wrzesień |  | październik - grudzień |
 | Hyzop | sierpień - październik |  | październik - listopad | listopad - kwiecień |
-| Jarmuż |  | styczeń - luty, wrzesień | luty - marzec, wrzesień | kwiecień - sierpień, listopad - grudzień |
-| Jarmuż toskański | grudzień - luty, sierpień | styczeń - luty, wrzesień | luty - marzec, wrzesień | kwiecień - sierpień, listopad - grudzień |
-| Kalafior | grudzień - styczeń, sierpień - październik |  | luty - marzec, październik - grudzień | grudzień - czerwiec |
-| Kalafior romanesco | wrzesień - styczeń |  | luty - marzec, październik - grudzień | luty - czerwiec |
-| Kalafior zimujący | grudzień - styczeń | grudzień - styczeń | styczeń - luty | wrzesień - listopad |
-| Kalarepa | grudzień - luty, sierpień | styczeń - luty, wrzesień | luty - marzec, wrzesień | kwiecień - sierpień, listopad - grudzień |
-| Kapusta biała | grudzień - styczeń, sierpień - październik |  | luty - marzec, październik - grudzień | luty - czerwiec |
-| Kapusta czerwona | grudzień - styczeń, sierpień - październik | styczeń, wrzesień - listopad | luty - marzec, październik - grudzień | luty - czerwiec |
-| Kapusta pekińska | grudzień - styczeń | styczeń | styczeń - luty | marzec - maj |
-| Kapusta stożkowa | sierpień - wrzesień | wrzesień - październik | wrzesień - listopad | listopad - kwiecień |
-| Kapusta włoska | sierpień - styczeń |  | październik - marzec | marzec - sierpień |
+| Jarmuż |  | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | maj - sierpień, listopad - grudzień |
+| Jarmuż toskański | styczeń - luty, sierpień | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | maj - sierpień, listopad - grudzień |
+| Kalafior | styczeń - luty, sierpień |  | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Kalafior romanesco | styczeń - luty, sierpień |  | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Kalafior zimujący | styczeń - luty | marzec | marzec - kwiecień | wrzesień - listopad |
+| Kalarepa | styczeń - luty, sierpień | marzec, wrzesień | marzec - kwiecień, wrzesień - październik | maj - sierpień, listopad - grudzień |
+| Kapusta biała | styczeń - luty, sierpień |  | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Kapusta czerwona | styczeń - luty, sierpień | wrzesień | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Kapusta pekińska | luty | marzec | marzec - kwiecień | maj - czerwiec |
+| Kapusta stożkowa | styczeń - luty, sierpień | wrzesień | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
+| Kapusta włoska | styczeń - luty, sierpień |  | marzec - kwiecień, wrzesień - październik | maj - wrzesień, listopad - grudzień |
 | Karczoch | sierpień - wrzesień |  | październik - listopad | grudzień - kwiecień |
 | Klajtonia przeszyta |  | marzec - maj, sierpień - wrzesień |  | kwiecień - sierpień, październik - listopad |
 | Kocanka włoska |  |  | wrzesień - listopad | październik - kwiecień |
 | Kolendra |  | marzec - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - grudzień |
 | Koper |  | marzec - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - grudzień |
-| Krwiściąg mniejszy |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Krwiściąg mniejszy |  | marzec, sierpień - listopad |  | październik - maj |
 | Kukurydza cukrowa | wrzesień - listopad | październik - grudzień | październik - grudzień | styczeń - kwiecień |
 | Lawenda | sierpień - wrzesień |  | wrzesień - listopad | listopad - luty |
 | Lippia trójlistna |  |  | październik - listopad | listopad - kwiecień |
@@ -1621,23 +1621,23 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Mięta |  |  | wrzesień - grudzień | październik - maj |
 | Nagietek |  | sierpień - listopad |  | listopad - maj |
 | Nasturcja | wrzesień - październik | październik - grudzień | październik - listopad | listopad - kwiecień |
-| Ogórecznik |  | wrzesień - grudzień |  | listopad - kwiecień |
-| Ogórek | wrzesień - listopad |  | październik - grudzień | grudzień - kwiecień |
-| Ogórek konserwowy | wrzesień - listopad | październik - grudzień | październik - grudzień | grudzień - kwiecień |
+| Ogórecznik |  | wrzesień - listopad |  | listopad - kwiecień |
+| Ogórek | wrzesień - październik |  | październik - listopad | grudzień - marzec |
+| Ogórek konserwowy | wrzesień - październik | listopad - grudzień | październik - listopad | grudzień - marzec |
 | Oka | sierpień - październik |  | październik - listopad | maj - czerwiec |
 | Oregano | sierpień - październik |  | październik - listopad | listopad - maj |
 | Pachnotka | sierpień - październik |  | październik - grudzień | listopad - kwiecień |
-| Pak choi |  | styczeń - marzec, wrzesień - listopad |  | luty - maj, październik - grudzień |
-| Papryka ostra | sierpień - wrzesień |  | październik - grudzień | styczeń - kwiecień |
+| Pak choi |  | marzec - kwiecień |  | kwiecień - czerwiec |
+| Papryka ostra | lipiec - wrzesień |  | październik - grudzień | styczeń - kwiecień |
 | Papryka słodka | sierpień - wrzesień |  | październik - grudzień | styczeń - kwiecień |
 | Pasternak |  | sierpień - listopad |  | kwiecień - sierpień |
 | Pietruszka korzeniowa |  | sierpień - listopad |  | marzec - czerwiec |
-| Pietruszka naciowa | sierpień - wrzesień | sierpień - styczeń | wrzesień - listopad | październik - maj |
+| Pietruszka naciowa | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Pomidor | sierpień - październik |  | październik - grudzień | grudzień - kwiecień |
 | Por | sierpień - wrzesień | wrzesień - październik | listopad - grudzień | marzec - wrzesień |
 | Portulaka pospolita |  | październik - styczeń |  | listopad - kwiecień |
 | Rabarbar |  |  | kwiecień - maj, sierpień - październik | październik - grudzień |
-| Radicchio |  | styczeń - marzec |  | marzec - lipiec |
+| Radicchio |  | marzec |  | maj - lipiec |
 | Roszponka |  | marzec - maj, sierpień - wrzesień |  | kwiecień - sierpień, październik - listopad |
 | Rozmaryn |  |  | wrzesień - grudzień | styczeń - grudzień |
 | Rukiew wodna |  | marzec - maj, sierpień - październik |  | kwiecień - czerwiec, wrzesień - grudzień |
@@ -1651,14 +1651,14 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Sałata | luty - marzec, lipiec - sierpień | marzec - kwiecień, sierpień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
 | Sałata lodowa | luty - marzec, lipiec - sierpień | marzec - kwiecień, sierpień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
 | Sałata rzymska | luty - marzec, lipiec - sierpień | marzec - kwiecień, sierpień - październik | marzec - maj, wrzesień - listopad | kwiecień - czerwiec, październik - grudzień |
-| Seler korzeniowy | sierpień - wrzesień |  | październik - grudzień | marzec - maj |
-| Seler listkowy | sierpień - październik | wrzesień - styczeń | październik - grudzień | listopad - maj |
-| Seler naciowy | sierpień - październik |  | październik - grudzień | luty - maj |
+| Seler korzeniowy | sierpień - wrzesień |  | październik - listopad | marzec - maj |
+| Seler listkowy | sierpień - październik | wrzesień - listopad | październik - listopad | listopad - maj |
+| Seler naciowy | sierpień - październik |  | październik - listopad | luty - maj |
 | Skorzonera |  | sierpień - listopad |  | kwiecień - wrzesień |
 | Stewia |  |  | październik - grudzień | grudzień - kwiecień |
 | Szalotka |  |  | sierpień - październik | grudzień - luty |
 | Szałwia | sierpień - październik |  | październik - grudzień | październik - maj |
-| Szczaw |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Szczaw |  | marzec, sierpień - listopad |  | październik - maj |
 | Szczypiorek | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Szczypiorek czosnkowy | sierpień - wrzesień | wrzesień - listopad | październik - listopad | październik - maj |
 | Szparag |  |  | wrzesień - październik | październik - grudzień |
@@ -1704,7 +1704,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Facelia (nawóz zielony) |  | kwiecień - maj, sierpień |  | wrzesień - grudzień |
 | Fasola szparagowa karłowa | wrzesień | luty, wrzesień - listopad | październik - listopad | listopad - styczeń, kwiecień - maj |
 | Fasola tyczna | wrzesień | luty, wrzesień - listopad | październik - listopad | listopad - styczeń, kwiecień - maj |
-| Fenkuł | styczeń - marzec | luty - marzec | kwiecień - maj | lipiec - listopad |
+| Fenkuł | styczeń - marzec | marzec | kwiecień - maj | lipiec - listopad |
 | Gorczyca biała (nawóz zielony) |  | marzec - maj, lipiec - sierpień |  | maj - listopad |
 | Groch |  | kwiecień - sierpień |  | sierpień - listopad |
 | Groch łuskowy |  | kwiecień - sierpień |  | sierpień - listopad |
@@ -1726,7 +1726,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kocanka włoska |  |  | wrzesień - listopad | październik - kwiecień |
 | Kolendra |  | marzec - wrzesień |  | kwiecień - listopad |
 | Koper |  | marzec - wrzesień |  | kwiecień - listopad |
-| Krwiściąg mniejszy |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Krwiściąg mniejszy |  | marzec, sierpień - listopad |  | październik - maj |
 | Kukurydza cukrowa | wrzesień | wrzesień - listopad | październik | grudzień - luty |
 | Lawenda | sierpień - wrzesień |  | wrzesień - listopad | listopad - luty |
 | Lippia trójlistna |  |  | październik - listopad | listopad - kwiecień |
@@ -1771,13 +1771,13 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Sałata lodowa | luty - kwiecień, lipiec | marzec - maj, lipiec - sierpień | kwiecień - maj, sierpień - wrzesień | maj - listopad |
 | Sałata rzymska | luty - kwiecień, lipiec | marzec - maj, lipiec - sierpień | kwiecień - maj, sierpień - wrzesień | maj - listopad |
 | Seler korzeniowy | styczeń - marzec |  | kwiecień - maj | lipiec - listopad |
-| Seler listkowy | styczeń - marzec | luty - marzec | kwiecień - maj | lipiec - listopad |
+| Seler listkowy | styczeń - marzec | marzec | kwiecień - maj | lipiec - listopad |
 | Seler naciowy | styczeń - marzec |  | kwiecień - maj | lipiec - listopad |
 | Skorzonera |  | kwiecień - maj, lipiec - sierpień |  | sierpień - listopad |
 | Stewia |  |  | wrzesień - październik | grudzień - kwiecień |
 | Szalotka |  |  | kwiecień - lipiec | październik - grudzień |
 | Szałwia | sierpień - październik |  | październik - grudzień | październik - maj |
-| Szczaw |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Szczaw |  | marzec, sierpień - listopad |  | październik - maj |
 | Szczypiorek | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Szczypiorek czosnkowy | sierpień - wrzesień | wrzesień - listopad | październik - listopad | październik - maj |
 | Szparag |  |  | wrzesień - październik | październik - grudzień |
@@ -1845,7 +1845,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kocanka włoska |  |  | wrzesień - listopad | październik - kwiecień |
 | Kolendra |  | marzec - wrzesień |  | kwiecień - październik |
 | Koper |  | marzec - wrzesień |  | kwiecień - październik |
-| Krwiściąg mniejszy |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Krwiściąg mniejszy |  | marzec, sierpień - listopad |  | październik - maj |
 | Kukurydza cukrowa | sierpień | styczeń - luty, sierpień - październik | wrzesień | listopad - styczeń, kwiecień - maj |
 | Lawenda | sierpień - wrzesień |  | wrzesień - listopad | listopad - luty |
 | Lippia trójlistna |  |  | październik - listopad | listopad - kwiecień |
@@ -1896,7 +1896,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Stewia |  |  | wrzesień - październik | grudzień - kwiecień |
 | Szalotka |  |  | kwiecień - maj | sierpień - listopad |
 | Szałwia | sierpień - październik |  | październik - grudzień | październik - maj |
-| Szczaw |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Szczaw |  | marzec, sierpień - listopad |  | październik - maj |
 | Szczypiorek | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Szczypiorek czosnkowy | sierpień - wrzesień | wrzesień - listopad | październik - listopad | październik - maj |
 | Szparag |  |  | wrzesień - październik | październik - grudzień |
@@ -1963,7 +1963,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Kocanka włoska |  |  | wrzesień - listopad | październik - kwiecień |
 | Kolendra |  | kwiecień - wrzesień |  | maj - październik |
 | Koper |  | kwiecień - wrzesień |  | maj - październik |
-| Krwiściąg mniejszy |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Krwiściąg mniejszy |  | marzec, sierpień - listopad |  | październik - maj |
 | Kukurydza cukrowa | marzec - maj | kwiecień - wrzesień | kwiecień - maj | lipiec - grudzień |
 | Lawenda | sierpień - wrzesień |  | wrzesień - listopad | listopad - luty |
 | Lippia trójlistna |  |  | październik - listopad | listopad - kwiecień |
@@ -2014,7 +2014,7 @@ Orientacyjne terminy w pełnych miesiącach. Zawsze sprawdzaj pogodę i ostatnie
 | Stewia |  |  | wrzesień - październik | grudzień - kwiecień |
 | Szalotka |  |  | kwiecień - maj | sierpień - październik |
 | Szałwia | sierpień - październik |  | październik - grudzień | październik - maj |
-| Szczaw |  | luty - marzec, sierpień - listopad |  | październik - maj |
+| Szczaw |  | marzec, sierpień - listopad |  | październik - maj |
 | Szczypiorek | sierpień - wrzesień | sierpień - listopad | wrzesień - listopad | październik - maj |
 | Szczypiorek czosnkowy | sierpień - wrzesień | wrzesień - listopad | październik - listopad | październik - maj |
 | Szparag |  |  | wrzesień - październik | październik - grudzień |

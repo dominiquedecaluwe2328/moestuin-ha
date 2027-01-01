@@ -866,8 +866,11 @@ def zone_months(
         return {action: tuple(months[action] or ()) for action in given}
     lowest = 5.0 if min_temp_c is None else float(min_temp_c)
     tender = lowest >= 0
-    calendars = load_calendars() if zone in (NORDIC, MILD, INLAND, *TURNED_AROUND) else {}
-    group = calendars.get("zones", {}).get(zone, {}).get(calendars.get("groups", {}).get(crop_id), {})
+    calendars = load_calendars() if zone in (NORDIC, MILD, INLAND, PLAINS, *TURNED_AROUND) else {}
+    own_zone = calendars.get("zones", {}).get(zone, {})
+    group = own_zone.get(crop_id) or own_zone.get(calendars.get("groups", {}).get(crop_id), {})
+    heat = calendars.get("heat", {})
+    hot = heat.get("zones", {}).get(zone, {}).get(heat.get("crops", {}).get(crop_id), {})
     extra = calendars.get("extra", {}).get(zone, {}).get(crop_id, {})
     result = {}
     for action, own in given.items():
@@ -889,6 +892,9 @@ def zone_months(
             changed = _warm(action, own, tender)
         else:
             changed = _continental(action, own, lowest)
+        if action in hot and action not in group and 0 < len(own) < 12:
+            # Too hot: wait until the month after.
+            changed = set(changed) - set(hot[action]) or {max(hot[action]) + 1}
         result[action] = tuple(sorted(changed))
     return result
 

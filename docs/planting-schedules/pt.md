@@ -85,7 +85,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | março - abril |  | abril - maio | maio - outubro |
 | Loureiro |  |  | maio | janeiro - dezembro |
 | Lúcia-lima |  |  | maio | junho - setembro |
-| Malagueta | fevereiro - março |  | maio - junho | agosto - outubro |
+| Malagueta | janeiro - março |  | maio - junho | agosto - outubro |
 | Manjericão | março - maio |  | maio - junho | junho - setembro |
 | Manjerona | março - abril |  | maio - junho | junho - setembro |
 | Melancia | abril - maio |  | junho | agosto - setembro |
@@ -204,7 +204,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | fevereiro - abril |  | março - maio | abril - novembro |
 | Loureiro |  |  | abril - maio | janeiro - dezembro |
 | Lúcia-lima |  |  | abril - maio | maio - outubro |
-| Malagueta | fevereiro - março |  | maio - junho | agosto - outubro |
+| Malagueta | janeiro - março |  | maio - junho | agosto - outubro |
 | Manjericão | março - maio |  | maio - junho | junho - setembro |
 | Manjerona | março - abril |  | maio - junho | junho - setembro |
 | Melancia | abril - maio |  | maio - junho | agosto - setembro |
@@ -324,7 +324,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | março - abril |  | abril - maio | maio - outubro |
 | Loureiro |  |  | maio | janeiro - dezembro |
 | Lúcia-lima |  |  | maio | junho - setembro |
-| Malagueta | fevereiro - março |  | maio - junho | agosto - outubro |
+| Malagueta | janeiro - março |  | maio - junho | agosto - outubro |
 | Manjericão | março - maio |  | maio - junho | junho - setembro |
 | Manjerona | março - abril |  | maio - junho | junho - setembro |
 | Melancia | abril - maio |  | junho | agosto - setembro |
@@ -369,16 +369,16 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 |---|---|---|---|---|
 | Abóbora | abril - maio | maio - junho | maio - junho | setembro - outubro |
 | Acelga |  | março - julho |  | maio - novembro |
-| Agrião |  | março - setembro |  | abril - novembro |
-| Agrião-de-jardim |  | março - outubro |  | abril - novembro |
+| Agrião |  | março - maio, agosto - setembro |  | abril - julho, setembro - novembro |
+| Agrião-de-jardim |  | março - maio, agosto - outubro |  | abril - julho, setembro - novembro |
 | Aipo | março - abril |  | abril - junho | agosto - novembro |
 | Aipo de folha | março - abril | março - julho | abril - junho | maio - novembro |
 | Aipo-rábano | fevereiro - março |  | abril - junho | setembro - novembro |
 | Alcachofra | fevereiro - março |  | abril - maio | junho - outubro |
 | Alecrim |  |  | março - junho | janeiro - dezembro |
-| Alface | fevereiro - março | março - setembro | março - agosto | abril - novembro |
+| Alface | fevereiro - março | março - junho, agosto - setembro | março - junho, agosto | abril - novembro |
 | Alface-icebergue | fevereiro - abril | março - junho | março - junho | maio - outubro |
-| Alface-romana | fevereiro - março | março - julho | março - maio | maio - outubro |
+| Alface-romana | fevereiro - março | março - junho | março - maio | maio - outubro |
 | Alfazema | fevereiro - março |  | março - maio | maio - agosto |
 | Alho |  |  | março, outubro - novembro | maio - julho |
 | Alho-dos-ursos |  |  | setembro - outubro | março - maio |
@@ -402,9 +402,9 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Cebolinho | fevereiro - março | março - maio | março - maio | abril - novembro |
 | Cebolinho-chinês | março | março - maio | abril - maio | abril - novembro |
 | Cenoura |  | março - julho |  | maio - novembro |
-| Cerefólio |  | março - outubro |  | abril - novembro |
+| Cerefólio |  | março - maio, agosto - outubro |  | abril - julho, setembro - novembro |
 | Chalota |  |  | março - abril | junho - agosto |
-| Coentros |  | março - setembro |  | abril - novembro |
+| Coentros |  | março - maio, agosto - setembro |  | abril - julho, setembro - novembro |
 | Couve-chinesa | junho - julho | julho | julho - agosto | setembro - novembro |
 | Couve-coração | fevereiro - março | março - abril | março - maio | maio - outubro |
 | Couve-de-bruxelas | março - abril | março - abril | abril - junho | outubro - dezembro |
@@ -417,15 +417,15 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Couve-rábano | março | março - julho | março - julho | maio - novembro |
 | Couve-toscana | abril | maio | junho - julho | outubro - dezembro |
 | Curgete | abril - maio | maio - junho | maio - junho | julho - outubro |
-| Endro |  | março - julho |  | maio - outubro |
+| Endro |  | março - maio |  | maio - julho |
 | Endívia | maio - junho | junho - julho | julho - agosto | agosto - novembro |
 | Endívia-belga |  | maio - junho |  | novembro - março |
 | Endívia-frisada | maio - junho | junho - setembro | junho - agosto | agosto - novembro |
 | Erva-cidreira | março - abril | maio | abril - maio | abril - outubro |
 | Erva-príncipe | fevereiro - março |  | maio - junho | agosto - outubro |
-| Ervilha |  | março - junho |  | maio - agosto |
-| Ervilha seca |  | março - maio |  | maio - agosto |
-| Ervilha-torta |  | março - junho |  | maio - agosto |
+| Ervilha |  | março - maio |  | maio - julho |
+| Ervilha seca |  | março - maio |  | maio - julho |
+| Ervilha-torta |  | março - maio |  | maio - julho |
 | Escorcioneira |  | março - maio |  | outubro - março |
 | Espargo |  |  | março - abril | abril - junho |
 | Espinafre |  | março - abril, agosto - outubro |  | abril - junho, setembro - novembro |
@@ -443,7 +443,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | março - abril |  | março - maio | abril - novembro |
 | Loureiro |  |  | abril - maio | janeiro - dezembro |
 | Lúcia-lima |  |  | abril - maio | maio - outubro |
-| Malagueta | fevereiro - março |  | maio - junho | agosto - outubro |
+| Malagueta | janeiro - março |  | maio - junho | agosto - outubro |
 | Manjericão | março - maio |  | maio - junho | junho - outubro |
 | Manjerona | março - abril |  | maio - junho | junho - outubro |
 | Melancia | abril - maio |  | maio - junho | agosto - outubro |
@@ -463,13 +463,13 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Perpétua-das-areias |  |  | março - maio | abril - outubro |
 | Pimento | fevereiro - março |  | maio - junho | agosto - outubro |
 | Pimpinela |  | março - maio, agosto - setembro |  | abril - novembro |
-| Rabanete |  | março - outubro |  | abril - novembro |
+| Rabanete |  | março - maio, agosto - outubro |  | abril - julho, setembro - novembro |
 | Rabanete-daikon |  | março - abril, julho - setembro |  | abril - junho, setembro - novembro |
 | Radicchio |  | junho - julho |  | setembro - dezembro |
 | Repolho | março - abril |  | abril - junho | agosto - novembro |
 | Ruibarbo |  |  | março - abril, outubro - novembro | abril - junho |
 | Rábano-picante |  |  | março - abril | outubro - dezembro |
-| Rúcula |  | março - outubro |  | abril - novembro |
+| Rúcula |  | março - maio, agosto - outubro |  | abril - julho, setembro - novembro |
 | Salsa | fevereiro - março | março - julho | março - maio | abril - novembro |
 | Salsa de raiz |  | março - maio |  | setembro - dezembro |
 | Salva | março - abril |  | abril - junho | abril - novembro |
@@ -562,7 +562,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | março - abril |  | abril - maio | junho - outubro |
 | Loureiro |  |  | maio | janeiro - dezembro |
 | Lúcia-lima |  |  | maio | julho - setembro |
-| Malagueta | fevereiro - março |  | junho | setembro - outubro |
+| Malagueta | janeiro - março |  | junho | setembro - outubro |
 | Manjericão | março - maio |  | junho | julho - setembro |
 | Manjerona | março - abril |  | junho | julho - setembro |
 | Melancia | maio |  | junho | setembro - outubro |
@@ -681,7 +681,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | março - abril |  | maio | junho - outubro |
 | Loureiro |  |  | maio | janeiro - dezembro |
 | Lúcia-lima |  |  | maio | julho - setembro |
-| Malagueta | fevereiro - março |  | junho | setembro |
+| Malagueta | janeiro - março |  | junho | setembro |
 | Manjericão | março - maio |  | junho | julho - setembro |
 | Manjerona | março - abril |  | junho | julho - setembro |
 | Melancia | maio |  | junho | setembro |
@@ -727,16 +727,16 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 |---|---|---|---|---|
 | Abóbora | março - maio | abril - junho | abril - junho | setembro - outubro |
 | Acelga |  | março - julho |  | maio - novembro |
-| Agrião |  | março - setembro |  | abril - novembro |
-| Agrião-de-jardim |  | fevereiro - outubro |  | abril - novembro |
+| Agrião |  | março - maio, setembro |  | abril - julho, outubro - novembro |
+| Agrião-de-jardim |  | fevereiro - maio, setembro - outubro |  | abril - julho, outubro - novembro |
 | Aipo | fevereiro - abril |  | abril - junho | agosto - novembro |
 | Aipo de folha | fevereiro - abril | março - julho | abril - junho | maio - novembro |
 | Aipo-rábano | fevereiro - março |  | abril - junho | setembro - novembro |
 | Alcachofra | fevereiro - março |  | abril - maio | junho - outubro |
 | Alecrim |  |  | março - junho | janeiro - dezembro |
-| Alface | fevereiro - março | fevereiro - setembro | março - agosto | abril - novembro |
-| Alface-icebergue | fevereiro - abril | março - junho | março - junho | maio - outubro |
-| Alface-romana | fevereiro - março | março - julho | março - maio | maio - outubro |
+| Alface | fevereiro - março | fevereiro - maio, setembro | março - maio | abril - julho, outubro - novembro |
+| Alface-icebergue | fevereiro - abril | março - maio | março - maio | maio - julho, outubro |
+| Alface-romana | fevereiro - março | março - maio | março - maio | maio - julho, outubro |
 | Alfazema | fevereiro - março |  | março - maio | maio - agosto |
 | Alho |  |  | fevereiro - março, outubro - novembro | maio - julho |
 | Alho-dos-ursos |  |  | setembro - outubro | março - maio |
@@ -744,14 +744,14 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Azedas |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
 | Batata |  |  | março - maio | maio - outubro |
 | Beldroega |  | abril - julho |  | maio - outubro |
-| Beldroega-de-inverno |  | agosto - outubro |  | outubro - março |
+| Beldroega-de-inverno |  | setembro - outubro |  | outubro - março |
 | Beringela | fevereiro - março |  | abril - junho | julho - outubro |
 | Beterraba |  | março - julho |  | junho - novembro |
 | Borragem |  | março - junho |  | maio - outubro |
 | Brócolo | fevereiro - julho |  | abril - setembro | junho - dezembro |
 | Calêndula |  | fevereiro - maio |  | maio - novembro |
 | Camomila |  | fevereiro - maio, setembro - outubro |  | maio - agosto |
-| Canónigos |  | agosto - outubro |  | outubro - março |
+| Canónigos |  | setembro - outubro |  | outubro - março |
 | Capuchinha | março - abril | abril - junho | abril - maio | maio - outubro |
 | Cebola (bolbilhos) |  |  | fevereiro - abril | junho - agosto |
 | Cebola (de semente) | fevereiro - março | fevereiro - abril | março - abril | agosto - outubro |
@@ -760,10 +760,10 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Cebolinho | fevereiro - março | fevereiro - maio | março - maio | abril - novembro |
 | Cebolinho-chinês | fevereiro - março | março - maio | abril - maio | abril - novembro |
 | Cenoura |  | fevereiro - julho |  | maio - novembro |
-| Cerefólio |  | fevereiro - outubro |  | abril - novembro |
+| Cerefólio |  | fevereiro - maio, setembro - outubro |  | abril - julho, outubro - novembro |
 | Chalota |  |  | fevereiro - abril | junho - agosto |
-| Coentros |  | março - setembro |  | abril - novembro |
-| Couve-chinesa | junho - julho | julho | julho - agosto | setembro - novembro |
+| Coentros |  | março - maio, setembro |  | abril - julho, outubro - novembro |
+| Couve-chinesa | junho - julho | agosto | agosto | setembro - novembro |
 | Couve-coração | fevereiro - março | março - abril | março - maio | maio - outubro |
 | Couve-de-bruxelas | fevereiro - abril | março - abril | abril - junho | outubro - fevereiro |
 | Couve-flor | fevereiro - abril, junho - julho |  | abril - junho, agosto - setembro | junho - dezembro |
@@ -775,18 +775,18 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Couve-rábano | fevereiro - março | março - julho | março - julho | maio - novembro |
 | Couve-toscana | março - abril | maio | junho - julho | outubro - fevereiro |
 | Curgete | março - maio | abril - junho | abril - junho | junho - outubro |
-| Endro |  | março - julho |  | maio - outubro |
+| Endro |  | março - maio, setembro |  | maio - julho, outubro |
 | Endívia | maio - junho | junho - julho | julho - agosto | agosto - novembro |
 | Endívia-belga |  | maio - junho |  | novembro - março |
 | Endívia-frisada | maio - junho | junho - setembro | junho - agosto | agosto - novembro |
 | Erva-cidreira | fevereiro - abril | maio | abril - maio | abril - outubro |
 | Erva-príncipe | fevereiro - março |  | maio - junho | julho - outubro |
-| Ervilha |  | fevereiro - junho |  | maio - agosto |
-| Ervilha seca |  | fevereiro - maio |  | maio - agosto |
-| Ervilha-torta |  | fevereiro - junho |  | maio - agosto |
+| Ervilha |  | fevereiro - maio |  | maio - julho |
+| Ervilha seca |  | fevereiro - maio |  | maio - julho |
+| Ervilha-torta |  | fevereiro - maio |  | maio - julho |
 | Escorcioneira |  | fevereiro - maio |  | outubro - março |
 | Espargo |  |  | março - abril | abril - junho |
-| Espinafre |  | fevereiro - abril, agosto - outubro |  | abril - junho, setembro - novembro |
+| Espinafre |  | fevereiro - abril, setembro - outubro |  | abril - junho, outubro - novembro |
 | Espinafre-da-nova-zelândia | março - abril | abril - maio | abril - junho | junho - outubro |
 | Estragão |  |  | março - maio | maio - outubro |
 | Estévia |  |  | abril - junho | junho - outubro |
@@ -801,33 +801,33 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | fevereiro - abril |  | março - maio | abril - novembro |
 | Loureiro |  |  | abril - maio | janeiro - dezembro |
 | Lúcia-lima |  |  | abril - maio | maio - outubro |
-| Malagueta | fevereiro - março |  | abril - junho | julho - outubro |
+| Malagueta | janeiro - março |  | abril - junho | julho - outubro |
 | Manjericão | fevereiro - maio |  | abril - junho | maio - outubro |
 | Manjerona | fevereiro - abril |  | abril - junho | maio - outubro |
 | Melancia | março - maio |  | maio - junho | julho - outubro |
 | Melão | março - abril |  | abril - junho | julho - outubro |
 | Milho-doce | março - maio | abril - junho | abril - junho | julho - outubro |
-| Mizuna |  | fevereiro - maio, agosto - outubro |  | abril - junho, setembro - novembro |
+| Mizuna |  | fevereiro - maio, setembro - outubro |  | abril - junho, outubro - novembro |
 | Morango |  |  | fevereiro - abril, agosto - setembro | maio - julho |
 | Mostarda-branca (adubo verde) |  | fevereiro - outubro |  | abril - novembro |
-| Nabiças |  | fevereiro - maio, agosto - outubro |  | abril - junho, setembro - novembro |
-| Nabo |  | fevereiro - abril, julho - setembro |  | abril - junho, setembro - novembro |
+| Nabiças |  | fevereiro - maio, setembro - outubro |  | abril - junho, outubro - novembro |
+| Nabo |  | fevereiro - abril, agosto - setembro |  | abril - junho, setembro - novembro |
 | Oca | fevereiro - abril |  | abril - maio | novembro - dezembro |
 | Orégãos | fevereiro - abril |  | abril - maio | maio - novembro |
-| Pak choi |  | março - maio, julho - setembro |  | abril - junho, agosto - novembro |
+| Pak choi |  | março - maio, agosto - setembro |  | abril - junho, setembro - novembro |
 | Pastinaca |  | fevereiro - maio |  | outubro - fevereiro |
 | Pepino | março - maio |  | abril - junho | junho - outubro |
 | Pepino para conserva | março - maio | abril - junho | abril - junho | junho - outubro |
 | Perpétua-das-areias |  |  | março - maio | abril - outubro |
 | Pimento | fevereiro - março |  | abril - junho | julho - outubro |
 | Pimpinela |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
-| Rabanete |  | fevereiro - outubro |  | abril - novembro |
-| Rabanete-daikon |  | fevereiro - abril, julho - setembro |  | abril - junho, setembro - novembro |
+| Rabanete |  | fevereiro - maio, setembro - outubro |  | abril - julho, outubro - novembro |
+| Rabanete-daikon |  | fevereiro - abril, agosto - setembro |  | abril - junho, setembro - novembro |
 | Radicchio |  | junho - julho |  | setembro - dezembro |
 | Repolho | fevereiro - abril, junho - julho |  | abril - junho, agosto - setembro | agosto - dezembro |
 | Ruibarbo |  |  | fevereiro - abril, outubro - novembro | abril - junho |
 | Rábano-picante |  |  | fevereiro - abril | outubro - dezembro |
-| Rúcula |  | fevereiro - outubro |  | abril - novembro |
+| Rúcula |  | fevereiro - maio, setembro - outubro |  | abril - julho, outubro - novembro |
 | Salsa | fevereiro - março | fevereiro - julho | março - maio | abril - novembro |
 | Salsa de raiz |  | fevereiro - maio |  | setembro - dezembro |
 | Salva | fevereiro - abril |  | abril - junho | abril - novembro |
@@ -849,9 +849,9 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Acelga |  | fevereiro - maio, agosto - setembro |  | maio - dezembro |
 | Agrião |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
 | Agrião-de-jardim |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
-| Aipo | fevereiro - abril |  | abril - junho | agosto - novembro |
-| Aipo de folha | fevereiro - abril | março - julho | abril - junho | maio - novembro |
-| Aipo-rábano | fevereiro - março |  | abril - junho | setembro - novembro |
+| Aipo | fevereiro - abril |  | abril - maio | agosto - novembro |
+| Aipo de folha | fevereiro - abril | março - maio | abril - maio | maio - novembro |
+| Aipo-rábano | fevereiro - março |  | abril - maio | setembro - novembro |
 | Alcachofra | fevereiro - março |  | abril - maio | junho - outubro |
 | Alecrim |  |  | março - junho | janeiro - dezembro |
 | Alface | janeiro - fevereiro, agosto - setembro | fevereiro - abril, setembro - outubro | março - maio, setembro - novembro | abril - junho, outubro - dezembro |
@@ -861,21 +861,21 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | fevereiro - março, outubro - novembro | maio - julho |
 | Alho-dos-ursos |  |  | setembro - outubro | março - maio |
 | Alho-francês | fevereiro - março | março - abril | maio - junho | setembro - março |
-| Azedas |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Azedas |  | fevereiro - maio, setembro |  | abril - novembro |
 | Batata |  |  | fevereiro - abril | junho - agosto |
 | Beldroega |  | abril - julho |  | maio - outubro |
 | Beldroega-de-inverno |  | fevereiro - março, setembro - novembro |  | outubro - fevereiro, abril - maio |
 | Beringela | fevereiro - março |  | abril - junho | julho - outubro |
 | Beterraba |  | fevereiro - maio, agosto - setembro |  | maio - agosto, outubro - dezembro |
-| Borragem |  | março - junho |  | maio - outubro |
-| Brócolo | fevereiro - julho |  | abril - setembro | junho - dezembro |
+| Borragem |  | março - maio |  | maio - outubro |
+| Brócolo | fevereiro, julho - agosto |  | março - abril, setembro - outubro | novembro - março, maio - junho |
 | Calêndula |  | fevereiro - maio |  | maio - novembro |
 | Camomila |  | fevereiro - maio, setembro - outubro |  | maio - agosto |
 | Canónigos |  | fevereiro - março, setembro - novembro |  | outubro - fevereiro, abril - maio |
 | Capuchinha | março - abril | abril - junho | abril - maio | maio - outubro |
 | Cebola (bolbilhos) |  |  | fevereiro - abril | junho - agosto |
 | Cebola (de semente) | janeiro - fevereiro, setembro | fevereiro - março, agosto - setembro | março, outubro - novembro | maio - agosto |
-| Cebola-nova |  | fevereiro - setembro |  | abril - novembro |
+| Cebola-nova |  | fevereiro - maio, setembro |  | abril - novembro |
 | Cebola-roxa |  |  | fevereiro - abril | junho - agosto |
 | Cebolinho | fevereiro - março | fevereiro - maio | março - maio | abril - novembro |
 | Cebolinho-chinês | fevereiro - março | março - maio | abril - maio | abril - novembro |
@@ -883,22 +883,22 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Cerefólio |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
 | Chalota |  |  | fevereiro - abril | junho - agosto |
 | Coentros |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
-| Couve-chinesa | junho - julho | julho | julho - agosto | setembro - novembro |
-| Couve-coração | fevereiro - março | março - abril | março - maio | maio - outubro |
-| Couve-de-bruxelas | fevereiro - abril | março - abril | abril - junho | outubro - fevereiro |
-| Couve-flor | fevereiro - abril, junho - julho |  | abril - junho, agosto - setembro | junho - dezembro |
-| Couve-flor de inverno | junho - julho | junho - julho | julho - agosto | março - maio |
-| Couve-frisada |  | março, julho - agosto | março, agosto - setembro | outubro - fevereiro, maio - junho |
-| Couve-lombarda | fevereiro - julho |  | abril - setembro | setembro - fevereiro |
-| Couve-romanesca | março - julho |  | abril - junho, agosto - setembro | agosto - dezembro |
-| Couve-roxa | fevereiro - abril, junho - julho | março - maio, julho | abril - junho, agosto - setembro | agosto - dezembro |
-| Couve-rábano | fevereiro, junho - agosto | março, julho - agosto | março, agosto - setembro | outubro - fevereiro, maio - junho |
-| Couve-toscana | fevereiro, junho - agosto | março, julho - agosto | março, agosto - setembro | outubro - fevereiro, maio - junho |
+| Couve-chinesa | agosto | setembro | setembro - outubro | novembro - dezembro |
+| Couve-coração | fevereiro, julho - agosto | março | março - abril, setembro - outubro | novembro - março, maio - junho |
+| Couve-de-bruxelas | junho - julho | maio | setembro | janeiro - março |
+| Couve-flor | fevereiro, julho - agosto |  | março - abril, setembro - outubro | novembro - março, maio - junho |
+| Couve-flor de inverno | julho - agosto | setembro | setembro - outubro | março - maio |
+| Couve-frisada |  | março, setembro | março - abril, setembro - outubro | novembro - fevereiro, maio - junho |
+| Couve-lombarda | fevereiro, julho - agosto |  | março - abril, setembro - outubro | novembro - março, maio - junho |
+| Couve-romanesca | fevereiro, julho - agosto |  | março - abril, setembro - outubro | novembro - março, maio - junho |
+| Couve-roxa | fevereiro, julho - agosto | março | março - abril, setembro - outubro | novembro - março, maio - junho |
+| Couve-rábano | fevereiro, julho - agosto | março, setembro | março - abril, setembro - outubro | novembro - fevereiro, maio - junho |
+| Couve-toscana | fevereiro, julho - agosto | março, setembro | março - abril, setembro - outubro | novembro - fevereiro, maio - junho |
 | Curgete | março - maio | abril - junho | abril - junho | junho - outubro |
 | Endro |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
-| Endívia | julho - agosto | julho - setembro | agosto - outubro | setembro - janeiro |
+| Endívia | julho - agosto | setembro | setembro - outubro | novembro - janeiro |
 | Endívia-belga |  | maio - junho |  | novembro - março |
-| Endívia-frisada | julho - agosto | julho - setembro | agosto - outubro | setembro - janeiro |
+| Endívia-frisada | julho - agosto | setembro | setembro - outubro | novembro - janeiro |
 | Erva-cidreira | fevereiro - abril | maio | abril - maio | abril - outubro |
 | Erva-príncipe | fevereiro - março |  | maio - junho | julho - outubro |
 | Ervilha |  | janeiro - março, outubro - novembro |  | abril - junho |
@@ -915,13 +915,13 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Feijão-verde anão | março - abril | abril - julho | abril - junho | junho - outubro |
 | Feijão-verde de trepar | março - abril | abril - junho | abril - junho | junho - outubro |
 | Fisális | fevereiro - abril |  | abril - junho | julho - outubro |
-| Funcho-de-florença | março - abril | junho - julho | abril - julho | agosto - novembro |
+| Funcho-de-florença | agosto | setembro | setembro - outubro | novembro - fevereiro |
 | Hissopo | fevereiro - abril |  | abril - maio | maio - outubro |
 | Hortelã |  |  | março - junho | abril - novembro |
 | Levístico | fevereiro - abril |  | março - maio | abril - novembro |
 | Loureiro |  |  | abril - maio | janeiro - dezembro |
 | Lúcia-lima |  |  | abril - maio | maio - outubro |
-| Malagueta | fevereiro - março |  | abril - junho | julho - outubro |
+| Malagueta | janeiro - março |  | abril - junho | julho - outubro |
 | Manjericão | fevereiro - maio |  | abril - junho | maio - outubro |
 | Manjerona | fevereiro - abril |  | abril - junho | maio - outubro |
 | Melancia | março - maio |  | maio - junho | julho - outubro |
@@ -934,21 +934,21 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Nabo |  | fevereiro - março, agosto - outubro |  | outubro - fevereiro, abril - maio |
 | Oca | fevereiro - abril |  | abril - maio | novembro - dezembro |
 | Orégãos | fevereiro - abril |  | abril - maio | maio - novembro |
-| Pak choi |  | março - maio, julho - setembro |  | abril - junho, agosto - novembro |
+| Pak choi |  | setembro - outubro |  | outubro - dezembro |
 | Pastinaca |  | fevereiro - maio |  | outubro - fevereiro |
-| Pepino | março - maio |  | abril - junho | junho - outubro |
-| Pepino para conserva | março - maio | abril - junho | abril - junho | junho - outubro |
+| Pepino | março - abril |  | abril - maio | junho - setembro |
+| Pepino para conserva | março - abril | maio - junho | abril - maio | junho - setembro |
 | Perpétua-das-areias |  |  | março - maio | abril - outubro |
 | Pimento | fevereiro - março |  | abril - junho | julho - outubro |
-| Pimpinela |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | fevereiro - maio, setembro |  | abril - novembro |
 | Rabanete |  | fevereiro - maio, setembro - novembro |  | março - junho, outubro - dezembro |
 | Rabanete-daikon |  | fevereiro - março, agosto - outubro |  | outubro - fevereiro, abril - maio |
-| Radicchio |  | julho - setembro |  | setembro - janeiro |
-| Repolho | fevereiro - abril, junho - julho |  | abril - junho, agosto - setembro | agosto - dezembro |
+| Radicchio |  | setembro |  | novembro - janeiro |
+| Repolho | fevereiro, julho - agosto |  | março - abril, setembro - outubro | novembro - março, maio - junho |
 | Ruibarbo |  |  | fevereiro - abril, outubro - novembro | abril - junho |
 | Rábano-picante |  |  | fevereiro - abril | outubro - dezembro |
 | Rúcula |  | fevereiro - abril, setembro - novembro |  | março - junho, outubro - dezembro |
-| Salsa | fevereiro - março | fevereiro - julho | março - maio | abril - novembro |
+| Salsa | fevereiro - março | fevereiro - maio | março - maio | abril - novembro |
 | Salsa de raiz |  | fevereiro - maio |  | setembro - dezembro |
 | Salva | fevereiro - abril |  | abril - junho | abril - novembro |
 | Segurelha | fevereiro - abril | abril - maio | abril - maio | maio - outubro |
@@ -970,7 +970,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Agrião |  | setembro - março |  | outubro - maio |
 | Agrião-de-jardim |  | setembro - março |  | outubro - maio |
 | Aipo | julho - setembro |  | outubro - novembro | janeiro - maio |
-| Aipo de folha | julho - setembro | agosto - setembro | outubro - novembro | janeiro - maio |
+| Aipo de folha | julho - setembro | setembro | outubro - novembro | janeiro - maio |
 | Aipo-rábano | julho - setembro |  | outubro - novembro | janeiro - maio |
 | Alcachofra | agosto - setembro |  | fevereiro, outubro - novembro | março - junho |
 | Alecrim |  |  | março - junho | janeiro - dezembro |
@@ -981,7 +981,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | outubro - novembro | maio - junho |
 | Alho-dos-ursos |  |  | setembro - outubro | março - maio |
 | Alho-francês | agosto - setembro | setembro - outubro | outubro - novembro | fevereiro - maio |
-| Azedas |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Azedas |  | fevereiro - maio, setembro |  | abril - novembro |
 | Batata |  |  | janeiro - março | abril - junho |
 | Beldroega |  | março - maio |  | maio - outubro |
 | Beldroega-de-inverno |  | outubro - fevereiro |  | novembro - abril |
@@ -1035,7 +1035,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Feijão-verde anão | março | março - maio, agosto | abril - maio | maio - julho, outubro - novembro |
 | Feijão-verde de trepar | março | março - maio, agosto | abril - maio | maio - julho, outubro - novembro |
 | Fisális | janeiro - fevereiro |  | março - abril | junho - setembro |
-| Funcho-de-florença | julho - setembro | agosto - setembro | outubro - novembro | janeiro - maio |
+| Funcho-de-florença | julho - setembro | setembro | outubro - novembro | janeiro - maio |
 | Hissopo | fevereiro - abril |  | abril - maio | maio - outubro |
 | Hortelã |  |  | março - junho | abril - novembro |
 | Levístico | fevereiro - abril |  | março - maio | abril - novembro |
@@ -1060,7 +1060,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Pepino para conserva | março | abril - maio | abril - maio | junho - agosto |
 | Perpétua-das-areias |  |  | março - maio | abril - outubro |
 | Pimento | janeiro - fevereiro |  | abril - maio | junho - outubro |
-| Pimpinela |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | fevereiro - maio, setembro |  | abril - novembro |
 | Rabanete |  | setembro - abril |  | outubro - maio |
 | Rabanete-daikon |  | setembro - fevereiro |  | novembro - abril |
 | Radicchio |  | setembro - outubro |  | novembro - março |
@@ -1100,7 +1100,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | outubro - novembro | abril - maio |
 | Alho-dos-ursos |  |  | setembro - outubro | março - maio |
 | Alho-francês | agosto - setembro | setembro - outubro | outubro - novembro | janeiro - abril |
-| Azedas |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Azedas |  | fevereiro - maio, setembro |  | abril - novembro |
 | Batata |  |  | outubro - janeiro | janeiro - abril |
 | Beldroega |  | março - maio |  | maio - outubro |
 | Beldroega-de-inverno |  | outubro - fevereiro |  | novembro - março |
@@ -1179,7 +1179,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Pepino para conserva | janeiro, setembro - outubro | setembro - fevereiro | setembro - fevereiro | novembro - abril |
 | Perpétua-das-areias |  |  | março - maio | abril - outubro |
 | Pimento | julho - outubro |  | janeiro - fevereiro, setembro - novembro | novembro - maio |
-| Pimpinela |  | fevereiro - maio, agosto - setembro |  | abril - novembro |
+| Pimpinela |  | fevereiro - maio, setembro |  | abril - novembro |
 | Rabanete |  | outubro - março |  | novembro - abril |
 | Rabanete-daikon |  | setembro - janeiro |  | novembro - março |
 | Radicchio |  | janeiro - fevereiro, setembro - novembro |  | novembro - abril |
@@ -1279,7 +1279,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | setembro - outubro |  | outubro - novembro | dezembro - abril |
 | Loureiro |  |  | novembro | janeiro - dezembro |
 | Lúcia-lima |  |  | novembro | janeiro - março |
-| Malagueta | agosto - setembro |  | dezembro | março - abril |
+| Malagueta | julho - setembro |  | dezembro | março - abril |
 | Manjericão | setembro - novembro |  | dezembro | janeiro - março |
 | Manjerona | setembro - outubro |  | dezembro | janeiro - março |
 | Melancia | novembro |  | dezembro | março - abril |
@@ -1398,7 +1398,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | setembro - outubro |  | outubro - novembro | novembro - abril |
 | Loureiro |  |  | novembro | janeiro - dezembro |
 | Lúcia-lima |  |  | novembro | dezembro - março |
-| Malagueta | agosto - setembro |  | novembro - dezembro | fevereiro - abril |
+| Malagueta | julho - setembro |  | novembro - dezembro | fevereiro - abril |
 | Manjericão | setembro - novembro |  | novembro - dezembro | dezembro - março |
 | Manjerona | setembro - outubro |  | novembro - dezembro | dezembro - março |
 | Melancia | outubro - novembro |  | dezembro | fevereiro - março |
@@ -1443,16 +1443,16 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 |---|---|---|---|---|
 | Abóbora | setembro - novembro | outubro - dezembro | outubro - dezembro | março - abril |
 | Acelga |  | setembro - janeiro |  | novembro - maio |
-| Agrião |  | setembro - março |  | outubro - maio |
-| Agrião-de-jardim |  | agosto - abril |  | outubro - maio |
+| Agrião |  | março, setembro - novembro |  | outubro - janeiro, abril - maio |
+| Agrião-de-jardim |  | março - abril, agosto - novembro |  | outubro - janeiro, abril - maio |
 | Aipo | agosto - outubro |  | outubro - dezembro | fevereiro - maio |
 | Aipo de folha | agosto - outubro | setembro - janeiro | outubro - dezembro | novembro - maio |
 | Aipo-rábano | agosto - setembro |  | outubro - dezembro | março - maio |
 | Alcachofra | agosto - setembro |  | outubro - novembro | dezembro - abril |
 | Alecrim |  |  | setembro - dezembro | janeiro - dezembro |
-| Alface | agosto - setembro | agosto - março | setembro - fevereiro | outubro - maio |
-| Alface-icebergue | agosto - outubro | setembro - dezembro | setembro - dezembro | novembro - abril |
-| Alface-romana | agosto - setembro | setembro - janeiro | setembro - novembro | novembro - abril |
+| Alface | agosto - setembro | março, agosto - novembro | setembro - novembro | outubro - janeiro, abril - maio |
+| Alface-icebergue | agosto - outubro | setembro - novembro | setembro - novembro | novembro - janeiro, abril |
+| Alface-romana | agosto - setembro | setembro - novembro | setembro - novembro | novembro - janeiro, abril |
 | Alfazema | agosto - setembro |  | setembro - novembro | novembro - fevereiro |
 | Alho |  |  | abril - maio, agosto - setembro | novembro - janeiro |
 | Alho-dos-ursos |  |  | março - abril | setembro - novembro |
@@ -1460,14 +1460,14 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Azedas |  | fevereiro - março, agosto - novembro |  | outubro - maio |
 | Batata |  |  | setembro - novembro | novembro - abril |
 | Beldroega |  | outubro - janeiro |  | novembro - abril |
-| Beldroega-de-inverno |  | fevereiro - abril |  | abril - setembro |
+| Beldroega-de-inverno |  | março - abril |  | abril - setembro |
 | Beringela | agosto - setembro |  | outubro - dezembro | janeiro - abril |
 | Beterraba |  | setembro - janeiro |  | dezembro - maio |
 | Borragem |  | setembro - dezembro |  | novembro - abril |
 | Brócolo | agosto - janeiro |  | outubro - março | dezembro - junho |
 | Calêndula |  | agosto - novembro |  | novembro - maio |
 | Camomila |  | março - abril, agosto - novembro |  | novembro - fevereiro |
-| Canónigos |  | fevereiro - abril |  | abril - setembro |
+| Canónigos |  | março - abril |  | abril - setembro |
 | Capuchinha | setembro - outubro | outubro - dezembro | outubro - novembro | novembro - abril |
 | Cebola (bolbilhos) |  |  | agosto - outubro | dezembro - fevereiro |
 | Cebola (de semente) | agosto - setembro | abril - maio, agosto - outubro | setembro - outubro | fevereiro - abril, novembro - dezembro |
@@ -1476,10 +1476,10 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Cebolinho | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Cebolinho-chinês | agosto - setembro | setembro - novembro | outubro - novembro | outubro - maio |
 | Cenoura |  | agosto - janeiro |  | novembro - maio |
-| Cerefólio |  | agosto - abril |  | outubro - maio |
+| Cerefólio |  | março - abril, agosto - novembro |  | outubro - janeiro, abril - maio |
 | Chalota |  |  | agosto - outubro | dezembro - fevereiro |
-| Coentros |  | setembro - março |  | outubro - maio |
-| Couve-chinesa | dezembro - janeiro | janeiro | janeiro - fevereiro | março - maio |
+| Coentros |  | março, setembro - novembro |  | outubro - janeiro, abril - maio |
+| Couve-chinesa | dezembro - janeiro | fevereiro | fevereiro | março - maio |
 | Couve-coração | agosto - setembro | setembro - outubro | setembro - novembro | novembro - abril |
 | Couve-de-bruxelas | agosto - outubro | setembro - outubro | outubro - dezembro | abril - agosto |
 | Couve-flor | dezembro - janeiro, agosto - outubro |  | fevereiro - março, outubro - dezembro | dezembro - junho |
@@ -1491,18 +1491,18 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Couve-rábano | agosto - setembro | setembro - janeiro | setembro - janeiro | novembro - maio |
 | Couve-toscana | setembro - outubro | novembro | dezembro - janeiro | abril - agosto |
 | Curgete | setembro - novembro | outubro - dezembro | outubro - dezembro | dezembro - abril |
-| Endro |  | setembro - janeiro |  | novembro - abril |
+| Endro |  | março, setembro - novembro |  | novembro - janeiro, abril |
 | Endívia | novembro - dezembro | dezembro - janeiro | janeiro - fevereiro | fevereiro - maio |
 | Endívia-belga |  | novembro - dezembro |  | maio - setembro |
 | Endívia-frisada | novembro - dezembro | dezembro - março | dezembro - fevereiro | fevereiro - maio |
 | Erva-cidreira | agosto - outubro | novembro | outubro - novembro | outubro - abril |
 | Erva-príncipe | agosto - setembro |  | novembro - dezembro | janeiro - abril |
-| Ervilha |  | agosto - dezembro |  | novembro - fevereiro |
-| Ervilha seca |  | agosto - novembro |  | novembro - fevereiro |
-| Ervilha-torta |  | agosto - dezembro |  | novembro - fevereiro |
+| Ervilha |  | agosto - novembro |  | novembro - janeiro |
+| Ervilha seca |  | agosto - novembro |  | novembro - janeiro |
+| Ervilha-torta |  | agosto - novembro |  | novembro - janeiro |
 | Escorcioneira |  | agosto - novembro |  | abril - setembro |
 | Espargo |  |  | setembro - outubro | outubro - dezembro |
-| Espinafre |  | fevereiro - abril, agosto - outubro |  | março - maio, outubro - dezembro |
+| Espinafre |  | março - abril, agosto - outubro |  | abril - maio, outubro - dezembro |
 | Espinafre-da-nova-zelândia | setembro - outubro | outubro - novembro | outubro - dezembro | dezembro - abril |
 | Estragão |  |  | setembro - novembro | novembro - abril |
 | Estévia |  |  | outubro - dezembro | dezembro - abril |
@@ -1517,33 +1517,33 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Levístico | agosto - outubro |  | setembro - novembro | outubro - maio |
 | Loureiro |  |  | outubro - novembro | janeiro - dezembro |
 | Lúcia-lima |  |  | outubro - novembro | novembro - abril |
-| Malagueta | agosto - setembro |  | outubro - dezembro | janeiro - abril |
+| Malagueta | julho - setembro |  | outubro - dezembro | janeiro - abril |
 | Manjericão | agosto - novembro |  | outubro - dezembro | novembro - abril |
 | Manjerona | agosto - outubro |  | outubro - dezembro | novembro - abril |
 | Melancia | setembro - novembro |  | novembro - dezembro | janeiro - abril |
 | Melão | setembro - outubro |  | outubro - dezembro | janeiro - abril |
 | Milho-doce | setembro - novembro | outubro - dezembro | outubro - dezembro | janeiro - abril |
-| Mizuna |  | fevereiro - abril, agosto - novembro |  | março - maio, outubro - dezembro |
+| Mizuna |  | março - abril, agosto - novembro |  | abril - maio, outubro - dezembro |
 | Morango |  |  | fevereiro - março, agosto - outubro | novembro - janeiro |
 | Mostarda-branca (adubo verde) |  | agosto - abril |  | outubro - maio |
-| Nabiças |  | fevereiro - abril, agosto - novembro |  | março - maio, outubro - dezembro |
-| Nabo |  | janeiro - março, agosto - outubro |  | março - maio, outubro - dezembro |
+| Nabiças |  | março - abril, agosto - novembro |  | abril - maio, outubro - dezembro |
+| Nabo |  | fevereiro - março, agosto - outubro |  | março - maio, outubro - dezembro |
 | Oca | agosto - outubro |  | outubro - novembro | maio - junho |
 | Orégãos | agosto - outubro |  | outubro - novembro | novembro - maio |
-| Pak choi |  | janeiro - março, setembro - novembro |  | fevereiro - maio, outubro - dezembro |
+| Pak choi |  | fevereiro - março, setembro - novembro |  | março - maio, outubro - dezembro |
 | Pastinaca |  | agosto - novembro |  | abril - agosto |
 | Pepino | setembro - novembro |  | outubro - dezembro | dezembro - abril |
 | Pepino para conserva | setembro - novembro | outubro - dezembro | outubro - dezembro | dezembro - abril |
 | Perpétua-das-areias |  |  | setembro - novembro | outubro - abril |
 | Pimento | agosto - setembro |  | outubro - dezembro | janeiro - abril |
 | Pimpinela |  | fevereiro - março, agosto - novembro |  | outubro - maio |
-| Rabanete |  | agosto - abril |  | outubro - maio |
-| Rabanete-daikon |  | janeiro - março, agosto - outubro |  | março - maio, outubro - dezembro |
+| Rabanete |  | março - abril, agosto - novembro |  | outubro - janeiro, abril - maio |
+| Rabanete-daikon |  | fevereiro - março, agosto - outubro |  | março - maio, outubro - dezembro |
 | Radicchio |  | dezembro - janeiro |  | março - junho |
 | Repolho | dezembro - janeiro, agosto - outubro |  | fevereiro - março, outubro - dezembro | fevereiro - junho |
 | Ruibarbo |  |  | abril - maio, agosto - outubro | outubro - dezembro |
 | Rábano-picante |  |  | agosto - outubro | abril - junho |
-| Rúcula |  | agosto - abril |  | outubro - maio |
+| Rúcula |  | março - abril, agosto - novembro |  | outubro - janeiro, abril - maio |
 | Salsa | agosto - setembro | agosto - janeiro | setembro - novembro | outubro - maio |
 | Salsa de raiz |  | agosto - novembro |  | março - junho |
 | Salva | agosto - outubro |  | outubro - dezembro | outubro - maio |
@@ -1564,9 +1564,9 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Acelga |  | fevereiro - março, agosto - novembro |  | novembro - junho |
 | Agrião |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
 | Agrião-de-jardim |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
-| Aipo | agosto - outubro |  | outubro - dezembro | fevereiro - maio |
-| Aipo de folha | agosto - outubro | setembro - janeiro | outubro - dezembro | novembro - maio |
-| Aipo-rábano | agosto - setembro |  | outubro - dezembro | março - maio |
+| Aipo | agosto - outubro |  | outubro - novembro | fevereiro - maio |
+| Aipo de folha | agosto - outubro | setembro - novembro | outubro - novembro | novembro - maio |
+| Aipo-rábano | agosto - setembro |  | outubro - novembro | março - maio |
 | Alcachofra | agosto - setembro |  | outubro - novembro | dezembro - abril |
 | Alecrim |  |  | setembro - dezembro | janeiro - dezembro |
 | Alface | fevereiro - março, julho - agosto | março - abril, agosto - outubro | março - maio, setembro - novembro | abril - junho, outubro - dezembro |
@@ -1576,21 +1576,21 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | abril - maio, agosto - setembro | novembro - janeiro |
 | Alho-dos-ursos |  |  | março - abril | setembro - novembro |
 | Alho-francês | agosto - setembro | setembro - outubro | novembro - dezembro | março - setembro |
-| Azedas |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Azedas |  | março, agosto - novembro |  | outubro - maio |
 | Batata |  |  | agosto - outubro | dezembro - fevereiro |
 | Beldroega |  | outubro - janeiro |  | novembro - abril |
 | Beldroega-de-inverno |  | março - maio, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Beringela | agosto - setembro |  | outubro - dezembro | janeiro - abril |
 | Beterraba |  | fevereiro - março, agosto - novembro |  | novembro - fevereiro, abril - junho |
-| Borragem |  | setembro - dezembro |  | novembro - abril |
-| Brócolo | agosto - janeiro |  | outubro - março | dezembro - junho |
+| Borragem |  | setembro - novembro |  | novembro - abril |
+| Brócolo | janeiro - fevereiro, agosto |  | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
 | Calêndula |  | agosto - novembro |  | novembro - maio |
 | Camomila |  | março - abril, agosto - novembro |  | novembro - fevereiro |
 | Canónigos |  | março - maio, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Capuchinha | setembro - outubro | outubro - dezembro | outubro - novembro | novembro - abril |
 | Cebola (bolbilhos) |  |  | agosto - outubro | dezembro - fevereiro |
 | Cebola (de semente) | março, julho - agosto | fevereiro - março, agosto - setembro | abril - maio, setembro | novembro - fevereiro |
-| Cebola-nova |  | agosto - março |  | outubro - maio |
+| Cebola-nova |  | março, agosto - novembro |  | outubro - maio |
 | Cebola-roxa |  |  | agosto - outubro | dezembro - fevereiro |
 | Cebolinho | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Cebolinho-chinês | agosto - setembro | setembro - novembro | outubro - novembro | outubro - maio |
@@ -1598,22 +1598,22 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Cerefólio |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
 | Chalota |  |  | agosto - outubro | dezembro - fevereiro |
 | Coentros |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
-| Couve-chinesa | dezembro - janeiro | janeiro | janeiro - fevereiro | março - maio |
-| Couve-coração | agosto - setembro | setembro - outubro | setembro - novembro | novembro - abril |
-| Couve-de-bruxelas | agosto - outubro | setembro - outubro | outubro - dezembro | abril - agosto |
-| Couve-flor | dezembro - janeiro, agosto - outubro |  | fevereiro - março, outubro - dezembro | dezembro - junho |
-| Couve-flor de inverno | dezembro - janeiro | dezembro - janeiro | janeiro - fevereiro | setembro - novembro |
-| Couve-frisada |  | janeiro - fevereiro, setembro | fevereiro - março, setembro | abril - agosto, novembro - dezembro |
-| Couve-lombarda | agosto - janeiro |  | outubro - março | março - agosto |
-| Couve-romanesca | setembro - janeiro |  | fevereiro - março, outubro - dezembro | fevereiro - junho |
-| Couve-roxa | dezembro - janeiro, agosto - outubro | janeiro, setembro - novembro | fevereiro - março, outubro - dezembro | fevereiro - junho |
-| Couve-rábano | dezembro - fevereiro, agosto | janeiro - fevereiro, setembro | fevereiro - março, setembro | abril - agosto, novembro - dezembro |
-| Couve-toscana | dezembro - fevereiro, agosto | janeiro - fevereiro, setembro | fevereiro - março, setembro | abril - agosto, novembro - dezembro |
+| Couve-chinesa | fevereiro | março | março - abril | maio - junho |
+| Couve-coração | janeiro - fevereiro, agosto | setembro | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
+| Couve-de-bruxelas | dezembro - janeiro | novembro | março | julho - setembro |
+| Couve-flor | janeiro - fevereiro, agosto |  | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
+| Couve-flor de inverno | janeiro - fevereiro | março | março - abril | setembro - novembro |
+| Couve-frisada |  | março, setembro | março - abril, setembro - outubro | maio - agosto, novembro - dezembro |
+| Couve-lombarda | janeiro - fevereiro, agosto |  | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
+| Couve-romanesca | janeiro - fevereiro, agosto |  | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
+| Couve-roxa | janeiro - fevereiro, agosto | setembro | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
+| Couve-rábano | janeiro - fevereiro, agosto | março, setembro | março - abril, setembro - outubro | maio - agosto, novembro - dezembro |
+| Couve-toscana | janeiro - fevereiro, agosto | março, setembro | março - abril, setembro - outubro | maio - agosto, novembro - dezembro |
 | Curgete | setembro - novembro | outubro - dezembro | outubro - dezembro | dezembro - abril |
 | Endro |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
-| Endívia | janeiro - fevereiro | janeiro - março | fevereiro - abril | março - julho |
+| Endívia | janeiro - fevereiro | março | março - abril | maio - julho |
 | Endívia-belga |  | novembro - dezembro |  | maio - setembro |
-| Endívia-frisada | janeiro - fevereiro | janeiro - março | fevereiro - abril | março - julho |
+| Endívia-frisada | janeiro - fevereiro | março | março - abril | maio - julho |
 | Erva-cidreira | agosto - outubro | novembro | outubro - novembro | outubro - abril |
 | Erva-príncipe | agosto - setembro |  | novembro - dezembro | janeiro - abril |
 | Ervilha |  | abril - maio, julho - setembro |  | outubro - dezembro |
@@ -1630,13 +1630,13 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Feijão-verde anão | setembro - outubro | outubro - janeiro | outubro - dezembro | dezembro - abril |
 | Feijão-verde de trepar | setembro - outubro | outubro - dezembro | outubro - dezembro | dezembro - abril |
 | Fisális | agosto - outubro |  | outubro - dezembro | janeiro - abril |
-| Funcho-de-florença | setembro - outubro | dezembro - janeiro | outubro - janeiro | fevereiro - maio |
+| Funcho-de-florença | fevereiro | março | março - abril | maio - agosto |
 | Hissopo | agosto - outubro |  | outubro - novembro | novembro - abril |
 | Hortelã |  |  | setembro - dezembro | outubro - maio |
 | Levístico | agosto - outubro |  | setembro - novembro | outubro - maio |
 | Loureiro |  |  | outubro - novembro | janeiro - dezembro |
 | Lúcia-lima |  |  | outubro - novembro | novembro - abril |
-| Malagueta | agosto - setembro |  | outubro - dezembro | janeiro - abril |
+| Malagueta | julho - setembro |  | outubro - dezembro | janeiro - abril |
 | Manjericão | agosto - novembro |  | outubro - dezembro | novembro - abril |
 | Manjerona | agosto - outubro |  | outubro - dezembro | novembro - abril |
 | Melancia | setembro - novembro |  | novembro - dezembro | janeiro - abril |
@@ -1649,21 +1649,21 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Nabo |  | fevereiro - abril, agosto - setembro |  | abril - agosto, outubro - novembro |
 | Oca | agosto - outubro |  | outubro - novembro | maio - junho |
 | Orégãos | agosto - outubro |  | outubro - novembro | novembro - maio |
-| Pak choi |  | janeiro - março, setembro - novembro |  | fevereiro - maio, outubro - dezembro |
+| Pak choi |  | março - abril |  | abril - junho |
 | Pastinaca |  | agosto - novembro |  | abril - agosto |
-| Pepino | setembro - novembro |  | outubro - dezembro | dezembro - abril |
-| Pepino para conserva | setembro - novembro | outubro - dezembro | outubro - dezembro | dezembro - abril |
+| Pepino | setembro - outubro |  | outubro - novembro | dezembro - março |
+| Pepino para conserva | setembro - outubro | novembro - dezembro | outubro - novembro | dezembro - março |
 | Perpétua-das-areias |  |  | setembro - novembro | outubro - abril |
 | Pimento | agosto - setembro |  | outubro - dezembro | janeiro - abril |
-| Pimpinela |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | março, agosto - novembro |  | outubro - maio |
 | Rabanete |  | março - maio, agosto - novembro |  | abril - junho, setembro - dezembro |
 | Rabanete-daikon |  | fevereiro - abril, agosto - setembro |  | abril - agosto, outubro - novembro |
-| Radicchio |  | janeiro - março |  | março - julho |
-| Repolho | dezembro - janeiro, agosto - outubro |  | fevereiro - março, outubro - dezembro | fevereiro - junho |
+| Radicchio |  | março |  | maio - julho |
+| Repolho | janeiro - fevereiro, agosto |  | março - abril, setembro - outubro | maio - setembro, novembro - dezembro |
 | Ruibarbo |  |  | abril - maio, agosto - outubro | outubro - dezembro |
 | Rábano-picante |  |  | agosto - outubro | abril - junho |
 | Rúcula |  | março - maio, agosto - outubro |  | abril - junho, setembro - dezembro |
-| Salsa | agosto - setembro | agosto - janeiro | setembro - novembro | outubro - maio |
+| Salsa | agosto - setembro | agosto - novembro | setembro - novembro | outubro - maio |
 | Salsa de raiz |  | agosto - novembro |  | março - junho |
 | Salva | agosto - outubro |  | outubro - dezembro | outubro - maio |
 | Segurelha | agosto - outubro | outubro - novembro | outubro - novembro | novembro - abril |
@@ -1684,7 +1684,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Agrião |  | março - setembro |  | abril - novembro |
 | Agrião-de-jardim |  | março - setembro |  | abril - novembro |
 | Aipo | janeiro - março |  | abril - maio | julho - novembro |
-| Aipo de folha | janeiro - março | fevereiro - março | abril - maio | julho - novembro |
+| Aipo de folha | janeiro - março | março | abril - maio | julho - novembro |
 | Aipo-rábano | janeiro - março |  | abril - maio | julho - novembro |
 | Alcachofra | fevereiro - março |  | abril - maio, agosto | setembro - dezembro |
 | Alecrim |  |  | setembro - dezembro | janeiro - dezembro |
@@ -1695,7 +1695,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | abril - maio | novembro - dezembro |
 | Alho-dos-ursos |  |  | março - abril | setembro - novembro |
 | Alho-francês | fevereiro - março | março - abril | abril - maio | agosto - novembro |
-| Azedas |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Azedas |  | março, agosto - novembro |  | outubro - maio |
 | Batata |  |  | julho - setembro | outubro - dezembro |
 | Beldroega |  | setembro - novembro |  | novembro - abril |
 | Beldroega-de-inverno |  | abril - agosto |  | maio - outubro |
@@ -1749,7 +1749,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Feijão-verde anão | setembro | fevereiro, setembro - novembro | outubro - novembro | novembro - janeiro, abril - maio |
 | Feijão-verde de trepar | setembro | fevereiro, setembro - novembro | outubro - novembro | novembro - janeiro, abril - maio |
 | Fisális | julho - agosto |  | setembro - outubro | dezembro - março |
-| Funcho-de-florença | janeiro - março | fevereiro - março | abril - maio | julho - novembro |
+| Funcho-de-florença | janeiro - março | março | abril - maio | julho - novembro |
 | Hissopo | agosto - outubro |  | outubro - novembro | novembro - abril |
 | Hortelã |  |  | setembro - dezembro | outubro - maio |
 | Levístico | agosto - outubro |  | setembro - novembro | outubro - maio |
@@ -1774,7 +1774,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Pepino para conserva | setembro | outubro - novembro | outubro - novembro | dezembro - fevereiro |
 | Perpétua-das-areias |  |  | setembro - novembro | outubro - abril |
 | Pimento | julho - agosto |  | outubro - novembro | dezembro - abril |
-| Pimpinela |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | março, agosto - novembro |  | outubro - maio |
 | Rabanete |  | março - outubro |  | abril - novembro |
 | Rabanete-daikon |  | março - agosto |  | maio - outubro |
 | Radicchio |  | março - abril |  | maio - setembro |
@@ -1814,7 +1814,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | março - maio | setembro - novembro |
 | Alho-dos-ursos |  |  | março - abril | setembro - novembro |
 | Alho-francês | fevereiro - março | março - abril | abril - maio | julho - outubro |
-| Azedas |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Azedas |  | março, agosto - novembro |  | outubro - maio |
 | Batata |  |  | julho - setembro | outubro - dezembro |
 | Beldroega |  | setembro - novembro |  | novembro - abril |
 | Beldroega-de-inverno |  | março - julho |  | maio - setembro |
@@ -1893,7 +1893,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Pepino para conserva | julho - agosto | fevereiro - março, agosto - setembro | fevereiro - março, agosto - outubro | outubro - janeiro, abril - maio |
 | Perpétua-das-areias |  |  | setembro - novembro | outubro - abril |
 | Pimento | janeiro, julho - agosto |  | fevereiro, setembro - outubro | dezembro - junho |
-| Pimpinela |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | março, agosto - novembro |  | outubro - maio |
 | Rabanete |  | março - setembro |  | abril - outubro |
 | Rabanete-daikon |  | março - julho |  | maio - setembro |
 | Radicchio |  | março - maio |  | maio - setembro |
@@ -1932,7 +1932,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Alho |  |  | abril - maio | outubro - novembro |
 | Alho-dos-ursos |  |  | março - abril | setembro - novembro |
 | Alho-francês | fevereiro - março | março - abril | abril - maio | julho - outubro |
-| Azedas |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Azedas |  | março, agosto - novembro |  | outubro - maio |
 | Batata |  |  | abril - julho | julho - outubro |
 | Beldroega |  | setembro - novembro |  | novembro - abril |
 | Beldroega-de-inverno |  | abril - agosto |  | maio - setembro |
@@ -2011,7 +2011,7 @@ Indicações em meses inteiros. Tenha sempre em conta o tempo e a última geada 
 | Pepino para conserva | março - abril, julho | março - agosto | março - agosto | maio - outubro |
 | Perpétua-das-areias |  |  | setembro - novembro | outubro - abril |
 | Pimento | janeiro - abril |  | março - maio, julho - agosto | maio - novembro |
-| Pimpinela |  | fevereiro - março, agosto - novembro |  | outubro - maio |
+| Pimpinela |  | março, agosto - novembro |  | outubro - maio |
 | Rabanete |  | abril - setembro |  | maio - outubro |
 | Rabanete-daikon |  | março - julho |  | maio - setembro |
 | Radicchio |  | março - maio, julho - agosto |  | maio - outubro |

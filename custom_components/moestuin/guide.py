@@ -20,7 +20,7 @@ from .crops import Crop, CropDatabase, Variety
 from .data import MoestuinData
 from .garden import crop_details
 from .pruning import PRUNING_JOBS
-from .soils import crop_soils
+from .soils import crop_acidity, crop_soils
 from .i18n import pick
 
 GROUP_OF_CROP = {"tomato": "tomato", "potato": "potato"}
@@ -68,7 +68,7 @@ def _summary(crop: Crop, variety: Variety | None, language: str) -> dict[str, An
         "groups": _groups(crop, variety),
         "icon": crop.icon or crop.id,
         "main": not (variety or crop).extended,
-        "season": details.get("season"),  # early, mid, late or ever: only potatoes and strawberries
+        "season": details.get("season"),  # only potatoes, strawberries and spinach, see gen_varieties.py
         "sun": details.get("sun", crop.sun),
         "months": {
             action: [] if action == ACTION_HARVEST and crop.pick else list(details.get(action, crop.months(action)))
@@ -119,6 +119,7 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
         **details,
         "tips": tips,
         "soils": crop_soils(crop, language),
+        "acidity": crop_acidity(crop, language),
         "expert_source": crop.expert_source,
         "region": crops.zone,
         "friends": names(crops.friends(crop.id)),

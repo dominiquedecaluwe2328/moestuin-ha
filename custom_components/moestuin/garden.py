@@ -46,6 +46,7 @@ from .locations import OPEN, place_months
 from .notebook import Note
 from .seeds import Seed
 from .soils import bed_soil, feed_days
+from .sow_trays import SowTray
 from .surfaces import GRASS, SURFACES, stored_areas
 from .tasks import Task, is_put_off
 from .texts import month_ranges, text
@@ -94,6 +95,8 @@ class GardenPlant:
     # Every plant on a spot of its own: [[x, y], ...] in cm from the top left corner of the bed.
     # The area is then the box around them. None: they stand in rows in the area.
     spots: list[list[int]] | None = None
+    # In a tray to be raised: {"id", "cells", "empty"}, see raising.py.
+    sow_tray: dict[str, Any] | None = None
 
     @classmethod
     def from_crop(cls, crop: Crop, language: str, variety: Variety | None = None) -> GardenPlant:
@@ -742,6 +745,8 @@ class Garden:
         self.notebook_changed: str | None = None  # tells the screens to fetch the notes again
         self._tasks: dict[str, Task] = {}
         self.tasks_changed: str | None = None  # the same, for the tasks
+        self._sow_trays: dict[str, SowTray] = {}
+        self.sow_trays_changed: str | None = None  # the same, for the trays with seedlings
         self.put_off: dict[str, str] = {}  # jobs to do later: "job:plant uid" -> date, see tasks.py
         self.rain: dict[str, float] = {}
         # Severe weather: [{"date", "kind", "value", "sent", "answered"}], see checkups.py.
@@ -783,6 +788,7 @@ class Garden:
         self._seeds = {item["id"]: Seed(**item) for item in data.get("seeds", [])}
         self._notes = {item["id"]: Note(**item) for item in data.get("notes", [])}
         self._tasks = {item["id"]: Task(**item) for item in data.get("tasks", [])}
+        self._sow_trays = {item["id"]: SowTray(**item) for item in data.get("sow_trays", [])}
         self.put_off = dict(data.get("put_off") or {})
         if crops and language:
             named = [*(p for p in self._plants.values() if p.source == "database"), *self._seeds.values()]
@@ -984,6 +990,32 @@ class Garden:
         self._seeds.pop(seed_id, None)
         await self._async_save()
 
+    # ---------- trays with seedlings ----------
+
+    @property
+    def sow_trays(self) -> list[SowTray]:
+        """Return the trays to sow in, in the order they were made."""
+        return list(self._sow_trays.values())
+
+    def get_sow_tray(self, tray_id: str) -> SowTray | None:
+        """Return one tray."""
+        return self._sow_trays.get(tray_id)
+
+    async def async_save_sow_tray(self, tray: SowTray) -> None:
+        """Add or update a tray."""
+        self._sow_trays[tray.id] = tray
+        self.sow_trays_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
+    async def async_delete_sow_tray(self, tray_id: str) -> None:
+        """Remove a tray. Its plants stay in the garden, without a tray."""
+        self._sow_trays.pop(tray_id, None)
+        for plant in self._plants.values():
+            if plant.sow_tray and plant.sow_tray["id"] == tray_id:
+                plant.sow_tray = None
+        self.sow_trays_changed = dt_util.utcnow().isoformat()
+        await self._async_save()
+
     # ---------- notebook ----------
 
     @property
@@ -1165,6 +1197,7 @@ class Garden:
             "seeds": [asdict(s) for s in self._seeds.values()],
             "notes": [asdict(n) for n in self._notes.values()],
             "tasks": [asdict(t) for t in self._tasks.values()],
+            "sow_trays": [asdict(t) for t in self._sow_trays.values()],
             "put_off": self.put_off,
             "rain": self.rain,
             "weather_events": self.weather_events,
