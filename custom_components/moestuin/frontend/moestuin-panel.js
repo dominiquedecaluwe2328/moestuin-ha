@@ -3,7 +3,7 @@
  * Wide screens show everything at once; phones get one card with tabs.
  */
 
-const PANEL_VERSION = "1.12.0";
+const PANEL_VERSION = "1.13.0";
 
 // Parts that get the full width on a wide screen, next to the garden itself.
 const FULL_VIEWS = ["plan", "activities", "raising", "notebook", "examples", "support", "microgreens", "guide", "weather"];

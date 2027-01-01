@@ -21,7 +21,7 @@ const ACTIONS = {
   harvest: { color: "#b8456f", soft: "#f8dde7" },
 };
 const GROUPS = {
-  herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato", fruit: "grape", field: "wheat", support: "french_marigold",
+  herb: "oregano", flower: "sunflower", vegetable: "carrot", tomato: "tomato", potato: "potato", hot_pepper: "chili_pepper", fruit: "grape", field: "wheat", support: "french_marigold",
 };
 
 // How early a potato or strawberry is ready; other plants have no such type.
@@ -35,7 +35,7 @@ const TEXTS = {
     intro: (n) => `Zoek in ${n.toLocaleString("nl")} planten en rassen.`,
     search: "Zoek op naam, bijv. viooltje of Charlotte",
     all: "Alles",
-    groups: { herb: "Kruiden", flower: "Eetbare bloemen", vegetable: "Groenten", tomato: "Tomaten", potato: "Aardappelen", fruit: "Fruit en noten", field: "Granen en groenbemesters", support: "Ondersteunende planten" },
+    groups: { herb: "Kruiden", flower: "Eetbare bloemen", vegetable: "Groenten", tomato: "Tomaten", potato: "Aardappelen", hot_pepper: "Hete pepers", fruit: "Fruit en noten", field: "Granen en groenbemesters", support: "Ondersteunende planten" },
     when: "Wanneer",
     any: "Hele jaar",
     now: { sow: "Nu zaaien", plant_out: "Nu planten", harvest: "Nu oogsten" },
@@ -94,7 +94,7 @@ const TEXTS = {
     intro: (n) => `Search ${n.toLocaleString("en")} plants and varieties.`,
     search: "Search by name, e.g. pansy or Charlotte",
     all: "All",
-    groups: { herb: "Herbs", flower: "Edible flowers", vegetable: "Vegetables", tomato: "Tomatoes", potato: "Potatoes", fruit: "Fruit and nuts", field: "Grains and green manure", support: "Supporting plants" },
+    groups: { herb: "Herbs", flower: "Edible flowers", vegetable: "Vegetables", tomato: "Tomatoes", potato: "Potatoes", hot_pepper: "Hot peppers", fruit: "Fruit and nuts", field: "Grains and green manure", support: "Supporting plants" },
     when: "When",
     any: "All year",
     now: { sow: "Sow now", plant_out: "Plant now", harvest: "Harvest now" },
@@ -153,7 +153,7 @@ const TEXTS = {
     intro: (n) => `Cherchez parmi ${n.toLocaleString("fr")} plantes et variétés.`,
     search: "Chercher un nom, par ex. pensée ou Charlotte",
     all: "Tout",
-    groups: { herb: "Aromatiques", flower: "Fleurs comestibles", vegetable: "Légumes", tomato: "Tomates", potato: "Pommes de terre", fruit: "Fruits et noix", field: "Céréales et engrais verts", support: "Plantes compagnes" },
+    groups: { herb: "Aromatiques", flower: "Fleurs comestibles", vegetable: "Légumes", tomato: "Tomates", potato: "Pommes de terre", hot_pepper: "Piments", fruit: "Fruits et noix", field: "Céréales et engrais verts", support: "Plantes compagnes" },
     when: "Quand",
     any: "Toute l'année",
     now: { sow: "À semer maintenant", plant_out: "À planter maintenant", harvest: "À récolter maintenant" },
@@ -212,7 +212,7 @@ const TEXTS = {
     intro: (n) => `Suche in ${n.toLocaleString("de")} Pflanzen und Sorten.`,
     search: "Name suchen, z. B. Stiefmütterchen oder Charlotte",
     all: "Alle",
-    groups: { herb: "Kräuter", flower: "Essbare Blüten", vegetable: "Gemüse", tomato: "Tomaten", potato: "Kartoffeln", fruit: "Obst und Nüsse", field: "Getreide und Gründüngung", support: "Helferpflanzen" },
+    groups: { herb: "Kräuter", flower: "Essbare Blüten", vegetable: "Gemüse", tomato: "Tomaten", potato: "Kartoffeln", hot_pepper: "Scharfe Paprika und Chili", fruit: "Obst und Nüsse", field: "Getreide und Gründüngung", support: "Helferpflanzen" },
     when: "Wann",
     any: "Ganzes Jahr",
     now: { sow: "Jetzt säen", plant_out: "Jetzt pflanzen", harvest: "Jetzt ernten" },
@@ -269,7 +269,7 @@ const TEXTS = {
   },
   it: {
     intro: (n) => `Cerca tra ${n.toLocaleString("it")} piante e varietà.`, search: "Cerca per nome, per es. viola o Charlotte", all: "Tutte",
-    groups: { herb: "Erbe aromatiche", flower: "Fiori commestibili", vegetable: "Ortaggi", tomato: "Pomodori", potato: "Patate", fruit: "Frutta e noci", field: "Cereali e sovescio", support: "Piante alleate" },
+    groups: { herb: "Erbe aromatiche", flower: "Fiori commestibili", vegetable: "Ortaggi", tomato: "Pomodori", potato: "Patate", hot_pepper: "Peperoncini", fruit: "Frutta e noci", field: "Cereali e sovescio", support: "Piante alleate" },
     when: "Quando", any: "Tutto l'anno", now: { sow: "Da seminare ora", plant_out: "Da piantare ora", harvest: "Da raccogliere ora" }, sun: "Posizione", any_sun: "Ogni posizione", season: "Tipo di varietà", any_season: "Tutti i tipi",
     seasons: { early: "Precoce", mid: "Medio-precoce", late: "Tardiva", ever: "Rifiorente", winter: "Invernale", spring: "Primavera e autunno", summer: "Estiva" }, suns: { full_sun: "Pieno sole", partial_shade: "Mezz'ombra", shade: "Ombra" }, count: (n) => (n === 1 ? "1 pianta trovata" : `${n} piante trovate`), none: "Nessun risultato. Prova un altro nome o togli un filtro.", more: "Mostra altro",
     back: "Torna all'elenco", back_short: "Indietro", add: "Aggiungi al mio orto", adding: "Aggiungo…", added: "Aggiunta al tuo orto.", add_failed: "Non è stato possibile aggiungerla. Riprova.",
@@ -286,7 +286,7 @@ const TEXTS = {
   },
   pl: {
     intro: (n) => `Szukaj wśród ${n.toLocaleString("pl")} roślin i odmian.`, search: "Szukaj po nazwie, np. bratek lub Charlotte", all: "Wszystkie",
-    groups: { herb: "Zioła", flower: "Jadalne kwiaty", vegetable: "Warzywa", tomato: "Pomidory", potato: "Ziemniaki", fruit: "Owoce i orzechy", field: "Zboża i nawóz zielony", support: "Rośliny pomocne" },
+    groups: { herb: "Zioła", flower: "Jadalne kwiaty", vegetable: "Warzywa", tomato: "Pomidory", potato: "Ziemniaki", hot_pepper: "Ostre papryki", fruit: "Owoce i orzechy", field: "Zboża i nawóz zielony", support: "Rośliny pomocne" },
     when: "Kiedy", any: "Cały rok", now: { sow: "Teraz siać", plant_out: "Teraz sadzić", harvest: "Teraz zbierać" }, sun: "Stanowisko", any_sun: "Każde stanowisko", season: "Typ odmiany", any_season: "Wszystkie typy",
     seasons: { early: "Wczesna", mid: "Średnio wczesna", late: "Późna", ever: "Powtarzająca owocowanie", winter: "Zimowa", spring: "Wiosenna i jesienna", summer: "Letnia" }, suns: { full_sun: "Pełne słońce", partial_shade: "Półcień", shade: "Cień" }, count: (n) => `Znaleziono: ${n} ${plural(n, "roślina", "rośliny", "roślin")}`, none: "Nic nie znaleziono. Spróbuj innej nazwy lub usuń filtr.", more: "Pokaż więcej",
     back: "Wróć do listy", back_short: "Wstecz", add: "Dodaj do mojego ogrodu", adding: "Dodaję…", added: "Dodano do ogrodu.", add_failed: "Nie udało się dodać rośliny. Spróbuj ponownie.",
@@ -303,7 +303,7 @@ const TEXTS = {
   },
   pt: {
     intro: (n) => `Procure entre ${n.toLocaleString("pt-PT")} plantas e variedades.`, search: "Procurar por nome, por ex. amor-perfeito ou Charlotte", all: "Todas",
-    groups: { herb: "Ervas aromáticas", flower: "Flores comestíveis", vegetable: "Legumes", tomato: "Tomates", potato: "Batatas", fruit: "Fruta e frutos secos", field: "Cereais e adubo verde", support: "Plantas companheiras" },
+    groups: { herb: "Ervas aromáticas", flower: "Flores comestíveis", vegetable: "Legumes", tomato: "Tomates", potato: "Batatas", hot_pepper: "Pimentos picantes", fruit: "Fruta e frutos secos", field: "Cereais e adubo verde", support: "Plantas companheiras" },
     when: "Quando", any: "Todo o ano", now: { sow: "Semear agora", plant_out: "Plantar agora", harvest: "Colher agora" }, sun: "Exposição", any_sun: "Qualquer exposição", season: "Tipo de variedade", any_season: "Todos os tipos",
     seasons: { early: "Precoce", mid: "Semiprecoce", late: "Tardia", ever: "Remontante", winter: "Inverno", spring: "Primavera e outono", summer: "Verão" }, suns: { full_sun: "Pleno sol", partial_shade: "Meia-sombra", shade: "Sombra" }, count: (n) => (n === 1 ? "1 planta encontrada" : `${n} plantas encontradas`), none: "Nada encontrado. Tente outro nome ou retire um filtro.", more: "Mostrar mais",
     back: "Voltar à lista", back_short: "Voltar", add: "Adicionar à minha horta", adding: "A adicionar…", added: "Adicionada à sua horta.", add_failed: "Não foi possível adicionar a planta. Tente de novo.",
@@ -322,7 +322,7 @@ const TEXTS = {
     intro: (n) => `Busca entre ${n.toLocaleString("es")} plantas y variedades.`,
     search: "Busca por nombre, p. ej. pensamiento o Charlotte",
     all: "Todas",
-    groups: { herb: "Aromáticas", flower: "Flores comestibles", vegetable: "Hortalizas", tomato: "Tomates", potato: "Patatas", fruit: "Frutas y frutos secos", field: "Cereales y abonos verdes", support: "Plantas auxiliares" },
+    groups: { herb: "Aromáticas", flower: "Flores comestibles", vegetable: "Hortalizas", tomato: "Tomates", potato: "Patatas", hot_pepper: "Pimientos picantes", fruit: "Frutas y frutos secos", field: "Cereales y abonos verdes", support: "Plantas auxiliares" },
     when: "Cuándo",
     any: "Todo el año",
     now: { sow: "Sembrar ahora", plant_out: "Plantar ahora", harvest: "Cosechar ahora" },
@@ -381,7 +381,7 @@ const TEXTS = {
     intro: (n) => `Busca entre ${n.toLocaleString(localeFor("gl"))} plantas e variedades.`,
     search: "Busca por nome, p. ex. pensamento ou Charlotte",
     all: "Todas",
-    groups: { herb: "Aromáticas", flower: "Flores comestibles", vegetable: "Hortalizas", tomato: "Tomates", potato: "Patacas", fruit: "Froitas e froitos secos", field: "Cereais e abonos verdes", support: "Plantas auxiliares" },
+    groups: { herb: "Aromáticas", flower: "Flores comestibles", vegetable: "Hortalizas", tomato: "Tomates", potato: "Patacas", hot_pepper: "Pementos picantes", fruit: "Froitas e froitos secos", field: "Cereais e abonos verdes", support: "Plantas auxiliares" },
     when: "Cando",
     any: "Todo o ano",
     now: { sow: "Sementar agora", plant_out: "Plantar agora", harvest: "Colleitar agora" },
