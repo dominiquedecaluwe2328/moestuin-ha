@@ -6,6 +6,8 @@
 import { errorText } from "./moestuin-error.js";
 
 const ICONS = "/moestuin_static/icons";
+// The version of this file, so that the browser can keep the pictures until the next update.
+const ICON_VERSION = new URL(import.meta.url).search;
 const LATER_KEY = "moestuin-wizard-later";
 const FOODS = ["salad", "fruiting", "roots", "legumes", "cabbages", "leafy", "onions", "herbs", "fruit"];
 
@@ -697,7 +699,7 @@ class MoestuinWizard extends HTMLElement {
       ? `<div class="options foods">${FOODS.map((food) => {
           const on = this._answers.foods.includes(food);
           return `<button class="option food ${on ? "on" : ""}" data-food="${food}" aria-pressed="${on}">
-            <img src="${ICONS}/${FOOD_ICONS[food]}.svg" alt=""><b>${esc(labels[food])}</b></button>`;
+            <img src="${ICONS}/${FOOD_ICONS[food]}.svg${ICON_VERSION}" alt=""><b>${esc(labels[food])}</b></button>`;
         }).join("")}</div>`
       : `<div class="options">${Object.entries(labels).map(([key, [name, hint]]) => {
           const on = this._answers[step] === key;
@@ -706,7 +708,7 @@ class MoestuinWizard extends HTMLElement {
             <span><b>${esc(name)}</b><small>${esc(hint)}</small></span></button>`;
         }).join("")}</div>`;
     return `
-      ${index === 0 ? `<div class="welcome"><img src="${ICONS}/sprout.svg" alt=""><div><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p></div></div>` : ""}
+      ${index === 0 ? `<div class="welcome"><img src="${ICONS}/sprout.svg${ICON_VERSION}" alt=""><div><h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p></div></div>` : ""}
       <div class="bar" aria-hidden="true">${steps.map((_, i) => `<i class="${i <= index ? "on" : ""}"></i>`).join("")}</div>
       <div class="count">${esc(t.step(index + 1, steps.length))}</div>
       <h2 tabindex="-1">${esc(question)}</h2>
@@ -736,7 +738,7 @@ class MoestuinWizard extends HTMLElement {
         ${bed.crops.length ? bed.crops.map((c) => {
           const off = this._leaveOut.has(c.id);
           return `<button class="crop ${off ? "off" : ""}" data-crop="${esc(c.id)}" aria-pressed="${!off}" ${saving ? "disabled" : ""}>
-            <img src="${ICONS}/${esc(c.id)}.svg" alt=""><span><b>${esc(c.name)}</b><small>${esc(this._when(t, c))}</small></span>
+            <img src="${ICONS}/${esc(c.id)}.svg${ICON_VERSION}" alt=""><span><b>${esc(c.name)}</b><small>${esc(this._when(t, c))}</small></span>
             <ha-icon icon="${off ? "mdi:plus" : "mdi:check"}"></ha-icon></button>`;
         }).join("") : `<p class="hint">${esc(t.empty_bed)}</p>`}
       </section>`).join("");
@@ -760,10 +762,10 @@ class MoestuinWizard extends HTMLElement {
     const crops = this._proposal.beds.flatMap((bed) => bed.crops);
     const jobs = [...crops].sort((a, b) => ((a.start_month - month + 12) % 12) - ((b.start_month - month + 12) % 12)).slice(0, 4);
     return `
-      <div class="welcome"><img src="${ICONS}/sprout.svg" alt=""><div><h2 tabindex="-1">${esc(t.done)}</h2>
+      <div class="welcome"><img src="${ICONS}/sprout.svg${ICON_VERSION}" alt=""><div><h2 tabindex="-1">${esc(t.done)}</h2>
         <p>${esc(t.done_text(crops.length, t.beds[this._answers.place](this._proposal.beds.length)))}</p></div></div>
       <h3>${esc(t.first)}</h3>
-      <div class="jobs">${jobs.map((c) => `<div class="job"><img src="${ICONS}/${esc(c.id)}.svg" alt=""><span><b>${esc(c.name)}</b><small>${esc(this._when(t, c))}</small></span></div>`).join("")}</div>
+      <div class="jobs">${jobs.map((c) => `<div class="job"><img src="${ICONS}/${esc(c.id)}.svg${ICON_VERSION}" alt=""><span><b>${esc(c.name)}</b><small>${esc(this._when(t, c))}</small></span></div>`).join("")}</div>
       <div class="buttons"><span></span><button class="primary" id="finish">${esc(t.open)}</button></div>`;
   }
 

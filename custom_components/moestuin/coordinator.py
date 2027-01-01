@@ -185,6 +185,12 @@ class WeatherCoordinator(DataUpdateCoordinator[GardenWeather]):
         entry = self.config_entry
         return entry.options.get(CONF_WEATHER_ENTITY, entry.data.get(CONF_WEATHER_ENTITY))
 
+    @property
+    def source_available(self) -> bool:
+        """Return True when the chosen weather entity is there. After a restart it often starts later than we do."""
+        entity_id = self.weather_entity
+        return bool(entity_id) and (state := self.hass.states.get(entity_id)) is not None and state.state != STATE_UNAVAILABLE
+
     def _other_sources(self) -> list[str]:
         """Return the other weather entities that are surely about the place of the garden."""
         garden = garden_location(self.hass, self.config_entry)

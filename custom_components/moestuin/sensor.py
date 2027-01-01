@@ -12,7 +12,7 @@ from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import ACTION_HARVEST, ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS
+from .const import ACTION_HARVEST, ACTION_PLANT_OUT, ACTION_SOW_OUTDOORS, ACTIONS, CONF_SHOP_LINKS
 from .barometer import trend_of
 from .coordinator import WeatherCoordinator
 from .data import MoestuinConfigEntry
@@ -36,8 +36,11 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the Harvestino sensors."""
+    crop_database = CropDatabaseSensor(entry)
+    # The list of all crops takes half a second to build: do that once, outside the event loop.
+    await hass.async_add_executor_job(crop_database.build_attributes)
     entities: list[SensorEntity] = [
-        CropDatabaseSensor(entry),
+        crop_database,
         GardenSensor(entry),
         WeatherTodaySensor(entry),
         TipSensor(entry),
@@ -61,15 +64,39 @@ class CropDatabaseSensor(MoestuinEntity, SensorEntity):
     def __init__(self, entry: MoestuinConfigEntry) -> None:
         """Initialize the sensor."""
         super().__init__(entry, "crop_database")
+        self._attributes: dict[str, Any] | None = None
+        self._attributes_key: tuple[Any, ...] | None = None
 
     @property
     def native_value(self) -> int:
         """Return the number of crops."""
         return len(self.data.crops)
 
+    def _key(self) -> tuple[Any, ...]:
+        """Return what the list depends on; the crops themselves never change while loaded."""
+        data = self.data
+        return (
+            id(data.crops),
+            data.language,
+            data.option(CONF_CLIMATE, AUTO),
+            bool(data.option(CONF_SHOP_LINKS, True)),
+        )
+
+    def build_attributes(self) -> dict[str, Any]:
+        """Build the list of crops and keep it. Slow, so the setup runs it in the executor."""
+        key = self._key()
+        self._attributes = self._crop_attributes()
+        self._attributes_key = key
+        return self._attributes
+
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """List the crops, for pickers in the dashboard."""
+        if self._attributes is None or self._attributes_key != self._key():
+            return self.build_attributes()
+        return self._attributes
+
+    def _crop_attributes(self) -> dict[str, Any]:
         language = self.data.language
         return {
             "climate": self.data.crops.zone,

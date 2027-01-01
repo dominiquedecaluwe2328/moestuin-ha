@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 import unicodedata
+from weakref import WeakKeyDictionary
 
 import voluptuous as vol
 
@@ -86,6 +87,19 @@ def _sort_key(name: str) -> str:
     return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().casefold()
 
 
+# The lists that were built, per language. The crops do not change while they are loaded,
+# and a reload makes a new CropDatabase, so the old lists go with the old one.
+_LISTS: WeakKeyDictionary[CropDatabase, dict[str, list[dict[str, Any]]]] = WeakKeyDictionary()
+
+
+def cached_guide_list(crops: CropDatabase, language: str) -> list[dict[str, Any]]:
+    """Return the list for the encyclopedia, built once per language. Blocking the first time."""
+    lists = _LISTS.setdefault(crops, {})
+    if language not in lists:
+        lists[language] = guide_list(crops, language)
+    return lists[language]
+
+
 def guide_list(crops: CropDatabase, language: str) -> list[dict[str, Any]]:
     """Return a short entry for every plant and variety, sorted by name."""
     entries = [_summary(crop, None, language) for crop in crops.all_crops]
@@ -130,15 +144,17 @@ def guide_plant(crops: CropDatabase, plant_id: str, language: str) -> dict[str, 
 @websocket_api.websocket_command(
     {vol.Required("type"): "moestuin/guide/list", vol.Optional("language", default=DEFAULT_LANGUAGE): vol.In(LANGUAGES)}
 )
-@callback
-def ws_guide_list(
+@websocket_api.async_response
+async def ws_guide_list(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
     """Send the short list of all plants."""
     if (data := _loaded(hass)) is None:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
         return
-    connection.send_result(msg["id"], {"plants": guide_list(data.crops, msg["language"])})
+    # Thousands of plants: build the list once per language, and not in the event loop.
+    plants = await hass.async_add_executor_job(cached_guide_list, data.crops, msg["language"])
+    connection.send_result(msg["id"], {"plants": plants})
 
 
 @websocket_api.websocket_command(
