@@ -13,6 +13,7 @@
           "climate": "Climat",
           "temperature_unit": "Température en",
           "rain_unit": "Pluie en",
+          "weight_unit": "Récolte en",
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
@@ -57,6 +58,7 @@
           "climate": "Climat",
           "temperature_unit": "Température en",
           "rain_unit": "Pluie en",
+          "weight_unit": "Récolte en",
           "weather_entity": "Source météo",
           "ai_task_entity": "IA pour les données des plantes",
           "notify_service": "Envoyer les notifications à",
@@ -206,6 +208,13 @@
         "inch": "Pouces"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatique, comme Home Assistant",
+        "kilo": "Kilos et grammes (kg, g)",
+        "pound": "Livres et onces (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomate",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "grammes",
+        "lb": "livres (lb)",
+        "oz": "onces (oz)",
         "pieces": "pièces",
         "bunches": "bottes"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Cette plante n'est pas dans votre potager."
     },
+    "crop_not_found": {
+      "message": "Cette culture n'est pas dans la liste de Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Cette plante est déjà dans la liste de Harvestino."
+    },
     "garden_not_empty": {
       "message": "Votre potager est déjà configuré. L'assistant ne fonctionne que pour un potager sans plantes."
     },
@@ -688,6 +705,10 @@
           "name": "Culture",
           "description": "Choisissez dans la liste ou saisissez un nom."
         },
+        "belongs_to": {
+          "name": "Fait partie de",
+          "description": "Seulement pour un nom que Harvestino ne connaît pas : la culture dont c'est une variété, par exemple Habanero."
+        },
         "planted_on": {
           "name": "Planté ou semé le",
           "description": "La date à laquelle vous l'avez semée ou plantée. Cela peut aussi être un jour à venir : c'est alors un projet."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unité",
-          "description": "Kilos, grammes, pièces ou bottes."
+          "description": "Kilos, grammes, livres, onces, pièces ou bottes."
         },
         "photo": {
           "name": "Photo",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Nombre",
           "description": "Le nombre de plantes."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Rattacher une variété à une culture",
+      "description": "Rattache une plante au nom personnel à une culture de la liste. Elle reprend ses périodes de semis et ses soins et compte dans sa récolte.",
+      "fields": {
+        "plant": {
+          "name": "Plante",
+          "description": "Nom ou identifiant d'une plante de votre potager."
+        },
+        "crop": {
+          "name": "Culture",
+          "description": "Nom ou id de la culture. Laissez vide pour détacher la plante."
         }
       }
     },

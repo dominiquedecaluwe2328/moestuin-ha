@@ -13,6 +13,7 @@
           "climate": "Climate",
           "temperature_unit": "Temperature in",
           "rain_unit": "Rain in",
+          "weight_unit": "Harvest in",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -57,6 +58,7 @@
           "climate": "Climate",
           "temperature_unit": "Temperature in",
           "rain_unit": "Rain in",
+          "weight_unit": "Harvest in",
           "weather_entity": "Weather source",
           "ai_task_entity": "AI for plant details",
           "notify_service": "Send notifications to",
@@ -206,6 +208,13 @@
         "inch": "Inches"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatic, like Home Assistant",
+        "kilo": "Kilos and grams (kg, g)",
+        "pound": "Pounds and ounces (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomato",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "grams",
+        "lb": "pounds (lb)",
+        "oz": "ounces (oz)",
         "pieces": "pieces",
         "bunches": "bunches"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "This plant is not in your garden."
     },
+    "crop_not_found": {
+      "message": "This crop is not in the list of Harvestino."
+    },
+    "plant_is_known": {
+      "message": "This plant is already in the list of Harvestino."
+    },
     "garden_not_empty": {
       "message": "Your garden is already set up. The setup wizard only works in a garden without plants."
     },
@@ -688,6 +705,10 @@
           "name": "Crop",
           "description": "Pick from the list or type your own name."
         },
+        "belongs_to": {
+          "name": "Belongs to",
+          "description": "Only for a name that Harvestino does not know: the crop this is a variety of, for example Habanero."
+        },
         "planted_on": {
           "name": "Planted or sown on",
           "description": "The date you sowed or planted it. It can also be a day that is still to come: then it is a plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unit",
-          "description": "Kilos, grams, pieces or bunches."
+          "description": "Kilos, grams, pounds, ounces, pieces or bunches."
         },
         "photo": {
           "name": "Photo",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Number",
           "description": "How many plants there are."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Put an own variety with a crop",
+      "description": "Puts a plant with its own name with a crop from the list. It gets the sowing times and care of that crop and counts towards its harvest.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Name or id of a plant in your garden."
+        },
+        "crop": {
+          "name": "Crop",
+          "description": "Name or id of the crop. Leave empty to set the plant loose again."
         }
       }
     },

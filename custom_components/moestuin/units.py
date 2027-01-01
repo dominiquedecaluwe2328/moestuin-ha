@@ -1,6 +1,6 @@
-"""Celsius or Fahrenheit, millimetres or inches: how amounts are shown.
+"""Celsius or Fahrenheit, millimetres or inches, kilos or pounds: how amounts are shown.
 
-Everything is kept and worked out in °C and mm. Only what the user reads is converted here,
+Everything is kept and worked out in °C, mm and kg. Only what the user reads is converted here,
 and on the screens in moestuin-card.js.
 """
 
@@ -11,12 +11,13 @@ import re
 from typing import Any, Final
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfPrecipitationDepth, UnitOfTemperature
+from homeassistant.const import UnitOfMass, UnitOfPrecipitationDepth, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 
-from .const import AUTO_UNIT, CONF_RAIN_UNIT, CONF_TEMPERATURE_UNIT, FAHRENHEIT, INCH
+from .const import AUTO_UNIT, CONF_RAIN_UNIT, CONF_TEMPERATURE_UNIT, CONF_WEIGHT_UNIT, FAHRENHEIT, INCH, POUND
 
 MM_PER_INCH: Final = 25.4
+KG_PER: Final = {"lb": 0.45359237, "oz": 0.45359237 / 16}
 INCH_NAMES: Final = {"nl": "inch", "en": "in", "fr": "po", "de": "Zoll", "it": "in", "pl": "cala", "pt": "pol.", "es": "pulg.", "gl": "pol."}
 # "20 to 28°C", "5 à 10 °C" or "12°C" in the growing advice.
 IN_TEXT: Final = re.compile(r"(-?\d+)(?:(\s*-\s*|\s\w+\s)(-?\d+))?(\s?)°C")
@@ -28,6 +29,7 @@ class Units:
 
     fahrenheit: bool = False
     inch: bool = False
+    pound: bool = False
 
     def degrees(self, celsius: float, language: str, decimals: int = 1) -> str:
         """Return a temperature with its unit."""
@@ -44,6 +46,13 @@ class Units:
         if self.inch:
             return f"{_short(millimetres / MM_PER_INCH, 2)} {INCH_NAMES.get(language, 'in')}"
         return f"{_short(millimetres, decimals)} mm"
+
+    def weight(self, kilos: float) -> tuple[float, str]:
+        """Return a harvest in the unit that reads best: 0.4 kg is 400 g, half a pound is 8 oz."""
+        if self.pound:
+            pounds = kilos / KG_PER["lb"]
+            return (pounds * 16, "oz") if round(pounds, 2) < 1 else (pounds, "lb")
+        return (kilos * 1000, "g") if kilos < 1 else (kilos, "kg")
 
     def in_text(self, value: str) -> str:
         """Return growing advice with its temperatures in the chosen unit."""
@@ -73,10 +82,15 @@ class Units:
 
     def as_dict(self) -> dict[str, str]:
         """Return the units for the dashboard."""
-        return {"temperature": "F" if self.fahrenheit else "C", "rain": "in" if self.inch else "mm"}
+        return {"temperature": "F" if self.fahrenheit else "C", "rain": "in" if self.inch else "mm", "weight": "lb" if self.pound else "kg"}
 
 
 METRIC: Final = Units()
+
+
+def in_kilos(amount: float, unit: str | None) -> tuple[float, str | None]:
+    """Return a harvest as it is kept: pounds and ounces become kilos, the rest stays as it was."""
+    return (round(amount * KG_PER[unit], 5), "kg") if unit in KG_PER else (amount, unit)
 
 
 def _short(value: float, decimals: int) -> str:
@@ -94,11 +108,12 @@ def garden_units(hass: HomeAssistant, entry: ConfigEntry) -> Units:
     def chosen(key: str) -> str:
         return entry.options.get(key, entry.data.get(key, AUTO_UNIT))
 
-    temperature, rain = chosen(CONF_TEMPERATURE_UNIT), chosen(CONF_RAIN_UNIT)
+    temperature, rain, weight = chosen(CONF_TEMPERATURE_UNIT), chosen(CONF_RAIN_UNIT), chosen(CONF_WEIGHT_UNIT)
     system = hass.config.units
     return Units(
         fahrenheit=temperature == FAHRENHEIT
         or (temperature == AUTO_UNIT and system.temperature_unit == UnitOfTemperature.FAHRENHEIT),
         inch=rain == INCH
         or (rain == AUTO_UNIT and system.accumulated_precipitation_unit == UnitOfPrecipitationDepth.INCHES),
+        pound=weight == POUND or (weight == AUTO_UNIT and system.mass_unit == UnitOfMass.POUNDS),
     )

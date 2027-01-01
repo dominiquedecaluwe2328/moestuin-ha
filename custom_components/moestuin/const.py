@@ -13,6 +13,7 @@ CONF_LOCATION: Final = "location"
 CONF_PLACE_NAME: Final = "place_name"
 CONF_TEMPERATURE_UNIT: Final = "temperature_unit"
 CONF_RAIN_UNIT: Final = "rain_unit"
+CONF_WEIGHT_UNIT: Final = "weight_unit"
 CONF_WEATHER_ENTITY: Final = "weather_entity"
 CONF_AI_TASK_ENTITY: Final = "ai_task_entity"
 CONF_NOTIFY_SERVICE: Final = "notify_service"
@@ -50,8 +51,10 @@ DEFAULT_NOTIFY_TIME: Final = "08:00:00"
 AUTO_UNIT: Final = "auto"
 FAHRENHEIT: Final = "fahrenheit"
 INCH: Final = "inch"
+POUND: Final = "pound"
 TEMPERATURE_UNITS: Final = [AUTO_UNIT, "celsius", FAHRENHEIT]
 RAIN_UNITS: Final = [AUTO_UNIT, "mm", INCH]
+WEIGHT_UNITS: Final = [AUTO_UNIT, "kilo", POUND]
 
 # In hass.data while the preferences are saved: the sidebar app stays where it is.
 KEEP_PANEL: Final = f"{DOMAIN}_keep_panel"
@@ -77,6 +80,7 @@ ACTIONS: Final = [
 
 SERVICE_ADD_PLANT: Final = "add_plant"
 ATTR_CROP: Final = "crop"
+ATTR_BELONGS_TO: Final = "belongs_to"
 ATTR_PLANTED_ON: Final = "planted_on"
 ATTR_NOTES: Final = "notes"
 
@@ -168,7 +172,7 @@ ATTR_LENGTH: Final = "length"
 ATTR_AMOUNT: Final = "amount"
 ATTR_UNIT: Final = "unit"
 ATTR_PHOTO: Final = "photo"
-HARVEST_UNITS: Final = ["kg", "g", "pieces", "bunches"]
+HARVEST_UNITS: Final = ["kg", "g", "lb", "oz", "pieces", "bunches"]
 MEDIA_FOLDER: Final = "moestuin"
 
 SERVICE_SAVE_SEED: Final = "save_seed"

@@ -13,6 +13,7 @@
           "climate": "Klimaat",
           "temperature_unit": "Temperatuur in",
           "rain_unit": "Regen in",
+          "weight_unit": "Oogst in",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -57,6 +58,7 @@
           "climate": "Klimaat",
           "temperature_unit": "Temperatuur in",
           "rain_unit": "Regen in",
+          "weight_unit": "Oogst in",
           "weather_entity": "Weerbron",
           "ai_task_entity": "AI voor plantgegevens",
           "notify_service": "Meldingen sturen naar",
@@ -206,6 +208,13 @@
         "inch": "Inch"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatisch, zoals Home Assistant",
+        "kilo": "Kilo en gram (kg, g)",
+        "pound": "Pond en ounce (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomaat",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "gram",
+        "lb": "Engelse pond (lb)",
+        "oz": "ounce (oz)",
         "pieces": "stuks",
         "bunches": "bossen"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Deze plant staat niet in je moestuin."
     },
+    "crop_not_found": {
+      "message": "Dit gewas staat niet in de lijst van Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Deze plant staat al in de lijst van Harvestino."
+    },
     "garden_not_empty": {
       "message": "Je moestuin is al ingericht. De startwizard werkt alleen in een moestuin zonder planten."
     },
@@ -688,6 +705,10 @@
           "name": "Gewas",
           "description": "Kies uit de lijst of typ een eigen naam."
         },
+        "belongs_to": {
+          "name": "Hoort bij",
+          "description": "Alleen voor een naam die Harvestino niet kent: het gewas waar dit een ras van is, bijvoorbeeld Habanero."
+        },
         "planted_on": {
           "name": "Geplant of gezaaid op",
           "description": "Datum waarop je hebt gezaaid of geplant. Mag ook een dag zijn die nog komt: dan is het een plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Eenheid",
-          "description": "Kilo, gram, stuks of bossen."
+          "description": "Kilo, gram, Engelse pond, ounce, stuks of bossen."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Aantal",
           "description": "Hoeveel planten er staan."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Eigen ras bij een gewas zetten",
+      "description": "Zet een plant met een eigen naam bij een gewas uit de lijst. Hij krijgt de zaaitijden en verzorging van dat gewas en telt mee bij de oogst ervan.",
+      "fields": {
+        "plant": {
+          "name": "Plant",
+          "description": "Naam of id van een plant in je moestuin."
+        },
+        "crop": {
+          "name": "Gewas",
+          "description": "Naam of id van het gewas. Laat leeg om de plant weer los te maken."
         }
       }
     },

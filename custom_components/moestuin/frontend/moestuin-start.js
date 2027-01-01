@@ -9,6 +9,8 @@ import { errorText } from "./moestuin-error.js";
 
 const TEXTS = {
   nl: {
+    belongs: "Bij welk gewas hoort dit?", belongs_none: "Weet ik niet, of geen van deze",
+    belongs_hint: "Harvestino kent deze naam niet. Kies het gewas, dan krijgt je plant de juiste zaaitijden en verzorging en telt hij daar mee bij de oogst.",
     title: "Wanneer zaai of plant je dit?", today: "Vandaag", date: "Op een datum", none: "Weet ik nog niet", day: "Datum",
     actions: { sow_indoors: "Binnen zaaien", sow_outdoors: "Buiten zaaien", plant_out: "Uitplanten", set_out: "Poten" },
     how: "Hoe", when: "Wanneer", unknown: "Geen probleem. We vragen pas hoe het gaat als je een datum hebt gekozen. Dat kan later, bij de plant.",
@@ -18,6 +20,8 @@ const TEXTS = {
     where: "Waar en hoeveel?", bed: "Bed", no_bed: "Nog geen bed", count: "Aantal planten", more: "Nog een bed", drop: (b) => `${b} weghalen`,
   },
   en: {
+    belongs: "Which crop does this belong to?", belongs_none: "Not sure, or none of these",
+    belongs_hint: "Harvestino does not know this name. Choose the crop and your plant gets the right sowing times and care, and counts towards its harvest.",
     title: "When do you sow or plant this?", today: "Today", date: "On a date", none: "Not sure yet", day: "Date",
     actions: { sow_indoors: "Sow indoors", sow_outdoors: "Sow outdoors", plant_out: "Plant out", set_out: "Plant bulbs or tubers" },
     how: "How", when: "When", unknown: "No problem. We only ask how it is doing once you have picked a date. You can do that later, on the plant itself.",
@@ -27,6 +31,8 @@ const TEXTS = {
     where: "Where and how many?", bed: "Bed", no_bed: "No bed yet", count: "Number of plants", more: "Another bed", drop: (b) => `Remove ${b}`,
   },
   fr: {
+    belongs: "À quelle culture cela appartient-il ?", belongs_none: "Je ne sais pas, ou aucune",
+    belongs_hint: "Harvestino ne connaît pas ce nom. Choisissez la culture : votre plante reprend ses périodes de semis et ses soins, et compte dans sa récolte.",
     title: "Quand semez-vous ou plantez-vous ?", today: "Aujourd'hui", date: "À une date", none: "Je ne sais pas encore", day: "Date",
     actions: { sow_indoors: "Semer à l'intérieur", sow_outdoors: "Semer dehors", plant_out: "Repiquer", set_out: "Planter bulbes ou tubercules" },
     how: "Comment", when: "Quand", unknown: "Pas de problème. Nous ne demandons des nouvelles que lorsque vous avez choisi une date. Vous pourrez le faire plus tard, sur la fiche de la plante.",
@@ -36,6 +42,8 @@ const TEXTS = {
     where: "Où et combien ?", bed: "Planche", no_bed: "Pas encore de planche", count: "Nombre de plantes", more: "Une autre planche", drop: (b) => `Enlever ${b}`,
   },
   de: {
+    belongs: "Zu welcher Kultur gehört das?", belongs_none: "Weiß ich nicht, oder keine davon",
+    belongs_hint: "Harvestino kennt diesen Namen nicht. Wähle die Kultur, dann bekommt deine Pflanze die richtigen Aussaatzeiten und die Pflege und zählt dort zur Ernte.",
     title: "Wann säst oder pflanzt du das?", today: "Heute", date: "An einem Datum", none: "Weiß ich noch nicht", day: "Datum",
     actions: { sow_indoors: "Drinnen säen", sow_outdoors: "Draußen säen", plant_out: "Auspflanzen", set_out: "Knollen oder Zwiebeln stecken" },
     how: "Wie", when: "Wann", unknown: "Kein Problem. Wir fragen erst, wie es läuft, wenn du ein Datum gewählt hast. Das geht später bei der Pflanze.",
@@ -45,21 +53,29 @@ const TEXTS = {
     where: "Wo und wie viele?", bed: "Beet", no_bed: "Noch kein Beet", count: "Anzahl Pflanzen", more: "Noch ein Beet", drop: (b) => `${b} entfernen`,
   },
   it: {
+    belongs: "A quale coltura appartiene?", belongs_none: "Non lo so, o nessuna di queste",
+    belongs_hint: "Harvestino non conosce questo nome. Scegli la coltura: la tua pianta avrà i periodi di semina e le cure giuste e conterà nel suo raccolto.",
     title: "Quando la semini o la pianti?", today: "Oggi", date: "In una data", none: "Non lo so ancora", day: "Data", actions: { sow_indoors: "Seminare al chiuso", sow_outdoors: "Seminare all'aperto", plant_out: "Trapiantare fuori", set_out: "Piantare bulbi o tuberi" }, how: "Come", when: "Quando",
     unknown: "Nessun problema. Ti chiederemo come sta solo quando avrai scelto una data. Puoi farlo più tardi, dalla pianta stessa.", fits: (m) => `Qui il periodo giusto è ${m}.`, late: (m) => `Questa data è fuori stagione. Il periodo giusto qui: ${m}.`, harvest: (d) => `Raccolto dal ${d} circa.`,
     add: "Aggiungi", save: "Salva", cancel: "Annulla", busy: "Un attimo…", failed: "Non ha funzionato. Riprova.", year: "tutto l'anno", range: (a, b) => `${a}-${b}`, where: "Dove e quante?", bed: "Aiuola", no_bed: "Ancora senza aiuola", count: "Numero di piante", more: "Un'altra aiuola", drop: (b) => `Togli ${b}`,
   },
   pl: {
+    belongs: "Do jakiej rośliny to należy?", belongs_none: "Nie wiem albo żadna z tych",
+    belongs_hint: "Harvestino nie zna tej nazwy. Wybierz roślinę, a Twoja odmiana dostanie właściwe terminy siewu i pielęgnację i będzie się liczyć do jej zbiorów.",
     title: "Kiedy to wysiejesz lub posadzisz?", today: "Dzisiaj", date: "W wybranym dniu", none: "Jeszcze nie wiem", day: "Data", actions: { sow_indoors: "Siew w domu", sow_outdoors: "Siew do gruntu", plant_out: "Wysadzanie", set_out: "Sadzenie cebul lub bulw" }, how: "Jak", when: "Kiedy",
     unknown: "Nic nie szkodzi. O to, jak rośnie, zapytamy dopiero po wybraniu daty. Możesz to zrobić później, przy samej roślinie.", fits: (m) => `Właściwa pora tutaj: ${m}.`, late: (m) => `Ta data jest poza sezonem. Właściwa pora tutaj: ${m}.`, harvest: (d) => `Zbiory od około ${d}.`,
     add: "Dodaj", save: "Zapisz", cancel: "Anuluj", busy: "Chwileczkę…", failed: "Nie udało się. Spróbuj ponownie.", year: "cały rok", range: (a, b) => `${a}-${b}`, where: "Gdzie i ile?", bed: "Grządka", no_bed: "Jeszcze bez grządki", count: "Liczba roślin", more: "Kolejna grządka", drop: (b) => `Usuń: ${b}`,
   },
   pt: {
+    belongs: "A que cultura pertence?", belongs_none: "Não sei, ou nenhuma destas",
+    belongs_hint: "O Harvestino não conhece este nome. Escolha a cultura e a sua planta fica com as épocas de sementeira e os cuidados certos, e conta para essa colheita.",
     title: "Quando a semeia ou planta?", today: "Hoje", date: "Numa data", none: "Ainda não sei", day: "Data", actions: { sow_indoors: "Semear dentro de casa", sow_outdoors: "Semear lá fora", plant_out: "Plantar lá fora", set_out: "Plantar bolbos ou tubérculos" }, how: "Como", when: "Quando",
     unknown: "Não faz mal. Só perguntamos como está depois de escolher uma data. Pode fazê-lo mais tarde, na própria planta.", fits: (m) => `Aqui a época certa é ${m}.`, late: (m) => `Esta data está fora de época. A época certa aqui: ${m}.`, harvest: (d) => `Colheita a partir de cerca de ${d}.`,
     add: "Adicionar", save: "Guardar", cancel: "Cancelar", busy: "Um momento…", failed: "Não resultou. Tente de novo.", year: "todo o ano", range: (a, b) => `${a} a ${b}`, where: "Onde e quantas?", bed: "Canteiro", no_bed: "Ainda sem canteiro", count: "Número de plantas", more: "Outro canteiro", drop: (b) => `Retirar ${b}`,
   },
   es: {
+    belongs: "¿A qué cultivo pertenece?", belongs_none: "No lo sé, o ninguno de estos",
+    belongs_hint: "Harvestino no conoce este nombre. Elige el cultivo y tu planta tendrá las fechas de siembra y los cuidados correctos, y contará en su cosecha.",
     title: "¿Cuándo siembras o plantas esto?", today: "Hoy", date: "En una fecha", none: "Aún no lo sé", day: "Fecha",
     actions: { sow_indoors: "Sembrar en semillero", sow_outdoors: "Sembrar fuera", plant_out: "Trasplantar", set_out: "Plantar bulbos o tubérculos" },
     how: "Cómo", when: "Cuándo", unknown: "No pasa nada. Solo preguntaremos cómo va cuando elijas una fecha. Puedes hacerlo más tarde, en la propia planta.",
@@ -69,6 +85,8 @@ const TEXTS = {
     where: "¿Dónde y cuántas?", bed: "Bancal", no_bed: "Aún sin bancal", count: "Número de plantas", more: "Otro bancal", drop: (b) => `Quitar ${b}`,
   },
   gl: {
+    belongs: "A que cultivo pertence?", belongs_none: "Non o sei, ou ningún destes",
+    belongs_hint: "Harvestino non coñece este nome. Escolle o cultivo e a túa planta terá as datas de sementeira e os coidados correctos, e contará na súa colleita.",
     title: "Cando sementas ou plantas isto?", today: "Hoxe", date: "Nunha data", none: "Aínda non o sei", day: "Data",
     actions: { sow_indoors: "Sementar en sementeiro", sow_outdoors: "Sementar fóra", plant_out: "Transplantar", set_out: "Plantar bulbos ou tubérculos" },
     how: "Como", when: "Cando", unknown: "Non pasa nada. Só preguntaremos como vai cando escollas unha data. Podes facelo máis tarde, na propia planta.",
@@ -94,12 +112,13 @@ class MoestuinStart extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._mode = null; // today, date or none; null until we know what is possible
     this._choice = {};
+    this._crop = ""; // for a name we do not know: the crop it is a variety of
     this._busy = false;
     this._error = "";
   }
 
   // options: { hass, language, dark, crop or plant, bed, submit }. submit gets { action, date }, or null without a date,
-  // and for a new plant the beds: [{ bed, count }].
+  // and for a new plant the beds: [{ bed, count }], and the crop that an unknown name belongs to.
   async open(options) {
     this._options = options;
     this._rows = [{ bed: options.bed || "", count: "" }];
@@ -122,7 +141,7 @@ class MoestuinStart extends HTMLElement {
     const { hass, crop, plant } = this._options, bed = this._rows[0].bed;
     const request = (this._request = (this._request || 0) + 1);
     const info = await hass.connection.sendMessagePromise({
-      type: "moestuin/start", language: this._lang, ...(plant ? { plant } : { crop }), ...(bed ? { bed } : {}), ...this._choice,
+      type: "moestuin/start", language: this._lang, ...(plant ? { plant } : { crop }), ...(this._crop ? { belongs_to: this._crop } : {}), ...(bed ? { bed } : {}), ...this._choice,
     });
     if (request === this._request) this._info = info;
   }
@@ -154,7 +173,7 @@ class MoestuinStart extends HTMLElement {
     this._render();
     try {
       const beds = this._rows.map(({ bed, count }) => ({ ...(bed ? { bed } : {}), ...(count ? { count: Number(count) } : {}) }));
-      await this._options.submit(this._mode === "none" ? null : { action: this._info.action, date: this._info.date }, beds);
+      await this._options.submit(this._mode === "none" ? null : { action: this._info.action, date: this._info.date }, beds, this._crop);
       this._close(true);
     } catch (err) {
       console.error("Harvestino: could not save the date", err);
@@ -209,7 +228,7 @@ class MoestuinStart extends HTMLElement {
       <p class="${info.fits ? "muted" : "late"}" role="status">${months.length ? esc((info.fits ? t.fits : t.late)(this._months(months))) : ""}
         ${harvest ? `<b>${esc(t.harvest(harvest))}</b>` : ""}</p>`;
     const inside = `
-      <h2 id="title">${esc(info.name)}</h2>${this._options.plant ? "" : this._places()}<p class="lead">${esc(t.title)}</p>
+      <h2 id="title">${esc(info.name)}</h2>${info.crops ? `<label>${esc(t.belongs)}<select id="belongs" ${this._busy ? "disabled" : ""}><option value="">${esc(t.belongs_none)}</option>${info.crops.map((c) => `<option value="${esc(c.id)}" ${c.id === this._crop ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label><p class="muted">${esc(t.belongs_hint)}</p>` : ""}${this._options.plant ? "" : this._places()}<p class="lead">${esc(t.title)}</p>
       ${this._segments(t.when, "mode", ["today", "date", "none"].map((mode) => [mode, t[mode]]), this._mode)}
       ${details}
       <div role="alert">${this._error ? `<p class="late">${esc(this._error)}</p>` : ""}</div>
@@ -253,6 +272,12 @@ class MoestuinStart extends HTMLElement {
       this._render();
       root.querySelector("#count0").focus();
     }));
+    root.querySelector("#belongs")?.addEventListener("change", async (ev) => {
+      this._crop = ev.target.value;
+      await this._pick("date", {}); // another crop has other months
+      if (this._info.date === isoToday()) this._mode = "today";
+      this._render();
+    });
     root.querySelector("#date")?.addEventListener("change", (ev) => ev.target.value && this._pick("date", { action: this._info.action, date: ev.target.value }));
     root.querySelector("#cancel").addEventListener("click", () => this._close(false));
     root.querySelector("#save").addEventListener("click", () => this._submit());
@@ -307,8 +332,8 @@ const openWindow = (options) => {
 export function addWithStart({ hass, language, dark, crop, bed }) {
   return openWindow({
     hass, language, dark, crop, bed,
-    submit: (start, beds) => hass.callService("moestuin", "add_plant", {
-      crop, beds, ...(start ? { action: start.action, planted_on: start.date } : {}),
+    submit: (start, beds, belongs) => hass.callService("moestuin", "add_plant", {
+      crop, beds, ...(belongs ? { belongs_to: belongs } : {}), ...(start ? { action: start.action, planted_on: start.date } : {}),
     }),
   });
 }

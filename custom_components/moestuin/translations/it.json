@@ -13,6 +13,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura in",
           "rain_unit": "Pioggia in",
+          "weight_unit": "Raccolto in",
           "weather_entity": "Fonte del meteo",
           "ai_task_entity": "IA per i dati delle piante",
           "notify_service": "Invia notifiche a",
@@ -57,6 +58,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura in",
           "rain_unit": "Pioggia in",
+          "weight_unit": "Raccolto in",
           "weather_entity": "Fonte del meteo",
           "ai_task_entity": "IA per i dati delle piante",
           "notify_service": "Invia notifiche a",
@@ -206,6 +208,13 @@
         "inch": "Pollici"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatico, come Home Assistant",
+        "kilo": "Chili e grammi (kg, g)",
+        "pound": "Libbre e once (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Pomodoro",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "grammi",
+        "lb": "libbre (lb)",
+        "oz": "once (oz)",
         "pieces": "pezzi",
         "bunches": "mazzi"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Questa pianta non è nel tuo orto."
     },
+    "crop_not_found": {
+      "message": "Questa coltura non è nell'elenco di Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Questa pianta è già nell'elenco di Harvestino."
+    },
     "garden_not_empty": {
       "message": "Il tuo orto è già pronto. La procedura guidata funziona solo in un orto senza piante."
     },
@@ -688,6 +705,10 @@
           "name": "Coltura",
           "description": "Scegli dall'elenco o scrivi un nome."
         },
+        "belongs_to": {
+          "name": "Appartiene a",
+          "description": "Solo per un nome che Harvestino non conosce: la coltura di cui è una varietà, per esempio Habanero."
+        },
         "planted_on": {
           "name": "Piantata o seminata il",
           "description": "Il giorno in cui l'hai seminata o piantata. Può essere anche un giorno futuro: allora è un piano."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unità",
-          "description": "Chili, grammi, pezzi o mazzi."
+          "description": "Chili, grammi, libbre, once, pezzi o mazzi."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Numero",
           "description": "Quante piante sono."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Abbina una varietà a una coltura",
+      "description": "Abbina una pianta con un nome tuo a una coltura dell'elenco. Prende i periodi di semina e le cure di quella coltura e conta nel suo raccolto.",
+      "fields": {
+        "plant": {
+          "name": "Pianta",
+          "description": "Nome o id di una pianta del tuo orto."
+        },
+        "crop": {
+          "name": "Coltura",
+          "description": "Nome o id della coltura. Lascia vuoto per staccare di nuovo la pianta."
         }
       }
     },

@@ -13,6 +13,7 @@
           "climate": "Klimat",
           "temperature_unit": "Temperatura w",
           "rain_unit": "Opady w",
+          "weight_unit": "Zbiory w",
           "weather_entity": "Źródło pogody",
           "ai_task_entity": "SI do danych o roślinach",
           "notify_service": "Wysyłaj powiadomienia do",
@@ -57,6 +58,7 @@
           "climate": "Klimat",
           "temperature_unit": "Temperatura w",
           "rain_unit": "Opady w",
+          "weight_unit": "Zbiory w",
           "weather_entity": "Źródło pogody",
           "ai_task_entity": "SI do danych o roślinach",
           "notify_service": "Wysyłaj powiadomienia do",
@@ -206,6 +208,13 @@
         "inch": "Cale"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatycznie, jak w Home Assistant",
+        "kilo": "Kilogramy i gramy (kg, g)",
+        "pound": "Funty i uncje (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Pomidor",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "gramy",
+        "lb": "funty (lb)",
+        "oz": "uncje (oz)",
         "pieces": "sztuki",
         "bunches": "pęczki"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Tej rośliny nie ma w Twoim ogrodzie."
     },
+    "crop_not_found": {
+      "message": "Tej rośliny nie ma na liście Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Ta roślina jest już na liście Harvestino."
+    },
     "garden_not_empty": {
       "message": "Twój ogród jest już urządzony. Kreator działa tylko w ogrodzie bez roślin."
     },
@@ -688,6 +705,10 @@
           "name": "Roślina",
           "description": "Wybierz z listy lub wpisz własną nazwę."
         },
+        "belongs_to": {
+          "name": "Należy do",
+          "description": "Tylko dla nazwy, której Harvestino nie zna: roślina, której to jest odmiana, na przykład Habanero."
+        },
         "planted_on": {
           "name": "Data sadzenia lub siewu",
           "description": "Dzień siewu lub sadzenia. Może to być też dzień w przyszłości: wtedy jest to plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Jednostka",
-          "description": "Kilogramy, gramy, sztuki lub pęczki."
+          "description": "Kilogramy, gramy, funty, uncje, sztuki lub pęczki."
         },
         "photo": {
           "name": "Zdjęcie",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Liczba",
           "description": "Ile jest roślin."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Przypisz własną odmianę do rośliny",
+      "description": "Przypisuje roślinę o własnej nazwie do rośliny z listy. Otrzymuje jej terminy siewu i pielęgnację i liczy się do jej zbiorów.",
+      "fields": {
+        "plant": {
+          "name": "Roślina",
+          "description": "Nazwa lub identyfikator rośliny w ogrodzie."
+        },
+        "crop": {
+          "name": "Roślina",
+          "description": "Nazwa lub id rośliny z listy. Zostaw puste, aby znów ją odłączyć."
         }
       }
     },

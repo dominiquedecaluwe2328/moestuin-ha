@@ -28,7 +28,7 @@ from .const import (
     LOG_WATER,
 )
 from .coordinator import WeatherCoordinator
-from .crops import CropDatabase
+from .crops import Crop, CropDatabase
 from .garden import Garden, GardenPlant
 from .harvests import share_out
 from .history import WeatherHistory
@@ -104,8 +104,12 @@ class MoestuinData:
         planted_on: date | None = None,
         notes: str | None = None,
         action: str | None = None,
+        belongs_to: str | None = None,
     ) -> list[GardenPlant]:
-        """Add a plant to one or more beds, with how many there are in each bed."""
+        """Add a plant to one or more beds, with how many there are in each bed.
+
+        belongs_to: the crop from the list that a name we do not know is a variety of.
+        """
         language = self.language
         name = name.strip()
         if not name:
@@ -121,6 +125,11 @@ class MoestuinData:
         elif crop := self.crops.find(name):
             plant = GardenPlant.from_crop(crop, language)
             title = wikipedia_title(plant.name)
+        elif belongs_to:
+            crop = self.find_crop(belongs_to)
+            plant = GardenPlant(uid=uuid.uuid4().hex, name=name)
+            plant.belong_to(crop)
+            title = wikipedia_title(crop.name(language))
         else:
             plant = GardenPlant(uid=uuid.uuid4().hex, name=name, source="manual")
             title = wikipedia_title(name)
@@ -160,6 +169,12 @@ class MoestuinData:
             item.count = count
         await self.garden.async_add(*plants)
         return plants
+
+    def find_crop(self, ref: str) -> Crop:
+        """Return a crop from the list by id or name."""
+        if (crop := self.crops.find(ref)) is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="crop_not_found")
+        return crop
 
     def _photo_candidates(self, plant: GardenPlant, title: str | None = None) -> list[tuple[str, str]]:
         crop = self.crops.get(plant.crop_id) if plant.crop_id else None

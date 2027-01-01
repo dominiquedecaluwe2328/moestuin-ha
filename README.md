@@ -12,7 +12,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 
 ![Harvestino met het weer, taken en je planten](docs/overzicht.png)
 
-![Encyclopedie met bijna 3.500 planten en rassen](docs/encyclopedie.png)
+![Encyclopedie met ruim 3.500 planten en rassen](docs/encyclopedie.png)
 
 ![Startwizard: een paar vragen en je moestuin staat klaar](docs/startwizard.png)
 
@@ -28,7 +28,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Weer vandaag en de komende 5 dagen** van je eigen weerbron, met een **barometer** en signalen voor **nachtvorst** en **droogte**.
 - **Weerhistorie**: temperatuur en neerslag van de afgelopen tien jaar op de plek van je moestuin, per dag, maand en jaar, vergeleken met het gemiddelde. Met de laatste nachtvorst in het voorjaar en de eerste in het najaar.
 - **Grondsoort**: leg vast of je tuin op zand, leem, klei of veen ligt, of kies zelf gemengde grond, en per bed als de grond daar anders is. Harvestino past het water geven en bemesten daarop aan, stelt geen gewassen voor die er niet passen, en laat per plant zien op welke grond hij groeit. Bij elk gewas staat ook welke zuurgraad (pH) past en wat je kunt doen als je grond te zuur is of niet zuur genoeg.
-- **Encyclopedie**: zoek in bijna 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
+- **Encyclopedie**: zoek in ruim 3.500 planten en rassen (groenten, fruit en noten, kruiden, eetbare bloemen, tomaten, aardappelen, granen en groenbemesters) met kalender, verzorging, smaak en gerechten, en zet ze met één tik in je moestuin.
 - **Notitieboek**: losse notities over je hele tuin, een bed of een plant, met titel, datum en foto. Je kunt ze zoeken, filteren en bovenaan vastzetten.
 - **Ondersteunende planten**: bloemen die je niet voor het eten zet maar voor hun werk, zoals afrikaantjes, moerasbloem en smeerwortel, en gewassen die elkaar helpen, zoals knoflook. Kijk per plaag of doel wat helpt in jouw tuin, of per plant wat hij doet en waar je hem zet. Bij elk advies staat of het onderzocht is of tuinierservaring.
 - **Kiemgroenten**: 33 soorten voor op een kweekschaal binnen, het hele jaar door, van tuinkers en radijs tot daikon, rode shiso en maisscheuten. Per soort lees je hoe je weekt, zaait en oogst. Zaai je een schaal, dan houdt Harvestino bij wanneer hij in het licht mag en wanneer je kunt oogsten, met een melding op de dag zelf.
@@ -49,7 +49,9 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Plantvoorstellen** die passen bij wat er al in je moestuin groeit.
 - **Opvolging en tussenteelt**: per bed zie je wat er nu na de vorige teelt kan, en welke snelle gewassen ertussen passen.
 - **Eén ras in meerdere bedden**: voeg een ras één keer toe met het aantal planten per bed, noteer de oogst per ras en zet losse planten waar je wilt, ook tussen andere planten.
-- **Oogstlogboek**: leg vast hoeveel je oogst (kilo, gram, stuks of bossen) en zie je oogst van het jaar per gewas. Vul in hoeveel planten er stonden en vergelijk de opbrengst per plant tussen rassen, bedden en jaren.
+- **Oogstlogboek**: leg vast hoeveel je oogst (kilo en gram of pond en ounce, stuks of bossen). Het jaaroverzicht toont per jaar het totaal per soort met de rassen eronder, met alle hete pepers samen. Vul in hoeveel planten er stonden en vergelijk de opbrengst per plant tussen rassen, bedden en jaren.
+- **Oogstlijst**: vul in één lijst in wat je die dag van al je planten hebt geoogst en bewaar alles in één keer.
+- **Eigen rassen**: kent Harvestino een naam niet, dan kies je bij welk gewas hij hoort. De plant krijgt de zaaitijden en verzorging van dat gewas en telt mee bij de oogst ervan.
 - **Praten tegen je moestuin**: zeg tegen de spraakassistent van Home Assistant "Ik heb twee kilo tomaten geoogst" en het staat in je logboek. Zie [Praten tegen je moestuin](#praten-tegen-je-moestuin).
 - **Foto's en notities** bij elke regel in de plantagenda. Je eigen foto wordt de foto van de plant. Foto's komen in *Media > Mijn media > moestuin*.
 - **Zadenvoorraad**: welke zaden je hebt, tot wanneer ze goed kiemen (berekend per plantenfamilie) en welke je nu kunt zaaien. Noteer ook de bewaarplaats en de kiemkracht, of test het zaad zelf: je leest dan of je dichter moet zaaien. Het weekoverzicht noemt de zaden uit je voorraad die je nu kunt zaaien.
@@ -57,7 +59,7 @@ Harvestino brengt je groentetuin naar Home Assistant: een zaai- en oogstkalender
 - **Plagen en ziektes**: maak een foto van een ziek blad of een aangevreten vrucht en de AI van Home Assistant vertelt wat het is, met natuurlijke oplossingen. Daarnaast zie je per maand op welke plagen en ziektes je bij jouw planten moet letten (28 bekende, zoals bladluis, slakken, meeldauw en wortelvlieg), hoe je ze voorkomt (bijvoorbeeld met een koolkraag) en welke planten helpen, zoals afrikaantjes bij tomaten.
 - **Na het seizoen**: geef elke plant sterren en kies *weer doen*, *misschien* of *niet meer*, met een notitie. Volgend jaar zie je je oordeel terug bij het kiezen van een plant en in het maandoverzicht. Begin oktober en begin november herinnert een melding je eraan.
 - **Weer bij taken**: op het tabblad Vandaag staat de beste dag van de komende dagen om te zaaien en planten, te bemesten en water te geven (bijvoorbeeld een droge dag vlak voor een buitje).
-- **Acties** voor automatiseringen: `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.water_bed`, `moestuin.delete_bed`, `moestuin.save_seed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.set_plant_count`, `moestuin.delete_seed`, `moestuin.set_soil`, `moestuin.set_surface`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.arrange_bed`, `moestuin.place_crops`, `moestuin.make_year_plan`, `moestuin.delete_year_plan`, `moestuin.move_plan_block`, `moestuin.complete_plan_task`, `moestuin.setup_garden`, `moestuin.use_example_garden`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens`, `moestuin.answer_checkup`, `moestuin.save_note`, `moestuin.delete_note`, `moestuin.save_task`, `moestuin.complete_task`, `moestuin.postpone_task`, `moestuin.delete_task`, `moestuin.postpone_job`, `moestuin.save_sow_tray`, `moestuin.delete_sow_tray`, `moestuin.sow_in_tray`, `moestuin.check_seedlings` en `moestuin.plant_from_tray`.
+- **Acties** voor automatiseringen: `moestuin.add_plant`, `moestuin.log_action`, `moestuin.remove_log_entry`, `moestuin.save_bed`, `moestuin.water_bed`, `moestuin.delete_bed`, `moestuin.save_seed`, `moestuin.identify_problem`, `moestuin.review_plant`, `moestuin.set_plant_count`, `moestuin.set_plant_crop`, `moestuin.delete_seed`, `moestuin.set_soil`, `moestuin.set_surface`, `moestuin.set_plan`, `moestuin.move_plant`, `moestuin.arrange_bed`, `moestuin.place_crops`, `moestuin.make_year_plan`, `moestuin.delete_year_plan`, `moestuin.move_plan_block`, `moestuin.complete_plan_task`, `moestuin.setup_garden`, `moestuin.use_example_garden`, `moestuin.start_microgreens`, `moestuin.harvest_microgreens`, `moestuin.delete_microgreens`, `moestuin.answer_checkup`, `moestuin.save_note`, `moestuin.delete_note`, `moestuin.save_task`, `moestuin.complete_task`, `moestuin.postpone_task`, `moestuin.delete_task`, `moestuin.postpone_job`, `moestuin.save_sow_tray`, `moestuin.delete_sow_tray`, `moestuin.sow_in_tray`, `moestuin.check_seedlings` en `moestuin.plant_from_tray`.
 - **Tip van de dag**, met tips die passen bij de maand.
 - **Rondleidingen**: elk scherm heeft een korte rondleiding die in een paar stappen laat zien wat waar zit.
 - **Veelgestelde vragen**: antwoorden op wat tuiniers vaak vragen, ook op GitHub, met een zoekveld. Je opent ze met de knop naast het tandwiel. Onder de vragen kun je de makers een bericht sturen.
@@ -99,7 +101,7 @@ Voor de Marketplace heb je Home Assistant 2026.11 of nieuwer nodig, met een geko
 
    Of ga naar **Instellingen → Marketplace**, kies rechtsboven *Toevoegen via link* en plak `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Kies **Harvestino** in de lijst, installeer en herstart Home Assistant. Ga daarna naar **Instellingen → Apparaten & diensten → Integratie toevoegen → Harvestino**.
-3. Kies je taal (Nederlands, Engels, Frans, Duits, Italiaans, Pools, Portugees, Spaans of Galicisch) en controleer de locatie van je moestuin. Later wijzig je dit bij je voorkeuren: het tandwiel rechtsboven in Harvestino. Daar kies je ook Celsius of Fahrenheit, millimeters of inches en welke meldingen je krijgt.
+3. Kies je taal (Nederlands, Engels, Frans, Duits, Italiaans, Pools, Portugees, Spaans of Galicisch) en controleer de locatie van je moestuin. Later wijzig je dit bij je voorkeuren: het tandwiel rechtsboven in Harvestino. Daar kies je ook Celsius of Fahrenheit, millimeters of inches, kilo's of ponden en welke meldingen je krijgt.
 
 ## Nieuwe planten delen
 
@@ -139,11 +141,11 @@ Harvestino brings your vegetable garden into Home Assistant: a sowing and harves
 
 ![Harvestino with the weather, tasks and your plants](docs/my-garden.png)
 
-![Plant guide with almost 3,500 plants and varieties](docs/plant-guide.png)
+![Plant guide with more than 3,500 plants and varieties](docs/plant-guide.png)
 
 ![Setup wizard: a few questions and your garden is ready](docs/setup-wizard.png)
 
-Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), a part for sowing indoors with trays you draw yourself, the soil acidity (pH) each crop likes, "this month" sensors, local weather with frost and drought warnings, a plant guide with almost 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 112 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → By card → Harvestino*, or `type: custom:moestuin-card`).
+Includes a sowing and harvest calendar that fits the climate and height of your garden anywhere in Europe, the United States, Canada, Australia, South Africa and Jordan, with the seasons the right way round in the southern hemisphere (or choose the region yourself; see the [planting schedules per region](docs/planting-schedules/en.md)), a part for sowing indoors with trays you draw yourself, the soil acidity (pH) each crop likes, "this month" sensors, local weather with frost and drought warnings, a plant guide with more than 3,500 plants and varieties, supporting plants that keep pests away or bring bees (and whether that was tested in trials), microgreens to grow indoors all year round (33 kinds, with a schedule per tray), a "My garden" list filled in from a built-in list of 112 crops or by your Home Assistant AI, your own plant photos, short questions about how your plants are doing (after sowing and planting, and the morning after hail, storm or heavy rain) with advice when things go wrong, one push notification on Saturday morning with what to do that weekend, a tip of the day and a dashboard card in natural colours (add it with *Add card → By card → Harvestino*, or `type: custom:moestuin-card`). The harvest log adds up every year per kind with its varieties below it, with all hot peppers together, in kilos or pounds; a harvest list records everything you picked that day in one go, and a variety that Harvestino does not know can be put with the crop it belongs to.
 
 Draw beds in any shape, drag them into place and add paths and areas between them. Get sowing advice per bed, keep a notebook, and add your own tasks with a reminder on the day, as a notification or by email.
 
@@ -159,7 +161,7 @@ For the Marketplace you need Home Assistant 2026.11 or newer, with a GitHub acco
 
    Or go to **Settings → Marketplace**, select *Add from link* and paste `https://github.com/dominiquedecaluwe2328/moestuin-ha`.
 2. Select **Harvestino** in the list, install it and restart Home Assistant. Then go to **Settings → Devices & services → Add integration → Harvestino**.
-3. Choose your language (Dutch, English, French, German, Italian, Polish, Portuguese, Spanish or Galician) and check your garden location. You can change this later in your preferences: the gear at the top right of Harvestino. There you also choose Celsius or Fahrenheit, millimetres or inches, and which notifications you get.
+3. Choose your language (Dutch, English, French, German, Italian, Polish, Portuguese, Spanish or Galician) and check your garden location. You can change this later in your preferences: the gear at the top right of Harvestino. There you also choose Celsius or Fahrenheit, millimetres or inches, kilos or pounds, and which notifications you get.
 
 ### Talk to your garden
 

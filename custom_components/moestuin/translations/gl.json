@@ -13,6 +13,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura en",
           "rain_unit": "Chuvia en",
+          "weight_unit": "Colleita en",
           "weather_entity": "Fonte do tempo",
           "ai_task_entity": "IA para os datos das plantas",
           "notify_service": "Enviar avisos a",
@@ -57,6 +58,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura en",
           "rain_unit": "Chuvia en",
+          "weight_unit": "Colleita en",
           "weather_entity": "Fonte do tempo",
           "ai_task_entity": "IA para os datos das plantas",
           "notify_service": "Enviar avisos a",
@@ -206,6 +208,13 @@
         "inch": "Polgadas"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automático, como Home Assistant",
+        "kilo": "Quilos e gramos (kg, g)",
+        "pound": "Libras e onzas (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomate",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "gramos",
+        "lb": "libras (lb)",
+        "oz": "onzas (oz)",
         "pieces": "pezas",
         "bunches": "mollos"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Esta planta non está na túa horta."
     },
+    "crop_not_found": {
+      "message": "Este cultivo non está na lista de Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Esta planta xa está na lista de Harvestino."
+    },
     "garden_not_empty": {
       "message": "A túa horta xa está preparada. O asistente só funciona nunha horta sen plantas."
     },
@@ -688,6 +705,10 @@
           "name": "Cultivo",
           "description": "Escolle da lista ou escribe o teu propio nome."
         },
+        "belongs_to": {
+          "name": "Pertence a",
+          "description": "Só para un nome que Harvestino non coñece: o cultivo do que é unha variedade, por exemplo Habanero."
+        },
         "planted_on": {
           "name": "Plantada ou sementada o",
           "description": "A data en que a sementaches ou plantaches. Tamén pode ser un día futuro: daquela é un plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unidade",
-          "description": "Quilos, gramos, pezas ou mollos."
+          "description": "Quilos, gramos, libras, onzas, pezas ou mollos."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Número",
           "description": "Cantas plantas hai."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Asignar unha variedade propia a un cultivo",
+      "description": "Asigna unha planta con nome propio a un cultivo da lista. Colle as súas datas de sementeira e os seus coidados e conta na súa colleita.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou id dunha planta da túa horta."
+        },
+        "crop": {
+          "name": "Cultivo",
+          "description": "Nome ou id do cultivo. Déixao baleiro para volver separar a planta."
         }
       }
     },

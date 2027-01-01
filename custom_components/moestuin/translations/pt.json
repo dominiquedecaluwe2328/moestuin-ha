@@ -13,6 +13,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura em",
           "rain_unit": "Chuva em",
+          "weight_unit": "Colheita em",
           "weather_entity": "Fonte do tempo",
           "ai_task_entity": "IA para os dados das plantas",
           "notify_service": "Enviar notificações para",
@@ -57,6 +58,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura em",
           "rain_unit": "Chuva em",
+          "weight_unit": "Colheita em",
           "weather_entity": "Fonte do tempo",
           "ai_task_entity": "IA para os dados das plantas",
           "notify_service": "Enviar notificações para",
@@ -206,6 +208,13 @@
         "inch": "Polegadas"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automático, como no Home Assistant",
+        "kilo": "Quilos e gramas (kg, g)",
+        "pound": "Libras e onças (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomate",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "gramas",
+        "lb": "libras (lb)",
+        "oz": "onças (oz)",
         "pieces": "unidades",
         "bunches": "molhos"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Esta planta não está na sua horta."
     },
+    "crop_not_found": {
+      "message": "Esta cultura não está na lista do Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Esta planta já está na lista do Harvestino."
+    },
     "garden_not_empty": {
       "message": "A sua horta já está montada. O assistente só funciona numa horta sem plantas."
     },
@@ -688,6 +705,10 @@
           "name": "Cultura",
           "description": "Escolha da lista ou escreva um nome."
         },
+        "belongs_to": {
+          "name": "Pertence a",
+          "description": "Só para um nome que o Harvestino não conhece: a cultura de que é uma variedade, por exemplo Habanero."
+        },
         "planted_on": {
           "name": "Plantada ou semeada em",
           "description": "O dia em que a semeou ou plantou. Também pode ser um dia futuro: nesse caso é um plano."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unidade",
-          "description": "Quilos, gramas, unidades ou molhos."
+          "description": "Quilos, gramas, libras, onças, unidades ou molhos."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Quantidade",
           "description": "Quantas plantas são."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Juntar uma variedade a uma cultura",
+      "description": "Junta uma planta com nome próprio a uma cultura da lista. Fica com as épocas de sementeira e os cuidados dessa cultura e conta para a colheita dela.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nome ou id de uma planta da sua horta."
+        },
+        "crop": {
+          "name": "Cultura",
+          "description": "Nome ou id da cultura. Deixe vazio para voltar a separar a planta."
         }
       }
     },

@@ -38,6 +38,7 @@ from .const import (
 from .data import MoestuinConfigEntry, MoestuinData
 from .garden import GardenPlant
 from .texts import MONTHS
+from .units import Units, in_kilos
 from .voice_parser import FERTILIZE, HARVEST, PERIOD_WORDS, PLANT, SOW, WATER, Item, Parsed, PlantNames, Target, parse, tokenize
 from .voice_words import LANGUAGES
 from .plans import PlusNeeded
@@ -170,6 +171,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "of": " ",
         "kg": "{n} kilo",
         "g": "{n} gram",
+        "lb": "{n} Engelse pond",
+        "oz": "{n} ounce",
         "pieces": "{n} stuks",
         "pieces.one": "{n} stuk",
         "bunches": "{n} bossen",
@@ -221,6 +224,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "kg": "{n} kilos",
         "kg.one": "{n} kilo",
         "g": "{n} grams",
+        "lb": "{n} pounds",
+        "lb.one": "{n} pound",
+        "oz": "{n} ounces",
+        "oz.one": "{n} ounce",
         "pieces": "{n} pieces",
         "pieces.one": "{n} piece",
         "bunches": "{n} bunches",
@@ -271,6 +278,9 @@ TEXTS: dict[str, dict[str, str]] = {
         "of": " ",
         "kg": "{n} Kilo",
         "g": "{n} Gramm",
+        "lb": "{n} englische Pfund",
+        "oz": "{n} Unzen",
+        "oz.one": "{n} Unze",
         "pieces": "{n} Stück",
         "bunches": "{n} Bund",
         "noted": "Notiert{day}: {plants} {done}.",
@@ -321,6 +331,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "kg": "{n} kilos",
         "kg.one": "{n} kilo",
         "g": "{n} grammes",
+        "lb": "{n} livres anglaises",
+        "lb.one": "{n} livre anglaise",
+        "oz": "{n} onces",
+        "oz.one": "{n} once",
         "pieces": "{n} pièces",
         "pieces.one": "{n} pièce",
         "bunches": "{n} bottes",
@@ -675,13 +689,16 @@ class GardenVoice:
         ]
         if len({e.get("batch") or e["id"] for e in entries}) < 2 or day.year != dt_util.now().year:
             return []
-        total, name = _join(language, _totals(entries, language)), _plant_name(plant)
+        total, name = _join(language, _totals(entries, language, self.data.units)), _plant_name(plant)
         return [_say(language, "total", amount=_of(language, total, name), total=total, plant=name)]
 
     def _describe(self, plant: GardenPlant, item: Item, action: str, language: str) -> str:
         name = _plant_name(plant)
         if item.amount is not None and action not in (LOG_WATER, LOG_FERTILIZE):
-            return _of(language, _amount(language, item.amount, item.unit or "pieces"), name)
+            amount, unit = in_kilos(item.amount, item.unit or "pieces")
+            if self.data.units.pound and unit in ("kg", "g"):
+                amount, unit = self.data.units.weight(amount / 1000 if unit == "g" else amount)
+            return _of(language, _amount(language, amount, unit), name)
         if item.note and language == "fr" and action == ACTION_HARVEST:
             return _of(language, item.note, name)
         return f"{item.note} {name}" if item.note else name
@@ -797,7 +814,7 @@ class GardenVoice:
                 continue
             weighed = [e for e in entries if e.get("amount") is not None]
             if weighed:
-                parts.append(_of(language, _join(language, _totals(weighed, language)), name))
+                parts.append(_of(language, _join(language, _totals(weighed, language, self.data.units)), name))
             else:
                 parts.append(_say(language, "times", plant=name, n=len(entries)))
         if parts:
@@ -847,7 +864,7 @@ class GardenVoice:
         return await self._async_log(parsed, dt_util.now().date(), language)
 
 
-def _totals(entries: list[dict[str, Any]], language: str) -> list[str]:
+def _totals(entries: list[dict[str, Any]], language: str, units: Units) -> list[str]:
     """Add up harvest amounts, with grams and kilos together."""
     totals: dict[str, float] = {}
     for entry in entries:
@@ -856,7 +873,7 @@ def _totals(entries: list[dict[str, Any]], language: str) -> list[str]:
             unit, amount = "kg", amount / 1000
         totals[unit] = totals.get(unit, 0) + amount
     return [
-        _amount(language, amount * 1000, "g") if unit == "kg" and amount < 1 else _amount(language, amount, unit)
+        _amount(language, *(units.weight(amount) if unit == "kg" else (amount, unit)))
         for unit, amount in totals.items()
     ]
 
