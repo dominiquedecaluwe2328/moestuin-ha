@@ -50,6 +50,7 @@ from .const import (
     CONF_NOTIFY_WEEKLY,
     CONF_PLACE_NAME,
     CONF_RAIN_UNIT,
+    CONF_WEIGHT_UNIT,
     CONF_TEMPERATURE_UNIT,
     CONF_VIEWERS,
     CONF_WEATHER_ENTITY,
@@ -59,6 +60,7 @@ from .const import (
     KEEP_PANEL,
     LANGUAGES,
     RAIN_UNITS,
+    WEIGHT_UNITS,
     TEMPERATURE_UNITS,
 )
 from .frontend import async_remove_app_panel
@@ -100,6 +102,7 @@ CHANGES_SCHEMA: Final = {
     vol.Optional(ATTR_SOIL): vol.In([*GARDEN_SOILS, UNKNOWN]),
     vol.Optional(CONF_TEMPERATURE_UNIT): vol.In(TEMPERATURE_UNITS),
     vol.Optional(CONF_RAIN_UNIT): vol.In(RAIN_UNITS),
+    vol.Optional(CONF_WEIGHT_UNIT): vol.In(WEIGHT_UNITS),
     vol.Optional(CONF_WEATHER_ENTITY): cv.entity_domain("weather"),
     vol.Optional(CONF_NOTIFY_SERVICE): vol.Any(None, vol.Match(r"^notify\.\w+$")),
     vol.Optional(CONF_NOTIFY_EMAIL): vol.Any(None, vol.Match(r"^notify\.\w+$")),
@@ -182,6 +185,7 @@ async def _async_preferences(hass: HomeAssistant, entry: ConfigEntry, admin: boo
             ATTR_SOIL: (data.garden.soil if (data := getattr(entry, "runtime_data", None)) else None) or UNKNOWN,
             CONF_TEMPERATURE_UNIT: current.get(CONF_TEMPERATURE_UNIT, AUTO_UNIT),
             CONF_RAIN_UNIT: current.get(CONF_RAIN_UNIT, AUTO_UNIT),
+            CONF_WEIGHT_UNIT: current.get(CONF_WEIGHT_UNIT, AUTO_UNIT),
             CONF_WEATHER_ENTITY: source,
             CONF_NOTIFY_SERVICE: chosen or None,
             CONF_NOTIFY_EMAIL: mailbox or None,

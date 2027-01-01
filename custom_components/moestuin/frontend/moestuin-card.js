@@ -6,7 +6,7 @@
 import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
 
-const CARD_VERSION = "1.11.0";
+const CARD_VERSION = "1.12.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -23,6 +23,18 @@ const TOGETHER = {
   pt: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas no total`, no_bed: "Ainda sem canteiro", count: "Número de plantas", drop: (b) => `Retirar da sua horta: ${b}`, where: "Onde?", all: "Em todos os canteiros", hint: "A colheita é repartida pelos canteiros conforme o número de plantas." },
   es: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas en total`, no_bed: "Aún sin bancal", count: "Número de plantas", drop: (b) => `Quitar de tu huerto: ${b}`, where: "¿Dónde?", all: "En todos los bancales", hint: "La cosecha se reparte entre los bancales según el número de plantas." },
   gl: { plants: (n) => `${n} ${n === 1 ? "planta" : "plantas"}`, total: (n) => `${n} plantas en total`, no_bed: "Aínda sen bancal", count: "Número de plantas", drop: (b) => `Quitar da túa horta: ${b}`, where: "Onde?", all: "En todos os bancais", hint: "A colleita repártese entre os bancais segundo o número de plantas." },
+};
+// For plants with a name of their own: the crop they are a variety of.
+const BELONGS = {
+  nl: ["Bij welk gewas hoort dit?", "Weet ik niet, of geen van deze"],
+  en: ["Which crop does this belong to?", "Not sure, or none of these"],
+  fr: ["À quelle culture cela appartient-il ?", "Je ne sais pas, ou aucune"],
+  de: ["Zu welcher Kultur gehört das?", "Weiß ich nicht, oder keine davon"],
+  it: ["A quale coltura appartiene?", "Non lo so, o nessuna di queste"],
+  pl: ["Do jakiej rośliny to należy?", "Nie wiem albo żadna z tych"],
+  pt: ["A que cultura pertence?", "Não sei, ou nenhuma destas"],
+  es: ["¿A qué cultivo pertenece?", "No lo sé, o ninguno de estos"],
+  gl: ["A que cultivo pertence?", "Non o sei, ou ningún destes"],
 };
 const LOG_ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "set_out", "fertilize", "water", "problem", "harvest"];
 
@@ -96,11 +108,11 @@ const I18N = {
     between_title: "Tussendoor",
     between_hint: "Snelle gewassen die tussen de planten in dit bed passen.",
     amount: "Hoeveel? (bij oogsten)",
-    units: { kg: "kg", g: "gram", pieces: "stuks", bunches: "bossen" },
+    units: { kg: "kg", g: "gram", lb: "lb", oz: "oz", pieces: "stuks", bunches: "bossen" },
     photo: "Foto",
     photo_added: "Foto toegevoegd",
     harvest_title: (y) => `Oogst ${y}`,
-    harvest_total: (kg) => `In totaal ${kg} kg geoogst. Lekker!`,
+    harvest_total: (kg) => `In totaal ${kg} geoogst. Lekker!`,
     review_title: (y) => `Terugblik op ${y}`,
     review_hint: "Hoe deden je planten het? Geef sterren en kies of je ze volgend jaar weer wilt.",
     review_empty: "Nog geen planten in dit jaar. Na het seizoen kun je ze hier beoordelen.",
@@ -269,11 +281,11 @@ const I18N = {
     between_title: "In between",
     between_hint: "Quick crops that fit between the plants in this bed.",
     amount: "How much? (when harvesting)",
-    units: { kg: "kg", g: "grams", pieces: "pieces", bunches: "bunches" },
+    units: { kg: "kg", g: "grams", lb: "lb", oz: "oz", pieces: "pieces", bunches: "bunches" },
     photo: "Photo",
     photo_added: "Photo added",
     harvest_title: (y) => `Harvest ${y}`,
-    harvest_total: (kg) => `${kg} kg harvested in total. Enjoy!`,
+    harvest_total: (kg) => `${kg} harvested in total. Enjoy!`,
     review_title: (y) => `Looking back on ${y}`,
     review_hint: "How did your plants do? Give stars and choose whether you want them again next year.",
     review_empty: "No plants in this year yet. After the season you can rate them here.",
@@ -442,11 +454,11 @@ const I18N = {
     between_title: "En culture intercalaire",
     between_hint: "Des cultures rapides qui tiennent entre les plantes de cette planche.",
     amount: "Quelle quantité ? (à la récolte)",
-    units: { kg: "kg", g: "grammes", pieces: "pièces", bunches: "bottes" },
+    units: { kg: "kg", g: "grammes", lb: "lb", oz: "oz", pieces: "pièces", bunches: "bottes" },
     photo: "Photo",
     photo_added: "Photo ajoutée",
     harvest_title: (y) => `Récolte ${y}`,
-    harvest_total: (kg) => `${kg} kg récoltés au total. Bon appétit !`,
+    harvest_total: (kg) => `${kg} récoltés au total. Bon appétit !`,
     review_title: (y) => `Bilan de ${y}`,
     review_hint: "Comment vos plantes se sont-elles comportées ? Donnez des étoiles et dites si vous les voulez encore l'an prochain.",
     review_empty: "Pas encore de plantes cette année-là. Vous pourrez les noter ici après la saison.",
@@ -615,11 +627,11 @@ const I18N = {
     between_title: "Zwischenkultur",
     between_hint: "Schnelle Kulturen, die zwischen die Pflanzen in diesem Beet passen.",
     amount: "Wie viel? (bei der Ernte)",
-    units: { kg: "kg", g: "Gramm", pieces: "Stück", bunches: "Bund" },
+    units: { kg: "kg", g: "Gramm", lb: "lb", oz: "oz", pieces: "Stück", bunches: "Bund" },
     photo: "Foto",
     photo_added: "Foto hinzugefügt",
     harvest_title: (y) => `Ernte ${y}`,
-    harvest_total: (kg) => `Insgesamt ${kg} kg geerntet. Guten Appetit!`,
+    harvest_total: (kg) => `Insgesamt ${kg} geerntet. Guten Appetit!`,
     review_title: (y) => `Rückblick auf ${y}`,
     review_hint: "Wie waren deine Pflanzen? Vergib Sterne und wähle, ob du sie nächstes Jahr wieder möchtest.",
     review_empty: "In diesem Jahr gibt es noch keine Pflanzen. Nach der Saison kannst du sie hier bewerten.",
@@ -743,8 +755,8 @@ const I18N = {
     rotation: (names) => `Rotazione: qui di recente è cresciuto ${names}. Per 3 anni è meglio mettere questa famiglia altrove.`, rotation_short: (y) => `Rotazione: stessa famiglia qui nel ${y}`,
     bed_friend: (names) => `Buon vicino in questa aiuola: ${names}.`, bed_enemy: (names) => `Cattivo vicino in questa aiuola: ${names}.`, take_out: "Togli dall'aiuola", meters: "m",
     next_title: "Che cosa ci metto dopo?", next_hint: "Adatte ora a questa aiuola: non della famiglia della coltura precedente e senza cattivi vicini.", between_title: "Negli spazi", between_hint: "Colture veloci che stanno tra le piante di questa aiuola.",
-    amount: "Quanto? (per il raccolto)", units: { kg: "kg", g: "grammi", pieces: "pezzi", bunches: "mazzi" }, photo: "Foto", photo_added: "Foto aggiunta",
-    harvest_title: (y) => `Raccolto ${y}`, harvest_total: (kg) => `${kg} kg raccolti in tutto. Buon appetito!`,
+    amount: "Quanto? (per il raccolto)", units: { kg: "kg", g: "grammi", lb: "lb", oz: "oz", pieces: "pezzi", bunches: "mazzi" }, photo: "Foto", photo_added: "Foto aggiunta",
+    harvest_title: (y) => `Raccolto ${y}`, harvest_total: (kg) => `${kg} raccolti in tutto. Buon appetito!`,
     review_title: (y) => `Uno sguardo al ${y}`, review_hint: "Come sono andate le tue piante? Dai le stelle e scegli se le vuoi ancora l'anno prossimo.", review_empty: "Quest'anno ancora nessuna pianta. Dopo la stagione potrai valutarle qui.", review_note: "Che cosa è andato bene o male?",
     verdicts: { repeat: "Di nuovo", maybe: "Forse", avoid: "Mai più" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Di nuovo l'anno prossimo", never_again: "Meglio di no", your_review: (v, y) => `Il tuo giudizio (${y}): ${v}`,
     best_title: "Il giorno migliore per…", best_task: { sow: "Seminare e piantare", fertilize: "Concimare", water: "Annaffiare" }, best_reason: { rain_after: "asciutto, poi un po' di pioggia", mild: "mite e asciutto", dry: "tempo asciutto", none: "nessun giorno adatto nei prossimi giorni", rain_coming: "arriva la pioggia, aspetta", hot: "caldo: annaffia la sera" }, today_word: "oggi", tomorrow_word: "domani",
@@ -791,8 +803,8 @@ const I18N = {
     rotation: (names) => `Płodozmian: niedawno rosło tu: ${names}. Przez 3 lata lepiej sadzić tę rodzinę gdzie indziej.`, rotation_short: (y) => `Płodozmian: ta sama rodzina tutaj w ${y}`,
     bed_friend: (names) => `Dobry sąsiad na tej grządce: ${names}.`, bed_enemy: (names) => `Zły sąsiad na tej grządce: ${names}.`, take_out: "Zabierz z grządki", meters: "m",
     next_title: "Co może być następne?", next_hint: "Pasuje teraz do tej grządki: inna rodzina niż poprzednio i bez złych sąsiadów.", between_title: "Między rośliny", between_hint: "Szybkie rośliny, które zmieszczą się między innymi na tej grządce.",
-    amount: "Ile? (przy zbiorach)", units: { kg: "kg", g: "g", pieces: "szt.", bunches: "pęczki" }, photo: "Zdjęcie", photo_added: "Dodano zdjęcie",
-    harvest_title: (y) => `Zbiory ${y}`, harvest_total: (kg) => `Zebrano razem ${kg} kg. Smacznego!`,
+    amount: "Ile? (przy zbiorach)", units: { kg: "kg", g: "g", lb: "lb", oz: "oz", pieces: "szt.", bunches: "pęczki" }, photo: "Zdjęcie", photo_added: "Dodano zdjęcie",
+    harvest_title: (y) => `Zbiory ${y}`, harvest_total: (kg) => `Zebrano razem ${kg}. Smacznego!`,
     review_title: (y) => `Podsumowanie roku ${y}`, review_hint: "Jak poradziły sobie rośliny? Przyznaj gwiazdki i wybierz, czy chcesz je znów za rok.", review_empty: "W tym roku nie ma jeszcze roślin. Po sezonie ocenisz je tutaj.", review_note: "Co się udało, a co nie?",
     verdicts: { repeat: "Znowu", maybe: "Może", avoid: "Nigdy więcej" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Znowu za rok", never_again: "Raczej już nie", your_review: (v, y) => `Twoja ocena (${y}): ${v}`,
     best_title: "Najlepszy dzień na…", best_task: { sow: "Siew i sadzenie", fertilize: "Nawożenie", water: "Podlewanie" }, best_reason: { rain_after: "sucho, potem deszcz", mild: "łagodnie i sucho", dry: "sucha pogoda", none: "w najbliższych dniach brak dobrego dnia", rain_coming: "nadchodzi deszcz, poczekaj", hot: "ciepło: podlewaj wieczorem" }, today_word: "dzisiaj", tomorrow_word: "jutro",
@@ -839,8 +851,8 @@ const I18N = {
     rotation: (names) => `Rotação: ${names} cresceu aqui há pouco tempo. Durante 3 anos é melhor pôr esta família noutro sítio.`, rotation_short: (y) => `Rotação: mesma família aqui em ${y}`,
     bed_friend: (names) => `Bom vizinho neste canteiro: ${names}.`, bed_enemy: (names) => `Mau vizinho neste canteiro: ${names}.`, take_out: "Tirar do canteiro", meters: "m",
     next_title: "O que pode vir a seguir?", next_hint: "Serve agora para este canteiro: não é da família da cultura anterior nem tem maus vizinhos.", between_title: "Pelo meio", between_hint: "Culturas rápidas que cabem entre as plantas deste canteiro.",
-    amount: "Quanto? (na colheita)", units: { kg: "kg", g: "gramas", pieces: "unidades", bunches: "molhos" }, photo: "Foto", photo_added: "Foto adicionada",
-    harvest_title: (y) => `Colheita de ${y}`, harvest_total: (kg) => `${kg} kg colhidos no total. Bom proveito!`,
+    amount: "Quanto? (na colheita)", units: { kg: "kg", g: "gramas", lb: "lb", oz: "oz", pieces: "unidades", bunches: "molhos" }, photo: "Foto", photo_added: "Foto adicionada",
+    harvest_title: (y) => `Colheita de ${y}`, harvest_total: (kg) => `${kg} colhidos no total. Bom proveito!`,
     review_title: (y) => `Balanço de ${y}`, review_hint: "Como correram as suas plantas? Dê estrelas e escolha se as quer outra vez no próximo ano.", review_empty: "Ainda não há plantas este ano. Depois da época pode avaliá-las aqui.", review_note: "O que correu bem ou mal?",
     verdicts: { repeat: "Outra vez", maybe: "Talvez", avoid: "Nunca mais" }, verdict_icons: { repeat: "👍", maybe: "🤔", avoid: "👎" }, next_year: "Outra vez no próximo ano", never_again: "É melhor não repetir", your_review: (v, y) => `A sua avaliação (${y}): ${v}`,
     best_title: "Melhor dia para…", best_task: { sow: "Semear e plantar", fertilize: "Adubar", water: "Regar" }, best_reason: { rain_after: "seco, depois um aguaceiro", mild: "ameno e seco", dry: "tempo seco", none: "nenhum dia bom nos próximos dias", rain_coming: "vem aí chuva, espere", hot: "calor: regue ao fim do dia" }, today_word: "hoje", tomorrow_word: "amanhã",
@@ -932,11 +944,11 @@ const I18N = {
     between_title: "Entre medias",
     between_hint: "Cultivos rápidos que caben entre las plantas de este bancal.",
     amount: "¿Cuánto? (al cosechar)",
-    units: { kg: "kg", g: "gramos", pieces: "piezas", bunches: "manojos" },
+    units: { kg: "kg", g: "gramos", lb: "lb", oz: "oz", pieces: "piezas", bunches: "manojos" },
     photo: "Foto",
     photo_added: "Foto añadida",
     harvest_title: (y) => `Cosecha ${y}`,
-    harvest_total: (kg) => `${kg} kg cosechados en total. ¡Que aproveche!`,
+    harvest_total: (kg) => `${kg} cosechados en total. ¡Que aproveche!`,
     review_title: (y) => `Repaso de ${y}`,
     review_hint: "¿Qué tal han ido tus plantas? Ponles estrellas y elige si las quieres otra vez el año que viene.",
     review_empty: "Aún no hay plantas este año. Al acabar la temporada podrás valorarlas aquí.",
@@ -1105,11 +1117,11 @@ const I18N = {
     between_title: "Polo medio",
     between_hint: "Cultivos rápidos que caben entre as plantas deste bancal.",
     amount: "Canto? (ao colleitar)",
-    units: { kg: "kg", g: "gramos", pieces: "pezas", bunches: "mollos" },
+    units: { kg: "kg", g: "gramos", lb: "lb", oz: "oz", pieces: "pezas", bunches: "mollos" },
     photo: "Foto",
     photo_added: "Foto engadida",
     harvest_title: (y) => `Colleita ${y}`,
-    harvest_total: (kg) => `${kg} kg colleitados en total. Bo proveito!`,
+    harvest_total: (kg) => `${kg} colleitados en total. Bo proveito!`,
     review_title: (y) => `Repaso de ${y}`,
     review_hint: "Que tal foron as túas plantas? Ponlles estrelas e escolle se as queres outra vez o ano que vén.",
     review_empty: "Aínda non hai plantas este ano. Ao acabar a tempada poderás valoralas aquí.",
@@ -1543,13 +1555,14 @@ const round = (value) => (value === null || value === undefined || value === "" 
 // The name of an inch on the screens.
 const INCH_NAMES = { nl: "inch", en: "in", fr: "po", de: "Zoll", it: "in", pl: "cala", pt: "pol.", es: "pulg.", gl: "pol." };
 
-// How temperatures (kept in °C) and rain (kept in mm) are shown; the same as units.py.
+// How temperatures (kept in °C), rain (kept in mm) and harvests (kept in kg) are shown; the same as units.py.
 const unitsOf = (preferences, language) => {
   const fahrenheit = preferences?.temperature === "F";
   const inch = preferences?.rain === "in";
+  const pound = preferences?.weight === "lb";
   const known = (value) => value !== null && value !== undefined && value !== "";
   return {
-    key: `${fahrenheit}|${inch}`,
+    key: `${fahrenheit}|${inch}|${pound}`,
     fahrenheit,
     inch,
     sign: fahrenheit ? "°F" : "°C",
@@ -1558,6 +1571,9 @@ const unitsOf = (preferences, language) => {
     mmPerUnit: inch ? 25.4 : 1,
     rainDigits: inch ? 2 : 0,
     rainName: inch ? INCH_NAMES[language] || "in" : "mm",
+    pound,
+    // What a harvest can be filled in with.
+    harvest: pound ? ["lb", "oz", "pieces", "bunches"] : ["kg", "g", "pieces", "bunches"],
   };
 };
 
@@ -1593,11 +1609,12 @@ const LOOK_HIDES = {
   "moestuin-pests": "[data-add]",
   "moestuin-seeds": "#form, [data-sow], [data-edit], [data-done]",
   "moestuin-harvests": "details",
+  "moestuin-harvest-list": ":host",
   "moestuin-pruning": ".own .row, form, [data-remove], [data-undo]",
   "moestuin-garden-advice": "[data-apply], [data-add]",
   "moestuin-year-plan": "#edit, .box:has(#make), [data-done], [data-idea]",
 };
-const LOOK_STILL = "[data-count], [data-rate], [data-verdict], [data-place], [data-bed-soil], [data-bed-sun], [data-suggest], [data-move], [data-soil]";
+const LOOK_STILL = "[data-count], [data-belongs], [data-rate], [data-verdict], [data-place], [data-bed-soil], [data-bed-sun], [data-suggest], [data-move], [data-soil]";
 const lookSheets = {};
 
 // Hide the buttons in a part of Harvestino, or bring them back. A sheet stays when the part draws itself again.
@@ -1733,6 +1750,16 @@ class MoestuinCard extends HTMLElement {
     const { mmPerUnit, rainDigits, rainName } = this._units;
     const known = millimetres !== null && millimetres !== undefined;
     return `${known ? (millimetres / mmPerUnit).toLocaleString(localeFor(this._locale), { maximumFractionDigits: rainDigits }) : "–"} ${rainName}`;
+  }
+
+  // A harvest with its unit. Grams count as kilos, and below one kilo or pound it is shown in grams or ounces.
+  _harvestText(amount, unit) {
+    const number = (n, digits) => n.toLocaleString(localeFor(this._locale), { maximumFractionDigits: digits });
+    if (unit === "g") amount /= 1000;
+    else if (unit && unit !== "kg") return `${number(amount, 1)} ${this._t.units[unit] || unit}`;
+    if (!this._units.pound) return amount < 1 ? `${number(amount * 1000, 0)} g` : `${number(amount, 2)} kg`;
+    const pounds = amount / 0.45359237;
+    return Math.round(pounds * 100) < 100 ? `${number(pounds * 16, 1)} oz` : `${number(pounds, 2)} lb`;
   }
 
   get _t() {
@@ -1924,7 +1951,7 @@ class MoestuinCard extends HTMLElement {
       return;
     }
     // Nor a number of plants while it is being typed; leaving the field catches up.
-    if (this.shadowRoot.activeElement?.matches("[data-count]")) {
+    if (this.shadowRoot.activeElement?.matches("[data-count], [data-belongs]")) {
       this._lastKey = null;
       return;
     }
@@ -1963,7 +1990,7 @@ class MoestuinCard extends HTMLElement {
       return;
     }
     // And for the number of plants in the harvest comparison.
-    if (this._tab === "agenda" && this._harvests?.isConnected && this.shadowRoot.activeElement === this._harvests) {
+    if (this._tab === "agenda" && this._harvests?.isConnected && [this._harvests, this._harvestList].includes(this.shadowRoot.activeElement)) {
       this._updateHarvests();
       return;
     }
@@ -2103,6 +2130,9 @@ class MoestuinCard extends HTMLElement {
     );
     this.shadowRoot.querySelectorAll("[data-note]").forEach((btn) =>
       btn.addEventListener("click", () => this._openNote(btn.dataset.note))
+    );
+    this.shadowRoot.querySelectorAll("[data-belongs]").forEach((select) =>
+      select.addEventListener("change", () => this._hass.callService("moestuin", "set_plant_crop", { plant: select.dataset.belongs, crop: select.value || null }))
     );
     this.shadowRoot.querySelectorAll("[data-count]").forEach((input) =>
       input.addEventListener("change", () => {
@@ -2381,6 +2411,7 @@ class MoestuinCard extends HTMLElement {
             ${p.spacing_cm ? `<span class="fact space" title="${esc(t.spacing_title)}">↔ ${round(p.spacing_cm)}${p.row_spacing_cm ? ` × ${round(p.row_spacing_cm)}` : ""} cm</span>` : ""}
           </div>
           ${bedLines(group)}
+          ${p.source === "database" ? "" : `<label class="belongs">${esc(BELONGS[this._lang][0])}<select data-belongs="${esc(p.uid)}"><option value="">${esc(BELONGS[this._lang][1])}</option>${this._cropChoices(p.crop_id).map((c) => `<option value="${esc(c.id)}" ${c.id === p.crop_id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`}
           ${p.harvested ? "" : this._soilFit(p)}
           ${this._tipBlock(p.tips, ["about", "thinning", "water", "fertilizer", "care", "bolting", "expert"], t.tips_title)}
           ${this._tipBlock(p.tips, ["after"], t.tip_labels.after)}
@@ -2447,6 +2478,7 @@ class MoestuinCard extends HTMLElement {
     const crops = this._state("crop_database")?.attributes.crops || [];
     const today = this._isoToday();
     const year = this._year;
+    if (!this._units.harvest.includes(this._unit)) this._unit = this._units.harvest[0];
     const names = [...new Set([...plants.filter((p) => !p.harvested).map((p) => p.name), ...crops.map((c) => c.name)])];
 
     // 1. Record what you did.
@@ -2461,7 +2493,7 @@ class MoestuinCard extends HTMLElement {
         <div class="log-form extra">
           <label class="amount">${esc(t.amount)}
             <span><input id="log-amount" type="number" min="0" step="0.1" value="${esc(this._amount)}">
-            <select id="log-unit">${Object.entries(t.units).map(([k, v]) => `<option value="${k}" ${k === this._unit ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></span>
+            <select id="log-unit">${this._units.harvest.map((u) => `<option value="${u}" ${u === this._unit ? "selected" : ""}>${esc(t.units[u])}</option>`).join("")}</select></span>
           </label>
           <label class="photo-btn ${this._photoFile ? "has" : ""}">📷 ${esc(this._photoFile ? t.photo_added : t.photo)}
             <input id="log-photo" type="file" accept="image/*" capture="environment" hidden>
@@ -2546,39 +2578,12 @@ class MoestuinCard extends HTMLElement {
         ${feed.length ? `<div class="feed-list">${feedRows}</div>` : `<div class="muted small">${esc(t.feed_none)}</div>`}
       </section>`;
 
-    // 4. Harvest of the year: totals per plant, with bars in kg.
-    const totals = {};
-    for (const p of plants) {
-      for (const e of p.log || []) {
-        if (e.action !== "harvest" || !e.amount || !inYear(e.date)) continue;
-        const key = p.name;
-        totals[key] = totals[key] || { plant: p, kg: 0, other: {} };
-        if (e.unit === "kg" || !e.unit) totals[key].kg += e.amount;
-        else if (e.unit === "g") totals[key].kg += e.amount / 1000;
-        else totals[key].other[e.unit] = (totals[key].other[e.unit] || 0) + e.amount;
-      }
-    }
-    const rowsH = Object.values(totals).sort((a, b) => b.kg - a.kg);
-    const maxKg = Math.max(0.001, ...rowsH.map((r) => r.kg));
-    const sumKg = rowsH.reduce((s, r) => s + r.kg, 0);
-    const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(localeFor(this._locale));
-    const harvest = `
-      <section class="box">
-        <div class="box-title">🧺 ${esc(t.harvest_title(year))}</div>
-        ${rowsH.length ? `${sumKg ? `<div class="harvest-total">${esc(t.harvest_total(fmt(sumKg)))}</div>` : ""}
-          <div class="h-list">${rowsH.map((r) => `<div class="h-row">
-            ${this._icon(r.plant)}<span class="h-name">${esc(r.plant.name)}</span>
-            <div class="h-bar"><i style="width:${Math.max(3, (r.kg / maxKg) * 100)}%"></i></div>
-            <span class="h-val">${r.kg ? `${fmt(r.kg)} kg` : ""}${Object.entries(r.other).map(([u, n]) => ` ${fmt(n)} ${esc(t.units[u] || u)}`).join("")}</span>
-          </div>`).join("")}</div>` : `<div class="muted small">${esc(t.harvest_empty)}</div>`}
-      </section>`;
-
     // 5. After the season: stars and "again next year?" per plant of this year.
     const seasonPlants = plants.filter((p) => p.year === year);
     const reviews = this._state("garden")?.attributes.reviews || [];
     const stars = (p) => [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${(p.review?.rating || 0) >= n ? "on" : ""}" data-rate="${esc(p.uid)}|${n}" title="${n}">★</button>`).join("");
     const verdictBtns = (p) => Object.keys(t.verdicts).map((v) => `<button class="pill v-btn ${v} ${p.review?.verdict === v ? "on" : ""}" data-verdict="${esc(p.uid)}|${v}">${t.verdict_icons[v]} ${esc(t.verdicts[v])}</button>`).join("");
-    const totalsTxt = (p) => Object.entries(p.harvest_totals || {}).map(([u, n]) => `${fmt(n)} ${t.units[u] || u}`).join(" + ");
+    const totalsTxt = (p) => Object.entries(p.harvest_totals || {}).map(([u, n]) => this._harvestText(n, u)).join(" + ");
     const listOf = (verdict) => reviews.filter((r) => r.verdict === verdict).map((r) => `<span class="chip">${this._icon(r)} ${esc(r.name)}${r.rating ? ` <span class="muted small">${"★".repeat(r.rating)}</span>` : ""}</span>`).join("");
     const again = listOf("repeat");
     const never = listOf("avoid");
@@ -2624,7 +2629,7 @@ class MoestuinCard extends HTMLElement {
       return `${head}<div class="d-row">
         <span class="d-date">${esc(this._fmtDate(e.date, { day: "numeric" }))}</span>
         <span class="circle small" style="--c:${st.color};--soft:${st.soft}"><ha-icon icon="${st.icon}"></ha-icon></span>
-        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(String(e.amount).replace(".", this._lang === "en" ? "." : ","))} ${esc(t.units[e.unit] || e.unit)}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.beds.length > 1 ? `<div class="muted small">${esc(e.beds.map((id) => this._plan().beds.find((b) => b.id === id)?.name || TOGETHER[this._lang].no_bed).join(", "))}</div>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
+        <div class="d-text"><b>${esc(e.plant.name)}</b> · ${esc(t.log[e.action] || e.action)}${e.amount ? ` · <b>${esc(this._harvestText(e.amount, e.unit))}</b>` : ""}${together && e.by ? ` <span class="muted small">${esc(t.by)} ${esc(e.by)}</span>` : ""}${e.beds.length > 1 ? `<div class="muted small">${esc(e.beds.map((id) => this._plan().beds.find((b) => b.id === id)?.name || TOGETHER[this._lang].no_bed).join(", "))}</div>` : ""}${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>
         ${e.photo && this._mediaUrl(e.photo) ? `<img class="d-thumb" src="${esc(this._mediaUrl(e.photo))}" alt="">` : ""}
         <button class="pill ghost" data-unlog="${esc(e.plant.uid)}|${esc(e.id)}" title="${esc(t.remove)}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>`;
@@ -2635,7 +2640,7 @@ class MoestuinCard extends HTMLElement {
         ${entries.length ? `<div class="diary">${diaryRows}</div>` : `<div class="muted small">${esc(t.diary_empty)}</div>`}
       </section>`;
 
-    return `<div class="agenda">${form}${overview}${feeding}${harvest}<div id="harvests-slot"></div>${season}${diary}</div>`;
+    return `<div class="agenda">${form}<div id="harvest-list-slot"></div>${overview}${feeding}<div id="harvests-slot"></div>${season}${diary}</div>`;
   }
 
   // The plants in the garden with this name.
@@ -3099,28 +3104,32 @@ class MoestuinCard extends HTMLElement {
     };
   }
 
-  // ---------- comparing harvests (moestuin-harvests.js) ----------
+  // ---------- harvests (moestuin-harvests.js, moestuin-harvest-list.js) ----------
 
   _mountHarvests() {
     const slot = this.shadowRoot.querySelector("#harvests-slot");
     if (!slot) return;
-    if (!this._harvests) {
-      this._harvests = document.createElement("moestuin-harvests");
-      if (!customElements.get("moestuin-harvests")) {
-        import(new URL(`./moestuin-harvests.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) =>
-          console.error("Harvestino: could not load the harvest comparison", err)
-        );
+    const load = (tag) => {
+      if (!customElements.get(tag)) {
+        import(new URL(`./${tag}.js?v=${CARD_VERSION}`, import.meta.url).href).catch((err) => console.error(`Harvestino: could not load ${tag}`, err));
       }
-    }
+      return document.createElement(tag);
+    };
+    this._harvests ||= load("moestuin-harvests");
+    this._harvestList ||= load("moestuin-harvest-list");
     slot.replaceWith(this._harvests);
+    this.shadowRoot.querySelector("#harvest-list-slot").replaceWith(this._harvestList);
     this._updateHarvests();
   }
 
   _updateHarvests() {
+    const t = this._t, garden = this._state("garden");
+    const shared = { hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode), icon: (item) => this._icon(item) };
     this._harvests.context = {
-      hass: this._hass, language: this._lang, locale: this._locale, dark: Boolean(this._hass.themes?.darkMode),
-      state: this._state("garden"), icon: (item) => this._icon(item),
+      ...shared, state: garden, units: this._units.key, amount: (value, unit) => this._harvestText(value, unit), year: this._year,
+      words: { title: t.harvest_title(this._year), total: t.harvest_total, empty: t.harvest_empty },
     };
+    this._harvestList.context = { ...shared, today: this._isoToday(), plants: garden?.attributes.plants || [], units: this._units.harvest.map((u) => [u, t.units[u]]) };
   }
 
   _render_health() {
@@ -3244,6 +3253,19 @@ class MoestuinCard extends HTMLElement {
       : this._cropsByName()[item] || (this._state("garden")?.attributes.plants || []).find((p) => p.name === item);
     if (!plant) return null;
     return "uid" in plant ? plant.variety || plant.crop_id : plant.id;
+  }
+
+  // All crops by name, also those that are only in the encyclopedia. Fetched once, when a plant needs them.
+  _cropChoices(now) {
+    if (this._choices?.language !== this._lang) {
+      const choices = (this._choices = { language: this._lang, crops: [] });
+      this._hass.connection.sendMessagePromise({ type: "moestuin/crops", language: this._lang }).then(({ crops }) => {
+        choices.crops = crops;
+        this._lastKey = null;
+        this._render();
+      }, (err) => console.error("Harvestino: could not load the crops", err));
+    }
+    return this._choices.crops.length || !now ? this._choices.crops : [{ id: now, name: this._cropById(now)?.name || now }];
   }
 
   _plantLink(id, inner, cls = "") {
@@ -4322,6 +4344,8 @@ const STYLES = `
   .chip.as-btn { border: none; font: inherit; font-size: 0.86rem; cursor: pointer; background: var(--mt-leaf-soft); color: var(--mt-green-dark); }
 
   /* Harvest, photos, suggestions */
+  .belongs { display: grid; gap: 4px; margin-top: 8px; font-size: 0.85rem; font-weight: 700; }
+  .belongs select { font: inherit; font-weight: 400; min-height: 40px; width: 100%; padding: 6px 10px; border-radius: 12px; border: 1px solid rgba(120,130,100,0.3); background: var(--mt-bg); color: var(--mt-text); }
   .log-form.extra { align-items: flex-end; }
   .log-form .amount { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 700; color: var(--mt-muted); }
   .log-form .amount span { display: flex; gap: 6px; }
@@ -4355,15 +4379,6 @@ const STYLES = `
   .rv-note { border: 1px solid var(--mt-line, #e3dccb); border-radius: 12px; padding: 7px 10px; font: inherit; background: var(--card-background-color, #fff); color: inherit; }
   .rv-sum { margin-top: 10px; }
   .vmark { font-size: .85em; }
-  .harvest-total { font-weight: 800; color: var(--mt-green-dark); margin-bottom: 8px; }
-  .dark .harvest-total { color: var(--mt-green); }
-  .h-list { display: flex; flex-direction: column; gap: 6px; }
-  .h-row { display: grid; grid-template-columns: 26px minmax(70px, 120px) 1fr auto; align-items: center; gap: 8px; }
-  .h-row .ci { width: 24px; height: 24px; }
-  .h-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .h-bar { height: 12px; border-radius: 999px; background: #f8dde7; overflow: hidden; }
-  .h-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e58aa9, #b8456f); }
-  .h-val { font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
   .suggest { display: flex; flex-direction: column; gap: 6px; }
 
   /* Water */

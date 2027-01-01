@@ -58,6 +58,7 @@ from .const import (
     HARVEST_UNITS,
     MEDIA_FOLDER,
     ATTR_BED,
+    ATTR_BELONGS_TO,
     ATTR_BED_ID,
     ATTR_BEDS,
     ATTR_EVERYWHERE,
@@ -139,6 +140,7 @@ COUNT = vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_COUNT)))
 ADD_PLANT_SCHEMA = vol.Schema(
     {
         vol.Required(ATTR_CROP): cv.string,
+        vol.Optional(ATTR_BELONGS_TO): cv.string,
         vol.Optional(ATTR_PLANTED_ON): cv.date,
         vol.Optional(ATTR_NOTES): cv.string,
         vol.Optional(ATTR_ACTION): vol.In(LOG_ACTIONS),
@@ -292,6 +294,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             call.data.get(ATTR_PLANTED_ON),
             call.data.get(ATTR_NOTES),
             call.data.get(ATTR_ACTION),
+            call.data.get(ATTR_BELONGS_TO),
         )
         shown = [plant.as_attributes(data.language, data.garden.location_of(plant)) for plant in plants]
         return {**shown[0], "plants": [{key: item[key] for key in ("uid", "bed_id", "count")} for item in shown]}

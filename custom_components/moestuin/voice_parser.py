@@ -38,6 +38,7 @@ UNITS: dict[str, tuple[str, float]] = {
     **dict.fromkeys(("gram", "grams", "grammen", "g", "gr"), ("g", 1)),
     **dict.fromkeys(("pond", "ponden"), ("kg", 0.5)),
     **dict.fromkeys(("pound", "pounds", "lb", "lbs"), ("kg", 0.4536)),
+    **dict.fromkeys(("ounce", "ounces", "oz"), ("kg", 0.02835)),
     **dict.fromkeys(("ons",), ("g", 100)),
     **dict.fromkeys(("ounce", "ounces", "oz"), ("g", 28.35)),
     **dict.fromkeys(

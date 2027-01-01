@@ -83,13 +83,38 @@ def _plant(data: MoestuinData, msg: dict[str, Any]) -> GardenPlant | None:
         plant = GardenPlant.from_crop(crop, msg["language"], variety)
         plant.details["climate"] = data.garden.zone
         return plant
-    return GardenPlant(uid="", name=name) if name else None
+    if not name:
+        return None
+    plant = GardenPlant(uid="", name=name, source="manual")
+    if crop := data.crops.find(msg.get("belongs_to") or ""):
+        plant.belong_to(crop)
+        plant.details["climate"] = data.garden.zone
+    return plant
+
+
+def crop_choices(data: MoestuinData, language: str) -> list[dict[str, str]]:
+    """Return every crop that a name of the user's own can be a variety of."""
+    return sorted(({"id": c.id, "name": c.name(language)} for c in data.crops.all_crops), key=lambda c: c["name"].casefold())
 
 
 @callback
 def async_register_start(hass: HomeAssistant) -> None:
     """Register the websocket command."""
     websocket_api.async_register_command(hass, ws_start)
+    websocket_api.async_register_command(hass, ws_crops)
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "moestuin/crops", vol.Optional("language", default=DEFAULT_LANGUAGE): vol.In(LANGUAGES)}
+)
+@callback
+def ws_crops(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Send the names of all crops, to put a plant with its own name below one of them."""
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        if entry.state is ConfigEntryState.LOADED:
+            connection.send_result(msg["id"], {"crops": crop_choices(entry.runtime_data, msg["language"])})
+            return
+    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Harvestino is not loaded")
 
 
 @websocket_api.websocket_command(
@@ -97,6 +122,7 @@ def async_register_start(hass: HomeAssistant) -> None:
         vol.Required("type"): "moestuin/start",
         vol.Exclusive("plant", "which"): str,
         vol.Exclusive("crop", "which"): str,
+        vol.Optional("belongs_to"): str,
         vol.Optional("bed"): vol.Any(str, None),
         vol.Optional("action"): vol.In(BEGIN_ACTIONS),
         vol.Optional("date"): cv.date,
@@ -111,6 +137,9 @@ def ws_start(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
             continue
         data: MoestuinData = entry.runtime_data
         if plant := _plant(data, msg):
+            # A name we do not know may be a variety of something we do know.
+            unknown = "crop" in msg and plant.source != "database"
+            crops = {"crops": crop_choices(data, msg["language"])} if unknown else {}
             if msg.get("bed"):
                 plant = GardenPlant(uid="", name=plant.name, kind=plant.kind, details=plant.details, log=plant.log,
                                     planned=plant.planned, bed_id=getattr(data.garden.find_bed(msg["bed"]), "id", None))
@@ -118,6 +147,6 @@ def ws_start(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
                 plant, data.garden.location_of(plant), dt_util.now().date(), msg.get("action"), msg.get("date")
             )
             beds = [{"id": bed.id, "name": bed.name} for bed in data.garden.beds]
-            connection.send_result(msg["id"], {"name": plant.name, "planned": plant.planned, "beds": beds, **outlook})
+            connection.send_result(msg["id"], {"name": plant.name, "planned": plant.planned, "beds": beds, **crops, **outlook})
             return
     connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "This plant was not found")

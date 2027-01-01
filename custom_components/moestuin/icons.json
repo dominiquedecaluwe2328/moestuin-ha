@@ -116,6 +116,9 @@
     },
     "plant_from_tray": {
       "service": "mdi:shovel"
+    },
+    "set_plant_crop": {
+      "service": "mdi:tag-outline"
     }
   }
 }

@@ -61,8 +61,10 @@ from .const import (
     AUTO_UNIT,
     CONF_PLACE_NAME,
     CONF_RAIN_UNIT,
+    CONF_WEIGHT_UNIT,
     CONF_TEMPERATURE_UNIT,
     RAIN_UNITS,
+    WEIGHT_UNITS,
     TEMPERATURE_UNITS,
 )
 from .notifications import email_targets, notify_services
@@ -96,12 +98,14 @@ def _climate_selector(latitude: float, longitude: float) -> SelectSelector:
 
 
 def _unit_fields(current: dict[str, Any]) -> dict[Any, Any]:
-    """How temperatures and rain are shown."""
+    """How temperatures, rain and harvests are shown."""
     return {
         vol.Required(key, default=current.get(key, AUTO_UNIT)): SelectSelector(
             SelectSelectorConfig(options=options, translation_key=key, mode=SelectSelectorMode.DROPDOWN)
         )
-        for key, options in ((CONF_TEMPERATURE_UNIT, TEMPERATURE_UNITS), (CONF_RAIN_UNIT, RAIN_UNITS))
+        for key, options in (
+            (CONF_TEMPERATURE_UNIT, TEMPERATURE_UNITS), (CONF_RAIN_UNIT, RAIN_UNITS), (CONF_WEIGHT_UNIT, WEIGHT_UNITS)
+        )
     }
 
 

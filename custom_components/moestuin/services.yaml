@@ -120,6 +120,11 @@ add_plant:
             - "lemon_verbena"
             - "curry_plant"
             - "wild_garlic"
+    belongs_to:
+      required: false
+      example: "Habanero"
+      selector:
+        text:
     planted_on:
       required: false
       selector:
@@ -218,6 +223,8 @@ log_action:
           options:
             - "kg"
             - "g"
+            - "lb"
+            - "oz"
             - "pieces"
             - "bunches"
     photo:
@@ -496,6 +503,18 @@ set_plant_count:
           min: 1
           max: 10000
           mode: box
+set_plant_crop:
+  fields:
+    plant:
+      required: true
+      example: "Devil's Tongue"
+      selector:
+        text:
+    crop:
+      required: false
+      example: "Habanero"
+      selector:
+        text:
 delete_seed:
   fields:
     seed_id:

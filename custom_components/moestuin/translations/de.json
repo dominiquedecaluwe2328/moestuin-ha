@@ -13,6 +13,7 @@
           "climate": "Klima",
           "temperature_unit": "Temperatur in",
           "rain_unit": "Regen in",
+          "weight_unit": "Ernte in",
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
@@ -57,6 +58,7 @@
           "climate": "Klima",
           "temperature_unit": "Temperatur in",
           "rain_unit": "Regen in",
+          "weight_unit": "Ernte in",
           "weather_entity": "Wetterquelle",
           "ai_task_entity": "KI für Pflanzendaten",
           "notify_service": "Benachrichtigungen senden an",
@@ -206,6 +208,13 @@
         "inch": "Zoll"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automatisch, wie Home Assistant",
+        "kilo": "Kilo und Gramm (kg, g)",
+        "pound": "Pfund und Unzen (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomate",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "Gramm",
+        "lb": "englische Pfund (lb)",
+        "oz": "Unzen (oz)",
         "pieces": "Stück",
         "bunches": "Bund"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Diese Pflanze steht nicht in deinem Garten."
     },
+    "crop_not_found": {
+      "message": "Diese Kultur steht nicht in der Liste von Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Diese Pflanze steht schon in der Liste von Harvestino."
+    },
     "garden_not_empty": {
       "message": "Dein Garten ist bereits angelegt. Der Assistent funktioniert nur bei einem Garten ohne Pflanzen."
     },
@@ -688,6 +705,10 @@
           "name": "Kultur",
           "description": "Wähle aus der Liste oder gib einen eigenen Namen ein."
         },
+        "belongs_to": {
+          "name": "Gehört zu",
+          "description": "Nur für einen Namen, den Harvestino nicht kennt: die Kultur, von der das eine Sorte ist, zum Beispiel Habanero."
+        },
         "planted_on": {
           "name": "Gepflanzt oder gesät am",
           "description": "Das Datum, an dem du gesät oder gepflanzt hast. Es darf auch ein Tag sein, der noch kommt: dann ist es ein Plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Einheit",
-          "description": "Kilo, Gramm, Stück oder Bund."
+          "description": "Kilo, Gramm, englische Pfund, Unzen, Stück oder Bund."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Anzahl",
           "description": "Wie viele Pflanzen es sind."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Eigene Sorte einer Kultur zuordnen",
+      "description": "Ordnet eine Pflanze mit eigenem Namen einer Kultur aus der Liste zu. Sie bekommt deren Aussaatzeiten und Pflege und zählt zu deren Ernte.",
+      "fields": {
+        "plant": {
+          "name": "Pflanze",
+          "description": "Name oder ID einer Pflanze in deinem Garten."
+        },
+        "crop": {
+          "name": "Kultur",
+          "description": "Name oder ID der Kultur. Leer lassen, um die Pflanze wieder zu lösen."
         }
       }
     },

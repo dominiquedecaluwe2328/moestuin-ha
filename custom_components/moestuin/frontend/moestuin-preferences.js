@@ -16,7 +16,7 @@ const TEXTS = {
     soil: "Grondsoort", soil_help: "Bepaalt hoe vaak je water en mest geeft. Hoe je je grond herkent, lees je in de Tuinplanner.",
     soils: { unknown: "Weet ik niet", sand: "Zand", loam: "Leem", clay: "Klei", peat: "Veen", mixed: "Zelf gemengd" },
     language: "Taal", language_help: "Geldt voor alles in Harvestino: schermen, plantnamen, tips en meldingen.",
-    units: "Eenheden", temperature: "Temperatuur", rain: "Neerslag", auto: "Automatisch", auto_help: "Automatisch neemt de eenheden van Home Assistant over.", inch: "inch",
+    units: "Eenheden", temperature: "Temperatuur", rain: "Neerslag", auto: "Automatisch", auto_help: "Automatisch neemt de eenheden van Home Assistant over.", inch: "inch", weight: "Gewicht van de oogst", kilo: "kg en gram", pound: "lb en oz",
     weather: "Weer", weather_entity: "Weerbron", weather_help: "Voor het weer van vandaag, de komende dagen en de waarschuwingen.",
     notifications: "Meldingen", notify_service: "Sturen naar", nobody: "Niemand (meldingen uit)", notify_time: "Tijdstip",
     notify_weekly: "Weekoverzicht op zaterdag", notify_frost: "Nachtvorst", notify_water: "Droogte", notify_fertilize: "Bemesten", notify_monthly: "Maandoverzicht op de 1e", notify_checkups: "Vragen hoe je planten het doen", notify_microgreens: "Kiemgroenten die klaar zijn",
@@ -36,7 +36,7 @@ const TEXTS = {
     soil: "Soil", soil_help: "Decides how often you water and feed. The garden planner shows how to recognise your soil.",
     soils: { unknown: "Not sure", sand: "Sand", loam: "Loam", clay: "Clay", peat: "Peat", mixed: "Own mix" },
     language: "Language", language_help: "For everything in Harvestino: screens, plant names, tips and notifications.",
-    units: "Units", temperature: "Temperature", rain: "Rain", auto: "Automatic", auto_help: "Automatic uses the units of Home Assistant.", inch: "inches",
+    units: "Units", temperature: "Temperature", rain: "Rain", auto: "Automatic", auto_help: "Automatic uses the units of Home Assistant.", inch: "inches", weight: "Weight of the harvest", kilo: "kg and grams", pound: "lb and oz",
     weather: "Weather", weather_entity: "Weather source", weather_help: "For today's weather, the days ahead and the warnings.",
     notifications: "Notifications", notify_service: "Send to", nobody: "Nobody (notifications off)", notify_time: "Time",
     notify_weekly: "Weekend overview on Saturday", notify_frost: "Night frost", notify_water: "Dry weather", notify_fertilize: "Feeding", notify_monthly: "Monthly overview on the 1st", notify_checkups: "Questions about how your plants are doing", notify_microgreens: "Microgreens that are ready",
@@ -56,7 +56,7 @@ const TEXTS = {
     soil: "Sol", soil_help: "Détermine la fréquence d'arrosage et de fertilisation. Le planificateur explique comment reconnaître votre sol.",
     soils: { unknown: "Je ne sais pas", sand: "Sable", loam: "Limon", clay: "Argile", peat: "Tourbe", mixed: "Mélange maison" },
     language: "Langue", language_help: "Pour tout Harvestino : écrans, noms des plantes, conseils et notifications.",
-    units: "Unités", temperature: "Température", rain: "Précipitations", auto: "Automatique", auto_help: "Automatique reprend les unités de Home Assistant.", inch: "pouces",
+    units: "Unités", temperature: "Température", rain: "Précipitations", auto: "Automatique", auto_help: "Automatique reprend les unités de Home Assistant.", inch: "pouces", weight: "Poids des récoltes", kilo: "kg et grammes", pound: "lb et oz",
     weather: "Météo", weather_entity: "Source météo", weather_help: "Pour la météo du jour, les jours à venir et les alertes.",
     notifications: "Notifications", notify_service: "Envoyer à", nobody: "Personne (notifications désactivées)", notify_time: "Heure",
     notify_weekly: "Aperçu du week-end le samedi", notify_frost: "Gel nocturne", notify_water: "Sécheresse", notify_fertilize: "Fertilisation", notify_monthly: "Aperçu du mois le 1er", notify_checkups: "Questions sur l'état de vos plantes", notify_microgreens: "Micropousses prêtes",
@@ -76,7 +76,7 @@ const TEXTS = {
     soil: "Boden", soil_help: "Bestimmt, wie oft du gießt und düngst. Wie du deinen Boden erkennst, steht im Gartenplaner.",
     soils: { unknown: "Weiß ich nicht", sand: "Sand", loam: "Lehm", clay: "Ton", peat: "Moorboden", mixed: "Eigene Mischung" },
     language: "Sprache", language_help: "Für alles in Harvestino: Ansichten, Pflanzennamen, Tipps und Mitteilungen.",
-    units: "Einheiten", temperature: "Temperatur", rain: "Niederschlag", auto: "Automatisch", auto_help: "Automatisch übernimmt die Einheiten von Home Assistant.", inch: "Zoll",
+    units: "Einheiten", temperature: "Temperatur", rain: "Niederschlag", auto: "Automatisch", auto_help: "Automatisch übernimmt die Einheiten von Home Assistant.", inch: "Zoll", weight: "Gewicht der Ernte", kilo: "kg und Gramm", pound: "lb und oz",
     weather: "Wetter", weather_entity: "Wetterquelle", weather_help: "Für das Wetter von heute, die nächsten Tage und die Warnungen.",
     notifications: "Mitteilungen", notify_service: "Senden an", nobody: "Niemand (Mitteilungen aus)", notify_time: "Uhrzeit",
     notify_weekly: "Wochenüberblick am Samstag", notify_frost: "Nachtfrost", notify_water: "Trockenheit", notify_fertilize: "Düngen", notify_monthly: "Monatsüberblick am 1.", notify_checkups: "Fragen, wie es deinen Pflanzen geht", notify_microgreens: "Microgreens, die fertig sind",
@@ -92,7 +92,7 @@ const TEXTS = {
     place: "Dov'è il tuo orto", place_help: "Decide la tua zona e il meteo del passato.", no_name: "Posizione propria", search: "Cerca un altro luogo", search_button: "Cerca", searching: "Cerco…", not_found: "Non trovato. Prova con una città più grande nei dintorni.", search_failed: "Ora la ricerca non funziona. Controlla la connessione a internet.", use_home: "Usa la posizione di Home Assistant", new_place: (p) => `Diventerà: ${p}`,
     climate: "Zona", climate_help: "Decide quando puoi seminare, piantare e raccogliere.", in_use: "In uso ora",
     soil: "Terreno", soil_help: "Decide ogni quanto annaffiare e concimare. Il pianificatore spiega come riconoscere il tuo terreno.", soils: { unknown: "Non lo so", sand: "Sabbia", loam: "Medio impasto", clay: "Argilla", peat: "Torba", mixed: "Miscela propria" },
-    language: "Lingua", language_help: "Per tutto Harvestino: schermate, nomi delle piante, consigli e notifiche.", units: "Unità", temperature: "Temperatura", rain: "Pioggia", auto: "Automatico", auto_help: "Automatico usa le unità di Home Assistant.", inch: "pollici",
+    language: "Lingua", language_help: "Per tutto Harvestino: schermate, nomi delle piante, consigli e notifiche.", units: "Unità", temperature: "Temperatura", rain: "Pioggia", auto: "Automatico", auto_help: "Automatico usa le unità di Home Assistant.", inch: "pollici", weight: "Peso del raccolto", kilo: "kg e grammi", pound: "lb e oz",
     weather: "Meteo", weather_entity: "Fonte del meteo", weather_help: "Per il meteo di oggi, i prossimi giorni e gli avvisi.",
     notifications: "Notifiche", notify_service: "Invia a", nobody: "Nessuno (notifiche spente)", notify_time: "Orario", notify_weekly: "Riepilogo del fine settimana il sabato", notify_frost: "Gelo notturno", notify_water: "Siccità", notify_fertilize: "Concimazione", notify_monthly: "Riepilogo mensile il giorno 1", notify_checkups: "Domande su come stanno le piante", notify_microgreens: "Microgreens pronti", notify_tasks: "Le tue attività", notify_email: "Invia anche per e-mail con", no_email: "Niente e-mail",
     email_help: "Tutte le notifiche del giorno in una sola e-mail, dal tuo indirizzo. È gratis.", email_missing: "L'e-mail non è ancora configurata in Home Assistant.", email_how: "Come si configura", weekly_help: "Con il riepilogo del fine settimana attivo non arrivano messaggi separati su concimazione e nuovo mese.",
@@ -104,7 +104,7 @@ const TEXTS = {
     place: "Gdzie jest Twój ogród", place_help: "Decyduje o regionie i o pogodzie z przeszłości.", no_name: "Własne położenie", search: "Szukaj innej miejscowości", search_button: "Szukaj", searching: "Szukam…", not_found: "Nie znaleziono. Spróbuj większej miejscowości w pobliżu.", search_failed: "Wyszukiwanie teraz nie działa. Sprawdź połączenie z internetem.", use_home: "Użyj położenia z Home Assistant", new_place: (p) => `Nowe położenie: ${p}`,
     climate: "Region", climate_help: "Decyduje, kiedy możesz siać, sadzić i zbierać.", in_use: "Teraz w użyciu",
     soil: "Gleba", soil_help: "Decyduje, jak często podlewać i nawozić. Planer ogrodu pokazuje, jak rozpoznać glebę.", soils: { unknown: "Nie wiem", sand: "Piasek", loam: "Glina uprawna", clay: "Ił", peat: "Torf", mixed: "Własna mieszanka" },
-    language: "Język", language_help: "Dla całego Harvestino: ekrany, nazwy roślin, wskazówki i powiadomienia.", units: "Jednostki", temperature: "Temperatura", rain: "Opady", auto: "Automatycznie", auto_help: "Automatycznie używa jednostek z Home Assistant.", inch: "cale",
+    language: "Język", language_help: "Dla całego Harvestino: ekrany, nazwy roślin, wskazówki i powiadomienia.", units: "Jednostki", temperature: "Temperatura", rain: "Opady", auto: "Automatycznie", auto_help: "Automatycznie używa jednostek z Home Assistant.", inch: "cale", weight: "Waga zbiorów", kilo: "kg i gramy", pound: "lb i oz",
     weather: "Pogoda", weather_entity: "Źródło pogody", weather_help: "Do dzisiejszej pogody, najbliższych dni i ostrzeżeń.",
     notifications: "Powiadomienia", notify_service: "Wysyłaj do", nobody: "Nikt (powiadomienia wyłączone)", notify_time: "Godzina", notify_weekly: "Przegląd weekendu w sobotę", notify_frost: "Nocny przymrozek", notify_water: "Susza", notify_fertilize: "Nawożenie", notify_monthly: "Przegląd miesiąca pierwszego dnia", notify_checkups: "Pytania o stan roślin", notify_microgreens: "Gotowe mikroliście", notify_tasks: "Własne zadania", notify_email: "Wysyłaj też e-mailem przez", no_email: "Bez e-maila",
     email_help: "Wszystkie powiadomienia dnia w jednym e-mailu, z Twojego adresu. To nic nie kosztuje.", email_missing: "E-mail nie jest jeszcze skonfigurowany w Home Assistant.", email_how: "Jak to skonfigurować", weekly_help: "Przy włączonym przeglądzie weekendu nie ma osobnych wiadomości o nawożeniu i nowym miesiącu.",
@@ -116,7 +116,7 @@ const TEXTS = {
     place: "Onde é a sua horta", place_help: "Decide a sua região e o tempo do passado.", no_name: "Localização própria", search: "Procurar outra localidade", search_button: "Procurar", searching: "A procurar…", not_found: "Não encontrado. Tente uma localidade maior por perto.", search_failed: "A pesquisa não está a funcionar. Verifique a ligação à internet.", use_home: "Usar a localização do Home Assistant", new_place: (p) => `Passa a ser: ${p}`,
     climate: "Região", climate_help: "Decide quando pode semear, plantar e colher.", in_use: "Em uso agora",
     soil: "Solo", soil_help: "Decide com que frequência rega e aduba. O planeador mostra como reconhecer o seu solo.", soils: { unknown: "Não sei", sand: "Areia", loam: "Terra franca", clay: "Argila", peat: "Turfa", mixed: "Mistura própria" },
-    language: "Língua", language_help: "Para tudo no Harvestino: ecrãs, nomes das plantas, dicas e notificações.", units: "Unidades", temperature: "Temperatura", rain: "Chuva", auto: "Automático", auto_help: "Automático usa as unidades do Home Assistant.", inch: "polegadas",
+    language: "Língua", language_help: "Para tudo no Harvestino: ecrãs, nomes das plantas, dicas e notificações.", units: "Unidades", temperature: "Temperatura", rain: "Chuva", auto: "Automático", auto_help: "Automático usa as unidades do Home Assistant.", inch: "polegadas", weight: "Peso da colheita", kilo: "kg e gramas", pound: "lb e oz",
     weather: "Tempo", weather_entity: "Fonte do tempo", weather_help: "Para o tempo de hoje, os próximos dias e os avisos.",
     notifications: "Notificações", notify_service: "Enviar para", nobody: "Ninguém (notificações desligadas)", notify_time: "Hora", notify_weekly: "Resumo do fim de semana ao sábado", notify_frost: "Geada noturna", notify_water: "Tempo seco", notify_fertilize: "Adubação", notify_monthly: "Resumo mensal no dia 1", notify_checkups: "Perguntas sobre como estão as plantas", notify_microgreens: "Microverdes prontos", notify_tasks: "As suas tarefas", notify_email: "Enviar também por e-mail com", no_email: "Sem e-mail",
     email_help: "Todas as notificações do dia num só e-mail, a partir do seu endereço. É grátis.", email_missing: "O e-mail ainda não está configurado no Home Assistant.", email_how: "Como configurar", weekly_help: "Com o resumo do fim de semana ligado, não há mensagens separadas sobre adubação e o novo mês.",
@@ -132,7 +132,7 @@ const TEXTS = {
     soil: "Suelo", soil_help: "Determina cada cuánto riegas y abonas. El plano del huerto explica cómo reconocer tu suelo.",
     soils: { unknown: "No lo sé", sand: "Arenoso", loam: "Franco", clay: "Arcilloso", peat: "Turboso", mixed: "Mezcla propia" },
     language: "Idioma", language_help: "Para todo Harvestino: pantallas, nombres de plantas, consejos y avisos.",
-    units: "Unidades", temperature: "Temperatura", rain: "Lluvia", auto: "Automático", auto_help: "Automático usa las unidades de Home Assistant.", inch: "pulgadas",
+    units: "Unidades", temperature: "Temperatura", rain: "Lluvia", auto: "Automático", auto_help: "Automático usa las unidades de Home Assistant.", inch: "pulgadas", weight: "Peso de la cosecha", kilo: "kg y gramos", pound: "lb y oz",
     weather: "Tiempo", weather_entity: "Fuente del tiempo", weather_help: "Para el tiempo de hoy, los próximos días y los avisos.",
     notifications: "Avisos", notify_service: "Enviar a", nobody: "Nadie (sin avisos)", notify_time: "Hora",
     notify_weekly: "Resumen del fin de semana, los sábados", notify_frost: "Helada nocturna", notify_water: "Tiempo seco", notify_fertilize: "Abonado", notify_monthly: "Resumen mensual, el día 1", notify_checkups: "Preguntas sobre cómo van tus plantas", notify_microgreens: "Microbrotes listos",
@@ -152,7 +152,7 @@ const TEXTS = {
     soil: "Solo", soil_help: "Determina cada canto regas e aboas. O plano da horta explica como recoñecer o teu solo.",
     soils: { unknown: "Non o sei", sand: "Areoso", loam: "Franco", clay: "Arxiloso", peat: "Turboso", mixed: "Mestura propia" },
     language: "Idioma", language_help: "Para todo Harvestino: pantallas, nomes de plantas, consellos e avisos.",
-    units: "Unidades", temperature: "Temperatura", rain: "Chuvia", auto: "Automático", auto_help: "Automático usa as unidades de Home Assistant.", inch: "polgadas",
+    units: "Unidades", temperature: "Temperatura", rain: "Chuvia", auto: "Automático", auto_help: "Automático usa as unidades de Home Assistant.", inch: "polgadas", weight: "Peso da colleita", kilo: "kg e gramos", pound: "lb e oz",
     weather: "Tempo", weather_entity: "Fonte do tempo", weather_help: "Para o tempo de hoxe, os próximos días e os avisos.",
     notifications: "Avisos", notify_service: "Enviar a", nobody: "Ninguén (sen avisos)", notify_time: "Hora",
     notify_weekly: "Resumo da fin de semana, os sábados", notify_frost: "Xeada nocturna", notify_water: "Tempo seco", notify_fertilize: "Aboamento", notify_monthly: "Resumo mensual, o día 1", notify_checkups: "Preguntas sobre como van as túas plantas", notify_microgreens: "Microbrotes listos",
@@ -422,6 +422,8 @@ class MoestuinPreferences extends HTMLElement {
             ${this._segments("temperature_unit", t.temperature, [["auto", this._value("temperature_unit") === "auto" && !("temperature_unit" in this._changes) ? auto(`°${units_in_use.temperature}`) : t.auto], ["celsius", "Celsius"], ["fahrenheit", "Fahrenheit"]])}
             <span class="label">${esc(t.rain)}</span>
             ${this._segments("rain_unit", t.rain, [["auto", this._value("rain_unit") === "auto" && !("rain_unit" in this._changes) ? auto(units_in_use.rain === "in" ? t.inch : "mm") : t.auto], ["mm", "mm"], ["inch", t.inch]])}
+            <span class="label">${esc(t.weight)}</span>
+            ${this._segments("weight_unit", t.weight, [["auto", this._value("weight_unit") === "auto" && !("weight_unit" in this._changes) ? auto(units_in_use.weight) : t.auto], ["kilo", t.kilo], ["pound", t.pound]])}
             <p class="muted">${esc(t.auto_help)}</p></section>
           <section class="panel"><h3><ha-icon icon="mdi:weather-partly-cloudy"></ha-icon>${esc(t.weather)}</h3>
             <label for="weather_entity">${esc(t.weather_entity)}</label>

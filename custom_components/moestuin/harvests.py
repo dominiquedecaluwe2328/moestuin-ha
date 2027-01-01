@@ -18,7 +18,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 
 from .climate import season_start, season_year
-from .const import ACTION_HARVEST, ATTR_PLANT, DOMAIN
+from .const import ACTION_HARVEST, ATTR_CROP, ATTR_PLANT, DOMAIN
 from .crops import CropDatabase
 
 if TYPE_CHECKING:
@@ -26,17 +26,26 @@ if TYPE_CHECKING:
     from .garden import Garden, GardenPlant
 
 SERVICE_SET_PLANT_COUNT: Final = "set_plant_count"
+SERVICE_SET_PLANT_CROP: Final = "set_plant_crop"
 ATTR_COUNT: Final = "count"
 MAX_COUNT: Final = 10000
 # Leek is picked from autumn into spring: that is one harvest. After this long it is a new one.
 ONE_HARVEST_DAYS: Final = 270
 GROUPS: Final = ("variety", "bed", "year")
+# One kind to the gardener, several species to a botanist. The name is in moestuin-harvests.js.
+HOT_PEPPERS: Final = "hot_peppers"
+KINDS: Final = {HOT_PEPPERS: ("chili_pepper", "habanero", "aji", "rocoto", "tabasco_pepper")}
+KIND_OF: Final = {crop: kind for kind, crops in KINDS.items() for crop in crops}
 
 SET_PLANT_COUNT_SCHEMA: Final = vol.Schema(
     {
         vol.Required(ATTR_PLANT): cv.string,
         vol.Required(ATTR_COUNT): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=1, max=MAX_COUNT))),
     }
+)
+
+SET_PLANT_CROP_SCHEMA: Final = vol.Schema(
+    {vol.Required(ATTR_PLANT): cv.string, vol.Optional(ATTR_CROP): vol.Any(None, cv.string)}
 )
 
 
@@ -122,7 +131,7 @@ def compare_harvests(garden: Garden, crops: CropDatabase, language: str) -> list
     found: dict[tuple[str, str], dict[str, Any]] = {}
     for plant in garden.plants:
         crop = crops.get(plant.crop_id) if plant.crop_id else None
-        variety = crops.variety(plant.variety) if plant.variety else None
+        variety, variety_name = plant.own_variety(crops, language)
         name = crop.name(language) if crop else plant.name
         for (unit, year), (amount, batches) in _harvests(plant, start).items():
             key = (crop.id if crop else plant.name.strip().lower(), unit)
@@ -132,8 +141,8 @@ def compare_harvests(garden: Garden, crops: CropDatabase, language: str) -> list
             item["plantings"].append(
                 {
                     "plant_id": plant.uid,
-                    "variety": variety.id if variety else None,
-                    "variety_name": variety.name(language) if variety else None,
+                    "variety": variety,
+                    "variety_name": variety_name,
                     "bed_id": plant.bed_id if plant.bed_id in beds else None,
                     "bed": beds.get(plant.bed_id),  # type: ignore[arg-type]
                     "year": year,
@@ -149,6 +158,53 @@ def compare_harvests(garden: Garden, crops: CropDatabase, language: str) -> list
             item[by] = _group(item["plantings"], by)
     # What has most to compare comes first.
     return sorted(found.values(), key=lambda i: (-len(i["plantings"]), i["name"].lower(), i["unit"]))
+
+
+def _most_first(item: dict[str, Any]) -> tuple[float, float, float, str]:
+    totals = item["totals"]
+    return (-totals.get("kg", 0), -totals.get("pieces", 0), -totals.get("bunches", 0), (item["name"] or "").lower())
+
+
+def harvest_years(garden: Garden, crops: CropDatabase, language: str) -> list[dict[str, Any]]:
+    """Return per calendar year what every kind gave, with its varieties below it, whatever bed it came from.
+
+    Pieces and kilos cannot be added up, so a kind has a total for each.
+    """
+    years: dict[int, dict[str, dict[str, Any]]] = {}
+    for plant in garden.plants:
+        crop = crops.get(plant.crop_id) if plant.crop_id else None
+        variety, variety_name = plant.own_variety(crops, language)
+        own = crop.id if crop else plant.name.strip().lower()
+        name = crop.name(language) if crop else plant.name
+        key = KIND_OF.get(own, own) if crop else own
+        for entry in plant.log:
+            if entry["action"] != ACTION_HARVEST or not entry.get("amount"):
+                continue
+            unit, amount = entry.get("unit") or "kg", float(entry["amount"])
+            if unit == "g":
+                unit, amount = "kg", amount / 1000
+            kind = years.setdefault(int(entry["date"][:4]), {}).setdefault(
+                key,
+                {"key": key, "group": key in KINDS, "crop_id": KINDS[key][0] if key in KINDS else crop.id if crop else None,
+                 "name": None if key in KINDS else name, "totals": {}, "varieties": {}},
+            )
+            # In a group a pepper without a variety is still a habanero.
+            line = kind["varieties"].setdefault(
+                (own, variety),
+                {"crop_id": crop.id if crop else None, "variety": variety,
+                 "name": variety_name or (name if key in KINDS else None), "totals": {}},
+            )
+            for totals in (kind["totals"], line["totals"]):
+                totals[unit] = totals.get(unit, 0) + amount
+    result = []
+    for year, kinds in sorted(years.items(), reverse=True):
+        for kind in kinds.values():
+            kind["varieties"] = list(kind["varieties"].values())
+            for item in (kind, *kind["varieties"]):
+                item["totals"] = {unit: round(amount, 3) for unit, amount in item["totals"].items()}
+            kind["varieties"].sort(key=_most_first)
+        result.append({"year": year, "kinds": sorted(kinds.values(), key=_most_first)})
+    return result
 
 
 @callback
@@ -167,13 +223,28 @@ def async_register_harvests(hass: HomeAssistant, loaded: Callable[[], MoestuinDa
         DOMAIN, SERVICE_SET_PLANT_COUNT, set_plant_count, schema=SET_PLANT_COUNT_SCHEMA,
         supports_response=SupportsResponse.OPTIONAL,
     )
+
+    async def set_plant_crop(call: ServiceCall) -> ServiceResponse:
+        data = loaded()
+        if (plant := data.garden.find(call.data[ATTR_PLANT])) is None:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_not_found")
+        if plant.source == "database":  # its name says what it is
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="plant_is_known")
+        crop = data.find_crop(call.data[ATTR_CROP]) if call.data.get(ATTR_CROP) else None
+        await data.garden.async_belong_to(plant, crop)
+        return plant.as_attributes(data.language, data.garden.location_of(plant))
+
+    hass.services.async_register(
+        DOMAIN, SERVICE_SET_PLANT_CROP, set_plant_crop, schema=SET_PLANT_CROP_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
     websocket_api.async_register_command(hass, ws_harvests)
 
 
 @websocket_api.websocket_command({vol.Required("type"): "moestuin/harvests"})
 @callback
 def ws_harvests(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Send the comparison of the harvests."""
+    """Send the comparison of the harvests and what every year gave."""
     for entry in hass.config_entries.async_entries(DOMAIN):
         if entry.state is ConfigEntryState.LOADED:
             data = entry.runtime_data
@@ -181,6 +252,7 @@ def ws_harvests(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
                 msg["id"],
                 {
                     "crops": compare_harvests(data.garden, data.crops, data.language),
+                    "years": harvest_years(data.garden, data.crops, data.language),
                     "season_start": season_start(data.garden.zone),
                 },
             )

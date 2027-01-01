@@ -13,6 +13,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura en",
           "rain_unit": "Lluvia en",
+          "weight_unit": "Cosecha en",
           "weather_entity": "Fuente del tiempo",
           "ai_task_entity": "IA para los datos de las plantas",
           "notify_service": "Enviar avisos a",
@@ -57,6 +58,7 @@
           "climate": "Clima",
           "temperature_unit": "Temperatura en",
           "rain_unit": "Lluvia en",
+          "weight_unit": "Cosecha en",
           "weather_entity": "Fuente del tiempo",
           "ai_task_entity": "IA para los datos de las plantas",
           "notify_service": "Enviar avisos a",
@@ -206,6 +208,13 @@
         "inch": "Pulgadas"
       }
     },
+    "weight_unit": {
+      "options": {
+        "auto": "Automático, como Home Assistant",
+        "kilo": "Kilos y gramos (kg, g)",
+        "pound": "Libras y onzas (lb, oz)"
+      }
+    },
     "crop": {
       "options": {
         "tomato": "Tomate",
@@ -347,6 +356,8 @@
       "options": {
         "kg": "kg",
         "g": "gramos",
+        "lb": "libras (lb)",
+        "oz": "onzas (oz)",
         "pieces": "piezas",
         "bunches": "manojos"
       }
@@ -597,6 +608,12 @@
     "plant_not_found": {
       "message": "Esta planta no está en tu huerto."
     },
+    "crop_not_found": {
+      "message": "Este cultivo no está en la lista de Harvestino."
+    },
+    "plant_is_known": {
+      "message": "Esta planta ya está en la lista de Harvestino."
+    },
     "garden_not_empty": {
       "message": "Tu huerto ya está preparado. El asistente solo funciona en un huerto sin plantas."
     },
@@ -688,6 +705,10 @@
           "name": "Cultivo",
           "description": "Elige de la lista o escribe tu propio nombre."
         },
+        "belongs_to": {
+          "name": "Pertenece a",
+          "description": "Solo para un nombre que Harvestino no conoce: el cultivo del que es una variedad, por ejemplo Habanero."
+        },
         "planted_on": {
           "name": "Plantada o sembrada el",
           "description": "La fecha en que la sembraste o plantaste. También puede ser un día futuro: entonces es un plan."
@@ -744,7 +765,7 @@
         },
         "unit": {
           "name": "Unidad",
-          "description": "Kilos, gramos, piezas o manojos."
+          "description": "Kilos, gramos, libras, onzas, piezas o manojos."
         },
         "photo": {
           "name": "Foto",
@@ -1291,6 +1312,20 @@
         "count": {
           "name": "Número",
           "description": "Cuántas plantas hay."
+        }
+      }
+    },
+    "set_plant_crop": {
+      "name": "Asignar una variedad propia a un cultivo",
+      "description": "Asigna una planta con nombre propio a un cultivo de la lista. Toma sus fechas de siembra y sus cuidados y cuenta en su cosecha.",
+      "fields": {
+        "plant": {
+          "name": "Planta",
+          "description": "Nombre o id de una planta de tu huerto."
+        },
+        "crop": {
+          "name": "Cultivo",
+          "description": "Nombre o id del cultivo. Déjalo vacío para volver a separar la planta."
         }
       }
     },

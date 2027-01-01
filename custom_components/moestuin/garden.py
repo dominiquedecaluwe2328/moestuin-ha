@@ -50,7 +50,7 @@ from .sow_trays import SowTray
 from .surfaces import GRASS, SURFACES, stored_areas
 from .tasks import Task, is_put_off
 from .texts import month_ranges, text
-from .units import METRIC, Units
+from .units import METRIC, Units, in_kilos
 from .who import LOGGED_BY
 
 STORAGE_VERSION = 1
@@ -72,7 +72,7 @@ class GardenPlant:
     planted_on: str | None = None
     notes: str | None = None
     harvested: bool = False
-    source: str = "database"  # database, ai or manual
+    source: str = "database"  # database, ai, manual or own (own name, below a crop from the list)
     details: dict[str, Any] = field(default_factory=dict)
     photo_url: str | None = None
     photo_page: str | None = None
@@ -112,6 +112,20 @@ class GardenPlant:
             family=crop.family,
             variety=variety.id if variety else None,
         )
+
+    def belong_to(self, crop: Crop | None) -> None:
+        """Make a name the user made up a variety of a crop from the list, or of none."""
+        self.source = "own" if crop else "manual"
+        self.crop_id, self.kind, self.family = (crop.id, crop.kind, crop.family) if crop else (None, None, None)
+        self.variety = None
+        self.details = crop_details(crop, None) if crop else {}
+
+    def own_variety(self, crops: CropDatabase, language: str) -> tuple[str | None, str | None]:
+        """Return the id and the name of the variety, from the list or made up by the user."""
+        if self.source == "own":
+            return f"own:{self.name.strip().lower()}", self.name
+        variety = crops.variety(self.variety) if self.variety else None
+        return (variety.id, variety.name(language)) if variety else (None, None)
 
     def tips(self, language: str) -> dict[str, str]:
         """Return the growing tips (thinning, water, fertilizer, care) in a language."""
@@ -160,6 +174,7 @@ class GardenPlant:
         """Record something done with this plant. Entries with the same batch were recorded in one go."""
         entry: dict[str, Any] = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "action": action, "note": note or None}
         if amount is not None:
+            amount, unit = in_kilos(amount, unit)
             entry["amount"] = amount
             entry["unit"] = unit or "kg"
         if photo:
@@ -779,7 +794,7 @@ class Garden:
             if crops and plant.crop_id and (crop := crops.get(plant.crop_id)):
                 plant.kind = plant.kind or crop.kind
                 plant.family = plant.family or crop.family
-                if plant.source == "database":
+                if plant.source in ("database", "own"):
                     # Keep the calendar and needs in step with the built-in list.
                     plant.details = {**plant.details, **crop_details(crop, crops.variety(plant.variety))}
             plant.ensure_log()
@@ -872,6 +887,14 @@ class Garden:
         matches = [p for p in self._plants.values() if p.name.casefold() == wanted]
         growing = [p for p in matches if not p.harvested]
         return (growing or matches or [None])[-1]
+
+    async def async_belong_to(self, plant: GardenPlant, crop: Crop | None) -> None:
+        """Put a plant with its own name below a crop, in all its beds."""
+        plants = [p for p in self._plants.values() if p.crop_id == plant.crop_id and not p.variety and p.name.casefold() == plant.name.casefold()]
+        for item in plants:
+            item.belong_to(crop)
+            self._keep(item)
+        await self.async_update(*plants)
 
     def together(self, plant: GardenPlant, harvest_on: date | None = None) -> list[GardenPlant]:
         """Return a plant and the same variety in the other beds, in the order they were added.
