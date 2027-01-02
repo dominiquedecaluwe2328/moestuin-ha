@@ -5,8 +5,9 @@
 
 import { errorText } from "./moestuin-error.js";
 import { inWords, localeFor } from "./moestuin-garden-words.js";
+import { deleteWord, sure } from "./moestuin-sure.js";
 
-const CARD_VERSION = "1.15.0";
+const CARD_VERSION = "1.16.0";
 
 const ACTIONS = ["sow_indoors", "sow_outdoors", "plant_out", "harvest"];
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
@@ -1705,6 +1706,11 @@ class MoestuinCard extends HTMLElement {
     return { columns: 12, min_columns: 6, rows: "auto" };
   }
 
+  /** Asks whether something may really be deleted. */
+  _sure(name, bed = false) {
+    return sure({ language: this._lang, name, bed, dark: Boolean(this._hass.themes?.darkMode) });
+  }
+
   get _lang() {
     const lang = (this._config?.language || this._preferences?.language || this._hass?.locale?.language || this._hass?.language || "nl").slice(0, 2);
     return I18N[lang] ? lang : "en";
@@ -2140,7 +2146,9 @@ class MoestuinCard extends HTMLElement {
       })
     );
     this.shadowRoot.querySelectorAll("[data-remove]").forEach((btn) =>
-      btn.addEventListener("click", () => this._todo("remove_item", { item: btn.dataset.remove }))
+      btn.addEventListener("click", async () => {
+        if (await this._sure(btn.dataset.name)) this._todo("remove_item", { item: btn.dataset.remove });
+      })
     );
     this.shadowRoot.querySelector("#wizard-open")?.addEventListener("click", () => {
       // The sidebar app has one wizard for the whole page, and says so by cancelling the event.
@@ -2384,7 +2392,7 @@ class MoestuinCard extends HTMLElement {
       const w = TOGETHER[this._lang], total = group.reduce((sum, p) => sum + (p.count || 0), 0);
       return `<div class="in-beds">${group.map((p) => `<div class="in-bed"><span>${esc(bedName(p))}</span>
           ${p.harvested ? (p.count ? `<span class="muted small">${esc(w.plants(p.count))}</span>` : "") : `<label><input type="number" inputmode="numeric" min="1" max="10000" step="1" data-count="${esc(p.uid)}" value="${esc(p.count ?? "")}" aria-label="${esc(`${w.count}, ${bedName(p)}`)}"> ${esc(w.plants(p.count || 2).replace(/^\d+ /, ""))}</label>`}
-          ${group.length > 1 ? `<button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(w.drop(bedName(p)))}" aria-label="${esc(w.drop(bedName(p)))}"><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
+          ${group.length > 1 ? `<button class="pill ghost" data-remove="${esc(p.uid)}" data-name="${esc(`${p.name} (${bedName(p)})`)}" title="${esc(w.drop(bedName(p)))}" aria-label="${esc(w.drop(bedName(p)))}"><ha-icon icon="mdi:close"></ha-icon></button>` : ""}
         </div>`).join("")}${group.length > 1 && group.every((p) => p.count) ? `<div class="muted small">${esc(w.total(total))}</div>` : ""}</div>`;
     };
     const card = (group) => {
@@ -2435,7 +2443,7 @@ class MoestuinCard extends HTMLElement {
             ${p.harvested || p.harvest_state === "pick" || (!this._inGround(p) && !p.planted_on) ? "" : `<button class="pill harvest" ${p.lasting ? "data-picked" : "data-harvest"}="${esc(uids)}"><ha-icon icon="mdi:basket-check"></ha-icon>${esc(t.mark_harvested)}</button>`}
             <label class="pill photo-pill" title="${esc(t.add_photo_title)}"><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${esc(this._photoBusy === p.uid ? t.photo_busy : t.add_photo)}<input type="file" accept="image/*" data-photo="${esc(p.uid)}" hidden></label>
             ${this._config.wizard === false || this._config.tabs.includes("notebook") ? `<button class="pill" data-note="${esc(p.uid)}"><ha-icon icon="mdi:notebook-plus-outline"></ha-icon>${esc(t.write_note)}</button>` : ""}
-            ${group.length > 1 ? "" : `<button class="pill ghost" data-remove="${esc(p.uid)}" title="${esc(t.remove)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>`}
+            ${group.length > 1 ? "" : `<button class="pill ghost bin" data-remove="${esc(p.uid)}" data-name="${esc(p.name)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon>${esc(deleteWord(this._lang))}</button>`}
           </div>
         </div>
       </div>`;
@@ -2869,7 +2877,7 @@ class MoestuinCard extends HTMLElement {
           <datalist id="moisture-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("sensor.") && (s.attributes.device_class === "moisture" || s.attributes.device_class === "humidity" && /soil|bodem|grond/i.test(s.entity_id))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
           <datalist id="valve-list">${Object.values(this._hass.states).filter((s) => s.entity_id.startsWith("valve.") || (s.entity_id.startsWith("switch.") && /water|kraan|valve|klep|irrig|sproei|tuin/i.test(s.entity_id + (s.attributes.friendly_name || "")))).map((s) => `<option value="${esc(s.entity_id)}">${esc(s.attributes.friendly_name || "")}</option>`).join("")}</datalist>
           <button class="primary" id="bed-save">${esc(t.plan_save)}</button>
-          <button class="pill ghost" id="bed-delete" title="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>
+          <button class="pill ghost bin" id="bed-delete" aria-label="${esc(t.bed_delete)}"><ha-icon icon="mdi:trash-can-outline"></ha-icon>${esc(deleteWord(this._lang))}</button>
         </div>
         <div class="place-row" role="group" aria-label="${esc(PLACE_TEXT[this._lang].title)}">
           <b>${esc(PLACE_TEXT[this._lang].title)}</b>
@@ -3027,9 +3035,11 @@ class MoestuinCard extends HTMLElement {
       });
     root.querySelector("#bed-save")?.addEventListener("click", () => saveBed());
     root.querySelector("#bed-water")?.addEventListener("click", () => call("water_bed", { bed: sel }));
-    root.querySelector("#bed-delete")?.addEventListener("click", () => {
+    root.querySelector("#bed-delete")?.addEventListener("click", async () => {
+      const bed = this._plan().beds.find((b) => b.id === sel);
+      if (!(await this._sure(bed?.name || "", true))) return;
       call("delete_bed", { bed_id: sel });
-      this._bedSel = null;
+      if (this._bedSel === sel) this._bedSel = null;
     });
     const add = root.querySelector("#bed-add");
     add?.addEventListener("input", () => {
@@ -4245,6 +4255,7 @@ const STYLES = `
   .pill.harvest { background: #f8dde7; color: #8a2f52; }
   .pill.ghost { background: transparent; color: var(--mt-muted); margin-left: auto; }
   .pill.ghost:hover { color: #c0503a; }
+  .pill.bin { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.72rem; line-height: 1.2; }
   .empty { text-align: center; padding: 26px 10px; color: var(--mt-muted); }
   .empty-art { font-size: 3rem; margin-bottom: 6px; }
 

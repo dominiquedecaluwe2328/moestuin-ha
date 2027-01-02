@@ -6,6 +6,7 @@
  */
 
 import { inWords, localeFor } from "./moestuin-garden-words.js";
+import { quoted, sure } from "./moestuin-sure.js";
 
 const TEXTS = {
   nl: {
@@ -460,6 +461,7 @@ class MoestuinNotebook extends HTMLElement {
 
   async _remove(id) {
     const note = this._data.notes.find((n) => n.id === id);
+    if (!(await sure({ language: this._context.language, dark: Boolean(this._context.dark), name: quoted(note.title || note.text) }))) return;
     try {
       await this._context.hass.callService("moestuin", "delete_note", { note_id: id }, undefined, false);
       if (this._draft?.note_id === id) this._close();

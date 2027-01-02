@@ -7,6 +7,7 @@
  */
 
 import { inWords, localeFor } from "./moestuin-garden-words.js";
+import { quoted, sure } from "./moestuin-sure.js";
 
 // Polish counts in three ways: 1 roślina, 2 rośliny, 5 roślin.
 const plural = (n, one, few, many) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
@@ -463,7 +464,8 @@ class MoestuinTasks extends HTMLElement {
     }));
   }
 
-  _remove(task) {
+  async _remove(task) {
+    if (!(await sure({ language: this._context.language, dark: Boolean(this._context.dark), name: quoted(task.title) }))) return;
     const { title, date, every, unit, until, notes, plant_id: plant, bed_id: bed } = task;
     if (this._draft?.task_id === task.id) this._close();
     return this._try(() => this._call("delete_task", { task_id: task.id }), () => ({
